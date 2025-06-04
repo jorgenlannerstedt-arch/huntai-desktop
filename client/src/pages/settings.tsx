@@ -39,8 +39,8 @@ export default function Settings() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Logotyp</h2>
-            <LogoUpload />
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Profilbild</h2>
+            <ProfileImageUpload />
           </div>
           
           <div>
