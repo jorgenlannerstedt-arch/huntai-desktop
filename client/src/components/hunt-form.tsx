@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { insertHuntSchema, SPECIES_OPTIONS, HIT_LOCATIONS } from "@shared/schema";
+import { insertHuntSchema, SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES } from "@shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -375,6 +375,100 @@ export default function HuntForm() {
               )}
             />
             
+            {/* Dog Information Section */}
+            <div className="space-y-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
+              <h3 className="text-lg font-semibold text-charcoal flex items-center">
+                🐕 Hundinformation (Valfritt)
+              </h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Dog Name */}
+                <FormField
+                  control={form.control}
+                  name="dogName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Hundens namn</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="T.ex. Bella, Max, Astrid..." 
+                          className="focus:ring-forest"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Dog Breed */}
+                <FormField
+                  control={form.control}
+                  name="dogBreed"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Ras</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="T.ex. Tysk korthår, Labrador..." 
+                          className="focus:ring-forest"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Dog Age */}
+                <FormField
+                  control={form.control}
+                  name="dogAge"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Ålder</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          placeholder="Ålder i år" 
+                          className="focus:ring-forest"
+                          {...field}
+                          onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Dog Role */}
+                <FormField
+                  control={form.control}
+                  name="dogRole"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Roll under jakten</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value || ""}>
+                        <FormControl>
+                          <SelectTrigger className="focus:ring-forest">
+                            <SelectValue placeholder="Välj hundens roll" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {DOG_ROLES.map((role) => (
+                            <SelectItem key={role} value={role}>
+                              {role}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
             {/* Notes */}
             <FormField
               control={form.control}

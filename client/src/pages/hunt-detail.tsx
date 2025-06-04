@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
-import { SPECIES_OPTIONS, HIT_LOCATIONS } from "@shared/schema";
+import { SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES } from "@shared/schema";
 
 export default function HuntDetail() {
   const { toast } = useToast();
@@ -266,6 +266,44 @@ export default function HuntDetail() {
                         <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
                       </div>
                     </div>
+
+                    {/* Dog Information */}
+                    {(hunt.dogName || hunt.dogBreed || hunt.dogAge || hunt.dogRole) && (
+                      <div className="mt-6 p-4 bg-amber-50 rounded-lg">
+                        <h4 className="font-semibold text-charcoal mb-3 flex items-center">
+                          <svg className="w-5 h-5 mr-2 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                          </svg>
+                          Hundinformation
+                        </h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                          {hunt.dogName && (
+                            <div>
+                              <p className="text-gray-600">Namn</p>
+                              <p className="font-medium text-charcoal">{hunt.dogName}</p>
+                            </div>
+                          )}
+                          {hunt.dogBreed && (
+                            <div>
+                              <p className="text-gray-600">Ras</p>
+                              <p className="font-medium text-charcoal">{hunt.dogBreed}</p>
+                            </div>
+                          )}
+                          {hunt.dogAge !== null && (
+                            <div>
+                              <p className="text-gray-600">Ålder</p>
+                              <p className="font-medium text-charcoal">{hunt.dogAge} år</p>
+                            </div>
+                          )}
+                          {hunt.dogRole && (
+                            <div>
+                              <p className="text-gray-600">Roll</p>
+                              <p className="font-medium text-charcoal capitalize">{hunt.dogRole}</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
 
                     {/* Weather Information */}
                     {(hunt.weatherTemp !== null || hunt.weatherDescription) && (
