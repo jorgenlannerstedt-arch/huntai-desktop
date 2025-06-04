@@ -219,7 +219,7 @@ export default function Settings() {
           <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
           <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
             <div>
-              <h3 className="font-medium text-charcoal">AfterHunt</h3>
+              <h3 className="font-medium text-charcoal">Huntbook</h3>
               <p className="text-sm text-gray-600">
                 Din digitala jaktdagbok med trofévägg, detaljerad jaktspårning och social delning
               </p>

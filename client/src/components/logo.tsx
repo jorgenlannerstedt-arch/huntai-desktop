@@ -23,7 +23,7 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
     large: 'text-2xl'
   };
 
-  // Show custom app logo if set, otherwise default to AH
+  // Show custom app logo if set, otherwise default to HB
   if (appSettings?.logoUrl) {
     return (
       <div className={`${sizeClasses[size]} rounded-full overflow-hidden ${className}`}>
