@@ -213,6 +213,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public endpoint for Google Maps API key
+  app.get("/api/maps-config", async (req: any, res) => {
+    try {
+      res.json({ 
+        apiKey: process.env.GOOGLE_MAPS_API_KEY || null 
+      });
+    } catch (error) {
+      console.error("Error fetching maps config:", error);
+      res.status(500).json({ message: "Misslyckades att hämta kartinställningar" });
+    }
+  });
+
   // Admin routes for app settings
   app.get("/api/admin/app-settings", isAuthenticated, async (req: any, res) => {
     try {

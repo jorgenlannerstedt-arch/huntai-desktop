@@ -26,8 +26,17 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
   useEffect(() => {
     const initMap = async () => {
       try {
+        // Fetch API key from backend
+        const configResponse = await fetch('/api/maps-config');
+        const config = await configResponse.json();
+        
+        if (!config.apiKey) {
+          console.error('Google Maps API key not configured');
+          return;
+        }
+
         const loader = new Loader({
-          apiKey: import.meta.env.VITE_GOOGLE_API_KEY || import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
+          apiKey: config.apiKey,
           version: 'weekly',
           libraries: ['places', 'geometry']
         });
