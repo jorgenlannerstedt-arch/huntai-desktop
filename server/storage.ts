@@ -4,6 +4,7 @@ import {
   friendships,
   notifications,
   appSettings,
+  chatMessages,
   type User,
   type UpsertUser,
   type Hunt,
@@ -13,6 +14,8 @@ import {
   type InsertFriendship,
   type Notification,
   type InsertNotification,
+  type InsertChatMessage,
+  type ChatMessage,
   type AppSetting,
   type InsertAppSetting,
 } from "@shared/schema";
@@ -24,8 +27,10 @@ export interface IStorage {
   // User operations
   // (IMPORTANT) these user operations are mandatory for Replit Auth.
   getUser(id: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
-  updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl'>>): Promise<User>;
+  updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username'>>): Promise<User>;
+  checkUsernameAvailability(username: string): Promise<boolean>;
   
   // Hunt operations
   createHunt(userId: string, hunt: InsertHunt): Promise<Hunt>;
@@ -51,6 +56,12 @@ export interface IStorage {
   createNotification(notification: InsertNotification): Promise<Notification>;
   getUserNotifications(userId: string): Promise<Array<Notification & { fromUser: User | null }>>;
   markNotificationRead(id: number): Promise<void>;
+  
+  // Chat operations
+  sendMessage(message: InsertChatMessage): Promise<ChatMessage>;
+  getConversation(userId1: string, userId2: string): Promise<Array<ChatMessage & { fromUser: User; toUser: User }>>;
+  markMessagesAsRead(fromUserId: string, toUserId: string): Promise<void>;
+  getUnreadMessageCount(userId: string): Promise<number>;
   
   // App settings operations
   getAppSetting(key: string): Promise<AppSetting | undefined>;
@@ -82,7 +93,12 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl'>>): Promise<User> {
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
+  }
+
+  async updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username'>>): Promise<User> {
     const [user] = await db
       .update(users)
       .set({
@@ -92,6 +108,11 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, id))
       .returning();
     return user;
+  }
+
+  async checkUsernameAvailability(username: string): Promise<boolean> {
+    const [existingUser] = await db.select().from(users).where(eq(users.username, username));
+    return !existingUser;
   }
 
   // Hunt operations
@@ -247,6 +268,71 @@ export class DatabaseStorage implements IStorage {
       .update(notifications)
       .set({ isRead: 1 })
       .where(eq(notifications.id, id));
+  }
+
+  // Chat operations
+  async sendMessage(message: InsertChatMessage): Promise<ChatMessage> {
+    const [newMessage] = await db
+      .insert(chatMessages)
+      .values(message)
+      .returning();
+    return newMessage;
+  }
+
+  async getConversation(userId1: string, userId2: string): Promise<Array<ChatMessage & { fromUser: User; toUser: User }>> {
+    const conversation = await db
+      .select({
+        message: chatMessages,
+        fromUser: users,
+        toUser: {
+          id: sql`to_user.id`,
+          email: sql`to_user.email`,
+          firstName: sql`to_user.first_name`,
+          lastName: sql`to_user.last_name`,
+          profileImageUrl: sql`to_user.profile_image_url`,
+          username: sql`to_user.username`,
+          createdAt: sql`to_user.created_at`,
+          updatedAt: sql`to_user.updated_at`,
+        },
+      })
+      .from(chatMessages)
+      .innerJoin(users, eq(chatMessages.fromUserId, users.id))
+      .innerJoin(sql`users to_user`, sql`${chatMessages.toUserId} = to_user.id`)
+      .where(
+        or(
+          and(eq(chatMessages.fromUserId, userId1), eq(chatMessages.toUserId, userId2)),
+          and(eq(chatMessages.fromUserId, userId2), eq(chatMessages.toUserId, userId1))
+        )
+      )
+      .orderBy(chatMessages.createdAt);
+
+    return conversation.map(c => ({ ...c.message, fromUser: c.fromUser, toUser: c.toUser }));
+  }
+
+  async markMessagesAsRead(fromUserId: string, toUserId: string): Promise<void> {
+    await db
+      .update(chatMessages)
+      .set({ isRead: true })
+      .where(
+        and(
+          eq(chatMessages.fromUserId, fromUserId),
+          eq(chatMessages.toUserId, toUserId),
+          eq(chatMessages.isRead, false)
+        )
+      );
+  }
+
+  async getUnreadMessageCount(userId: string): Promise<number> {
+    const [result] = await db
+      .select({ count: count() })
+      .from(chatMessages)
+      .where(
+        and(
+          eq(chatMessages.toUserId, userId),
+          eq(chatMessages.isRead, false)
+        )
+      );
+    return result.count;
   }
 
   // App settings operations
