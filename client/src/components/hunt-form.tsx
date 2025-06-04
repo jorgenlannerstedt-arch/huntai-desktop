@@ -37,7 +37,7 @@ export default function HuntForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       species: "",
-      huntDate: "",
+      huntDate: new Date().toISOString().split('T')[0], // Today's date in YYYY-MM-DD format
       huntTime: "",
       location: "",
       latitude: undefined,
@@ -93,8 +93,7 @@ export default function HuntForm() {
       // Convert huntDate to proper date format for backend
       const huntData = {
         ...data,
-        date: data.huntDate,
-        huntDate: undefined,
+        huntDate: data.huntDate, // Keep huntDate as expected by backend
         huntImageUrl: huntImage || null,
       };
       const response = await apiRequest("POST", "/api/hunts", huntData);
