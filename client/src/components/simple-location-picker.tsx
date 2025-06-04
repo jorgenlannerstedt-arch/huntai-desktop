@@ -16,14 +16,19 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(initialPosition || null);
   const [address, setAddress] = useState<string>('');
   const [isGettingLocation, setIsGettingLocation] = useState(false);
+  const [hasMovedMarker, setHasMovedMarker] = useState(false);
 
   // Get Google Maps API key
   const { data: mapsConfig } = useQuery({
     queryKey: ['/api/maps-config'],
   });
 
-  const handlePositionChange = async (lat: number, lng: number) => {
+  const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
     setPosition({ lat, lng });
+    
+    if (markAsMoved) {
+      setHasMovedMarker(true);
+    }
 
     // Update marker position
     if (marker) {
@@ -38,15 +43,19 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       if (response.results && response.results[0]) {
         const addr = response.results[0].formatted_address;
         setAddress(addr);
-        onLocationSelect(lat, lng, addr);
       } else {
         setAddress('');
-        onLocationSelect(lat, lng);
       }
     } catch (error) {
       console.error('Geocoding error:', error);
       setAddress('');
-      onLocationSelect(lat, lng);
+    }
+  };
+
+  const confirmPosition = () => {
+    if (position) {
+      onLocationSelect(position.lat, position.lng, address);
+      setHasMovedMarker(false);
     }
   };
 
@@ -56,11 +65,12 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          handlePositionChange(latitude, longitude);
+          handlePositionChange(latitude, longitude, false); // Don't mark as moved when using GPS
           if (map) {
             map.setCenter({ lat: latitude, lng: longitude });
             map.setZoom(15);
           }
+          onLocationSelect(latitude, longitude, address); // Auto-confirm GPS location
           setIsGettingLocation(false);
         },
         (error) => {
@@ -217,6 +227,19 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
               </>
             )}
           </Button>
+          
+          {hasMovedMarker && (
+            <Button
+              type="button"
+              onClick={confirmPosition}
+              className="flex-1 bg-forest hover:bg-hunter text-white"
+            >
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Bekräfta Position
+            </Button>
+          )}
         </div>
 
         <div className="relative">
