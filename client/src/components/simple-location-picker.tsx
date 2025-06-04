@@ -103,10 +103,18 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
   };
 
   const searchLocation = async () => {
-    if (!searchQuery.trim() || !map) return;
+    if (!searchQuery.trim() || !map) {
+      console.warn('Cannot search: missing query or map not initialized');
+      return;
+    }
     
     setIsSearching(true);
     try {
+      // Check if Google Maps API is available
+      if (typeof google === 'undefined' || !google.maps || !google.maps.Geocoder) {
+        throw new Error('Google Maps API not loaded');
+      }
+
       const geocoder = new google.maps.Geocoder();
       const response = await geocoder.geocode({ 
         address: searchQuery,
@@ -114,11 +122,15 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         componentRestrictions: { country: 'SE' }
       });
       
-      if (response.results && response.results[0]) {
+      console.log('Geocoding response:', response);
+      
+      if (response.results && response.results.length > 0) {
         const result = response.results[0];
         const location = result.geometry.location;
         const lat = location.lat();
         const lng = location.lng();
+        
+        console.log('Found location:', { lat, lng, address: result.formatted_address });
         
         // Update map and marker
         map.setCenter({ lat, lng });
@@ -128,9 +140,11 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         setSearchQuery(''); // Clear search after successful search
       } else {
         console.warn('No results found for:', searchQuery);
+        alert(`Inga resultat hittades för "${searchQuery}". Försök med en mer specifik adress.`);
       }
     } catch (error) {
       console.error('Search error:', error);
+      alert(`Fel vid sökning: ${error instanceof Error ? error.message : 'Okänt fel'}`);
     } finally {
       setIsSearching(false);
     }
@@ -146,20 +160,36 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
 
     const initMap = async () => {
       try {
-        // Load Google Maps JavaScript API
-        const script = document.createElement('script');
-        script.src = `https://maps.googleapis.com/maps/api/js?key=${mapsConfig.apiKey}&libraries=places`;
-        script.async = true;
-        
-        await new Promise<void>((resolve, reject) => {
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error('Failed to load Google Maps'));
-          if (!document.querySelector(`script[src*="maps.googleapis.com"]`)) {
-            document.head.appendChild(script);
+        // Check if Google Maps is already loaded
+        if (typeof google !== 'undefined' && google.maps) {
+          // Already loaded, proceed
+        } else {
+          // Load Google Maps JavaScript API only if not already present
+          const existingScript = document.querySelector(`script[src*="maps.googleapis.com"]`);
+          if (!existingScript) {
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${mapsConfig.apiKey}&libraries=places,geometry`;
+            script.async = true;
+            
+            await new Promise<void>((resolve, reject) => {
+              script.onload = () => resolve();
+              script.onerror = () => reject(new Error('Failed to load Google Maps'));
+              document.head.appendChild(script);
+            });
           } else {
-            resolve();
+            // Script exists, wait for it to load
+            await new Promise<void>((resolve) => {
+              const checkGoogleMaps = () => {
+                if (typeof google !== 'undefined' && google.maps) {
+                  resolve();
+                } else {
+                  setTimeout(checkGoogleMaps, 100);
+                }
+              };
+              checkGoogleMaps();
+            });
           }
-        });
+        }
 
         // Default to Stockholm if no initial position
         const defaultPos = initialPosition || { lat: 59.3293, lng: 18.0686 };
