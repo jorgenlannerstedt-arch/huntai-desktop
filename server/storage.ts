@@ -29,7 +29,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
-  updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username'>>): Promise<User>;
+  updateUserProfile(id: string, updates: Partial<Pick<User, 'profileImageUrl' | 'username' | 'country'>>): Promise<User>;
   checkUsernameAvailability(username: string): Promise<boolean>;
   
   // Hunt operations

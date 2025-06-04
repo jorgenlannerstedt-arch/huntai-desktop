@@ -12,11 +12,19 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MessageCircle, Users } from "lucide-react";
 import type { User, Notification } from "@shared/schema";
+import { COUNTRIES } from "@shared/schema";
 
 export default function Friends() {
   const { toast } = useToast();
   const { user, isAuthenticated, isLoading } = useAuth();
   const [openChat, setOpenChat] = useState<{ friendId: string; friendName: string; friendImage?: string } | null>(null);
+
+  // Helper function to get country flag
+  const getCountryFlag = (countryCode: string | null | undefined) => {
+    if (!countryCode) return null;
+    const country = COUNTRIES.find(c => c.code === countryCode);
+    return country ? country.flag : null;
+  };
 
   // Redirect to home if not authenticated
   useEffect(() => {

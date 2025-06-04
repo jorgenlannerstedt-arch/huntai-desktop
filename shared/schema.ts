@@ -36,6 +36,7 @@ export const users = pgTable("users", {
   lastName: varchar("last_name"),
   username: varchar("username").unique(), // Unique username for hunters
   profileImageUrl: varchar("profile_image_url"),
+  country: varchar("country"), // Country code (e.g., 'SE', 'NO', 'FI')
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -343,4 +344,46 @@ export const DOG_ROLES = [
 export const AMMUNITION_TYPES = [
   "kula",
   "hagel"
+] as const;
+
+export const COUNTRIES = [
+  { code: "SE", name: "Sverige", flag: "🇸🇪" },
+  { code: "NO", name: "Norge", flag: "🇳🇴" },
+  { code: "FI", name: "Finland", flag: "🇫🇮" },
+  { code: "DK", name: "Danmark", flag: "🇩🇰" },
+  { code: "IS", name: "Island", flag: "🇮🇸" },
+  { code: "DE", name: "Tyskland", flag: "🇩🇪" },
+  { code: "PL", name: "Polen", flag: "🇵🇱" },
+  { code: "LT", name: "Litauen", flag: "🇱🇹" },
+  { code: "LV", name: "Lettland", flag: "🇱🇻" },
+  { code: "EE", name: "Estland", flag: "🇪🇪" },
+  { code: "GB", name: "Storbritannien", flag: "🇬🇧" },
+  { code: "FR", name: "Frankrike", flag: "🇫🇷" },
+  { code: "AT", name: "Österrike", flag: "🇦🇹" },
+  { code: "CH", name: "Schweiz", flag: "🇨🇭" },
+  { code: "CZ", name: "Tjeckien", flag: "🇨🇿" },
+  { code: "HU", name: "Ungern", flag: "🇭🇺" },
+  { code: "SK", name: "Slovakien", flag: "🇸🇰" },
+  { code: "SI", name: "Slovenien", flag: "🇸🇮" },
+  { code: "HR", name: "Kroatien", flag: "🇭🇷" },
+  { code: "RO", name: "Rumänien", flag: "🇷🇴" },
+  { code: "BG", name: "Bulgarien", flag: "🇧🇬" },
+  { code: "RS", name: "Serbien", flag: "🇷🇸" },
+  { code: "BA", name: "Bosnien och Hercegovina", flag: "🇧🇦" },
+  { code: "ME", name: "Montenegro", flag: "🇲🇪" },
+  { code: "MK", name: "Nordmakedonien", flag: "🇲🇰" },
+  { code: "AL", name: "Albanien", flag: "🇦🇱" },
+  { code: "GR", name: "Grekland", flag: "🇬🇷" },
+  { code: "IT", name: "Italien", flag: "🇮🇹" },
+  { code: "ES", name: "Spanien", flag: "🇪🇸" },
+  { code: "PT", name: "Portugal", flag: "🇵🇹" },
+  { code: "NL", name: "Nederländerna", flag: "🇳🇱" },
+  { code: "BE", name: "Belgien", flag: "🇧🇪" },
+  { code: "LU", name: "Luxemburg", flag: "🇱🇺" },
+  { code: "IE", name: "Irland", flag: "🇮🇪" },
+  { code: "RU", name: "Ryssland", flag: "🇷🇺" },
+  { code: "US", name: "USA", flag: "🇺🇸" },
+  { code: "CA", name: "Kanada", flag: "🇨🇦" },
+  { code: "AU", name: "Australien", flag: "🇦🇺" },
+  { code: "NZ", name: "Nya Zeeland", flag: "🇳🇿" }
 ] as const;
