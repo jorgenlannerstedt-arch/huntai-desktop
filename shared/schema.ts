@@ -9,6 +9,7 @@ import {
   integer,
   real,
   date,
+  boolean,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -33,6 +34,7 @@ export const users = pgTable("users", {
   email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
+  username: varchar("username").unique(), // Unique username for hunters
   profileImageUrl: varchar("profile_image_url"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
@@ -98,12 +100,25 @@ export const appSettings = pgTable("app_settings", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Chat messages table for friend communication
+export const chatMessages = pgTable("chat_messages", {
+  id: serial("id").primaryKey(),
+  fromUserId: varchar("from_user_id").notNull().references(() => users.id),
+  toUserId: varchar("to_user_id").notNull().references(() => users.id),
+  message: text("message").notNull(),
+  huntId: integer("hunt_id").references(() => hunts.id), // Optional reference to a hunt
+  isRead: boolean("is_read").$default(() => false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   hunts: many(hunts),
   sentFriendRequests: many(friendships, { relationName: "requester" }),
   receivedFriendRequests: many(friendships, { relationName: "addressee" }),
   notifications: many(notifications),
+  sentMessages: many(chatMessages, { relationName: "sender" }),
+  receivedMessages: many(chatMessages, { relationName: "receiver" }),
 }));
 
 export const huntsRelations = relations(hunts, ({ one }) => ({
