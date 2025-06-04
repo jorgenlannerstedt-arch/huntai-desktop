@@ -132,9 +132,15 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
           
           // Set initial position if we don't have one
           if (!position) {
-            const pos = typeof initialPos === 'object' && 'lat' in initialPos 
-              ? { lat: initialPos.lat, lng: initialPos.lng }
-              : { lat: 59.3293, lng: 18.0686 };
+            let pos: { lat: number; lng: number };
+            if (typeof initialPos === 'object' && 'lat' in initialPos) {
+              pos = { 
+                lat: typeof initialPos.lat === 'function' ? initialPos.lat() : initialPos.lat, 
+                lng: typeof initialPos.lng === 'function' ? initialPos.lng() : initialPos.lng 
+              };
+            } else {
+              pos = { lat: 59.3293, lng: 18.0686 };
+            }
             setPosition(pos);
             handlePositionChange(pos.lat, pos.lng);
           }
@@ -325,7 +331,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
           <div className="text-sm space-y-1">
             <p className="font-medium text-charcoal">Vald Position:</p>
             <p className="text-gray-600">
-              Latitud: {position.lat.toFixed(6)}, Longitud: {position.lng.toFixed(6)}
+              Latitud: {typeof position.lat === 'number' ? position.lat.toFixed(6) : position.lat}, Longitud: {typeof position.lng === 'number' ? position.lng.toFixed(6) : position.lng}
             </p>
             {address && (
               <p className="text-gray-600">
