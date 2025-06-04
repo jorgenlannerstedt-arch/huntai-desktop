@@ -200,10 +200,10 @@ export default function Settings() {
                 </SelectContent>
               </Select>
               
-              {selectedCountry && selectedCountry !== (user as any)?.country && (
+              {selectedCountry && (
                 <Button 
                   onClick={() => updateProfileMutation.mutate({ country: selectedCountry })} 
-                  disabled={updateProfileMutation.isPending}
+                  disabled={updateProfileMutation.isPending || selectedCountry === (user as any)?.country}
                   className="mt-3 bg-rust hover:bg-rust/90 w-full"
                   size="sm"
                 >
