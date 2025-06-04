@@ -163,6 +163,7 @@ export class DatabaseStorage implements IStorage {
     count: number;
     lastHuntDate: string | null;
     bestDistance: number | null;
+    lastAmmunitionType: string | null;
   }>> {
     const result = await db
       .select({
@@ -170,6 +171,14 @@ export class DatabaseStorage implements IStorage {
         count: count(hunts.id),
         lastHuntDate: sql<string>`MAX(${hunts.huntDate})`,
         bestDistance: sql<number>`MAX(${hunts.shootingDistance})`,
+        lastAmmunitionType: sql<string>`(
+          SELECT ammunition_type 
+          FROM hunts h2 
+          WHERE h2.user_id = ${hunts.userId} 
+          AND h2.species = ${hunts.species} 
+          ORDER BY h2.hunt_date DESC 
+          LIMIT 1
+        )`,
       })
       .from(hunts)
       .where(eq(hunts.userId, userId))

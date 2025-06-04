@@ -384,6 +384,37 @@ export default function HuntForm() {
               )}
             />
             
+            {/* Ammunition Type */}
+            <FormField
+              control={form.control}
+              name="ammunitionType"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-charcoal font-medium">Ammunitionstyp</FormLabel>
+                  <FormControl>
+                    <RadioGroup
+                      value={field.value || ""}
+                      onValueChange={field.onChange}
+                      className="flex flex-row space-x-6"
+                    >
+                      {AMMUNITION_TYPES.map((type) => (
+                        <div key={type} className="flex items-center space-x-2">
+                          <RadioGroupItem value={type} id={type} />
+                          <label 
+                            htmlFor={type}
+                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 capitalize cursor-pointer"
+                          >
+                            {type.charAt(0).toUpperCase() + type.slice(1)}
+                          </label>
+                        </div>
+                      ))}
+                    </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
             {/* Dog Information Section */}
             <div className="space-y-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
               <h3 className="text-lg font-semibold text-charcoal flex items-center">

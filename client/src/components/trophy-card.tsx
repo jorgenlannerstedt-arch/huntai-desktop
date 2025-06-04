@@ -3,6 +3,7 @@ interface TrophyCardProps {
   count: number;
   lastHuntDate: string | null;
   bestDistance: number | null;
+  lastAmmunitionType: string | null;
 }
 
 const getSpeciesImage = (species: string): string => {
@@ -34,7 +35,7 @@ const getSpeciesDisplayName = (species: string): string => {
   return species.charAt(0).toUpperCase() + species.slice(1);
 };
 
-export default function TrophyCard({ species, count, lastHuntDate, bestDistance }: TrophyCardProps) {
+export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType }: TrophyCardProps) {
   const handleClick = () => {
     window.location.href = `/hunts/species/${species}`;
   };
@@ -79,6 +80,14 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance 
             </svg>
             Avstånd: {bestDistance ? `${bestDistance} m` : 'Ej angivet'}
           </p>
+          {lastAmmunitionType && (
+            <p>
+              <svg className="inline w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              Ammunition: {lastAmmunitionType.charAt(0).toUpperCase() + lastAmmunitionType.slice(1)}
+            </p>
+          )}
         </div>
       </div>
     </div>
