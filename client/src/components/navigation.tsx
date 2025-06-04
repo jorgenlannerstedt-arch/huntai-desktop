@@ -23,7 +23,7 @@ export default function Navigation() {
           <div className="flex items-center">
             <a href="/" className="flex items-center hover:opacity-80 transition-opacity">
               <Logo size="small" className="mr-3" />
-              <span className="text-white font-bold text-xl">AfterHunt</span>
+              <span className="text-white font-bold text-xl">Huntbook</span>
             </a>
           </div>
           
