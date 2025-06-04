@@ -156,6 +156,23 @@ export const notificationsRelations = relations(notifications, ({ one }) => ({
   }),
 }));
 
+export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
+  fromUser: one(users, {
+    fields: [chatMessages.fromUserId],
+    references: [users.id],
+    relationName: "sender",
+  }),
+  toUser: one(users, {
+    fields: [chatMessages.toUserId],
+    references: [users.id],
+    relationName: "receiver",
+  }),
+  hunt: one(hunts, {
+    fields: [chatMessages.huntId],
+    references: [hunts.id],
+  }),
+}));
+
 // Zod schemas
 export const insertHuntSchema = createInsertSchema(hunts).omit({
   id: true,
@@ -174,6 +191,12 @@ export const insertNotificationSchema = createInsertSchema(notifications).omit({
   createdAt: true,
 });
 
+export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
+  id: true,
+  createdAt: true,
+  isRead: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -183,6 +206,8 @@ export type InsertFriendship = z.infer<typeof insertFriendshipSchema>;
 export type Friendship = typeof friendships.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Notification = typeof notifications.$inferSelect;
+export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
+export type ChatMessage = typeof chatMessages.$inferSelect;
 export type AppSetting = typeof appSettings.$inferSelect;
 export type InsertAppSetting = typeof appSettings.$inferInsert;
 
