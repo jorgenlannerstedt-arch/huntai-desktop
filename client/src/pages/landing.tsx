@@ -13,7 +13,7 @@ export default function Landing() {
           
           <h1 className="text-3xl font-bold text-charcoal mb-2">Huntbook</h1>
           <p className="text-gray-600 mb-8">
-            Spåra dina jaktprestationer och håll kontakt med andra jägare
+            Spara dina jaktprestationer och håll kontakt med andra jägare
           </p>
           
           <div className="space-y-4">
