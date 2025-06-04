@@ -21,6 +21,13 @@ export default function Settings() {
   const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null);
   const [selectedCountry, setSelectedCountry] = useState((user as any)?.country || "");
 
+  // Update selectedCountry when user data changes
+  useEffect(() => {
+    if (user && (user as any).country) {
+      setSelectedCountry((user as any).country);
+    }
+  }, [user]);
+
   // Check username availability with debouncing
   const checkUsernameAvailability = async (usernameToCheck: string) => {
     if (!usernameToCheck || usernameToCheck === (user as any)?.username) {
@@ -182,7 +189,7 @@ export default function Settings() {
                   <SelectValue placeholder="Välj land" />
                 </SelectTrigger>
                 <SelectContent>
-                  {COUNTRIES.sort((a, b) => a.name.localeCompare(b.name, 'sv')).map((country) => (
+                  {COUNTRIES.slice().sort((a, b) => a.name.localeCompare(b.name, 'sv')).map((country) => (
                     <SelectItem key={country.code} value={country.code}>
                       <span className="flex items-center">
                         <span className="mr-2">{country.flag}</span>
