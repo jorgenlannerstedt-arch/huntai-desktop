@@ -54,6 +54,11 @@ export const hunts = pgTable("hunts", {
   weapon: text("weapon"),
   notes: text("notes"),
   huntImageUrl: varchar("hunt_image_url"), // URL to uploaded hunt image
+  // Dog information
+  dogName: varchar("dog_name"), // Name of the hunting dog
+  dogBreed: varchar("dog_breed"), // Breed of the dog
+  dogAge: integer("dog_age"), // Age of the dog in years
+  dogRole: varchar("dog_role"), // Role: "spårhund", "retriever", "drivande", "ståndare"
   weatherTemp: real("weather_temp"), // Temperature in Celsius
   weatherDescription: varchar("weather_description"), // Weather description
   weatherWindSpeed: real("weather_wind_speed"), // Wind speed in m/s
@@ -279,4 +284,15 @@ export const HIT_LOCATIONS = [
   "axel",
   "nacke",
   "huvud",
+] as const;
+
+export const DOG_ROLES = [
+  "spårhund",
+  "retriever",
+  "drivande",
+  "ståndare",
+  "blodhund",
+  "markörande",
+  "apporterande",
+  "övrigt"
 ] as const;
