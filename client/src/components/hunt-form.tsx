@@ -183,7 +183,8 @@ export default function HuntForm() {
       <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            {/* Species, Age and Weight row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {/* Species Selection */}
               <FormField
                 control={form.control}
@@ -210,6 +211,52 @@ export default function HuntForm() {
                 )}
               />
               
+              {/* Animal Age */}
+              <FormField
+                control={form.control}
+                name="animalAge"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        placeholder="t.ex. 3" 
+                        className="focus:ring-forest"
+                        {...field}
+                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              {/* Animal Weight */}
+              <FormField
+                control={form.control}
+                name="animalWeight"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        step="0.1"
+                        placeholder="t.ex. 75.5" 
+                        className="focus:ring-forest"
+                        {...field}
+                        onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* Date and Time row */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {/* Date */}
               <FormField
                 control={form.control}
