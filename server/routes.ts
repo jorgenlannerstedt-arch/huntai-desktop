@@ -4,8 +4,12 @@ import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } from "@shared/schema";
 import { z } from "zod";
+import multer from "multer";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Configure multer for file uploads
+  const upload = multer({ storage: multer.memoryStorage() });
+
   // Auth middleware
   await setupAuth(app);
 
@@ -94,6 +98,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching hunt:", error);
       res.status(500).json({ message: "Failed to fetch hunt" });
+    }
+  });
+
+  app.put("/api/hunts/:id", isAuthenticated, upload.single('huntImage'), async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Check if hunt exists and user owns it
+      const existingHunt = await storage.getHunt(huntId);
+      if (!existingHunt) {
+        return res.status(404).json({ message: "Hunt not found" });
+      }
+      
+      if (existingHunt.userId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      // Prepare update data
+      const updateData: any = {};
+      
+      // Handle text fields
+      if (req.body.species) updateData.species = req.body.species;
+      if (req.body.huntDate) updateData.huntDate = req.body.huntDate;
+      if (req.body.huntTime) updateData.huntTime = req.body.huntTime;
+      if (req.body.location) updateData.location = req.body.location;
+      if (req.body.latitude) updateData.latitude = parseFloat(req.body.latitude);
+      if (req.body.longitude) updateData.longitude = parseFloat(req.body.longitude);
+      if (req.body.shootingDistance) updateData.shootingDistance = parseInt(req.body.shootingDistance);
+      if (req.body.shotsFired) updateData.shotsFired = parseInt(req.body.shotsFired);
+      if (req.body.hitLocation) updateData.hitLocation = req.body.hitLocation;
+      if (req.body.weapon) updateData.weapon = req.body.weapon;
+      if (req.body.notes) updateData.notes = req.body.notes;
+
+      // Handle image upload
+      if (req.file) {
+        const imageBuffer = req.file.buffer;
+        const base64Image = imageBuffer.toString('base64');
+        const mimeType = req.file.mimetype;
+        updateData.huntImageUrl = `data:${mimeType};base64,${base64Image}`;
+      }
+
+      const updatedHunt = await storage.updateHunt(huntId, updateData);
+      res.json(updatedHunt);
+    } catch (error) {
+      console.error("Error updating hunt:", error);
+      res.status(500).json({ message: "Failed to update hunt" });
     }
   });
 

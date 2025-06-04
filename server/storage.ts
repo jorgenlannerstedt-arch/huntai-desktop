@@ -114,6 +114,15 @@ export class DatabaseStorage implements IStorage {
     return hunt;
   }
 
+  async updateHunt(id: number, updates: Partial<Hunt>): Promise<Hunt> {
+    const [hunt] = await db
+      .update(hunts)
+      .set(updates)
+      .where(eq(hunts.id, id))
+      .returning();
+    return hunt;
+  }
+
   async getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]> {
     return await db
       .select()

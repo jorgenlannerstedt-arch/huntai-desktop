@@ -1,18 +1,26 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import Navigation from "@/components/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
+import { SPECIES_OPTIONS, HIT_LOCATIONS } from "@shared/schema";
 
 export default function HuntDetail() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
   const { id } = useParams<{ id: string }>();
+  const queryClient = useQueryClient();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editData, setEditData] = useState<Partial<Hunt> & { huntImage?: File }>({});
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -38,6 +46,75 @@ export default function HuntDetail() {
     queryKey: ['/api/maps-config'],
     enabled: isAuthenticated,
   });
+
+  const updateHuntMutation = useMutation({
+    mutationFn: async (data: Partial<Hunt> & { huntImage?: File }) => {
+      const formData = new FormData();
+      
+      // Add all hunt data to form
+      Object.entries(data).forEach(([key, value]) => {
+        if (value !== null && value !== undefined && key !== 'huntImage') {
+          formData.append(key, value.toString());
+        }
+      });
+
+      // Handle image upload if present
+      if (data.huntImage instanceof File) {
+        formData.append('huntImage', data.huntImage);
+      }
+
+      const response = await fetch(`/api/hunts/${id}`, {
+        method: 'PUT',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update hunt');
+      }
+
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Uppdaterat",
+        description: "Jaktinformationen har sparats.",
+      });
+      queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}`] });
+      queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/trophy-summary'] });
+      setIsEditing(false);
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte spara ändringarna. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleEdit = () => {
+    if (hunt) {
+      setEditData({ ...hunt });
+      setIsEditing(true);
+    }
+  };
+
+  const handleSave = () => {
+    updateHuntMutation.mutate(editData);
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    setEditData({});
+  };
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setEditData({ ...editData, huntImage: file });
+    }
+  };
 
   if (isLoading || !isAuthenticated) {
     return null;
@@ -98,7 +175,40 @@ export default function HuntDetail() {
             {/* Hunt Information */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Jaktinformation</h3>
+                <div className="flex justify-between items-center mb-4">
+                  <h3 className="font-bold text-xl text-charcoal">Jaktinformation</h3>
+                  {!isEditing ? (
+                    <Button 
+                      onClick={handleEdit}
+                      variant="outline"
+                      size="sm"
+                      className="text-forest border-forest hover:bg-forest hover:text-white"
+                    >
+                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                      Redigera
+                    </Button>
+                  ) : (
+                    <div className="space-x-2">
+                      <Button 
+                        onClick={handleSave}
+                        disabled={updateHuntMutation.isPending}
+                        size="sm"
+                        className="bg-forest hover:bg-hunter text-white"
+                      >
+                        {updateHuntMutation.isPending ? "Sparar..." : "Spara"}
+                      </Button>
+                      <Button 
+                        onClick={handleCancel}
+                        variant="outline"
+                        size="sm"
+                      >
+                        Avbryt
+                      </Button>
+                    </div>
+                  )}
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <p className="text-sm text-gray-500 font-medium">Datum</p>
