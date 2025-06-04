@@ -14,7 +14,8 @@ import type { User, Notification } from "@shared/schema";
 
 export default function Friends() {
   const { toast } = useToast();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const [openChat, setOpenChat] = useState<{ friendId: string; friendName: string; friendImage?: string } | null>(null);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -113,12 +114,26 @@ export default function Friends() {
                             <p className="text-sm text-gray-500">Aktiv jägare</p>
                           </div>
                         </div>
-                        <Button variant="ghost" size="sm" className="text-hunter hover:text-forest">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                          </svg>
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="text-hunter hover:text-forest"
+                            onClick={() => setOpenChat({
+                              friendId: friend.id,
+                              friendName: (friend as any).username || `${friend.firstName} ${friend.lastName}` || friend.email || "Okänd användare",
+                              friendImage: friend.profileImageUrl || undefined
+                            })}
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" className="text-hunter hover:text-forest">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                          </Button>
+                        </div>
                       </div>
                     ))}
                     {(!friends || friends.length === 0) && (
@@ -175,6 +190,18 @@ export default function Friends() {
           </div>
         </div>
       </main>
+      
+      {/* Chat Window */}
+      {openChat && (
+        <div className="fixed bottom-4 right-4 z-50">
+          <ChatWindow
+            friendId={openChat.friendId}
+            friendName={openChat.friendName}
+            friendImage={openChat.friendImage}
+            onClose={() => setOpenChat(null)}
+          />
+        </div>
+      )}
     </div>
   );
 }

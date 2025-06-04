@@ -88,9 +88,10 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   // Mark messages as read
   const markAsReadMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest(`/api/chat/mark-read/${friendId}`, {
+      const response = await fetch(`/api/chat/mark-read/${friendId}`, {
         method: "PATCH",
       });
+      return await response.json();
     },
   });
 
@@ -101,7 +102,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
 
   // Mark messages as read when opening chat
   useEffect(() => {
-    if (conversation && conversation.length > 0) {
+    if (conversation && Array.isArray(conversation) && conversation.length > 0) {
       markAsReadMutation.mutate();
     }
   }, [conversation]);
@@ -148,7 +149,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
             <div className="flex items-center justify-center h-full">
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rust"></div>
             </div>
-          ) : conversation && conversation.length > 0 ? (
+          ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
             conversation.map((msg: ChatMessage) => {
               const isFromMe = msg.fromUserId === (user as any)?.id;
               return (
