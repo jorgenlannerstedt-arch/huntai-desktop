@@ -3,8 +3,8 @@ import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: '10mb' })); // Increase JSON payload limit for image uploads
+app.use(express.urlencoded({ extended: false, limit: '10mb' })); // Increase URL-encoded payload limit
 
 app.use((req, res, next) => {
   const start = Date.now();
