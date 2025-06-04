@@ -203,7 +203,7 @@ export default function Settings() {
               <Button 
                 onClick={() => updateProfileMutation.mutate({ country: selectedCountry })} 
                 disabled={updateProfileMutation.isPending || !selectedCountry || selectedCountry === (user as any)?.country}
-                className="mt-3 bg-rust hover:bg-rust/90 w-full"
+                className="mt-3 bg-rust hover:bg-rust/90 w-full text-white disabled:bg-gray-300 disabled:text-gray-500"
                 size="sm"
               >
                 {updateProfileMutation.isPending ? "Sparar..." : "Spara land"}
