@@ -7,32 +7,30 @@ interface TrophyCardProps {
 
 const getSpeciesImage = (species: string): string => {
   const imageMap: Record<string, string> = {
-    elk: "https://pixabay.com/get/g56b94a77dd958d04e14c423bce9ec7e26d6e0f27d2cd48ed425ce15640c24f4d30eaeb0f4a17efdba1a604c98758d25c3f30546f6f9bb04eca004fbeaeb7a386_1280.jpg",
-    deer: "https://images.unsplash.com/photo-1544550285-f813152fb2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
-    turkey: "https://pixabay.com/get/g3435f4e66f76863bb613ad14ba16ca20098dead7badca847245884068077c4ef3df0b0e74522a0c7f690272626fd7039fdb03645cffbe6791f14a979d86f48db_1280.jpg",
-    moose: "https://pixabay.com/get/gfd58b7b8adf5219fb4b5ce7b103efd0543d16955fd2ae588ce7972513dc5abb12610ffcb591b3c8f63d42c8fb0c715a7ef8afeab016d4664ee8795d0486d3768_1280.jpg",
-    bear: "https://pixabay.com/get/ge21790604c892ad0a544bdcc4b71f05d1174f57ef5848d2e0b93002049ea4d7aeb1d49aa5f1843ee9f1271faa0df783bec81f61224a2d953515c399b12db631f_1280.jpg",
-    boar: "https://pixabay.com/get/g004dbf20a24b746385f57cae85055c83fc567bda7d962fd896c504e7b46229643463a68c8e42ce90b03b6c37650b420e141eb8f404c0c08e40c201460fc056be_1280.jpg",
-    antelope: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
-    rabbit: "https://pixabay.com/get/g5afaa5ff616249759361cab6ea427279f97fc1a73822886d18e3325000e1b2a1428560ca0b31ed73469f7458eead8f845f8f691746ff2cb65b0b999fa16ec316_1280.jpg",
+    älg: "https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    rådjur: "https://images.unsplash.com/photo-1544550285-f813152fb2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    kronhjort: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    dovhjort: "https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    vildsvin: "https://images.unsplash.com/photo-1605027990121-3b2c6c89f6b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    björn: "https://images.unsplash.com/photo-1516896274811-966dffd2b076?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    varg: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    lodjur: "https://images.unsplash.com/photo-1515491959654-b5b37ff60433?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    hare: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    kanin: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    räv: "https://images.unsplash.com/photo-1474511320723-9a56873867b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    fasantupp: "https://images.unsplash.com/photo-1587464013671-7c38ef5c9f7d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    gräsand: "https://images.unsplash.com/photo-1571068316344-75bc76f77890?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    grågås: "https://images.unsplash.com/photo-1605027990041-2d4c1cc6a03b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    morkulla: "https://images.unsplash.com/photo-1551717743-49959800b1f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
+    kråka: "https://images.unsplash.com/photo-1555169062-013468b47731?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200",
   };
   
-  return imageMap[species] || imageMap.deer;
+  return imageMap[species] || "https://images.unsplash.com/photo-1544550285-f813152fb2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200";
 };
 
 const getSpeciesDisplayName = (species: string): string => {
-  const nameMap: Record<string, string> = {
-    elk: "Elk",
-    deer: "White-tailed Deer",
-    turkey: "Wild Turkey",
-    moose: "Moose",
-    bear: "Black Bear",
-    boar: "Wild Boar",
-    antelope: "Pronghorn",
-    rabbit: "Cottontail Rabbit",
-  };
-  
-  return nameMap[species] || species.charAt(0).toUpperCase() + species.slice(1);
+  // Species names are already in Swedish, just capitalize first letter
+  return species.charAt(0).toUpperCase() + species.slice(1);
 };
 
 export default function TrophyCard({ species, count, lastHuntDate, bestDistance }: TrophyCardProps) {

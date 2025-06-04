@@ -73,18 +73,7 @@ export default function HuntForm() {
   };
 
   const getSpeciesDisplayName = (species: string): string => {
-    const nameMap: Record<string, string> = {
-      elk: "Elk",
-      deer: "White-tailed Deer",
-      turkey: "Wild Turkey",
-      moose: "Moose",
-      bear: "Black Bear",
-      boar: "Wild Boar",
-      antelope: "Pronghorn",
-      rabbit: "Cottontail Rabbit",
-    };
-    
-    return nameMap[species] || species.charAt(0).toUpperCase() + species.slice(1);
+    return species.charAt(0).toUpperCase() + species.slice(1);
   };
 
   const getHitLocationDisplayName = (location: string): string => {
