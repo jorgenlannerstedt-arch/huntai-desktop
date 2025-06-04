@@ -12,6 +12,7 @@ import HuntList from "@/pages/hunt-list";
 import HuntDetail from "@/pages/hunt-detail";
 import Friends from "@/pages/friends";
 import Settings from "@/pages/settings";
+import Admin from "@/pages/admin";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();

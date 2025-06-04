@@ -1,0 +1,79 @@
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import Navigation from "@/components/navigation";
+import AppLogoUpload from "@/components/app-logo-upload";
+
+export default function Admin() {
+  const { toast } = useToast();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  // Redirect to home if not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Obehörig",
+        description: "Du är utloggad. Loggar in igen...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-sage flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-forest border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Laddar...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
+
+  return (
+    <div className="min-h-screen bg-sage">
+      <Navigation />
+      
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-charcoal mb-2">Administration</h1>
+          <p className="text-gray-600">Hantera appinställningar och konfiguration</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Applogotyp</h2>
+            <AppLogoUpload />
+          </div>
+          
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
+            <div className="bg-white p-6 rounded-xl shadow-lg">
+              <p className="text-sm text-gray-600 mb-4">
+                Här kan du hantera globala inställningar för AfterHunt-appen.
+              </p>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span className="text-gray-500">Version:</span>
+                  <span className="font-medium">1.0.0</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-500">Miljö:</span>
+                  <span className="font-medium">Utveckling</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
