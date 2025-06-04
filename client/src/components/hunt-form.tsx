@@ -11,8 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import LocationPicker from "@/components/location-picker";
-import HuntHeatmap from "@/components/hunt-heatmap";
+import GoogleLocationPicker from "@/components/google-location-picker";
+import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
 import { z } from "zod";
 
 const formSchema = insertHuntSchema.extend({
@@ -154,9 +154,9 @@ export default function HuntForm() {
               />
             </div>
             
-            {/* Location Picker with Map */}
+            {/* Location Picker with Google Maps */}
             <div className="space-y-4">
-              <LocationPicker 
+              <GoogleLocationPicker 
                 onLocationSelect={handleLocationSelect}
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
               />
@@ -183,7 +183,7 @@ export default function HuntForm() {
 
             {/* Heatmap of previous hunts */}
             {showHeatmap && selectedLocation && (
-              <HuntHeatmap 
+              <GoogleHuntHeatmap 
                 centerLat={selectedLocation.lat}
                 centerLng={selectedLocation.lng}
                 radius={25}

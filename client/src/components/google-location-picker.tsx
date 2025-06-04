@@ -1,0 +1,235 @@
+import { useState, useEffect, useRef } from 'react';
+import { Loader } from '@googlemaps/js-api-loader';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+interface GoogleLocationPickerProps {
+  onLocationSelect: (lat: number, lng: number, address?: string) => void;
+  initialPosition?: { lat: number; lng: number };
+  className?: string;
+}
+
+export default function GoogleLocationPicker({ onLocationSelect, initialPosition, className }: GoogleLocationPickerProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [map, setMap] = useState<google.maps.Map | null>(null);
+  const [marker, setMarker] = useState<google.maps.Marker | null>(null);
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
+    initialPosition || null
+  );
+  const [isGettingLocation, setIsGettingLocation] = useState(false);
+  const [address, setAddress] = useState<string>('');
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Default center on Sweden
+  const defaultCenter = { lat: 62.0, lng: 15.0 };
+
+  useEffect(() => {
+    const initMap = async () => {
+      try {
+        const loader = new Loader({
+          apiKey: import.meta.env.VITE_GOOGLE_API_KEY || import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
+          version: 'weekly',
+          libraries: ['places', 'geometry']
+        });
+
+        await loader.load();
+        
+        if (mapRef.current) {
+          const mapInstance = new google.maps.Map(mapRef.current, {
+            center: position || defaultCenter,
+            zoom: position ? 13 : 5,
+            mapTypeId: google.maps.MapTypeId.TERRAIN,
+            styles: [
+              {
+                featureType: "poi.business",
+                stylers: [{ visibility: "off" }]
+              }
+            ]
+          });
+
+          setMap(mapInstance);
+          setIsLoaded(true);
+
+          // Add click listener
+          mapInstance.addListener('click', (event: google.maps.MapMouseEvent) => {
+            if (event.latLng) {
+              const lat = event.latLng.lat();
+              const lng = event.latLng.lng();
+              handlePositionChange(lat, lng);
+            }
+          });
+
+          // Add initial marker if position exists
+          if (position) {
+            const markerInstance = new google.maps.Marker({
+              position: position,
+              map: mapInstance,
+              draggable: true,
+              title: 'Jaktplats'
+            });
+
+            markerInstance.addListener('dragend', () => {
+              const newPos = markerInstance.getPosition();
+              if (newPos) {
+                handlePositionChange(newPos.lat(), newPos.lng());
+              }
+            });
+
+            setMarker(markerInstance);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading Google Maps:', error);
+      }
+    };
+
+    if (!isLoaded) {
+      initMap();
+    }
+  }, [position, isLoaded]);
+
+  const handlePositionChange = async (lat: number, lng: number) => {
+    setPosition({ lat, lng });
+
+    // Update or create marker
+    if (marker) {
+      marker.setPosition({ lat, lng });
+    } else if (map) {
+      const newMarker = new google.maps.Marker({
+        position: { lat, lng },
+        map: map,
+        draggable: true,
+        title: 'Jaktplats'
+      });
+
+      newMarker.addListener('dragend', () => {
+        const newPos = newMarker.getPosition();
+        if (newPos) {
+          handlePositionChange(newPos.lat(), newPos.lng());
+        }
+      });
+
+      setMarker(newMarker);
+    }
+
+    // Center map on new position
+    if (map) {
+      map.panTo({ lat, lng });
+    }
+
+    // Reverse geocoding to get address
+    try {
+      const geocoder = new google.maps.Geocoder();
+      const response = await geocoder.geocode({ location: { lat, lng } });
+      
+      if (response.results && response.results[0]) {
+        setAddress(response.results[0].formatted_address);
+      }
+    } catch (error) {
+      console.error('Error getting address:', error);
+      setAddress('');
+    }
+  };
+
+  const getCurrentLocation = () => {
+    setIsGettingLocation(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          handlePositionChange(latitude, longitude);
+          setIsGettingLocation(false);
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          setIsGettingLocation(false);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    } else {
+      setIsGettingLocation(false);
+    }
+  };
+
+  const handleConfirmLocation = () => {
+    if (position) {
+      onLocationSelect(position.lat, position.lng, address);
+    }
+  };
+
+  return (
+    <Card className={className}>
+      <CardHeader>
+        <CardTitle className="text-lg font-semibold text-charcoal">Välj Jaktplats</CardTitle>
+        <p className="text-sm text-gray-600">
+          Klicka på kartan för att välja position eller använd din nuvarande position
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={getCurrentLocation}
+            disabled={isGettingLocation}
+            className="flex-1"
+          >
+            {isGettingLocation ? (
+              <>
+                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
+                Hämtar position...
+              </>
+            ) : (
+              <>
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Använd Min Position
+              </>
+            )}
+          </Button>
+          
+          {position && (
+            <Button
+              type="button"
+              onClick={handleConfirmLocation}
+              className="flex-1 bg-forest hover:bg-hunter text-white"
+            >
+              Bekräfta Position
+            </Button>
+          )}
+        </div>
+
+        <div 
+          ref={mapRef}
+          className="w-full h-80 rounded-lg border"
+          style={{ minHeight: '320px' }}
+        />
+
+        {!isLoaded && (
+          <div className="absolute inset-0 flex items-center justify-center bg-gray-100 rounded-lg">
+            <div className="text-center">
+              <div className="w-8 h-8 border-4 border-forest border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+              <p className="text-gray-600">Laddar karta...</p>
+            </div>
+          </div>
+        )}
+
+        {position && (
+          <div className="text-sm space-y-1">
+            <p className="font-medium text-charcoal">Vald Position:</p>
+            <p className="text-gray-600">
+              Latitud: {position.lat.toFixed(6)}, Longitud: {position.lng.toFixed(6)}
+            </p>
+            {address && (
+              <p className="text-gray-600">
+                <span className="font-medium">Adress:</span> {address}
+              </p>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
