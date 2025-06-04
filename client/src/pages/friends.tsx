@@ -66,12 +66,6 @@ export default function Friends() {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-bold text-xl text-charcoal">Dina Vänner</h3>
-                  <Button className="bg-forest hover:bg-hunter text-white">
-                    <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                    </svg>
-                    Lägg till Vän
-                  </Button>
                 </div>
                 
                 {isFriendsLoading ? (
@@ -152,8 +146,12 @@ export default function Friends() {
             </Card>
           </div>
           
-          {/* Recent Activity */}
-          <div>
+          {/* Search and Activity */}
+          <div className="space-y-6">
+            {/* User Search */}
+            <UserSearch />
+
+            {/* Recent Activity */}
             <Card>
               <CardContent className="p-6">
                 <h3 className="font-bold text-xl text-charcoal mb-4">Senaste Aktivitet</h3>

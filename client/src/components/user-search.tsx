@@ -57,7 +57,11 @@ export default function UserSearch() {
         title: "Vänförfrågan skickad",
         description: "Din vänförfrågan har skickats framgångsrikt.",
       });
-      setSentRequests(prev => new Set([...prev, addresseeId]));
+      setSentRequests(prev => {
+        const newSet = new Set(prev);
+        newSet.add(addresseeId);
+        return newSet;
+      });
       queryClient.invalidateQueries({ queryKey: ["/api/friends"] });
       queryClient.invalidateQueries({ queryKey: ["/api/friend-requests"] });
     },
