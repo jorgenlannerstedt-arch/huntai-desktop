@@ -189,6 +189,7 @@ export class DatabaseStorage implements IStorage {
       count: Number(row.count),
       lastHuntDate: row.lastHuntDate,
       bestDistance: row.bestDistance,
+      lastAmmunitionType: row.lastAmmunitionType,
     }));
   }
 

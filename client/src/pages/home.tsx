@@ -11,6 +11,7 @@ interface TrophySummary {
   count: number;
   lastHuntDate: string | null;
   bestDistance: number | null;
+  lastAmmunitionType: string | null;
 }
 
 export default function Home() {
@@ -102,6 +103,7 @@ export default function Home() {
                 count={trophy.count}
                 lastHuntDate={trophy.lastHuntDate}
                 bestDistance={trophy.bestDistance}
+                lastAmmunitionType={trophy.lastAmmunitionType}
               />
             ))}
             {(!trophySummary || trophySummary.length === 0) && (
