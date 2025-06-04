@@ -233,7 +233,6 @@ export default function Settings() {
                 <li>• Vänskap och notifikationer</li>
                 <li>• Chattfunktionalitet</li>
                 <li>• Nordiska jaktbara arter</li>
-                <li>• Egen logotyp</li>
               </ul>
             </div>
           </div>
