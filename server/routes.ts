@@ -1,6 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { db } from "./db";
+import { users } from "@shared/schema";
+import { and, sql } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } from "@shared/schema";
 import { z } from "zod";
@@ -216,6 +219,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching trophy summary:", error);
       res.status(500).json({ message: "Failed to fetch trophy summary" });
+    }
+  });
+
+  // Search users by username
+  app.get('/api/users/search/:query', isAuthenticated, async (req: any, res) => {
+    try {
+      const { query } = req.params;
+      const currentUserId = req.user.claims.sub;
+      
+      if (!query || query.length < 2) {
+        return res.json([]);
+      }
+      
+      // Search for users by username (excluding current user)
+      const searchResults = await db
+        .select({
+          id: users.id,
+          username: users.username,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          profileImageUrl: users.profileImageUrl
+        })
+        .from(users)
+        .where(
+          and(
+            sql`${users.username} ILIKE ${`%${query}%`}`,
+            sql`${users.id} != ${currentUserId}`
+          )
+        )
+        .limit(10);
+      
+      res.json(searchResults);
+    } catch (error) {
+      console.error('Error searching users:', error);
+      res.status(500).json({ error: 'Failed to search users' });
     }
   });
 

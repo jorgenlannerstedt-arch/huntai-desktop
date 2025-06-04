@@ -50,13 +50,15 @@ export default function Settings() {
       }
       return await response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast({
         title: "Användarnamn uppdaterat",
         description: "Ditt användarnamn har uppdaterats framgångsrikt.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       setUsernameAvailable(null);
+      // Update local state to reflect the saved username
+      setUsername(data.username || "");
     },
     onError: (error: any) => {
       toast({
@@ -152,11 +154,17 @@ export default function Settings() {
                   <Button 
                     onClick={handleSaveUsername} 
                     disabled={updateUsernameMutation.isPending || !usernameAvailable}
-                    className="mt-3 bg-rust hover:bg-rust/90"
+                    className="mt-3 bg-rust hover:bg-rust/90 w-full"
                     size="sm"
                   >
                     {updateUsernameMutation.isPending ? "Sparar..." : "Spara användarnamn"}
                   </Button>
+                )}
+                
+                {!username && (
+                  <p className="text-sm text-gray-500 mt-2">
+                    Användarnamn används för att identifiera dig för andra jägare
+                  </p>
                 )}
                 
                 {(user as any)?.username && (
