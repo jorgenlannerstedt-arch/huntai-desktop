@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { useQuery } from '@tanstack/react-query';
+import { Search } from 'lucide-react';
 
 interface SimpleLocationPickerProps {
   onLocationSelect: (lat: number, lng: number, address?: string) => void;
@@ -17,6 +19,8 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
   const [address, setAddress] = useState<string>('');
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [hasMovedMarker, setHasMovedMarker] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [isSearching, setIsSearching] = useState(false);
 
   // Get Google Maps API key
   const { data: mapsConfig } = useQuery({
@@ -96,6 +100,45 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       const currentZoom = map.getZoom() || 15;
       map.setZoom(currentZoom - 1);
     }
+  };
+
+  const searchLocation = async () => {
+    if (!searchQuery.trim() || !map) return;
+    
+    setIsSearching(true);
+    try {
+      const geocoder = new google.maps.Geocoder();
+      const response = await geocoder.geocode({ 
+        address: searchQuery,
+        region: 'SE', // Prioritize Swedish results
+        componentRestrictions: { country: 'SE' }
+      });
+      
+      if (response.results && response.results[0]) {
+        const result = response.results[0];
+        const location = result.geometry.location;
+        const lat = location.lat();
+        const lng = location.lng();
+        
+        // Update map and marker
+        map.setCenter({ lat, lng });
+        map.setZoom(15);
+        handlePositionChange(lat, lng, true);
+        
+        setSearchQuery(''); // Clear search after successful search
+      } else {
+        console.warn('No results found for:', searchQuery);
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    searchLocation();
   };
 
   useEffect(() => {
@@ -198,12 +241,38 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
   return (
     <Card className={className}>
       <CardHeader>
-        <CardTitle className="text-lg font-semibold text-charcoal">Välj Jaktplats</CardTitle>
+        <CardTitle className="text-lg font-semibold text-charcoal">Välj skottplats</CardTitle>
         <p className="text-sm text-gray-600">
           Dra den röda markören till rätt position eller klicka på kartan för att flytta den
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Search Field */}
+        <form onSubmit={handleSearchSubmit} className="flex gap-2">
+          <div className="flex-1 relative">
+            <Input
+              type="text"
+              placeholder="Sök plats (t.ex. Stockholm, Göteborg, Malmö)"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pr-10 focus:ring-forest"
+            />
+            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          </div>
+          <Button
+            type="submit"
+            variant="outline"
+            disabled={isSearching || !searchQuery.trim()}
+            className="px-4"
+          >
+            {isSearching ? (
+              <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
+            ) : (
+              "Sök"
+            )}
+          </Button>
+        </form>
+
         <div className="flex gap-2">
           <Button
             type="button"
