@@ -227,7 +227,7 @@ export default function HuntDetail() {
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Art</p>
-                        <p className="text-charcoal capitalize">{hunt.species}</p>
+                        <p className="text-charcoal">{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</p>
                       </div>
                       <div className="sm:col-span-2">
                         <p className="text-sm text-gray-500 font-medium">Plats</p>
@@ -245,7 +245,12 @@ export default function HuntDetail() {
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Träffplats</p>
-                        <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
+                        <p className="text-charcoal">
+                          {hunt.hitLocation 
+                            ? hunt.hitLocation.charAt(0).toUpperCase() + hunt.hitLocation.slice(1)
+                            : 'Ej registrerat'
+                          }
+                        </p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Vapen</p>
