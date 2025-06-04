@@ -3,6 +3,7 @@ import {
   hunts,
   friendships,
   notifications,
+  appSettings,
   type User,
   type UpsertUser,
   type Hunt,
@@ -12,6 +13,8 @@ import {
   type InsertFriendship,
   type Notification,
   type InsertNotification,
+  type AppSetting,
+  type InsertAppSetting,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count } from "drizzle-orm";
@@ -46,6 +49,11 @@ export interface IStorage {
   createNotification(notification: InsertNotification): Promise<Notification>;
   getUserNotifications(userId: string): Promise<Array<Notification & { fromUser: User | null }>>;
   markNotificationRead(id: number): Promise<void>;
+  
+  // App settings operations
+  getAppSetting(key: string): Promise<AppSetting | undefined>;
+  setAppSetting(key: string, value: string): Promise<AppSetting>;
+  getAppSettings(): Promise<AppSetting[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -224,6 +232,34 @@ export class DatabaseStorage implements IStorage {
       .update(notifications)
       .set({ isRead: 1 })
       .where(eq(notifications.id, id));
+  }
+
+  // App settings operations
+  async getAppSetting(key: string): Promise<AppSetting | undefined> {
+    const [setting] = await db
+      .select()
+      .from(appSettings)
+      .where(eq(appSettings.key, key));
+    return setting;
+  }
+
+  async setAppSetting(key: string, value: string): Promise<AppSetting> {
+    const [setting] = await db
+      .insert(appSettings)
+      .values({ key, value })
+      .onConflictDoUpdate({
+        target: appSettings.key,
+        set: {
+          value,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return setting;
+  }
+
+  async getAppSettings(): Promise<AppSetting[]> {
+    return await db.select().from(appSettings);
   }
 }
 

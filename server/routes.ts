@@ -202,6 +202,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin routes for app settings
+  app.get("/api/admin/app-settings", isAuthenticated, async (req: any, res) => {
+    try {
+      const logoSetting = await storage.getAppSetting("app_logo");
+      res.json({ logoUrl: logoSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching app settings:", error);
+      res.status(500).json({ message: "Misslyckades att hämta appinställningar" });
+    }
+  });
+
+  app.post("/api/admin/app-logo", isAuthenticated, async (req: any, res) => {
+    try {
+      const { logoUrl } = req.body;
+      const setting = await storage.setAppSetting("app_logo", logoUrl || "");
+      res.json({ logoUrl: setting.value });
+    } catch (error) {
+      console.error("Error updating app logo:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera applogotyp" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
