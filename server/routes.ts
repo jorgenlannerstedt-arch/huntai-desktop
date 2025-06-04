@@ -486,6 +486,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Favicon endpoint using app logo
+  app.get('/favicon.ico', async (req, res) => {
+    try {
+      const logoSetting = await storage.getAppSetting("app_logo");
+      
+      if (logoSetting?.value) {
+        // Extract base64 data from data URL
+        const base64Data = logoSetting.value.split(',')[1];
+        const buffer = Buffer.from(base64Data, 'base64');
+        
+        res.setHeader('Content-Type', 'image/svg+xml');
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        res.send(buffer);
+      } else {
+        // Return 404 if no logo is set
+        res.status(404).send('No favicon available');
+      }
+    } catch (error) {
+      console.error("Error serving favicon:", error);
+      res.status(500).send('Error serving favicon');
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
