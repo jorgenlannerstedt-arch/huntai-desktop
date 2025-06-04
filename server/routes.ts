@@ -5,6 +5,7 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
+import { getWeatherData } from "./weather";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -44,7 +45,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const huntData = insertHuntSchema.parse(req.body);
-      const hunt = await storage.createHunt(userId, huntData);
+      
+      // Get weather data if location coordinates are available
+      let weatherData = null;
+      if (huntData.latitude && huntData.longitude && huntData.huntDate) {
+        weatherData = await getWeatherData(
+          huntData.latitude,
+          huntData.longitude,
+          huntData.huntDate
+        );
+      }
+      
+      // Add weather data to hunt if available
+      const huntWithWeather = {
+        ...huntData,
+        ...(weatherData && {
+          weatherTemp: weatherData.temp,
+          weatherDescription: weatherData.description,
+          weatherWindSpeed: weatherData.windSpeed,
+          weatherWindDirection: weatherData.windDirection,
+          weatherHumidity: weatherData.humidity,
+          weatherPressure: weatherData.pressure,
+        })
+      };
+      
+      const hunt = await storage.createHunt(userId, huntWithWeather);
       
       // Create notification for friends about new hunt
       const friends = await storage.getFriends(userId);

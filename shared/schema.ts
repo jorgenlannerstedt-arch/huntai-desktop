@@ -54,6 +54,12 @@ export const hunts = pgTable("hunts", {
   weapon: text("weapon"),
   notes: text("notes"),
   huntImageUrl: varchar("hunt_image_url"), // URL to uploaded hunt image
+  weatherTemp: real("weather_temp"), // Temperature in Celsius
+  weatherDescription: varchar("weather_description"), // Weather description
+  weatherWindSpeed: real("weather_wind_speed"), // Wind speed in m/s
+  weatherWindDirection: integer("weather_wind_direction"), // Wind direction in degrees
+  weatherHumidity: integer("weather_humidity"), // Humidity percentage
+  weatherPressure: real("weather_pressure"), // Atmospheric pressure in hPa
   createdAt: timestamp("created_at").defaultNow(),
 });
 
