@@ -29,6 +29,7 @@ function Router() {
           <Route path="/hunt/:id" component={HuntDetail} />
           <Route path="/friends" component={Friends} />
           <Route path="/settings" component={Settings} />
+          <Route path="/admin" component={Admin} />
         </>
       )}
       <Route component={NotFound} />
