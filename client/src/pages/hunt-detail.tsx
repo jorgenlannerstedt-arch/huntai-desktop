@@ -30,8 +30,13 @@ export default function HuntDetail() {
   }, [isAuthenticated, isLoading, toast]);
 
   const { data: hunt, isLoading: isHuntLoading } = useQuery<Hunt>({
-    queryKey: ["/api/hunts", id],
+    queryKey: [`/api/hunts/${id}`],
     enabled: isAuthenticated && !!id,
+  });
+
+  const { data: mapsConfig } = useQuery({
+    queryKey: ['/api/maps-config'],
+    enabled: isAuthenticated,
   });
 
   if (isLoading || !isAuthenticated) {
@@ -55,7 +60,14 @@ export default function HuntDetail() {
             Tillbaka till Jaktlista
           </Button>
           <h1 className="text-3xl font-bold text-charcoal mb-2">
-            Jaktdetaljer - {hunt ? new Date(hunt.huntDate).toLocaleDateString() : 'Laddar...'}
+            Jaktdetaljer - {hunt ? (() => {
+              const date = new Date(hunt.huntDate);
+              const months = [
+                'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+              ];
+              return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+            })() : 'Laddar...'}
           </h1>
         </div>
         
@@ -91,11 +103,14 @@ export default function HuntDetail() {
                   <div>
                     <p className="text-sm text-gray-500 font-medium">Datum</p>
                     <p className="text-charcoal">
-                      {new Date(hunt.huntDate).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                      })}
+                      {(() => {
+                        const date = new Date(hunt.huntDate);
+                        const months = [
+                          'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                          'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                        ];
+                        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                      })()}
                     </p>
                   </div>
                   <div>
@@ -131,24 +146,45 @@ export default function HuntDetail() {
                     <p className="text-charcoal">{hunt.notes}</p>
                   </div>
                 )}
+                
+                {/* Hunt Image */}
+                {hunt.huntImageUrl && (
+                  <div className="mt-6">
+                    <p className="text-sm text-gray-500 font-medium mb-2">Jaktbild</p>
+                    <img 
+                      src={hunt.huntImageUrl} 
+                      alt="Jaktbild" 
+                      className="w-full max-w-md rounded-lg shadow-md"
+                    />
+                  </div>
+                )}
               </CardContent>
             </Card>
             
             {/* Map Location */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Plats</h3>
-                {/* Placeholder for map - forest landscape representing hunting location */}
-                <img 
-                  src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
-                  alt="Hunt location map placeholder" 
-                  className="w-full h-64 object-cover rounded-lg"
-                />
+                <h3 className="font-bold text-xl text-charcoal mb-4">Skottplats</h3>
+                {hunt.latitude && hunt.longitude && mapsConfig?.apiKey ? (
+                  <div className="w-full h-64 rounded-lg overflow-hidden">
+                    <div 
+                      id="hunt-detail-map"
+                      className="w-full h-full"
+                      style={{
+                        background: `url('https://maps.googleapis.com/maps/api/staticmap?center=${hunt.latitude},${hunt.longitude}&zoom=15&size=600x400&markers=color:red%7C${hunt.latitude},${hunt.longitude}&maptype=terrain&key=${mapsConfig.apiKey}') center/cover`
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
+                    <p className="text-gray-500">Ingen platsdata tillgänglig</p>
+                  </div>
+                )}
                 <p className="text-sm text-gray-500 mt-2">
                   <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
                   </svg>
-                  Interaktiv kartintegration skulle implementeras här
+                  {hunt.location}
                 </p>
               </CardContent>
             </Card>
