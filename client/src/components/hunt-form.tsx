@@ -384,7 +384,7 @@ export default function HuntForm() {
                         type="number" 
                         placeholder="1" 
                         className="focus:ring-forest"
-                        {...field}
+                        value={field.value || ""}
                         onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : 1)}
                       />
                     </FormControl>
