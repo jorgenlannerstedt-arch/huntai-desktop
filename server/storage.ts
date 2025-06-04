@@ -169,7 +169,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getFriends(userId: string): Promise<User[]> {
-    const friendships = await db
+    const userFriendships = await db
       .select({
         user: users,
       })
@@ -183,7 +183,7 @@ export class DatabaseStorage implements IStorage {
       )
       .where(eq(friendships.status, "accepted"));
 
-    return friendships.map(f => f.user);
+    return userFriendships.map((f: any) => f.user);
   }
 
   async getFriendRequests(userId: string): Promise<Array<Friendship & { requester: User }>> {

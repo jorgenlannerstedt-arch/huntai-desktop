@@ -28,6 +28,12 @@ export default function Landing() {
               Börja bygga din trofévägg idag
             </p>
           </div>
+          
+          <div className="mt-6 pt-4 border-t border-gray-200">
+            <p className="text-xs text-gray-400 text-center">
+              Copyright AfterHunt 2025 – Alla rättigheter förbehålles
+            </p>
+          </div>
         </CardContent>
       </Card>
     </div>
