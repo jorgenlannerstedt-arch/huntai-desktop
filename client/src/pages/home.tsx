@@ -106,6 +106,8 @@ export default function Home() {
                 lastHuntDate={trophy.lastHuntDate}
                 bestDistance={trophy.bestDistance}
                 lastAmmunitionType={trophy.lastAmmunitionType}
+                lastAnimalAge={trophy.lastAnimalAge}
+                lastAnimalWeight={trophy.lastAnimalWeight}
               />
             ))}
             {(!trophySummary || trophySummary.length === 0) && (

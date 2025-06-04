@@ -37,7 +37,7 @@ const getSpeciesDisplayName = (species: string): string => {
   return species.charAt(0).toUpperCase() + species.slice(1);
 };
 
-export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType }: TrophyCardProps) {
+export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType, lastAnimalAge, lastAnimalWeight }: TrophyCardProps) {
   const handleClick = () => {
     window.location.href = `/hunts/species/${species}`;
   };
@@ -88,6 +88,16 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
               </svg>
               Ammunition: {lastAmmunitionType.charAt(0).toUpperCase() + lastAmmunitionType.slice(1)}
+            </p>
+          )}
+          {lastAnimalAge && (
+            <p>
+              🎂 Ålder: {lastAnimalAge} år
+            </p>
+          )}
+          {lastAnimalWeight && (
+            <p>
+              ⚖️ Vikt: {lastAnimalWeight} kg
             </p>
           )}
         </div>

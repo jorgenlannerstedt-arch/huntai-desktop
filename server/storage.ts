@@ -44,6 +44,9 @@ export interface IStorage {
     count: number;
     lastHuntDate: string | null;
     bestDistance: number | null;
+    lastAmmunitionType: string | null;
+    lastAnimalAge: number | null;
+    lastAnimalWeight: number | null;
   }>>;
   
   // Friend operations
@@ -164,6 +167,8 @@ export class DatabaseStorage implements IStorage {
     lastHuntDate: string | null;
     bestDistance: number | null;
     lastAmmunitionType: string | null;
+    lastAnimalAge: number | null;
+    lastAnimalWeight: number | null;
   }>> {
     const result = await db
       .select({
@@ -173,6 +178,22 @@ export class DatabaseStorage implements IStorage {
         bestDistance: sql<number>`MAX(${hunts.shootingDistance})`,
         lastAmmunitionType: sql<string>`(
           SELECT ammunition_type 
+          FROM hunts h2 
+          WHERE h2.user_id = ${hunts.userId} 
+          AND h2.species = ${hunts.species} 
+          ORDER BY h2.hunt_date DESC 
+          LIMIT 1
+        )`,
+        lastAnimalAge: sql<number>`(
+          SELECT animal_age 
+          FROM hunts h2 
+          WHERE h2.user_id = ${hunts.userId} 
+          AND h2.species = ${hunts.species} 
+          ORDER BY h2.hunt_date DESC 
+          LIMIT 1
+        )`,
+        lastAnimalWeight: sql<number>`(
+          SELECT animal_weight 
           FROM hunts h2 
           WHERE h2.user_id = ${hunts.userId} 
           AND h2.species = ${hunts.species} 
@@ -190,6 +211,8 @@ export class DatabaseStorage implements IStorage {
       lastHuntDate: row.lastHuntDate,
       bestDistance: row.bestDistance,
       lastAmmunitionType: row.lastAmmunitionType,
+      lastAnimalAge: row.lastAnimalAge,
+      lastAnimalWeight: row.lastAnimalWeight,
     }));
   }
 
