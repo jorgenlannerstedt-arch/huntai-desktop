@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
-import LogoUpload from "@/components/logo-upload";
+import ProfileImageUpload from "@/components/profile-image-upload";
 
 export default function Settings() {
   const { toast } = useToast();
