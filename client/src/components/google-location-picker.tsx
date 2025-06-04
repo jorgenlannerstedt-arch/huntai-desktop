@@ -96,44 +96,47 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
             }
           });
 
-          // Always add a draggable marker - either at initial position or map center
-          const initialPos = position || mapInstance.getCenter();
-          if (initialPos) {
-            const markerInstance = new google.maps.Marker({
-              position: initialPos,
-              map: mapInstance,
-              draggable: true,
-              title: 'Dra mig till jaktplatsen',
-              animation: google.maps.Animation.DROP,
-              icon: {
-                url: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
-                scaledSize: new google.maps.Size(32, 32),
-                anchor: new google.maps.Point(16, 32)
-              }
-            });
-
-            // Handle marker drag
-            markerInstance.addListener('dragend', () => {
-              const newPos = markerInstance.getPosition();
-              if (newPos) {
-                handlePositionChange(newPos.lat(), newPos.lng());
-              }
-            });
-
-            // Handle marker click
-            markerInstance.addListener('click', () => {
-              const currentPos = markerInstance.getPosition();
-              if (currentPos) {
-                handlePositionChange(currentPos.lat(), currentPos.lng());
-              }
-            });
-
-            setMarker(markerInstance);
-            
-            // If we have a position, update form immediately
-            if (position) {
-              handlePositionChange(position.lat, position.lng);
+          // Always add a draggable marker - use Stockholm as fallback if no position
+          const initialPos = position || mapInstance.getCenter() || { lat: 59.3293, lng: 18.0686 };
+          
+          const markerInstance = new google.maps.Marker({
+            position: initialPos,
+            map: mapInstance,
+            draggable: true,
+            title: 'Dra mig till jaktplatsen',
+            animation: google.maps.Animation.DROP,
+            icon: {
+              url: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+              scaledSize: new google.maps.Size(32, 32),
+              anchor: new google.maps.Point(16, 32)
             }
+          });
+
+          // Handle marker drag
+          markerInstance.addListener('dragend', () => {
+            const newPos = markerInstance.getPosition();
+            if (newPos) {
+              handlePositionChange(newPos.lat(), newPos.lng());
+            }
+          });
+
+          // Handle marker click
+          markerInstance.addListener('click', () => {
+            const currentPos = markerInstance.getPosition();
+            if (currentPos) {
+              handlePositionChange(currentPos.lat(), currentPos.lng());
+            }
+          });
+
+          setMarker(markerInstance);
+          
+          // Set initial position if we don't have one
+          if (!position) {
+            const pos = typeof initialPos === 'object' && 'lat' in initialPos 
+              ? { lat: initialPos.lat, lng: initialPos.lng }
+              : { lat: 59.3293, lng: 18.0686 };
+            setPosition(pos);
+            handlePositionChange(pos.lat, pos.lng);
           }
         }
       } catch (error) {
