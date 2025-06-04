@@ -21,17 +21,34 @@ export default function Landing() {
               className="w-full bg-forest hover:bg-hunter text-white"
               onClick={() => window.location.href = '/api/login'}
             >
-              Logga in för att fortsätta
+              Logga in
             </Button>
             
-            <p className="text-sm text-gray-500">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-gray-300" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-white px-2 text-gray-500">eller</span>
+              </div>
+            </div>
+            
+            <Button 
+              variant="outline"
+              className="w-full border-forest text-forest hover:bg-forest hover:text-white"
+              onClick={() => window.location.href = '/api/login'}
+            >
+              Skapa konto
+            </Button>
+            
+            <p className="text-sm text-gray-500 text-center">
               Börja bygga din trofévägg idag
             </p>
           </div>
           
           <div className="mt-6 pt-4 border-t border-gray-200">
             <p className="text-xs text-gray-400 text-center">
-              Copyright AfterHunt 2025 – Alla rättigheter förbehålles
+              Copyright Huntbook 2025 – Alla rättigheter förbehålles
             </p>
           </div>
         </CardContent>
