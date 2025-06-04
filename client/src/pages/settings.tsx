@@ -182,7 +182,7 @@ export default function Settings() {
                   <SelectValue placeholder="Välj land" />
                 </SelectTrigger>
                 <SelectContent>
-                  {COUNTRIES.map((country) => (
+                  {COUNTRIES.sort((a, b) => a.name.localeCompare(b.name, 'sv')).map((country) => (
                     <SelectItem key={country.code} value={country.code}>
                       <span className="flex items-center">
                         <span className="mr-2">{country.flag}</span>
