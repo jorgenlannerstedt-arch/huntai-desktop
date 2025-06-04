@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import GoogleLocationPicker from "@/components/google-location-picker";
+import SimpleLocationPicker from "@/components/simple-location-picker";
 import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
 import ShotDetector from "@/components/shot-detector";
 import { Camera, X } from "lucide-react";
@@ -252,7 +252,7 @@ export default function HuntForm() {
             
             {/* Location Picker with Google Maps */}
             <div className="space-y-4">
-              <GoogleLocationPicker 
+              <SimpleLocationPicker 
                 onLocationSelect={handleLocationSelect}
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
               />

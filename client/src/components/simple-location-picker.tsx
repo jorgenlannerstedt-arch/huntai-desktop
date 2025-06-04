@@ -1,0 +1,274 @@
+import { useState, useRef, useEffect } from 'react';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { useQuery } from '@tanstack/react-query';
+
+interface SimpleLocationPickerProps {
+  onLocationSelect: (lat: number, lng: number, address?: string) => void;
+  initialPosition?: { lat: number; lng: number };
+  className?: string;
+}
+
+export default function SimpleLocationPicker({ onLocationSelect, initialPosition, className }: SimpleLocationPickerProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [map, setMap] = useState<google.maps.Map | null>(null);
+  const [marker, setMarker] = useState<google.maps.Marker | null>(null);
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(initialPosition || null);
+  const [address, setAddress] = useState<string>('');
+  const [isGettingLocation, setIsGettingLocation] = useState(false);
+
+  // Get Google Maps API key
+  const { data: mapsConfig } = useQuery({
+    queryKey: ['/api/maps-config'],
+  });
+
+  const handlePositionChange = async (lat: number, lng: number) => {
+    setPosition({ lat, lng });
+
+    // Update marker position
+    if (marker) {
+      marker.setPosition({ lat, lng });
+    }
+
+    // Get address
+    try {
+      const geocoder = new google.maps.Geocoder();
+      const response = await geocoder.geocode({ location: { lat, lng } });
+      
+      if (response.results && response.results[0]) {
+        const addr = response.results[0].formatted_address;
+        setAddress(addr);
+        onLocationSelect(lat, lng, addr);
+      } else {
+        setAddress('');
+        onLocationSelect(lat, lng);
+      }
+    } catch (error) {
+      console.error('Geocoding error:', error);
+      setAddress('');
+      onLocationSelect(lat, lng);
+    }
+  };
+
+  const getCurrentLocation = () => {
+    setIsGettingLocation(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          handlePositionChange(latitude, longitude);
+          if (map) {
+            map.setCenter({ lat: latitude, lng: longitude });
+            map.setZoom(15);
+          }
+          setIsGettingLocation(false);
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          setIsGettingLocation(false);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    } else {
+      setIsGettingLocation(false);
+    }
+  };
+
+  const zoomIn = () => {
+    if (map) {
+      const currentZoom = map.getZoom() || 15;
+      map.setZoom(currentZoom + 1);
+    }
+  };
+
+  const zoomOut = () => {
+    if (map) {
+      const currentZoom = map.getZoom() || 15;
+      map.setZoom(currentZoom - 1);
+    }
+  };
+
+  useEffect(() => {
+    if (!mapsConfig?.apiKey || !mapRef.current) return;
+
+    const initMap = async () => {
+      try {
+        // Load Google Maps JavaScript API
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${mapsConfig.apiKey}&libraries=places`;
+        script.async = true;
+        
+        await new Promise<void>((resolve, reject) => {
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error('Failed to load Google Maps'));
+          if (!document.querySelector(`script[src*="maps.googleapis.com"]`)) {
+            document.head.appendChild(script);
+          } else {
+            resolve();
+          }
+        });
+
+        // Default to Stockholm if no initial position
+        const defaultPos = initialPosition || { lat: 59.3293, lng: 18.0686 };
+
+        // Create map
+        const mapInstance = new google.maps.Map(mapRef.current!, {
+          center: defaultPos,
+          zoom: 15,
+          mapTypeId: google.maps.MapTypeId.TERRAIN,
+          mapTypeControl: true,
+          streetViewControl: false,
+          fullscreenControl: false,
+          zoomControl: false, // We'll use custom zoom buttons
+        });
+
+        setMap(mapInstance);
+
+        // Create marker immediately
+        const markerInstance = new google.maps.Marker({
+          position: defaultPos,
+          map: mapInstance,
+          draggable: true,
+          title: 'Dra mig till jaktplatsen',
+          animation: google.maps.Animation.DROP,
+          icon: {
+            url: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+            scaledSize: new google.maps.Size(32, 32),
+            anchor: new google.maps.Point(16, 32)
+          }
+        });
+
+        setMarker(markerInstance);
+
+        // Add click listener to map
+        mapInstance.addListener('click', (event: google.maps.MapMouseEvent) => {
+          if (event.latLng) {
+            const lat = event.latLng.lat();
+            const lng = event.latLng.lng();
+            handlePositionChange(lat, lng);
+          }
+        });
+
+        // Add drag listener to marker
+        markerInstance.addListener('dragend', () => {
+          const newPos = markerInstance.getPosition();
+          if (newPos) {
+            handlePositionChange(newPos.lat(), newPos.lng());
+          }
+        });
+
+        // Set initial position
+        if (!position) {
+          setPosition(defaultPos);
+          handlePositionChange(defaultPos.lat, defaultPos.lng);
+        }
+
+        // Try to get user's location automatically
+        if (navigator.geolocation && !initialPosition) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+              mapInstance.setCenter(userPos);
+              markerInstance.setPosition(userPos);
+              handlePositionChange(userPos.lat, userPos.lng);
+            },
+            (error) => console.warn('Could not get user location:', error),
+            { enableHighAccuracy: true, timeout: 5000 }
+          );
+        }
+
+      } catch (error) {
+        console.error('Error initializing map:', error);
+      }
+    };
+
+    initMap();
+  }, [mapsConfig?.apiKey]);
+
+  return (
+    <Card className={className}>
+      <CardHeader>
+        <CardTitle className="text-lg font-semibold text-charcoal">Välj Jaktplats</CardTitle>
+        <p className="text-sm text-gray-600">
+          Dra den röda markören till rätt position eller klicka på kartan för att flytta den
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={getCurrentLocation}
+            disabled={isGettingLocation}
+            className="flex-1"
+          >
+            {isGettingLocation ? (
+              <>
+                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
+                Hämtar position...
+              </>
+            ) : (
+              <>
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Använd Min Position
+              </>
+            )}
+          </Button>
+        </div>
+
+        <div className="relative">
+          <div 
+            ref={mapRef}
+            className="w-full h-80 rounded-lg border"
+            style={{ minHeight: '320px' }}
+          />
+          
+          {/* Zoom controls */}
+          <div className="absolute top-2 right-2 flex flex-col gap-1 z-10">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={zoomIn}
+              className="w-8 h-8 p-0 bg-white shadow-md hover:bg-gray-50"
+              title="Zooma in"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={zoomOut}
+              className="w-8 h-8 p-0 bg-white shadow-md hover:bg-gray-50"
+              title="Zooma ut"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 12H6" />
+              </svg>
+            </Button>
+          </div>
+        </div>
+
+        {position && (
+          <div className="text-sm space-y-1">
+            <p className="font-medium text-charcoal">Vald Position:</p>
+            <p className="text-gray-600">
+              Latitud: {position.lat.toFixed(6)}, Longitud: {position.lng.toFixed(6)}
+            </p>
+            {address && (
+              <p className="text-gray-600">
+                <span className="font-medium">Adress:</span> {address}
+              </p>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
