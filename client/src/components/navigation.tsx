@@ -21,8 +21,10 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <Logo size="small" className="mr-3" />
-            <span className="text-white font-bold text-xl">AfterHunt</span>
+            <a href="/" className="flex items-center hover:opacity-80 transition-opacity">
+              <Logo size="small" className="mr-3" />
+              <span className="text-white font-bold text-xl">AfterHunt</span>
+            </a>
           </div>
           
           {/* Desktop Navigation */}
