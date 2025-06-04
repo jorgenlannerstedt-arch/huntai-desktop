@@ -301,6 +301,107 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Username and profile routes
+  app.get('/api/user/check-username/:username', isAuthenticated, async (req: any, res) => {
+    try {
+      const { username } = req.params;
+      const isAvailable = await storage.checkUsernameAvailability(username);
+      res.json({ available: isAvailable });
+    } catch (error) {
+      console.error('Error checking username availability:', error);
+      res.status(500).json({ error: 'Failed to check username availability' });
+    }
+  });
+
+  app.put('/api/user/profile', isAuthenticated, upload.single('profileImage'), async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const updates: any = {};
+      
+      if (req.body.username) {
+        // Check if username is available (unless it's the user's current username)
+        const currentUser = await storage.getUser(userId);
+        if (currentUser?.username !== req.body.username) {
+          const isAvailable = await storage.checkUsernameAvailability(req.body.username);
+          if (!isAvailable) {
+            return res.status(400).json({ error: 'Username is already taken' });
+          }
+        }
+        updates.username = req.body.username;
+      }
+
+      if (req.file) {
+        // Handle profile image upload
+        const imageData = req.file.buffer.toString('base64');
+        const mimeType = req.file.mimetype;
+        updates.profileImageUrl = `data:${mimeType};base64,${imageData}`;
+      }
+
+      const updatedUser = await storage.updateUserProfile(userId, updates);
+      res.json(updatedUser);
+    } catch (error) {
+      console.error('Error updating user profile:', error);
+      res.status(500).json({ error: 'Failed to update user profile' });
+    }
+  });
+
+  // Chat routes
+  app.post('/api/chat/send', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { toUserId, message, huntId } = req.body;
+      
+      const chatMessage = await storage.sendMessage({
+        fromUserId: userId,
+        toUserId,
+        message,
+        huntId: huntId || null
+      });
+      
+      res.json(chatMessage);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      res.status(500).json({ error: 'Failed to send message' });
+    }
+  });
+
+  app.get('/api/chat/conversation/:userId', isAuthenticated, async (req: any, res) => {
+    try {
+      const currentUserId = req.user.claims.sub;
+      const { userId } = req.params;
+      
+      const conversation = await storage.getConversation(currentUserId, userId);
+      res.json(conversation);
+    } catch (error) {
+      console.error('Error fetching conversation:', error);
+      res.status(500).json({ error: 'Failed to fetch conversation' });
+    }
+  });
+
+  app.patch('/api/chat/mark-read/:userId', isAuthenticated, async (req: any, res) => {
+    try {
+      const currentUserId = req.user.claims.sub;
+      const { userId } = req.params;
+      
+      await storage.markMessagesAsRead(userId, currentUserId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error('Error marking messages as read:', error);
+      res.status(500).json({ error: 'Failed to mark messages as read' });
+    }
+  });
+
+  app.get('/api/chat/unread-count', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const count = await storage.getUnreadMessageCount(userId);
+      res.json({ count });
+    } catch (error) {
+      console.error('Error fetching unread message count:', error);
+      res.status(500).json({ error: 'Failed to fetch unread message count' });
+    }
+  });
+
   // Public endpoint for app logo (accessible without authentication)
   app.get("/api/app-logo", async (req: any, res) => {
     try {

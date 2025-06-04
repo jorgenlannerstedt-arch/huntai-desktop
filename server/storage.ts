@@ -280,24 +280,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getConversation(userId1: string, userId2: string): Promise<Array<ChatMessage & { fromUser: User; toUser: User }>> {
-    const conversation = await db
-      .select({
-        message: chatMessages,
-        fromUser: users,
-        toUser: {
-          id: sql`to_user.id`,
-          email: sql`to_user.email`,
-          firstName: sql`to_user.first_name`,
-          lastName: sql`to_user.last_name`,
-          profileImageUrl: sql`to_user.profile_image_url`,
-          username: sql`to_user.username`,
-          createdAt: sql`to_user.created_at`,
-          updatedAt: sql`to_user.updated_at`,
-        },
-      })
+    // Simplified implementation - get messages and users separately
+    const messages = await db
+      .select()
       .from(chatMessages)
-      .innerJoin(users, eq(chatMessages.fromUserId, users.id))
-      .innerJoin(sql`users to_user`, sql`${chatMessages.toUserId} = to_user.id`)
       .where(
         or(
           and(eq(chatMessages.fromUserId, userId1), eq(chatMessages.toUserId, userId2)),
@@ -306,7 +292,19 @@ export class DatabaseStorage implements IStorage {
       )
       .orderBy(chatMessages.createdAt);
 
-    return conversation.map(c => ({ ...c.message, fromUser: c.fromUser, toUser: c.toUser }));
+    // Get user data
+    const user1 = await this.getUser(userId1);
+    const user2 = await this.getUser(userId2);
+    
+    if (!user1 || !user2) {
+      throw new Error('Users not found');
+    }
+
+    return messages.map(message => ({
+      ...message,
+      fromUser: message.fromUserId === userId1 ? user1 : user2,
+      toUser: message.toUserId === userId1 ? user1 : user2,
+    }));
   }
 
   async markMessagesAsRead(fromUserId: string, toUserId: string): Promise<void> {
