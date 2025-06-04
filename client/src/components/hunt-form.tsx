@@ -11,6 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import LocationPicker from "@/components/location-picker";
+import HuntHeatmap from "@/components/hunt-heatmap";
 import { z } from "zod";
 
 const formSchema = insertHuntSchema.extend({
@@ -22,6 +24,8 @@ type FormData = z.infer<typeof formSchema>;
 export default function HuntForm() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
+  const [showHeatmap, setShowHeatmap] = useState(false);
   
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -29,6 +33,8 @@ export default function HuntForm() {
       species: "",
       huntDate: "",
       location: "",
+      latitude: undefined,
+      longitude: undefined,
       shootingDistance: undefined,
       shotsFired: 1,
       hitLocation: "",
@@ -37,9 +43,25 @@ export default function HuntForm() {
     },
   });
 
+  const handleLocationSelect = (lat: number, lng: number, address?: string) => {
+    setSelectedLocation({ lat, lng, address });
+    form.setValue('latitude', lat);
+    form.setValue('longitude', lng);
+    if (address) {
+      form.setValue('location', address);
+    }
+    setShowHeatmap(true);
+  };
+
   const createHuntMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      const response = await apiRequest("POST", "/api/hunts", data);
+      // Convert huntDate to proper date format for backend
+      const huntData = {
+        ...data,
+        date: data.huntDate,
+        huntDate: undefined
+      };
+      const response = await apiRequest("POST", "/api/hunts", huntData);
       return response.json();
     },
     onSuccess: () => {
@@ -132,24 +154,42 @@ export default function HuntForm() {
               />
             </div>
             
-            {/* Location */}
-            <FormField
-              control={form.control}
-              name="location"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
-                  <FormControl>
-                    <Input 
-                      placeholder="Ange jaktplats" 
-                      className="focus:ring-forest"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {/* Location Picker with Map */}
+            <div className="space-y-4">
+              <LocationPicker 
+                onLocationSelect={handleLocationSelect}
+                initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
+              />
+              
+              {/* Manual Location Input (optional) */}
+              <FormField
+                control={form.control}
+                name="location"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Plats (text)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="Ange eller redigera platsnamn" 
+                        className="focus:ring-forest"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            {/* Heatmap of previous hunts */}
+            {showHeatmap && selectedLocation && (
+              <HuntHeatmap 
+                centerLat={selectedLocation.lat}
+                centerLng={selectedLocation.lng}
+                radius={25}
+                className="mt-6"
+              />
+            )}
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Shooting Distance */}
