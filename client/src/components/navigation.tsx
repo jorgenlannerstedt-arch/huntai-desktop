@@ -1,0 +1,102 @@
+import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+export default function Navigation() {
+  const { user } = useAuth();
+  
+  const { data: notifications } = useQuery({
+    queryKey: ["/api/notifications"],
+  });
+
+  const unreadCount = notifications?.filter((n: any) => n.isRead === 0).length || 0;
+
+  return (
+    <nav className="bg-forest shadow-lg sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center">
+            <svg className="w-8 h-8 text-amber mr-3" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+            </svg>
+            <span className="text-white font-bold text-xl">AfterHunt</span>
+          </div>
+          
+          <div className="hidden md:flex items-center space-x-6">
+            <a 
+              href="/"
+              className="nav-btn text-white hover:text-amber transition-colors px-3 py-2 rounded"
+            >
+              <svg className="inline w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+              </svg>
+              Trophy Wall
+            </a>
+            <a 
+              href="/add-hunt"
+              className="nav-btn text-white hover:text-amber transition-colors px-3 py-2 rounded"
+            >
+              <svg className="inline w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+              Add Hunt
+            </a>
+            <a 
+              href="/friends"
+              className="nav-btn text-white hover:text-amber transition-colors px-3 py-2 rounded relative"
+            >
+              <svg className="inline w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Friends
+              {unreadCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0">
+                  {unreadCount}
+                </Badge>
+              )}
+            </a>
+            
+            <div className="flex items-center ml-6 pl-6 border-l border-hunter">
+              {user?.profileImageUrl ? (
+                <img 
+                  src={user.profileImageUrl} 
+                  alt="Profile" 
+                  className="h-8 w-8 rounded-full object-cover"
+                />
+              ) : (
+                <div className="h-8 w-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
+                  {user?.firstName?.[0] || user?.email?.[0] || '?'}
+                </div>
+              )}
+              <span className="text-white ml-2 font-medium">
+                {user?.firstName && user?.lastName 
+                  ? `${user.firstName} ${user.lastName}` 
+                  : user?.email || 'Hunter'
+                }
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-white hover:text-amber ml-2"
+                onClick={() => window.location.href = '/api/logout'}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+              </Button>
+            </div>
+          </div>
+          
+          <div className="md:hidden">
+            <Button variant="ghost" size="sm" className="text-white">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}

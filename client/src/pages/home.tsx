@@ -1,0 +1,130 @@
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
+import Navigation from "@/components/navigation";
+import TrophyCard from "@/components/trophy-card";
+import { Skeleton } from "@/components/ui/skeleton";
+
+interface TrophySummary {
+  species: string;
+  count: number;
+  lastHuntDate: string | null;
+  bestDistance: number | null;
+}
+
+export default function Home() {
+  const { toast } = useToast();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  // Redirect to home if not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  const { data: trophySummary, isLoading: isTrophyLoading } = useQuery<TrophySummary[]>({
+    queryKey: ["/api/trophy-summary"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: hunts, isLoading: isHuntsLoading } = useQuery({
+    queryKey: ["/api/hunts"],
+    enabled: isAuthenticated,
+  });
+
+  if (isLoading || !isAuthenticated) {
+    return null;
+  }
+
+  const totalHunts = hunts?.length || 0;
+  const totalSpecies = trophySummary?.length || 0;
+  const yearsActive = hunts?.length > 0 ? 
+    new Date().getFullYear() - new Date(hunts[hunts.length - 1].huntDate).getFullYear() + 1 : 0;
+
+  return (
+    <div className="min-h-screen bg-sage">
+      <Navigation />
+      
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-charcoal mb-2">My Trophy Wall</h1>
+          <p className="text-gray-600">Your hunting achievements and records</p>
+          <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
+            <span>
+              <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+              </svg>
+              Total Hunts: <strong className="text-charcoal">{totalHunts}</strong>
+            </span>
+            <span>
+              <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M5 16L3 14v-4l2-2v1.5L7 12l2-2.5V8l2 2v4l-2 2v-1.5L7 12l-2 2.5V16z"/>
+              </svg>
+              Species: <strong className="text-charcoal">{totalSpecies}</strong>
+            </span>
+            <span>
+              <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V8h14v11H5z"/>
+              </svg>
+              Years Active: <strong className="text-charcoal">{yearsActive}</strong>
+            </span>
+          </div>
+        </div>
+
+        {isTrophyLoading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {[...Array(8)].map((_, i) => (
+              <div key={i} className="bg-white rounded-xl shadow-lg p-6">
+                <Skeleton className="w-20 h-20 mx-auto mb-4 rounded-full" />
+                <Skeleton className="h-6 w-24 mx-auto mb-2" />
+                <Skeleton className="h-8 w-8 mx-auto mb-3" />
+                <Skeleton className="h-4 w-full mb-1" />
+                <Skeleton className="h-4 w-full" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {trophySummary?.map((trophy) => (
+              <TrophyCard
+                key={trophy.species}
+                species={trophy.species}
+                count={trophy.count}
+                lastHuntDate={trophy.lastHuntDate}
+                bestDistance={trophy.bestDistance}
+              />
+            ))}
+            {(!trophySummary || trophySummary.length === 0) && (
+              <div className="col-span-full text-center py-12">
+                <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+                </svg>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">No hunts recorded yet</h3>
+                <p className="text-gray-500 mb-4">Start building your trophy wall by adding your first hunt</p>
+                <a 
+                  href="/add-hunt"
+                  className="inline-flex items-center px-4 py-2 bg-forest text-white rounded-lg hover:bg-hunter transition-colors"
+                >
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Your First Hunt
+                </a>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

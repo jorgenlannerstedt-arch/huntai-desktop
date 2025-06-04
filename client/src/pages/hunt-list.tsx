@@ -1,0 +1,151 @@
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "wouter";
+import Navigation from "@/components/navigation";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { Hunt } from "@shared/schema";
+
+export default function HuntList() {
+  const { toast } = useToast();
+  const { isAuthenticated, isLoading } = useAuth();
+  const { species } = useParams<{ species: string }>();
+
+  // Redirect to home if not authenticated
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  const { data: hunts, isLoading: isHuntsLoading } = useQuery<Hunt[]>({
+    queryKey: ["/api/hunts/species", species],
+    enabled: isAuthenticated && !!species,
+  });
+
+  if (isLoading || !isAuthenticated) {
+    return null;
+  }
+
+  const speciesDisplayName = species ? 
+    species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
+
+  return (
+    <div className="min-h-screen bg-sage">
+      <Navigation />
+      
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-6">
+          <Button 
+            variant="ghost" 
+            className="text-hunter hover:text-forest flex items-center mb-4"
+            onClick={() => window.history.back()}
+          >
+            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to Trophy Wall
+          </Button>
+          <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName} Hunts</h1>
+          <p className="text-gray-600">All recorded hunts for this species</p>
+        </div>
+        
+        {isHuntsLoading ? (
+          <div className="space-y-4">
+            {[...Array(3)].map((_, i) => (
+              <Card key={i}>
+                <CardContent className="p-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div className="space-y-2">
+                      <Skeleton className="h-6 w-32" />
+                      <Skeleton className="h-4 w-48" />
+                    </div>
+                    <div className="text-right space-y-2">
+                      <Skeleton className="h-4 w-16" />
+                      <Skeleton className="h-6 w-20" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-full" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {hunts?.map((hunt) => (
+              <Card 
+                key={hunt.id}
+                className="cursor-pointer hover:shadow-lg transition-shadow"
+                onClick={() => window.location.href = `/hunt/${hunt.id}`}
+              >
+                <CardContent className="p-6">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 className="font-bold text-lg text-charcoal">
+                        {new Date(hunt.huntDate).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric'
+                        })}
+                      </h3>
+                      <p className="text-gray-600">{hunt.location}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm text-gray-500">Distance</p>
+                      <p className="font-bold text-forest">
+                        {hunt.shootingDistance ? `${hunt.shootingDistance} yards` : 'N/A'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-4 text-sm">
+                    <div>
+                      <p className="text-gray-500">Shots</p>
+                      <p className="font-medium">{hunt.shotsFired || 1}</p>
+                    </div>
+                    <div>
+                      <p className="text-gray-500">Hit</p>
+                      <p className="font-medium">{hunt.hitLocation || 'N/A'}</p>
+                    </div>
+                    <div>
+                      <p className="text-gray-500">Weapon</p>
+                      <p className="font-medium">
+                        {hunt.weapon ? 
+                          (hunt.weapon.length > 20 ? hunt.weapon.substring(0, 20) + '...' : hunt.weapon) 
+                          : 'N/A'
+                        }
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+            {(!hunts || hunts.length === 0) && (
+              <div className="text-center py-12">
+                <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+                </svg>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">No {speciesDisplayName.toLowerCase()} hunts recorded</h3>
+                <p className="text-gray-500">Start by adding your first hunt for this species</p>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}

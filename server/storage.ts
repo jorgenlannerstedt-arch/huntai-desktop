@@ -1,0 +1,217 @@
+import {
+  users,
+  hunts,
+  friendships,
+  notifications,
+  type User,
+  type UpsertUser,
+  type Hunt,
+  type InsertHunt,
+  type HuntWithUser,
+  type Friendship,
+  type InsertFriendship,
+  type Notification,
+  type InsertNotification,
+} from "@shared/schema";
+import { db } from "./db";
+import { eq, desc, and, or, sql, count } from "drizzle-orm";
+
+// Interface for storage operations
+export interface IStorage {
+  // User operations
+  // (IMPORTANT) these user operations are mandatory for Replit Auth.
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Hunt operations
+  createHunt(userId: string, hunt: InsertHunt): Promise<Hunt>;
+  getUserHunts(userId: string): Promise<Hunt[]>;
+  getHunt(id: number): Promise<Hunt | undefined>;
+  getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]>;
+  getTrophySummary(userId: string): Promise<Array<{
+    species: string;
+    count: number;
+    lastHuntDate: string | null;
+    bestDistance: number | null;
+  }>>;
+  
+  // Friend operations
+  sendFriendRequest(requesterId: string, addresseeId: string): Promise<Friendship>;
+  acceptFriendRequest(requesterId: string, addresseeId: string): Promise<void>;
+  getFriends(userId: string): Promise<User[]>;
+  getFriendRequests(userId: string): Promise<Array<Friendship & { requester: User }>>;
+  
+  // Notification operations
+  createNotification(notification: InsertNotification): Promise<Notification>;
+  getUserNotifications(userId: string): Promise<Array<Notification & { fromUser: User | null }>>;
+  markNotificationRead(id: number): Promise<void>;
+}
+
+export class DatabaseStorage implements IStorage {
+  // User operations
+  // (IMPORTANT) these user operations are mandatory for Replit Auth.
+
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
+  // Hunt operations
+  async createHunt(userId: string, hunt: InsertHunt): Promise<Hunt> {
+    const [newHunt] = await db
+      .insert(hunts)
+      .values({ ...hunt, userId })
+      .returning();
+    return newHunt;
+  }
+
+  async getUserHunts(userId: string): Promise<Hunt[]> {
+    return await db
+      .select()
+      .from(hunts)
+      .where(eq(hunts.userId, userId))
+      .orderBy(desc(hunts.huntDate));
+  }
+
+  async getHunt(id: number): Promise<Hunt | undefined> {
+    const [hunt] = await db.select().from(hunts).where(eq(hunts.id, id));
+    return hunt;
+  }
+
+  async getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]> {
+    return await db
+      .select()
+      .from(hunts)
+      .where(and(eq(hunts.userId, userId), eq(hunts.species, species)))
+      .orderBy(desc(hunts.huntDate));
+  }
+
+  async getTrophySummary(userId: string): Promise<Array<{
+    species: string;
+    count: number;
+    lastHuntDate: string | null;
+    bestDistance: number | null;
+  }>> {
+    const result = await db
+      .select({
+        species: hunts.species,
+        count: count(hunts.id),
+        lastHuntDate: sql<string>`MAX(${hunts.huntDate})`,
+        bestDistance: sql<number>`MAX(${hunts.shootingDistance})`,
+      })
+      .from(hunts)
+      .where(eq(hunts.userId, userId))
+      .groupBy(hunts.species);
+
+    return result.map(row => ({
+      species: row.species,
+      count: Number(row.count),
+      lastHuntDate: row.lastHuntDate,
+      bestDistance: row.bestDistance,
+    }));
+  }
+
+  // Friend operations
+  async sendFriendRequest(requesterId: string, addresseeId: string): Promise<Friendship> {
+    const [friendship] = await db
+      .insert(friendships)
+      .values({ requesterId, addresseeId, status: "pending" })
+      .returning();
+    return friendship;
+  }
+
+  async acceptFriendRequest(requesterId: string, addresseeId: string): Promise<void> {
+    await db
+      .update(friendships)
+      .set({ status: "accepted" })
+      .where(
+        and(
+          eq(friendships.requesterId, requesterId),
+          eq(friendships.addresseeId, addresseeId)
+        )
+      );
+  }
+
+  async getFriends(userId: string): Promise<User[]> {
+    const friendships = await db
+      .select({
+        user: users,
+      })
+      .from(friendships)
+      .innerJoin(
+        users,
+        or(
+          and(eq(friendships.requesterId, userId), eq(users.id, friendships.addresseeId)),
+          and(eq(friendships.addresseeId, userId), eq(users.id, friendships.requesterId))
+        )
+      )
+      .where(eq(friendships.status, "accepted"));
+
+    return friendships.map(f => f.user);
+  }
+
+  async getFriendRequests(userId: string): Promise<Array<Friendship & { requester: User }>> {
+    const requests = await db
+      .select({
+        friendship: friendships,
+        requester: users,
+      })
+      .from(friendships)
+      .innerJoin(users, eq(friendships.requesterId, users.id))
+      .where(
+        and(
+          eq(friendships.addresseeId, userId),
+          eq(friendships.status, "pending")
+        )
+      );
+
+    return requests.map(r => ({ ...r.friendship, requester: r.requester }));
+  }
+
+  // Notification operations
+  async createNotification(notification: InsertNotification): Promise<Notification> {
+    const [newNotification] = await db
+      .insert(notifications)
+      .values(notification)
+      .returning();
+    return newNotification;
+  }
+
+  async getUserNotifications(userId: string): Promise<Array<Notification & { fromUser: User | null }>> {
+    const userNotifications = await db
+      .select({
+        notification: notifications,
+        fromUser: users,
+      })
+      .from(notifications)
+      .leftJoin(users, eq(notifications.fromUserId, users.id))
+      .where(eq(notifications.userId, userId))
+      .orderBy(desc(notifications.createdAt));
+
+    return userNotifications.map(n => ({ ...n.notification, fromUser: n.fromUser }));
+  }
+
+  async markNotificationRead(id: number): Promise<void> {
+    await db
+      .update(notifications)
+      .set({ isRead: 1 })
+      .where(eq(notifications.id, id));
+  }
+}
+
+export const storage = new DatabaseStorage();

@@ -1,0 +1,174 @@
+import {
+  pgTable,
+  text,
+  varchar,
+  timestamp,
+  jsonb,
+  index,
+  serial,
+  integer,
+  real,
+  date,
+} from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+import { relations } from "drizzle-orm";
+
+// Session storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// User storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().notNull(),
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Hunts table to store hunting records
+export const hunts = pgTable("hunts", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  species: varchar("species").notNull(),
+  huntDate: date("hunt_date").notNull(),
+  location: text("location").notNull(),
+  latitude: real("latitude"),
+  longitude: real("longitude"),
+  shootingDistance: integer("shooting_distance"), // in yards
+  shotsFired: integer("shots_fired").default(1),
+  hitLocation: varchar("hit_location"),
+  weapon: text("weapon"),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Friendships table for hunter connections
+export const friendships = pgTable("friendships", {
+  id: serial("id").primaryKey(),
+  requesterId: varchar("requester_id").notNull().references(() => users.id),
+  addresseeId: varchar("addressee_id").notNull().references(() => users.id),
+  status: varchar("status").notNull().default("pending"), // pending, accepted, declined
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Notifications table for sharing achievements
+export const notifications = pgTable("notifications", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  fromUserId: varchar("from_user_id").references(() => users.id),
+  type: varchar("type").notNull(), // hunt_shared, friend_request, etc.
+  title: varchar("title").notNull(),
+  message: text("message"),
+  huntId: integer("hunt_id").references(() => hunts.id),
+  isRead: integer("is_read").default(0), // 0 = unread, 1 = read
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  hunts: many(hunts),
+  sentFriendRequests: many(friendships, { relationName: "requester" }),
+  receivedFriendRequests: many(friendships, { relationName: "addressee" }),
+  notifications: many(notifications),
+}));
+
+export const huntsRelations = relations(hunts, ({ one }) => ({
+  user: one(users, {
+    fields: [hunts.userId],
+    references: [users.id],
+  }),
+}));
+
+export const friendshipsRelations = relations(friendships, ({ one }) => ({
+  requester: one(users, {
+    fields: [friendships.requesterId],
+    references: [users.id],
+    relationName: "requester",
+  }),
+  addressee: one(users, {
+    fields: [friendships.addresseeId],
+    references: [users.id],
+    relationName: "addressee",
+  }),
+}));
+
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+  user: one(users, {
+    fields: [notifications.userId],
+    references: [users.id],
+  }),
+  fromUser: one(users, {
+    fields: [notifications.fromUserId],
+    references: [users.id],
+  }),
+  hunt: one(hunts, {
+    fields: [notifications.huntId],
+    references: [hunts.id],
+  }),
+}));
+
+// Zod schemas
+export const insertHuntSchema = createInsertSchema(hunts).omit({
+  id: true,
+  userId: true,
+  createdAt: true,
+});
+
+export const insertFriendshipSchema = createInsertSchema(friendships).omit({
+  id: true,
+  requesterId: true,
+  createdAt: true,
+});
+
+export const insertNotificationSchema = createInsertSchema(notifications).omit({
+  id: true,
+  createdAt: true,
+});
+
+// Types
+export type UpsertUser = typeof users.$inferInsert;
+export type User = typeof users.$inferSelect;
+export type InsertHunt = z.infer<typeof insertHuntSchema>;
+export type Hunt = typeof hunts.$inferSelect;
+export type InsertFriendship = z.infer<typeof insertFriendshipSchema>;
+export type Friendship = typeof friendships.$inferSelect;
+export type InsertNotification = z.infer<typeof insertNotificationSchema>;
+export type Notification = typeof notifications.$inferSelect;
+
+// Hunt with user info type for API responses
+export type HuntWithUser = Hunt & {
+  user: User;
+};
+
+// Species options
+export const SPECIES_OPTIONS = [
+  "elk",
+  "deer",
+  "turkey",
+  "moose",
+  "bear",
+  "boar",
+  "antelope",
+  "rabbit",
+] as const;
+
+export const HIT_LOCATIONS = [
+  "heart",
+  "lungs",
+  "shoulder",
+  "neck",
+  "head",
+] as const;

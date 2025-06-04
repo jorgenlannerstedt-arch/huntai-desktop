@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 60 9% 98%; /* #F5F5DC sage */
+  --foreground: 120 25% 15%; /* #2C3E2D charcoal */
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 120 25% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 120 25% 15%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  --primary: 120 46% 15%; /* #2D5016 forest */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 60 4.8% 95.9%;
+  --secondary-foreground: 24 9.8% 10%;
+  --accent: 60 4.8% 95.9%;
+  --accent-foreground: 24 9.8% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 60 9.1% 97.8%;
+  --ring: 120 25% 15%;
+  --radius: 0.5rem;
+  
+  /* Custom hunting theme colors */
+  --forest: 120 46% 15%; /* #2D5016 */
+  --hunter: 120 37% 23%; /* #355E3B */
+  --warm-brown: 25 86% 31%; /* #8B4513 */
+  --tan: 39 44% 69%; /* #D2B48C */
+  --amber: 51 100% 50%; /* #FFBF00 */
+  --burnt-orange: 20 100% 40%; /* #CC5500 */
+  --charcoal: 120 25% 15%; /* #2C3E2D */
+  --sage: 60 9% 98%; /* #F5F5DC */
+}
+
+.dark {
+  --background: 120 25% 8%;
+  --foreground: 60 9% 98%;
+  --muted: 120 25% 15%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 120 25% 8%;
+  --popover-foreground: 60 9% 98%;
+  --card: 120 25% 8%;
+  --card-foreground: 60 9% 98%;
+  --border: 120 25% 15%;
+  --input: 120 25% 15%;
+  --primary: 120 46% 25%;
+  --primary-foreground: 60 9% 98%;
+  --secondary: 120 25% 15%;
+  --secondary-foreground: 60 9% 98%;
+  --accent: 120 25% 15%;
+  --accent-foreground: 60 9% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 60 9% 98%;
+  --ring: 120 46% 25%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Roboto Slab', serif;
+  }
+}
+
+@layer utilities {
+  .text-forest {
+    color: hsl(var(--forest));
+  }
+  
+  .text-hunter {
+    color: hsl(var(--hunter));
+  }
+  
+  .text-warm-brown {
+    color: hsl(var(--warm-brown));
+  }
+  
+  .text-tan {
+    color: hsl(var(--tan));
+  }
+  
+  .text-amber {
+    color: hsl(var(--amber));
+  }
+  
+  .text-burnt-orange {
+    color: hsl(var(--burnt-orange));
+  }
+  
+  .text-charcoal {
+    color: hsl(var(--charcoal));
+  }
+  
+  .text-sage {
+    color: hsl(var(--sage));
+  }
+  
+  .bg-forest {
+    background-color: hsl(var(--forest));
+  }
+  
+  .bg-hunter {
+    background-color: hsl(var(--hunter));
+  }
+  
+  .bg-warm-brown {
+    background-color: hsl(var(--warm-brown));
+  }
+  
+  .bg-tan {
+    background-color: hsl(var(--tan));
+  }
+  
+  .bg-amber {
+    background-color: hsl(var(--amber));
+  }
+  
+  .bg-burnt-orange {
+    background-color: hsl(var(--burnt-orange));
+  }
+  
+  .bg-charcoal {
+    background-color: hsl(var(--charcoal));
+  }
+  
+  .bg-sage {
+    background-color: hsl(var(--sage));
+  }
+  
+  .border-forest {
+    border-color: hsl(var(--forest));
+  }
+  
+  .border-hunter {
+    border-color: hsl(var(--hunter));
+  }
+  
+  .border-warm-brown {
+    border-color: hsl(var(--warm-brown));
+  }
+  
+  .hover\:bg-hunter:hover {
+    background-color: hsl(var(--hunter));
+  }
+  
+  .hover\:text-amber:hover {
+    color: hsl(var(--amber));
+  }
+  
+  .hover\:text-forest:hover {
+    color: hsl(var(--forest));
+  }
+  
+  .focus\:ring-forest:focus {
+    --tw-ring-color: hsl(var(--forest));
+  }
+}

@@ -1,0 +1,193 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Hunt routes
+  app.post("/api/hunts", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntData = insertHuntSchema.parse(req.body);
+      const hunt = await storage.createHunt(userId, huntData);
+      
+      // Create notification for friends about new hunt
+      const friends = await storage.getFriends(userId);
+      const user = await storage.getUser(userId);
+      
+      for (const friend of friends) {
+        await storage.createNotification({
+          userId: friend.id,
+          fromUserId: userId,
+          type: "hunt_shared",
+          title: "New Hunt",
+          message: `${user?.firstName || 'A friend'} bagged a ${huntData.species}!`,
+          huntId: hunt.id,
+        });
+      }
+      
+      res.json(hunt);
+    } catch (error) {
+      console.error("Error creating hunt:", error);
+      res.status(500).json({ message: "Failed to create hunt" });
+    }
+  });
+
+  app.get("/api/hunts", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const hunts = await storage.getUserHunts(userId);
+      res.json(hunts);
+    } catch (error) {
+      console.error("Error fetching hunts:", error);
+      res.status(500).json({ message: "Failed to fetch hunts" });
+    }
+  });
+
+  app.get("/api/hunts/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const hunt = await storage.getHunt(huntId);
+      
+      if (!hunt) {
+        return res.status(404).json({ message: "Hunt not found" });
+      }
+      
+      // Check if user owns this hunt
+      const userId = req.user.claims.sub;
+      if (hunt.userId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      res.json(hunt);
+    } catch (error) {
+      console.error("Error fetching hunt:", error);
+      res.status(500).json({ message: "Failed to fetch hunt" });
+    }
+  });
+
+  app.get("/api/hunts/species/:species", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const species = req.params.species;
+      const hunts = await storage.getHuntsBySpecies(userId, species);
+      res.json(hunts);
+    } catch (error) {
+      console.error("Error fetching hunts by species:", error);
+      res.status(500).json({ message: "Failed to fetch hunts" });
+    }
+  });
+
+  app.get("/api/trophy-summary", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const summary = await storage.getTrophySummary(userId);
+      res.json(summary);
+    } catch (error) {
+      console.error("Error fetching trophy summary:", error);
+      res.status(500).json({ message: "Failed to fetch trophy summary" });
+    }
+  });
+
+  // Friend routes
+  app.post("/api/friends/request", isAuthenticated, async (req: any, res) => {
+    try {
+      const requesterId = req.user.claims.sub;
+      const { addresseeId } = insertFriendshipSchema.parse(req.body);
+      
+      const friendship = await storage.sendFriendRequest(requesterId, addresseeId);
+      
+      // Create notification for friend request
+      await storage.createNotification({
+        userId: addresseeId,
+        fromUserId: requesterId,
+        type: "friend_request",
+        title: "New Friend Request",
+        message: "You have a new friend request",
+      });
+      
+      res.json(friendship);
+    } catch (error) {
+      console.error("Error sending friend request:", error);
+      res.status(500).json({ message: "Failed to send friend request" });
+    }
+  });
+
+  app.post("/api/friends/accept", isAuthenticated, async (req: any, res) => {
+    try {
+      const addresseeId = req.user.claims.sub;
+      const { requesterId } = z.object({ requesterId: z.string() }).parse(req.body);
+      
+      await storage.acceptFriendRequest(requesterId, addresseeId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error accepting friend request:", error);
+      res.status(500).json({ message: "Failed to accept friend request" });
+    }
+  });
+
+  app.get("/api/friends", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const friends = await storage.getFriends(userId);
+      res.json(friends);
+    } catch (error) {
+      console.error("Error fetching friends:", error);
+      res.status(500).json({ message: "Failed to fetch friends" });
+    }
+  });
+
+  app.get("/api/friend-requests", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const requests = await storage.getFriendRequests(userId);
+      res.json(requests);
+    } catch (error) {
+      console.error("Error fetching friend requests:", error);
+      res.status(500).json({ message: "Failed to fetch friend requests" });
+    }
+  });
+
+  // Notification routes
+  app.get("/api/notifications", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const notifications = await storage.getUserNotifications(userId);
+      res.json(notifications);
+    } catch (error) {
+      console.error("Error fetching notifications:", error);
+      res.status(500).json({ message: "Failed to fetch notifications" });
+    }
+  });
+
+  app.patch("/api/notifications/:id/read", isAuthenticated, async (req: any, res) => {
+    try {
+      const notificationId = parseInt(req.params.id);
+      await storage.markNotificationRead(notificationId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error marking notification read:", error);
+      res.status(500).json({ message: "Failed to mark notification read" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
