@@ -33,9 +33,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.patch('/api/auth/profile', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { profileImageUrl } = req.body;
+      const { profileImageUrl, country } = req.body;
       
-      const updatedUser = await storage.updateUserProfile(userId, { profileImageUrl });
+      const updates: any = {};
+      if (profileImageUrl !== undefined) updates.profileImageUrl = profileImageUrl;
+      if (country !== undefined) updates.country = country;
+      
+      const updatedUser = await storage.updateUserProfile(userId, updates);
       res.json(updatedUser);
     } catch (error) {
       console.error("Error updating profile:", error);

@@ -53,13 +53,14 @@ export default function Settings() {
     },
     onSuccess: (data) => {
       toast({
-        title: "Användarnamn uppdaterat",
-        description: "Ditt användarnamn har uppdaterats framgångsrikt.",
+        title: "Profil uppdaterad",
+        description: "Dina inställningar har sparats framgångsrikt.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       setUsernameAvailable(null);
-      // Update local state to reflect the saved username
-      setUsername(data.username || "");
+      // Update local state to reflect the saved data
+      if (data.username) setUsername(data.username);
+      if (data.country) setSelectedCountry(data.country);
     },
     onError: (error: any) => {
       toast({
