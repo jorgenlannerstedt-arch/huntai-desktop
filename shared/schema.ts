@@ -44,6 +44,7 @@ export const hunts = pgTable("hunts", {
   userId: varchar("user_id").notNull().references(() => users.id),
   species: varchar("species").notNull(),
   huntDate: date("hunt_date").notNull(),
+  huntTime: varchar("hunt_time"), // Time of the hunt (HH:MM format)
   location: text("location").notNull(),
   latitude: real("latitude"),
   longitude: real("longitude"),

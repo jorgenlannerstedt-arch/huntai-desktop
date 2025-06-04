@@ -19,6 +19,7 @@ import { z } from "zod";
 
 const formSchema = insertHuntSchema.extend({
   huntDate: z.string().min(1, "Hunt date is required"),
+  huntTime: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -37,6 +38,7 @@ export default function HuntForm() {
     defaultValues: {
       species: "",
       huntDate: "",
+      huntTime: "",
       location: "",
       latitude: undefined,
       longitude: undefined,
@@ -155,9 +157,11 @@ export default function HuntForm() {
     form.setValue('longitude', shotData.lng);
     form.setValue('location', `${shotData.lat.toFixed(6)}, ${shotData.lng.toFixed(6)}`);
     
-    // Set hunt date to detected time
+    // Set hunt date and time to detected time
     const huntDate = shotData.timestamp.toISOString().split('T')[0];
+    const huntTime = shotData.timestamp.toTimeString().split(' ')[0].slice(0, 5); // HH:MM format
     form.setValue('huntDate', huntDate);
+    form.setValue('huntTime', huntTime);
 
     toast({
       title: "Skott registrerat!",
@@ -209,6 +213,26 @@ export default function HuntForm() {
                         type="date" 
                         className="focus:ring-forest"
                         {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Time */}
+              <FormField
+                control={form.control}
+                name="huntTime"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Klockslag</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="time" 
+                        className="focus:ring-forest"
+                        {...field}
+                        placeholder="HH:MM"
                       />
                     </FormControl>
                     <FormMessage />
