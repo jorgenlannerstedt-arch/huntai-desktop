@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import SimpleLocationPicker from "@/components/simple-location-picker";
 import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
@@ -293,16 +294,23 @@ export default function HuntForm() {
                 name="shootingDistance"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Skjutavstånd (meter)</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">
+                      Skjutavstånd: {field.value || 50} meter
+                    </FormLabel>
                     <FormControl>
-                      <Input 
-                        type="number" 
-                        placeholder="0" 
-                        className="focus:ring-forest"
-                        {...field}
-                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                      <Slider
+                        min={5}
+                        max={1000}
+                        step={5}
+                        value={[field.value || 50]}
+                        onValueChange={(value) => field.onChange(value[0])}
+                        className="w-full"
                       />
                     </FormControl>
+                    <div className="flex justify-between text-sm text-gray-500 mt-1">
+                      <span>5m</span>
+                      <span>1000m</span>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
