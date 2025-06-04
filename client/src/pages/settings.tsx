@@ -49,7 +49,7 @@ export default function Settings() {
 
   const updateProfileMutation = useMutation({
     mutationFn: async (updates: { username?: string; country?: string }) => {
-      return await apiRequest("/api/auth/profile", "PATCH", updates);
+      return await apiRequest("/api/auth/profile", "POST", updates);
     },
     onSuccess: (data) => {
       toast({
@@ -185,7 +185,13 @@ export default function Settings() {
           <div className="bg-white rounded-xl shadow-lg p-6">
             <div className="space-y-4">
               <Label htmlFor="country">Välj ditt land</Label>
-              <Select value={selectedCountry} onValueChange={setSelectedCountry}>
+              <Select value={selectedCountry} onValueChange={(value) => {
+                setSelectedCountry(value);
+                // Auto-save when a different country is selected
+                if (value !== (user as any)?.country) {
+                  updateProfileMutation.mutate({ country: value });
+                }
+              }}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Välj land" />
                 </SelectTrigger>
@@ -201,15 +207,11 @@ export default function Settings() {
                 </SelectContent>
               </Select>
               
-              {selectedCountry && selectedCountry !== (user as any)?.country && (
-                <Button 
-                  onClick={() => updateProfileMutation.mutate({ country: selectedCountry })} 
-                  disabled={updateProfileMutation.isPending}
-                  className="mt-3 bg-orange-600 hover:bg-orange-700 w-full text-white border border-orange-700 shadow-md"
-                  size="sm"
-                >
-                  {updateProfileMutation.isPending ? "Sparar..." : "Spara land"}
-                </Button>
+              {updateProfileMutation.isPending && (
+                <div className="mt-3 text-sm text-gray-600 flex items-center">
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-orange-600 mr-2"></div>
+                  Sparar ditt landval...
+                </div>
               )}
               
               {(user as any)?.country && (
