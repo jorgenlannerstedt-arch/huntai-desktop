@@ -30,7 +30,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Profile update route
-  app.put('/api/auth/profile', isAuthenticated, async (req: any, res) => {
+  app.post('/api/auth/profile/update', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { profileImageUrl, country } = req.body;
