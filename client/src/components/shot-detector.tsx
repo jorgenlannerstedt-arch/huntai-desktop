@@ -277,7 +277,10 @@ export default function ShotDetector({ onShotDetected, isActive, onToggle }: Sho
             <div className="space-y-1 max-h-32 overflow-y-auto">
               {detectedShots.slice(0, 5).map((shot, index) => (
                 <div key={index} className="flex items-center justify-between text-xs bg-gray-50 p-2 rounded">
-                  <span>{shot.timestamp.toLocaleTimeString('sv-SE')}</span>
+                  <div className="flex flex-col">
+                    <span className="font-medium">{shot.timestamp.toLocaleTimeString('sv-SE')}</span>
+                    <span className="text-gray-500">{shot.timestamp.toLocaleDateString('sv-SE')}</span>
+                  </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" className="text-xs">
                       {Math.round(shot.volume * 100)}%
