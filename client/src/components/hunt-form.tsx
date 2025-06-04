@@ -217,7 +217,7 @@ export default function HuntForm() {
                 name="animalAge"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
                     <FormControl>
                       <Input 
                         type="number" 
