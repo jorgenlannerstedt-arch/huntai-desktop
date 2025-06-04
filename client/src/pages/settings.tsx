@@ -148,10 +148,10 @@ export default function Settings() {
                   <p className="text-sm text-green-500 mt-1">Användarnamnet är tillgängligt</p>
                 )}
                 
-                {username && username !== (user as any)?.username && usernameAvailable && (
+                {username && username !== (user as any)?.username && (
                   <Button 
                     onClick={handleSaveUsername} 
-                    disabled={updateUsernameMutation.isPending}
+                    disabled={updateUsernameMutation.isPending || !usernameAvailable}
                     className="mt-3 bg-rust hover:bg-rust/90"
                     size="sm"
                   >
