@@ -35,7 +35,7 @@ const getSpeciesDisplayName = (species: string): string => {
 
 export default function TrophyCard({ species, count, lastHuntDate, bestDistance }: TrophyCardProps) {
   const handleClick = () => {
-    window.location.href = `/hunts/${species}`;
+    window.location.href = `/hunts/species/${species}`;
   };
 
   const formatDate = (dateString: string | null): string => {

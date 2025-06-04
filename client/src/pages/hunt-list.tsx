@@ -30,7 +30,7 @@ export default function HuntList() {
   }, [isAuthenticated, isLoading, toast]);
 
   const { data: hunts, isLoading: isHuntsLoading } = useQuery<Hunt[]>({
-    queryKey: ["/api/hunts/species", species],
+    queryKey: [`/api/hunts/species/${species}`],
     enabled: isAuthenticated && !!species,
   });
 
@@ -97,11 +97,14 @@ export default function HuntList() {
                   <div className="flex justify-between items-start mb-4">
                     <div>
                       <h3 className="font-bold text-lg text-charcoal">
-                        {new Date(hunt.huntDate).toLocaleDateString('en-US', {
-                          year: 'numeric',
-                          month: 'long',
-                          day: 'numeric'
-                        })}
+                        {(() => {
+                          const date = new Date(hunt.huntDate);
+                          const months = [
+                            'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                            'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                          ];
+                          return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                        })()}
                       </h3>
                       <p className="text-gray-600">{hunt.location}</p>
                     </div>
