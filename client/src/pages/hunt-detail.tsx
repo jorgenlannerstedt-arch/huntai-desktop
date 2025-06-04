@@ -127,7 +127,7 @@ export default function HuntDetail() {
                 </div>
                 {hunt.notes && (
                   <div className="mt-6">
-                    <p className="text-sm text-gray-500 font-medium mb-2">Notes</p>
+                    <p className="text-sm text-gray-500 font-medium mb-2">Anteckningar</p>
                     <p className="text-charcoal">{hunt.notes}</p>
                   </div>
                 )}
@@ -137,7 +137,7 @@ export default function HuntDetail() {
             {/* Map Location */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Location</h3>
+                <h3 className="font-bold text-xl text-charcoal mb-4">Plats</h3>
                 {/* Placeholder for map - forest landscape representing hunting location */}
                 <img 
                   src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
@@ -148,15 +148,15 @@ export default function HuntDetail() {
                   <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
                   </svg>
-                  Interactive map integration would be implemented here
+                  Interaktiv kartintegration skulle implementeras här
                 </p>
               </CardContent>
             </Card>
           </div>
         ) : (
           <div className="text-center py-12">
-            <h3 className="text-lg font-medium text-gray-900 mb-2">Hunt not found</h3>
-            <p className="text-gray-500">The hunt you're looking for doesn't exist or you don't have access to it.</p>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Jakt hittades inte</h3>
+            <p className="text-gray-500">Jakten du letar efter finns inte eller så har du inte tillgång till den.</p>
           </div>
         )}
       </main>

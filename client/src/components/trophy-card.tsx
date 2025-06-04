@@ -39,7 +39,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance 
   };
 
   const formatDate = (dateString: string | null): string => {
-    if (!dateString) return "No hunts";
+    if (!dateString) return "Inga jakter";
     return new Date(dateString).toLocaleDateString('en-US', {
       month: 'short',
       year: 'numeric'

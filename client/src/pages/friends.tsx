@@ -50,8 +50,8 @@ export default function Friends() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-charcoal mb-2">Hunting Friends</h1>
-          <p className="text-gray-600">Share achievements and stay connected with fellow hunters</p>
+          <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktvänner</h1>
+          <p className="text-gray-600">Dela prestationer och håll kontakt med andra jägare</p>
         </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -60,12 +60,12 @@ export default function Friends() {
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-xl text-charcoal">Your Friends</h3>
+                  <h3 className="font-bold text-xl text-charcoal">Dina Vänner</h3>
                   <Button className="bg-forest hover:bg-hunter text-white">
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
-                    Add Friend
+                    Lägg till Vän
                   </Button>
                 </div>
                 
