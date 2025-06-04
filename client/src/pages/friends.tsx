@@ -85,31 +85,56 @@ export default function Friends() {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {friends?.map((friend) => (
-                      <div key={friend.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                        <div className="flex items-center">
-                          {friend.profileImageUrl ? (
-                            <img 
-                              src={friend.profileImageUrl} 
-                              alt={`${friend.firstName} ${friend.lastName}`}
-                              className="w-12 h-12 rounded-full object-cover"
-                            />
-                          ) : (
-                            <div className="w-12 h-12 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
-                              {friend.firstName?.[0] || friend.email?.[0] || '?'}
+                    {friends?.map((friend) => {
+                      // Count unread hunt notifications from this friend
+                      const friendHuntNotifications = notifications?.filter(n => 
+                        n.type === "hunt_shared" && 
+                        n.fromUserId === friend.id && 
+                        n.isRead === 0
+                      ) || [];
+                      
+                      return (
+                        <div key={friend.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                          <div className="flex items-center">
+                            <div className="relative">
+                              {friend.profileImageUrl ? (
+                                <img 
+                                  src={friend.profileImageUrl} 
+                                  alt={`${friend.firstName} ${friend.lastName}`}
+                                  className="w-12 h-12 rounded-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-12 h-12 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
+                                  {friend.firstName?.[0] || friend.email?.[0] || '?'}
+                                </div>
+                              )}
+                              {friendHuntNotifications.length > 0 && (
+                                <Badge className="absolute -top-1 -right-1 bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0">
+                                  {friendHuntNotifications.length}
+                                </Badge>
+                              )}
                             </div>
-                          )}
-                          <div className="ml-4">
-                            <p className="font-medium text-charcoal">
-                              {friend.firstName && friend.lastName 
-                                ? `${friend.firstName} ${friend.lastName}` 
-                                : friend.email
-                              }
-                            </p>
-                            <p className="text-sm text-gray-500">Aktiv jägare</p>
+                            <div className="ml-4">
+                              <p className="font-medium text-charcoal flex items-center">
+                                {friend.firstName && friend.lastName 
+                                  ? `${friend.firstName} ${friend.lastName}` 
+                                  : friend.email
+                                }
+                                {friendHuntNotifications.length > 0 && (
+                                  <span className="ml-2 text-xs bg-forest text-white px-2 py-1 rounded-full">
+                                    Ny jakt!
+                                  </span>
+                                )}
+                              </p>
+                              <p className="text-sm text-gray-500">
+                                {friendHuntNotifications.length > 0 
+                                  ? `${friendHuntNotifications.length} nya jaktupdateringar` 
+                                  : "Aktiv jägare"
+                                }
+                              </p>
+                            </div>
                           </div>
-                        </div>
-                        <div className="flex gap-2">
+                          <div className="flex gap-2">
                           <Button 
                             variant="ghost" 
                             size="sm" 
@@ -128,9 +153,10 @@ export default function Friends() {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
                           </Button>
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                     {(!friends || friends.length === 0) && (
                       <div className="text-center py-8">
                         <svg className="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
