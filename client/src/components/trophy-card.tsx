@@ -40,10 +40,12 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance 
 
   const formatDate = (dateString: string | null): string => {
     if (!dateString) return "Inga jakter";
-    return new Date(dateString).toLocaleDateString('en-US', {
-      month: 'short',
-      year: 'numeric'
-    });
+    const date = new Date(dateString);
+    const months = [
+      'jan', 'feb', 'mar', 'apr', 'maj', 'jun',
+      'jul', 'aug', 'sep', 'okt', 'nov', 'dec'
+    ];
+    return `${months[date.getMonth()]} ${date.getFullYear()}`;
   };
 
   return (
@@ -74,7 +76,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance 
             <svg className="inline w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
             </svg>
-            Bästa: {bestDistance ? `${bestDistance} m` : 'Ej angivet'}
+            Avstånd: {bestDistance ? `${bestDistance} m` : 'Ej angivet'}
           </p>
         </div>
       </div>
