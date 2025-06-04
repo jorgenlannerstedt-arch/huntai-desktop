@@ -53,6 +53,7 @@ export const hunts = pgTable("hunts", {
   longitude: real("longitude"),
   shootingDistance: integer("shooting_distance"), // in meters
   shotsFired: integer("shots_fired").default(1),
+  vitalHits: integer("vital_hits").default(1), // antal träffar i vital del
   hitLocation: varchar("hit_location"),
   weapon: text("weapon"),
   ammunitionType: varchar("ammunition_type"), // "kula" eller "hagel"

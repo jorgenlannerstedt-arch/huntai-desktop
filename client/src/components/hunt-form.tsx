@@ -24,6 +24,7 @@ const formSchema = insertHuntSchema.extend({
   huntTime: z.string().optional(),
   animalAge: z.number().min(0, "Ålder måste vara 0 eller högre").optional(),
   animalWeight: z.number().min(0, "Vikt måste vara 0 eller högre").optional(),
+  vitalHits: z.number().min(0, "Träffar i vital del måste vara 0 eller högre").optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -48,6 +49,7 @@ export default function HuntForm() {
       longitude: undefined,
       shootingDistance: undefined,
       shotsFired: 1,
+      vitalHits: 1,
       hitLocation: "",
       weapon: "",
       animalAge: undefined,
@@ -392,6 +394,36 @@ export default function HuntForm() {
                   </FormItem>
                 )}
               />
+
+              {/* Vital Hits */}
+              <FormField
+                control={form.control}
+                name="vitalHits"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Antal träff i vital del</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        placeholder="1" 
+                        className="focus:ring-forest"
+                        value={field.value || ""}
+                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : 1)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Hit Percentage Display */}
+              {form.watch('shotsFired') && form.watch('vitalHits') && (
+                <div className="col-span-2 p-3 bg-gray-50 rounded-lg">
+                  <p className="text-sm font-medium text-gray-700">
+                    Träffprocent: {Math.round((form.watch('vitalHits') / form.watch('shotsFired')) * 100)}%
+                  </p>
+                </div>
+              )}
               
               {/* Hit Marker */}
               <FormField
