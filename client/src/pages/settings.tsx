@@ -8,7 +8,9 @@ import ProfileImageUpload from "@/components/profile-image-upload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Check, X } from "lucide-react";
+import { COUNTRIES } from "@shared/schema";
 
 export default function Settings() {
   const { toast } = useToast();
@@ -17,6 +19,7 @@ export default function Settings() {
   const [username, setUsername] = useState((user as any)?.username || "");
   const [checkingUsername, setCheckingUsername] = useState(false);
   const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null);
+  const [selectedCountry, setSelectedCountry] = useState((user as any)?.country || "");
 
   // Check username availability with debouncing
   const checkUsernameAvailability = async (usernameToCheck: string) => {
@@ -37,18 +40,9 @@ export default function Settings() {
     }
   };
 
-  const updateUsernameMutation = useMutation({
-    mutationFn: async (newUsername: string) => {
-      const formData = new FormData();
-      formData.append("username", newUsername);
-      const response = await fetch("/api/user/profile", {
-        method: "PUT",
-        body: formData,
-      });
-      if (!response.ok) {
-        throw new Error("Failed to update username");
-      }
-      return await response.json();
+  const updateProfileMutation = useMutation({
+    mutationFn: async (updates: { username?: string; country?: string }) => {
+      return await apiRequest("/api/auth/profile", "PATCH", updates);
     },
     onSuccess: (data) => {
       toast({

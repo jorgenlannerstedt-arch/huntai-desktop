@@ -128,6 +128,11 @@ export default function Friends() {
                                   ? `${friend.firstName} ${friend.lastName}` 
                                   : friend.email
                                 }
+                                {getCountryFlag(friend.country) && (
+                                  <span className="ml-2 text-lg">
+                                    {getCountryFlag(friend.country)}
+                                  </span>
+                                )}
                                 {friendHuntNotifications.length > 0 && (
                                   <span className="ml-2 text-xs bg-forest text-white px-2 py-1 rounded-full">
                                     Ny jakt!
