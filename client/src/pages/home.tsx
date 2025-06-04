@@ -12,6 +12,8 @@ interface TrophySummary {
   lastHuntDate: string | null;
   bestDistance: number | null;
   lastAmmunitionType: string | null;
+  lastAnimalAge: number | null;
+  lastAnimalWeight: number | null;
 }
 
 export default function Home() {

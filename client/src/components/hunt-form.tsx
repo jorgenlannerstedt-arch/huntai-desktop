@@ -22,6 +22,8 @@ import { z } from "zod";
 const formSchema = insertHuntSchema.extend({
   huntDate: z.string().min(1, "Hunt date is required"),
   huntTime: z.string().optional(),
+  animalAge: z.number().min(0, "Ålder måste vara 0 eller högre").optional(),
+  animalWeight: z.number().min(0, "Vikt måste vara 0 eller högre").optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -48,6 +50,8 @@ export default function HuntForm() {
       shotsFired: 1,
       hitLocation: "",
       weapon: "",
+      animalAge: undefined,
+      animalWeight: undefined,
       notes: "",
     },
   });
@@ -418,6 +422,52 @@ export default function HuntForm() {
                 </FormItem>
               )}
             />
+            
+            {/* Animal Information */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Animal Age */}
+              <FormField
+                control={form.control}
+                name="animalAge"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Djurets ålder (år)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        placeholder="t.ex. 3" 
+                        className="focus:ring-forest"
+                        {...field}
+                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              {/* Animal Weight */}
+              <FormField
+                control={form.control}
+                name="animalWeight"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Djurets vikt (kg)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        step="0.1"
+                        placeholder="t.ex. 75.5" 
+                        className="focus:ring-forest"
+                        {...field}
+                        onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             
             {/* Dog Information Section */}
             <div className="space-y-4 p-4 bg-amber-50 rounded-lg border border-amber-200">

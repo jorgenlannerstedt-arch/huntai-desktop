@@ -4,6 +4,8 @@ interface TrophyCardProps {
   lastHuntDate: string | null;
   bestDistance: number | null;
   lastAmmunitionType: string | null;
+  lastAnimalAge: number | null;
+  lastAnimalWeight: number | null;
 }
 
 const getSpeciesImage = (species: string): string => {
