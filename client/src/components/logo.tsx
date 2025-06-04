@@ -29,17 +29,17 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
       <div className={`${sizeClasses[size]} rounded-full overflow-hidden ${className}`}>
         <img 
           src={appSettings.logoUrl} 
-          alt="AfterHunt" 
+          alt="Huntbook" 
           className="w-full h-full object-cover"
         />
       </div>
     );
   }
 
-  // Default app logo with AH initials
+  // Default app logo with HB initials
   return (
     <div className={`${sizeClasses[size]} bg-forest rounded-full flex items-center justify-center ${className}`}>
-      <span className={`${textSizeClasses[size]} font-bold text-white`}>AH</span>
+      <span className={`${textSizeClasses[size]} font-bold text-white`}>HB</span>
     </div>
   );
 }

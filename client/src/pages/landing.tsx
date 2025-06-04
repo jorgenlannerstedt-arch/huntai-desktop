@@ -11,7 +11,7 @@ export default function Landing() {
             <Logo size="large" />
           </div>
           
-          <h1 className="text-3xl font-bold text-charcoal mb-2">AfterHunt</h1>
+          <h1 className="text-3xl font-bold text-charcoal mb-2">Huntbook</h1>
           <p className="text-gray-600 mb-8">
             Spåra dina jaktprestationer och håll kontakt med andra jägare
           </p>
