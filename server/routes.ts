@@ -202,6 +202,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public endpoint for app logo (accessible without authentication)
+  app.get("/api/app-logo", async (req: any, res) => {
+    try {
+      const logoSetting = await storage.getAppSetting("app_logo");
+      res.json({ logoUrl: logoSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching app logo:", error);
+      res.status(500).json({ message: "Misslyckades att hämta applogotyp" });
+    }
+  });
+
   // Admin routes for app settings
   app.get("/api/admin/app-settings", isAuthenticated, async (req: any, res) => {
     try {

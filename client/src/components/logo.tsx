@@ -7,7 +7,7 @@ interface LogoProps {
 
 export default function Logo({ size = 'medium', className = '' }: LogoProps) {
   const { data: appSettings } = useQuery({
-    queryKey: ["/api/admin/app-settings"],
+    queryKey: ["/api/app-logo"],
     retry: false,
   });
 
