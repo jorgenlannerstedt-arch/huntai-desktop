@@ -17,8 +17,8 @@ export default function Friends() {
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
+        title: "Obehörig",
+        description: "Du är utloggad. Loggar in igen...",
         variant: "destructive",
       });
       setTimeout(() => {

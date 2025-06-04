@@ -18,8 +18,8 @@ export default function HuntDetail() {
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
+        title: "Obehörig",
+        description: "Du är utloggad. Loggar in igen...",
         variant: "destructive",
       });
       setTimeout(() => {
@@ -52,10 +52,10 @@ export default function HuntDetail() {
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Hunt List
+            Tillbaka till Jaktlista
           </Button>
           <h1 className="text-3xl font-bold text-charcoal mb-2">
-            Hunt Details - {hunt ? new Date(hunt.huntDate).toLocaleDateString() : 'Loading...'}
+            Jaktdetaljer - {hunt ? new Date(hunt.huntDate).toLocaleDateString() : 'Laddar...'}
           </h1>
         </div>
         
@@ -86,10 +86,10 @@ export default function HuntDetail() {
             {/* Hunt Information */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Hunt Information</h3>
+                <h3 className="font-bold text-xl text-charcoal mb-4">Jaktinformation</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">Date</p>
+                    <p className="text-sm text-gray-500 font-medium">Datum</p>
                     <p className="text-charcoal">
                       {new Date(hunt.huntDate).toLocaleDateString('en-US', {
                         year: 'numeric',
@@ -99,11 +99,11 @@ export default function HuntDetail() {
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">Species</p>
+                    <p className="text-sm text-gray-500 font-medium">Art</p>
                     <p className="text-charcoal capitalize">{hunt.species}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <p className="text-sm text-gray-500 font-medium">Location</p>
+                    <p className="text-sm text-gray-500 font-medium">Plats</p>
                     <p className="text-charcoal">{hunt.location}</p>
                   </div>
                   <div>
