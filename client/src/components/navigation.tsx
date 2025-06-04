@@ -1,11 +1,14 @@
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/logo";
 
 export default function Navigation() {
   const { user } = useAuth();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   
   const { data: notifications } = useQuery({
     queryKey: ["/api/notifications"],
@@ -22,6 +25,7 @@ export default function Navigation() {
             <span className="text-white font-bold text-xl">AfterHunt</span>
           </div>
           
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
             <a 
               href="/"
@@ -106,14 +110,108 @@ export default function Navigation() {
             </div>
           </div>
           
+          {/* Mobile menu button */}
           <div className="md:hidden">
-            <Button variant="ghost" size="sm" className="text-white">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white hover:text-amber p-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
             </Button>
           </div>
         </div>
+
+        {/* Mobile Navigation Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-hunter">
+              <a 
+                href="/"
+                className="block text-white hover:text-amber transition-colors px-3 py-2 rounded text-base font-medium"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                🏆 Trofévägg
+              </a>
+              <a 
+                href="/add-hunt"
+                className="block text-white hover:text-amber transition-colors px-3 py-2 rounded text-base font-medium"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                ➕ Lägg till Jakt
+              </a>
+              <a 
+                href="/friends"
+                className="block text-white hover:text-amber transition-colors px-3 py-2 rounded text-base font-medium relative"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                👥 Vänner
+                {unreadCount > 0 && (
+                  <Badge className="ml-2 bg-burnt-orange text-white text-xs">
+                    {unreadCount}
+                  </Badge>
+                )}
+              </a>
+              <a 
+                href="/settings"
+                className="block text-white hover:text-amber transition-colors px-3 py-2 rounded text-base font-medium"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                ⚙️ Inställningar
+              </a>
+              <a 
+                href="/admin"
+                className="block text-white hover:text-amber transition-colors px-3 py-2 rounded text-base font-medium"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                🛡️ Admin
+              </a>
+              
+              {/* Mobile Profile */}
+              <div className="border-t border-forest pt-4 pb-3">
+                <div className="flex items-center px-3">
+                  {user?.profileImageUrl ? (
+                    <img 
+                      src={user.profileImageUrl} 
+                      alt="Profile" 
+                      className="h-8 w-8 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="h-8 w-8 rounded-full bg-forest flex items-center justify-center text-white font-medium">
+                      {user?.firstName?.[0] || user?.email?.[0] || '?'}
+                    </div>
+                  )}
+                  <div className="ml-3">
+                    <div className="text-white text-sm font-medium">
+                      {user?.firstName && user?.lastName 
+                        ? `${user.firstName} ${user.lastName}` 
+                        : user?.email || 'Hunter'
+                      }
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-3 px-3">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full text-white border-white hover:bg-white hover:text-forest"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      window.location.href = '/api/logout';
+                    }}
+                  >
+                    Logga ut
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   );
