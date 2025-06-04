@@ -323,11 +323,11 @@ export const SPECIES_OPTIONS = [
 ] as const;
 
 export const HIT_LOCATIONS = [
-  "hjärta",
-  "lungor",
-  "axel",
-  "nacke",
-  "huvud",
+  "Hjärta",
+  "Lungor",
+  "Axel",
+  "Nacke",
+  "Huvud",
 ] as const;
 
 export const DOG_ROLES = [
