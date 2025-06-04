@@ -108,6 +108,12 @@ export default function HuntForm() {
       
       // Reset form
       form.reset();
+      setSelectedLocation(null);
+      setShowHeatmap(false);
+      setHuntImage(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
       
       // Redirect to trophy wall
       window.location.href = "/";
@@ -331,6 +337,55 @@ export default function HuntForm() {
                 </FormItem>
               )}
             />
+
+            {/* Hunt Image Upload */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700">
+                Bild av fältvilt (valfritt)
+              </label>
+              
+              <div className="flex flex-col space-y-4">
+                {huntImage ? (
+                  <div className="relative">
+                    <img 
+                      src={huntImage} 
+                      alt="Uppladdad jaktbild" 
+                      className="w-full h-48 object-cover rounded-lg border-2 border-gray-200"
+                    />
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      className="absolute top-2 right-2"
+                      onClick={removeImage}
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div 
+                    className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-forest transition-colors"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Camera className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                    <p className="text-gray-600 font-medium mb-2">
+                      Klicka för att ladda upp bild
+                    </p>
+                    <p className="text-sm text-gray-500">
+                      Stöder JPG, PNG upp till 5MB
+                    </p>
+                  </div>
+                )}
+                
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="hidden"
+                />
+              </div>
+            </div>
             
             {/* Submit Button */}
             <div className="flex justify-end">
