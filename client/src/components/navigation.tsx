@@ -45,7 +45,7 @@ export default function Navigation() {
               <svg className="inline w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
-              Lägg till Jakt
+              Lägg till Vilt
             </a>
             <a 
               href="/friends"
@@ -145,7 +145,7 @@ export default function Navigation() {
                 className="block text-white hover:text-amber transition-colors px-3 py-2 rounded text-base font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                ➕ Lägg till Jakt
+                ➕ Lägg till Vilt
               </a>
               <a 
                 href="/friends"
