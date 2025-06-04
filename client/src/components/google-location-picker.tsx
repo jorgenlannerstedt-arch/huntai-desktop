@@ -106,12 +106,16 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
               title: 'Dra mig till jaktplatsen',
               animation: google.maps.Animation.DROP,
               icon: {
-                path: google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,
-                scale: 6,
-                fillColor: '#ff4444',
-                fillOpacity: 0.8,
-                strokeColor: '#ffffff',
-                strokeWeight: 2,
+                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+                  <svg width="24" height="35" viewBox="0 0 24 35" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 23 12 23s12-14 12-23c0-6.6-5.4-12-12-12z" 
+                          fill="#ff4444" stroke="#ffffff" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="6" fill="#ffffff"/>
+                    <circle cx="12" cy="12" r="3" fill="#ff4444"/>
+                  </svg>
+                `),
+                scaledSize: new google.maps.Size(24, 35),
+                anchor: new google.maps.Point(12, 35)
               }
             });
 
@@ -212,6 +216,20 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
     }
   };
 
+  const zoomIn = () => {
+    if (map) {
+      const currentZoom = map.getZoom() || 15;
+      map.setZoom(currentZoom + 1);
+    }
+  };
+
+  const zoomOut = () => {
+    if (map) {
+      const currentZoom = map.getZoom() || 15;
+      map.setZoom(currentZoom - 1);
+    }
+  };
+
   const handleConfirmLocation = () => {
     if (position) {
       onLocationSelect(position.lat, position.lng, address);
@@ -262,11 +280,41 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
           )}
         </div>
 
-        <div 
-          ref={mapRef}
-          className="w-full h-80 rounded-lg border"
-          style={{ minHeight: '320px' }}
-        />
+        <div className="relative">
+          <div 
+            ref={mapRef}
+            className="w-full h-80 rounded-lg border"
+            style={{ minHeight: '320px' }}
+          />
+          
+          {/* Zoom controls */}
+          <div className="absolute top-2 right-2 flex flex-col gap-1 z-10">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={zoomIn}
+              className="w-8 h-8 p-0 bg-white shadow-md hover:bg-gray-50"
+              title="Zooma in"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={zoomOut}
+              className="w-8 h-8 p-0 bg-white shadow-md hover:bg-gray-50"
+              title="Zooma ut"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 12H6" />
+              </svg>
+            </Button>
+          </div>
+        </div>
 
         {!isLoaded && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-100 rounded-lg">
