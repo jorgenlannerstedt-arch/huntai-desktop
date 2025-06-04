@@ -116,6 +116,15 @@ export default function HuntDetail() {
     }
   };
 
+  const getWindDirection = (degrees: number): string => {
+    const directions = [
+      'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+      'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'
+    ];
+    const index = Math.round(degrees / 22.5) % 16;
+    return directions[index];
+  };
+
   if (isLoading || !isAuthenticated) {
     return null;
   }
@@ -287,7 +296,14 @@ export default function HuntDetail() {
                                 {hunt.weatherWindSpeed} m/s
                                 {hunt.weatherWindDirection !== null && (
                                   <span className="text-gray-500 ml-1">
-                                    ({getWindDirection(hunt.weatherWindDirection)})
+                                    ({(() => {
+                                      const directions = [
+                                        'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
+                                        'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'
+                                      ];
+                                      const index = Math.round(hunt.weatherWindDirection / 22.5) % 16;
+                                      return directions[index];
+                                    })()})
                                   </span>
                                 )}
                               </p>
