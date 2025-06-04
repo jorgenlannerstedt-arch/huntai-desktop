@@ -363,6 +363,24 @@ export default function HuntDetail() {
                         <p className="text-sm text-gray-500 font-medium">Vapen</p>
                         <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
                       </div>
+                      {hunt.ammunitionType && (
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Ammunition</p>
+                          <p className="text-charcoal">{hunt.ammunitionType.charAt(0).toUpperCase() + hunt.ammunitionType.slice(1)}</p>
+                        </div>
+                      )}
+                      {hunt.animalAge && (
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Djurets ålder</p>
+                          <p className="text-charcoal">{hunt.animalAge} år</p>
+                        </div>
+                      )}
+                      {hunt.animalWeight && (
+                        <div>
+                          <p className="text-sm text-gray-500 font-medium">Djurets vikt</p>
+                          <p className="text-charcoal">{hunt.animalWeight} kg</p>
+                        </div>
+                      )}
                     </div>
 
                     {/* Dog Information */}
