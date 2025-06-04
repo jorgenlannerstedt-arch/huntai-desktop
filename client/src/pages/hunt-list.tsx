@@ -55,10 +55,10 @@ export default function HuntList() {
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            Back to Trophy Wall
+            Tillbaka till Trofévägg
           </Button>
-          <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName} Hunts</h1>
-          <p className="text-gray-600">All recorded hunts for this species</p>
+          <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName} Jakter</h1>
+          <p className="text-gray-600">Alla registrerade jakter för denna art</p>
         </div>
         
         {isHuntsLoading ? (
@@ -139,8 +139,8 @@ export default function HuntList() {
                 <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
                 </svg>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No {speciesDisplayName.toLowerCase()} hunts recorded</h3>
-                <p className="text-gray-500">Start by adding your first hunt for this species</p>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Inga {speciesDisplayName.toLowerCase()} jakter registrerade</h3>
+                <p className="text-gray-500">Börja genom att lägga till din första jakt för denna art</p>
               </div>
             )}
           </div>

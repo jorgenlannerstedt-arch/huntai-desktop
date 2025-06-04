@@ -21,8 +21,8 @@ export default function Home() {
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
+        title: "Obehörig",
+        description: "Du är utloggad. Loggar in igen...",
         variant: "destructive",
       });
       setTimeout(() => {
@@ -109,8 +109,8 @@ export default function Home() {
                 <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
                 </svg>
-                <h3 className="text-lg font-medium text-gray-900 mb-2">No hunts recorded yet</h3>
-                <p className="text-gray-500 mb-4">Start building your trophy wall by adding your first hunt</p>
+                <h3 className="text-lg font-medium text-gray-900 mb-2">Inga jakter registrerade än</h3>
+                <p className="text-gray-500 mb-4">Börja bygga din trofévägg genom att lägga till din första jakt</p>
                 <a 
                   href="/add-hunt"
                   className="inline-flex items-center px-4 py-2 bg-forest text-white rounded-lg hover:bg-hunter transition-colors"
@@ -118,7 +118,7 @@ export default function Home() {
                   <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>
-                  Add Your First Hunt
+                  Lägg till din första jakt
                 </a>
               </div>
             )}

@@ -44,8 +44,8 @@ export default function HuntForm() {
     },
     onSuccess: () => {
       toast({
-        title: "Success",
-        description: "Hunt record added successfully!",
+        title: "Framgång",
+        description: "Jaktregistrering tillagd framgångsrikt!",
       });
       
       // Invalidate relevant queries
@@ -60,8 +60,8 @@ export default function HuntForm() {
     },
     onError: (error) => {
       toast({
-        title: "Error",
-        description: "Failed to add hunt record. Please try again.",
+        title: "Fel",
+        description: "Misslyckades att lägga till jaktregistrering. Försök igen.",
         variant: "destructive",
       });
       console.error("Error creating hunt:", error);
