@@ -17,9 +17,9 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <svg className="w-8 h-8 text-amber mr-3" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
-            </svg>
+            <div className="w-8 h-8 bg-amber rounded-full flex items-center justify-center mr-3">
+              <span className="text-forest font-bold text-sm">AH</span>
+            </div>
             <span className="text-white font-bold text-xl">AfterHunt</span>
           </div>
           
@@ -31,7 +31,7 @@ export default function Navigation() {
               <svg className="inline w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
               </svg>
-              Trofé Vägg
+              Trofévägg
             </a>
             <a 
               href="/add-hunt"
