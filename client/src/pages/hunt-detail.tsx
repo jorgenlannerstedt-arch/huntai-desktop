@@ -14,6 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
 import { SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2 } from "lucide-react";
+import { Loader } from "@googlemaps/js-api-loader";
 
 export default function HuntDetail() {
   const { toast } = useToast();
@@ -23,6 +24,7 @@ export default function HuntDetail() {
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState<Partial<Hunt> & { huntImage?: File }>({});
+  const [map, setMap] = useState<google.maps.Map | null>(null);
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -44,10 +46,54 @@ export default function HuntDetail() {
     enabled: isAuthenticated && !!id,
   });
 
-  const { data: mapsConfig } = useQuery({
+  const { data: mapsConfig } = useQuery<{ apiKey: string }>({
     queryKey: ['/api/maps-config'],
     enabled: isAuthenticated,
   });
+
+  // Initialize Google Maps
+  useEffect(() => {
+    if (hunt?.latitude && hunt?.longitude && mapsConfig?.apiKey && !map) {
+      const loader = new Loader({
+        apiKey: mapsConfig.apiKey,
+        version: "weekly",
+      });
+
+      loader.load().then(() => {
+        const mapElement = document.getElementById("hunt-detail-map");
+        if (mapElement) {
+          const newMap = new google.maps.Map(mapElement, {
+            center: { lat: hunt.latitude!, lng: hunt.longitude! },
+            zoom: 15,
+            mapTypeId: google.maps.MapTypeId.TERRAIN,
+            zoomControl: true,
+            mapTypeControl: true,
+            scaleControl: true,
+            streetViewControl: false,
+            rotateControl: false,
+            fullscreenControl: true,
+          });
+
+          // Add marker for hunt location
+          new google.maps.Marker({
+            position: { lat: hunt.latitude!, lng: hunt.longitude! },
+            map: newMap,
+            title: `${hunt.species} - ${hunt.huntDate}`,
+            icon: {
+              url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#DC2626">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+              `),
+              scaledSize: new google.maps.Size(32, 32),
+            },
+          });
+
+          setMap(newMap);
+        }
+      });
+    }
+  }, [hunt, mapsConfig, map]);
 
   const updateHuntMutation = useMutation({
     mutationFn: async (data: Partial<Hunt> & { huntImage?: File }) => {
@@ -567,17 +613,14 @@ export default function HuntDetail() {
               <CardContent className="p-6">
                 <h3 className="font-bold text-xl text-charcoal mb-4">Skottplats</h3>
                 {hunt.latitude && hunt.longitude && mapsConfig?.apiKey ? (
-                  <div className="w-full h-64 rounded-lg overflow-hidden">
+                  <div className="w-full h-96 rounded-lg overflow-hidden border">
                     <div 
                       id="hunt-detail-map"
                       className="w-full h-full"
-                      style={{
-                        background: `url('https://maps.googleapis.com/maps/api/staticmap?center=${hunt.latitude},${hunt.longitude}&zoom=15&size=600x400&markers=color:red%7C${hunt.latitude},${hunt.longitude}&maptype=terrain&key=${mapsConfig.apiKey}') center/cover`
-                      }}
                     />
                   </div>
                 ) : (
-                  <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <div className="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
                     <p className="text-gray-500">Ingen platsdata tillgänglig</p>
                   </div>
                 )}
