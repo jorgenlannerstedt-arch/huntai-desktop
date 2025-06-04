@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import GoogleLocationPicker from "@/components/google-location-picker";
 import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
+import ShotDetector from "@/components/shot-detector";
 import { Camera, X } from "lucide-react";
 import { z } from "zod";
 
@@ -28,6 +29,7 @@ export default function HuntForm() {
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [huntImage, setHuntImage] = useState<string | null>(null);
+  const [shotDetectorActive, setShotDetectorActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   const form = useForm<FormData>({
@@ -140,6 +142,29 @@ export default function HuntForm() {
     return location.charAt(0).toUpperCase() + location.slice(1);
   };
 
+  const handleShotDetected = (shotData: { lat: number; lng: number; timestamp: Date }) => {
+    // Set the detected location
+    setSelectedLocation({
+      lat: shotData.lat,
+      lng: shotData.lng,
+      address: `Skott detekterat: ${shotData.lat.toFixed(6)}, ${shotData.lng.toFixed(6)}`
+    });
+
+    // Update form with detected location
+    form.setValue('latitude', shotData.lat);
+    form.setValue('longitude', shotData.lng);
+    form.setValue('location', `${shotData.lat.toFixed(6)}, ${shotData.lng.toFixed(6)}`);
+    
+    // Set hunt date to detected time
+    const huntDate = shotData.timestamp.toISOString().split('T')[0];
+    form.setValue('huntDate', huntDate);
+
+    toast({
+      title: "Skott registrerat!",
+      description: "Position och tid har automatiskt fyllts i formuläret.",
+    });
+  };
+
   return (
     <Card>
       <CardContent className="p-4 sm:p-6 lg:p-8">
@@ -189,6 +214,15 @@ export default function HuntForm() {
                     <FormMessage />
                   </FormItem>
                 )}
+              />
+            </div>
+
+            {/* Shot Detector */}
+            <div className="space-y-4">
+              <ShotDetector
+                onShotDetected={handleShotDetected}
+                isActive={shotDetectorActive}
+                onToggle={setShotDetectorActive}
               />
             </div>
             
