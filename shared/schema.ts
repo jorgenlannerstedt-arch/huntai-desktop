@@ -52,6 +52,7 @@ export const hunts = pgTable("hunts", {
   hitLocation: varchar("hit_location"),
   weapon: text("weapon"),
   notes: text("notes"),
+  huntImageUrl: varchar("hunt_image_url"), // URL to uploaded hunt image
   createdAt: timestamp("created_at").defaultNow(),
 });
 

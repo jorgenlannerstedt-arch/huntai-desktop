@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import GoogleLocationPicker from "@/components/google-location-picker";
 import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
+import { Camera, X } from "lucide-react";
 import { z } from "zod";
 
 const formSchema = insertHuntSchema.extend({
@@ -26,6 +27,8 @@ export default function HuntForm() {
   const queryClient = useQueryClient();
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
+  const [huntImage, setHuntImage] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -43,6 +46,34 @@ export default function HuntForm() {
     },
   });
 
+  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) { // 5MB limit
+        toast({
+          title: "Fel",
+          description: "Bilden är för stor. Max 5MB tillåtet.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const result = event.target?.result as string;
+        setHuntImage(result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const removeImage = () => {
+    setHuntImage(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
   const handleLocationSelect = (lat: number, lng: number, address?: string) => {
     setSelectedLocation({ lat, lng, address });
     form.setValue('latitude', lat);
@@ -59,7 +90,8 @@ export default function HuntForm() {
       const huntData = {
         ...data,
         date: data.huntDate,
-        huntDate: undefined
+        huntDate: undefined,
+        huntImageUrl: huntImage || null,
       };
       const response = await apiRequest("POST", "/api/hunts", huntData);
       return response.json();
