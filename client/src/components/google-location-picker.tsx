@@ -106,16 +106,9 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
               title: 'Dra mig till jaktplatsen',
               animation: google.maps.Animation.DROP,
               icon: {
-                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                  <svg width="24" height="35" viewBox="0 0 24 35" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 23 12 23s12-14 12-23c0-6.6-5.4-12-12-12z" 
-                          fill="#ff4444" stroke="#ffffff" stroke-width="2"/>
-                    <circle cx="12" cy="12" r="6" fill="#ffffff"/>
-                    <circle cx="12" cy="12" r="3" fill="#ff4444"/>
-                  </svg>
-                `),
-                scaledSize: new google.maps.Size(24, 35),
-                anchor: new google.maps.Point(12, 35)
+                url: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png',
+                scaledSize: new google.maps.Size(32, 32),
+                anchor: new google.maps.Point(16, 32)
               }
             });
 
