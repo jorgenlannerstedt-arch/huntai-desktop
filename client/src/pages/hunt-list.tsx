@@ -106,27 +106,27 @@ export default function HuntList() {
                       <p className="text-gray-600">{hunt.location}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-500">Distance</p>
+                      <p className="text-sm text-gray-500">Avstånd</p>
                       <p className="font-bold text-forest">
-                        {hunt.shootingDistance ? `${hunt.shootingDistance} yards` : 'N/A'}
+                        {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
                       </p>
                     </div>
                   </div>
                   <div className="grid grid-cols-3 gap-4 text-sm">
                     <div>
-                      <p className="text-gray-500">Shots</p>
+                      <p className="text-gray-500">Skott</p>
                       <p className="font-medium">{hunt.shotsFired || 1}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Hit</p>
-                      <p className="font-medium">{hunt.hitLocation || 'N/A'}</p>
+                      <p className="text-gray-500">Träff</p>
+                      <p className="font-medium">{hunt.hitLocation || 'Ej angivet'}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Weapon</p>
+                      <p className="text-gray-500">Vapen</p>
                       <p className="font-medium">
                         {hunt.weapon ? 
                           (hunt.weapon.length > 20 ? hunt.weapon.substring(0, 20) + '...' : hunt.weapon) 
-                          : 'N/A'
+                          : 'Ej angivet'
                         }
                       </p>
                     </div>

@@ -57,26 +57,26 @@ export default function Home() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-charcoal mb-2">My Trophy Wall</h1>
-          <p className="text-gray-600">Your hunting achievements and records</p>
+          <h1 className="text-3xl font-bold text-charcoal mb-2">Min Trofé Vägg</h1>
+          <p className="text-gray-600">Dina jaktprestationer och rekord</p>
           <div className="mt-4 flex items-center space-x-6 text-sm text-gray-500">
             <span>
               <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
               </svg>
-              Total Hunts: <strong className="text-charcoal">{totalHunts}</strong>
+              Totalt Jakter: <strong className="text-charcoal">{totalHunts}</strong>
             </span>
             <span>
               <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M5 16L3 14v-4l2-2v1.5L7 12l2-2.5V8l2 2v4l-2 2v-1.5L7 12l-2 2.5V16z"/>
               </svg>
-              Species: <strong className="text-charcoal">{totalSpecies}</strong>
+              Arter: <strong className="text-charcoal">{totalSpecies}</strong>
             </span>
             <span>
               <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V8h14v11H5z"/>
               </svg>
-              Years Active: <strong className="text-charcoal">{yearsActive}</strong>
+              År Aktiv: <strong className="text-charcoal">{yearsActive}</strong>
             </span>
           </div>
         </div>

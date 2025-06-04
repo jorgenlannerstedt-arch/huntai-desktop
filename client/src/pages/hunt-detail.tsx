@@ -107,22 +107,22 @@ export default function HuntDetail() {
                     <p className="text-charcoal">{hunt.location}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">Distance</p>
+                    <p className="text-sm text-gray-500 font-medium">Avstånd</p>
                     <p className="text-charcoal">
-                      {hunt.shootingDistance ? `${hunt.shootingDistance} yards` : 'Not recorded'}
+                      {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej registrerat'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">Shots Fired</p>
+                    <p className="text-sm text-gray-500 font-medium">Antal skott</p>
                     <p className="text-charcoal">{hunt.shotsFired || 1}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">Hit Location</p>
-                    <p className="text-charcoal">{hunt.hitLocation || 'Not recorded'}</p>
+                    <p className="text-sm text-gray-500 font-medium">Träffplats</p>
+                    <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 font-medium">Weapon</p>
-                    <p className="text-charcoal">{hunt.weapon || 'Not recorded'}</p>
+                    <p className="text-sm text-gray-500 font-medium">Vapen</p>
+                    <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
                   </div>
                 </div>
                 {hunt.notes && (

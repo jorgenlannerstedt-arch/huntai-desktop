@@ -70,13 +70,13 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance 
             <svg className="inline w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 24 24">
               <path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V8h14v11H5z"/>
             </svg>
-            Last: {formatDate(lastHuntDate)}
+            Senast: {formatDate(lastHuntDate)}
           </p>
           <p>
             <svg className="inline w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
             </svg>
-            Best: {bestDistance ? `${bestDistance} yards` : 'N/A'}
+            Bästa: {bestDistance ? `${bestDistance} m` : 'Ej angivet'}
           </p>
         </div>
       </div>
