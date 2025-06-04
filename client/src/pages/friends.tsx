@@ -107,7 +107,7 @@ export default function Friends() {
                                 : friend.email
                               }
                             </p>
-                            <p className="text-sm text-gray-500">Active hunter</p>
+                            <p className="text-sm text-gray-500">Aktiv jägare</p>
                           </div>
                         </div>
                         <Button variant="ghost" size="sm" className="text-hunter hover:text-forest">
@@ -123,8 +123,8 @@ export default function Friends() {
                         <svg className="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
-                        <h3 className="text-lg font-medium text-gray-900 mb-2">No friends yet</h3>
-                        <p className="text-gray-500">Connect with other hunters to share your achievements</p>
+                        <h3 className="text-lg font-medium text-gray-900 mb-2">Inga vänner än</h3>
+                        <p className="text-gray-500">Anslut med andra jägare för att dela dina prestationer</p>
                       </div>
                     )}
                   </div>
@@ -137,7 +137,7 @@ export default function Friends() {
           <div>
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Recent Activity</h3>
+                <h3 className="font-bold text-xl text-charcoal mb-4">Senaste Aktivitet</h3>
                 
                 {isNotificationsLoading ? (
                   <div className="space-y-4">
@@ -153,7 +153,7 @@ export default function Friends() {
                     {recentActivity.map((activity) => (
                       <div key={activity.id} className="border-l-4 border-forest pl-4">
                         <p className="text-sm font-medium text-charcoal">
-                          {activity.fromUser?.firstName || 'A friend'} {activity.message}
+                          {activity.fromUser?.firstName || 'En vän'} {activity.message}
                         </p>
                         <p className="text-xs text-gray-500">
                           {new Date(activity.createdAt!).toLocaleDateString()}
@@ -162,7 +162,7 @@ export default function Friends() {
                     ))}
                     {recentActivity.length === 0 && (
                       <div className="text-center py-4">
-                        <p className="text-gray-500 text-sm">No recent activity</p>
+                        <p className="text-gray-500 text-sm">Ingen senaste aktivitet</p>
                       </div>
                     )}
                   </div>

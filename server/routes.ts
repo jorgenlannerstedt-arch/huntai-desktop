@@ -17,7 +17,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
+      res.status(500).json({ message: "Misslyckades att hämta användare" });
     }
   });
 
@@ -37,8 +37,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           userId: friend.id,
           fromUserId: userId,
           type: "hunt_shared",
-          title: "New Hunt",
-          message: `${user?.firstName || 'A friend'} bagged a ${huntData.species}!`,
+          title: "Ny Jakt",
+          message: `${user?.firstName || 'En vän'} sköt en ${huntData.species}!`,
           huntId: hunt.id,
         });
       }
