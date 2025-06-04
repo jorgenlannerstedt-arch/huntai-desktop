@@ -27,10 +27,9 @@ export default function Settings() {
     
     setCheckingUsername(true);
     try {
-      const response = await apiRequest(`/api/user/check-username/${usernameToCheck}`, {
-        method: "GET"
-      });
-      setUsernameAvailable((response as any).available);
+      const response = await fetch(`/api/user/check-username/${usernameToCheck}`);
+      const data = await response.json();
+      setUsernameAvailable(data.available);
     } catch (error) {
       setUsernameAvailable(false);
     } finally {
@@ -42,10 +41,14 @@ export default function Settings() {
     mutationFn: async (newUsername: string) => {
       const formData = new FormData();
       formData.append("username", newUsername);
-      return await apiRequest("/api/user/profile", {
+      const response = await fetch("/api/user/profile", {
         method: "PUT",
         body: formData,
       });
+      if (!response.ok) {
+        throw new Error("Failed to update username");
+      }
+      return await response.json();
     },
     onSuccess: () => {
       toast({
@@ -73,7 +76,7 @@ export default function Settings() {
   };
 
   const handleSaveUsername = () => {
-    if (username && username !== user?.username && usernameAvailable) {
+    if (username && username !== (user as any)?.username && usernameAvailable) {
       updateUsernameMutation.mutate(username);
     }
   };
@@ -145,7 +148,7 @@ export default function Settings() {
                   <p className="text-sm text-green-500 mt-1">Användarnamnet är tillgängligt</p>
                 )}
                 
-                {username && username !== user?.username && usernameAvailable && (
+                {username && username !== (user as any)?.username && usernameAvailable && (
                   <Button 
                     onClick={handleSaveUsername} 
                     disabled={updateUsernameMutation.isPending}
@@ -156,9 +159,9 @@ export default function Settings() {
                   </Button>
                 )}
                 
-                {user?.username && (
+                {(user as any)?.username && (
                   <p className="text-sm text-gray-600 mt-2">
-                    Nuvarande: <span className="font-medium">{user.username}</span>
+                    Nuvarande: <span className="font-medium">{(user as any).username}</span>
                   </p>
                 )}
               </div>
