@@ -19,6 +19,7 @@ export default function HuntDetail() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
   const { id } = useParams<{ id: string }>();
+  const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState<Partial<Hunt> & { huntImage?: File }>({});
@@ -94,6 +95,38 @@ export default function HuntDetail() {
     },
   });
 
+  // Delete hunt mutation
+  const deleteHuntMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch(`/api/hunts/${id}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      if (!response.ok) {
+        throw new Error('Failed to delete hunt');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Raderat",
+        description: "Jakten har raderats.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/trophy-summary'] });
+      setLocation('/');
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte radera jakten. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleEdit = () => {
     if (hunt) {
       setEditData({ ...hunt });
@@ -108,6 +141,12 @@ export default function HuntDetail() {
   const handleCancel = () => {
     setIsEditing(false);
     setEditData({});
+  };
+
+  const handleDelete = () => {
+    if (window.confirm('Är du säker på att du vill radera denna jakt? Detta kan inte ångras.')) {
+      deleteHuntMutation.mutate();
+    }
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -188,17 +227,29 @@ export default function HuntDetail() {
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-bold text-xl text-charcoal">Jaktinformation</h3>
                   {!isEditing ? (
-                    <Button 
-                      onClick={handleEdit}
-                      variant="outline"
-                      size="sm"
-                      className="text-forest border-forest hover:bg-forest hover:text-white"
-                    >
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                      </svg>
-                      Redigera
-                    </Button>
+                    <div className="space-x-2">
+                      <Button 
+                        onClick={handleEdit}
+                        variant="outline"
+                        size="sm"
+                        className="text-forest border-forest hover:bg-forest hover:text-white"
+                      >
+                        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        Redigera
+                      </Button>
+                      <Button 
+                        onClick={handleDelete}
+                        disabled={deleteHuntMutation.isPending}
+                        variant="outline"
+                        size="sm"
+                        className="text-red-600 border-red-600 hover:bg-red-600 hover:text-white"
+                      >
+                        <Trash2 className="w-4 h-4 mr-2" />
+                        {deleteHuntMutation.isPending ? "Raderar..." : "Radera"}
+                      </Button>
+                    </div>
                   ) : (
                     <div className="space-x-2">
                       <Button 
