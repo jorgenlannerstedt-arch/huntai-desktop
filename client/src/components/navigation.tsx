@@ -2,6 +2,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Logo from "@/components/logo";
 
 export default function Navigation() {
   const { user } = useAuth();
@@ -17,9 +18,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <div className="w-8 h-8 bg-amber rounded-full flex items-center justify-center mr-3">
-              <span className="text-forest font-bold text-sm">AH</span>
-            </div>
+            <Logo size="small" className="mr-3" />
             <span className="text-white font-bold text-xl">AfterHunt</span>
           </div>
           

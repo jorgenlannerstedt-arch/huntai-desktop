@@ -11,6 +11,7 @@ import AddHunt from "@/pages/add-hunt";
 import HuntList from "@/pages/hunt-list";
 import HuntDetail from "@/pages/hunt-detail";
 import Friends from "@/pages/friends";
+import Settings from "@/pages/settings";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -26,6 +27,7 @@ function Router() {
           <Route path="/hunts/:species" component={HuntList} />
           <Route path="/hunt/:id" component={HuntDetail} />
           <Route path="/friends" component={Friends} />
+          <Route path="/settings" component={Settings} />
         </>
       )}
       <Route component={NotFound} />

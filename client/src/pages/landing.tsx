@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import Logo from "@/components/logo";
 
 export default function Landing() {
   return (
@@ -7,9 +8,7 @@ export default function Landing() {
       <Card className="w-full max-w-md">
         <CardContent className="pt-6 text-center">
           <div className="flex items-center justify-center mb-6">
-            <div className="w-16 h-16 bg-forest rounded-full flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">AH</span>
-            </div>
+            <Logo size="large" />
           </div>
           
           <h1 className="text-3xl font-bold text-charcoal mb-2">AfterHunt</h1>
