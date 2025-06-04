@@ -145,6 +145,10 @@ export default function HuntForm() {
     return location.charAt(0).toUpperCase() + location.slice(1);
   };
 
+  const getDogRoleDisplayName = (role: string): string => {
+    return role.charAt(0).toUpperCase() + role.slice(1);
+  };
+
   const handleShotDetected = (shotData: { lat: number; lng: number; timestamp: Date }) => {
     // Set the detected location
     setSelectedLocation({
@@ -497,7 +501,7 @@ export default function HuntForm() {
                         <SelectContent>
                           {DOG_ROLES.map((role) => (
                             <SelectItem key={role} value={role}>
-                              {role}
+                              {getDogRoleDisplayName(role)}
                             </SelectItem>
                           ))}
                         </SelectContent>
