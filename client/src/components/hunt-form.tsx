@@ -633,7 +633,7 @@ export default function HuntForm() {
             {/* Hunt Image Upload */}
             <div className="space-y-2">
               <label className="text-sm font-medium text-gray-700">
-                Bild av fält vilt (valfritt)
+                Bild av fällt vilt (valfritt)
               </label>
               
               <div className="flex flex-col space-y-4">
