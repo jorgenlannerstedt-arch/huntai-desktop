@@ -121,7 +121,7 @@ export default function HuntList() {
                       <p className="font-medium">{hunt.shotsFired || 1}</p>
                     </div>
                     <div>
-                      <p className="text-gray-500">Träff</p>
+                      <p className="text-gray-500">Träffplats</p>
                       <p className="font-medium">{hunt.hitLocation || 'Ej angivet'}</p>
                     </div>
                     <div>
