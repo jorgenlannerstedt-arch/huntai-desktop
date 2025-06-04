@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 interface SearchResult {
   id: string;
   username: string;
+  email: string;
   firstName?: string;
   lastName?: string;
   profileImageUrl?: string;
@@ -83,7 +84,20 @@ export default function UserSearch() {
     if (searchUser.firstName && searchUser.lastName) {
       return `${searchUser.firstName} ${searchUser.lastName}`;
     }
-    return "Okänd användare";
+    return searchUser.email || "Okänd användare";
+  };
+
+  const getUserSecondaryInfo = (searchUser: SearchResult) => {
+    if (searchUser.username && searchUser.firstName && searchUser.lastName) {
+      return `${searchUser.firstName} ${searchUser.lastName}`;
+    }
+    if (searchUser.username && searchUser.email) {
+      return searchUser.email;
+    }
+    if (!searchUser.username && searchUser.email) {
+      return null; // Don't show email twice
+    }
+    return null;
   };
 
   return (
@@ -98,7 +112,7 @@ export default function UserSearch() {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
-            placeholder="Sök efter användarnamn..."
+            placeholder="Sök efter användarnamn, e-post eller namn..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -133,9 +147,9 @@ export default function UserSearch() {
                       <p className="font-medium text-charcoal">
                         {getUserDisplayName(searchUser)}
                       </p>
-                      {searchUser.firstName && searchUser.lastName && (
+                      {getUserSecondaryInfo(searchUser) && (
                         <p className="text-sm text-gray-500">
-                          {searchUser.firstName} {searchUser.lastName}
+                          {getUserSecondaryInfo(searchUser)}
                         </p>
                       )}
                     </div>

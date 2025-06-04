@@ -232,11 +232,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.json([]);
       }
       
-      // Search for users by username (excluding current user)
+      // Search for users by username, email, first name, or last name (excluding current user)
       const searchResults = await db
         .select({
           id: users.id,
           username: users.username,
+          email: users.email,
           firstName: users.firstName,
           lastName: users.lastName,
           profileImageUrl: users.profileImageUrl
@@ -244,7 +245,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .from(users)
         .where(
           and(
-            sql`${users.username} ILIKE ${`%${query}%`}`,
+            sql`(${users.username} ILIKE ${`%${query}%`} OR ${users.email} ILIKE ${`%${query}%`} OR ${users.firstName} ILIKE ${`%${query}%`} OR ${users.lastName} ILIKE ${`%${query}%`})`,
             sql`${users.id} != ${currentUserId}`
           )
         )
