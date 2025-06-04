@@ -96,15 +96,26 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
             }
           });
 
-          // Add initial marker if position exists
-          if (position) {
+          // Always add a draggable marker - either at initial position or map center
+          const initialPos = position || mapInstance.getCenter();
+          if (initialPos) {
             const markerInstance = new google.maps.Marker({
-              position: position,
+              position: initialPos,
               map: mapInstance,
               draggable: true,
-              title: 'Jaktplats'
+              title: 'Dra mig till jaktplatsen',
+              animation: google.maps.Animation.DROP,
+              icon: {
+                path: google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,
+                scale: 6,
+                fillColor: '#ff4444',
+                fillOpacity: 0.8,
+                strokeColor: '#ffffff',
+                strokeWeight: 2,
+              }
             });
 
+            // Handle marker drag
             markerInstance.addListener('dragend', () => {
               const newPos = markerInstance.getPosition();
               if (newPos) {
@@ -112,7 +123,20 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
               }
             });
 
+            // Handle marker click
+            markerInstance.addListener('click', () => {
+              const currentPos = markerInstance.getPosition();
+              if (currentPos) {
+                handlePositionChange(currentPos.lat(), currentPos.lng());
+              }
+            });
+
             setMarker(markerInstance);
+            
+            // If we have a position, update form immediately
+            if (position) {
+              handlePositionChange(position.lat, position.lng);
+            }
           }
         }
       } catch (error) {
@@ -199,7 +223,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-charcoal">Välj Jaktplats</CardTitle>
         <p className="text-sm text-gray-600">
-          Klicka på kartan för att välja position eller använd din nuvarande position
+          Dra den röda markören till rätt position eller klicka på kartan för att flytta den
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
