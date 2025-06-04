@@ -200,16 +200,14 @@ export default function Settings() {
                 </SelectContent>
               </Select>
               
-              {selectedCountry && (
-                <Button 
-                  onClick={() => updateProfileMutation.mutate({ country: selectedCountry })} 
-                  disabled={updateProfileMutation.isPending || selectedCountry === (user as any)?.country}
-                  className="mt-3 bg-rust hover:bg-rust/90 w-full"
-                  size="sm"
-                >
-                  {updateProfileMutation.isPending ? "Sparar..." : "Spara land"}
-                </Button>
-              )}
+              <Button 
+                onClick={() => updateProfileMutation.mutate({ country: selectedCountry })} 
+                disabled={updateProfileMutation.isPending || !selectedCountry || selectedCountry === (user as any)?.country}
+                className="mt-3 bg-rust hover:bg-rust/90 w-full"
+                size="sm"
+              >
+                {updateProfileMutation.isPending ? "Sparar..." : "Spara land"}
+              </Button>
               
               {(user as any)?.country && (
                 <p className="text-sm text-gray-600 mt-2">
