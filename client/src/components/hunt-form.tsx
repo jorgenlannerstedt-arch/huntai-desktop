@@ -36,7 +36,6 @@ export default function HuntForm() {
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [huntImage, setHuntImage] = useState<string | null>(null);
   const [shotDetectorActive, setShotDetectorActive] = useState(false);
-  const [loadingLocation, setLoadingLocation] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   const form = useForm<FormData>({
@@ -59,51 +58,7 @@ export default function HuntForm() {
     },
   });
 
-  // Get user's current location on component mount
-  useEffect(() => {
-    const getCurrentLocation = () => {
-      if (navigator.geolocation) {
-        setLoadingLocation(true);
-        navigator.geolocation.getCurrentPosition(
-          (position) => {
-            const { latitude, longitude } = position.coords;
-            setSelectedLocation({ lat: latitude, lng: longitude });
-            form.setValue('latitude', latitude);
-            form.setValue('longitude', longitude);
-            setShowHeatmap(true);
-            setLoadingLocation(false);
-            
-            toast({
-              title: "Position hämtad",
-              description: "Din nuvarande position används som standard för jakten.",
-            });
-          },
-          (error) => {
-            console.error("Error getting location:", error);
-            setLoadingLocation(false);
-            toast({
-              title: "Kunde inte hämta position",
-              description: "Du kan markera din position manuellt på kartan.",
-              variant: "destructive",
-            });
-          },
-          {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 300000 // 5 minutes
-          }
-        );
-      } else {
-        toast({
-          title: "Geolokalisering stöds inte",
-          description: "Du kan markera din position manuellt på kartan.",
-          variant: "destructive",
-        });
-      }
-    };
 
-    getCurrentLocation();
-  }, [form, toast]);
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -357,11 +312,6 @@ export default function HuntForm() {
             
             {/* Location Picker with Google Maps */}
             <div className="space-y-4">
-              {loadingLocation && (
-                <div className="flex items-center justify-center p-4 bg-blue-50 rounded-lg border border-blue-200">
-                  <div className="text-blue-600 font-medium">Hämtar din nuvarande position...</div>
-                </div>
-              )}
               <SimpleLocationPicker 
                 onLocationSelect={handleLocationSelect}
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}

@@ -246,20 +246,6 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
           handlePositionChange(defaultPos.lat, defaultPos.lng);
         }
 
-        // Try to get user's location automatically
-        if (navigator.geolocation && !initialPosition) {
-          navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              const userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-              mapInstance.setCenter(userPos);
-              markerInstance.setPosition(userPos);
-              handlePositionChange(userPos.lat, userPos.lng);
-            },
-            (error) => console.warn('Could not get user location:', error),
-            { enableHighAccuracy: true, timeout: 5000 }
-          );
-        }
-
       } catch (error) {
         console.error('Error initializing map:', error);
       }
