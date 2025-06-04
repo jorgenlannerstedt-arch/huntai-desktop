@@ -32,6 +32,7 @@ export interface IStorage {
   getUserHunts(userId: string): Promise<Hunt[]>;
   getHunt(id: number): Promise<Hunt | undefined>;
   updateHunt(id: number, updates: Partial<Hunt>): Promise<Hunt>;
+  deleteHunt(id: number): Promise<void>;
   getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]>;
   getTrophySummary(userId: string): Promise<Array<{
     species: string;
@@ -122,6 +123,10 @@ export class DatabaseStorage implements IStorage {
       .where(eq(hunts.id, id))
       .returning();
     return hunt;
+  }
+
+  async deleteHunt(id: number): Promise<void> {
+    await db.delete(hunts).where(eq(hunts.id, id));
   }
 
   async getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]> {
