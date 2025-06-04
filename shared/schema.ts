@@ -54,6 +54,7 @@ export const hunts = pgTable("hunts", {
   shotsFired: integer("shots_fired").default(1),
   hitLocation: varchar("hit_location"),
   weapon: text("weapon"),
+  ammunitionType: varchar("ammunition_type"), // "kula" eller "hagel"
   notes: text("notes"),
   huntImageUrl: varchar("hunt_image_url"), // URL to uploaded hunt image
   // Dog information
@@ -335,4 +336,9 @@ export const DOG_ROLES = [
   "markörande",
   "apporterande",
   "övrigt"
+] as const;
+
+export const AMMUNITION_TYPES = [
+  "kula",
+  "hagel"
 ] as const;
