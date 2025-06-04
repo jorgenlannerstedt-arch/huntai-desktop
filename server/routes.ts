@@ -30,24 +30,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Profile update route
-  app.patch('/api/auth/profile', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { profileImageUrl, country } = req.body;
-      
-      const updates: any = {};
-      if (profileImageUrl !== undefined) updates.profileImageUrl = profileImageUrl;
-      if (country !== undefined) updates.country = country;
-      
-      const updatedUser = await storage.updateUserProfile(userId, updates);
-      res.json(updatedUser);
-    } catch (error) {
-      console.error("Error updating profile:", error);
-      res.status(500).json({ message: "Misslyckades att uppdatera profil" });
-    }
-  });
-
-  // Profile update route (POST)
   app.post('/api/auth/profile', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
