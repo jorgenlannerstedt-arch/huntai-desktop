@@ -18,7 +18,7 @@ export default function AppLogoUpload() {
 
   const updateLogoMutation = useMutation({
     mutationFn: async (logoUrl: string) => {
-      const response = await apiRequest("POST", "/api/admin/app-logo", { logoUrl });
+      const response = await apiRequest("/api/admin/app-logo", "POST", { logoUrl });
       return response.json();
     },
     onSuccess: () => {

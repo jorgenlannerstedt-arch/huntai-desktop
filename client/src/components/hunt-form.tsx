@@ -104,7 +104,7 @@ export default function HuntForm() {
         huntDate: data.huntDate, // Keep huntDate as expected by backend
         huntImageUrl: huntImage || null,
       };
-      const response = await apiRequest("POST", "/api/hunts", huntData);
+      const response = await apiRequest("/api/hunts", "POST", huntData);
       return response.json();
     },
     onSuccess: () => {

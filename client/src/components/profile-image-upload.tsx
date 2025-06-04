@@ -16,7 +16,7 @@ export default function ProfileImageUpload() {
 
   const updateProfileMutation = useMutation({
     mutationFn: async (profileImageUrl: string) => {
-      const response = await apiRequest("PATCH", "/api/auth/profile", { profileImageUrl });
+      const response = await apiRequest("/api/auth/profile/update", "POST", { profileImageUrl });
       return response.json();
     },
     onSuccess: () => {
