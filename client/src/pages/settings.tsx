@@ -73,7 +73,7 @@ export default function Settings() {
 
   const handleSaveUsername = () => {
     if (username && username !== (user as any)?.username && usernameAvailable) {
-      updateUsernameMutation.mutate(username);
+      updateProfileMutation.mutate({ username });
     }
   };
 
@@ -147,11 +147,11 @@ export default function Settings() {
                 {username && username !== (user as any)?.username && (
                   <Button 
                     onClick={handleSaveUsername} 
-                    disabled={updateUsernameMutation.isPending || !usernameAvailable}
+                    disabled={updateProfileMutation.isPending || !usernameAvailable}
                     className="mt-3 bg-rust hover:bg-rust/90 w-full"
                     size="sm"
                   >
-                    {updateUsernameMutation.isPending ? "Sparar..." : "Spara användarnamn"}
+                    {updateProfileMutation.isPending ? "Sparar..." : "Spara användarnamn"}
                   </Button>
                 )}
                 
@@ -167,6 +167,50 @@ export default function Settings() {
                   </p>
                 )}
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Country Selection */}
+        <div className="mt-8">
+          <h2 className="text-xl font-semibold text-charcoal mb-4">Land</h2>
+          <div className="bg-white rounded-xl shadow-lg p-6">
+            <div className="space-y-4">
+              <Label htmlFor="country">Välj ditt land</Label>
+              <Select value={selectedCountry} onValueChange={setSelectedCountry}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Välj land" />
+                </SelectTrigger>
+                <SelectContent>
+                  {COUNTRIES.map((country) => (
+                    <SelectItem key={country.code} value={country.code}>
+                      <span className="flex items-center">
+                        <span className="mr-2">{country.flag}</span>
+                        {country.name}
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              
+              {selectedCountry && selectedCountry !== (user as any)?.country && (
+                <Button 
+                  onClick={() => updateProfileMutation.mutate({ country: selectedCountry })} 
+                  disabled={updateProfileMutation.isPending}
+                  className="mt-3 bg-rust hover:bg-rust/90 w-full"
+                  size="sm"
+                >
+                  {updateProfileMutation.isPending ? "Sparar..." : "Spara land"}
+                </Button>
+              )}
+              
+              {(user as any)?.country && (
+                <p className="text-sm text-gray-600 mt-2">
+                  Nuvarande: <span className="font-medium">
+                    {COUNTRIES.find(c => c.code === (user as any).country)?.flag} {COUNTRIES.find(c => c.code === (user as any).country)?.name}
+                  </span>
+                </p>
+              )}
             </div>
           </div>
         </div>
