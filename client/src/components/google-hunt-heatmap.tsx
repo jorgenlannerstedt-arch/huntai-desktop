@@ -60,9 +60,9 @@ export default function GoogleHuntHeatmap({ centerLat, centerLng, radius = 50, c
     .filter(hunt => !centerLat || !centerLng || (hunt.distance && hunt.distance <= radius))
     .sort((a, b) => (a.distance || 0) - (b.distance || 0));
 
-  // Default center on Sweden if no center provided
-  const mapCenter = centerLat && centerLng ? { lat: centerLat, lng: centerLng } : { lat: 62.0, lng: 15.0 };
-  const mapZoom = centerLat && centerLng ? 10 : 5;
+  // Default center on central Sweden if no center provided
+  const mapCenter = centerLat && centerLng ? { lat: centerLat, lng: centerLng } : { lat: 59.3293, lng: 18.0686 };
+  const mapZoom = centerLat && centerLng ? 12 : 8;
 
   // Species colors for markers
   const speciesColors: Record<string, string> = {
@@ -103,6 +103,18 @@ export default function GoogleHuntHeatmap({ centerLat, centerLng, radius = 50, c
             center: mapCenter,
             zoom: mapZoom,
             mapTypeId: google.maps.MapTypeId.TERRAIN,
+            styles: [
+              {
+                featureType: "poi.business",
+                stylers: [{ visibility: "off" }]
+              }
+            ],
+            mapTypeControl: true,
+            mapTypeControlOptions: {
+              style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
+              position: google.maps.ControlPosition.TOP_CENTER,
+            },
+            streetViewControl: false
           });
 
           setMap(mapInstance);

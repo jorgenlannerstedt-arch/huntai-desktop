@@ -20,8 +20,8 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
   const [address, setAddress] = useState<string>('');
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Default center on Sweden
-  const defaultCenter = { lat: 62.0, lng: 15.0 };
+  // Default center on central Sweden with better zoom
+  const defaultCenter = { lat: 59.3293, lng: 18.0686 }; // Stockholm area
 
   useEffect(() => {
     const initMap = async () => {
@@ -46,18 +46,46 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
         if (mapRef.current) {
           const mapInstance = new google.maps.Map(mapRef.current, {
             center: position || defaultCenter,
-            zoom: position ? 13 : 5,
+            zoom: position ? 15 : 8,
             mapTypeId: google.maps.MapTypeId.TERRAIN,
             styles: [
               {
                 featureType: "poi.business",
                 stylers: [{ visibility: "off" }]
               }
-            ]
+            ],
+            mapTypeControl: true,
+            mapTypeControlOptions: {
+              style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
+              position: google.maps.ControlPosition.TOP_CENTER,
+            },
+            streetViewControl: false
           });
 
           setMap(mapInstance);
           setIsLoaded(true);
+
+          // Try to get user's current location if no initial position is set
+          if (!position && navigator.geolocation) {
+            setIsGettingLocation(true);
+            navigator.geolocation.getCurrentPosition(
+              (location) => {
+                const userPos = {
+                  lat: location.coords.latitude,
+                  lng: location.coords.longitude
+                };
+                setPosition(userPos);
+                mapInstance.setCenter(userPos);
+                mapInstance.setZoom(15);
+                setIsGettingLocation(false);
+              },
+              (error) => {
+                console.log('Could not get location:', error);
+                setIsGettingLocation(false);
+              },
+              { timeout: 10000, enableHighAccuracy: true }
+            );
+          }
 
           // Add click listener
           mapInstance.addListener('click', (event: google.maps.MapMouseEvent) => {
