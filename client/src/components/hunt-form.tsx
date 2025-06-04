@@ -103,11 +103,11 @@ export default function HuntForm() {
                 name="species"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Species</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Art</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="focus:ring-forest">
-                          <SelectValue placeholder="Select Species" />
+                          <SelectValue placeholder="Välj art" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -129,7 +129,7 @@ export default function HuntForm() {
                 name="huntDate"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Hunt Date</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Jaktdatum</FormLabel>
                     <FormControl>
                       <Input 
                         type="date" 
@@ -149,10 +149,10 @@ export default function HuntForm() {
               name="location"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Location</FormLabel>
+                  <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="Enter hunt location" 
+                      placeholder="Ange jaktplats" 
                       className="focus:ring-forest"
                       {...field}
                     />
@@ -169,7 +169,7 @@ export default function HuntForm() {
                 name="shootingDistance"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Shooting Distance (yards)</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Skjutavstånd (meter)</FormLabel>
                     <FormControl>
                       <Input 
                         type="number" 
@@ -190,7 +190,7 @@ export default function HuntForm() {
                 name="shotsFired"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Shots Fired</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Antal skott</FormLabel>
                     <FormControl>
                       <Input 
                         type="number" 
@@ -211,11 +211,11 @@ export default function HuntForm() {
                 name="hitLocation"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Hit Location</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Träffplats</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="focus:ring-forest">
-                          <SelectValue placeholder="Select Hit Location" />
+                          <SelectValue placeholder="Välj träffplats" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -238,10 +238,10 @@ export default function HuntForm() {
               name="weapon"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Weapon Used</FormLabel>
+                  <FormLabel className="text-charcoal font-medium">Vapen som användes</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="e.g., Remington 700 .30-06" 
+                      placeholder="t.ex. Remington 700 .30-06" 
                       className="focus:ring-forest"
                       {...field}
                     />
@@ -257,11 +257,11 @@ export default function HuntForm() {
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Notes (Optional)</FormLabel>
+                  <FormLabel className="text-charcoal font-medium">Anteckningar (Valfritt)</FormLabel>
                   <FormControl>
                     <Textarea 
                       rows={4} 
-                      placeholder="Additional details about the hunt..." 
+                      placeholder="Ytterligare detaljer om jakten..." 
                       className="focus:ring-forest resize-none"
                       {...field}
                     />
@@ -284,14 +284,14 @@ export default function HuntForm() {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Adding...
+                    Lägger till...
                   </>
                 ) : (
                   <>
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
-                    Add Hunt Record
+                    Lägg till jaktanteckning
                   </>
                 )}
               </Button>

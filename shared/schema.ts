@@ -47,7 +47,7 @@ export const hunts = pgTable("hunts", {
   location: text("location").notNull(),
   latitude: real("latitude"),
   longitude: real("longitude"),
-  shootingDistance: integer("shooting_distance"), // in yards
+  shootingDistance: integer("shooting_distance"), // in meters
   shotsFired: integer("shots_fired").default(1),
   hitLocation: varchar("hit_location"),
   weapon: text("weapon"),

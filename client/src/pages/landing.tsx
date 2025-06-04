@@ -14,7 +14,7 @@ export default function Landing() {
           
           <h1 className="text-3xl font-bold text-charcoal mb-2">AfterHunt</h1>
           <p className="text-gray-600 mb-8">
-            Track your hunting achievements and connect with fellow hunters
+            Spåra dina jaktprestationer och håll kontakt med andra jägare
           </p>
           
           <div className="space-y-4">
@@ -22,11 +22,11 @@ export default function Landing() {
               className="w-full bg-forest hover:bg-hunter text-white"
               onClick={() => window.location.href = '/api/login'}
             >
-              Sign In to Continue
+              Logga in för att fortsätta
             </Button>
             
             <p className="text-sm text-gray-500">
-              Start building your trophy wall today
+              Börja bygga din trofé vägg idag
             </p>
           </div>
         </CardContent>
