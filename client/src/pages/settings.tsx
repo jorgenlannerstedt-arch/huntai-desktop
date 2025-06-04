@@ -1,12 +1,82 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import ProfileImageUpload from "@/components/profile-image-upload";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Check, X } from "lucide-react";
 
 export default function Settings() {
   const { toast } = useToast();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const queryClient = useQueryClient();
+  const [username, setUsername] = useState((user as any)?.username || "");
+  const [checkingUsername, setCheckingUsername] = useState(false);
+  const [usernameAvailable, setUsernameAvailable] = useState<boolean | null>(null);
+
+  // Check username availability with debouncing
+  const checkUsernameAvailability = async (usernameToCheck: string) => {
+    if (!usernameToCheck || usernameToCheck === (user as any)?.username) {
+      setUsernameAvailable(null);
+      return;
+    }
+    
+    setCheckingUsername(true);
+    try {
+      const response = await apiRequest(`/api/user/check-username/${usernameToCheck}`, {
+        method: "GET"
+      });
+      setUsernameAvailable((response as any).available);
+    } catch (error) {
+      setUsernameAvailable(false);
+    } finally {
+      setCheckingUsername(false);
+    }
+  };
+
+  const updateUsernameMutation = useMutation({
+    mutationFn: async (newUsername: string) => {
+      const formData = new FormData();
+      formData.append("username", newUsername);
+      return await apiRequest("/api/user/profile", {
+        method: "PUT",
+        body: formData,
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Användarnamn uppdaterat",
+        description: "Ditt användarnamn har uppdaterats framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      setUsernameAvailable(null);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error.message || "Kunde inte uppdatera användarnamnet.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleUsernameChange = (value: string) => {
+    setUsername(value);
+    // Debounce username check
+    setTimeout(() => {
+      checkUsernameAvailability(value);
+    }, 500);
+  };
+
+  const handleSaveUsername = () => {
+    if (username && username !== user?.username && usernameAvailable) {
+      updateUsernameMutation.mutate(username);
+    }
+  };
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -44,25 +114,78 @@ export default function Settings() {
           </div>
           
           <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Användarnamn</h2>
             <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
               <div>
-                <h3 className="font-medium text-charcoal">AfterHunt</h3>
-                <p className="text-sm text-gray-600">
-                  Din digitala jaktdagbok med trofévägg, detaljerad jaktspårning och social delning
-                </p>
+                <Label htmlFor="username">Användarnamn</Label>
+                <div className="relative">
+                  <Input
+                    id="username"
+                    value={username}
+                    onChange={(e) => handleUsernameChange(e.target.value)}
+                    placeholder="Välj ett användarnamn"
+                    className="pr-10"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    {checkingUsername && (
+                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600" />
+                    )}
+                    {!checkingUsername && usernameAvailable === true && (
+                      <Check className="h-4 w-4 text-green-500" />
+                    )}
+                    {!checkingUsername && usernameAvailable === false && (
+                      <X className="h-4 w-4 text-red-500" />
+                    )}
+                  </div>
+                </div>
+                {usernameAvailable === false && (
+                  <p className="text-sm text-red-500 mt-1">Detta användarnamn är upptaget</p>
+                )}
+                {usernameAvailable === true && (
+                  <p className="text-sm text-green-500 mt-1">Användarnamnet är tillgängligt</p>
+                )}
+                
+                {username && username !== user?.username && usernameAvailable && (
+                  <Button 
+                    onClick={handleSaveUsername} 
+                    disabled={updateUsernameMutation.isPending}
+                    className="mt-3 bg-rust hover:bg-rust/90"
+                    size="sm"
+                  >
+                    {updateUsernameMutation.isPending ? "Sparar..." : "Spara användarnamn"}
+                  </Button>
+                )}
+                
+                {user?.username && (
+                  <p className="text-sm text-gray-600 mt-2">
+                    Nuvarande: <span className="font-medium">{user.username}</span>
+                  </p>
+                )}
               </div>
-              
-              <div>
-                <h4 className="font-medium text-charcoal text-sm">Funktioner:</h4>
-                <ul className="text-sm text-gray-600 space-y-1 mt-1">
-                  <li>• Spåra jakter med detaljerad information</li>
-                  <li>• Trofévägg med artspecifika statistik</li>
-                  <li>• Vänskap och notifikationer</li>
-                  <li>• Nordiska jaktbara arter</li>
-                  <li>• Egen logotyp</li>
-                </ul>
-              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
+          <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
+            <div>
+              <h3 className="font-medium text-charcoal">AfterHunt</h3>
+              <p className="text-sm text-gray-600">
+                Din digitala jaktdagbok med trofévägg, detaljerad jaktspårning och social delning
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-medium text-charcoal text-sm">Funktioner:</h4>
+              <ul className="text-sm text-gray-600 space-y-1 mt-1">
+                <li>• Spåra jakter med detaljerad information</li>
+                <li>• Trofévägg med artspecifika statistik</li>
+                <li>• Vänskap och notifikationer</li>
+                <li>• Chattfunktionalitet</li>
+                <li>• Nordiska jaktbara arter</li>
+                <li>• Egen logotyp</li>
+              </ul>
             </div>
           </div>
         </div>
