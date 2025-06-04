@@ -209,63 +209,192 @@ export default function HuntDetail() {
                     </div>
                   )}
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">Datum</p>
-                    <p className="text-charcoal">
-                      {(() => {
-                        const date = new Date(hunt.huntDate);
-                        const months = [
-                          'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                          'juli', 'augusti', 'september', 'oktober', 'november', 'december'
-                        ];
-                        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-                      })()}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">Art</p>
-                    <p className="text-charcoal capitalize">{hunt.species}</p>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <p className="text-sm text-gray-500 font-medium">Plats</p>
-                    <p className="text-charcoal">{hunt.location}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">Avstånd</p>
-                    <p className="text-charcoal">
-                      {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej registrerat'}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">Antal skott</p>
-                    <p className="text-charcoal">{hunt.shotsFired || 1}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">Träffplats</p>
-                    <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-gray-500 font-medium">Vapen</p>
-                    <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
-                  </div>
-                </div>
-                {hunt.notes && (
-                  <div className="mt-6">
-                    <p className="text-sm text-gray-500 font-medium mb-2">Anteckningar</p>
-                    <p className="text-charcoal">{hunt.notes}</p>
-                  </div>
-                )}
-                
-                {/* Hunt Image */}
-                {hunt.huntImageUrl && (
-                  <div className="mt-6">
-                    <p className="text-sm text-gray-500 font-medium mb-2">Jaktbild</p>
-                    <img 
-                      src={hunt.huntImageUrl} 
-                      alt="Jaktbild" 
-                      className="w-full max-w-md rounded-lg shadow-md"
-                    />
+{!isEditing ? (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Datum</p>
+                        <p className="text-charcoal">
+                          {(() => {
+                            const date = new Date(hunt.huntDate);
+                            const months = [
+                              'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                              'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                            ];
+                            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                          })()}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Art</p>
+                        <p className="text-charcoal capitalize">{hunt.species}</p>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <p className="text-sm text-gray-500 font-medium">Plats</p>
+                        <p className="text-charcoal">{hunt.location}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Avstånd</p>
+                        <p className="text-charcoal">
+                          {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej registrerat'}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Antal skott</p>
+                        <p className="text-charcoal">{hunt.shotsFired || 1}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Träffplats</p>
+                        <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Vapen</p>
+                        <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
+                      </div>
+                    </div>
+                    {hunt.notes && (
+                      <div className="mt-6">
+                        <p className="text-sm text-gray-500 font-medium mb-2">Anteckningar</p>
+                        <p className="text-charcoal">{hunt.notes}</p>
+                      </div>
+                    )}
+                    
+                    {/* Hunt Image */}
+                    {hunt.huntImageUrl && (
+                      <div className="mt-6">
+                        <p className="text-sm text-gray-500 font-medium mb-2">Jaktbild</p>
+                        <img 
+                          src={hunt.huntImageUrl} 
+                          alt="Jaktbild" 
+                          className="w-full max-w-md rounded-lg shadow-md"
+                        />
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {/* Datum */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Datum</label>
+                        <input
+                          type="date"
+                          value={editData.huntDate || hunt.huntDate}
+                          onChange={(e) => setEditData({...editData, huntDate: e.target.value})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                        />
+                      </div>
+
+                      {/* Art */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Art</label>
+                        <select
+                          value={editData.species || hunt.species}
+                          onChange={(e) => setEditData({...editData, species: e.target.value})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                        >
+                          {SPECIES_OPTIONS.map(option => (
+                            <option key={option} value={option}>{option}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Plats */}
+                      <div className="sm:col-span-2">
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Plats</label>
+                        <input
+                          type="text"
+                          value={editData.location || hunt.location}
+                          onChange={(e) => setEditData({...editData, location: e.target.value})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          placeholder="Ange plats"
+                        />
+                      </div>
+
+                      {/* Skottavstånd */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Avstånd (meter)</label>
+                        <input
+                          type="number"
+                          value={editData.shootingDistance ?? hunt.shootingDistance ?? ''}
+                          onChange={(e) => setEditData({...editData, shootingDistance: e.target.value ? parseInt(e.target.value) : null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          placeholder="Avstånd i meter"
+                        />
+                      </div>
+
+                      {/* Antal skott */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Antal skott</label>
+                        <input
+                          type="number"
+                          value={editData.shotsFired ?? hunt.shotsFired ?? ''}
+                          onChange={(e) => setEditData({...editData, shotsFired: e.target.value ? parseInt(e.target.value) : null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          placeholder="Antal skott"
+                        />
+                      </div>
+
+                      {/* Träffpunkt */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Träffplats</label>
+                        <select
+                          value={editData.hitLocation || hunt.hitLocation || ''}
+                          onChange={(e) => setEditData({...editData, hitLocation: e.target.value || null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                        >
+                          <option value="">Välj träffplats</option>
+                          {HIT_LOCATIONS.map(location => (
+                            <option key={location} value={location}>{location}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Vapen */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Vapen</label>
+                        <input
+                          type="text"
+                          value={editData.weapon || hunt.weapon || ''}
+                          onChange={(e) => setEditData({...editData, weapon: e.target.value || null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          placeholder="Vapen som användes"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Anteckningar */}
+                    <div>
+                      <label className="text-sm text-gray-500 font-medium block mb-1">Anteckningar</label>
+                      <textarea
+                        rows={3}
+                        value={editData.notes || hunt.notes || ''}
+                        onChange={(e) => setEditData({...editData, notes: e.target.value || null})}
+                        className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                        placeholder="Lägg till anteckningar..."
+                      />
+                    </div>
+
+                    {/* Bilduppladdning */}
+                    <div>
+                      <label className="text-sm text-gray-500 font-medium block mb-1">Ny bild (valfritt)</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                      />
+                      {hunt.huntImageUrl && (
+                        <div className="mt-2">
+                          <p className="text-xs text-gray-500 mb-1">Nuvarande bild:</p>
+                          <img 
+                            src={hunt.huntImageUrl} 
+                            alt="Nuvarande jaktbild" 
+                            className="w-24 h-24 object-cover rounded-md"
+                          />
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
               </CardContent>

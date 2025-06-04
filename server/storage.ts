@@ -31,6 +31,7 @@ export interface IStorage {
   createHunt(userId: string, hunt: InsertHunt): Promise<Hunt>;
   getUserHunts(userId: string): Promise<Hunt[]>;
   getHunt(id: number): Promise<Hunt | undefined>;
+  updateHunt(id: number, updates: Partial<Hunt>): Promise<Hunt>;
   getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]>;
   getTrophySummary(userId: string): Promise<Array<{
     species: string;
