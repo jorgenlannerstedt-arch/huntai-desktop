@@ -56,6 +56,7 @@ export default function Friends() {
   }
 
   const recentActivity = notifications?.filter(n => n.type === "hunt_shared").slice(0, 5) || [];
+  const friendRequests = notifications?.filter(n => n.type === "friend_request" && !n.isRead) || [];
 
   return (
     <div className="min-h-screen bg-sage">
@@ -187,6 +188,120 @@ export default function Friends() {
           
           {/* Search and Activity */}
           <div className="space-y-6">
+            {/* Friend Requests */}
+            {friendRequests.length > 0 && (
+              <Card>
+                <CardContent className="p-6">
+                  <h3 className="font-bold text-xl text-charcoal mb-4 flex items-center">
+                    Vänförfrågningar
+                    <Badge className="ml-2 bg-burnt-orange text-white">
+                      {friendRequests.length}
+                    </Badge>
+                  </h3>
+                  
+                  <div className="space-y-3">
+                    {friendRequests.map((request) => (
+                      <div key={request.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-orange-200">
+                        <div className="flex items-center">
+                          <div className="relative">
+                            {request.fromUser?.profileImageUrl ? (
+                              <img 
+                                src={request.fromUser.profileImageUrl} 
+                                alt={`${request.fromUser.firstName} ${request.fromUser.lastName}`}
+                                className="w-10 h-10 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-10 h-10 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
+                                {request.fromUser?.firstName?.[0] || request.fromUser?.email?.[0] || '?'}
+                              </div>
+                            )}
+                          </div>
+                          <div className="ml-3">
+                            <p className="font-medium text-charcoal text-sm">
+                              {request.fromUser?.firstName && request.fromUser?.lastName 
+                                ? `${request.fromUser.firstName} ${request.fromUser.lastName}` 
+                                : request.fromUser?.email || 'Okänd användare'
+                              }
+                            </p>
+                            <p className="text-xs text-gray-500">
+                              Vill bli vän med dig
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button 
+                            size="sm" 
+                            className="bg-forest hover:bg-green-700 text-white text-xs px-3 py-1"
+                            onClick={async () => {
+                              try {
+                                const response = await fetch('/api/friends/accept', {
+                                  method: 'POST',
+                                  headers: {
+                                    'Content-Type': 'application/json',
+                                  },
+                                  body: JSON.stringify({ requesterId: request.fromUserId }),
+                                });
+                                
+                                if (response.ok) {
+                                  toast({
+                                    title: "Vänförfrågan accepterad",
+                                    description: "Du är nu vänner!",
+                                  });
+                                  // Reload data
+                                  window.location.reload();
+                                } else {
+                                  throw new Error('Failed to accept friend request');
+                                }
+                              } catch (error) {
+                                toast({
+                                  title: "Fel",
+                                  description: "Kunde inte acceptera vänförfrågan",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
+                          >
+                            Acceptera
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="text-xs px-3 py-1 border-gray-300"
+                            onClick={async () => {
+                              try {
+                                const response = await fetch(`/api/notifications/${request.id}/read`, {
+                                  method: 'POST',
+                                });
+                                
+                                if (response.ok) {
+                                  toast({
+                                    title: "Vänförfrågan avvisad",
+                                    description: "Förfrågan har tagits bort",
+                                  });
+                                  // Reload data
+                                  window.location.reload();
+                                } else {
+                                  throw new Error('Failed to dismiss friend request');
+                                }
+                              } catch (error) {
+                                toast({
+                                  title: "Fel",
+                                  description: "Kunde inte avvisa vänförfrågan",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
+                          >
+                            Avvisa
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+            
             {/* User Search */}
             <UserSearch />
 
