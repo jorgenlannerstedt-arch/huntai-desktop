@@ -303,7 +303,7 @@ export default function HuntForm() {
                       setAnimalTypeClassification(null);
                       // Auto-classify for klövvilt
                       if (SPECIES_CATEGORIES.KLÖVVILT.includes(value as any)) {
-                        classifyAnimalSpecies(value);
+                        classifyAnimal(value);
                       }
                     }} value={field.value}>
                       <FormControl>
@@ -374,7 +374,7 @@ export default function HuntForm() {
                           </span>
                         )}
                       </FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value} disabled={isClassifying}>
+                      <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
                         <FormControl>
                           <SelectTrigger className="focus:ring-forest">
                             <SelectValue placeholder="Välj djurtyp" />
