@@ -111,25 +111,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
       setDistanceLine(line);
 
-      // Add distance label at midpoint
-      const midLat = (position.lat + shotPosition.lat) / 2;
-      const midLng = (position.lng + shotPosition.lng) / 2;
-      
-      const distanceText = calculatedDistance >= 1000 
-        ? `${(calculatedDistance / 1000).toFixed(1)} km`
-        : `${Math.round(calculatedDistance)} m`;
-
-      const label = window.L.marker([midLat, midLng], {
-        icon: window.L.divIcon({
-          className: 'distance-label',
-          html: `<div style="background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; border: 2px solid #fbbf24; font-size: 12px; font-weight: bold; color: #333; text-align: center; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">${distanceText}</div>`,
-          iconSize: [80, 24],
-          iconAnchor: [40, 12]
-        }),
-        interactive: false
-      }).addTo(map);
-
-      setDistanceLabel(label);
+      // Remove distance label from map - we'll show it in UI instead
+      setDistanceLabel(null);
 
       // Call parent with distance
       onLocationSelect(position.lat, position.lng, address, shotPosition.lat, shotPosition.lng);
@@ -422,8 +405,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         shotMarkerInstance.on('dragend', () => {
           const newPos = shotMarkerInstance.getLatLng();
+          console.log('Shot marker moved to:', newPos.lat, newPos.lng);
+          setShotPosition({ lat: newPos.lat, lng: newPos.lng });
           setActiveMarkerMode('shot');
-          handlePositionChange(newPos.lat, newPos.lng);
         });
 
         // Set initial position
@@ -445,9 +429,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Update distance line when positions change
   useEffect(() => {
     if (map && position && shotPosition) {
+      console.log('Updating distance line with positions:', position, shotPosition);
       updateDistanceAndLine();
     }
-  }, [position, shotPosition, map]);
+  }, [position, shotPosition, map, updateDistanceAndLine]);
 
   // Cleanup function
   useEffect(() => {
@@ -498,16 +483,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           </Button>
         </div>
 
-        {/* Distance Display */}
-        {distance !== null && (
-          <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-            <p className="text-sm text-blue-800">
-              <strong>Skjutavstånd:</strong> {distance >= 1000 
-                ? `${(distance / 1000).toFixed(1)} km`
-                : `${Math.round(distance)} m`}
-            </p>
-          </div>
-        )}
+
 
         {/* Search Field */}
         <form onSubmit={handleSearch} className="flex gap-2">
@@ -594,8 +570,19 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             className="w-full h-96 rounded-lg border border-gray-300"
           />
           
+          {/* Distance Display - Top Right Corner */}
+          {distance !== null && (
+            <div className="absolute top-2 right-2 z-[1001] bg-white/95 backdrop-blur-sm p-3 rounded-lg border border-yellow-300 shadow-lg">
+              <p className="text-sm font-semibold text-yellow-800">
+                <strong>Skjutavstånd:</strong> {distance >= 1000 
+                  ? `${(distance / 1000).toFixed(1)} km`
+                  : `${Math.round(distance)} m`}
+              </p>
+            </div>
+          )}
+
           {/* Zoom Controls */}
-          <div className="absolute top-2 right-2 flex flex-col gap-1 z-[1000]">
+          <div className="absolute top-2 right-2 flex flex-col gap-1 z-[1000]" style={{ marginTop: distance !== null ? '60px' : '0' }}>
             <Button
               type="button"
               variant="outline"
