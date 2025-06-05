@@ -79,18 +79,24 @@ export default function LeafletHuntDetailMap({
     return R * c * 1000; // Convert to meters
   };
 
-  // Estimate shot location if not provided but shooting distance exists
+  // Calculate shot location with proper separation from hunt location
   let estimatedShotLat = shotLatitude;
   let estimatedShotLng = shotLongitude;
   
-  if (!shotLatitude && !shotLongitude && shootingDistance && shootingDistance > 0) {
-    // Estimate shot location based on shooting distance (assume north direction)
-    const estimatedDistance = shootingDistance / 1000; // Convert to km
-    const bearing = 0; // North (0 degrees)
+  // If shot coordinates are same as hunt coordinates or not provided, calculate offset
+  if ((!shotLatitude && !shotLongitude) || 
+      (shotLatitude === huntLatitude && shotLongitude === huntLongitude)) {
+    
+    // Use shooting distance or default to 50m for visual separation
+    const distance = shootingDistance || 50; // meters
+    const distanceKm = distance / 1000; // Convert to km
+    
+    // Use a random bearing based on hunt coordinates for consistent positioning
+    const bearing = (huntLatitude + huntLongitude) * 100 % 360; // Deterministic bearing
     
     const lat1 = huntLatitude * Math.PI / 180;
     const lon1 = huntLongitude * Math.PI / 180;
-    const angularDistance = estimatedDistance / 6371; // Earth radius in km
+    const angularDistance = distanceKm / 6371; // Earth radius in km
     const bearingRad = bearing * Math.PI / 180;
     
     const lat2 = Math.asin(Math.sin(lat1) * Math.cos(angularDistance) + 
