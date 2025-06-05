@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { insertHuntSchema, SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES, AMMUNITION_TYPES } from "@shared/schema";
+import { insertHuntSchema, SPECIES_OPTIONS, DOG_ROLES, AMMUNITION_TYPES } from "@shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,7 +51,7 @@ export default function HuntForm() {
       shootingDistance: undefined,
       shotsFired: 1,
       vitalHits: 1,
-      hitLocation: "",
+
       weapon: "",
       animalAge: undefined,
       animalWeight: undefined,
@@ -176,9 +176,7 @@ export default function HuntForm() {
     return species.charAt(0).toUpperCase() + species.slice(1);
   };
 
-  const getHitLocationDisplayName = (location: string): string => {
-    return location.charAt(0).toUpperCase() + location.slice(1);
-  };
+
 
   const getDogRoleDisplayName = (role: string): string => {
     return role.charAt(0).toUpperCase() + role.slice(1);
@@ -454,31 +452,7 @@ export default function HuntForm() {
                 </div>
               )}
               
-              {/* Hit Marker */}
-              <FormField
-                control={form.control}
-                name="hitLocation"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Träffplats</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger className="focus:ring-forest">
-                          <SelectValue placeholder="Välj träffplats" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {HIT_LOCATIONS.map((location) => (
-                          <SelectItem key={location} value={location}>
-                            {getHitLocationDisplayName(location)}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+
             </div>
             
             {/* Weapon Used */}

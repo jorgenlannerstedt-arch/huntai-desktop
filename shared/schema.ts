@@ -55,8 +55,6 @@ export const hunts = pgTable("hunts", {
   shotLongitude: real("shot_longitude"), // skottplats longitude
   shootingDistance: integer("shooting_distance"), // in meters
   shotsFired: integer("shots_fired").default(1),
-  vitalHits: integer("vital_hits").default(1), // antal träffar i vital del
-  hitLocation: varchar("hit_location"),
   weapon: text("weapon"),
   ammunitionType: varchar("ammunition_type"), // "kula" eller "hagel"
   animalAge: integer("animal_age"), // djurets ålder i år
@@ -325,13 +323,7 @@ export const SPECIES_OPTIONS = [
   "pärluggla"
 ] as const;
 
-export const HIT_LOCATIONS = [
-  "Hjärta",
-  "Lungor",
-  "Axel",
-  "Nacke",
-  "Huvud",
-] as const;
+
 
 export const DOG_ROLES = [
   "spårhund",
