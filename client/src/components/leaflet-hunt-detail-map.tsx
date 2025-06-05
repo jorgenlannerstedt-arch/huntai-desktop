@@ -8,6 +8,7 @@ interface LeafletHuntDetailMapProps {
   shotLongitude?: number;
   shootingDistance?: number;
   location: string;
+  shotLocation?: string;
   className?: string;
 }
 
@@ -18,6 +19,7 @@ export default function LeafletHuntDetailMap({
   shotLongitude, 
   shootingDistance,
   location,
+  shotLocation,
   className 
 }: LeafletHuntDetailMapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -58,9 +60,32 @@ export default function LeafletHuntDetailMap({
           });
         }
 
+        // Estimate shot location if not provided but shooting distance exists
+        let estimatedShotLat = shotLatitude;
+        let estimatedShotLng = shotLongitude;
+        
+        if (!shotLatitude && !shotLongitude && shootingDistance && shootingDistance > 0) {
+          // Estimate shot location 50 meters due north of hunt location (default assumption)
+          const estimatedDistance = shootingDistance / 1000; // Convert to km
+          const bearing = 0; // North (0 degrees)
+          
+          const lat1 = huntLatitude * Math.PI / 180;
+          const lon1 = huntLongitude * Math.PI / 180;
+          const angularDistance = estimatedDistance / 6371; // Earth radius in km
+          const bearingRad = bearing * Math.PI / 180;
+          
+          const lat2 = Math.asin(Math.sin(lat1) * Math.cos(angularDistance) + 
+                               Math.cos(lat1) * Math.sin(angularDistance) * Math.cos(bearingRad));
+          const lon2 = lon1 + Math.atan2(Math.sin(bearingRad) * Math.sin(angularDistance) * Math.cos(lat1),
+                                        Math.cos(angularDistance) - Math.sin(lat1) * Math.sin(lat2));
+          
+          estimatedShotLat = lat2 * 180 / Math.PI;
+          estimatedShotLng = lon2 * 180 / Math.PI;
+        }
+
         // Calculate center point between hunt and shot locations
-        const centerLat = shotLatitude ? (huntLatitude + shotLatitude) / 2 : huntLatitude;
-        const centerLng = shotLongitude ? (huntLongitude + shotLongitude) / 2 : huntLongitude;
+        const centerLat = estimatedShotLat ? (huntLatitude + estimatedShotLat) / 2 : huntLatitude;
+        const centerLng = estimatedShotLng ? (huntLongitude + estimatedShotLng) / 2 : huntLongitude;
 
         // Create map with terrain layer
         const mapInstance = window.L.map(mapRef.current!, {
@@ -90,33 +115,36 @@ export default function LeafletHuntDetailMap({
           title: 'Viltplats'
         }).addTo(mapInstance);
 
-        // Add shot location marker (blue) if available
-        if (shotLatitude && shotLongitude) {
-          const shotMarker = window.L.marker([shotLatitude, shotLongitude], {
+        // Add shot location marker (blue) if available or estimated
+        if (estimatedShotLat && estimatedShotLng) {
+          const shotMarker = window.L.marker([estimatedShotLat, estimatedShotLng], {
             icon: window.L.divIcon({
               className: 'custom-marker',
               html: '<div style="background-color: #2563eb; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>',
               iconSize: [24, 24],
               iconAnchor: [12, 12]
             }),
-            title: 'Skottplats'
+            title: shotLatitude && shotLongitude ? 'Skottplats' : 'Beräknad skottplats'
           }).addTo(mapInstance);
 
           // Add distance line between markers
           const distanceLine = window.L.polyline([
             [huntLatitude, huntLongitude],
-            [shotLatitude, shotLongitude]
+            [estimatedShotLat, estimatedShotLng]
           ], {
             color: '#fbbf24',
             weight: 3,
-            opacity: 0.8,
-            dashArray: '8, 4',
+            opacity: shotLatitude && shotLongitude ? 0.8 : 0.5,
+            dashArray: shotLatitude && shotLongitude ? '8, 4' : '12, 8',
             interactive: false
           }).addTo(mapInstance);
 
           // Fit map to show both markers
           const group = window.L.featureGroup([huntMarker, shotMarker]);
           mapInstance.fitBounds(group.getBounds().pad(0.1));
+        } else {
+          // If no shot location, just center on hunt location
+          mapInstance.setView([huntLatitude, huntLongitude], 16);
         }
 
         setMap(mapInstance);
@@ -165,7 +193,7 @@ export default function LeafletHuntDetailMap({
             <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
             </svg>
-            {location}
+            {shotLocation && shotLatitude && shotLongitude ? shotLocation : location}
           </p>
           
           {displayDistance && (
