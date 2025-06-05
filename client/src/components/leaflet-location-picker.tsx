@@ -258,36 +258,37 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         const lat = parseFloat(result.lat);
         const lng = parseFloat(result.lon);
         
-        // Update position state based on active marker mode
-        if (activeMarkerMode === 'hunt') {
-          setPosition({ lat, lng });
-        } else {
-          setShotPosition({ lat, lng });
-        }
+        // Calculate offset positions for both markers (50m apart)
+        const offsetDistance = 0.0005; // roughly 50 meters
+        const huntLat = lat + offsetDistance;
+        const huntLng = lng;
+        const shotLat = lat - offsetDistance;
+        const shotLng = lng;
         
-        // Update map view
+        // Update both position states
+        setPosition({ lat: huntLat, lng: huntLng });
+        setShotPosition({ lat: shotLat, lng: shotLng });
+        
+        // Update map view to center between markers
         if (map) {
           map.setView([lat, lng], 16);
         }
         
-        // Update marker positions
-        if (activeMarkerMode === 'hunt' && huntLocationMarker) {
-          huntLocationMarker.setLatLng([lat, lng]);
-        } else if (activeMarkerMode === 'shot' && shotLocationMarker) {
-          shotLocationMarker.setLatLng([lat, lng]);
+        // Update both marker positions
+        if (huntLocationMarker) {
+          huntLocationMarker.setLatLng([huntLat, huntLng]);
+        }
+        if (shotLocationMarker) {
+          shotLocationMarker.setLatLng([shotLat, shotLng]);
         }
         
         // Update address and trigger position change
         setAddress(result.display_name || '');
-        handlePositionChange(lat, lng, true);
+        handlePositionChange(huntLat, huntLng, true);
         
-        // Update distance line immediately after search
+        // Update distance line with new positions
         setTimeout(() => {
-          if (activeMarkerMode === 'hunt' && shotPosition) {
-            updateDistanceAndLine({ lat, lng }, shotPosition);
-          } else if (activeMarkerMode === 'shot' && position) {
-            updateDistanceAndLine(position, { lat, lng });
-          }
+          updateDistanceAndLine({ lat: huntLat, lng: huntLng }, { lat: shotLat, lng: shotLng });
         }, 100);
         
         setSearchQuery('');
@@ -306,36 +307,37 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     const lat = parseFloat(suggestion.lat);
     const lng = parseFloat(suggestion.lon);
     
-    // Update position state first
-    if (activeMarkerMode === 'hunt') {
-      setPosition({ lat, lng });
-    } else {
-      setShotPosition({ lat, lng });
-    }
+    // Calculate offset positions for both markers (50m apart)
+    const offsetDistance = 0.0005; // roughly 50 meters
+    const huntLat = lat + offsetDistance;
+    const huntLng = lng;
+    const shotLat = lat - offsetDistance;
+    const shotLng = lng;
     
-    // Update map view
+    // Update both position states
+    setPosition({ lat: huntLat, lng: huntLng });
+    setShotPosition({ lat: shotLat, lng: shotLng });
+    
+    // Update map view to center between markers
     if (map) {
       map.setView([lat, lng], 16);
     }
     
-    // Update marker positions
-    if (activeMarkerMode === 'hunt' && huntLocationMarker) {
-      huntLocationMarker.setLatLng([lat, lng]);
-    } else if (activeMarkerMode === 'shot' && shotLocationMarker) {
-      shotLocationMarker.setLatLng([lat, lng]);
+    // Update both marker positions
+    if (huntLocationMarker) {
+      huntLocationMarker.setLatLng([huntLat, huntLng]);
+    }
+    if (shotLocationMarker) {
+      shotLocationMarker.setLatLng([shotLat, shotLng]);
     }
     
     // Update address and trigger reverse geocoding
     setAddress(suggestion.display_name || '');
-    handlePositionChange(lat, lng, true);
+    handlePositionChange(huntLat, huntLng, true);
     
-    // Update distance line immediately after suggestion selection
+    // Update distance line with new positions
     setTimeout(() => {
-      if (activeMarkerMode === 'hunt' && shotPosition) {
-        updateDistanceAndLine({ lat, lng }, shotPosition);
-      } else if (activeMarkerMode === 'shot' && position) {
-        updateDistanceAndLine(position, { lat, lng });
-      }
+      updateDistanceAndLine({ lat: huntLat, lng: huntLng }, { lat: shotLat, lng: shotLng });
     }, 100);
     
     setSearchQuery('');
