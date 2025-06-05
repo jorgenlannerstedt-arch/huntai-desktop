@@ -836,8 +836,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           </div>
         </div>
 
-        {/* Position Display */}
-        {position && (
+        {/* Position Display - Hidden as requested */}
+        {false && position && (
           <div className="text-sm text-gray-600">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4" />

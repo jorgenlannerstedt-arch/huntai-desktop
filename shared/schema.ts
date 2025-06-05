@@ -51,8 +51,6 @@ export const hunts = pgTable("hunts", {
   location: text("location").notNull(),
   latitude: real("latitude"), // skottplats latitude (main location)
   longitude: real("longitude"), // skottplats longitude (main location)
-  huntLatitude: real("hunt_latitude"), // viltplats latitude
-  huntLongitude: real("hunt_longitude"), // viltplats longitude
   shotLatitude: real("shot_latitude"), // skottplats latitude
   shotLongitude: real("shot_longitude"), // skottplats longitude
   shootingDistance: integer("shooting_distance"), // in meters
