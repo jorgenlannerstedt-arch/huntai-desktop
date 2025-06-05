@@ -5,6 +5,8 @@ import {
   notifications,
   appSettings,
   chatMessages,
+  huntLikes,
+  huntComments,
   type User,
   type UpsertUser,
   type Hunt,
@@ -18,6 +20,10 @@ import {
   type ChatMessage,
   type AppSetting,
   type InsertAppSetting,
+  type HuntLike,
+  type InsertHuntLike,
+  type HuntComment,
+  type InsertHuntComment,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count, ne } from "drizzle-orm";
@@ -70,6 +76,17 @@ export interface IStorage {
   getAppSetting(key: string): Promise<AppSetting | undefined>;
   setAppSetting(key: string, value: string): Promise<AppSetting>;
   getAppSettings(): Promise<AppSetting[]>;
+  
+  // Hunt likes operations
+  likeHunt(huntId: number, userId: string): Promise<HuntLike>;
+  unlikeHunt(huntId: number, userId: string): Promise<void>;
+  getHuntLikes(huntId: number): Promise<Array<HuntLike & { user: User }>>;
+  isHuntLikedByUser(huntId: number, userId: string): Promise<boolean>;
+  
+  // Hunt comments operations
+  addHuntComment(comment: InsertHuntComment): Promise<HuntComment>;
+  getHuntComments(huntId: number): Promise<Array<HuntComment & { user: User }>>;
+  deleteHuntComment(commentId: number, userId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -392,6 +409,77 @@ export class DatabaseStorage implements IStorage {
 
   async getAppSettings(): Promise<AppSetting[]> {
     return await db.select().from(appSettings);
+  }
+
+  // Hunt likes operations
+  async likeHunt(huntId: number, userId: string): Promise<HuntLike> {
+    const [like] = await db
+      .insert(huntLikes)
+      .values({ huntId, userId })
+      .onConflictDoNothing()
+      .returning();
+    return like;
+  }
+
+  async unlikeHunt(huntId: number, userId: string): Promise<void> {
+    await db
+      .delete(huntLikes)
+      .where(and(eq(huntLikes.huntId, huntId), eq(huntLikes.userId, userId)));
+  }
+
+  async getHuntLikes(huntId: number): Promise<Array<HuntLike & { user: User }>> {
+    return await db
+      .select({
+        id: huntLikes.id,
+        huntId: huntLikes.huntId,
+        userId: huntLikes.userId,
+        createdAt: huntLikes.createdAt,
+        user: users,
+      })
+      .from(huntLikes)
+      .innerJoin(users, eq(huntLikes.userId, users.id))
+      .where(eq(huntLikes.huntId, huntId))
+      .orderBy(desc(huntLikes.createdAt));
+  }
+
+  async isHuntLikedByUser(huntId: number, userId: string): Promise<boolean> {
+    const [like] = await db
+      .select()
+      .from(huntLikes)
+      .where(and(eq(huntLikes.huntId, huntId), eq(huntLikes.userId, userId)))
+      .limit(1);
+    return !!like;
+  }
+
+  // Hunt comments operations
+  async addHuntComment(comment: InsertHuntComment): Promise<HuntComment> {
+    const [newComment] = await db
+      .insert(huntComments)
+      .values(comment)
+      .returning();
+    return newComment;
+  }
+
+  async getHuntComments(huntId: number): Promise<Array<HuntComment & { user: User }>> {
+    return await db
+      .select({
+        id: huntComments.id,
+        huntId: huntComments.huntId,
+        userId: huntComments.userId,
+        comment: huntComments.comment,
+        createdAt: huntComments.createdAt,
+        user: users,
+      })
+      .from(huntComments)
+      .innerJoin(users, eq(huntComments.userId, users.id))
+      .where(eq(huntComments.huntId, huntId))
+      .orderBy(huntComments.createdAt);
+  }
+
+  async deleteHuntComment(commentId: number, userId: string): Promise<void> {
+    await db
+      .delete(huntComments)
+      .where(and(eq(huntComments.id, commentId), eq(huntComments.userId, userId)));
   }
 }
 
