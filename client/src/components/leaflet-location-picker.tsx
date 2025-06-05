@@ -394,9 +394,13 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Default to Stockholm if no initial position
         const defaultPos = initialPosition || { lat: 59.3293, lng: 18.0686 };
 
-        // Create map with terrain layer and disable default zoom controls
+        // Create map with terrain layer and mobile-optimized settings
         const mapInstance = window.L.map(mapRef.current!, {
-          zoomControl: false  // Disable default zoom controls to avoid duplicates
+          zoomControl: false,  // Disable default zoom controls to avoid duplicates
+          tapTolerance: 15,   // Increase tap tolerance for better mobile experience
+          touchZoom: true,    // Enable touch zoom
+          dragging: true,     // Enable dragging
+          maxZoom: 19         // Set max zoom for better performance
         }).setView([defaultPos.lat, defaultPos.lng], 15);
 
         // Add OpenStreetMap terrain layer
@@ -410,13 +414,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Create hunt location marker (red) - both markers always visible
         const huntMarkerInstance = window.L.marker([defaultPos.lat + 0.001, defaultPos.lng + 0.001], {
           icon: window.L.divIcon({
-            className: 'custom-marker',
-            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
+            className: 'custom-marker hunt-marker',
+            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
             iconSize: [20, 20],
             iconAnchor: [10, 10]
           }),
           draggable: true,
-          title: 'Vilt - Dra mig till platsen där viltet var'
+          title: 'Vilt - Dra mig till platsen där viltet var',
+          bubblingMouseEvents: false  // Prevent event bubbling conflicts
         }).addTo(mapInstance);
 
         setHuntLocationMarker(huntMarkerInstance);
@@ -425,13 +430,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Create shot location marker (blue) - both markers always visible
         const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
           icon: window.L.divIcon({
-            className: 'custom-marker',
-            html: '<div style="background-color: #2563eb; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
+            className: 'custom-marker shot-marker',
+            html: '<div style="background-color: #2563eb; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
             iconSize: [20, 20],
             iconAnchor: [10, 10]
           }),
           draggable: true,
-          title: 'Skottplats - Dra mig till platsen där du sköt'
+          title: 'Skottplats - Dra mig till platsen där du sköt',
+          bubblingMouseEvents: false  // Prevent event bubbling conflicts
         }).addTo(mapInstance);
 
         setShotPosition({ lat: defaultPos.lat, lng: defaultPos.lng });
@@ -455,7 +461,17 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           handlePositionChange(lat, lng);
         });
 
-        // Add drag listeners to markers
+        // Add comprehensive touch and drag listeners to markers
+        huntMarkerInstance.on('dragstart', () => {
+          setActiveMarkerMode('hunt');
+        });
+        
+        huntMarkerInstance.on('drag', () => {
+          const newPos = huntMarkerInstance.getLatLng();
+          const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
+          setPosition(newHuntPos);
+        });
+        
         huntMarkerInstance.on('dragend', () => {
           const newPos = huntMarkerInstance.getLatLng();
           const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
@@ -468,6 +484,16 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           updateDistanceAndLine(newHuntPos, shotPos);
         });
 
+        shotMarkerInstance.on('dragstart', () => {
+          setActiveMarkerMode('shot');
+        });
+        
+        shotMarkerInstance.on('drag', () => {
+          const newPos = shotMarkerInstance.getLatLng();
+          const newShotPos = { lat: newPos.lat, lng: newPos.lng };
+          setShotPosition(newShotPos);
+        });
+        
         shotMarkerInstance.on('dragend', () => {
           const newPos = shotMarkerInstance.getLatLng();
           const newShotPos = { lat: newPos.lat, lng: newPos.lng };
