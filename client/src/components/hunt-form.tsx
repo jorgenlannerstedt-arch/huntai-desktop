@@ -372,8 +372,8 @@ export default function HuntForm() {
               />
             )}
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Shooting Distance */}
+            {/* Shooting Distance - Full width on mobile */}
+            <div className="w-full">
               <FormField
                 control={form.control}
                 name="shootingDistance"
@@ -400,7 +400,10 @@ export default function HuntForm() {
                   </FormItem>
                 )}
               />
-              
+            </div>
+
+            {/* Shots and Hits - Side by side on all screens */}
+            <div className="grid grid-cols-2 gap-4">
               {/* Shots Fired */}
               <FormField
                 control={form.control}
