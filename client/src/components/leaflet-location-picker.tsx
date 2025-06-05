@@ -536,8 +536,13 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             onClick={() => {
               setActiveMarkerMode('shot');
             }}
-            className="flex-1 flex items-center gap-2"
+            className={`flex-1 flex items-center gap-2 ${
+              activeMarkerMode === 'shot' 
+                ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
+                : 'border-blue-300 text-blue-700 hover:bg-blue-50'
+            }`}
           >
+            <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm"></div>
             <Target className="w-4 h-4" />
             Skottplats
           </Button>
@@ -548,8 +553,13 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             onClick={() => {
               setActiveMarkerMode('hunt');
             }}
-            className="flex-1 flex items-center gap-2"
+            className={`flex-1 flex items-center gap-2 ${
+              activeMarkerMode === 'hunt' 
+                ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
+                : 'border-red-300 text-red-700 hover:bg-red-50'
+            }`}
           >
+            <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
             <Dog className="w-4 h-4" />
             Vilt
           </Button>

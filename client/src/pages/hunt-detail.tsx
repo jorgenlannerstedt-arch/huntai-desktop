@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
 import { SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2 } from "lucide-react";
-import { Loader } from "@googlemaps/js-api-loader";
+import LeafletLocationPicker from "@/components/leaflet-location-picker";
 
 export default function HuntDetail() {
   const { toast } = useToast();
@@ -24,8 +24,6 @@ export default function HuntDetail() {
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState<Partial<Hunt> & { huntImage?: File }>({});
-  const [map, setMap] = useState<google.maps.Map | null>(null);
-
   // Redirect to home if not authenticated
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -45,55 +43,6 @@ export default function HuntDetail() {
     queryKey: [`/api/hunts/${id}`],
     enabled: isAuthenticated && !!id,
   });
-
-  const { data: mapsConfig } = useQuery<{ apiKey: string }>({
-    queryKey: ['/api/maps-config'],
-    enabled: isAuthenticated,
-  });
-
-  // Initialize Google Maps
-  useEffect(() => {
-    if (hunt?.latitude && hunt?.longitude && mapsConfig?.apiKey && !map) {
-      const loader = new Loader({
-        apiKey: mapsConfig.apiKey,
-        version: "weekly",
-      });
-
-      loader.load().then(() => {
-        const mapElement = document.getElementById("hunt-detail-map");
-        if (mapElement) {
-          const newMap = new google.maps.Map(mapElement, {
-            center: { lat: hunt.latitude!, lng: hunt.longitude! },
-            zoom: 15,
-            mapTypeId: google.maps.MapTypeId.TERRAIN,
-            zoomControl: true,
-            mapTypeControl: true,
-            scaleControl: true,
-            streetViewControl: false,
-            rotateControl: false,
-            fullscreenControl: true,
-          });
-
-          // Add marker for hunt location
-          new google.maps.Marker({
-            position: { lat: hunt.latitude!, lng: hunt.longitude! },
-            map: newMap,
-            title: `${hunt.species} - ${hunt.huntDate}`,
-            icon: {
-              url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="#DC2626">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                </svg>
-              `),
-              scaledSize: new google.maps.Size(32, 32),
-            },
-          });
-
-          setMap(newMap);
-        }
-      });
-    }
-  }, [hunt, mapsConfig, map]);
 
   const updateHuntMutation = useMutation({
     mutationFn: async (data: Partial<Hunt> & { huntImage?: File }) => {
@@ -629,11 +578,15 @@ export default function HuntDetail() {
             {/* Map Location */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Skottplats</h3>
-                {hunt.latitude && hunt.longitude && mapsConfig?.apiKey ? (
-                  <div className="w-full h-96 rounded-lg overflow-hidden border">
-                    <div 
-                      id="hunt-detail-map"
+                <h3 className="font-bold text-xl text-charcoal mb-4">Karta med skottplats och viltplats</h3>
+                {hunt.latitude && hunt.longitude ? (
+                  <div className="w-full h-96">
+                    <LeafletLocationPicker
+                      onLocationSelect={() => {}} // Read-only mode
+                      initialPosition={{ 
+                        lat: hunt.latitude!, 
+                        lng: hunt.longitude! 
+                      }}
                       className="w-full h-full"
                     />
                   </div>
@@ -642,12 +595,30 @@ export default function HuntDetail() {
                     <p className="text-gray-500">Ingen platsdata tillgänglig</p>
                   </div>
                 )}
-                <p className="text-sm text-gray-500 mt-2">
-                  <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                  </svg>
-                  {hunt.location}
-                </p>
+                <div className="mt-3 space-y-2">
+                  <p className="text-sm text-gray-600 flex items-center">
+                    <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm mr-2"></div>
+                    Skottplats
+                  </p>
+                  <p className="text-sm text-gray-600 flex items-center">
+                    <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm mr-2"></div>
+                    Viltplats
+                  </p>
+                  <p className="text-sm text-gray-500 flex items-center">
+                    <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    {hunt.location}
+                  </p>
+                  {hunt.shootingDistance && (
+                    <p className="text-sm text-gray-500 flex items-center">
+                      <svg className="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                      </svg>
+                      Skjutavstånd: {hunt.shootingDistance}m
+                    </p>
+                  )}
+                </div>
               </CardContent>
             </Card>
           </div>
