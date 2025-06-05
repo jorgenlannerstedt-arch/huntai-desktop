@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
 import { SPECIES_OPTIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2 } from "lucide-react";
-import GoogleHuntDetailMap from "@/components/google-hunt-detail-map";
+import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
 import HuntInteractions from "@/components/hunt-interactions";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
@@ -576,7 +576,7 @@ export default function HuntDetail() {
             
             {/* Map Location */}
             {hunt.latitude && hunt.longitude ? (
-              <GoogleHuntDetailMap
+              <LeafletHuntDetailMap
                 huntLatitude={hunt.latitude}
                 huntLongitude={hunt.longitude}
                 shotLatitude={hunt.shotLatitude || undefined}
