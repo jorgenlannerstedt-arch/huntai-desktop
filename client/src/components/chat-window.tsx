@@ -62,6 +62,9 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
         throw new Error('Failed to fetch conversation');
       }
       const data = await response.json();
+      console.log('Chat conversation data:', data);
+      console.log('Data length:', data?.length);
+      console.log('Data is array:', Array.isArray(data));
       return data;
     },
     refetchInterval: 500, // Very frequent polling for immediate updates
