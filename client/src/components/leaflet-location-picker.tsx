@@ -29,6 +29,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [distanceLine, setDistanceLine] = useState<any>(null);
   const [distanceLabel, setDistanceLabel] = useState<any>(null);
   const [distance, setDistance] = useState<number | null>(null);
+  const [layerGroup, setLayerGroup] = useState<any>(null);
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
     if (activeMarkerMode === 'hunt') {
@@ -85,26 +86,17 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
   // Function to update distance line and calculation
   const updateDistanceAndLine = useCallback(() => {
-    if (position && shotPosition && map && window.L) {
-      console.log('Updating distance line - removing old line first');
+    if (position && shotPosition && map && window.L && layerGroup) {
+      console.log('Updating distance line - clearing layer group');
       
-      // Force remove existing line more aggressively
-      if (distanceLine) {
-        try {
-          if (map.hasLayer(distanceLine)) {
-            map.removeLayer(distanceLine);
-          }
-          distanceLine.remove();
-        } catch (e) {
-          console.log('Error removing old line:', e);
-        }
-      }
+      // Clear all layers from the distance layer group
+      layerGroup.clearLayers();
 
       // Calculate distance
       const calculatedDistance = calculateDistance(position.lat, position.lng, shotPosition.lat, shotPosition.lng);
       setDistance(calculatedDistance);
 
-      // Create new line with unique ID to avoid conflicts
+      // Create new line
       const newLine = window.L.polyline([
         [position.lat, position.lng],
         [shotPosition.lat, shotPosition.lng]
@@ -116,30 +108,21 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         interactive: false
       });
 
-      // Add to map and store reference
-      newLine.addTo(map);
+      // Add to layer group instead of directly to map
+      layerGroup.addLayer(newLine);
       setDistanceLine(newLine);
 
-      console.log('New distance line created');
+      console.log('New distance line created in layer group');
 
       // Call parent with distance
       onLocationSelect(position.lat, position.lng, address, shotPosition.lat, shotPosition.lng);
-    } else {
-      // Remove line if positions are missing
-      if (distanceLine) {
-        try {
-          if (map && map.hasLayer(distanceLine)) {
-            map.removeLayer(distanceLine);
-          }
-          distanceLine.remove();
-        } catch (e) {
-          console.log('Error removing line:', e);
-        }
-        setDistanceLine(null);
-      }
+    } else if (layerGroup) {
+      // Clear layer group if positions are missing
+      layerGroup.clearLayers();
+      setDistanceLine(null);
       setDistance(null);
     }
-  }, [position, shotPosition, map, distanceLine, address, onLocationSelect]);
+  }, [position, shotPosition, map, layerGroup, address, onLocationSelect]);
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
@@ -396,6 +379,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setShotLocationMarker(shotMarkerInstance);
 
+        // Create dedicated layer group for distance lines
+        const distanceLayerGroup = window.L.layerGroup().addTo(mapInstance);
+        setLayerGroup(distanceLayerGroup);
+
         // Initial distance calculation and line - force update after markers are created
         setTimeout(() => {
           setMap(mapInstance);
@@ -453,14 +440,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Cleanup function
   useEffect(() => {
     return () => {
-      if (distanceLine && map && map.hasLayer(distanceLine)) {
-        map.removeLayer(distanceLine);
-      }
-      if (distanceLabel && map && map.hasLayer(distanceLabel)) {
-        map.removeLayer(distanceLabel);
+      if (layerGroup && map && map.hasLayer(layerGroup)) {
+        layerGroup.clearLayers();
+        map.removeLayer(layerGroup);
       }
     };
-  }, []);
+  }, [layerGroup, map]);
 
   return (
     <Card className={className}>
