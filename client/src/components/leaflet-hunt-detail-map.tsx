@@ -150,8 +150,11 @@ export default function LeafletHuntDetailMap({
         }
 
         setMap(mapInstance);
+        setMapLoading(false);
       } catch (error) {
         console.error('Error initializing map:', error);
+        setMapError('Misslyckades att ladda kartan');
+        setMapLoading(false);
       }
     };
 
@@ -176,7 +179,26 @@ export default function LeafletHuntDetailMap({
       </CardHeader>
       <CardContent>
         <div className="w-full h-80 rounded-lg overflow-hidden border mb-4">
-          <div ref={mapRef} className="w-full h-full" />
+          {mapLoading && (
+            <div className="w-full h-full flex items-center justify-center bg-gray-100">
+              <div className="text-center">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-forest mx-auto mb-2"></div>
+                <p className="text-gray-600">Laddar karta...</p>
+              </div>
+            </div>
+          )}
+          {mapError && (
+            <div className="w-full h-full flex items-center justify-center bg-gray-100">
+              <div className="text-center">
+                <p className="text-red-600 mb-2">{mapError}</p>
+                <p className="text-gray-500 text-sm">Kontrollera din internetanslutning</p>
+              </div>
+            </div>
+          )}
+          <div 
+            ref={mapRef} 
+            className={`w-full h-full ${mapLoading || mapError ? 'hidden' : ''}`} 
+          />
         </div>
         
         <div className="space-y-2">
