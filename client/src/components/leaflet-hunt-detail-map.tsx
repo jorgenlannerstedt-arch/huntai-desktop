@@ -79,22 +79,18 @@ export default function LeafletHuntDetailMap({
     return R * c * 1000; // Convert to meters
   };
 
-  // Debug: Log actual coordinates to understand the issue
-  console.log('Hunt coordinates (wildlife):', huntLatitude, huntLongitude);
-  console.log('Shot coordinates (hunter position):', shotLatitude, shotLongitude);
-  
-  // Use exact coordinates from database without any modification
-  // Wildlife location: huntLatitude, huntLongitude (where animal was found)
-  // Hunter position: shotLatitude, shotLongitude (where hunter shot from)
+  // Use exact coordinates without any modifications
+  // Wildlife location shows where the animal was located
+  // Shot location shows where the hunter shot from
   let estimatedShotLat = shotLatitude;
   let estimatedShotLng = shotLongitude;
   
-  // Only create minimal visual offset if coordinates are identical
+  // Only add tiny visual offset if both positions are exactly identical
   if (shotLatitude === huntLatitude && shotLongitude === huntLongitude) {
-    // Tiny offset for visual separation only
-    const tinyOffset = 5 / 111320; // 5 meters in degrees
-    estimatedShotLat = huntLatitude + tinyOffset;
-    estimatedShotLng = huntLongitude + tinyOffset;
+    // Minimal offset just for visual clarity on the map
+    const offset = 0.0001; // Very small offset in degrees (about 10 meters)
+    estimatedShotLat = shotLatitude + offset;
+    estimatedShotLng = shotLongitude + offset;
   }
 
   // Calculate center point between hunt and shot locations
