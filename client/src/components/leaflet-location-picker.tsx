@@ -25,6 +25,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [activeMarkerMode, setActiveMarkerMode] = useState<'hunt' | 'shot'>('hunt');
   const [searchSuggestions, setSearchSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [debounceTimer, setDebounceTimer] = useState<NodeJS.Timeout | null>(null);
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
     if (activeMarkerMode === 'hunt') {
@@ -126,30 +127,38 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     }
   };
 
-  // Autocomplete search function
-  const fetchSearchSuggestions = async (query: string) => {
+  // Debounced autocomplete search function
+  const debouncedSearchSuggestions = (query: string) => {
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+    }
+
     if (query.length < 2) {
       setSearchSuggestions([]);
       setShowSuggestions(false);
       return;
     }
 
-    try {
-      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=se&limit=5&addressdetails=1`);
-      const data = await response.json();
-      
-      if (data && data.length > 0) {
-        setSearchSuggestions(data);
-        setShowSuggestions(true);
-      } else {
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=se&limit=5&addressdetails=1`);
+        const data = await response.json();
+        
+        if (data && data.length > 0) {
+          setSearchSuggestions(data);
+          setShowSuggestions(true);
+        } else {
+          setSearchSuggestions([]);
+          setShowSuggestions(false);
+        }
+      } catch (error) {
+        console.error('Autocomplete error:', error);
         setSearchSuggestions([]);
         setShowSuggestions(false);
       }
-    } catch (error) {
-      console.error('Autocomplete error:', error);
-      setSearchSuggestions([]);
-      setShowSuggestions(false);
-    }
+    }, 300); // 300ms delay
+
+    setDebounceTimer(timer);
   };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -192,13 +201,29 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     const lat = parseFloat(suggestion.lat);
     const lng = parseFloat(suggestion.lon);
     
-    // Update map and marker
+    // Update position state first
+    if (activeMarkerMode === 'hunt') {
+      setPosition({ lat, lng });
+    } else {
+      setShotPosition({ lat, lng });
+    }
+    
+    // Update map view
     if (map) {
       map.setView([lat, lng], 16);
     }
     
-    handlePositionChange(lat, lng, true);
+    // Update marker positions
+    if (activeMarkerMode === 'hunt' && huntLocationMarker) {
+      huntLocationMarker.setLatLng([lat, lng]);
+    } else if (activeMarkerMode === 'shot' && shotLocationMarker) {
+      shotLocationMarker.setLatLng([lat, lng]);
+    }
+    
+    // Update address and trigger reverse geocoding
     setAddress(suggestion.display_name || '');
+    handlePositionChange(lat, lng, true);
+    
     setSearchQuery('');
     setShowSuggestions(false);
   };
@@ -217,6 +242,15 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  // Cleanup debounce timer on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+      }
+    };
+  }, [debounceTimer]);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -358,7 +392,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
-                fetchSearchSuggestions(e.target.value);
+                debouncedSearchSuggestions(e.target.value);
               }}
               onFocus={() => {
                 if (searchQuery.length >= 2) {
