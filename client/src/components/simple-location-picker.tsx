@@ -69,19 +69,43 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
+          console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
+          
           handlePositionChange(latitude, longitude, false); // Don't mark as moved when using GPS
           if (map) {
             map.setCenter({ lat: latitude, lng: longitude });
-            map.setZoom(15);
+            map.setZoom(16); // Zoom in a bit more for better accuracy
           }
           onLocationSelect(latitude, longitude, address); // Auto-confirm GPS location
           setIsGettingLocation(false);
+          
+          // Show success message
+          alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
         },
         (error) => {
           console.error('Error getting location:', error);
           setIsGettingLocation(false);
+          
+          let errorMessage = "Kunde inte hämta din position.";
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = "Du måste tillåta platåtkomst i webbläsaren för att använda denna funktion.";
+              break;
+            case error.POSITION_UNAVAILABLE:
+              errorMessage = "Din position är inte tillgänglig just nu.";
+              break;
+            case error.TIMEOUT:
+              errorMessage = "Positionshämtning tog för lång tid. Försök igen.";
+              break;
+          }
+          
+          alert(errorMessage);
         },
-        { enableHighAccuracy: true, timeout: 10000 }
+        { 
+          enableHighAccuracy: true, 
+          timeout: 15000, // 15 seconds timeout
+          maximumAge: 30000 // Accept cached position up to 30 seconds old
+        }
       );
     } else {
       setIsGettingLocation(false);
