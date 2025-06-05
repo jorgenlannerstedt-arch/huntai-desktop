@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import TrophyCard from "@/components/trophy-card";
 import { Skeleton } from "@/components/ui/skeleton";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface TrophySummary {
   species: string;
@@ -55,10 +56,21 @@ export default function Home() {
     new Date().getFullYear() - new Date(hunts[hunts.length - 1].huntDate).getFullYear() + 1 : 0;
 
   return (
-    <div className="min-h-screen bg-sage">
-      <Navigation />
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: `url(${forestBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10">
+        <Navigation />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Min Trofévägg</h1>
           <p className="text-gray-600">Dina jaktprestationer och rekord</p>
@@ -131,6 +143,7 @@ export default function Home() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }
