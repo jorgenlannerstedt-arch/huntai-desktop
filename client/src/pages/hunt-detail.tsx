@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
 import { SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2 } from "lucide-react";
-import LeafletLocationPicker from "@/components/leaflet-location-picker";
+import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
 
 export default function HuntDetail() {
   const { toast } = useToast();
@@ -576,51 +576,25 @@ export default function HuntDetail() {
             </Card>
             
             {/* Map Location */}
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="font-bold text-xl text-charcoal mb-4">Karta med skottplats och viltplats</h3>
-                {hunt.latitude && hunt.longitude ? (
-                  <div className="w-full h-96">
-                    <LeafletLocationPicker
-                      onLocationSelect={() => {}} // Read-only mode
-                      initialPosition={{ 
-                        lat: hunt.latitude!, 
-                        lng: hunt.longitude! 
-                      }}
-                      className="w-full h-full"
-                    />
-                  </div>
-                ) : (
+            {hunt.latitude && hunt.longitude ? (
+              <LeafletHuntDetailMap
+                huntLatitude={hunt.latitude}
+                huntLongitude={hunt.longitude}
+                shotLatitude={hunt.shotLatitude}
+                shotLongitude={hunt.shotLongitude}
+                shootingDistance={hunt.shootingDistance}
+                location={hunt.location}
+                className="w-full"
+              />
+            ) : (
+              <Card>
+                <CardContent className="p-6">
                   <div className="w-full h-96 bg-gray-200 rounded-lg flex items-center justify-center">
                     <p className="text-gray-500">Ingen platsdata tillgänglig</p>
                   </div>
-                )}
-                <div className="mt-3 space-y-2">
-                  <p className="text-sm text-gray-600 flex items-center">
-                    <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm mr-2"></div>
-                    Skottplats
-                  </p>
-                  <p className="text-sm text-gray-600 flex items-center">
-                    <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm mr-2"></div>
-                    Viltplats
-                  </p>
-                  <p className="text-sm text-gray-500 flex items-center">
-                    <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-                    </svg>
-                    {hunt.location}
-                  </p>
-                  {hunt.shootingDistance && (
-                    <p className="text-sm text-gray-500 flex items-center">
-                      <svg className="inline w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                      </svg>
-                      Skjutavstånd: {hunt.shootingDistance}m
-                    </p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
           </div>
         ) : (
           <div className="text-center py-12">
