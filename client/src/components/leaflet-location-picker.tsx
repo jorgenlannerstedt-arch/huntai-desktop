@@ -315,12 +315,39 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           map.setView([lat, lng], 16);
         }
         
-        // Update both marker positions
-        if (huntLocationMarker) {
-          huntLocationMarker.setLatLng([huntLat, huntLng]);
-        }
-        if (shotLocationMarker) {
-          shotLocationMarker.setLatLng([shotLat, shotLng]);
+        // Update or create both markers
+        if (map && window.L) {
+          // Update or create hunt marker (red)
+          if (huntLocationMarker) {
+            huntLocationMarker.setLatLng([huntLat, huntLng]);
+          } else {
+            const newHuntMarker = window.L.marker([huntLat, huntLng], {
+              icon: window.L.divIcon({
+                className: 'custom-marker hunt-marker',
+                html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
+                iconSize: [16, 16],
+                iconAnchor: [8, 8]
+              }),
+              draggable: true
+            }).addTo(layerGroup);
+            setHuntLocationMarker(newHuntMarker);
+          }
+
+          // Update or create shot marker (blue)
+          if (shotLocationMarker) {
+            shotLocationMarker.setLatLng([shotLat, shotLng]);
+          } else {
+            const newShotMarker = window.L.marker([shotLat, shotLng], {
+              icon: window.L.divIcon({
+                className: 'custom-marker shot-marker',
+                html: '<div class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-lg"></div>',
+                iconSize: [16, 16],
+                iconAnchor: [8, 8]
+              }),
+              draggable: true
+            }).addTo(layerGroup);
+            setShotLocationMarker(newShotMarker);
+          }
         }
         
         // Update address and trigger position change
@@ -364,12 +391,39 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       map.setView([lat, lng], 16);
     }
     
-    // Update both marker positions
-    if (huntLocationMarker) {
-      huntLocationMarker.setLatLng([huntLat, huntLng]);
-    }
-    if (shotLocationMarker) {
-      shotLocationMarker.setLatLng([shotLat, shotLng]);
+    // Update or create both markers
+    if (map && window.L) {
+      // Update or create hunt marker (red)
+      if (huntLocationMarker) {
+        huntLocationMarker.setLatLng([huntLat, huntLng]);
+      } else {
+        const newHuntMarker = window.L.marker([huntLat, huntLng], {
+          icon: window.L.divIcon({
+            className: 'custom-marker hunt-marker',
+            html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
+            iconSize: [16, 16],
+            iconAnchor: [8, 8]
+          }),
+          draggable: true
+        }).addTo(layerGroup);
+        setHuntLocationMarker(newHuntMarker);
+      }
+
+      // Update or create shot marker (blue)
+      if (shotLocationMarker) {
+        shotLocationMarker.setLatLng([shotLat, shotLng]);
+      } else {
+        const newShotMarker = window.L.marker([shotLat, shotLng], {
+          icon: window.L.divIcon({
+            className: 'custom-marker shot-marker',
+            html: '<div class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-lg"></div>',
+            iconSize: [16, 16],
+            iconAnchor: [8, 8]
+          }),
+          draggable: true
+        }).addTo(layerGroup);
+        setShotLocationMarker(newShotMarker);
+      }
     }
     
     // Update address and trigger reverse geocoding
