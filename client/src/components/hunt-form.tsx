@@ -228,7 +228,31 @@ export default function HuntForm() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {SPECIES_OPTIONS.map((species) => (
+                        {/* Klövvilt section */}
+                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
+                          Klövvilt
+                        </div>
+                        {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
+                          <SelectItem key={species} value={species}>
+                            {getSpeciesDisplayName(species)}
+                          </SelectItem>
+                        ))}
+                        
+                        {/* Småvilt section */}
+                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
+                          Småvilt
+                        </div>
+                        {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
+                          <SelectItem key={species} value={species}>
+                            {getSpeciesDisplayName(species)}
+                          </SelectItem>
+                        ))}
+                        
+                        {/* Fågel section */}
+                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
+                          Fågel
+                        </div>
+                        {SPECIES_CATEGORIES.FÅGEL.map((species) => (
                           <SelectItem key={species} value={species}>
                             {getSpeciesDisplayName(species)}
                           </SelectItem>
