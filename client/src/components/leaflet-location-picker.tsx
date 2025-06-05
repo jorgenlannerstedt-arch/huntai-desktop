@@ -104,19 +104,16 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     if (currentHuntPos && currentShotPos && map && window.L) {
       console.log('Updating distance line - positions:', currentHuntPos, currentShotPos);
       
-      // Force clean all polylines first
-      forceCleanMap();
-      
-      // Clear layer group if it exists
-      if (layerGroup) {
-        layerGroup.clearLayers();
+      // Remove existing distance line only
+      if (distanceLine) {
+        map.removeLayer(distanceLine);
       }
 
       // Calculate distance
       const calculatedDistance = calculateDistance(currentHuntPos.lat, currentHuntPos.lng, currentShotPos.lat, currentShotPos.lng);
       setDistance(calculatedDistance);
 
-      // Create new line with unique timestamp to avoid caching
+      // Create new line
       const newLine = window.L.polyline([
         [currentHuntPos.lat, currentHuntPos.lng],
         [currentShotPos.lat, currentShotPos.lng]
@@ -125,8 +122,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         weight: 4,
         opacity: 0.9,
         dashArray: '10, 5',
-        interactive: false,
-        className: `distance-line-${Date.now()}`
+        interactive: false
       });
 
       // Add directly to map
@@ -138,12 +134,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       // Call parent with distance
       onLocationSelect(currentHuntPos.lat, currentHuntPos.lng, address, currentShotPos.lat, currentShotPos.lng);
     } else {
-      // Clean map if positions are missing
-      forceCleanMap();
-      setDistanceLine(null);
+      // Remove line if positions are missing
+      if (distanceLine) {
+        map.removeLayer(distanceLine);
+        setDistanceLine(null);
+      }
       setDistance(null);
     }
-  }, [position, shotPosition, map, layerGroup, address, onLocationSelect, forceCleanMap]);
+  }, [position, shotPosition, map, distanceLine, address, onLocationSelect]);
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
@@ -505,19 +503,16 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Add comprehensive touch and drag listeners to markers
         huntMarkerInstance.on('dragstart', () => {
           setActiveMarkerMode('hunt');
-          // Add white dot during drag - keep same size and maintain draggable
-          huntMarkerInstance.setIcon(window.L.divIcon({
-            className: 'custom-marker hunt-marker-dragging',
-            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: move; touch-action: manipulation; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 50%; background-color: white;"></div></div>',
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          }));
         });
         
         huntMarkerInstance.on('drag', () => {
           const newPos = huntMarkerInstance.getLatLng();
           const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
           setPosition(newHuntPos);
+          // Update line during drag
+          const currentShotPos = shotMarkerInstance.getLatLng();
+          const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
+          updateDistanceAndLine(newHuntPos, shotPos);
         });
         
         huntMarkerInstance.on('dragend', () => {
@@ -525,13 +520,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
           const currentShotPos = shotMarkerInstance.getLatLng();
           const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
-          // Remove white dot after drag
-          huntMarkerInstance.setIcon(window.L.divIcon({
-            className: 'custom-marker hunt-marker',
-            html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
-            iconSize: [16, 16],
-            iconAnchor: [8, 8]
-          }));
           console.log('Hunt marker moved to:', newHuntPos, 'Shot at:', shotPos);
           setPosition(newHuntPos);
           setActiveMarkerMode('hunt');
@@ -541,19 +529,16 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         shotMarkerInstance.on('dragstart', () => {
           setActiveMarkerMode('shot');
-          // Add white dot during drag - keep same size and maintain draggable
-          shotMarkerInstance.setIcon(window.L.divIcon({
-            className: 'custom-marker shot-marker-dragging',
-            html: '<div style="background-color: #2563eb; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: move; touch-action: manipulation; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 50%; background-color: white;"></div></div>',
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          }));
         });
         
         shotMarkerInstance.on('drag', () => {
           const newPos = shotMarkerInstance.getLatLng();
           const newShotPos = { lat: newPos.lat, lng: newPos.lng };
           setShotPosition(newShotPos);
+          // Update line during drag
+          const currentHuntPos = huntMarkerInstance.getLatLng();
+          const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
+          updateDistanceAndLine(huntPos, newShotPos);
         });
         
         shotMarkerInstance.on('dragend', () => {
@@ -561,13 +546,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const newShotPos = { lat: newPos.lat, lng: newPos.lng };
           const currentHuntPos = huntMarkerInstance.getLatLng();
           const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
-          // Remove white dot after drag
-          shotMarkerInstance.setIcon(window.L.divIcon({
-            className: 'custom-marker shot-marker',
-            html: '<div class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-lg"></div>',
-            iconSize: [16, 16],
-            iconAnchor: [8, 8]
-          }));
           console.log('Shot marker moved to:', newShotPos, 'Hunt at:', huntPos);
           setShotPosition(newShotPos);
           setActiveMarkerMode('shot');
