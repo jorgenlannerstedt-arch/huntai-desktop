@@ -25,6 +25,7 @@ const formSchema = insertHuntSchema.extend({
   animalAge: z.number().min(0, "Ålder måste vara 0 eller högre").optional(),
   animalWeight: z.number().min(0, "Vikt måste vara 0 eller högre").optional(),
   vitalHits: z.number().min(0, "Träffar i vital del måste vara 0 eller högre").optional(),
+  birdCount: z.number().min(1, "Antal måste vara minst 1").optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -51,13 +52,17 @@ export default function HuntForm() {
       shootingDistance: undefined,
       shotsFired: 1,
       vitalHits: 1,
-
       weapon: "",
       animalAge: undefined,
       animalWeight: undefined,
+      birdCount: undefined,
       notes: "",
     },
   });
+
+  // Watch the species field to determine which fields to show
+  const selectedSpecies = form.watch("species");
+  const isBird = selectedSpecies && SPECIES_CATEGORIES.FÅGEL.includes(selectedSpecies as any);
 
 
 
@@ -274,48 +279,73 @@ export default function HuntForm() {
                 )}
               />
               
-              {/* Animal Age */}
-              <FormField
-                control={form.control}
-                name="animalAge"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="number" 
-                        placeholder="t.ex. 3" 
-                        className="focus:ring-forest"
-                        {...field}
-                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
-              {/* Animal Weight */}
-              <FormField
-                control={form.control}
-                name="animalWeight"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="number" 
-                        step="0.1"
-                        placeholder="t.ex. 75.5" 
-                        className="focus:ring-forest"
-                        {...field}
-                        onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {/* Show Bird Count for birds, Age and Weight for other animals */}
+              {isBird ? (
+                <FormField
+                  control={form.control}
+                  name="birdCount"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Antal</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          placeholder="t.ex. 2" 
+                          className="focus:ring-forest"
+                          {...field}
+                          onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ) : (
+                <>
+                  {/* Animal Age */}
+                  <FormField
+                    control={form.control}
+                    name="animalAge"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            placeholder="t.ex. 3" 
+                            className="focus:ring-forest"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  {/* Animal Weight */}
+                  <FormField
+                    control={form.control}
+                    name="animalWeight"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            step="0.1"
+                            placeholder="t.ex. 75.5" 
+                            className="focus:ring-forest"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
+              )}
             </div>
 
             {/* Date and Time row */}
