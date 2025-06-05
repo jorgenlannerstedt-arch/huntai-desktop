@@ -319,47 +319,8 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
           handlePositionChange(defaultPos.lat, defaultPos.lng);
         }
 
-        // Initialize autocomplete after map is loaded
-        setTimeout(() => {
-          if (searchInputRef.current && !autocomplete) {
-            console.log('Initializing autocomplete...');
-            const autocompleteInstance = new google.maps.places.Autocomplete(searchInputRef.current, {
-              types: ['geocode'],
-              componentRestrictions: { country: 'se' }, // Restrict to Sweden
-              fields: ['place_id', 'geometry', 'name', 'formatted_address']
-            });
-
-            autocompleteInstance.addListener('place_changed', () => {
-              const place = autocompleteInstance.getPlace();
-              console.log('Place selected:', place);
-              
-              if (place.geometry?.location) {
-                const lat = place.geometry.location.lat();
-                const lng = place.geometry.location.lng();
-                console.log('New coordinates:', { lat, lng });
-                
-                // Update map center and marker
-                mapInstance.setCenter({ lat, lng });
-                mapInstance.setZoom(16);
-                
-                // Update marker position
-                if (markerInstance) {
-                  markerInstance.setPosition({ lat, lng });
-                }
-                
-                // Update internal state and notify parent
-                handlePositionChange(lat, lng, true);
-                
-                console.log('Map and marker updated to:', { lat, lng });
-              } else {
-                console.log('No geometry found for selected place');
-              }
-            });
-
-            setAutocomplete(autocompleteInstance);
-            console.log('Autocomplete initialized');
-          }
-        }, 1000); // Wait 1 second for DOM to be ready
+        // Setup manual search only - more reliable than autocomplete
+        console.log('Map initialized successfully');
 
       } catch (error) {
         console.error('Error initializing map:', error);
