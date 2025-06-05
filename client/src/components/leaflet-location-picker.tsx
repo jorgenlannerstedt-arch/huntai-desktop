@@ -1,0 +1,339 @@
+import { useState, useRef, useEffect } from 'react';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Search, MapPin, Plus, Minus } from 'lucide-react';
+
+interface LeafletLocationPickerProps {
+  onLocationSelect: (lat: number, lng: number, address?: string) => void;
+  initialPosition?: { lat: number; lng: number };
+  className?: string;
+}
+
+export default function LeafletLocationPicker({ onLocationSelect, initialPosition, className }: LeafletLocationPickerProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [map, setMap] = useState<any>(null);
+  const [marker, setMarker] = useState<any>(null);
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(initialPosition || null);
+  const [address, setAddress] = useState<string>('');
+  const [isGettingLocation, setIsGettingLocation] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [isSearching, setIsSearching] = useState(false);
+  const [hasMovedMarker, setHasMovedMarker] = useState(false);
+
+  const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
+    setPosition({ lat, lng });
+    
+    if (markAsMoved) {
+      setHasMovedMarker(true);
+    }
+
+    // Update marker position
+    if (marker && window.L) {
+      marker.setLatLng([lat, lng]);
+    }
+
+    // Get address using Nominatim reverse geocoding
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+      const data = await response.json();
+      
+      if (data && data.display_name) {
+        const addr = data.display_name;
+        setAddress(addr);
+      } else {
+        setAddress(`${lat.toFixed(6)}, ${lng.toFixed(6)}`);
+      }
+    } catch (error) {
+      console.error('Reverse geocoding error:', error);
+      setAddress(`${lat.toFixed(6)}, ${lng.toFixed(6)}`);
+    }
+  };
+
+  const getCurrentLocation = () => {
+    setIsGettingLocation(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
+          
+          handlePositionChange(latitude, longitude, false);
+          if (map) {
+            map.setView([latitude, longitude], 16);
+          }
+          onLocationSelect(latitude, longitude, address);
+          setIsGettingLocation(false);
+          
+          alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+          setIsGettingLocation(false);
+          
+          let errorMessage = "Kunde inte hämta din position.";
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = "Du måste tillåta platåtkomst i webbläsaren för att använda denna funktion.";
+              break;
+            case error.POSITION_UNAVAILABLE:
+              errorMessage = "Din position är inte tillgänglig just nu.";
+              break;
+            case error.TIMEOUT:
+              errorMessage = "Positionshämtning tog för lång tid. Försök igen.";
+              break;
+          }
+          
+          alert(errorMessage);
+        },
+        { 
+          enableHighAccuracy: true, 
+          timeout: 15000,
+          maximumAge: 30000
+        }
+      );
+    } else {
+      setIsGettingLocation(false);
+      alert("Geolokalisering stöds inte av denna webbläsare.");
+    }
+  };
+
+  const zoomIn = () => {
+    if (map) {
+      const currentZoom = map.getZoom();
+      map.setZoom(currentZoom + 1);
+    }
+  };
+
+  const zoomOut = () => {
+    if (map) {
+      const currentZoom = map.getZoom();
+      map.setZoom(currentZoom - 1);
+    }
+  };
+
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchQuery.trim()) return;
+    
+    setIsSearching(true);
+    try {
+      console.log('Searching for:', searchQuery);
+      
+      // Use Nominatim geocoding for search
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1`);
+      const data = await response.json();
+      
+      if (data && data.length > 0) {
+        const result = data[0];
+        const lat = parseFloat(result.lat);
+        const lng = parseFloat(result.lon);
+        
+        console.log('Found location:', { lat, lng });
+        
+        // Update map and marker
+        if (map) {
+          map.setView([lat, lng], 16);
+        }
+        
+        handlePositionChange(lat, lng, true);
+        setSearchQuery('');
+        
+        console.log('Search completed successfully');
+      } else {
+        alert(`Plats "${searchQuery}" hittades inte. Försök med en annan sökterm.`);
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      alert('Ett fel uppstod vid sökningen. Försök igen.');
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    const initMap = async () => {
+      try {
+        // Load Leaflet dynamically
+        if (!window.L) {
+          // Load Leaflet CSS
+          const cssLink = document.createElement('link');
+          cssLink.rel = 'stylesheet';
+          cssLink.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+          document.head.appendChild(cssLink);
+
+          // Load Leaflet JS
+          const script = document.createElement('script');
+          script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+          await new Promise((resolve, reject) => {
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+          });
+        }
+
+        // Default to Stockholm if no initial position
+        const defaultPos = initialPosition || { lat: 59.3293, lng: 18.0686 };
+
+        // Create map with terrain layer
+        const mapInstance = window.L.map(mapRef.current!).setView([defaultPos.lat, defaultPos.lng], 15);
+
+        // Add OpenStreetMap terrain layer
+        window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors, © OpenTopoMap',
+          maxZoom: 18,
+        }).addTo(mapInstance);
+
+        setMap(mapInstance);
+
+        // Create marker
+        const markerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+          draggable: true,
+          title: 'Dra mig till jaktplatsen'
+        }).addTo(mapInstance);
+
+        setMarker(markerInstance);
+
+        // Add click listener to map
+        mapInstance.on('click', (e: any) => {
+          const lat = e.latlng.lat;
+          const lng = e.latlng.lng;
+          handlePositionChange(lat, lng);
+        });
+
+        // Add drag listener to marker
+        markerInstance.on('dragend', () => {
+          const newPos = markerInstance.getLatLng();
+          handlePositionChange(newPos.lat, newPos.lng);
+        });
+
+        // Set initial position
+        if (!position) {
+          setPosition(defaultPos);
+          handlePositionChange(defaultPos.lat, defaultPos.lng);
+        }
+
+        console.log('Leaflet map initialized successfully');
+
+      } catch (error) {
+        console.error('Error initializing Leaflet map:', error);
+      }
+    };
+
+    initMap();
+  }, []);
+
+  return (
+    <Card className={className}>
+      <CardHeader>
+        <CardTitle className="text-lg font-semibold text-charcoal">Välj skottplats</CardTitle>
+        <p className="text-sm text-gray-600">
+          Dra den röda markören till rätt position eller klicka på kartan för att flytta den
+        </p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Search Field */}
+        <form onSubmit={handleSearch} className="flex gap-2">
+          <div className="flex-1 relative">
+            <Input
+              type="text"
+              placeholder="Sök plats (t.ex. Stockholm, Göteborg, Malmö)"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pr-10 focus:ring-forest"
+            />
+            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          </div>
+          <Button
+            type="submit"
+            variant="outline"
+            disabled={isSearching || !searchQuery.trim()}
+            className="px-4"
+          >
+            {isSearching ? (
+              <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
+            ) : (
+              "Sök"
+            )}
+          </Button>
+        </form>
+
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={getCurrentLocation}
+            disabled={isGettingLocation}
+            className="flex-1"
+          >
+            {isGettingLocation ? (
+              <>
+                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
+                Hämtar position...
+              </>
+            ) : (
+              <>
+                <MapPin className="w-4 h-4 mr-2" />
+                Använd Min Position
+              </>
+            )}
+          </Button>
+        </div>
+
+        {/* Map Container */}
+        <div className="relative">
+          <div 
+            ref={mapRef} 
+            className="w-full h-96 rounded-lg border border-gray-300"
+          />
+          
+          {/* Zoom Controls */}
+          <div className="absolute top-2 right-2 flex flex-col gap-1 z-[1000]">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={zoomIn}
+              className="w-8 h-8 p-0 bg-white shadow-md"
+            >
+              <Plus className="w-4 h-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={zoomOut}
+              className="w-8 h-8 p-0 bg-white shadow-md"
+            >
+              <Minus className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+
+        {/* Position Display */}
+        {position && (
+          <div className="text-sm text-gray-600">
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4" />
+              <span>Position: {position.lat.toFixed(6)}, {position.lng.toFixed(6)}</span>
+            </div>
+            {address && (
+              <p className="mt-1 text-xs text-gray-500">{address}</p>
+            )}
+          </div>
+        )}
+
+        {/* Confirm Button */}
+        <Button
+          onClick={() => position && onLocationSelect(position.lat, position.lng, address)}
+          disabled={!position}
+          className="w-full"
+        >
+          Bekräfta Position
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}

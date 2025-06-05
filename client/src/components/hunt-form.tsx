@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import SimpleLocationPicker from "@/components/simple-location-picker";
+import LeafletLocationPicker from "@/components/leaflet-location-picker";
 import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
 import ShotDetector from "@/components/shot-detector";
 import { Camera, X } from "lucide-react";
@@ -310,9 +310,9 @@ export default function HuntForm() {
               />
             </div>
             
-            {/* Location Picker with Google Maps */}
+            {/* Location Picker with Leaflet/OpenStreetMap */}
             <div className="space-y-4">
-              <SimpleLocationPicker 
+              <LeafletLocationPicker 
                 onLocationSelect={handleLocationSelect}
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
               />
