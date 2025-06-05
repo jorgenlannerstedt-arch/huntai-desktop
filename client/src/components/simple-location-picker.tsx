@@ -347,7 +347,58 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
           handlePositionChange(defaultPos.lat, defaultPos.lng);
         }
 
-        // Setup manual search only - more reliable than autocomplete
+        // Initialize Google Places Autocomplete
+        setTimeout(() => {
+          if (searchInputRef.current && !autocomplete) {
+            console.log('Initializing Google Places Autocomplete...');
+            try {
+              const autocompleteInstance = new google.maps.places.Autocomplete(searchInputRef.current, {
+                types: ['geocode'],
+                componentRestrictions: { country: 'se' },
+                fields: ['place_id', 'geometry', 'name', 'formatted_address']
+              });
+
+              autocompleteInstance.addListener('place_changed', () => {
+                const place = autocompleteInstance.getPlace();
+                console.log('Place selected from autocomplete:', place);
+                
+                if (place.geometry?.location) {
+                  const lat = place.geometry.location.lat();
+                  const lng = place.geometry.location.lng();
+                  console.log('Autocomplete coordinates:', { lat, lng });
+                  
+                  // Update map center and marker
+                  mapInstance.setCenter({ lat, lng });
+                  mapInstance.setZoom(16);
+                  
+                  // Update marker position
+                  if (markerInstance) {
+                    markerInstance.setPosition({ lat, lng });
+                  }
+                  
+                  // Update internal state and notify parent
+                  handlePositionChange(lat, lng, true);
+                  
+                  // Clear search input
+                  setSearchQuery('');
+                  if (searchInputRef.current) {
+                    searchInputRef.current.value = '';
+                  }
+                  
+                  console.log('Autocomplete search completed');
+                } else {
+                  console.log('No geometry found in autocomplete result');
+                }
+              });
+
+              setAutocomplete(autocompleteInstance);
+              console.log('Google Places Autocomplete initialized successfully');
+            } catch (error) {
+              console.error('Failed to initialize autocomplete:', error);
+            }
+          }
+        }, 1000);
+        
         console.log('Map initialized successfully');
 
       } catch (error) {
@@ -368,31 +419,22 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Search Field with Google Places Autocomplete */}
-        <form onSubmit={handleManualSearch} className="flex gap-2">
-          <div className="flex-1 relative">
-            <Input
-              ref={searchInputRef}
-              type="text"
-              placeholder="Sök plats (t.ex. Stockholm, Göteborg, Malmö)"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pr-10 focus:ring-forest"
-            />
-            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+        <div className="space-y-2">
+          <div className="flex gap-2">
+            <div className="flex-1 relative">
+              <Input
+                ref={searchInputRef}
+                type="text"
+                placeholder="Sök plats (börja skriva för förslag...)"
+                className="pr-10 focus:ring-forest"
+              />
+              <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            </div>
           </div>
-          <Button
-            type="submit"
-            variant="outline"
-            disabled={isSearching || !searchQuery.trim()}
-            className="px-4"
-          >
-            {isSearching ? (
-              <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
-            ) : (
-              "Sök"
-            )}
-          </Button>
-        </form>
+          <div className="text-xs text-gray-500">
+            Börja skriva namnet på en plats för att se förslag från Google Maps
+          </div>
+        </div>
 
         <div className="flex gap-2">
           <Button
