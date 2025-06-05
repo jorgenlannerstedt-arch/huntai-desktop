@@ -45,7 +45,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
-  const [optimisticMessages, setOptimisticMessages] = useState<any[]>([]);
+  const [localMessages, setLocalMessages] = useState<any[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Fetch conversation
@@ -81,27 +81,21 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
       }
       return await response.json();
     },
-    onMutate: async (messageText: string) => {
-      // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
-      await queryClient.cancelQueries({ queryKey: ["/api/chat/conversation", friendId] });
-
-      // Snapshot the previous value
-      const previousConversation = queryClient.getQueryData(["/api/chat/conversation", friendId]);
-
-      // Optimistically update to the new value
-      const optimisticMessage = {
-        id: Date.now(), // Temporary ID
-        fromUserId: user?.id,
+    onMutate: (messageText: string) => {
+      // Add message locally for immediate display
+      const tempMessage = {
+        id: `temp-${Date.now()}`,
+        fromUserId: (user as any)?.id,
         toUserId: friendId,
         message: messageText,
         createdAt: new Date().toISOString(),
         isRead: false,
         fromUser: {
-          id: user?.id,
-          username: user?.username || '',
-          firstName: user?.firstName,
-          lastName: user?.lastName,
-          profileImageUrl: user?.profileImageUrl
+          id: (user as any)?.id,
+          username: (user as any)?.username || '',
+          firstName: (user as any)?.firstName,
+          lastName: (user as any)?.lastName,
+          profileImageUrl: (user as any)?.profileImageUrl
         },
         toUser: {
           id: friendId,
@@ -111,22 +105,18 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
           profileImageUrl: friendImage
         }
       };
-
-      queryClient.setQueryData(["/api/chat/conversation", friendId], (old: any) => {
-        return [...(old || []), optimisticMessage];
-      });
-
-      // Return a context object with the snapshotted value
-      return { previousConversation };
+      setLocalMessages(prev => [...prev, tempMessage]);
+      return { tempMessage };
     },
-    onSuccess: (data) => {
+    onSuccess: (data, variables, context) => {
       setMessage("");
-      // Refetch to get the real message with correct ID
-      queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation", friendId] });
+      // Remove the temporary message and refetch
+      setLocalMessages(prev => prev.filter(msg => msg.id !== context?.tempMessage?.id));
+      refetch();
     },
     onError: (error, variables, context) => {
-      // If the mutation fails, use the context returned from onMutate to roll back
-      queryClient.setQueryData(["/api/chat/conversation", friendId], context?.previousConversation);
+      // Remove the temporary message on error
+      setLocalMessages(prev => prev.filter(msg => msg.id !== context?.tempMessage?.id));
       
       console.error('Chat send error:', error);
       toast({
@@ -147,10 +137,15 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
     },
   });
 
+  // Combine server messages with local messages
+  const allMessages = [...(conversation || []), ...localMessages].sort((a, b) => 
+    new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  );
+
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [conversation]);
+  }, [allMessages]);
 
   // Mark messages as read when opening chat
   useEffect(() => {
@@ -201,8 +196,8 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
             <div className="flex items-center justify-center h-full">
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rust"></div>
             </div>
-          ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
-            conversation.map((msg: ChatMessage) => {
+          ) : allMessages && allMessages.length > 0 ? (
+            allMessages.map((msg: ChatMessage) => {
               const isFromMe = msg.fromUserId === (user as any)?.id;
               return (
                 <div
