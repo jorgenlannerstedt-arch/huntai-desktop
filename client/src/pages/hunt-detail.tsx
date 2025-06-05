@@ -580,9 +580,9 @@ export default function HuntDetail() {
               <LeafletHuntDetailMap
                 huntLatitude={hunt.latitude}
                 huntLongitude={hunt.longitude}
-                shotLatitude={hunt.shotLatitude}
-                shotLongitude={hunt.shotLongitude}
-                shootingDistance={hunt.shootingDistance}
+                shotLatitude={hunt.shotLatitude || undefined}
+                shotLongitude={hunt.shotLongitude || undefined}
+                shootingDistance={hunt.shootingDistance || undefined}
                 location={hunt.location}
                 className="w-full"
               />

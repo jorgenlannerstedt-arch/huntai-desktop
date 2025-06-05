@@ -49,8 +49,10 @@ export const hunts = pgTable("hunts", {
   huntDate: date("hunt_date").notNull(),
   huntTime: varchar("hunt_time"), // Time of the hunt (HH:MM format)
   location: text("location").notNull(),
-  latitude: real("latitude"),
-  longitude: real("longitude"),
+  latitude: real("latitude"), // viltplats latitude
+  longitude: real("longitude"), // viltplats longitude
+  shotLatitude: real("shot_latitude"), // skottplats latitude
+  shotLongitude: real("shot_longitude"), // skottplats longitude
   shootingDistance: integer("shooting_distance"), // in meters
   shotsFired: integer("shots_fired").default(1),
   vitalHits: integer("vital_hits").default(1), // antal träffar i vital del

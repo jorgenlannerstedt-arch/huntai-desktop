@@ -101,6 +101,10 @@ export default function HuntForm() {
     if (shotLat !== undefined && shotLng !== undefined) {
       setShotLocation({ lat: shotLat, lng: shotLng });
       
+      // Save shot location coordinates
+      form.setValue('shotLatitude', shotLat);
+      form.setValue('shotLongitude', shotLng);
+      
       // Calculate distance and set shooting distance
       const distance = calculateDistance(huntLat, huntLng, shotLat, shotLng);
       form.setValue('shootingDistance', Math.round(distance));
