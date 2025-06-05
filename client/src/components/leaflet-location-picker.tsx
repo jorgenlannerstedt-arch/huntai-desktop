@@ -84,45 +84,66 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     return R * c;
   };
 
-  // Function to update distance line and calculation
-  const updateDistanceAndLine = useCallback(() => {
-    if (position && shotPosition && map && window.L && layerGroup) {
-      console.log('Updating distance line - clearing layer group');
+  // Function to force clear all polylines from map
+  const forceCleanMap = useCallback(() => {
+    if (map) {
+      // Remove all polylines by iterating through all layers
+      map.eachLayer((layer: any) => {
+        if (layer instanceof window.L.Polyline && layer !== huntLocationMarker && layer !== shotLocationMarker) {
+          map.removeLayer(layer);
+        }
+      });
+    }
+  }, [map, huntLocationMarker, shotLocationMarker]);
+
+  // Function to update distance line and calculation with optional position override
+  const updateDistanceAndLine = useCallback((huntPos?: {lat: number, lng: number}, shotPos?: {lat: number, lng: number}) => {
+    const currentHuntPos = huntPos || position;
+    const currentShotPos = shotPos || shotPosition;
+    
+    if (currentHuntPos && currentShotPos && map && window.L) {
+      console.log('Updating distance line - positions:', currentHuntPos, currentShotPos);
       
-      // Clear all layers from the distance layer group
-      layerGroup.clearLayers();
+      // Force clean all polylines first
+      forceCleanMap();
+      
+      // Clear layer group if it exists
+      if (layerGroup) {
+        layerGroup.clearLayers();
+      }
 
       // Calculate distance
-      const calculatedDistance = calculateDistance(position.lat, position.lng, shotPosition.lat, shotPosition.lng);
+      const calculatedDistance = calculateDistance(currentHuntPos.lat, currentHuntPos.lng, currentShotPos.lat, currentShotPos.lng);
       setDistance(calculatedDistance);
 
-      // Create new line
+      // Create new line with unique timestamp to avoid caching
       const newLine = window.L.polyline([
-        [position.lat, position.lng],
-        [shotPosition.lat, shotPosition.lng]
+        [currentHuntPos.lat, currentHuntPos.lng],
+        [currentShotPos.lat, currentShotPos.lng]
       ], {
         color: '#fbbf24',
         weight: 4,
         opacity: 0.9,
         dashArray: '10, 5',
-        interactive: false
+        interactive: false,
+        className: `distance-line-${Date.now()}`
       });
 
-      // Add to layer group instead of directly to map
-      layerGroup.addLayer(newLine);
+      // Add directly to map
+      newLine.addTo(map);
       setDistanceLine(newLine);
 
-      console.log('New distance line created in layer group');
+      console.log('New distance line created between:', currentHuntPos, currentShotPos);
 
       // Call parent with distance
-      onLocationSelect(position.lat, position.lng, address, shotPosition.lat, shotPosition.lng);
-    } else if (layerGroup) {
-      // Clear layer group if positions are missing
-      layerGroup.clearLayers();
+      onLocationSelect(currentHuntPos.lat, currentHuntPos.lng, address, currentShotPos.lat, currentShotPos.lng);
+    } else {
+      // Clean map if positions are missing
+      forceCleanMap();
       setDistanceLine(null);
       setDistance(null);
     }
-  }, [position, shotPosition, map, layerGroup, address, onLocationSelect]);
+  }, [position, shotPosition, map, layerGroup, address, onLocationSelect, forceCleanMap]);
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
@@ -399,15 +420,26 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Add drag listeners to markers
         huntMarkerInstance.on('dragend', () => {
           const newPos = huntMarkerInstance.getLatLng();
+          const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
+          const currentShotPos = shotMarkerInstance.getLatLng();
+          const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
+          console.log('Hunt marker moved to:', newHuntPos, 'Shot at:', shotPos);
+          setPosition(newHuntPos);
           setActiveMarkerMode('hunt');
-          handlePositionChange(newPos.lat, newPos.lng);
+          // Force immediate distance update with both actual positions
+          updateDistanceAndLine(newHuntPos, shotPos);
         });
 
         shotMarkerInstance.on('dragend', () => {
           const newPos = shotMarkerInstance.getLatLng();
-          console.log('Shot marker moved to:', newPos.lat, newPos.lng);
-          setShotPosition({ lat: newPos.lat, lng: newPos.lng });
+          const newShotPos = { lat: newPos.lat, lng: newPos.lng };
+          const currentHuntPos = huntMarkerInstance.getLatLng();
+          const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
+          console.log('Shot marker moved to:', newShotPos, 'Hunt at:', huntPos);
+          setShotPosition(newShotPos);
           setActiveMarkerMode('shot');
+          // Force immediate distance update with both actual positions
+          updateDistanceAndLine(huntPos, newShotPos);
         });
 
         // Set initial position
@@ -440,12 +472,13 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Cleanup function
   useEffect(() => {
     return () => {
+      forceCleanMap();
       if (layerGroup && map && map.hasLayer(layerGroup)) {
         layerGroup.clearLayers();
         map.removeLayer(layerGroup);
       }
     };
-  }, [layerGroup, map]);
+  }, [layerGroup, map, forceCleanMap]);
 
   return (
     <Card className={className}>
