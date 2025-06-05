@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#E0F6FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F0F8FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="forestGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2F5233;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#3D6B42;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1C3B1F;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A7C59;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2F5233;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="sunGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFF8DC;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#FFE4B5;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#F0E68C;stop-opacity:0.6" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGradient)"/>
+  
+  <!-- Sun -->
+  <circle cx="1600" cy="200" r="80" fill="url(#sunGradient)"/>
+  
+  <!-- Mountains -->
+  <polygon points="0,400 300,200 600,300 900,150 1200,250 1500,180 1800,220 1920,200 1920,1080 0,1080" fill="#6B8E70" opacity="0.7"/>
+  
+  <!-- Forest background -->
+  <polygon points="0,500 200,350 400,400 600,320 800,380 1000,300 1200,350 1400,280 1600,320 1800,260 1920,300 1920,1080 0,1080" fill="url(#forestGradient)"/>
+  
+  <!-- Trees -->
+  <g opacity="0.8">
+    <!-- Pine trees -->
+    <polygon points="150,600 170,450 190,600" fill="#1C3B1F"/>
+    <polygon points="140,580 180,420 200,580" fill="#2F5233"/>
+    
+    <polygon points="350,620 370,480 390,620" fill="#1C3B1F"/>
+    <polygon points="340,600 380,460 400,600" fill="#2F5233"/>
+    
+    <polygon points="550,640 570,500 590,640" fill="#1C3B1F"/>
+    <polygon points="540,620 580,480 600,620" fill="#2F5233"/>
+    
+    <polygon points="750,630 770,490 790,630" fill="#1C3B1F"/>
+    <polygon points="740,610 780,470 800,610" fill="#2F5233"/>
+    
+    <polygon points="950,650 970,510 990,650" fill="#1C3B1F"/>
+    <polygon points="940,630 980,490 1000,630" fill="#2F5233"/>
+    
+    <polygon points="1150,640 1170,500 1190,640" fill="#1C3B1F"/>
+    <polygon points="1140,620 1180,480 1200,620" fill="#2F5233"/>
+    
+    <polygon points="1350,660 1370,520 1390,660" fill="#1C3B1F"/>
+    <polygon points="1340,640 1380,500 1400,640" fill="#2F5233"/>
+    
+    <polygon points="1550,650 1570,510 1590,650" fill="#1C3B1F"/>
+    <polygon points="1540,630 1580,490 1600,630" fill="#2F5233"/>
+  </g>
+  
+  <!-- Foreground grassland -->
+  <ellipse cx="960" cy="900" rx="960" ry="200" fill="url(#grassGradient)" opacity="0.9"/>
+  
+  <!-- Mist/fog effect -->
+  <ellipse cx="400" cy="400" rx="200" ry="50" fill="white" opacity="0.3"/>
+  <ellipse cx="800" cy="350" rx="150" ry="40" fill="white" opacity="0.25"/>
+  <ellipse cx="1200" cy="380" rx="180" ry="45" fill="white" opacity="0.3"/>
+  <ellipse cx="1600" cy="320" rx="120" ry="35" fill="white" opacity="0.2"/>
+  
+  <!-- Birds in the distance -->
+  <g opacity="0.6">
+    <path d="M400,250 Q405,245 410,250 Q415,245 420,250" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M450,280 Q455,275 460,280 Q465,275 470,280" stroke="#333" stroke-width="2" fill="none"/>
+    <path d="M500,220 Q505,215 510,220 Q515,215 520,220" stroke="#333" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- Deer silhouette in the distance -->
+  <g opacity="0.4" transform="translate(1300,400)">
+    <ellipse cx="0" cy="20" rx="25" ry="8" fill="#2F5233"/>
+    <rect x="-2" y="0" width="4" height="20" fill="#2F5233"/>
+    <circle cx="0" cy="-10" r="6" fill="#2F5233"/>
+    <path d="M-3,-15 L-8,-25 M3,-15 L8,-25" stroke="#2F5233" stroke-width="2"/>
+  </g>
+</svg>

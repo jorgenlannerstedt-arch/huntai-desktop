@@ -1,11 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Logo from "@/components/logo";
+import huntingBackground from "@/assets/hunting-background.svg";
 
 export default function Landing() {
   return (
-    <div className="min-h-screen bg-sage flex items-center justify-center px-4">
-      <Card className="w-full max-w-md">
+    <div 
+      className="min-h-screen flex items-center justify-center px-4 relative"
+      style={{
+        backgroundImage: `url(${huntingBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-black/20"></div>
+      <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/95">
         <CardContent className="pt-6 text-center">
           <div className="flex items-center justify-center mb-6">
             <Logo size="large" />
