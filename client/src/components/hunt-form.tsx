@@ -315,6 +315,47 @@ export default function HuntForm() {
                   </FormItem>
                 )}
               />
+
+              {/* Animal Type for Klövvilt */}
+              {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) && (
+                <FormField
+                  control={form.control}
+                  name="animalType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">
+                        Djurtyp
+                        {isClassifying && <span className="ml-2 text-sm text-gray-500">(Klassificerar...)</span>}
+                        {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
+                          <span className="ml-2 text-sm text-amber-600">
+                            (AI-förslag: {Math.round(animalTypeClassification.confidence * 100)}% säkerhet)
+                          </span>
+                        )}
+                      </FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value} disabled={isClassifying}>
+                        <FormControl>
+                          <SelectTrigger className="focus:ring-forest">
+                            <SelectValue placeholder="Välj djurtyp" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {ANIMAL_TYPES.map((type) => (
+                            <SelectItem key={type} value={type}>
+                              {type}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {animalTypeClassification && (
+                        <p className="text-xs text-gray-600 mt-1">
+                          {animalTypeClassification.explanation}
+                        </p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
               
               {/* Show Bird Count for birds, Age and Weight for other animals */}
               {isBird ? (
