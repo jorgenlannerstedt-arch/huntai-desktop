@@ -170,25 +170,27 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rust"></div>
             </div>
           ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
-            <>
-
-              {conversation.map((msg: ChatMessage) => {
+            <div className="space-y-3">
+              <div className="text-xs text-gray-400 text-center">
+                {conversation.length} meddelanden
+              </div>
+              {conversation.map((msg: ChatMessage, index) => {
                 const isFromMe = msg.fromUserId === (user as any)?.id;
                 return (
                   <div
-                    key={msg.id}
-                    className={`flex ${isFromMe ? "justify-end" : "justify-start"}`}
+                    key={`msg-${msg.id}-${index}`}
+                    className={`flex ${isFromMe ? "justify-end" : "justify-start"} mb-2`}
                   >
                     <div
-                      className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${
+                      className={`max-w-[75%] rounded-lg px-4 py-3 shadow-sm border ${
                         isFromMe
-                          ? "bg-rust text-white"
-                          : "bg-gray-100 text-charcoal"
+                          ? "bg-rust text-white border-rust-200"
+                          : "bg-white text-charcoal border-gray-200"
                       }`}
                     >
-                      <p>{msg.message}</p>
+                      <p className="font-medium text-sm leading-relaxed">{msg.message}</p>
                       <p
-                        className={`text-xs mt-1 ${
+                        className={`text-xs mt-2 ${
                           isFromMe ? "text-rust-100" : "text-gray-500"
                         }`}
                       >
@@ -198,7 +200,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
                   </div>
                 );
               })}
-            </>
+            </div>
           ) : (
             <div className="flex items-center justify-center h-full text-gray-500 text-sm">
               <div className="text-center">
