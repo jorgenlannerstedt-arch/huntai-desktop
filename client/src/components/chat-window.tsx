@@ -45,11 +45,10 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
-  const [localMessages, setLocalMessages] = useState<any[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Fetch conversation
-  const { data: conversation, isLoading, refetch } = useQuery({
+  const { data: conversation, isLoading } = useQuery({
     queryKey: ["/api/chat/conversation", friendId],
     queryFn: async () => {
       const response = await fetch(`/api/chat/conversation/${friendId}`);
@@ -59,7 +58,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
       const data = await response.json();
       return data;
     },
-    refetchInterval: 2000, // Poll every 2 seconds for new messages
+    refetchInterval: 500, // Very frequent polling for immediate updates
     staleTime: 0, // Always consider data stale to ensure fresh fetches
   });
 
@@ -81,43 +80,13 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
       }
       return await response.json();
     },
-    onMutate: (messageText: string) => {
-      // Add message locally for immediate display
-      const tempMessage = {
-        id: `temp-${Date.now()}`,
-        fromUserId: (user as any)?.id,
-        toUserId: friendId,
-        message: messageText,
-        createdAt: new Date().toISOString(),
-        isRead: false,
-        fromUser: {
-          id: (user as any)?.id,
-          username: (user as any)?.username || '',
-          firstName: (user as any)?.firstName,
-          lastName: (user as any)?.lastName,
-          profileImageUrl: (user as any)?.profileImageUrl
-        },
-        toUser: {
-          id: friendId,
-          username: friendName,
-          firstName: '',
-          lastName: '',
-          profileImageUrl: friendImage
-        }
-      };
-      setLocalMessages(prev => [...prev, tempMessage]);
-      return { tempMessage };
-    },
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data) => {
       setMessage("");
-      // Remove the temporary message and refetch
-      setLocalMessages(prev => prev.filter(msg => msg.id !== context?.tempMessage?.id));
-      refetch();
+      // Immediately force a fresh fetch
+      queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation", friendId] });
+      queryClient.refetchQueries({ queryKey: ["/api/chat/conversation", friendId] });
     },
-    onError: (error, variables, context) => {
-      // Remove the temporary message on error
-      setLocalMessages(prev => prev.filter(msg => msg.id !== context?.tempMessage?.id));
-      
+    onError: (error) => {
       console.error('Chat send error:', error);
       toast({
         title: "Fel",
@@ -137,15 +106,10 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
     },
   });
 
-  // Combine server messages with local messages
-  const allMessages = [...(conversation || []), ...localMessages].sort((a, b) => 
-    new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-  );
-
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [allMessages]);
+  }, [conversation]);
 
   // Mark messages as read when opening chat
   useEffect(() => {
@@ -196,8 +160,8 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
             <div className="flex items-center justify-center h-full">
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rust"></div>
             </div>
-          ) : allMessages && allMessages.length > 0 ? (
-            allMessages.map((msg: ChatMessage) => {
+          ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
+            conversation.map((msg: ChatMessage) => {
               const isFromMe = msg.fromUserId === (user as any)?.id;
               return (
                 <div
