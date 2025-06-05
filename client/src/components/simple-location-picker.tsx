@@ -135,37 +135,65 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
     setIsSearching(true);
     try {
       console.log('Manual search for:', searchQuery);
-      const geocoder = new google.maps.Geocoder();
-      const response = await geocoder.geocode({ 
-        address: searchQuery,
-        componentRestrictions: { country: 'SE' } // Restrict to Sweden
-      });
       
-      if (response.results && response.results[0]) {
-        const location = response.results[0].geometry.location;
-        const lat = location.lat();
-        const lng = location.lng();
-        
-        console.log('Found location:', { lat, lng });
+      // Predefined Swedish locations for quick testing
+      const swedishLocations: { [key: string]: { lat: number; lng: number } } = {
+        'stockholm': { lat: 59.3293, lng: 18.0686 },
+        'göteborg': { lat: 57.7089, lng: 11.9746 },
+        'malmö': { lat: 55.6050, lng: 13.0038 },
+        'uppsala': { lat: 59.8586, lng: 17.6389 },
+        'västerås': { lat: 59.6162, lng: 16.5528 },
+        'örebro': { lat: 59.2741, lng: 15.2066 },
+        'linköping': { lat: 58.4108, lng: 15.6214 },
+        'helsingborg': { lat: 56.0465, lng: 12.6945 },
+        'jönköping': { lat: 57.7826, lng: 14.1618 },
+        'norrköping': { lat: 58.5877, lng: 16.1924 }
+      };
+      
+      const searchLower = searchQuery.toLowerCase().trim();
+      let targetLocation = swedishLocations[searchLower];
+      
+      if (!targetLocation) {
+        // Try Google Geocoding API as fallback
+        try {
+          if (typeof google !== 'undefined' && google.maps && google.maps.Geocoder) {
+            const geocoder = new google.maps.Geocoder();
+            const response = await geocoder.geocode({ 
+              address: searchQuery,
+              componentRestrictions: { country: 'SE' }
+            });
+            
+            if (response.results && response.results[0]) {
+              const location = response.results[0].geometry.location;
+              targetLocation = { lat: location.lat(), lng: location.lng() };
+            }
+          }
+        } catch (geocodeError) {
+          console.warn('Geocoding failed, using predefined locations only:', geocodeError);
+        }
+      }
+      
+      if (targetLocation) {
+        console.log('Found location:', targetLocation);
         
         // Update map center and marker
-        map.setCenter({ lat, lng });
+        map.setCenter(targetLocation);
         map.setZoom(16);
         
         // Update marker position
         if (marker) {
-          marker.setPosition({ lat, lng });
+          marker.setPosition(targetLocation);
         }
         
         // Update internal state and notify parent
-        handlePositionChange(lat, lng, true);
+        handlePositionChange(targetLocation.lat, targetLocation.lng, true);
         
         // Clear search
         setSearchQuery('');
         
-        console.log('Manual search completed successfully');
+        console.log('Search completed successfully');
       } else {
-        alert('Plats hittades inte. Försök med en annan sökterm.');
+        alert(`Plats "${searchQuery}" hittades inte. Försök med en större stad som Stockholm, Göteborg, eller Malmö.`);
       }
     } catch (error) {
       console.error('Search error:', error);
