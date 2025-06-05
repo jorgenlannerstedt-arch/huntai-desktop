@@ -306,12 +306,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         const lat = parseFloat(result.lat);
         const lng = parseFloat(result.lon);
         
-        // Calculate offset positions for both markers (50m apart)
+        // Calculate offset positions for both markers (50m apart in east-west direction)
         const offsetDistance = 0.0005; // roughly 50 meters
-        const huntLat = lat + offsetDistance;
-        const huntLng = lng;
-        const shotLat = lat - offsetDistance;
-        const shotLng = lng;
+        const huntLat = lat;
+        const huntLng = lng + offsetDistance; // Hunt marker to the east
+        const shotLat = lat;
+        const shotLng = lng - offsetDistance; // Shot marker to the west
         
         // Update both position states
         setPosition({ lat: huntLat, lng: huntLng });
@@ -382,12 +382,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     const lat = parseFloat(suggestion.lat);
     const lng = parseFloat(suggestion.lon);
     
-    // Calculate offset positions for both markers (50m apart)
+    // Calculate offset positions for both markers (50m apart in east-west direction)
     const offsetDistance = 0.0005; // roughly 50 meters
-    const huntLat = lat + offsetDistance;
-    const huntLng = lng;
-    const shotLat = lat - offsetDistance;
-    const shotLng = lng;
+    const huntLat = lat;
+    const huntLng = lng + offsetDistance; // Hunt marker to the east
+    const shotLat = lat;
+    const shotLng = lng - offsetDistance; // Shot marker to the west
     
     // Update both position states
     setPosition({ lat: huntLat, lng: huntLng });
