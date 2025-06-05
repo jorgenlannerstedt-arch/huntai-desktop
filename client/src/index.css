@@ -35,6 +35,20 @@
   --sage: 60 9% 98%; /* #F5F5DC */
 }
 
+/* Animated distance line */
+@keyframes dash {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.leaflet-container path[class*="animated-distance-line"] {
+  animation: dash 2s linear infinite;
+}
+
 /* Rockwell font for all headings */
 h1, h2, h3, h4, h5, h6,
 .font-bold,

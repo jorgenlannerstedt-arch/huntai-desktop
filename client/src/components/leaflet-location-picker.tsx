@@ -116,17 +116,17 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       const calculatedDistance = calculateDistance(currentHuntPos.lat, currentHuntPos.lng, currentShotPos.lat, currentShotPos.lng);
       setDistance(calculatedDistance);
 
-      // Create new line with unique timestamp to avoid caching
+      // Create animated line from shot to hunt position
       const newLine = window.L.polyline([
-        [currentHuntPos.lat, currentHuntPos.lng],
-        [currentShotPos.lat, currentShotPos.lng]
+        [currentShotPos.lat, currentShotPos.lng],
+        [currentHuntPos.lat, currentHuntPos.lng]
       ], {
         color: '#fbbf24',
         weight: 4,
         opacity: 0.9,
-        dashArray: '3, 2',
+        dashArray: '8, 4',
         interactive: false,
-        className: `distance-line-${Date.now()}`
+        className: `animated-distance-line-${Date.now()}`
       });
 
       // Add directly to map
