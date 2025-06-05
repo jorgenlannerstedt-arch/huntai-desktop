@@ -49,7 +49,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
   const [newComment, setNewComment] = useState("");
 
   // Query for checking if current user liked the hunt
-  const { data: likedData } = useQuery({
+  const { data: likedData } = useQuery<{ isLiked: boolean }>({
     queryKey: [`/api/hunts/${huntId}/liked`],
     enabled: !!user && !!huntId,
   });
@@ -69,13 +69,16 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
   // Like/unlike mutation
   const likeMutation = useMutation({
     mutationFn: async () => {
+      const endpoint = `/api/hunts/${huntId}/like`;
       if (likedData?.isLiked) {
-        await apiRequest(`/api/hunts/${huntId}/like`, {
+        return await fetch(endpoint, {
           method: "DELETE",
+          credentials: "include",
         });
       } else {
-        await apiRequest(`/api/hunts/${huntId}/like`, {
+        return await fetch(endpoint, {
           method: "POST",
+          credentials: "include",
         });
       }
     },
@@ -106,10 +109,11 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
   // Add comment mutation
   const addCommentMutation = useMutation({
     mutationFn: async (comment: string) => {
-      await apiRequest(`/api/hunts/${huntId}/comments`, {
+      return await fetch(`/api/hunts/${huntId}/comments`, {
         method: "POST",
         body: JSON.stringify({ comment }),
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
       });
     },
     onSuccess: () => {
@@ -143,8 +147,9 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
   // Delete comment mutation
   const deleteCommentMutation = useMutation({
     mutationFn: async (commentId: number) => {
-      await apiRequest(`/api/hunts/${huntId}/comments/${commentId}`, {
+      return await fetch(`/api/hunts/${huntId}/comments/${commentId}`, {
         method: "DELETE",
+        credentials: "include",
       });
     },
     onSuccess: () => {
@@ -307,7 +312,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
                         <p className="text-sm text-gray-700">{comment.comment}</p>
                       </div>
                     </div>
-                    {user?.id === comment.userId && (
+                    {user && user.id === comment.userId && (
                       <Button
                         onClick={() => handleDeleteComment(comment.id)}
                         disabled={deleteCommentMutation.isPending}
