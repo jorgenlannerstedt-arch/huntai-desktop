@@ -36,13 +36,19 @@
 }
 
 /* Leaflet marker styling */
+.hunt-marker-icon,
+.shot-marker-icon,
 .custom-marker-icon {
   background: transparent !important;
   border: none !important;
 }
 
+.hunt-marker-icon div,
+.shot-marker-icon div,
 .custom-marker-icon div {
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   position: relative !important;
 }
 

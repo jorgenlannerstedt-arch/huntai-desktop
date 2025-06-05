@@ -14,25 +14,48 @@ interface LeafletHuntDetailMapProps {
   className?: string;
 }
 
-// Create marker icons with proper styling
-const createMarkerIcon = (color: string) => new L.DivIcon({
-  className: 'custom-marker-icon',
+// Create distinctive marker icons
+const huntIcon = new L.DivIcon({
+  className: 'hunt-marker-icon',
   html: `<div style="
-    background-color: ${color}; 
+    background-color: #dc2626; 
+    width: 24px; 
+    height: 24px; 
+    border-radius: 50%; 
+    border: 3px solid white; 
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+  ">🦌</div>`,
+  iconSize: [24, 24],
+  iconAnchor: [12, 12]
+});
+
+const shotIcon = new L.DivIcon({
+  className: 'shot-marker-icon',
+  html: `<div style="
+    background-color: #2563eb; 
     width: 20px; 
     height: 20px; 
     border-radius: 50%; 
     border: 2px solid white; 
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
     position: relative;
-    z-index: 1000;
-  "></div>`,
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 10px;
+  ">🎯</div>`,
   iconSize: [20, 20],
   iconAnchor: [10, 10]
 });
-
-const huntIcon = createMarkerIcon('#dc2626'); // Red for hunt location
-const shotIcon = createMarkerIcon('#2563eb'); // Blue for shot location
 
 export default function LeafletHuntDetailMap({ 
   huntLatitude, 
@@ -112,13 +135,21 @@ export default function LeafletHuntDetailMap({
               maxZoom={18}
             />
             
-            {/* Hunt location marker (red) */}
-            <Marker position={[huntLatitude, huntLongitude]} icon={huntIcon} />
+            {/* Hunt location marker (red) - Always visible */}
+            <Marker 
+              position={[huntLatitude, huntLongitude]} 
+              icon={huntIcon}
+              zIndexOffset={1000}
+            />
             
             {/* Shot location marker (blue) if available or estimated */}
-            {estimatedShotLat && estimatedShotLng && (
+            {estimatedShotLat && estimatedShotLng ? (
               <>
-                <Marker position={[estimatedShotLat, estimatedShotLng]} icon={shotIcon} />
+                <Marker 
+                  position={[estimatedShotLat, estimatedShotLng]} 
+                  icon={shotIcon}
+                  zIndexOffset={900}
+                />
                 <Polyline
                   positions={[
                     [huntLatitude, huntLongitude],
@@ -130,6 +161,9 @@ export default function LeafletHuntDetailMap({
                   dashArray={shotLatitude && shotLongitude ? '8, 4' : '12, 8'}
                 />
               </>
+            ) : (
+              /* If no shot location, show only hunt marker */
+              null
             )}
           </MapContainer>
         </div>
