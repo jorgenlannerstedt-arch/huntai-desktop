@@ -359,37 +359,45 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
               });
 
               const handlePlaceChanged = () => {
+                console.log('Place changed event triggered');
                 const place = autocompleteInstance.getPlace();
-                console.log('Place changed event triggered:', place);
+                console.log('Selected place:', place);
                 
                 if (place && place.geometry && place.geometry.location) {
                   const lat = place.geometry.location.lat();
                   const lng = place.geometry.location.lng();
                   console.log('Moving map to coordinates:', { lat, lng });
                   
-                  // Force map update
+                  // Force map update with multiple methods
+                  mapInstance.setCenter({ lat, lng });
                   mapInstance.panTo({ lat, lng });
                   mapInstance.setZoom(16);
                   
-                  // Update marker position
+                  // Force marker update
                   if (markerInstance) {
                     markerInstance.setPosition({ lat, lng });
-                    console.log('Marker updated to:', { lat, lng });
+                    markerInstance.setMap(mapInstance);
                   }
                   
-                  // Update internal state
+                  // Update internal state directly
                   setPosition({ lat, lng });
+                  handlePositionChange(lat, lng, true);
                   
-                  // Notify parent component
-                  onLocationSelect(lat, lng, place.formatted_address);
-                  
-                  console.log('Place selection completed successfully');
+                  console.log('Map and marker forcefully updated');
                 } else {
-                  console.log('Invalid place data:', place);
+                  console.log('No valid geometry in place data');
                 }
               };
 
+              // Add multiple event listeners for better compatibility
               autocompleteInstance.addListener('place_changed', handlePlaceChanged);
+              
+              // Also listen for input events as backup
+              if (searchInputRef.current) {
+                searchInputRef.current.addEventListener('blur', () => {
+                  setTimeout(handlePlaceChanged, 100);
+                });
+              }
 
               setAutocomplete(autocompleteInstance);
               console.log('Google Places Autocomplete initialized successfully');
