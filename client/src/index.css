@@ -35,6 +35,17 @@
   --sage: 60 9% 98%; /* #F5F5DC */
 }
 
+/* Leaflet marker styling */
+.custom-marker-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+.custom-marker-icon div {
+  display: block !important;
+  position: relative !important;
+}
+
 /* Animated distance line */
 @keyframes dash {
   from {

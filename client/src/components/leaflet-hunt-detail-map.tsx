@@ -14,20 +14,25 @@ interface LeafletHuntDetailMapProps {
   className?: string;
 }
 
-// Fix Leaflet marker icons
-const huntIcon = new L.DivIcon({
-  className: 'custom-marker',
-  html: '<div style="background-color: #dc2626; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>',
-  iconSize: [24, 24],
-  iconAnchor: [12, 12]
+// Create marker icons with proper styling
+const createMarkerIcon = (color: string) => new L.DivIcon({
+  className: 'custom-marker-icon',
+  html: `<div style="
+    background-color: ${color}; 
+    width: 20px; 
+    height: 20px; 
+    border-radius: 50%; 
+    border: 2px solid white; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1000;
+  "></div>`,
+  iconSize: [20, 20],
+  iconAnchor: [10, 10]
 });
 
-const shotIcon = new L.DivIcon({
-  className: 'custom-marker',
-  html: '<div style="background-color: #2563eb; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>',
-  iconSize: [24, 24],
-  iconAnchor: [12, 12]
-});
+const huntIcon = createMarkerIcon('#dc2626'); // Red for hunt location
+const shotIcon = createMarkerIcon('#2563eb'); // Blue for shot location
 
 export default function LeafletHuntDetailMap({ 
   huntLatitude, 
