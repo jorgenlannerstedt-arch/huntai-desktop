@@ -178,8 +178,8 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   };
 
   return (
-    <Card className="w-80 h-96 flex flex-col">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+    <Card className="w-80 h-[32rem] flex flex-col shadow-lg">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 flex-shrink-0">
         <CardTitle className="flex items-center gap-2 text-sm">
           <Avatar className="h-8 w-8">
             <AvatarImage src={friendImage} alt={friendName} />
@@ -194,7 +194,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
         </Button>
       </CardHeader>
       
-      <CardContent className="flex-1 flex flex-col p-4">
+      <CardContent className="flex-1 flex flex-col p-4 min-h-0">
         {/* Messages container */}
         <div className="flex-1 overflow-y-auto space-y-2 mb-4">
           {isLoading ? (
@@ -241,23 +241,30 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
         </div>
 
         {/* Message input */}
-        <form onSubmit={handleSendMessage} className="flex gap-2">
-          <Input
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Skriv ett meddelande..."
-            className="flex-1"
-            disabled={sendMessageMutation.isPending}
-          />
-          <Button
-            type="submit"
-            size="sm"
-            disabled={!message.trim() || sendMessageMutation.isPending}
-            className="bg-rust hover:bg-rust/90"
-          >
-            <Send className="h-4 w-4" />
-          </Button>
-        </form>
+        <div className="border-t pt-3 mt-3 flex-shrink-0">
+          <form onSubmit={handleSendMessage} className="flex gap-2">
+            <Input
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Skriv ett meddelande..."
+              className="flex-1 bg-white"
+              disabled={sendMessageMutation.isPending}
+              autoComplete="off"
+            />
+            <Button
+              type="submit"
+              size="sm"
+              disabled={!message.trim() || sendMessageMutation.isPending}
+              className="bg-rust hover:bg-rust/90 text-white px-3"
+            >
+              {sendMessageMutation.isPending ? (
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
+            </Button>
+          </form>
+        </div>
       </CardContent>
     </Card>
   );
