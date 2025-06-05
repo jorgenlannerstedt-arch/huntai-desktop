@@ -484,7 +484,11 @@ export default function HuntForm() {
               {form.watch('shotsFired') && form.watch('vitalHits') && (
                 <div className="col-span-2 p-3 bg-gray-50 rounded-lg">
                   <p className="text-sm font-medium text-gray-700">
-                    Träffprocent: {Math.round((form.watch('vitalHits') / form.watch('shotsFired')) * 100)}%
+                    Träffprocent: {(() => {
+                      const shots = form.watch('shotsFired') || 1;
+                      const hits = form.watch('vitalHits') || 0;
+                      return Math.round((hits / shots) * 100);
+                    })()}%
                   </p>
                 </div>
               )}
@@ -564,6 +568,7 @@ export default function HuntForm() {
                           placeholder="T.ex. Bella, Max, Astrid..." 
                           className="focus:ring-forest"
                           {...field}
+                          value={field.value || ""}
                         />
                       </FormControl>
                       <FormMessage />
@@ -583,6 +588,7 @@ export default function HuntForm() {
                           placeholder="T.ex. Tysk korthår, Labrador..." 
                           className="focus:ring-forest"
                           {...field}
+                          value={field.value || ""}
                         />
                       </FormControl>
                       <FormMessage />
@@ -633,6 +639,7 @@ export default function HuntForm() {
                       placeholder="Ytterligare detaljer om jakten..." 
                       className="focus:ring-forest resize-none"
                       {...field}
+                      value={field.value || ""}
                     />
                   </FormControl>
                   <FormMessage />

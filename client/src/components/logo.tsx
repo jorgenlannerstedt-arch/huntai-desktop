@@ -6,7 +6,7 @@ interface LogoProps {
 }
 
 export default function Logo({ size = 'medium', className = '' }: LogoProps) {
-  const { data: appSettings } = useQuery({
+  const { data: appSettings } = useQuery<{ logoUrl?: string }>({
     queryKey: ["/api/app-logo"],
     retry: false,
   });
@@ -26,7 +26,7 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
   };
 
   // Show custom app logo if set, otherwise default to HB
-  if (appSettings?.logoUrl) {
+  if (appSettings && 'logoUrl' in appSettings && appSettings.logoUrl) {
     return (
       <div className={`${sizeClasses[size]} rounded-full overflow-hidden ${className}`}>
         <img 
