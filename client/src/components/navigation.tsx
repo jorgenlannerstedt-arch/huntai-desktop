@@ -23,8 +23,8 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <a href="/" className="flex items-center hover:opacity-80 transition-opacity">
-              <Logo size="small" className="mr-3" />
-              <span className="text-white font-bold text-xl">Huntbook</span>
+              <Logo size="medium" className="mr-3" />
+              <span className="text-white font-bold text-xl flex items-center">Huntbook</span>
             </a>
           </div>
           
