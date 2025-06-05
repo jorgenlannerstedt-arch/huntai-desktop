@@ -170,32 +170,22 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rust"></div>
             </div>
           ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
-            <div className="space-y-3">
-              <div className="text-xs text-gray-400 text-center">
-                {conversation.length} meddelanden
+            <div className="space-y-2">
+              <div className="text-xs text-black bg-yellow-200 p-2 rounded text-center">
+                TEST: {conversation.length} meddelanden hämtade
               </div>
               {conversation.map((msg: ChatMessage, index) => {
                 const isFromMe = msg.fromUserId === (user as any)?.id;
                 return (
                   <div
                     key={`msg-${msg.id}-${index}`}
-                    className={`flex ${isFromMe ? "justify-end" : "justify-start"} mb-2`}
+                    className="w-full p-3 border-2 border-black bg-yellow-100"
                   >
-                    <div
-                      className={`max-w-[75%] rounded-lg px-4 py-3 shadow-sm border ${
-                        isFromMe
-                          ? "bg-rust text-white border-rust-200"
-                          : "bg-gray-100 text-charcoal border-gray-300"
-                      }`}
-                    >
-                      <p className="font-medium text-sm leading-relaxed">{msg.message}</p>
-                      <p
-                        className={`text-xs mt-2 ${
-                          isFromMe ? "text-rust-100" : "text-gray-500"
-                        }`}
-                      >
-                        {formatMessageTime(msg.createdAt)}
-                      </p>
+                    <div className="text-black font-bold text-lg">
+                      MSG #{msg.id}: {msg.message}
+                    </div>
+                    <div className="text-black text-sm">
+                      Från: {isFromMe ? "Mig" : "Vän"} | {formatMessageTime(msg.createdAt)}
                     </div>
                   </div>
                 );
