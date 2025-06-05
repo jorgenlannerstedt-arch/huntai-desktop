@@ -484,6 +484,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         huntId: huntId || null
       });
       
+
+      
       res.json(chatMessage);
     } catch (error) {
       console.error('Error sending message:', error);

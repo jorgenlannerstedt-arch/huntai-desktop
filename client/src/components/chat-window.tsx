@@ -45,10 +45,11 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [message, setMessage] = useState("");
+  const [optimisticMessages, setOptimisticMessages] = useState<any[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   // Fetch conversation
-  const { data: conversation, isLoading } = useQuery({
+  const { data: conversation, isLoading, refetch } = useQuery({
     queryKey: ["/api/chat/conversation", friendId],
     queryFn: async () => {
       const response = await fetch(`/api/chat/conversation/${friendId}`);
@@ -56,10 +57,9 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
         throw new Error('Failed to fetch conversation');
       }
       const data = await response.json();
-      console.log('Fetched conversation data:', data);
       return data;
     },
-    refetchInterval: 3000, // Poll every 3 seconds for new messages
+    refetchInterval: 2000, // Poll every 2 seconds for new messages
     staleTime: 0, // Always consider data stale to ensure fresh fetches
   });
 
