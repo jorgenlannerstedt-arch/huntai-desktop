@@ -80,18 +80,27 @@ export default function HuntForm() {
   
   const classifyAnimal = async (species: string) => {
     try {
-      const response = await apiRequest(`/api/classify-animal`, {
+      const response = await fetch(`/api/classify-animal`, {
         method: "POST",
-        body: { species },
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ species }),
       });
       
-      setAnimalTypeClassification(response);
-      form.setValue("animalType", response.animalType);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       
-      if (response.confidence < 0.7) {
+      const data = await response.json();
+      
+      setAnimalTypeClassification(data);
+      form.setValue("animalType", data.animalType);
+      
+      if (data.confidence < 0.7) {
         toast({
           title: "Automatisk klassificering",
-          description: `AI föreslår "${response.animalType}" med ${Math.round(response.confidence * 100)}% säkerhet. Kontrollera och ändra vid behov.`,
+          description: `AI föreslår "${data.animalType}" med ${Math.round(data.confidence * 100)}% säkerhet. Kontrollera och ändra vid behov.`,
           variant: "default",
         });
       }

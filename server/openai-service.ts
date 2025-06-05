@@ -9,8 +9,52 @@ interface AnimalClassification {
   explanation: string;
 }
 
+// Fallback classification for when OpenAI is not available
+function getFallbackClassification(species: string): AnimalClassification {
+  const lowerSpecies = species.toLowerCase();
+  
+  if (lowerSpecies === "älg") {
+    return {
+      animalType: "tjur",
+      confidence: 0.6,
+      explanation: "Standardklassificering för älg - kontrollera och ändra vid behov"
+    };
+  } else if (["rådjur", "kronhjort", "dovhjort"].includes(lowerSpecies)) {
+    return {
+      animalType: "bock",
+      confidence: 0.6,
+      explanation: "Standardklassificering för hjortdjur - kontrollera och ändra vid behov"
+    };
+  } else if (lowerSpecies === "vildsvin") {
+    return {
+      animalType: "hane",
+      confidence: 0.6,
+      explanation: "Standardklassificering för vildsvin - kontrollera och ändra vid behov"
+    };
+  } else if (lowerSpecies === "ren") {
+    return {
+      animalType: "hane",
+      confidence: 0.6,
+      explanation: "Standardklassificering för ren - kontrollera och ändra vid behov"
+    };
+  }
+  
+  return {
+    animalType: "övrig",
+    confidence: 0.3,
+    explanation: "Automatisk klassificering ej tillgänglig - välj manuellt"
+  };
+}
+
 export async function classifyAnimalType(species: string): Promise<AnimalClassification> {
   try {
+    console.log(`Classifying animal species: ${species}`);
+    
+    if (!process.env.OPENAI_API_KEY) {
+      console.log("OpenAI API key not configured, using fallback");
+      return getFallbackClassification(species);
+    }
+
     const prompt = `Du är en expert på svensk jakt och djurklassificering. Baserat på artnamnet "${species}", bestäm vilken typ av djur det är enligt svenska jakttermer.
 
 Möjliga kategorier:
@@ -26,6 +70,7 @@ Möjliga kategorier:
 
 Svara endast med JSON i detta format: {"animalType": "kategori", "confidence": 0.95, "explanation": "kort förklaring"}`;
 
+    console.log("Making OpenAI API request...");
     const response = await openai.chat.completions.create({
       model: "gpt-4o",
       messages: [
@@ -42,7 +87,12 @@ Svara endast med JSON i detta format: {"animalType": "kategori", "confidence": 0
       temperature: 0.1, // Low temperature for consistent results
     });
 
-    const result = JSON.parse(response.choices[0].message.content || "{}");
+    console.log("OpenAI API response received");
+    const content = response.choices[0].message.content;
+    console.log("Response content:", content);
+    
+    const result = JSON.parse(content || "{}");
+    console.log("Parsed result:", result);
     
     return {
       animalType: result.animalType || "övrig",
@@ -51,10 +101,8 @@ Svara endast med JSON i detta format: {"animalType": "kategori", "confidence": 0
     };
   } catch (error) {
     console.error("Error classifying animal type:", error);
-    return {
-      animalType: "övrig",
-      confidence: 0.1,
-      explanation: "Kunde inte klassificera automatiskt - välj manuellt"
-    };
+    console.error("Error details:", error instanceof Error ? error.message : error);
+    console.log("OpenAI API failed, using fallback classification");
+    return getFallbackClassification(species);
   }
 }
