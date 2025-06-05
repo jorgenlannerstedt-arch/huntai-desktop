@@ -325,6 +325,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (friendRequestNotification) {
         await storage.markNotificationRead(friendRequestNotification.id);
       }
+
+      // Create notification to requester that their friend request was accepted
+      await storage.createNotification({
+        userId: requesterId,
+        fromUserId: addresseeId,
+        type: "friend_accepted",
+        title: "Vänförfrågan accepterad",
+        message: "Din vänförfrågan har accepterats!",
+      });
       
       res.json({ success: true });
     } catch (error) {

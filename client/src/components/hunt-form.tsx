@@ -41,6 +41,30 @@ export default function HuntForm() {
   const [isClassifying, setIsClassifying] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Function to get relevant animal types based on selected species
+  const getAnimalTypesForSpecies = (species: string): string[] => {
+    const lowerSpecies = species.toLowerCase();
+    
+    if (lowerSpecies === "vildsvin") {
+      return ["galt", "sugga", "hylta", "kultingar"];
+    } else if (["älg"].includes(lowerSpecies)) {
+      return ["tjur", "ko", "kalv"];
+    } else if (["rådjur", "kronhjort", "dovhjort"].includes(lowerSpecies)) {
+      return ["bock", "hondjur", "kalv"];
+    } else if (lowerSpecies === "ren") {
+      return ["hane", "hona", "kalv"];
+    } else if (SPECIES_CATEGORIES.ROVDJUR.includes(species as any)) {
+      return ["hane", "hona", "ungdjur"];
+    } else if (SPECIES_CATEGORIES.FÅGEL.includes(species as any)) {
+      return ["hane", "hona"];
+    } else if (SPECIES_CATEGORIES.SMÅVILT.includes(species as any)) {
+      return ["hane", "hona", "ungdjur"];
+    }
+    
+    // Fallback för okända arter
+    return ANIMAL_TYPES.filter(type => type !== "övrig");
+  };
   
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -348,7 +372,7 @@ export default function HuntForm() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {ANIMAL_TYPES.map((type) => (
+                          {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
                             <SelectItem key={type} value={type}>
                               {type}
                             </SelectItem>
