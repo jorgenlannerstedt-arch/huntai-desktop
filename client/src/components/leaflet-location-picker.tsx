@@ -505,12 +505,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Add comprehensive touch and drag listeners to markers
         huntMarkerInstance.on('dragstart', () => {
           setActiveMarkerMode('hunt');
-          // Add white dot during drag
+          // Add white dot during drag - keep same size and maintain draggable
           huntMarkerInstance.setIcon(window.L.divIcon({
             className: 'custom-marker hunt-marker-dragging',
-            html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg flex items-center justify-center"><div class="w-1.5 h-1.5 rounded-full bg-white"></div></div>',
-            iconSize: [16, 16],
-            iconAnchor: [8, 8]
+            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: move; touch-action: manipulation; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 50%; background-color: white;"></div></div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
           }));
         });
         
@@ -541,12 +541,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         shotMarkerInstance.on('dragstart', () => {
           setActiveMarkerMode('shot');
-          // Add white dot during drag
+          // Add white dot during drag - keep same size and maintain draggable
           shotMarkerInstance.setIcon(window.L.divIcon({
             className: 'custom-marker shot-marker-dragging',
-            html: '<div class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-lg flex items-center justify-center"><div class="w-1.5 h-1.5 rounded-full bg-white"></div></div>',
-            iconSize: [16, 16],
-            iconAnchor: [8, 8]
+            html: '<div style="background-color: #2563eb; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: move; touch-action: manipulation; display: flex; align-items: center; justify-content: center;"><div style="width: 6px; height: 6px; border-radius: 50%; background-color: white;"></div></div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
           }));
         });
         
