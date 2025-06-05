@@ -10,6 +10,7 @@ import {
   real,
   date,
   boolean,
+  unique,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -117,6 +118,25 @@ export const chatMessages = pgTable("chat_messages", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Hunt likes table for friend interactions
+export const huntLikes = pgTable("hunt_likes", {
+  id: serial("id").primaryKey(),
+  huntId: integer("hunt_id").notNull().references(() => hunts.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow(),
+}, (table) => ({
+  uniqueLike: unique("unique_hunt_like").on(table.huntId, table.userId), // One like per user per hunt
+}));
+
+// Hunt comments table for friend interactions
+export const huntComments = pgTable("hunt_comments", {
+  id: serial("id").primaryKey(),
+  huntId: integer("hunt_id").notNull().references(() => hunts.id),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  comment: text("comment").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   hunts: many(hunts),
@@ -125,13 +145,17 @@ export const usersRelations = relations(users, ({ many }) => ({
   notifications: many(notifications),
   sentMessages: many(chatMessages, { relationName: "sender" }),
   receivedMessages: many(chatMessages, { relationName: "receiver" }),
+  huntLikes: many(huntLikes),
+  huntComments: many(huntComments),
 }));
 
-export const huntsRelations = relations(hunts, ({ one }) => ({
+export const huntsRelations = relations(hunts, ({ one, many }) => ({
   user: one(users, {
     fields: [hunts.userId],
     references: [users.id],
   }),
+  likes: many(huntLikes),
+  comments: many(huntComments),
 }));
 
 export const friendshipsRelations = relations(friendships, ({ one }) => ({
@@ -179,6 +203,28 @@ export const chatMessagesRelations = relations(chatMessages, ({ one }) => ({
   }),
 }));
 
+export const huntLikesRelations = relations(huntLikes, ({ one }) => ({
+  hunt: one(hunts, {
+    fields: [huntLikes.huntId],
+    references: [hunts.id],
+  }),
+  user: one(users, {
+    fields: [huntLikes.userId],
+    references: [users.id],
+  }),
+}));
+
+export const huntCommentsRelations = relations(huntComments, ({ one }) => ({
+  hunt: one(hunts, {
+    fields: [huntComments.huntId],
+    references: [hunts.id],
+  }),
+  user: one(users, {
+    fields: [huntComments.userId],
+    references: [users.id],
+  }),
+}));
+
 // Zod schemas
 export const insertHuntSchema = createInsertSchema(hunts).omit({
   id: true,
@@ -203,6 +249,16 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
   isRead: true,
 });
 
+export const insertHuntLikeSchema = createInsertSchema(huntLikes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertHuntCommentSchema = createInsertSchema(huntComments).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -214,6 +270,10 @@ export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Notification = typeof notifications.$inferSelect;
 export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
 export type ChatMessage = typeof chatMessages.$inferSelect;
+export type InsertHuntLike = z.infer<typeof insertHuntLikeSchema>;
+export type HuntLike = typeof huntLikes.$inferSelect;
+export type InsertHuntComment = z.infer<typeof insertHuntCommentSchema>;
+export type HuntComment = typeof huntComments.$inferSelect;
 export type AppSetting = typeof appSettings.$inferSelect;
 export type InsertAppSetting = typeof appSettings.$inferInsert;
 
