@@ -95,11 +95,17 @@ export default function HuntForm() {
   };
 
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
+    console.log('Form received location data:', { huntLat, huntLng, address, shotLat, shotLng });
+    
     setSelectedLocation({ lat: huntLat, lng: huntLng, address });
     form.setValue('latitude', huntLat);
     form.setValue('longitude', huntLng);
+    
     if (address) {
+      console.log('Setting location field to:', address);
       form.setValue('location', address);
+    } else {
+      console.log('No address provided');
     }
     
     // Handle shot location if provided
@@ -113,6 +119,7 @@ export default function HuntForm() {
       // Calculate distance and set shooting distance
       const distance = calculateDistance(huntLat, huntLng, shotLat, shotLng);
       form.setValue('shootingDistance', Math.round(distance));
+      console.log('Calculated shooting distance:', Math.round(distance), 'meters');
     }
     
     setShowHeatmap(true);
