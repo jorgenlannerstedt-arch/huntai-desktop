@@ -392,33 +392,41 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
               // Add multiple event listeners for better compatibility
               autocompleteInstance.addListener('place_changed', handlePlaceChanged);
               
-              // Add keyboard event listener for Enter key
+              // Listen for DOM changes in the autocomplete dropdown
+              const observer = new MutationObserver(() => {
+                const pacItems = document.querySelectorAll('.pac-item');
+                pacItems.forEach(item => {
+                  item.addEventListener('click', () => {
+                    setTimeout(() => {
+                      console.log('Autocomplete item clicked');
+                      handlePlaceChanged();
+                    }, 100);
+                  });
+                });
+              });
+              
+              observer.observe(document.body, {
+                childList: true,
+                subtree: true
+              });
+              
+              // Keyboard navigation handler
               if (searchInputRef.current) {
                 searchInputRef.current.addEventListener('keydown', (e) => {
                   if (e.key === 'Enter') {
                     e.preventDefault();
-                    setTimeout(handlePlaceChanged, 200);
+                    setTimeout(handlePlaceChanged, 100);
+                  }
+                  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    setTimeout(() => {
+                      const selected = document.querySelector('.pac-item-selected');
+                      if (selected) {
+                        setTimeout(handlePlaceChanged, 100);
+                      }
+                    }, 50);
                   }
                 });
-                
-                // Listen for selection via mouse/touch
-                searchInputRef.current.addEventListener('blur', () => {
-                  setTimeout(handlePlaceChanged, 200);
-                });
               }
-              
-              // Set up interval to check for place selection
-              const checkInterval = setInterval(() => {
-                const place = autocompleteInstance.getPlace();
-                if (place && place.geometry && place.geometry.location) {
-                  console.log('Place detected via interval check');
-                  handlePlaceChanged();
-                  clearInterval(checkInterval);
-                }
-              }, 500);
-              
-              // Clear interval after 10 seconds
-              setTimeout(() => clearInterval(checkInterval), 10000);
 
               setAutocomplete(autocompleteInstance);
               console.log('Google Places Autocomplete initialized successfully');
