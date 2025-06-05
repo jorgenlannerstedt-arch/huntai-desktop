@@ -128,6 +128,53 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
     }
   };
 
+  const handleManualSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchQuery.trim() || !map) return;
+    
+    setIsSearching(true);
+    try {
+      console.log('Manual search for:', searchQuery);
+      const geocoder = new google.maps.Geocoder();
+      const response = await geocoder.geocode({ 
+        address: searchQuery,
+        componentRestrictions: { country: 'SE' } // Restrict to Sweden
+      });
+      
+      if (response.results && response.results[0]) {
+        const location = response.results[0].geometry.location;
+        const lat = location.lat();
+        const lng = location.lng();
+        
+        console.log('Found location:', { lat, lng });
+        
+        // Update map center and marker
+        map.setCenter({ lat, lng });
+        map.setZoom(16);
+        
+        // Update marker position
+        if (marker) {
+          marker.setPosition({ lat, lng });
+        }
+        
+        // Update internal state and notify parent
+        handlePositionChange(lat, lng, true);
+        
+        // Clear search
+        setSearchQuery('');
+        
+        console.log('Manual search completed successfully');
+      } else {
+        alert('Plats hittades inte. Försök med en annan sökterm.');
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      alert('Ett fel uppstod vid sökningen. Försök igen.');
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
   const searchLocation = async () => {
     if (!searchQuery.trim() || !map) {
       console.warn('Cannot search: missing query or map not initialized');
@@ -273,42 +320,46 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         }
 
         // Initialize autocomplete after map is loaded
-        if (searchInputRef.current && !autocomplete) {
-          const autocompleteInstance = new google.maps.places.Autocomplete(searchInputRef.current, {
-            types: ['geocode'],
-            componentRestrictions: { country: 'se' }, // Restrict to Sweden
-            fields: ['place_id', 'geometry', 'name', 'formatted_address']
-          });
+        setTimeout(() => {
+          if (searchInputRef.current && !autocomplete) {
+            console.log('Initializing autocomplete...');
+            const autocompleteInstance = new google.maps.places.Autocomplete(searchInputRef.current, {
+              types: ['geocode'],
+              componentRestrictions: { country: 'se' }, // Restrict to Sweden
+              fields: ['place_id', 'geometry', 'name', 'formatted_address']
+            });
 
-          autocompleteInstance.addListener('place_changed', () => {
-            const place = autocompleteInstance.getPlace();
-            console.log('Place selected:', place);
-            
-            if (place.geometry?.location) {
-              const lat = place.geometry.location.lat();
-              const lng = place.geometry.location.lng();
-              console.log('New coordinates:', { lat, lng });
+            autocompleteInstance.addListener('place_changed', () => {
+              const place = autocompleteInstance.getPlace();
+              console.log('Place selected:', place);
               
-              // Update map center and marker
-              mapInstance.setCenter({ lat, lng });
-              mapInstance.setZoom(16);
-              
-              // Update marker position
-              if (markerInstance) {
-                markerInstance.setPosition({ lat, lng });
+              if (place.geometry?.location) {
+                const lat = place.geometry.location.lat();
+                const lng = place.geometry.location.lng();
+                console.log('New coordinates:', { lat, lng });
+                
+                // Update map center and marker
+                mapInstance.setCenter({ lat, lng });
+                mapInstance.setZoom(16);
+                
+                // Update marker position
+                if (markerInstance) {
+                  markerInstance.setPosition({ lat, lng });
+                }
+                
+                // Update internal state and notify parent
+                handlePositionChange(lat, lng, true);
+                
+                console.log('Map and marker updated to:', { lat, lng });
+              } else {
+                console.log('No geometry found for selected place');
               }
-              
-              // Update internal state and notify parent
-              handlePositionChange(lat, lng, true);
-              
-              console.log('Map and marker updated to:', { lat, lng });
-            } else {
-              console.log('No geometry found for selected place');
-            }
-          });
+            });
 
-          setAutocomplete(autocompleteInstance);
-        }
+            setAutocomplete(autocompleteInstance);
+            console.log('Autocomplete initialized');
+          }
+        }, 1000); // Wait 1 second for DOM to be ready
 
       } catch (error) {
         console.error('Error initializing map:', error);
@@ -328,17 +379,31 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Search Field with Google Places Autocomplete */}
-        <div className="flex gap-2">
+        <form onSubmit={handleManualSearch} className="flex gap-2">
           <div className="flex-1 relative">
             <Input
               ref={searchInputRef}
               type="text"
               placeholder="Sök plats (t.ex. Stockholm, Göteborg, Malmö)"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               className="pr-10 focus:ring-forest"
             />
             <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
           </div>
-        </div>
+          <Button
+            type="submit"
+            variant="outline"
+            disabled={isSearching || !searchQuery.trim()}
+            className="px-4"
+          >
+            {isSearching ? (
+              <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
+            ) : (
+              "Sök"
+            )}
+          </Button>
+        </form>
 
         <div className="flex gap-2">
           <Button
