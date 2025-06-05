@@ -27,9 +27,9 @@ function getFallbackClassification(species: string): AnimalClassification {
     };
   } else if (lowerSpecies === "vildsvin") {
     return {
-      animalType: "hane",
-      confidence: 0.6,
-      explanation: "Standardklassificering för vildsvin - kontrollera och ändra vid behov"
+      animalType: "övrig",
+      confidence: 0.4,
+      explanation: "Vildsvin klassificeras som sugga/galt/kultingar - välj lämplig typ manuellt"
     };
   } else if (lowerSpecies === "ren") {
     return {
