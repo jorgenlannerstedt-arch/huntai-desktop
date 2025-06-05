@@ -284,7 +284,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!searchQuery.trim()) return;
+    e.stopPropagation();
+    
+    console.log('Search initiated with query:', searchQuery);
+    
+    if (!searchQuery.trim()) {
+      console.log('Empty search query, returning');
+      return;
+    }
     
     setIsSearching(true);
     setShowSuggestions(false);
@@ -689,7 +696,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
 
         {/* Search Field */}
-        <form onSubmit={handleSearch} className="flex gap-2">
+        <form onSubmit={handleSearch} className="flex gap-2" noValidate>
           <div className="flex-1 relative search-container">
             <Input
               type="text"
@@ -735,6 +742,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             variant="outline"
             disabled={isSearching || !searchQuery.trim()}
             className="px-4"
+            onClick={(e) => {
+              e.preventDefault();
+              handleSearch(e);
+            }}
           >
             {isSearching ? (
               <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
