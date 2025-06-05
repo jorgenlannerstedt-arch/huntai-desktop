@@ -853,13 +853,36 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         {/* Confirm Button */}
         <Button
           type="button"
-          onClick={() => position && onLocationSelect(
-            position.lat, 
-            position.lng, 
-            address,
-            shotPosition?.lat,
-            shotPosition?.lng
-          )}
+          onClick={async () => {
+            if (!position || !shotPosition) return;
+            
+            // Get address from shot position (blue marker)
+            try {
+              const response = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${shotPosition.lat}&lon=${shotPosition.lng}&addressdetails=1`
+              );
+              const data = await response.json();
+              const shotAddress = data.display_name || address;
+              
+              onLocationSelect(
+                position.lat, 
+                position.lng, 
+                shotAddress, // Use shot position address
+                shotPosition.lat,
+                shotPosition.lng
+              );
+            } catch (error) {
+              console.error('Error getting shot position address:', error);
+              // Fallback to current address
+              onLocationSelect(
+                position.lat, 
+                position.lng, 
+                address,
+                shotPosition.lat,
+                shotPosition.lng
+              );
+            }
+          }}
           disabled={!position}
           className="w-full"
         >
