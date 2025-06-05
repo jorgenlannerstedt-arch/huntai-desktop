@@ -498,6 +498,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const currentUserId = req.user.claims.sub;
       const { userId } = req.params;
       
+      // Disable caching for chat conversations
+      res.set({
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0',
+        'ETag': Date.now().toString()
+      });
+      
       const conversation = await storage.getConversation(currentUserId, userId);
       res.json(conversation);
     } catch (error) {

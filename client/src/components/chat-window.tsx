@@ -51,7 +51,13 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   const { data: conversation, isLoading } = useQuery({
     queryKey: ["/api/chat/conversation", friendId],
     queryFn: async () => {
-      const response = await fetch(`/api/chat/conversation/${friendId}`);
+      const response = await fetch(`/api/chat/conversation/${friendId}?t=${Date.now()}`, {
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+          'Pragma': 'no-cache',
+          'Expires': '0'
+        }
+      });
       if (!response.ok) {
         throw new Error('Failed to fetch conversation');
       }
@@ -60,6 +66,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
     },
     refetchInterval: 500, // Very frequent polling for immediate updates
     staleTime: 0, // Always consider data stale to ensure fresh fetches
+    gcTime: 0, // Don't cache at all (React Query v5)
   });
 
   // Send message mutation
@@ -69,6 +76,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Cache-Control": "no-cache"
         },
         body: JSON.stringify({
           toUserId: friendId,
@@ -82,8 +90,8 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
     },
     onSuccess: (data) => {
       setMessage("");
-      // Immediately force a fresh fetch
-      queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation", friendId] });
+      // Force cache invalidation and immediate refetch
+      queryClient.removeQueries({ queryKey: ["/api/chat/conversation", friendId] });
       queryClient.refetchQueries({ queryKey: ["/api/chat/conversation", friendId] });
     },
     onError: (error) => {
