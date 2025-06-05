@@ -514,7 +514,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         huntId: huntId || null
       });
       
-
+      // Create notification for new message
+      const sender = await storage.getUser(userId);
+      const senderName = sender?.firstName && sender?.lastName 
+        ? `${sender.firstName} ${sender.lastName}`
+        : sender?.username || sender?.email || 'Okänd användare';
+      
+      await storage.createNotification({
+        userId: toUserId,
+        fromUserId: userId,
+        type: "message",
+        title: "Nytt meddelande",
+        message: `${senderName}: ${message.length > 50 ? message.substring(0, 50) + '...' : message}`,
+      });
       
       res.json(chatMessage);
     } catch (error) {
