@@ -201,7 +201,7 @@ export default function Friends() {
                             className="text-hunter hover:text-forest"
                             onClick={() => setOpenChat({
                               friendId: friend.id,
-                              friendName: (friend as any).username || `${friend.firstName} ${friend.lastName}` || friend.email || "Okänd användare",
+                              friendName: (friend as any).username || (friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email?.split('@')[0]) || "Okänd användare",
                               friendImage: friend.profileImageUrl || undefined
                             })}
                           >
