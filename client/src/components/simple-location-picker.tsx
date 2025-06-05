@@ -199,7 +199,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
           center: defaultPos,
           zoom: 15,
           mapTypeId: google.maps.MapTypeId.TERRAIN,
-          mapTypeControl: true,
+          mapTypeControl: false,
           streetViewControl: false,
           fullscreenControl: false,
           zoomControl: false, // We'll use custom zoom buttons
