@@ -15,7 +15,7 @@ import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import LeafletLocationPicker from "@/components/leaflet-location-picker";
 import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
-import ShotDetector from "@/components/shot-detector";
+
 import { Camera, X } from "lucide-react";
 import { z } from "zod";
 
@@ -37,7 +37,7 @@ export default function HuntForm() {
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [huntImage, setHuntImage] = useState<string | null>(null);
-  const [shotDetectorActive, setShotDetectorActive] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   const form = useForm<FormData>({
@@ -187,30 +187,7 @@ export default function HuntForm() {
     return role.charAt(0).toUpperCase() + role.slice(1);
   };
 
-  const handleShotDetected = (shotData: { lat: number; lng: number; timestamp: Date }) => {
-    // Set the detected location
-    setSelectedLocation({
-      lat: shotData.lat,
-      lng: shotData.lng,
-      address: `Skott detekterat: ${shotData.lat.toFixed(6)}, ${shotData.lng.toFixed(6)}`
-    });
 
-    // Update form with detected location
-    form.setValue('latitude', shotData.lat);
-    form.setValue('longitude', shotData.lng);
-    form.setValue('location', `${shotData.lat.toFixed(6)}, ${shotData.lng.toFixed(6)}`);
-    
-    // Set hunt date and time to detected time
-    const huntDate = shotData.timestamp.toISOString().split('T')[0];
-    const huntTime = shotData.timestamp.toTimeString().split(' ')[0].slice(0, 5); // HH:MM format
-    form.setValue('huntDate', huntDate);
-    form.setValue('huntTime', huntTime);
-
-    toast({
-      title: "Skott registrerat!",
-      description: "Position och tid har automatiskt fyllts i formuläret.",
-    });
-  };
 
   return (
     <Card>
@@ -390,14 +367,7 @@ export default function HuntForm() {
               />
             </div>
 
-            {/* Shot Detector */}
-            <div className="space-y-4">
-              <ShotDetector
-                onShotDetected={handleShotDetected}
-                isActive={shotDetectorActive}
-                onToggle={setShotDetectorActive}
-              />
-            </div>
+
             
             {/* Location Picker with Leaflet/OpenStreetMap */}
             <div className="space-y-4">
@@ -534,6 +504,7 @@ export default function HuntForm() {
                       placeholder="t.ex. Remington 700 .30-06" 
                       className="focus:ring-forest"
                       {...field}
+                      value={field.value || ""}
                     />
                   </FormControl>
                   <FormMessage />
