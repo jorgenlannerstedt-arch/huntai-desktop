@@ -232,22 +232,25 @@ export const SPECIES_CATEGORIES = {
     "rådjur",
     "vildsvin"
   ],
+  ROVDJUR: [
+    "björn",
+    "grävling",
+    "lodjur",
+    "mink",
+    "mårdhund",
+    "räv",
+    "varg"
+  ],
   SMÅVILT: [
     "bäver",
-    "björn",
     "ekorre",
-    "grävling",
     "hare",
     "hermelin",
     "iller",
     "järv",
     "kanin",
-    "lodjur",
     "mård",
-    "mink",
-    "räv",
-    "utter",
-    "varg"
+    "utter"
   ],
   FÅGEL: [
     "alfågel",
@@ -305,6 +308,7 @@ export const SPECIES_CATEGORIES = {
 // Flat list for backwards compatibility
 export const SPECIES_OPTIONS = [
   ...SPECIES_CATEGORIES.KLÖVVILT,
+  ...SPECIES_CATEGORIES.ROVDJUR,
   ...SPECIES_CATEGORIES.SMÅVILT,
   ...SPECIES_CATEGORIES.FÅGEL
 ].sort();

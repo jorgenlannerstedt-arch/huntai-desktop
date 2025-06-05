@@ -238,6 +238,16 @@ export default function HuntForm() {
                           </SelectItem>
                         ))}
                         
+                        {/* Rovdjur section */}
+                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
+                          Rovdjur
+                        </div>
+                        {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
+                          <SelectItem key={species} value={species}>
+                            {getSpeciesDisplayName(species)}
+                          </SelectItem>
+                        ))}
+                        
                         {/* Småvilt section */}
                         <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
                           Småvilt
