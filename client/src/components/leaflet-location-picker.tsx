@@ -394,8 +394,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Default to Stockholm if no initial position
         const defaultPos = initialPosition || { lat: 59.3293, lng: 18.0686 };
 
-        // Create map with terrain layer
-        const mapInstance = window.L.map(mapRef.current!).setView([defaultPos.lat, defaultPos.lng], 15);
+        // Create map with terrain layer and disable default zoom controls
+        const mapInstance = window.L.map(mapRef.current!, {
+          zoomControl: false  // Disable default zoom controls to avoid duplicates
+        }).setView([defaultPos.lat, defaultPos.lng], 15);
 
         // Add OpenStreetMap terrain layer
         window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
