@@ -298,8 +298,15 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     
     try {
       // Use Nominatim geocoding for search with better parameters
-      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1&addressdetails=1`);
+      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1&addressdetails=1`;
+      console.log('Fetching URL:', url);
+      
+      const response = await fetch(url);
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+      
       const data = await response.json();
+      console.log('Response data:', data);
       
       if (data && data.length > 0) {
         const result = data[0];
@@ -313,13 +320,18 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         const shotLat = lat;
         const shotLng = lng - offsetDistance; // Shot marker to the west
         
+        console.log('Setting positions - Hunt:', { lat: huntLat, lng: huntLng }, 'Shot:', { lat: shotLat, lng: shotLng });
+        
         // Update both position states
         setPosition({ lat: huntLat, lng: huntLng });
         setShotPosition({ lat: shotLat, lng: shotLng });
         
         // Update map view to center between markers
         if (map) {
+          console.log('Updating map view to:', [lat, lng]);
           map.setView([lat, lng], 16);
+        } else {
+          console.log('Map not available');
         }
         
         // Update or create both markers
