@@ -15,6 +15,7 @@ export default function Navigation() {
   });
 
   const unreadCount = notifications?.filter((n: any) => n.isRead === 0).length || 0;
+  const friendRequestCount = notifications?.filter((n: any) => n.isRead === 0 && n.type === 'friend_request').length || 0;
 
   return (
     <nav className="bg-forest shadow-lg sticky top-0 z-50">
@@ -55,9 +56,9 @@ export default function Navigation() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
               Vänner
-              {unreadCount > 0 && (
+              {friendRequestCount > 0 && (
                 <Badge className="absolute -top-1 -right-1 bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0">
-                  {unreadCount}
+                  {friendRequestCount}
                 </Badge>
               )}
             </a>
@@ -153,9 +154,9 @@ export default function Navigation() {
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 👥 Vänner
-                {unreadCount > 0 && (
+                {friendRequestCount > 0 && (
                   <Badge className="ml-2 bg-burnt-orange text-white text-xs">
-                    {unreadCount}
+                    {friendRequestCount}
                   </Badge>
                 )}
               </a>
