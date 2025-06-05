@@ -833,6 +833,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         {/* Confirm Button */}
         <Button
+          type="button"
           onClick={() => position && onLocationSelect(
             position.lat, 
             position.lng, 
