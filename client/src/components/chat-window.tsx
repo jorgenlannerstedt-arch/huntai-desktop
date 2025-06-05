@@ -172,32 +172,35 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-rust"></div>
             </div>
           ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
-            conversation.map((msg: ChatMessage) => {
-              const isFromMe = msg.fromUserId === (user as any)?.id;
-              return (
-                <div
-                  key={msg.id}
-                  className={`flex ${isFromMe ? "justify-end" : "justify-start"}`}
-                >
+            <>
+              <div className="text-xs text-gray-500 mb-2">Debug: {conversation.length} meddelanden laddade</div>
+              {conversation.map((msg: ChatMessage) => {
+                const isFromMe = msg.fromUserId === (user as any)?.id;
+                return (
                   <div
-                    className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${
-                      isFromMe
-                        ? "bg-rust text-white"
-                        : "bg-gray-100 text-charcoal"
-                    }`}
+                    key={msg.id}
+                    className={`flex ${isFromMe ? "justify-end" : "justify-start"}`}
                   >
-                    <p>{msg.message}</p>
-                    <p
-                      className={`text-xs mt-1 ${
-                        isFromMe ? "text-rust-100" : "text-gray-500"
+                    <div
+                      className={`max-w-[75%] rounded-lg px-3 py-2 text-sm ${
+                        isFromMe
+                          ? "bg-rust text-white"
+                          : "bg-gray-100 text-charcoal"
                       }`}
                     >
-                      {formatMessageTime(msg.createdAt)}
-                    </p>
+                      <p>{msg.message}</p>
+                      <p
+                        className={`text-xs mt-1 ${
+                          isFromMe ? "text-rust-100" : "text-gray-500"
+                        }`}
+                      >
+                        {formatMessageTime(msg.createdAt)}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              );
-            })
+                );
+              })}
+            </>
           ) : (
             <div className="flex items-center justify-center h-full text-gray-500 text-sm">
               <div className="text-center">
