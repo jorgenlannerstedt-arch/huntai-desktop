@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Search, MapPin, Plus, Minus } from 'lucide-react';
 
 interface LeafletLocationPickerProps {
-  onLocationSelect: (lat: number, lng: number, address?: string) => void;
+  onLocationSelect: (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => void;
   initialPosition?: { lat: number; lng: number };
   className?: string;
 }
@@ -387,11 +387,17 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         {/* Confirm Button */}
         <Button
-          onClick={() => position && onLocationSelect(position.lat, position.lng, address)}
+          onClick={() => position && onLocationSelect(
+            position.lat, 
+            position.lng, 
+            address,
+            shotPosition?.lat,
+            shotPosition?.lng
+          )}
           disabled={!position}
           className="w-full"
         >
-          Bekräfta Position
+          Bekräfta Positioner
         </Button>
       </CardContent>
     </Card>

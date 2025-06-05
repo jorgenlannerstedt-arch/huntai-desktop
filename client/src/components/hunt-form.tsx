@@ -33,6 +33,7 @@ export default function HuntForm() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
+  const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [huntImage, setHuntImage] = useState<string | null>(null);
   const [shotDetectorActive, setShotDetectorActive] = useState(false);
@@ -88,13 +89,19 @@ export default function HuntForm() {
     }
   };
 
-  const handleLocationSelect = (lat: number, lng: number, address?: string) => {
-    setSelectedLocation({ lat, lng, address });
-    form.setValue('latitude', lat);
-    form.setValue('longitude', lng);
+  const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
+    setSelectedLocation({ lat: huntLat, lng: huntLng, address });
+    form.setValue('latitude', huntLat);
+    form.setValue('longitude', huntLng);
     if (address) {
       form.setValue('location', address);
     }
+    
+    // Handle shot location if provided
+    if (shotLat !== undefined && shotLng !== undefined) {
+      setShotLocation({ lat: shotLat, lng: shotLng });
+    }
+    
     setShowHeatmap(true);
   };
 
