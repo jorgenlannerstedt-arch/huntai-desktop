@@ -432,6 +432,7 @@ export default function HuntForm() {
                         <FormControl>
                           <Input 
                             type="number" 
+                            min="0"
                             placeholder="t.ex. 3" 
                             className="focus:ring-forest"
                             {...field}
@@ -453,6 +454,7 @@ export default function HuntForm() {
                         <FormControl>
                           <Input 
                             type="number" 
+                            min="0"
                             step="0.1"
                             placeholder="t.ex. 75.5" 
                             className="focus:ring-forest"
@@ -591,6 +593,7 @@ export default function HuntForm() {
                     <FormControl>
                       <Input 
                         type="number" 
+                        min="1"
                         placeholder="1" 
                         className="focus:ring-forest"
                         value={field.value || ""}
@@ -612,6 +615,7 @@ export default function HuntForm() {
                     <FormControl>
                       <Input 
                         type="number" 
+                        min="0"
                         placeholder="1" 
                         className="focus:ring-forest"
                         value={field.value || ""}
