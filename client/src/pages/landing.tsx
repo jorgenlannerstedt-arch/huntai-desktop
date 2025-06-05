@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Logo from "@/components/logo";
-import huntingBackground from "@/assets/hunting-background.svg";
+import huntingBackground from "@/assets/hunting-background.jpg";
 
 export default function Landing() {
   return (
