@@ -282,20 +282,28 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
 
           autocompleteInstance.addListener('place_changed', () => {
             const place = autocompleteInstance.getPlace();
+            console.log('Place selected:', place);
+            
             if (place.geometry?.location) {
               const lat = place.geometry.location.lat();
               const lng = place.geometry.location.lng();
+              console.log('New coordinates:', { lat, lng });
               
               // Update map center and marker
               mapInstance.setCenter({ lat, lng });
               mapInstance.setZoom(16);
+              
+              // Update marker position
+              if (markerInstance) {
+                markerInstance.setPosition({ lat, lng });
+              }
+              
+              // Update internal state and notify parent
               handlePositionChange(lat, lng, true);
               
-              // Clear search input
-              setSearchQuery('');
-              if (searchInputRef.current) {
-                searchInputRef.current.value = '';
-              }
+              console.log('Map and marker updated to:', { lat, lng });
+            } else {
+              console.log('No geometry found for selected place');
             }
           });
 
