@@ -15,6 +15,7 @@ import type { Hunt } from "@shared/schema";
 import { SPECIES_OPTIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2 } from "lucide-react";
 import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
+import HuntInteractions from "@/components/hunt-interactions";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function HuntDetail() {
@@ -447,6 +448,13 @@ export default function HuntDetail() {
                           alt="Jaktbild" 
                           className="w-full max-w-md rounded-lg shadow-md"
                         />
+                      </div>
+                    )}
+                    
+                    {/* Likes and Comments Section */}
+                    {!isEditing && (
+                      <div className="mt-8">
+                        <HuntInteractions huntId={hunt.id} />
                       </div>
                     )}
                   </>

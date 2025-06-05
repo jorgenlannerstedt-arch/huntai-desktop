@@ -625,6 +625,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hunt likes routes
+  app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntId = parseInt(req.params.id);
+      
+      const like = await storage.likeHunt(huntId, userId);
+      res.json(like);
+    } catch (error) {
+      console.error("Error liking hunt:", error);
+      res.status(500).json({ message: "Misslyckades att gilla jakt" });
+    }
+  });
+
+  app.delete("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntId = parseInt(req.params.id);
+      
+      await storage.unlikeHunt(huntId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error unliking hunt:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort gillning" });
+    }
+  });
+
+  app.get("/api/hunts/:id/likes", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const likes = await storage.getHuntLikes(huntId);
+      res.json(likes);
+    } catch (error) {
+      console.error("Error fetching hunt likes:", error);
+      res.status(500).json({ message: "Misslyckades att hämta gillningar" });
+    }
+  });
+
+  app.get("/api/hunts/:id/liked", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntId = parseInt(req.params.id);
+      
+      const isLiked = await storage.isHuntLikedByUser(huntId, userId);
+      res.json({ isLiked });
+    } catch (error) {
+      console.error("Error checking if hunt is liked:", error);
+      res.status(500).json({ message: "Misslyckades att kontrollera gillning" });
+    }
+  });
+
+  // Hunt comments routes
+  app.post("/api/hunts/:id/comments", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntId = parseInt(req.params.id);
+      const { comment } = req.body;
+      
+      const newComment = await storage.addHuntComment({
+        huntId,
+        userId,
+        comment,
+      });
+      
+      res.json(newComment);
+    } catch (error) {
+      console.error("Error adding hunt comment:", error);
+      res.status(500).json({ message: "Misslyckades att lägga till kommentar" });
+    }
+  });
+
+  app.get("/api/hunts/:id/comments", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const comments = await storage.getHuntComments(huntId);
+      res.json(comments);
+    } catch (error) {
+      console.error("Error fetching hunt comments:", error);
+      res.status(500).json({ message: "Misslyckades att hämta kommentarer" });
+    }
+  });
+
+  app.delete("/api/hunts/:huntId/comments/:commentId", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const commentId = parseInt(req.params.commentId);
+      
+      await storage.deleteHuntComment(commentId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting hunt comment:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort kommentar" });
+    }
+  });
+
   // Favicon endpoint using app logo
   app.get('/favicon.ico', async (req, res) => {
     try {
