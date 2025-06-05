@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, MapPin, Plus, Minus } from 'lucide-react';
+import { Search, MapPin, Plus, Minus, Target } from 'lucide-react';
 
 interface LeafletLocationPickerProps {
   onLocationSelect: (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => void;
@@ -355,20 +355,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
           <Button
             type="button"
-            variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => {
-              setActiveMarkerMode('hunt');
-              if (shotLocationMarker && shotLocationMarker._map) {
-                shotLocationMarker.remove();
-              }
-            }}
-            className="flex-1"
-          >
-            🎯 Jaktplats
-          </Button>
-          <Button
-            type="button"
             variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
             size="sm"
             onClick={() => {
@@ -377,9 +363,24 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 shotLocationMarker.addTo(map);
               }
             }}
-            className="flex-1"
+            className="flex-1 flex items-center gap-2"
           >
-            🔫 Skottplats
+            <Target className="w-4 h-4" />
+            Skottplats
+          </Button>
+          <Button
+            type="button"
+            variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => {
+              setActiveMarkerMode('hunt');
+              if (shotLocationMarker && shotLocationMarker._map) {
+                shotLocationMarker.remove();
+              }
+            }}
+            className="flex-1 flex items-center gap-2"
+          >
+            🎯 Jaktplats
           </Button>
         </div>
 
