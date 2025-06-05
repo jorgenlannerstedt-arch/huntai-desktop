@@ -228,7 +228,7 @@ export default function Friends() {
                 <CardContent className="p-6">
                   <h3 className="font-bold text-xl text-charcoal mb-4 flex items-center">
                     Vänförfrågningar
-                    <Badge className="ml-2 bg-burnt-orange text-white">
+                    <Badge className="ml-2 bg-burnt-orange text-white rounded-full h-6 w-6 flex items-center justify-center p-0 text-xs">
                       {friendRequests.length}
                     </Badge>
                   </h3>
