@@ -11,6 +11,7 @@ import AddHunt from "@/pages/add-hunt";
 import HuntList from "@/pages/hunt-list";
 import HuntDetail from "@/pages/hunt-detail";
 import Friends from "@/pages/friends";
+import FriendTrophies from "@/pages/friend-trophies";
 import Settings from "@/pages/settings";
 import Admin from "@/pages/admin";
 
@@ -28,6 +29,7 @@ function Router() {
           <Route path="/hunts/species/:species" component={HuntList} />
           <Route path="/hunt/:id" component={HuntDetail} />
           <Route path="/friends" component={Friends} />
+          <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
           <Route path="/settings" component={Settings} />
           <Route path="/admin" component={Admin} />
         </>
