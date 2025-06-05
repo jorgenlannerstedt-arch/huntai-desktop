@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { insertHuntSchema, SPECIES_CATEGORIES, SPECIES_OPTIONS, DOG_ROLES, AMMUNITION_TYPES } from "@shared/schema";
+import { insertHuntSchema, SPECIES_CATEGORIES, SPECIES_OPTIONS, DOG_ROLES, AMMUNITION_TYPES, ANIMAL_TYPES } from "@shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +37,8 @@ export default function HuntForm() {
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [huntImage, setHuntImage] = useState<string | null>(null);
+  const [animalTypeClassification, setAnimalTypeClassification] = useState<{ animalType: string; confidence: number; explanation: string } | null>(null);
+  const [isClassifying, setIsClassifying] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -44,6 +46,7 @@ export default function HuntForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       species: "",
+      animalType: "",
       huntDate: new Date().toISOString().split('T')[0], // Today's date in YYYY-MM-DD format
       huntTime: "",
       location: "",
@@ -60,9 +63,49 @@ export default function HuntForm() {
     },
   });
 
-  // Watch the species field to determine which fields to show
+  // Watch for species changes to trigger automatic classification
   const selectedSpecies = form.watch("species");
   const isBird = selectedSpecies && SPECIES_CATEGORIES.FÅGEL.includes(selectedSpecies as any);
+  
+  // Auto-classify animal type when species changes
+  useEffect(() => {
+    if (selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any)) {
+      setIsClassifying(true);
+      classifyAnimal(selectedSpecies);
+    } else {
+      setAnimalTypeClassification(null);
+      form.setValue("animalType", "");
+    }
+  }, [selectedSpecies, form]);
+  
+  const classifyAnimal = async (species: string) => {
+    try {
+      const response = await apiRequest(`/api/classify-animal`, {
+        method: "POST",
+        body: { species },
+      });
+      
+      setAnimalTypeClassification(response);
+      form.setValue("animalType", response.animalType);
+      
+      if (response.confidence < 0.7) {
+        toast({
+          title: "Automatisk klassificering",
+          description: `AI föreslår "${response.animalType}" med ${Math.round(response.confidence * 100)}% säkerhet. Kontrollera och ändra vid behov.`,
+          variant: "default",
+        });
+      }
+    } catch (error) {
+      console.error("Error classifying animal:", error);
+      toast({
+        title: "Klassificering misslyckades",
+        description: "Kunde inte klassificera djurtyp automatiskt. Välj manuellt.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsClassifying(false);
+    }
+  };
 
 
 
