@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 interface LogoProps {
-  size?: 'small' | 'medium' | 'large';
+  size?: 'small' | 'medium' | 'large' | 'extra-large';
   className?: string;
 }
 
@@ -14,13 +14,15 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
   const sizeClasses = {
     small: 'w-8 h-8',
     medium: 'w-12 h-12', 
-    large: 'w-16 h-16'
+    large: 'w-16 h-16',
+    'extra-large': 'w-24 h-24'
   };
   
   const textSizeClasses = {
     small: 'text-sm',
     medium: 'text-lg',
-    large: 'text-2xl'
+    large: 'text-2xl',
+    'extra-large': 'text-4xl'
   };
 
   // Show custom app logo if set, otherwise default to HB
