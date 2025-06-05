@@ -127,11 +127,8 @@ export default function LeafletHuntDetailMap({
             />
             
             {/* Wildlife location marker (deer icon) - Where the animal was */}
-            {/* Fix for legacy data: if coordinates are identical, swap them */}
             <Marker 
-              position={shotLatitude === huntLatitude && shotLongitude === huntLongitude ? 
-                [estimatedShotLat || huntLatitude, estimatedShotLng || huntLongitude] : 
-                [huntLatitude, huntLongitude]} 
+              position={[huntLatitude, huntLongitude]} 
               icon={huntIcon}
               zIndexOffset={1000}
             />
@@ -140,17 +137,12 @@ export default function LeafletHuntDetailMap({
             {estimatedShotLat && estimatedShotLng ? (
               <>
                 <Marker 
-                  position={shotLatitude === huntLatitude && shotLongitude === huntLongitude ? 
-                    [huntLatitude, huntLongitude] : 
-                    [estimatedShotLat, estimatedShotLng]} 
+                  position={[estimatedShotLat, estimatedShotLng]} 
                   icon={shotIcon}
                   zIndexOffset={900}
                 />
                 <Polyline
-                  positions={shotLatitude === huntLatitude && shotLongitude === huntLongitude ? [
-                    [estimatedShotLat || huntLatitude, estimatedShotLng || huntLongitude],
-                    [huntLatitude, huntLongitude]
-                  ] : [
+                  positions={[
                     [huntLatitude, huntLongitude],
                     [estimatedShotLat, estimatedShotLng]
                   ]}

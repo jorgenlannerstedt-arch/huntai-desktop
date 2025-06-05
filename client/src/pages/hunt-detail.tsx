@@ -549,6 +549,57 @@ export default function HuntDetail() {
                       />
                     </div>
 
+                    {/* Platskorrigering */}
+                    <div className="space-y-4">
+                      <label className="text-sm text-gray-500 font-medium block">Korrigera platser</label>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-xs text-gray-400 block mb-1">Viltplats (latitude)</label>
+                          <input
+                            type="number"
+                            step="0.000001"
+                            value={editData.latitude ?? hunt.latitude ?? ''}
+                            onChange={(e) => setEditData({...editData, latitude: e.target.value ? parseFloat(e.target.value) : null})}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                            placeholder="59.273567"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-gray-400 block mb-1">Viltplats (longitude)</label>
+                          <input
+                            type="number"
+                            step="0.000001"
+                            value={editData.longitude ?? hunt.longitude ?? ''}
+                            onChange={(e) => setEditData({...editData, longitude: e.target.value ? parseFloat(e.target.value) : null})}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                            placeholder="18.395437"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-gray-400 block mb-1">Skottplats (latitude)</label>
+                          <input
+                            type="number"
+                            step="0.000001"
+                            value={editData.shotLatitude ?? hunt.shotLatitude ?? ''}
+                            onChange={(e) => setEditData({...editData, shotLatitude: e.target.value ? parseFloat(e.target.value) : null})}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                            placeholder="59.273000"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-xs text-gray-400 block mb-1">Skottplats (longitude)</label>
+                          <input
+                            type="number"
+                            step="0.000001"
+                            value={editData.shotLongitude ?? hunt.shotLongitude ?? ''}
+                            onChange={(e) => setEditData({...editData, shotLongitude: e.target.value ? parseFloat(e.target.value) : null})}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                            placeholder="18.395000"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
                     {/* Bilduppladdning */}
                     <div>
                       <label className="text-sm text-gray-500 font-medium block mb-1">Ny bild (valfritt)</label>
