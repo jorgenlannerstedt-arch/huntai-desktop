@@ -62,9 +62,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
         throw new Error('Failed to fetch conversation');
       }
       const data = await response.json();
-      console.log('Chat conversation data:', data);
-      console.log('Data length:', data?.length);
-      console.log('Data is array:', Array.isArray(data));
+
       return data;
     },
     refetchInterval: 500, // Very frequent polling for immediate updates
@@ -173,7 +171,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
             </div>
           ) : conversation && Array.isArray(conversation) && conversation.length > 0 ? (
             <>
-              <div className="text-xs text-gray-500 mb-2">Debug: {conversation.length} meddelanden laddade</div>
+
               {conversation.map((msg: ChatMessage) => {
                 const isFromMe = msg.fromUserId === (user as any)?.id;
                 return (

@@ -507,8 +507,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       
       const conversation = await storage.getConversation(currentUserId, userId);
-      console.log(`Conversation for ${currentUserId} <-> ${userId}:`, conversation.length, 'messages');
-      console.log('Latest message:', conversation[conversation.length - 1]?.message);
       res.json(conversation);
     } catch (error) {
       console.error('Error fetching conversation:', error);
