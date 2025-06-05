@@ -209,7 +209,7 @@ export default function HuntForm() {
                           <SelectValue placeholder="Välj art" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent>
+                      <SelectContent className="z-50">
                         {/* Klövvilt section */}
                         <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
                           Klövvilt
@@ -611,7 +611,7 @@ export default function HuntForm() {
                             <SelectValue placeholder="Välj hundens roll" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent>
+                        <SelectContent className="z-50">
                           {DOG_ROLES.map((role) => (
                             <SelectItem key={role} value={role}>
                               {getDogRoleDisplayName(role)}
