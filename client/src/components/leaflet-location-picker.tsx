@@ -124,7 +124,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         color: '#fbbf24',
         weight: 4,
         opacity: 0.9,
-        dashArray: '8, 4',
+        dashArray: '8, 12',
         interactive: false,
         className: `animated-distance-line-${Date.now()}`
       });
