@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest } from "@/lib/queryClient";
 import type { Hunt } from "@shared/schema";
-import { SPECIES_OPTIONS, HIT_LOCATIONS, DOG_ROLES } from "@shared/schema";
+import { SPECIES_OPTIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2 } from "lucide-react";
 import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
 
@@ -299,15 +299,7 @@ export default function HuntDetail() {
                         <p className="text-sm text-gray-500 font-medium">Antal skott</p>
                         <p className="text-charcoal">{hunt.shotsFired || 1}</p>
                       </div>
-                      <div>
-                        <p className="text-sm text-gray-500 font-medium">Träffplats</p>
-                        <p className="text-charcoal">
-                          {hunt.hitLocation 
-                            ? hunt.hitLocation.charAt(0).toUpperCase() + hunt.hitLocation.slice(1)
-                            : 'Ej registrerat'
-                          }
-                        </p>
-                      </div>
+
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Vapen</p>
                         <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
@@ -510,20 +502,7 @@ export default function HuntDetail() {
                         />
                       </div>
 
-                      {/* Träffpunkt */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Träffplats</label>
-                        <select
-                          value={editData.hitLocation || hunt.hitLocation || ''}
-                          onChange={(e) => setEditData({...editData, hitLocation: e.target.value || null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
-                        >
-                          <option value="">Välj träffplats</option>
-                          {HIT_LOCATIONS.map(location => (
-                            <option key={location} value={location}>{location}</option>
-                          ))}
-                        </select>
-                      </div>
+
 
                       {/* Vapen */}
                       <div>
