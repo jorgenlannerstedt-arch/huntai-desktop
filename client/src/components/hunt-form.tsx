@@ -97,22 +97,20 @@ export default function HuntForm() {
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     console.log('Form received location data:', { huntLat, huntLng, address, shotLat, shotLng });
     
-    setSelectedLocation({ lat: huntLat, lng: huntLng, address });
-    form.setValue('latitude', huntLat);
-    form.setValue('longitude', huntLng);
-    
-    if (address) {
-      console.log('Setting location field to:', address);
-      form.setValue('location', address);
-    } else {
-      console.log('No address provided');
-    }
-    
-    // Handle shot location if provided
+    // Use shot location coordinates for main location if available
     if (shotLat !== undefined && shotLng !== undefined) {
+      console.log('Using shot location as main coordinates:', { shotLat, shotLng });
+      setSelectedLocation({ lat: shotLat, lng: shotLng, address });
+      form.setValue('latitude', shotLat);
+      form.setValue('longitude', shotLng);
+      
       setShotLocation({ lat: shotLat, lng: shotLng });
       
-      // Save shot location coordinates
+      // Note: huntLatitude and huntLongitude will be added later
+      // form.setValue('huntLatitude', huntLat);
+      // form.setValue('huntLongitude', huntLng);
+      
+      // Save shot location coordinates 
       form.setValue('shotLatitude', shotLat);
       form.setValue('shotLongitude', shotLng);
       
@@ -120,6 +118,18 @@ export default function HuntForm() {
       const distance = calculateDistance(huntLat, huntLng, shotLat, shotLng);
       form.setValue('shootingDistance', Math.round(distance));
       console.log('Calculated shooting distance:', Math.round(distance), 'meters');
+    } else {
+      // Fallback to hunt location if no shot location
+      setSelectedLocation({ lat: huntLat, lng: huntLng, address });
+      form.setValue('latitude', huntLat);
+      form.setValue('longitude', huntLng);
+    }
+    
+    if (address) {
+      console.log('Setting location field to:', address);
+      form.setValue('location', address);
+    } else {
+      console.log('No address provided');
     }
     
     setShowHeatmap(true);
