@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Search, MapPin, Plus, Minus, Target } from 'lucide-react';
+import { Search, MapPin, Plus, Minus, Target, Dog } from 'lucide-react';
 
 interface LeafletLocationPickerProps {
   onLocationSelect: (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => void;
@@ -380,7 +380,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             }}
             className="flex-1 flex items-center gap-2"
           >
-            🎯 Jaktplats
+            <Dog className="w-4 h-4" />
+            Vilt
           </Button>
         </div>
 
