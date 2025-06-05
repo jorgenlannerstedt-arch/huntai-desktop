@@ -296,7 +296,16 @@ export default function HuntForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-charcoal font-medium">Art</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select onValueChange={(value) => {
+                      field.onChange(value);
+                      // Clear animal type when species changes
+                      form.setValue('animalType', '');
+                      setAnimalTypeClassification(null);
+                      // Auto-classify for klövvilt
+                      if (SPECIES_CATEGORIES.KLÖVVILT.includes(value as any)) {
+                        classifyAnimalSpecies(value);
+                      }
+                    }} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="focus:ring-forest">
                           <SelectValue placeholder="Välj art" />
