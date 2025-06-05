@@ -46,6 +46,7 @@ export const hunts = pgTable("hunts", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull().references(() => users.id),
   species: varchar("species").notNull(),
+  animalType: varchar("animal_type"), // För klövvilt: "bock", "hondjur", "kalv", etc.
   huntDate: date("hunt_date").notNull(),
   huntTime: varchar("hunt_time"), // Time of the hunt (HH:MM format)
   location: text("location").notNull(),
@@ -314,6 +315,18 @@ export const SPECIES_OPTIONS = [
 ].sort();
 
 
+
+export const ANIMAL_TYPES = [
+  "bock",
+  "hondjur", 
+  "kalv",
+  "ungdjur",
+  "tjur",
+  "ko",
+  "hane",
+  "hona",
+  "övrig"
+] as const;
 
 export const DOG_ROLES = [
   "spårhund",

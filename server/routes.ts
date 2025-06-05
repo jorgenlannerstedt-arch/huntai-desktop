@@ -9,6 +9,7 @@ import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } fr
 import { z } from "zod";
 import multer from "multer";
 import { getWeatherData } from "./weather";
+import { classifyAnimalType } from "./openai-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -97,6 +98,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating hunt:", error);
       res.status(500).json({ message: "Failed to create hunt" });
+    }
+  });
+
+  // Animal classification endpoint using ChatGPT
+  app.post("/api/classify-animal", isAuthenticated, async (req: any, res) => {
+    try {
+      const { species } = req.body;
+      
+      if (!species) {
+        return res.status(400).json({ message: "Species is required" });
+      }
+      
+      const classification = await classifyAnimalType(species);
+      res.json(classification);
+    } catch (error) {
+      console.error("Error classifying animal:", error);
+      res.status(500).json({ 
+        message: "Failed to classify animal",
+        fallback: { animalType: "övrig", confidence: 0.1, explanation: "Klassificering misslyckades" }
+      });
     }
   });
 
