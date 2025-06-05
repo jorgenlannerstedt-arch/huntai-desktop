@@ -52,9 +52,15 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
     queryKey: ["/api/chat/conversation", friendId],
     queryFn: async () => {
       const response = await fetch(`/api/chat/conversation/${friendId}`);
-      return await response.json();
+      if (!response.ok) {
+        throw new Error('Failed to fetch conversation');
+      }
+      const data = await response.json();
+      console.log('Fetched conversation data:', data);
+      return data;
     },
-    refetchInterval: 5000, // Poll every 5 seconds for new messages
+    refetchInterval: 3000, // Poll every 3 seconds for new messages
+    staleTime: 0, // Always consider data stale to ensure fresh fetches
   });
 
   // Send message mutation
@@ -70,13 +76,19 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
           message: messageText,
         }),
       });
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
       return await response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       setMessage("");
+      // Force immediate refetch to show the new message
       queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation", friendId] });
+      queryClient.refetchQueries({ queryKey: ["/api/chat/conversation", friendId] });
     },
-    onError: () => {
+    onError: (error) => {
+      console.error('Chat send error:', error);
       toast({
         title: "Fel",
         description: "Kunde inte skicka meddelandet.",
