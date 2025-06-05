@@ -555,26 +555,7 @@ export default function HuntForm() {
                   )}
                 />
 
-                {/* Dog Age */}
-                <FormField
-                  control={form.control}
-                  name="dogAge"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
-                      <FormControl>
-                        <Input 
-                          type="number" 
-                          placeholder="Ålder i år" 
-                          className="focus:ring-forest"
-                          {...field}
-                          onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+
 
                 {/* Dog Role */}
                 <FormField
