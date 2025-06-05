@@ -392,12 +392,33 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
               // Add multiple event listeners for better compatibility
               autocompleteInstance.addListener('place_changed', handlePlaceChanged);
               
-              // Also listen for input events as backup
+              // Add keyboard event listener for Enter key
               if (searchInputRef.current) {
+                searchInputRef.current.addEventListener('keydown', (e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    setTimeout(handlePlaceChanged, 200);
+                  }
+                });
+                
+                // Listen for selection via mouse/touch
                 searchInputRef.current.addEventListener('blur', () => {
-                  setTimeout(handlePlaceChanged, 100);
+                  setTimeout(handlePlaceChanged, 200);
                 });
               }
+              
+              // Set up interval to check for place selection
+              const checkInterval = setInterval(() => {
+                const place = autocompleteInstance.getPlace();
+                if (place && place.geometry && place.geometry.location) {
+                  console.log('Place detected via interval check');
+                  handlePlaceChanged();
+                  clearInterval(checkInterval);
+                }
+              }, 500);
+              
+              // Clear interval after 10 seconds
+              setTimeout(() => clearInterval(checkInterval), 10000);
 
               setAutocomplete(autocompleteInstance);
               console.log('Google Places Autocomplete initialized successfully');
@@ -428,19 +449,33 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       <CardContent className="space-y-4">
         {/* Search Field with Google Places Autocomplete */}
         <div className="space-y-2">
-          <div className="flex gap-2">
+          <form onSubmit={handleManualSearch} className="flex gap-2">
             <div className="flex-1 relative">
               <Input
                 ref={searchInputRef}
                 type="text"
                 placeholder="Sök plats (börja skriva för förslag...)"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="pr-10 focus:ring-forest"
               />
               <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
             </div>
-          </div>
+            <Button
+              type="submit"
+              variant="outline"
+              disabled={isSearching || !searchQuery.trim()}
+              className="px-4"
+            >
+              {isSearching ? (
+                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
+              ) : (
+                "Sök"
+              )}
+            </Button>
+          </form>
           <div className="text-xs text-gray-500">
-            Börja skriva namnet på en plats för att se förslag från Google Maps
+            Skriv en plats och klicka på förslag ELLER klicka "Sök"-knappen
           </div>
         </div>
 
