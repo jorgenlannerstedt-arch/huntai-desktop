@@ -104,16 +104,19 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     if (currentHuntPos && currentShotPos && map && window.L) {
       console.log('Updating distance line - positions:', currentHuntPos, currentShotPos);
       
-      // Remove existing distance line only
-      if (distanceLine) {
-        map.removeLayer(distanceLine);
+      // Force clean all polylines first
+      forceCleanMap();
+      
+      // Clear layer group if it exists
+      if (layerGroup) {
+        layerGroup.clearLayers();
       }
 
       // Calculate distance
       const calculatedDistance = calculateDistance(currentHuntPos.lat, currentHuntPos.lng, currentShotPos.lat, currentShotPos.lng);
       setDistance(calculatedDistance);
 
-      // Create new line
+      // Create new line with unique timestamp to avoid caching
       const newLine = window.L.polyline([
         [currentHuntPos.lat, currentHuntPos.lng],
         [currentShotPos.lat, currentShotPos.lng]
@@ -122,7 +125,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         weight: 4,
         opacity: 0.9,
         dashArray: '10, 5',
-        interactive: false
+        interactive: false,
+        className: `distance-line-${Date.now()}`
       });
 
       // Add directly to map
@@ -134,14 +138,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       // Call parent with distance
       onLocationSelect(currentHuntPos.lat, currentHuntPos.lng, address, currentShotPos.lat, currentShotPos.lng);
     } else {
-      // Remove line if positions are missing
-      if (distanceLine) {
-        map.removeLayer(distanceLine);
-        setDistanceLine(null);
-      }
+      // Clean map if positions are missing
+      forceCleanMap();
+      setDistanceLine(null);
       setDistance(null);
     }
-  }, [position, shotPosition, map, distanceLine, address, onLocationSelect]);
+  }, [position, shotPosition, map, layerGroup, address, onLocationSelect, forceCleanMap]);
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
@@ -151,9 +153,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const { latitude, longitude } = position.coords;
           console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
           
-          // Calculate position for hunt marker (further offset from shot position)
-          const offsetLat = latitude + 0.0001; // About 10-12 meters north
-          const offsetLng = longitude + 0.0001; // About 10-12 meters east
+          // Calculate position for hunt marker (slightly offset from shot position)
+          const offsetLat = latitude + 0.00005; // About 5-6 meters north
+          const offsetLng = longitude + 0.00005; // About 5-6 meters east
           
           // Set both positions
           setShotPosition({ lat: latitude, lng: longitude });
