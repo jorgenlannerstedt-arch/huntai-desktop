@@ -313,8 +313,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         const lat = parseFloat(result.lat);
         const lng = parseFloat(result.lon);
         
-        // Calculate offset positions for both markers (200m apart in east-west direction)
-        const offsetDistance = 0.002; // roughly 200 meters
+        // Calculate offset positions for both markers (500m apart in east-west direction)
+        const offsetDistance = 0.005; // roughly 500 meters
         const huntLat = lat;
         const huntLng = lng + offsetDistance; // Hunt marker to the east
         const shotLat = lat;
@@ -394,8 +394,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     const lat = parseFloat(suggestion.lat);
     const lng = parseFloat(suggestion.lon);
     
-    // Calculate offset positions for both markers (200m apart in east-west direction)
-    const offsetDistance = 0.002; // roughly 200 meters
+    // Calculate offset positions for both markers (500m apart in east-west direction)
+    const offsetDistance = 0.005; // roughly 500 meters
     const huntLat = lat;
     const huntLng = lng + offsetDistance; // Hunt marker to the east
     const shotLat = lat;
@@ -708,7 +708,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
 
         {/* Search Field */}
-        <form onSubmit={handleSearch} className="flex gap-2" noValidate>
+        <div className="flex gap-2">
           <div className="flex-1 relative search-container">
             <Input
               type="text"
@@ -721,6 +721,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               onFocus={() => {
                 if (searchQuery.length >= 2) {
                   setShowSuggestions(true);
+                }
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSearch(e);
                 }
               }}
               className="pr-10 focus:ring-forest"
@@ -750,12 +756,13 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             )}
           </div>
           <Button
-            type="submit"
+            type="button"
             variant="outline"
             disabled={isSearching || !searchQuery.trim()}
             className="px-4"
             onClick={(e) => {
               e.preventDefault();
+              e.stopPropagation();
               handleSearch(e);
             }}
           >
@@ -765,7 +772,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               "Sök"
             )}
           </Button>
-        </form>
+        </div>
 
         <div className="flex gap-2">
           <Button
