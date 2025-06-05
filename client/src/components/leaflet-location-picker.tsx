@@ -153,9 +153,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const { latitude, longitude } = position.coords;
           console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
           
-          // Calculate position for hunt marker (slightly offset from shot position)
-          const offsetLat = latitude + 0.00005; // About 5-6 meters north
-          const offsetLng = longitude + 0.00005; // About 5-6 meters east
+          // Calculate position for hunt marker (offset from shot position)
+          const offsetLat = latitude + 0.0002; // About 20-25 meters north
+          const offsetLng = longitude + 0.0002; // About 20-25 meters east
           
           // Set both positions
           setShotPosition({ lat: latitude, lng: longitude });
