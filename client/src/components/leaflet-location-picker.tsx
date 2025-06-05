@@ -856,28 +856,35 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           onClick={async () => {
             if (!position || !shotPosition) return;
             
-            // Get address from shot position (blue marker)
+            console.log('Confirming positions - Hunt:', position, 'Shot:', shotPosition);
+            
+            // Always get fresh address from shot position (blue marker)
             try {
-              const response = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${shotPosition.lat}&lon=${shotPosition.lng}&addressdetails=1`
-              );
+              const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${shotPosition.lat}&lon=${shotPosition.lng}&addressdetails=1`;
+              console.log('Fetching shot position address from:', url);
+              
+              const response = await fetch(url);
               const data = await response.json();
-              const shotAddress = data.display_name || address;
+              console.log('Shot position address response:', data);
+              
+              const shotAddress = data.display_name || `Lat: ${shotPosition.lat.toFixed(6)}, Lng: ${shotPosition.lng.toFixed(6)}`;
+              console.log('Using shot address:', shotAddress);
               
               onLocationSelect(
                 position.lat, 
                 position.lng, 
-                shotAddress, // Use shot position address
+                shotAddress, // Always use shot position address
                 shotPosition.lat,
                 shotPosition.lng
               );
             } catch (error) {
               console.error('Error getting shot position address:', error);
-              // Fallback to current address
+              // Use coordinates as fallback
+              const fallbackAddress = `Lat: ${shotPosition.lat.toFixed(6)}, Lng: ${shotPosition.lng.toFixed(6)}`;
               onLocationSelect(
                 position.lat, 
                 position.lng, 
-                address,
+                fallbackAddress,
                 shotPosition.lat,
                 shotPosition.lng
               );
