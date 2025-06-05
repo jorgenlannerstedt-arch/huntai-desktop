@@ -153,11 +153,52 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const { latitude, longitude } = position.coords;
           console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
           
-          handlePositionChange(latitude, longitude, false);
-          if (map) {
+          // Calculate position for hunt marker (slightly offset from shot position)
+          const offsetLat = latitude + 0.00005; // About 5-6 meters north
+          const offsetLng = longitude + 0.00005; // About 5-6 meters east
+          
+          // Set both positions
+          setShotPosition({ lat: latitude, lng: longitude });
+          setPosition({ lat: offsetLat, lng: offsetLng });
+          
+          // Update markers on map
+          if (map && window.L) {
+            // Update shot marker (blue)
+            if (shotLocationMarker) {
+              shotLocationMarker.setLatLng([latitude, longitude]);
+            } else {
+              const newShotMarker = window.L.marker([latitude, longitude], {
+                icon: window.L.divIcon({
+                  className: 'custom-marker shot-marker',
+                  html: '<div class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-lg"></div>',
+                  iconSize: [16, 16],
+                  iconAnchor: [8, 8]
+                }),
+                draggable: true
+              }).addTo(layerGroup);
+              setShotLocationMarker(newShotMarker);
+            }
+
+            // Update hunt marker (red)
+            if (huntLocationMarker) {
+              huntLocationMarker.setLatLng([offsetLat, offsetLng]);
+            } else {
+              const newHuntMarker = window.L.marker([offsetLat, offsetLng], {
+                icon: window.L.divIcon({
+                  className: 'custom-marker hunt-marker',
+                  html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
+                  iconSize: [16, 16],
+                  iconAnchor: [8, 8]
+                }),
+                draggable: true
+              }).addTo(layerGroup);
+              setHuntLocationMarker(newHuntMarker);
+            }
+
             map.setView([latitude, longitude], 16);
           }
-          onLocationSelect(latitude, longitude, address);
+          
+          onLocationSelect(offsetLat, offsetLng, address, latitude, longitude);
           setIsGettingLocation(false);
           
           alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
