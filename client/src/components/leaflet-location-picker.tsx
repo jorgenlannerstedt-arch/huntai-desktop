@@ -662,7 +662,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-charcoal">Välj skottplats</CardTitle>
         <p className="text-sm text-gray-600">
-          Dra den röda markören till rätt position eller klicka på kartan för att flytta den
+          Justera markörerna till rätt position för din plats och viltet
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
