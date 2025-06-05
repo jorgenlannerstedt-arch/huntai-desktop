@@ -27,9 +27,9 @@ function getFallbackClassification(species: string): AnimalClassification {
     };
   } else if (lowerSpecies === "vildsvin") {
     return {
-      animalType: "övrig",
-      confidence: 0.4,
-      explanation: "Vildsvin klassificeras som sugga/galt/kultingar - välj lämplig typ manuellt"
+      animalType: "galt",
+      confidence: 0.6,
+      explanation: "Vildsvin: galt (hane), sugga (hona), hylta (ung hona), kultingar (ungar) - välj korrekt typ"
     };
   } else if (lowerSpecies === "ren") {
     return {

@@ -325,6 +325,10 @@ export const ANIMAL_TYPES = [
   "ko",
   "hane",
   "hona",
+  "galt",
+  "sugga",
+  "hylta",
+  "kultingar",
   "övrig"
 ] as const;
 
