@@ -358,38 +358,38 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
                 fields: ['place_id', 'geometry', 'name', 'formatted_address']
               });
 
-              autocompleteInstance.addListener('place_changed', () => {
+              const handlePlaceChanged = () => {
                 const place = autocompleteInstance.getPlace();
-                console.log('Place selected from autocomplete:', place);
+                console.log('Place changed event triggered:', place);
                 
-                if (place.geometry?.location) {
+                if (place && place.geometry && place.geometry.location) {
                   const lat = place.geometry.location.lat();
                   const lng = place.geometry.location.lng();
-                  console.log('Autocomplete coordinates:', { lat, lng });
+                  console.log('Moving map to coordinates:', { lat, lng });
                   
-                  // Update map center and marker
-                  mapInstance.setCenter({ lat, lng });
+                  // Force map update
+                  mapInstance.panTo({ lat, lng });
                   mapInstance.setZoom(16);
                   
                   // Update marker position
                   if (markerInstance) {
                     markerInstance.setPosition({ lat, lng });
+                    console.log('Marker updated to:', { lat, lng });
                   }
                   
-                  // Update internal state and notify parent
-                  handlePositionChange(lat, lng, true);
+                  // Update internal state
+                  setPosition({ lat, lng });
                   
-                  // Clear search input
-                  setSearchQuery('');
-                  if (searchInputRef.current) {
-                    searchInputRef.current.value = '';
-                  }
+                  // Notify parent component
+                  onLocationSelect(lat, lng, place.formatted_address);
                   
-                  console.log('Autocomplete search completed');
+                  console.log('Place selection completed successfully');
                 } else {
-                  console.log('No geometry found in autocomplete result');
+                  console.log('Invalid place data:', place);
                 }
-              });
+              };
+
+              autocompleteInstance.addListener('place_changed', handlePlaceChanged);
 
               setAutocomplete(autocompleteInstance);
               console.log('Google Places Autocomplete initialized successfully');
