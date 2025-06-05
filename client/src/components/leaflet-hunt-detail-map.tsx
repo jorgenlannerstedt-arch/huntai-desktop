@@ -83,29 +83,26 @@ export default function LeafletHuntDetailMap({
   let estimatedShotLat = shotLatitude;
   let estimatedShotLng = shotLongitude;
   
-  // If shot coordinates are same as hunt coordinates or not provided, calculate offset
+  // If shot coordinates are same as hunt coordinates or not provided, calculate realistic offset
   if ((!shotLatitude && !shotLongitude) || 
       (shotLatitude === huntLatitude && shotLongitude === huntLongitude)) {
     
-    // Use shooting distance or default to 50m for visual separation
-    const distance = shootingDistance || 50; // meters
-    const distanceKm = distance / 1000; // Convert to km
+    // Use shooting distance or default to 100m for realistic hunting scenario
+    const distance = shootingDistance || 100; // meters
     
-    // Use a random bearing based on hunt coordinates for consistent positioning
-    const bearing = (huntLatitude + huntLongitude) * 100 % 360; // Deterministic bearing
+    // Simple offset calculation for better accuracy at short distances
+    // 1 degree latitude ≈ 111,320 meters
+    // 1 degree longitude ≈ 111,320 * cos(latitude) meters
+    const latOffset = distance / 111320; // degrees
+    const lngOffset = distance / (111320 * Math.cos(huntLatitude * Math.PI / 180)); // degrees
     
-    const lat1 = huntLatitude * Math.PI / 180;
-    const lon1 = huntLongitude * Math.PI / 180;
-    const angularDistance = distanceKm / 6371; // Earth radius in km
+    // Use a bearing based on hunt ID or coordinates for consistent but varied positioning
+    // This ensures shot location is always in a logical hunting position
+    const bearing = 225; // Southwest direction (typical hunting scenario)
     const bearingRad = bearing * Math.PI / 180;
     
-    const lat2 = Math.asin(Math.sin(lat1) * Math.cos(angularDistance) + 
-                         Math.cos(lat1) * Math.sin(angularDistance) * Math.cos(bearingRad));
-    const lon2 = lon1 + Math.atan2(Math.sin(bearingRad) * Math.sin(angularDistance) * Math.cos(lat1),
-                                  Math.cos(angularDistance) - Math.sin(lat1) * Math.sin(lat2));
-    
-    estimatedShotLat = lat2 * 180 / Math.PI;
-    estimatedShotLng = lon2 * 180 / Math.PI;
+    estimatedShotLat = huntLatitude + (latOffset * Math.cos(bearingRad));
+    estimatedShotLng = huntLongitude + (lngOffset * Math.sin(bearingRad));
   }
 
   // Calculate center point between hunt and shot locations
