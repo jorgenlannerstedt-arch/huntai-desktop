@@ -81,13 +81,53 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
       }
       return await response.json();
     },
+    onMutate: async (messageText: string) => {
+      // Cancel any outgoing refetches (so they don't overwrite our optimistic update)
+      await queryClient.cancelQueries({ queryKey: ["/api/chat/conversation", friendId] });
+
+      // Snapshot the previous value
+      const previousConversation = queryClient.getQueryData(["/api/chat/conversation", friendId]);
+
+      // Optimistically update to the new value
+      const optimisticMessage = {
+        id: Date.now(), // Temporary ID
+        fromUserId: user?.id,
+        toUserId: friendId,
+        message: messageText,
+        createdAt: new Date().toISOString(),
+        isRead: false,
+        fromUser: {
+          id: user?.id,
+          username: user?.username || '',
+          firstName: user?.firstName,
+          lastName: user?.lastName,
+          profileImageUrl: user?.profileImageUrl
+        },
+        toUser: {
+          id: friendId,
+          username: friendName,
+          firstName: '',
+          lastName: '',
+          profileImageUrl: friendImage
+        }
+      };
+
+      queryClient.setQueryData(["/api/chat/conversation", friendId], (old: any) => {
+        return [...(old || []), optimisticMessage];
+      });
+
+      // Return a context object with the snapshotted value
+      return { previousConversation };
+    },
     onSuccess: (data) => {
       setMessage("");
-      // Force immediate refetch to show the new message
+      // Refetch to get the real message with correct ID
       queryClient.invalidateQueries({ queryKey: ["/api/chat/conversation", friendId] });
-      queryClient.refetchQueries({ queryKey: ["/api/chat/conversation", friendId] });
     },
-    onError: (error) => {
+    onError: (error, variables, context) => {
+      // If the mutation fails, use the context returned from onMutate to roll back
+      queryClient.setQueryData(["/api/chat/conversation", friendId], context?.previousConversation);
+      
       console.error('Chat send error:', error);
       toast({
         title: "Fel",
