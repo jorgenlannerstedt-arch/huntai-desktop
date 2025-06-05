@@ -79,30 +79,22 @@ export default function LeafletHuntDetailMap({
     return R * c * 1000; // Convert to meters
   };
 
-  // Calculate shot location with proper separation from hunt location
+  // Debug: Log actual coordinates to understand the issue
+  console.log('Hunt coordinates (wildlife):', huntLatitude, huntLongitude);
+  console.log('Shot coordinates (hunter position):', shotLatitude, shotLongitude);
+  
+  // Use exact coordinates from database without any modification
+  // Wildlife location: huntLatitude, huntLongitude (where animal was found)
+  // Hunter position: shotLatitude, shotLongitude (where hunter shot from)
   let estimatedShotLat = shotLatitude;
   let estimatedShotLng = shotLongitude;
   
-  // If shot coordinates are same as hunt coordinates or not provided, calculate realistic offset
-  if ((!shotLatitude && !shotLongitude) || 
-      (shotLatitude === huntLatitude && shotLongitude === huntLongitude)) {
-    
-    // Use shooting distance or default to 100m for realistic hunting scenario
-    const distance = shootingDistance || 100; // meters
-    
-    // Simple offset calculation for better accuracy at short distances
-    // 1 degree latitude ≈ 111,320 meters
-    // 1 degree longitude ≈ 111,320 * cos(latitude) meters
-    const latOffset = distance / 111320; // degrees
-    const lngOffset = distance / (111320 * Math.cos(huntLatitude * Math.PI / 180)); // degrees
-    
-    // Use a bearing based on hunt ID or coordinates for consistent but varied positioning
-    // This ensures shot location is always in a logical hunting position
-    const bearing = 225; // Southwest direction (typical hunting scenario)
-    const bearingRad = bearing * Math.PI / 180;
-    
-    estimatedShotLat = huntLatitude + (latOffset * Math.cos(bearingRad));
-    estimatedShotLng = huntLongitude + (lngOffset * Math.sin(bearingRad));
+  // Only create minimal visual offset if coordinates are identical
+  if (shotLatitude === huntLatitude && shotLongitude === huntLongitude) {
+    // Tiny offset for visual separation only
+    const tinyOffset = 5 / 111320; // 5 meters in degrees
+    estimatedShotLat = huntLatitude + tinyOffset;
+    estimatedShotLng = huntLongitude + tinyOffset;
   }
 
   // Calculate center point between hunt and shot locations
@@ -138,14 +130,14 @@ export default function LeafletHuntDetailMap({
               maxZoom={18}
             />
             
-            {/* Hunt location marker (red) - Always visible */}
+            {/* Wildlife location marker (deer icon) - Where the animal was */}
             <Marker 
               position={[huntLatitude, huntLongitude]} 
               icon={huntIcon}
               zIndexOffset={1000}
             />
             
-            {/* Shot location marker (blue) if available or estimated */}
+            {/* Shooting position marker (target icon) - Where the hunter shot from */}
             {estimatedShotLat && estimatedShotLng ? (
               <>
                 <Marker 
