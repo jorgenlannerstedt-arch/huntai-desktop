@@ -13,24 +13,36 @@ interface LeafletLocationPickerProps {
 export default function LeafletLocationPicker({ onLocationSelect, initialPosition, className }: LeafletLocationPickerProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<any>(null);
-  const [marker, setMarker] = useState<any>(null);
+  const [huntLocationMarker, setHuntLocationMarker] = useState<any>(null);
+  const [shotLocationMarker, setShotLocationMarker] = useState<any>(null);
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(initialPosition || null);
+  const [shotPosition, setShotPosition] = useState<{ lat: number; lng: number } | null>(null);
   const [address, setAddress] = useState<string>('');
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSearching, setIsSearching] = useState(false);
   const [hasMovedMarker, setHasMovedMarker] = useState(false);
+  const [activeMarkerMode, setActiveMarkerMode] = useState<'hunt' | 'shot'>('hunt');
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
-    setPosition({ lat, lng });
-    
-    if (markAsMoved) {
-      setHasMovedMarker(true);
-    }
+    if (activeMarkerMode === 'hunt') {
+      setPosition({ lat, lng });
+      
+      if (markAsMoved) {
+        setHasMovedMarker(true);
+      }
 
-    // Update marker position
-    if (marker && window.L) {
-      marker.setLatLng([lat, lng]);
+      // Update hunt location marker
+      if (huntLocationMarker && window.L) {
+        huntLocationMarker.setLatLng([lat, lng]);
+      }
+    } else {
+      setShotPosition({ lat, lng });
+      
+      // Update shot location marker
+      if (shotLocationMarker && window.L) {
+        shotLocationMarker.setLatLng([lat, lng]);
+      }
     }
 
     // Get address using Nominatim reverse geocoding
@@ -188,13 +200,22 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setMap(mapInstance);
 
-        // Create marker
-        const markerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+        // Create hunt location marker (green)
+        const huntMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
           draggable: true,
-          title: 'Dra mig till jaktplatsen'
+          title: 'Jaktplats - Dra mig till platsen där du jaktade'
         }).addTo(mapInstance);
 
-        setMarker(markerInstance);
+        setHuntLocationMarker(huntMarkerInstance);
+
+        // Create shot location marker (red) - initially hidden
+        const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+          draggable: true,
+          title: 'Skottplats - Dra mig till platsen där du sköt',
+          opacity: 0.7
+        });
+
+        setShotLocationMarker(shotMarkerInstance);
 
         // Add click listener to map
         mapInstance.on('click', (e: any) => {
@@ -203,9 +224,16 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           handlePositionChange(lat, lng);
         });
 
-        // Add drag listener to marker
-        markerInstance.on('dragend', () => {
-          const newPos = markerInstance.getLatLng();
+        // Add drag listeners to markers
+        huntMarkerInstance.on('dragend', () => {
+          const newPos = huntMarkerInstance.getLatLng();
+          setActiveMarkerMode('hunt');
+          handlePositionChange(newPos.lat, newPos.lng);
+        });
+
+        shotMarkerInstance.on('dragend', () => {
+          const newPos = shotMarkerInstance.getLatLng();
+          setActiveMarkerMode('shot');
           handlePositionChange(newPos.lat, newPos.lng);
         });
 
@@ -234,6 +262,38 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Marker Mode Toggle */}
+        <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
+          <Button
+            type="button"
+            variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => {
+              setActiveMarkerMode('hunt');
+              if (shotLocationMarker && shotLocationMarker._map) {
+                shotLocationMarker.remove();
+              }
+            }}
+            className="flex-1"
+          >
+            🎯 Jaktplats
+          </Button>
+          <Button
+            type="button"
+            variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => {
+              setActiveMarkerMode('shot');
+              if (shotLocationMarker && map && !shotLocationMarker._map) {
+                shotLocationMarker.addTo(map);
+              }
+            }}
+            className="flex-1"
+          >
+            🔫 Skottplats
+          </Button>
+        </div>
+
         {/* Search Field */}
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="flex-1 relative">
