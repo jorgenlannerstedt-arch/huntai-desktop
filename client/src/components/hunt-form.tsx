@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { insertHuntSchema, SPECIES_OPTIONS, DOG_ROLES, AMMUNITION_TYPES } from "@shared/schema";
+import { insertHuntSchema, SPECIES_CATEGORIES, SPECIES_OPTIONS, DOG_ROLES, AMMUNITION_TYPES } from "@shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
