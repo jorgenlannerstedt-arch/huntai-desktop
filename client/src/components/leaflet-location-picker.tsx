@@ -451,6 +451,17 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           </Button>
         </div>
 
+        {/* Distance Display */}
+        {distance !== null && (
+          <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+            <p className="text-sm text-blue-800">
+              <strong>Skjutavstånd:</strong> {distance >= 1000 
+                ? `${(distance / 1000).toFixed(1)} km`
+                : `${Math.round(distance)} m`}
+            </p>
+          </div>
+        )}
+
         {/* Search Field */}
         <form onSubmit={handleSearch} className="flex gap-2">
           <div className="flex-1 relative search-container">
