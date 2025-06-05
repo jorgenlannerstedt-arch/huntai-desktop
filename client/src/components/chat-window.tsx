@@ -185,7 +185,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
                       className={`max-w-[75%] rounded-lg px-4 py-3 shadow-sm border ${
                         isFromMe
                           ? "bg-rust text-white border-rust-200"
-                          : "bg-white text-charcoal border-gray-200"
+                          : "bg-gray-100 text-charcoal border-gray-300"
                       }`}
                     >
                       <p className="font-medium text-sm leading-relaxed">{msg.message}</p>
