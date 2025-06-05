@@ -26,6 +26,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [searchSuggestions, setSearchSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [debounceTimer, setDebounceTimer] = useState<NodeJS.Timeout | null>(null);
+  const [distanceLine, setDistanceLine] = useState<any>(null);
+  const [distance, setDistance] = useState<number | null>(null);
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
     if (activeMarkerMode === 'hunt') {
@@ -62,6 +64,57 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     } catch (error) {
       console.error('Reverse geocoding error:', error);
       setAddress(`${lat.toFixed(6)}, ${lng.toFixed(6)}`);
+    }
+
+    // Update distance and line after position change
+    updateDistanceAndLine();
+  };
+
+  // Function to calculate distance between two points in meters
+  const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+    const R = 6371000; // Earth's radius in meters
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  };
+
+  // Function to update distance line and calculation
+  const updateDistanceAndLine = () => {
+    if (position && shotPosition && map && window.L) {
+      // Remove existing line
+      if (distanceLine && distanceLine._map) {
+        distanceLine.remove();
+      }
+
+      // Calculate distance
+      const calculatedDistance = calculateDistance(position.lat, position.lng, shotPosition.lat, shotPosition.lng);
+      setDistance(calculatedDistance);
+
+      // Create new line
+      const line = window.L.polyline([
+        [position.lat, position.lng],
+        [shotPosition.lat, shotPosition.lng]
+      ], {
+        color: '#fbbf24',
+        weight: 3,
+        opacity: 0.8,
+        dashArray: '5, 5'
+      }).addTo(map);
+
+      setDistanceLine(line);
+
+      // Call parent with distance
+      onLocationSelect(position.lat, position.lng, address, shotPosition.lat, shotPosition.lng);
+    } else {
+      // Remove line if positions are missing
+      if (distanceLine && distanceLine._map) {
+        distanceLine.remove();
+      }
+      setDistance(null);
     }
   };
 
@@ -289,8 +342,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setMap(mapInstance);
 
-        // Create hunt location marker (red) - initially hidden since shot is default
-        const huntMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+        // Create hunt location marker (red) - both markers always visible
+        const huntMarkerInstance = window.L.marker([defaultPos.lat + 0.001, defaultPos.lng + 0.001], {
           icon: window.L.divIcon({
             className: 'custom-marker',
             html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
@@ -299,11 +352,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           }),
           draggable: true,
           title: 'Vilt - Dra mig till platsen där viltet var'
-        });
+        }).addTo(mapInstance);
 
         setHuntLocationMarker(huntMarkerInstance);
+        setPosition({ lat: defaultPos.lat + 0.001, lng: defaultPos.lng + 0.001 });
 
-        // Create shot location marker (blue) - initially visible since shot is default
+        // Create shot location marker (blue) - both markers always visible
         const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker',
@@ -315,7 +369,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           title: 'Skottplats - Dra mig till platsen där du sköt'
         }).addTo(mapInstance);
 
+        setShotPosition({ lat: defaultPos.lat, lng: defaultPos.lng });
+
         setShotLocationMarker(shotMarkerInstance);
+
+        // Initial distance calculation and line
+        setTimeout(() => {
+          updateDistanceAndLine();
+        }, 100);
 
         // Add click listener to map
         mapInstance.on('click', (e: any) => {
@@ -370,12 +431,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             size="sm"
             onClick={() => {
               setActiveMarkerMode('shot');
-              if (shotLocationMarker && map && !shotLocationMarker._map) {
-                shotLocationMarker.addTo(map);
-              }
-              if (huntLocationMarker && huntLocationMarker._map) {
-                huntLocationMarker.remove();
-              }
             }}
             className="flex-1 flex items-center gap-2"
           >
@@ -388,12 +443,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             size="sm"
             onClick={() => {
               setActiveMarkerMode('hunt');
-              if (shotLocationMarker && shotLocationMarker._map) {
-                shotLocationMarker.remove();
-              }
-              if (huntLocationMarker && map && !huntLocationMarker._map) {
-                huntLocationMarker.addTo(map);
-              }
             }}
             className="flex-1 flex items-center gap-2"
           >
