@@ -173,12 +173,12 @@ export default function HuntForm() {
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     console.log('Form received location data:', { huntLat, huntLng, address, shotLat, shotLng });
     
-    // Use shot location coordinates for main location if available
+    // Use hunt location coordinates for main location (where animal was found)
     if (shotLat !== undefined && shotLng !== undefined) {
-      console.log('Using shot location as main coordinates:', { shotLat, shotLng });
-      setSelectedLocation({ lat: shotLat, lng: shotLng, address });
-      form.setValue('latitude', shotLat);
-      form.setValue('longitude', shotLng);
+      console.log('Using hunt location as main coordinates:', { huntLat, huntLng });
+      setSelectedLocation({ lat: huntLat, lng: huntLng, address });
+      form.setValue('latitude', huntLat);
+      form.setValue('longitude', huntLng);
       
       setShotLocation({ lat: shotLat, lng: shotLng });
       
