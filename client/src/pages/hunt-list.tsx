@@ -56,9 +56,9 @@ export default function HuntList() {
       <div className="absolute inset-0 bg-sage/90"></div>
       <div className="relative z-10">
         <Navigation />
-      
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-6">
+        
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="mb-6">
           <Button 
             variant="ghost" 
             className="text-hunter hover:text-forest flex items-center mb-4"
@@ -161,6 +161,7 @@ export default function HuntList() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }

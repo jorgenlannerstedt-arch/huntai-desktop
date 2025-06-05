@@ -166,10 +166,21 @@ export default function HuntDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-sage">
-      <Navigation />
-      
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: `url(${forestBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10">
+        <Navigation />
+        
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
           <Button 
             variant="ghost" 
@@ -582,7 +593,8 @@ export default function HuntDetail() {
             <p className="text-gray-500">Jakten du letar efter finns inte eller så har du inte tillgång till den.</p>
           </div>
         )}
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

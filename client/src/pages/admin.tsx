@@ -40,10 +40,21 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-sage">
-      <Navigation />
-      
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: `url(${forestBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10">
+        <Navigation />
+        
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-charcoal mb-2">Administration</h1>
           <p className="text-gray-600">Hantera appinställningar och konfiguration</p>
@@ -74,7 +85,8 @@ export default function Admin() {
             </div>
           </div>
         </div>
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
