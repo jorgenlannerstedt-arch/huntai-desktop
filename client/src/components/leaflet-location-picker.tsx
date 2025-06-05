@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -84,49 +84,62 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   };
 
   // Function to update distance line and calculation
-  const updateDistanceAndLine = () => {
+  const updateDistanceAndLine = useCallback(() => {
     if (position && shotPosition && map && window.L) {
-      // Remove existing line and label
-      if (distanceLine && map.hasLayer(distanceLine)) {
-        map.removeLayer(distanceLine);
-      }
-      if (distanceLabel && map.hasLayer(distanceLabel)) {
-        map.removeLayer(distanceLabel);
+      console.log('Updating distance line - removing old line first');
+      
+      // Force remove existing line more aggressively
+      if (distanceLine) {
+        try {
+          if (map.hasLayer(distanceLine)) {
+            map.removeLayer(distanceLine);
+          }
+          distanceLine.remove();
+        } catch (e) {
+          console.log('Error removing old line:', e);
+        }
       }
 
       // Calculate distance
       const calculatedDistance = calculateDistance(position.lat, position.lng, shotPosition.lat, shotPosition.lng);
       setDistance(calculatedDistance);
 
-      // Create new line
-      const line = window.L.polyline([
+      // Create new line with unique ID to avoid conflicts
+      const newLine = window.L.polyline([
         [position.lat, position.lng],
         [shotPosition.lat, shotPosition.lng]
       ], {
         color: '#fbbf24',
         weight: 4,
         opacity: 0.9,
-        dashArray: '10, 5'
-      }).addTo(map);
+        dashArray: '10, 5',
+        interactive: false
+      });
 
-      setDistanceLine(line);
+      // Add to map and store reference
+      newLine.addTo(map);
+      setDistanceLine(newLine);
 
-      // Remove distance label from map - we'll show it in UI instead
-      setDistanceLabel(null);
+      console.log('New distance line created');
 
       // Call parent with distance
       onLocationSelect(position.lat, position.lng, address, shotPosition.lat, shotPosition.lng);
     } else {
-      // Remove line and label if positions are missing
-      if (distanceLine && map && map.hasLayer(distanceLine)) {
-        map.removeLayer(distanceLine);
-      }
-      if (distanceLabel && map && map.hasLayer(distanceLabel)) {
-        map.removeLayer(distanceLabel);
+      // Remove line if positions are missing
+      if (distanceLine) {
+        try {
+          if (map && map.hasLayer(distanceLine)) {
+            map.removeLayer(distanceLine);
+          }
+          distanceLine.remove();
+        } catch (e) {
+          console.log('Error removing line:', e);
+        }
+        setDistanceLine(null);
       }
       setDistance(null);
     }
-  };
+  }, [position, shotPosition, map, distanceLine, address, onLocationSelect]);
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
@@ -430,7 +443,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   useEffect(() => {
     if (map && position && shotPosition) {
       console.log('Updating distance line with positions:', position, shotPosition);
-      updateDistanceAndLine();
+      // Add small delay to ensure previous cleanup is complete
+      setTimeout(() => {
+        updateDistanceAndLine();
+      }, 10);
     }
   }, [position, shotPosition, map, updateDistanceAndLine]);
 
