@@ -410,6 +410,7 @@ export default function HuntForm() {
                       <FormControl>
                         <Input 
                           type="number" 
+                          min="1"
                           placeholder="t.ex. 2" 
                           className="focus:ring-forest"
                           {...field}

@@ -106,44 +106,56 @@ export default function HuntList() {
                 onClick={() => window.location.href = `/hunt/${hunt.id}`}
               >
                 <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="font-bold text-lg text-charcoal">
-                        {(() => {
-                          const date = new Date(hunt.huntDate);
-                          const months = [
-                            'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                            'juli', 'augusti', 'september', 'oktober', 'november', 'december'
-                          ];
-                          return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-                        })()}
-                      </h3>
-                      <p className="text-gray-600">{hunt.location}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-sm text-gray-500">Avstånd</p>
-                      <p className="font-bold text-forest">
-                        {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 text-sm">
-                    <div>
-                      <p className="text-gray-500">Skott</p>
-                      <p className="font-medium">{hunt.shotsFired || 1}</p>
-                    </div>
-                    <div>
-                      <p className="text-gray-500">Träffplats</p>
-                      <p className="font-medium">{hunt.hitLocation || 'Ej angivet'}</p>
-                    </div>
-                    <div>
-                      <p className="text-gray-500">Vapen</p>
-                      <p className="font-medium">
-                        {hunt.weapon ? 
-                          (hunt.weapon.length > 20 ? hunt.weapon.substring(0, 20) + '...' : hunt.weapon) 
-                          : 'Ej angivet'
-                        }
-                      </p>
+                  <div className="flex gap-4 mb-4">
+                    {/* Hunt Image */}
+                    {hunt.huntImageUrl && (
+                      <div className="flex-shrink-0">
+                        <img 
+                          src={hunt.huntImageUrl} 
+                          alt="Jaktbild" 
+                          className="w-20 h-20 object-cover rounded-lg border-2 border-gray-200"
+                        />
+                      </div>
+                    )}
+                    
+                    {/* Content */}
+                    <div className="flex-grow">
+                      <div className="flex justify-between items-start mb-4">
+                        <div>
+                          <h3 className="font-bold text-lg text-charcoal">
+                            {(() => {
+                              const date = new Date(hunt.huntDate);
+                              const months = [
+                                'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                                'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                              ];
+                              return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                            })()}
+                          </h3>
+                          <p className="text-gray-600">{hunt.location}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="text-sm text-gray-500">Avstånd</p>
+                          <p className="font-bold text-forest">
+                            {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <p className="text-gray-500">Skott</p>
+                          <p className="font-medium">{hunt.shotsFired || 1}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-500">Vapen</p>
+                          <p className="font-medium">
+                            {hunt.weapon ? 
+                              (hunt.weapon.length > 20 ? hunt.weapon.substring(0, 20) + '...' : hunt.weapon) 
+                              : 'Ej angivet'
+                            }
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
