@@ -20,7 +20,7 @@ import {
   type InsertAppSetting,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -202,7 +202,7 @@ export class DatabaseStorage implements IStorage {
         )`,
       })
       .from(hunts)
-      .where(eq(hunts.userId, userId))
+      .where(and(eq(hunts.userId, userId), sql`${hunts.species} != ''`))
       .groupBy(hunts.species);
 
     return result.map(row => ({
