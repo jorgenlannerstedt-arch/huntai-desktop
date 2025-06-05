@@ -258,13 +258,38 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         const lat = parseFloat(result.lat);
         const lng = parseFloat(result.lon);
         
-        // Update map and marker
+        // Update position state based on active marker mode
+        if (activeMarkerMode === 'hunt') {
+          setPosition({ lat, lng });
+        } else {
+          setShotPosition({ lat, lng });
+        }
+        
+        // Update map view
         if (map) {
           map.setView([lat, lng], 16);
         }
         
-        handlePositionChange(lat, lng, true);
+        // Update marker positions
+        if (activeMarkerMode === 'hunt' && huntLocationMarker) {
+          huntLocationMarker.setLatLng([lat, lng]);
+        } else if (activeMarkerMode === 'shot' && shotLocationMarker) {
+          shotLocationMarker.setLatLng([lat, lng]);
+        }
+        
+        // Update address and trigger position change
         setAddress(result.display_name || '');
+        handlePositionChange(lat, lng, true);
+        
+        // Update distance line immediately after search
+        setTimeout(() => {
+          if (activeMarkerMode === 'hunt' && shotPosition) {
+            updateDistanceAndLine({ lat, lng }, shotPosition);
+          } else if (activeMarkerMode === 'shot' && position) {
+            updateDistanceAndLine(position, { lat, lng });
+          }
+        }, 100);
+        
         setSearchQuery('');
       } else {
         alert(`Plats "${searchQuery}" hittades inte. Försök med en annan sökterm.`);
@@ -303,6 +328,15 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     // Update address and trigger reverse geocoding
     setAddress(suggestion.display_name || '');
     handlePositionChange(lat, lng, true);
+    
+    // Update distance line immediately after suggestion selection
+    setTimeout(() => {
+      if (activeMarkerMode === 'hunt' && shotPosition) {
+        updateDistanceAndLine({ lat, lng }, shotPosition);
+      } else if (activeMarkerMode === 'shot' && position) {
+        updateDistanceAndLine(position, { lat, lng });
+      }
+    }, 100);
     
     setSearchQuery('');
     setShowSuggestions(false);
