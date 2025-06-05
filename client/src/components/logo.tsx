@@ -26,7 +26,7 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
   };
 
   // Show custom app logo if set, otherwise default to HB
-  if (appSettings && 'logoUrl' in appSettings && appSettings.logoUrl) {
+  if (appSettings?.logoUrl) {
     return (
       <div className={`${sizeClasses[size]} rounded-full overflow-hidden ${className}`}>
         <img 
