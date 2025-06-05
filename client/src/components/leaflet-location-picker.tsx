@@ -135,8 +135,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
       console.log('New distance line created between:', currentHuntPos, currentShotPos);
 
-      // Call parent with distance
-      onLocationSelect(currentHuntPos.lat, currentHuntPos.lng, address, currentShotPos.lat, currentShotPos.lng);
+      // Don't call onLocationSelect here - only from confirm button
     } else {
       // Clean map if positions are missing
       forceCleanMap();
@@ -198,7 +197,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             map.setView([latitude, longitude], 16);
           }
           
-          onLocationSelect(offsetLat, offsetLng, address, latitude, longitude);
+          // Don't call onLocationSelect here - only from confirm button
           setIsGettingLocation(false);
           
           alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
