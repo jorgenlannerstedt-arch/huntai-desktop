@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Hunt } from "@shared/schema";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function HuntList() {
   const { toast } = useToast();
@@ -42,8 +43,19 @@ export default function HuntList() {
     species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
 
   return (
-    <div className="min-h-screen bg-sage">
-      <Navigation />
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: `url(${forestBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10">
+        <Navigation />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">

@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Settings() {
   const { toast } = useToast();

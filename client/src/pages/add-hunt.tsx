@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import HuntForm from "@/components/hunt-form";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function AddHunt() {
   const { toast } = useToast();
@@ -28,19 +29,31 @@ export default function AddHunt() {
   }
 
   return (
-    <div className="min-h-screen bg-sage">
-      <Navigation />
-      
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-charcoal mb-2">Lägg till nytt Vilt</h1>
-          <p className="text-gray-600">Registrera din senaste jaktprestation</p>
-        </div>
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: `url(${forestBackground})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10">
+        <Navigation />
         
-        <div className="max-w-4xl">
-          <HuntForm />
-        </div>
-      </main>
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-charcoal mb-2">Lägg till nytt Vilt</h1>
+            <p className="text-gray-600">Registrera din senaste jaktprestation</p>
+          </div>
+          
+          <div className="max-w-4xl">
+            <HuntForm />
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

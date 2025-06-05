@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import AppLogoUpload from "@/components/app-logo-upload";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Admin() {
   const { toast } = useToast();
