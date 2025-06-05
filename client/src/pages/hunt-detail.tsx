@@ -630,8 +630,8 @@ export default function HuntDetail() {
               <LeafletHuntDetailMap
                 huntLatitude={isEditing ? (editData.latitude ?? hunt.latitude) : hunt.latitude}
                 huntLongitude={isEditing ? (editData.longitude ?? hunt.longitude) : hunt.longitude}
-                shotLatitude={isEditing ? (editData.shotLatitude ?? hunt.shotLatitude) : hunt.shotLatitude || undefined}
-                shotLongitude={isEditing ? (editData.shotLongitude ?? hunt.shotLongitude) : hunt.shotLongitude || undefined}
+                shotLatitude={isEditing ? (editData.shotLatitude ?? hunt.shotLatitude) || undefined : hunt.shotLatitude || undefined}
+                shotLongitude={isEditing ? (editData.shotLongitude ?? hunt.shotLongitude) || undefined : hunt.shotLongitude || undefined}
                 shootingDistance={hunt.shootingDistance || undefined}
                 location={hunt.location}
                 className="w-full"

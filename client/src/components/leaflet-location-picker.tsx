@@ -869,23 +869,24 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               const shotAddress = data.display_name || `Lat: ${shotPosition.lat.toFixed(6)}, Lng: ${shotPosition.lng.toFixed(6)}`;
               console.log('Using shot address:', shotAddress);
               
+              // Send hunt location (red marker) and shot location (blue marker)
               onLocationSelect(
-                position.lat, 
-                position.lng, 
-                shotAddress, // Always use shot position address
-                shotPosition.lat,
-                shotPosition.lng
+                shotPosition.lat,  // Hunt location (where animal was found)
+                shotPosition.lng,  
+                shotAddress,       // Address from shot position
+                position.lat,      // Shot location (where hunter shot from)
+                position.lng
               );
             } catch (error) {
               console.error('Error getting shot position address:', error);
               // Use coordinates as fallback
               const fallbackAddress = `Lat: ${shotPosition.lat.toFixed(6)}, Lng: ${shotPosition.lng.toFixed(6)}`;
               onLocationSelect(
-                position.lat, 
-                position.lng, 
+                shotPosition.lat,  // Hunt location (where animal was found)
+                shotPosition.lng,  
                 fallbackAddress,
-                shotPosition.lat,
-                shotPosition.lng
+                position.lat,      // Shot location (where hunter shot from)
+                position.lng
               );
             }
           }}
