@@ -22,7 +22,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isSearching, setIsSearching] = useState(false);
   const [hasMovedMarker, setHasMovedMarker] = useState(false);
-  const [activeMarkerMode, setActiveMarkerMode] = useState<'hunt' | 'shot'>('hunt');
+  const [activeMarkerMode, setActiveMarkerMode] = useState<'hunt' | 'shot'>('shot');
   const [searchSuggestions, setSearchSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [debounceTimer, setDebounceTimer] = useState<NodeJS.Timeout | null>(null);
@@ -289,20 +289,31 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setMap(mapInstance);
 
-        // Create hunt location marker (green)
+        // Create hunt location marker (red) - initially hidden since shot is default
         const huntMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+          icon: window.L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+          }),
           draggable: true,
-          title: 'Jaktplats - Dra mig till platsen där du jaktade'
-        }).addTo(mapInstance);
+          title: 'Vilt - Dra mig till platsen där viltet var'
+        });
 
         setHuntLocationMarker(huntMarkerInstance);
 
-        // Create shot location marker (red) - initially hidden
+        // Create shot location marker (blue) - initially visible since shot is default
         const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+          icon: window.L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: #2563eb; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+          }),
           draggable: true,
-          title: 'Skottplats - Dra mig till platsen där du sköt',
-          opacity: 0.7
-        });
+          title: 'Skottplats - Dra mig till platsen där du sköt'
+        }).addTo(mapInstance);
 
         setShotLocationMarker(shotMarkerInstance);
 
@@ -362,6 +373,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               if (shotLocationMarker && map && !shotLocationMarker._map) {
                 shotLocationMarker.addTo(map);
               }
+              if (huntLocationMarker && huntLocationMarker._map) {
+                huntLocationMarker.remove();
+              }
             }}
             className="flex-1 flex items-center gap-2"
           >
@@ -376,6 +390,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               setActiveMarkerMode('hunt');
               if (shotLocationMarker && shotLocationMarker._map) {
                 shotLocationMarker.remove();
+              }
+              if (huntLocationMarker && map && !huntLocationMarker._map) {
+                huntLocationMarker.addTo(map);
               }
             }}
             className="flex-1 flex items-center gap-2"
