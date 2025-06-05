@@ -292,6 +292,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { requesterId } = z.object({ requesterId: z.string() }).parse(req.body);
       
       await storage.acceptFriendRequest(requesterId, addresseeId);
+      
+      // Mark the friend request notification as read
+      const notifications = await storage.getUserNotifications(addresseeId);
+      const friendRequestNotification = notifications.find(n => 
+        n.type === "friend_request" && 
+        n.fromUserId === requesterId && 
+        !n.isRead
+      );
+      
+      if (friendRequestNotification) {
+        await storage.markNotificationRead(friendRequestNotification.id);
+      }
+      
       res.json({ success: true });
     } catch (error) {
       console.error("Error accepting friend request:", error);

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import ChatWindow from "@/components/chat-window";
 import UserSearch from "@/components/user-search";
@@ -18,6 +19,39 @@ export default function Friends() {
   const { toast } = useToast();
   const { user, isAuthenticated, isLoading } = useAuth();
   const [openChat, setOpenChat] = useState<{ friendId: string; friendName: string; friendImage?: string } | null>(null);
+
+  const acceptFriendMutation = useMutation({
+    mutationFn: async (requesterId: string) => {
+      const response = await fetch('/api/friends/accept', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ requesterId }),
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to accept friend request');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Vänförfrågan accepterad",
+        description: "Du är nu vänner!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/friends"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte acceptera vänförfrågan",
+        variant: "destructive",
+      });
+    }
+  });
 
   // Helper function to get country flag
   const getCountryFlag = (countryCode: string | null | undefined) => {
@@ -232,34 +266,8 @@ export default function Friends() {
                           <Button 
                             size="sm" 
                             className="bg-forest hover:bg-green-700 text-white text-xs px-3 py-1"
-                            onClick={async () => {
-                              try {
-                                const response = await fetch('/api/friends/accept', {
-                                  method: 'POST',
-                                  headers: {
-                                    'Content-Type': 'application/json',
-                                  },
-                                  body: JSON.stringify({ requesterId: request.fromUserId }),
-                                });
-                                
-                                if (response.ok) {
-                                  toast({
-                                    title: "Vänförfrågan accepterad",
-                                    description: "Du är nu vänner!",
-                                  });
-                                  // Reload data
-                                  window.location.reload();
-                                } else {
-                                  throw new Error('Failed to accept friend request');
-                                }
-                              } catch (error) {
-                                toast({
-                                  title: "Fel",
-                                  description: "Kunde inte acceptera vänförfrågan",
-                                  variant: "destructive",
-                                });
-                              }
-                            }}
+                            onClick={() => acceptFriendMutation.mutate(request.fromUserId)}
+                            disabled={acceptFriendMutation.isPending}
                           >
                             Acceptera
                           </Button>
