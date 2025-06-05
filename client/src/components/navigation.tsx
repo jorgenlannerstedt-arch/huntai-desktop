@@ -24,7 +24,7 @@ export default function Navigation() {
           </div>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-8">
             <a 
               href="/"
               className="nav-btn text-white hover:text-amber transition-colors px-3 py-2 rounded flex items-center"
