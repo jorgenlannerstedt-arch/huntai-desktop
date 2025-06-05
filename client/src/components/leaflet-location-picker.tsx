@@ -27,6 +27,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [debounceTimer, setDebounceTimer] = useState<NodeJS.Timeout | null>(null);
   const [distanceLine, setDistanceLine] = useState<any>(null);
+  const [distanceLabel, setDistanceLabel] = useState<any>(null);
   const [distance, setDistance] = useState<number | null>(null);
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
@@ -85,9 +86,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Function to update distance line and calculation
   const updateDistanceAndLine = () => {
     if (position && shotPosition && map && window.L) {
-      // Remove existing line
-      if (distanceLine && distanceLine._map) {
-        distanceLine.remove();
+      // Remove existing line and label
+      if (distanceLine && map.hasLayer(distanceLine)) {
+        map.removeLayer(distanceLine);
+      }
+      if (distanceLabel && map.hasLayer(distanceLabel)) {
+        map.removeLayer(distanceLabel);
       }
 
       // Calculate distance
@@ -100,19 +104,42 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         [shotPosition.lat, shotPosition.lng]
       ], {
         color: '#fbbf24',
-        weight: 3,
-        opacity: 0.8,
-        dashArray: '5, 5'
+        weight: 4,
+        opacity: 0.9,
+        dashArray: '10, 5'
       }).addTo(map);
 
       setDistanceLine(line);
 
+      // Add distance label at midpoint
+      const midLat = (position.lat + shotPosition.lat) / 2;
+      const midLng = (position.lng + shotPosition.lng) / 2;
+      
+      const distanceText = calculatedDistance >= 1000 
+        ? `${(calculatedDistance / 1000).toFixed(1)} km`
+        : `${Math.round(calculatedDistance)} m`;
+
+      const label = window.L.marker([midLat, midLng], {
+        icon: window.L.divIcon({
+          className: 'distance-label',
+          html: `<div style="background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; border: 2px solid #fbbf24; font-size: 12px; font-weight: bold; color: #333; text-align: center; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">${distanceText}</div>`,
+          iconSize: [80, 24],
+          iconAnchor: [40, 12]
+        }),
+        interactive: false
+      }).addTo(map);
+
+      setDistanceLabel(label);
+
       // Call parent with distance
       onLocationSelect(position.lat, position.lng, address, shotPosition.lat, shotPosition.lng);
     } else {
-      // Remove line if positions are missing
-      if (distanceLine && distanceLine._map) {
-        distanceLine.remove();
+      // Remove line and label if positions are missing
+      if (distanceLine && map && map.hasLayer(distanceLine)) {
+        map.removeLayer(distanceLine);
+      }
+      if (distanceLabel && map && map.hasLayer(distanceLabel)) {
+        map.removeLayer(distanceLabel);
       }
       setDistance(null);
     }
@@ -373,10 +400,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setShotLocationMarker(shotMarkerInstance);
 
-        // Initial distance calculation and line
+        // Initial distance calculation and line - force update after markers are created
         setTimeout(() => {
+          setMap(mapInstance);
           updateDistanceAndLine();
-        }, 100);
+        }, 200);
 
         // Add click listener to map
         mapInstance.on('click', (e: any) => {
@@ -412,6 +440,25 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     };
 
     initMap();
+  }, []);
+
+  // Update distance line when positions change
+  useEffect(() => {
+    if (map && position && shotPosition) {
+      updateDistanceAndLine();
+    }
+  }, [position, shotPosition, map]);
+
+  // Cleanup function
+  useEffect(() => {
+    return () => {
+      if (distanceLine && map && map.hasLayer(distanceLine)) {
+        map.removeLayer(distanceLine);
+      }
+      if (distanceLabel && map && map.hasLayer(distanceLabel)) {
+        map.removeLayer(distanceLabel);
+      }
+    };
   }, []);
 
   return (
