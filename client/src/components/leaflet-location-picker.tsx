@@ -509,10 +509,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const newPos = huntMarkerInstance.getLatLng();
           const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
           setPosition(newHuntPos);
-          // Update line during drag
-          const currentShotPos = shotMarkerInstance.getLatLng();
-          const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
-          updateDistanceAndLine(newHuntPos, shotPos);
         });
         
         huntMarkerInstance.on('dragend', () => {
@@ -535,10 +531,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const newPos = shotMarkerInstance.getLatLng();
           const newShotPos = { lat: newPos.lat, lng: newPos.lng };
           setShotPosition(newShotPos);
-          // Update line during drag
-          const currentHuntPos = huntMarkerInstance.getLatLng();
-          const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
-          updateDistanceAndLine(huntPos, newShotPos);
         });
         
         shotMarkerInstance.on('dragend', () => {
