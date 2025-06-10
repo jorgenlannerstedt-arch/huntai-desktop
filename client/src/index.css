@@ -13,7 +13,7 @@
   --card-foreground: 120 25% 15%;
   --border: 20 5.9% 90%;
   --input: 20 5.9% 90%;
-  --primary: 120 46% 15%; /* #2D5016 forest */
+  --primary: 0 0% 0%; /* #000000 black */
   --primary-foreground: 0 0% 98%;
   --secondary: 60 4.8% 95.9%;
   --secondary-foreground: 24 9.8% 10%;
@@ -21,11 +21,11 @@
   --accent-foreground: 24 9.8% 10%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 60 9.1% 97.8%;
-  --ring: 120 25% 15%;
+  --ring: 0 0% 0%;
   --radius: 0.5rem;
   
   /* Custom hunting theme colors */
-  --forest: 120 46% 15%; /* #2D5016 */
+  --forest: 0 0% 0%; /* #000000 black */
   --hunter: 120 37% 23%; /* #355E3B */
   --warm-brown: 25 86% 31%; /* #8B4513 */
   --tan: 39 44% 69%; /* #D2B48C */
@@ -87,15 +87,15 @@ h1, h2, h3, h4, h5, h6,
   --card-foreground: 60 9% 98%;
   --border: 120 25% 15%;
   --input: 120 25% 15%;
-  --primary: 120 46% 25%;
+  --primary: 0 0% 0%;
   --primary-foreground: 60 9% 98%;
-  --secondary: 120 25% 15%;
+  --secondary: 0 0% 15%;
   --secondary-foreground: 60 9% 98%;
-  --accent: 120 25% 15%;
+  --accent: 0 0% 15%;
   --accent-foreground: 60 9% 98%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 60 9% 98%;
-  --ring: 120 46% 25%;
+  --ring: 0 0% 0%;
 }
 
 @layer base {
