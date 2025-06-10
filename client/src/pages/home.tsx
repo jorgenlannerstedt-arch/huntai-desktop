@@ -78,7 +78,6 @@ export default function Home() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Min Trofévägg</h1>
-          <p className="text-gray-600">Dina jaktprestationer och rekord</p>
           <div className="mt-4 flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm text-gray-500">
             <span>
               <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
