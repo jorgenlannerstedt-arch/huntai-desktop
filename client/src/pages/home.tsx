@@ -47,8 +47,7 @@ export default function Home() {
   });
 
   const { data: backgroundImage } = useQuery<{ imageUrl?: string }>({
-    queryKey: ["/api/admin/background-image"],
-    enabled: isAuthenticated,
+    queryKey: ["/api/background-image"],
   });
 
   if (isLoading || !isAuthenticated) {

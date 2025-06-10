@@ -726,6 +726,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public endpoint for trophy wall background
+  app.get("/api/background-image", async (req: any, res) => {
+    try {
+      // Add cache-busting headers
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      
+      const imageSetting = await storage.getAppSetting("background_image");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching background image:", error);
+      res.status(500).json({ message: "Misslyckades att hämta bakgrundsbild" });
+    }
+  });
+
   // Hunt likes routes
   app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
     try {

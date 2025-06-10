@@ -36,12 +36,14 @@ export default function BackgroundImageUpload() {
     onSuccess: () => {
       // Invalidate all related queries immediately
       queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/background-image"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
       queryClient.invalidateQueries({ queryKey: ["/api/trophy-summary"] });
       queryClient.invalidateQueries({ queryKey: ["/api/hunts"] });
       
       // Clear any cached images from browser
       queryClient.removeQueries({ queryKey: ["/api/admin/background-image"] });
+      queryClient.removeQueries({ queryKey: ["/api/background-image"] });
       
       toast({
         title: "Framgång",
