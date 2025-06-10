@@ -905,6 +905,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public trophy cards route for displaying on trophy wall
+  app.get("/api/trophy-cards", async (req, res) => {
+    try {
+      const cards = await storage.getAllTrophyCards();
+      res.json(cards);
+    } catch (error) {
+      console.error("Error fetching trophy cards:", error);
+      res.status(500).json({ message: "Misslyckades att hämta trofékort" });
+    }
+  });
+
   // Public trophy card route for displaying on trophy wall
   app.get("/api/trophy-cards/:species", async (req, res) => {
     try {
