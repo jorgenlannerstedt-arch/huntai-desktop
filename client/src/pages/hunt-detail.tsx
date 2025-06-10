@@ -280,28 +280,30 @@ export default function HuntDetail() {
                 </div>
 {!isEditing ? (
                   <>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <p className="text-sm text-gray-500 font-medium">Datum</p>
-                        <p className="text-charcoal">
-                          {(() => {
-                            const date = new Date(hunt.huntDate);
-                            const months = [
-                              'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                              'juli', 'augusti', 'september', 'oktober', 'november', 'december'
-                            ];
-                            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-                          })()}
-                        </p>
-                      </div>
+                    {/* Rad 1: Art, Ålder, Vikt */}
+                    <div className="grid grid-cols-3 gap-4 mb-4">
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Art</p>
                         <p className="text-charcoal">{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</p>
                       </div>
-                      <div className="sm:col-span-2">
-                        <p className="text-sm text-gray-500 font-medium">Plats</p>
-                        <p className="text-charcoal">{hunt.location}</p>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Ålder</p>
+                        <p className="text-charcoal">{hunt.animalAge ? `${hunt.animalAge} år` : 'Ej registrerat'}</p>
                       </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Vikt</p>
+                        <p className="text-charcoal">{hunt.animalWeight ? `${hunt.animalWeight} kg` : 'Ej registrerat'}</p>
+                      </div>
+                    </div>
+
+                    {/* Rad 2: Plats */}
+                    <div className="mb-4">
+                      <p className="text-sm text-gray-500 font-medium">Plats</p>
+                      <p className="text-charcoal">{hunt.location}</p>
+                    </div>
+
+                    {/* Rad 3: Avstånd, Vapen, Ammunition */}
+                    <div className="grid grid-cols-3 gap-4 mb-4">
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Avstånd</p>
                         <p className="text-charcoal">
@@ -309,32 +311,42 @@ export default function HuntDetail() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500 font-medium">Antal skott</p>
-                        <p className="text-charcoal">{hunt.shotsFired || 1}</p>
-                      </div>
-
-                      <div>
                         <p className="text-sm text-gray-500 font-medium">Vapen</p>
                         <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
                       </div>
-                      {hunt.ammunitionType && (
-                        <div>
-                          <p className="text-sm text-gray-500 font-medium">Ammunition</p>
-                          <p className="text-charcoal">{hunt.ammunitionType.charAt(0).toUpperCase() + hunt.ammunitionType.slice(1)}</p>
-                        </div>
-                      )}
-                      {hunt.animalAge && (
-                        <div>
-                          <p className="text-sm text-gray-500 font-medium">Djurets ålder</p>
-                          <p className="text-charcoal">{hunt.animalAge} år</p>
-                        </div>
-                      )}
-                      {hunt.animalWeight && (
-                        <div>
-                          <p className="text-sm text-gray-500 font-medium">Djurets vikt</p>
-                          <p className="text-charcoal">{hunt.animalWeight} kg</p>
-                        </div>
-                      )}
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Ammunition</p>
+                        <p className="text-charcoal">
+                          {hunt.ammunitionType ? hunt.ammunitionType.charAt(0).toUpperCase() + hunt.ammunitionType.slice(1) : 'Ej registrerat'}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Rad 4: Antal skott, Träff i vital del */}
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Antal skott</p>
+                        <p className="text-charcoal">{hunt.shotsFired || 1}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Träff i vital del</p>
+                        <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
+                      </div>
+                    </div>
+
+                    {/* Datum separat */}
+                    <div>
+                      <p className="text-sm text-gray-500 font-medium">Datum</p>
+                      <p className="text-charcoal">
+                        {(() => {
+                          const date = new Date(hunt.huntDate);
+                          const months = [
+                            'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                            'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                          ];
+                          return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                        })()}
+                      </p>
                     </div>
 
                     {/* Dog Information */}
