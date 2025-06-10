@@ -596,7 +596,7 @@ export default function HuntForm() {
                       <RadioGroup
                         value={field.value || ""}
                         onValueChange={field.onChange}
-                        className="flex flex-col space-y-2"
+                        className="flex flex-row space-x-4"
                       >
                         {AMMUNITION_TYPES.map((type) => (
                           <div key={type} className="flex items-center space-x-2">
