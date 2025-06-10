@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import AppLogoUpload from "@/components/app-logo-upload";
+import BackgroundImageUpload from "@/components/background-image-upload";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Admin() {
@@ -60,29 +61,36 @@ export default function Admin() {
           <p className="text-gray-600">Hantera appinställningar och konfiguration</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Applogotyp</h2>
-            <AppLogoUpload />
-          </div>
-          
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
-            <div className="bg-white p-6 rounded-xl shadow-lg">
-              <p className="text-sm text-gray-600 mb-4">
-                Här kan du hantera globala inställningar för Huntbook-appen.
-              </p>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Version:</span>
-                  <span className="font-medium">1.0.0</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Miljö:</span>
-                  <span className="font-medium">Utveckling</span>
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Applogotyp</h2>
+              <AppLogoUpload />
+            </div>
+            
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
+              <div className="bg-white p-6 rounded-xl shadow-lg">
+                <p className="text-sm text-gray-600 mb-4">
+                  Här kan du hantera globala inställningar för Huntbook-appen.
+                </p>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Version:</span>
+                    <span className="font-medium">1.0.0</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Miljö:</span>
+                    <span className="font-medium">Utveckling</span>
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Bakgrundsbilder</h2>
+            <BackgroundImageUpload />
           </div>
         </div>
         </main>

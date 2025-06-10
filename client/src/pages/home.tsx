@@ -46,6 +46,11 @@ export default function Home() {
     enabled: isAuthenticated,
   });
 
+  const { data: backgroundImage } = useQuery({
+    queryKey: ["/api/admin/background-image"],
+    enabled: isAuthenticated,
+  });
+
   if (isLoading || !isAuthenticated) {
     return null;
   }
@@ -59,7 +64,7 @@ export default function Home() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${huntingBackground})`,
+        backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
