@@ -6,6 +6,7 @@ import AppLogoUpload from "@/components/app-logo-upload";
 import BackgroundImageUpload from "@/components/background-image-upload";
 import LandingBackgroundUpload from "@/components/landing-background-upload";
 import SimpleTrophyUpload from "@/components/simple-trophy-upload";
+import DebugTrophyTest from "@/components/debug-trophy-test";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Admin() {
@@ -104,7 +105,10 @@ export default function Admin() {
 
           <div>
             <h2 className="text-xl font-semibold text-charcoal mb-4">Anpassade Trofékort</h2>
-            <SimpleTrophyUpload />
+            <div className="space-y-4">
+              <DebugTrophyTest />
+              <SimpleTrophyUpload />
+            </div>
           </div>
         </div>
         </main>
