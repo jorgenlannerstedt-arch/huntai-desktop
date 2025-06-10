@@ -26,9 +26,9 @@
 }
 
 .trophy-grid > * > * > div:first-child {
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 1;
+  width: 120px !important;
+  height: 120px !important;
+  margin: 0 auto;
 }
 
 .trophy-grid > * > * > div:last-child {
