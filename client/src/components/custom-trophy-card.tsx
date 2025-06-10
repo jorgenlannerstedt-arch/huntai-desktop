@@ -30,8 +30,16 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
     return null;
   }
 
+  const handleClick = () => {
+    window.location.href = `/hunts/species/${species}`;
+  };
+
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ width: "179px", height: "179px" }}>
+    <div 
+      className={`relative overflow-hidden cursor-pointer hover:scale-105 transition-transform ${className}`} 
+      style={{ width: "179px", height: "179px" }}
+      onClick={handleClick}
+    >
       {/* PNG image with transparent background */}
       <img
         src={trophyCard.imageUrl}
@@ -45,8 +53,8 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
         <h3 className="font-bold text-lg capitalize leading-tight text-black" style={{ marginBottom: '2px' }}>
           {species}
         </h3>
-        <div className="bg-white/80 px-2 py-1 rounded-lg">
-          <p className="text-sm font-medium text-black">
+        <div className="bg-gray-800/90 px-3 py-1 rounded-lg" style={{ marginTop: '-5px' }}>
+          <p className="text-sm font-medium text-white">
             {count} {count === 1 ? 'trofe' : 'troféer'}
           </p>
         </div>
