@@ -34,8 +34,15 @@ export default function LandingBackgroundUpload() {
       return response.json();
     },
     onSuccess: () => {
+      // Invalidate all related queries immediately
       queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
       queryClient.invalidateQueries({ queryKey: ["/api/landing-background"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      
+      // Clear any cached images from browser
+      queryClient.removeQueries({ queryKey: ["/api/admin/landing-background"] });
+      queryClient.removeQueries({ queryKey: ["/api/landing-background"] });
+      
       toast({
         title: "Framgång",
         description: "Loginbild uppladdad!",
@@ -43,8 +50,10 @@ export default function LandingBackgroundUpload() {
       setSelectedFile(null);
       setPreviewUrl(null);
       
-      // Force page reload to clear cached images
-      setTimeout(() => window.location.reload(), 1000);
+      // Force a hard refresh to clear browser image cache
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
     },
     onError: (error: Error) => {
       toast({
@@ -97,7 +106,7 @@ export default function LandingBackgroundUpload() {
             <Label className="text-sm font-medium">Nuvarande loginbild:</Label>
             <div className="mt-2 relative">
               <img
-                src={currentImage.imageUrl}
+                src={`${currentImage.imageUrl}?t=${Date.now()}`}
                 alt="Nuvarande loginbild"
                 className="w-full h-32 object-cover rounded-lg border"
               />

@@ -34,7 +34,15 @@ export default function BackgroundImageUpload() {
       return response.json();
     },
     onSuccess: () => {
+      // Invalidate all related queries immediately
       queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/trophy-summary"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/hunts"] });
+      
+      // Clear any cached images from browser
+      queryClient.removeQueries({ queryKey: ["/api/admin/background-image"] });
+      
       toast({
         title: "Framgång",
         description: "Bakgrundsbild uppladdad!",
@@ -42,11 +50,10 @@ export default function BackgroundImageUpload() {
       setSelectedFile(null);
       setPreviewUrl(null);
       
-      // Force cache invalidation and reload to clear old images
-      import('@/lib/queryClient').then(({ queryClient }) => {
-        queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
-      });
-      setTimeout(() => window.location.reload(), 1000);
+      // Force a hard refresh to clear browser image cache
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
     },
     onError: (error: Error) => {
       toast({
@@ -99,7 +106,7 @@ export default function BackgroundImageUpload() {
             <Label className="text-sm font-medium">Nuvarande bakgrundsbild:</Label>
             <div className="mt-2 relative">
               <img
-                src={currentImage.imageUrl}
+                src={`${currentImage.imageUrl}?t=${Date.now()}`}
                 alt="Nuvarande bakgrundsbild"
                 className="w-full h-32 object-cover rounded-lg border"
               />

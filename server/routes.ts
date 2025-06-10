@@ -663,6 +663,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/admin/background-image", isAuthenticated, async (req: any, res) => {
     try {
+      // Add cache-busting headers
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      
       const imageSetting = await storage.getAppSetting("background_image");
       res.json({ imageUrl: imageSetting?.value || null });
     } catch (error) {
@@ -692,6 +697,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/admin/landing-background", isAuthenticated, async (req: any, res) => {
     try {
+      // Add cache-busting headers
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      
       const imageSetting = await storage.getAppSetting("landing_background");
       res.json({ imageUrl: imageSetting?.value || null });
     } catch (error) {
@@ -703,6 +713,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Public endpoint for landing page background
   app.get("/api/landing-background", async (req: any, res) => {
     try {
+      // Add cache-busting headers
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      
       const imageSetting = await storage.getAppSetting("landing_background");
       res.json({ imageUrl: imageSetting?.value || null });
     } catch (error) {

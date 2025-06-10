@@ -64,7 +64,7 @@ export default function Home() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
+        backgroundImage: `url(${backgroundImage?.imageUrl ? `${backgroundImage.imageUrl}?t=${Date.now()}` : huntingBackground})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
