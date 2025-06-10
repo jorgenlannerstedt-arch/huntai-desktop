@@ -177,7 +177,7 @@ export default function Home() {
                     <div 
                       className="absolute w-px bg-gray-400 hidden sm:block lg:hidden"
                       style={{
-                        left: `calc(${((index % 2) + 1) * 50}% - 5px)`,
+                        left: `calc(${((index % 2) + 1) * 50}% - 12.5px)`,
                         top: `calc(${Math.floor(index / 2) * 100}% + 25%)`,
                         height: '50%'
                       }}
@@ -219,7 +219,7 @@ export default function Home() {
                     <div 
                       className="absolute h-px bg-gray-400 hidden xl:block"
                       style={{
-                        top: `calc(${(currentRow.xl + 1) * 100}% - 5px)`,
+                        top: `calc(${(currentRow.xl + 1) * 100}% - 12.5px)`,
                         left: '25%',
                         width: '50%'
                       }}
@@ -231,7 +231,7 @@ export default function Home() {
                     <div 
                       className="absolute h-px bg-gray-400 hidden lg:block xl:hidden"
                       style={{
-                        top: `calc(${(Math.floor(index / 3) + 1) * 100}% - 5px)`,
+                        top: `calc(${(Math.floor(index / 3) + 1) * 100}% - 12.5px)`,
                         left: '25%',
                         width: '50%'
                       }}
@@ -243,7 +243,7 @@ export default function Home() {
                     <div 
                       className="absolute h-px bg-gray-400 hidden sm:block lg:hidden"
                       style={{
-                        top: `calc(${(Math.floor(index / 2) + 1) * 100}% - 5px)`,
+                        top: `calc(${(Math.floor(index / 2) + 1) * 100}% - 12.5px)`,
                         left: '25%',
                         width: '50%'
                       }}
@@ -255,7 +255,7 @@ export default function Home() {
                     <div 
                       className="absolute h-px bg-gray-400 block sm:hidden"
                       style={{
-                        top: `calc(${(index + 1) * 100}% - 5px)`,
+                        top: `calc(${(index + 1) * 100}% - 12.5px)`,
                         left: '25%',
                         width: '50%'
                       }}
