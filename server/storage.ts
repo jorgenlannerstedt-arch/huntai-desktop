@@ -177,6 +177,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteHunt(id: number): Promise<void> {
+    // Delete related records first to avoid foreign key constraint violations
+    await db.delete(notifications).where(eq(notifications.huntId, id));
+    await db.delete(huntLikes).where(eq(huntLikes.huntId, id));
+    await db.delete(huntComments).where(eq(huntComments.huntId, id));
+    
+    // Now delete the hunt
     await db.delete(hunts).where(eq(hunts.id, id));
   }
 
