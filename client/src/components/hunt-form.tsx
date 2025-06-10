@@ -761,26 +761,7 @@ export default function HuntForm() {
               </div>
             </div>
 
-            {/* Notes */}
-            <FormField
-              control={form.control}
-              name="notes"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Anteckningar (Valfritt)</FormLabel>
-                  <FormControl>
-                    <Textarea 
-                      rows={4} 
-                      placeholder="Ytterligare detaljer om jakten..." 
-                      className="focus:ring-forest resize-none"
-                      {...field}
-                      value={field.value || ""}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+
 
             {/* Hunt Image Upload */}
             <div className="space-y-2">
@@ -830,6 +811,27 @@ export default function HuntForm() {
                 />
               </div>
             </div>
+            
+            {/* Notes */}
+            <FormField
+              control={form.control}
+              name="notes"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-charcoal font-medium">Anteckningar (Valfritt)</FormLabel>
+                  <FormControl>
+                    <Textarea 
+                      rows={4} 
+                      placeholder="Ytterligare detaljer om jakten..." 
+                      className="focus:ring-forest resize-none"
+                      {...field}
+                      value={field.value || ""}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             
             {/* Submit Button */}
             <div className="flex justify-end">
