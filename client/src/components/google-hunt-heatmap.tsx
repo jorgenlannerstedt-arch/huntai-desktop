@@ -20,7 +20,7 @@ interface HuntLocation {
   longitude: number;
   shootingDistance: number | null;
   weapon: string | null;
-  hitLocation: string | null;
+  hitLocation: number | null;
   distance?: number;
 }
 

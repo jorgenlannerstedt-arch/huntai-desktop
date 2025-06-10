@@ -543,8 +543,8 @@ export default function HuntDetail() {
                           type="number"
                           min="0"
                           max="10"
-                          value={editData.hitLocation || hunt.hitLocation || ''}
-                          onChange={(e) => setEditData({...editData, hitLocation: e.target.value || null})}
+                          value={editData.hitLocation ?? hunt.hitLocation ?? ''}
+                          onChange={(e) => setEditData({...editData, hitLocation: e.target.value ? parseInt(e.target.value) : null})}
                           className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
                           placeholder="Antal träffar"
                         />
