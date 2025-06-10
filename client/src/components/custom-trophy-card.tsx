@@ -32,21 +32,22 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <Card className={`relative overflow-hidden ${className}`} style={{ width: "179px", height: "179px" }}>
-      {/* Background image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${trophyCard.imageUrl})` }}
-      />
+      {/* Transparent background to show the custom image properly */}
+      <div className="absolute inset-0 bg-transparent">
+        <img
+          src={trophyCard.imageUrl}
+          alt={species}
+          className="w-full h-full object-contain"
+          style={{ imageRendering: 'crisp-edges' }}
+        />
+      </div>
       
-      {/* Overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-      
-      {/* Text content */}
-      <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
-        <h3 className="font-bold text-sm capitalize leading-tight mb-1">
+      {/* Text content with semi-transparent background for readability */}
+      <div className="absolute bottom-0 left-0 right-0 p-2 bg-black/50 rounded-b-lg">
+        <h3 className="font-bold text-sm capitalize leading-tight mb-1 text-white">
           {species}
         </h3>
-        <p className="text-xs font-medium">
+        <p className="text-xs font-medium text-white">
           {count} {count === 1 ? 'trofe' : 'troféer'}
         </p>
       </div>
