@@ -118,7 +118,7 @@ export default function Home() {
             style={{ 
               margin: 0, 
               padding: 0,
-              gap: '20px'
+              gap: '25px'
             }}
           >
             {trophySummary?.map((trophy, index) => (
