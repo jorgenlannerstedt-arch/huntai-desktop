@@ -185,7 +185,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               const newHuntMarker = window.L.marker([offsetLat, offsetLng], {
                 icon: window.L.divIcon({
                   className: 'custom-marker hunt-marker',
-                  html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
+                  html: '<div class="w-4 h-4 rounded-full bg-green-600 border-2 border-white shadow-lg"></div>',
                   iconSize: [16, 16],
                   iconAnchor: [8, 8]
                 }),
@@ -358,7 +358,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             const newShotMarker = window.L.marker([shotLat, shotLng], {
               icon: window.L.divIcon({
                 className: 'custom-marker shot-marker',
-                html: '<div class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-lg"></div>',
+                html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
                 iconSize: [16, 16],
                 iconAnchor: [8, 8]
               }),
