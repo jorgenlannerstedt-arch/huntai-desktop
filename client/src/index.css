@@ -5,30 +5,54 @@
 .trophy-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  margin: 0;
+  padding: 0;
 }
 
 .trophy-grid > * {
-  flex: 1 1 250px;
-  min-width: 250px;
-  max-width: calc(25% - 2px);
+  flex: 1 1 25%;
+  width: 25%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-sizing: border-box;
+}
+
+.trophy-grid > * > * {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  box-sizing: border-box;
+}
+
+.trophy-grid > * > * > div:first-child {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
+.trophy-grid > * > * > div:last-child {
+  width: 100% !important;
 }
 
 @media (max-width: 1279px) {
   .trophy-grid > * {
-    max-width: calc(33.333% - 2px);
+    flex: 1 1 33.333%;
+    width: 33.333%;
   }
 }
 
 @media (max-width: 1023px) {
   .trophy-grid > * {
-    max-width: calc(50% - 2px);
+    flex: 1 1 50%;
+    width: 50%;
   }
 }
 
 @media (max-width: 639px) {
   .trophy-grid > * {
-    max-width: 100%;
+    flex: 1 1 100%;
+    width: 100%;
   }
 }
 
