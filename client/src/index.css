@@ -35,7 +35,11 @@
 }
 
 .trophy-grid > * > * > div:last-child {
-  width: 100% !important;
+  width: 179px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
 }
 
 @media (max-width: 1279px) {
