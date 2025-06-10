@@ -1,0 +1,59 @@
+import { useQuery } from "@tanstack/react-query";
+import TrophyCard from "@/components/trophy-card";
+import CustomTrophyCard from "@/components/custom-trophy-card";
+
+interface TrophyDisplayProps {
+  species: string;
+  count: number;
+  lastHuntDate: string | null;
+  bestDistance: number | null;
+  lastAmmunitionType: string | null;
+  lastAnimalAge: number | null;
+  lastAnimalWeight: number | null;
+}
+
+interface TrophyCardData {
+  id: number;
+  species: string;
+  imageUrl: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export default function TrophyDisplay({
+  species,
+  count,
+  lastHuntDate,
+  bestDistance,
+  lastAmmunitionType,
+  lastAnimalAge,
+  lastAnimalWeight,
+}: TrophyDisplayProps) {
+  // Check if custom trophy card exists for this species
+  const { data: customCard } = useQuery<TrophyCardData>({
+    queryKey: ["/api/trophy-cards", species],
+    retry: false,
+  });
+
+  // If custom card exists, show it; otherwise show default trophy card
+  if (customCard) {
+    return (
+      <CustomTrophyCard
+        species={species}
+        count={count}
+      />
+    );
+  }
+
+  return (
+    <TrophyCard
+      species={species}
+      count={count}
+      lastHuntDate={lastHuntDate}
+      bestDistance={bestDistance}
+      lastAmmunitionType={lastAmmunitionType}
+      lastAnimalAge={lastAnimalAge}
+      lastAnimalWeight={lastAnimalWeight}
+    />
+  );
+}

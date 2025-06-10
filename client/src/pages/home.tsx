@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
-import TrophyCard from "@/components/trophy-card";
+import TrophyDisplay from "@/components/trophy-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import huntingBackground from "@assets/bkd_1749123871675.jpg";
 
@@ -115,7 +115,7 @@ export default function Home() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {trophySummary?.map((trophy) => (
-              <TrophyCard
+              <TrophyDisplay
                 key={trophy.species}
                 species={trophy.species}
                 count={trophy.count}
