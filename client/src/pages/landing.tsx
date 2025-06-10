@@ -20,7 +20,7 @@ export default function Landing() {
     >
       {/* Overlay for better readability */}
       <div className="absolute inset-0 bg-black/20"></div>
-      <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/95">
+      <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80">
         <CardContent className="pt-6 text-center">
           <div className="flex items-center justify-center mb-6">
             <Logo size="extra-large" />
