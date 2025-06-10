@@ -113,7 +113,7 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" style={{ gap: '10px' }}>
             {trophySummary?.map((trophy, index) => (
               <div key={trophy.species} className="relative">
                 <TrophyDisplay
@@ -127,26 +127,26 @@ export default function Home() {
                 />
                 {/* Vertical divider on right except for last column */}
                 {(index + 1) % 4 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute top-1/4 right-0 w-0.5 h-1/2 bg-gray-500 hidden xl:block" style={{ transform: 'translateX(50%)' }} />
+                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden xl:block" style={{ right: '-5px', left: 'auto' }} />
                 )}
                 {(index + 1) % 3 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute top-1/4 right-0 w-0.5 h-1/2 bg-gray-500 hidden lg:block xl:hidden" style={{ transform: 'translateX(50%)' }} />
+                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden lg:block xl:hidden" style={{ right: '-5px', left: 'auto' }} />
                 )}
                 {(index + 1) % 2 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute top-1/4 right-0 w-0.5 h-1/2 bg-gray-500 hidden sm:block lg:hidden" style={{ transform: 'translateX(50%)' }} />
+                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden sm:block lg:hidden" style={{ right: '-5px', left: 'auto' }} />
                 )}
                 {/* Horizontal divider at bottom except for last row */}
                 {index < (trophySummary?.length || 0) - 4 && (
-                  <div className="absolute bottom-0 left-1/4 w-1/2 h-0.5 bg-gray-500 hidden xl:block" style={{ transform: 'translateY(50%)' }} />
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden xl:block" style={{ bottom: '-5px', top: 'auto' }} />
                 )}
                 {index < (trophySummary?.length || 0) - 3 && (
-                  <div className="absolute bottom-0 left-1/4 w-1/2 h-0.5 bg-gray-500 hidden lg:block xl:hidden" style={{ transform: 'translateY(50%)' }} />
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden lg:block xl:hidden" style={{ bottom: '-5px', top: 'auto' }} />
                 )}
                 {index < (trophySummary?.length || 0) - 2 && (
-                  <div className="absolute bottom-0 left-1/4 w-1/2 h-0.5 bg-gray-500 hidden sm:block lg:hidden" style={{ transform: 'translateY(50%)' }} />
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden sm:block lg:hidden" style={{ bottom: '-5px', top: 'auto' }} />
                 )}
                 {index < (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute bottom-0 left-1/4 w-1/2 h-0.5 bg-gray-500 block sm:hidden" style={{ transform: 'translateY(50%)' }} />
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 block sm:hidden" style={{ bottom: '-5px', top: 'auto' }} />
                 )}
               </div>
             ))}
