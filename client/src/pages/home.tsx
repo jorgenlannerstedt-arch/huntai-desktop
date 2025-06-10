@@ -41,12 +41,12 @@ export default function Home() {
     enabled: isAuthenticated,
   });
 
-  const { data: hunts, isLoading: isHuntsLoading } = useQuery({
+  const { data: hunts, isLoading: isHuntsLoading } = useQuery<any[]>({
     queryKey: ["/api/hunts"],
     enabled: isAuthenticated,
   });
 
-  const { data: backgroundImage } = useQuery({
+  const { data: backgroundImage } = useQuery<{ imageUrl?: string }>({
     queryKey: ["/api/admin/background-image"],
     enabled: isAuthenticated,
   });
@@ -55,9 +55,9 @@ export default function Home() {
     return null;
   }
 
-  const totalHunts = hunts?.length || 0;
-  const totalSpecies = trophySummary?.length || 0;
-  const yearsActive = hunts?.length > 0 ? 
+  const totalHunts = Array.isArray(hunts) ? hunts.length : 0;
+  const totalSpecies = Array.isArray(trophySummary) ? trophySummary.length : 0;
+  const yearsActive = Array.isArray(hunts) && hunts.length > 0 ? 
     new Date().getFullYear() - new Date(hunts[hunts.length - 1].huntDate).getFullYear() + 1 : 0;
 
   return (
