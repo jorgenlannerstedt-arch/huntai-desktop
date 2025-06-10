@@ -5,18 +5,21 @@
 .trophy-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 50px;
   margin: 0;
   padding: 0;
 }
 
 .trophy-grid > * {
-  flex: 1 1 25%;
-  width: 25%;
-  margin: 0;
+  flex: 0 0 calc(25% - 37.5px);
+  width: calc(25% - 37.5px);
+  margin: 0 50px 50px 0;
   padding: 0;
   border: none;
   box-sizing: border-box;
+}
+
+.trophy-grid > *:nth-child(4n) {
+  margin-right: 0;
 }
 
 .trophy-grid > * > * {
@@ -45,22 +48,39 @@
 
 @media (max-width: 1279px) {
   .trophy-grid > * {
-    flex: 1 1 33.333%;
-    width: 33.333%;
+    flex: 0 0 calc(33.333% - 33.33px);
+    width: calc(33.333% - 33.33px);
+  }
+  
+  .trophy-grid > *:nth-child(4n) {
+    margin-right: 50px;
+  }
+  
+  .trophy-grid > *:nth-child(3n) {
+    margin-right: 0;
   }
 }
 
 @media (max-width: 1023px) {
   .trophy-grid > * {
-    flex: 1 1 50%;
-    width: 50%;
+    flex: 0 0 calc(50% - 25px);
+    width: calc(50% - 25px);
+  }
+  
+  .trophy-grid > *:nth-child(3n) {
+    margin-right: 50px;
+  }
+  
+  .trophy-grid > *:nth-child(2n) {
+    margin-right: 0;
   }
 }
 
 @media (max-width: 639px) {
   .trophy-grid > * {
-    flex: 1 1 100%;
+    flex: 0 0 100%;
     width: 100%;
+    margin-right: 0;
   }
 }
 
