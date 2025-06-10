@@ -23,12 +23,15 @@
   margin: 0 !important;
   padding: 2px !important;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .trophy-grid > * > * > div:first-child {
-  width: 120px !important;
-  height: 120px !important;
-  margin: 0 auto;
+  width: 179px !important;
+  height: 179px !important;
+  margin: 0;
 }
 
 .trophy-grid > * > * > div:last-child {
