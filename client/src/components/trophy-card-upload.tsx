@@ -48,6 +48,7 @@ export default function TrophyCardUpload() {
       const uploadResponse = await fetch("/api/admin/upload", {
         method: "POST",
         body: formData,
+        credentials: "include",
       });
 
       if (!uploadResponse.ok) {
@@ -57,16 +58,26 @@ export default function TrophyCardUpload() {
       const { imageUrl } = await uploadResponse.json();
       console.log("About to create trophy card with:", { species: selectedSpecies, imageUrlLength: imageUrl.length });
 
-      const result = await apiRequest(
-        "/api/admin/trophy-cards",
-        "POST",
-        {
+      // Try direct fetch instead of apiRequest
+      const trophyResponse = await fetch("/api/admin/trophy-cards", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           species: selectedSpecies,
           imageUrl,
-        }
-      );
+        }),
+        credentials: "include",
+      });
+
+      if (!trophyResponse.ok) {
+        const errorText = await trophyResponse.text();
+        throw new Error(`Failed to create trophy card: ${errorText}`);
+      }
       
-      console.log("Trophy card created successfully");
+      const result = await trophyResponse.json();
+      console.log("Trophy card created successfully:", result);
       return result;
     },
     onSuccess: () => {
