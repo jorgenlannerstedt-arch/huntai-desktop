@@ -58,7 +58,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
           <span className="text-xs font-bold text-white absolute" style={{ 
             top: '50%', 
             left: '50%', 
-            transform: 'translate(-50%, -50%)',
+            transform: 'translate(-50%, -49%)',
             lineHeight: '1'
           }}>
             {count}
