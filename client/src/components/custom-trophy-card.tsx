@@ -36,11 +36,11 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <div 
-      className={`cursor-pointer hover:scale-105 transition-transform flex flex-col items-center ${className}`} 
+      className={`cursor-pointer hover:scale-105 transition-transform flex flex-col ${className}`} 
       onClick={handleClick}
     >
       {/* PNG image with transparent background */}
-      <div className="relative overflow-hidden mx-auto" style={{ width: "179px", height: "179px" }}>
+      <div className="relative overflow-hidden" style={{ width: "179px", height: "179px" }}>
         <img
           src={trophyCard.imageUrl}
           alt={species}
