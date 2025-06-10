@@ -54,9 +54,9 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
           {species}
         </h3>
         <div className="bg-gray-800/50 w-6 h-6 rounded-full flex items-center justify-center" style={{ marginTop: '-5px' }}>
-          <p className="text-xs font-bold text-white">
+          <span className="text-xs font-bold text-white leading-none">
             {count}
-          </p>
+          </span>
         </div>
       </div>
     </div>
