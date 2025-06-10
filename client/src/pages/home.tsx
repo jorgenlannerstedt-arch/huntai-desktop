@@ -113,19 +113,21 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="trophy-grid">
+          <div 
+            className="grid gap-[5px] grid-cols-4 lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1"
+            style={{ margin: 0, padding: 0 }}
+          >
             {trophySummary?.map((trophy, index) => (
-              <div key={trophy.species} className="trophy-grid-item">
-                <TrophyDisplay
-                  species={trophy.species}
-                  count={trophy.count}
-                  lastHuntDate={trophy.lastHuntDate}
-                  bestDistance={trophy.bestDistance}
-                  lastAmmunitionType={trophy.lastAmmunitionType}
-                  lastAnimalAge={trophy.lastAnimalAge}
-                  lastAnimalWeight={trophy.lastAnimalWeight}
-                />
-              </div>
+              <TrophyDisplay
+                key={trophy.species}
+                species={trophy.species}
+                count={trophy.count}
+                lastHuntDate={trophy.lastHuntDate}
+                bestDistance={trophy.bestDistance}
+                lastAmmunitionType={trophy.lastAmmunitionType}
+                lastAnimalAge={trophy.lastAnimalAge}
+                lastAnimalWeight={trophy.lastAnimalWeight}
+              />
             ))}
             {(!trophySummary || trophySummary.length === 0) && (
               <div className="col-span-full text-center py-12">
