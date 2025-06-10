@@ -62,18 +62,19 @@ export default function HuntHeatmap({ centerLat, centerLng, radius = 50, classNa
   const mapCenter: [number, number] = centerLat && centerLng ? [centerLat, centerLng] : [62.0, 15.0];
   const mapZoom = centerLat && centerLng ? 10 : 5;
 
-  // Group hunts by species for color coding
+  // Group hunts by species for color coding (green theme for wildlife locations)
   const speciesColors: Record<string, string> = {
-    'Älg': '#8B4513',
-    'Vildsvin': '#2F4F4F', 
-    'Rådjur': '#CD853F',
-    'Kronhjort': '#8B0000',
-    'Dovhjort': '#DAA520',
-    'Björn': '#000000',
-    'Varg': '#696969',
-    'Lodjur': '#F4A460',
-    'Järv': '#708090',
-    'default': '#4A90E2'
+    'älg': '#16a34a',
+    'vildsvin': '#15803d', 
+    'rådjur': '#166534',
+    'kronhjort': '#14532d',
+    'dovhjort': '#365314',
+    'björn': '#1a2e05',
+    'varg': '#052e16',
+    'lodjur': '#064e3b',
+    'järv': '#134e4a',
+    'bäver': '#22c55e',
+    'default': '#16a34a'
   };
 
   const getMarkerColor = (species: string): string => {
