@@ -536,7 +536,17 @@ export default function HuntDetail() {
                         />
                       </div>
 
-
+                      {/* Träff i vital del */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Träff i vital del</label>
+                        <input
+                          type="text"
+                          value={editData.hitLocation || hunt.hitLocation || ''}
+                          onChange={(e) => setEditData({...editData, hitLocation: e.target.value || null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          placeholder="T.ex. hjärta, lungor"
+                        />
+                      </div>
 
                       {/* Vapen */}
                       <div>
