@@ -481,7 +481,9 @@ export default function HuntDetail() {
                           className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
                         >
                           {SPECIES_OPTIONS.map(option => (
-                            <option key={option} value={option}>{option}</option>
+                            <option key={option} value={option}>
+                              {option.charAt(0).toUpperCase() + option.slice(1)}
+                            </option>
                           ))}
                         </select>
                       </div>
