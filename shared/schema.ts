@@ -272,6 +272,9 @@ export const insertTrophyCardSchema = createInsertSchema(trophyCards).omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  species: z.string().min(1).max(100),
+  imageUrl: z.string().min(1), // Accept any non-empty string (including base64 data URLs)
 });
 
 // Types

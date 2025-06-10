@@ -831,11 +831,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Artnamn och bild-URL krävs" });
       }
 
-      const card = await storage.updateTrophyCard(species, imageUrl);
+      // Validate species is a string and imageUrl is valid
+      if (typeof species !== 'string' || typeof imageUrl !== 'string') {
+        return res.status(400).json({ message: "Ogiltiga datatyper" });
+      }
+
+      // Validate species length
+      if (species.length < 1 || species.length > 100) {
+        return res.status(400).json({ message: "Artnamn måste vara mellan 1-100 tecken" });
+      }
+
+      // Clean species name
+      const cleanSpecies = species.toLowerCase().trim();
+      
+      console.log("Creating trophy card for species:", cleanSpecies, "with imageUrl length:", imageUrl.length);
+      
+      const card = await storage.updateTrophyCard(cleanSpecies, imageUrl);
       res.json(card);
     } catch (error) {
       console.error("Error creating/updating trophy card:", error);
-      res.status(500).json({ message: "Misslyckades att spara trofékort" });
+      console.error("Error details:", error.message);
+      res.status(500).json({ message: `Misslyckades att spara trofékort: ${error.message}` });
     }
   });
 
