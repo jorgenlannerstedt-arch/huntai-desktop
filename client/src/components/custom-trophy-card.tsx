@@ -40,12 +40,12 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
         style={{ imageRendering: 'crisp-edges' }}
       />
       
-      {/* Text content with semi-transparent background for readability */}
-      <div className="absolute bottom-0 left-0 right-0 p-2 bg-black/50 rounded-b-lg">
-        <h3 className="font-bold text-sm capitalize leading-tight mb-1 text-white">
+      {/* Text content centered in the illustration */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <h3 className="font-bold text-lg capitalize leading-tight mb-1 text-black">
           {species}
         </h3>
-        <p className="text-xs font-medium text-white">
+        <p className="text-sm font-medium text-black">
           {count} {count === 1 ? 'trofe' : 'troféer'}
         </p>
       </div>
