@@ -524,11 +524,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setMap(mapInstance);
 
-        // Create hunt location marker (red) - both markers always visible
+        // Create hunt location marker (green) - both markers always visible
         const huntMarkerInstance = window.L.marker([defaultPos.lat + 0.001, defaultPos.lng + 0.001], {
           icon: window.L.divIcon({
             className: 'custom-marker hunt-marker',
-            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
+            html: '<div style="background-color: #16a34a; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
             iconSize: [20, 20],
             iconAnchor: [10, 10]
           }),
@@ -540,11 +540,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         setHuntLocationMarker(huntMarkerInstance);
         setPosition({ lat: defaultPos.lat + 0.001, lng: defaultPos.lng + 0.001 });
 
-        // Create shot location marker (blue) - both markers always visible
+        // Create shot location marker (red) - both markers always visible
         const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
           icon: window.L.divIcon({
             className: 'custom-marker shot-marker',
-            html: '<div style="background-color: #2563eb; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
+            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
             iconSize: [20, 20],
             iconAnchor: [10, 10]
           }),
