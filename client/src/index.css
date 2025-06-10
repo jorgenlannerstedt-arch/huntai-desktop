@@ -2,6 +2,87 @@
 @tailwind components;
 @tailwind utilities;
 
+.trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .trophy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .trophy-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .trophy-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.trophy-grid-item {
+  position: relative;
+}
+
+.trophy-grid-item:not(:nth-child(4n))::after {
+  content: '';
+  position: absolute;
+  top: 25%;
+  right: -6px;
+  width: 1px;
+  height: 50%;
+  background-color: #9ca3af;
+}
+
+.trophy-grid-item:nth-child(-n+4)::before {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 25%;
+  width: 50%;
+  height: 1px;
+  background-color: #9ca3af;
+}
+
+@media (max-width: 1279px) {
+  .trophy-grid-item:not(:nth-child(3n))::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    right: -6px;
+    width: 1px;
+    height: 50%;
+    background-color: #9ca3af;
+  }
+  
+  .trophy-grid-item:nth-child(4n)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .trophy-grid-item:not(:nth-child(2n))::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    right: -6px;
+    width: 1px;
+    height: 50%;
+    background-color: #9ca3af;
+  }
+  
+  .trophy-grid-item:nth-child(3n)::after,
+  .trophy-grid-item:nth-child(4n)::after {
+    display: none;
+  }
+}
+
 :root {
   --background: 60 9% 98%; /* #F5F5DC sage */
   --foreground: 120 25% 15%; /* #2C3E2D charcoal */

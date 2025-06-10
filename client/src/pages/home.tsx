@@ -113,9 +113,9 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
+          <div className="trophy-grid">
             {trophySummary?.map((trophy, index) => (
-              <div key={trophy.species} className="relative">
+              <div key={trophy.species} className="trophy-grid-item">
                 <TrophyDisplay
                   species={trophy.species}
                   count={trophy.count}
@@ -125,29 +125,6 @@ export default function Home() {
                   lastAnimalAge={trophy.lastAnimalAge}
                   lastAnimalWeight={trophy.lastAnimalWeight}
                 />
-                {/* Vertical divider on right except for last column */}
-                {(index + 1) % 4 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden xl:block" style={{ right: '-5px', transform: 'translateX(0)' }} />
-                )}
-                {(index + 1) % 3 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden lg:block xl:hidden" style={{ right: '-5px', transform: 'translateX(0)' }} />
-                )}
-                {(index + 1) % 2 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden sm:block lg:hidden" style={{ right: '-5px', transform: 'translateX(0)' }} />
-                )}
-                {/* Horizontal divider at bottom except for last row */}
-                {index < (trophySummary?.length || 0) - 4 && (
-                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden xl:block" style={{ bottom: '-5px', transform: 'translateY(0)' }} />
-                )}
-                {index < (trophySummary?.length || 0) - 3 && (
-                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden lg:block xl:hidden" style={{ bottom: '-5px', transform: 'translateY(0)' }} />
-                )}
-                {index < (trophySummary?.length || 0) - 2 && (
-                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden sm:block lg:hidden" style={{ bottom: '-5px', transform: 'translateY(0)' }} />
-                )}
-                {index < (trophySummary?.length || 0) - 1 && (
-                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 block sm:hidden" style={{ bottom: '-5px', transform: 'translateY(0)' }} />
-                )}
               </div>
             ))}
             {(!trophySummary || trophySummary.length === 0) && (
