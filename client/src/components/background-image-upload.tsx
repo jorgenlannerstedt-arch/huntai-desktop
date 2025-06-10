@@ -41,6 +41,12 @@ export default function BackgroundImageUpload() {
       });
       setSelectedFile(null);
       setPreviewUrl(null);
+      
+      // Force cache invalidation and reload to clear old images
+      import('@/lib/queryClient').then(({ queryClient }) => {
+        queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      });
+      setTimeout(() => window.location.reload(), 1000);
     },
     onError: (error: Error) => {
       toast({

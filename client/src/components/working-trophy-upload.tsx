@@ -92,6 +92,17 @@ export default function WorkingTrophyUpload() {
         fileInput.value = '';
       }
 
+      // Force cache invalidation for trophy cards
+      import('@/lib/queryClient').then(({ queryClient }) => {
+        queryClient.invalidateQueries({ queryKey: ["/api/trophy-cards"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/admin/trophy-cards"] });
+      });
+
+      // Force page reload to clear all cached images
+      setTimeout(() => {
+        window.location.reload();
+      }, 1000);
+
     } catch (error) {
       console.error("Upload process error:", error);
       toast({

@@ -42,6 +42,9 @@ export default function LandingBackgroundUpload() {
       });
       setSelectedFile(null);
       setPreviewUrl(null);
+      
+      // Force page reload to clear cached images
+      setTimeout(() => window.location.reload(), 1000);
     },
     onError: (error: Error) => {
       toast({
