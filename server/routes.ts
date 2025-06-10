@@ -683,6 +683,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public endpoint for landing page background
+  app.get("/api/landing-background", async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("landing_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching landing background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta loginbild" });
+    }
+  });
+
   // Hunt likes routes
   app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
     try {

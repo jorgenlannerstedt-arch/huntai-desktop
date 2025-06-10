@@ -35,6 +35,7 @@ export default function LandingBackgroundUpload() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/landing-background"] });
       toast({
         title: "Framgång",
         description: "Loginbild uppladdad!",

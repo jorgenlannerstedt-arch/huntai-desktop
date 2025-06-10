@@ -6,7 +6,7 @@ import huntingBackground from "@/assets/hunting-background.jpg";
 
 export default function Landing() {
   const { data: landingBackground } = useQuery({
-    queryKey: ["/api/admin/landing-background"],
+    queryKey: ["/api/landing-background"],
   });
   return (
     <div 
