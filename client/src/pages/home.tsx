@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
@@ -113,15 +113,9 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div 
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" 
-            style={{ 
-              gap: '25px',
-              position: 'relative'
-            }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" style={{ gap: '10px' }}>
             {trophySummary?.map((trophy, index) => (
-              <div key={trophy.species} className="relative bg-white">
+              <div key={trophy.species} className="relative">
                 <TrophyDisplay
                   species={trophy.species}
                   count={trophy.count}
@@ -131,139 +125,31 @@ export default function Home() {
                   lastAnimalAge={trophy.lastAnimalAge}
                   lastAnimalWeight={trophy.lastAnimalWeight}
                 />
+                {/* Vertical divider on right except for last column */}
+                {(index + 1) % 4 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden xl:block" style={{ right: '-5px', left: 'auto' }} />
+                )}
+                {(index + 1) % 3 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden lg:block xl:hidden" style={{ right: '-5px', left: 'auto' }} />
+                )}
+                {(index + 1) % 2 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute top-1/4 w-px h-1/2 bg-gray-400 hidden sm:block lg:hidden" style={{ right: '-5px', left: 'auto' }} />
+                )}
+                {/* Horizontal divider at bottom except for last row */}
+                {index < (trophySummary?.length || 0) - 4 && (
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden xl:block" style={{ bottom: '-5px', top: 'auto' }} />
+                )}
+                {index < (trophySummary?.length || 0) - 3 && (
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden lg:block xl:hidden" style={{ bottom: '-5px', top: 'auto' }} />
+                )}
+                {index < (trophySummary?.length || 0) - 2 && (
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 hidden sm:block lg:hidden" style={{ bottom: '-5px', top: 'auto' }} />
+                )}
+                {index < (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute left-1/4 w-1/2 h-px bg-gray-400 block sm:hidden" style={{ bottom: '-5px', top: 'auto' }} />
+                )}
               </div>
             ))}
-            
-            {/* Vertical dividers */}
-            {trophySummary?.map((_, index) => {
-              const isLastInRow = {
-                xl: (index + 1) % 4 === 0,
-                lg: (index + 1) % 3 === 0,
-                sm: (index + 1) % 2 === 0
-              };
-              const isLastItem = index === (trophySummary?.length || 0) - 1;
-              
-              if (isLastItem) return null;
-              
-              return (
-                <React.Fragment key={`divider-${index}`}>
-                  {/* XL screens - 4 columns */}
-                  {!isLastInRow.xl && (
-                    <div 
-                      className="absolute w-px bg-gray-400 hidden xl:block"
-                      style={{
-                        left: `calc(${((index % 4) + 1) * 25}% - 12.5px)`,
-                        top: `calc(${Math.floor(index / 4) * 100}% + 25%)`,
-                        height: '50%',
-                        transform: 'translateY(0)'
-                      }}
-                    />
-                  )}
-                  
-                  {/* LG screens - 3 columns */}
-                  {!isLastInRow.lg && (
-                    <div 
-                      className="absolute w-px bg-gray-400 hidden lg:block xl:hidden"
-                      style={{
-                        left: `calc(${((index % 3) + 1) * 33.333}% - 12.5px)`,
-                        top: `calc(${Math.floor(index / 3) * 100}% + 25%)`,
-                        height: '50%'
-                      }}
-                    />
-                  )}
-                  
-                  {/* SM screens - 2 columns */}
-                  {!isLastInRow.sm && (
-                    <div 
-                      className="absolute w-px bg-gray-400 hidden sm:block lg:hidden"
-                      style={{
-                        left: `calc(${((index % 2) + 1) * 50}% - 12.5px)`,
-                        top: `calc(${Math.floor(index / 2) * 100}% + 25%)`,
-                        height: '50%'
-                      }}
-                    />
-                  )}
-                </React.Fragment>
-              );
-            })}
-            
-            {/* Horizontal dividers */}
-            {trophySummary?.map((_, index) => {
-              const rowsNeeded = {
-                xl: Math.ceil((trophySummary?.length || 0) / 4),
-                lg: Math.ceil((trophySummary?.length || 0) / 3),
-                sm: Math.ceil((trophySummary?.length || 0) / 2),
-                xs: (trophySummary?.length || 0)
-              };
-              
-              const currentRow = {
-                xl: Math.floor(index / 4),
-                lg: Math.floor(index / 3),
-                sm: Math.floor(index / 2),
-                xs: index
-              };
-              
-              const isLastRow = {
-                xl: currentRow.xl >= rowsNeeded.xl - 1,
-                lg: currentRow.lg >= rowsNeeded.lg - 1,
-                sm: currentRow.sm >= rowsNeeded.sm - 1,
-                xs: currentRow.xs >= rowsNeeded.xs - 1
-              };
-              
-              if (index % 4 !== 0) return null; // Only show on first item of each row
-              
-              return (
-                <React.Fragment key={`hdivider-${index}`}>
-                  {/* XL screens */}
-                  {!isLastRow.xl && (
-                    <div 
-                      className="absolute h-px bg-gray-400 hidden xl:block"
-                      style={{
-                        top: `calc(${(currentRow.xl + 1) * 100}% - 12.5px)`,
-                        left: '25%',
-                        width: '50%'
-                      }}
-                    />
-                  )}
-                  
-                  {/* LG screens */}
-                  {!isLastRow.lg && index % 3 === 0 && (
-                    <div 
-                      className="absolute h-px bg-gray-400 hidden lg:block xl:hidden"
-                      style={{
-                        top: `calc(${(Math.floor(index / 3) + 1) * 100}% - 12.5px)`,
-                        left: '25%',
-                        width: '50%'
-                      }}
-                    />
-                  )}
-                  
-                  {/* SM screens */}
-                  {!isLastRow.sm && index % 2 === 0 && (
-                    <div 
-                      className="absolute h-px bg-gray-400 hidden sm:block lg:hidden"
-                      style={{
-                        top: `calc(${(Math.floor(index / 2) + 1) * 100}% - 12.5px)`,
-                        left: '25%',
-                        width: '50%'
-                      }}
-                    />
-                  )}
-                  
-                  {/* XS screens */}
-                  {!isLastRow.xs && (
-                    <div 
-                      className="absolute h-px bg-gray-400 block sm:hidden"
-                      style={{
-                        top: `calc(${(index + 1) * 100}% - 12.5px)`,
-                        left: '25%',
-                        width: '50%'
-                      }}
-                    />
-                  )}
-                </React.Fragment>
-              );
-            })}
             {(!trophySummary || trophySummary.length === 0) && (
               <div className="col-span-full text-center py-12">
                 <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
