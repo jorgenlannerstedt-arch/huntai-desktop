@@ -19,7 +19,7 @@ interface TrophySummary {
 
 export default function Home() {
   const { toast } = useToast();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -77,7 +77,9 @@ export default function Home() {
       
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
-          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Min Trofévägg</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">
+            Trofévägg – {user?.firstName} {user?.lastName}
+          </h1>
           <div className="mt-2 flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm text-gray-500">
             <span>
               <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
