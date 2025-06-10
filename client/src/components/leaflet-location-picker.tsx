@@ -342,7 +342,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             const newHuntMarker = window.L.marker([huntLat, huntLng], {
               icon: window.L.divIcon({
                 className: 'custom-marker hunt-marker',
-                html: '<div class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow-lg"></div>',
+                html: '<div class="w-4 h-4 rounded-full bg-green-600 border-2 border-white shadow-lg"></div>',
                 iconSize: [16, 16],
                 iconAnchor: [8, 8]
               }),
@@ -677,11 +677,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             }}
             className={`flex-1 flex items-center gap-2 ${
               activeMarkerMode === 'shot' 
-                ? 'bg-blue-600 hover:bg-blue-700 text-white border-blue-600' 
-                : 'border-blue-300 text-blue-700 hover:bg-blue-50'
+                ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
+                : 'border-red-300 text-red-700 hover:bg-red-50'
             }`}
           >
-            <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm"></div>
+            <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
             Skottplats
           </Button>
           <Button
@@ -693,11 +693,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             }}
             className={`flex-1 flex items-center gap-2 ${
               activeMarkerMode === 'hunt' 
-                ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
-                : 'border-red-300 text-red-700 hover:bg-red-50'
+                ? 'bg-green-600 hover:bg-green-700 text-white border-green-600' 
+                : 'border-green-300 text-green-700 hover:bg-green-50'
             }`}
           >
-            <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
+            <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm"></div>
             Vilt
           </Button>
         </div>

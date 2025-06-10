@@ -18,7 +18,7 @@ interface LeafletHuntDetailMapProps {
 const huntIcon = new L.DivIcon({
   className: 'hunt-marker-icon',
   html: `<div style="
-    background-color: #dc2626; 
+    background-color: #16a34a; 
     width: 16px; 
     height: 16px; 
     border-radius: 50%; 
@@ -32,7 +32,7 @@ const huntIcon = new L.DivIcon({
 const shotIcon = new L.DivIcon({
   className: 'shot-marker-icon',
   html: `<div style="
-    background-color: #2563eb; 
+    background-color: #dc2626; 
     width: 16px; 
     height: 16px; 
     border-radius: 50%; 

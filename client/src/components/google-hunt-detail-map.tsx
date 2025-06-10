@@ -90,7 +90,7 @@ export default function GoogleHuntDetailMap({
           zoomControl: true,
         });
 
-        // Add hunt location marker (red)
+        // Add hunt location marker (green)
         const huntMarker = new google.maps.Marker({
           position: { lat: huntLatitude, lng: huntLongitude },
           map: mapInstance,
@@ -98,7 +98,7 @@ export default function GoogleHuntDetailMap({
           icon: {
             path: google.maps.SymbolPath.CIRCLE,
             scale: 8,
-            fillColor: '#dc2626',
+            fillColor: '#16a34a',
             fillOpacity: 0.9,
             strokeColor: '#ffffff',
             strokeWeight: 1,
@@ -114,7 +114,7 @@ export default function GoogleHuntDetailMap({
             icon: {
               path: google.maps.SymbolPath.CIRCLE,
               scale: 8,
-              fillColor: '#2563eb',
+              fillColor: '#dc2626',
               fillOpacity: shotLatitude && shotLongitude ? 0.9 : 0.6,
               strokeColor: '#ffffff',
               strokeWeight: 1,
