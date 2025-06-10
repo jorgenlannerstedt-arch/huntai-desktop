@@ -66,6 +66,7 @@ export const hunts = pgTable("hunts", {
   huntImageUrl: varchar("hunt_image_url"), // URL to uploaded hunt image
   // Dog information
   dogName: varchar("dog_name"), // Name of the hunting dog
+  dogOwner: varchar("dog_owner"), // Owner of the hunting dog
   dogBreed: varchar("dog_breed"), // Breed of the dog
   dogAge: integer("dog_age"), // Age of the dog in years
   dogRole: varchar("dog_role"), // Role: "spårhund", "retriever", "drivande", "ståndare"

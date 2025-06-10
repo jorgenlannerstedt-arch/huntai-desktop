@@ -84,6 +84,7 @@ export default function HuntForm() {
       animalWeight: undefined,
       birdCount: undefined,
       notes: "",
+      dogOwner: "",
     },
   });
 
@@ -701,6 +702,26 @@ export default function HuntForm() {
                       <FormControl>
                         <Input 
                           placeholder="T.ex. Bella, Max, Astrid..." 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Dog Owner */}
+                <FormField
+                  control={form.control}
+                  name="dogOwner"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Ägare</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="T.ex. Anna Svensson, Jaktlaget Norr..." 
                           className="focus:ring-forest"
                           {...field}
                           value={field.value || ""}
