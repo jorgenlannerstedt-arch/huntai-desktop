@@ -268,13 +268,10 @@ export const insertHuntCommentSchema = createInsertSchema(huntComments).omit({
   createdAt: true,
 });
 
-export const insertTrophyCardSchema = createInsertSchema(trophyCards).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-}).extend({
+// Simple schema without complex validation
+export const insertTrophyCardSchema = z.object({
   species: z.string().min(1).max(100),
-  imageUrl: z.string().min(1), // Accept any non-empty string (including base64 data URLs)
+  imageUrl: z.string().min(10), // Basic length check for image data
 });
 
 // Types
