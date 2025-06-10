@@ -50,12 +50,12 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       </div>
       
       {/* Text content below the illustration */}
-      <div className="flex flex-col items-center justify-center text-center mt-2">
-        <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1">
+      <div className="flex flex-col items-center justify-center text-center mt-2 w-full">
+        <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1 text-center w-full">
           {species}
         </h3>
-        <div className="bg-gray-800/80 w-6 h-6 rounded-full flex items-center justify-center">
-          <span className="text-xs font-bold text-white leading-none">
+        <div className="bg-gray-800/80 w-6 h-6 rounded-full flex items-center justify-center mx-auto">
+          <span className="text-xs font-bold text-white leading-none text-center">
             {count}
           </span>
         </div>
