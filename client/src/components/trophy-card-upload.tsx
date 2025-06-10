@@ -37,13 +37,13 @@ export default function TrophyCardUpload() {
 
   // Upload mutation
   const uploadMutation = useMutation({
-    mutationFn: async (file: File) => {
+    mutationFn: async ({ file, species }: { file: File; species: string }) => {
       console.log("=== STARTING MUTATION ===");
-      console.log("Selected species:", selectedSpecies);
+      console.log("Species:", species);
       console.log("File:", file.name, file.size);
       
-      if (!selectedSpecies) {
-        console.error("No species selected");
+      if (!species) {
+        console.error("No species provided");
         throw new Error("Välj en art först");
       }
 
@@ -63,7 +63,7 @@ export default function TrophyCardUpload() {
       const uploadResult = await uploadResponse.json();
       console.log("Upload response:", uploadResult);
       const { imageUrl } = uploadResult;
-      console.log("About to create trophy card with:", { species: selectedSpecies, imageUrlLength: imageUrl.length });
+      console.log("About to create trophy card with:", { species: species, imageUrlLength: imageUrl.length });
 
       try {
         console.log("Sending POST to /api/admin/trophy-cards");
@@ -73,7 +73,7 @@ export default function TrophyCardUpload() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            species: selectedSpecies,
+            species: species,
             imageUrl,
           }),
           credentials: "include",
@@ -174,7 +174,7 @@ export default function TrophyCardUpload() {
     }
 
     setUploadingSpecies(selectedSpecies);
-    uploadMutation.mutate(file);
+    uploadMutation.mutate({ file, species: selectedSpecies });
   };
 
   const handleDelete = (species: string) => {
