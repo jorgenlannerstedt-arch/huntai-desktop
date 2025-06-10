@@ -66,7 +66,7 @@ export default function Home() {
       style={{
         backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
         backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
-        backgroundPosition: 'right bottom 10px',
+        backgroundPosition: 'right bottom 20px',
         backgroundRepeat: 'no-repeat'
       }}
     >
