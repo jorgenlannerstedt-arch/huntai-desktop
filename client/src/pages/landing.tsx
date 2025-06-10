@@ -1,14 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Logo from "@/components/logo";
+import { useQuery } from "@tanstack/react-query";
 import huntingBackground from "@/assets/hunting-background.jpg";
 
 export default function Landing() {
+  const { data: landingBackground } = useQuery({
+    queryKey: ["/api/admin/landing-background"],
+  });
   return (
     <div 
       className="min-h-screen flex items-center justify-center px-4 relative"
       style={{
-        backgroundImage: `url(${huntingBackground})`,
+        backgroundImage: `url(${landingBackground?.imageUrl || huntingBackground})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

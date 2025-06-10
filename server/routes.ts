@@ -654,6 +654,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Landing page background image routes
+  app.post("/api/admin/landing-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen bild uppladdad" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      // Save as app setting
+      const setting = await storage.setAppSetting("landing_background", base64Image);
+      res.json({ imageUrl: setting.value });
+    } catch (error) {
+      console.error("Error uploading landing background:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp loginbild" });
+    }
+  });
+
+  app.get("/api/admin/landing-background", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("landing_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching landing background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta loginbild" });
+    }
+  });
+
   // Hunt likes routes
   app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
     try {

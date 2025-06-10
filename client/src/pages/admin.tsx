@@ -4,6 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import AppLogoUpload from "@/components/app-logo-upload";
 import BackgroundImageUpload from "@/components/background-image-upload";
+import LandingBackgroundUpload from "@/components/landing-background-upload";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Admin() {
@@ -88,9 +89,16 @@ export default function Admin() {
             </div>
           </div>
 
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Bakgrundsbilder</h2>
-            <BackgroundImageUpload />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Trofévägg bakgrund</h2>
+              <BackgroundImageUpload />
+            </div>
+            
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Loginssida bakgrund</h2>
+              <LandingBackgroundUpload />
+            </div>
           </div>
         </div>
         </main>
