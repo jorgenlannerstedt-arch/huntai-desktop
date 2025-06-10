@@ -823,6 +823,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint to debug trophy cards
+  app.post("/api/test-trophy", isAuthenticated, async (req: any, res) => {
+    console.log("TEST TROPHY ENDPOINT HIT");
+    console.log("Body:", req.body);
+    res.json({ success: true, received: req.body });
+  });
+
   app.post("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
     try {
       const { species, imageUrl } = req.body;

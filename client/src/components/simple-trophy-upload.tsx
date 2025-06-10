@@ -53,7 +53,28 @@ export default function SimpleTrophyUpload() {
       const { imageUrl } = await uploadResponse.json();
       console.log("Image uploaded, URL length:", imageUrl.length);
 
-      // Step 2: Create trophy card
+      // Step 2: Test API call first
+      console.log("Testing API call...");
+      const testResponse = await fetch("/api/test-trophy", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          species: selectedSpecies,
+          imageUrl: imageUrl,
+        }),
+        credentials: "include",
+      });
+
+      console.log("Test response status:", testResponse.status);
+      
+      if (testResponse.ok) {
+        const testResult = await testResponse.json();
+        console.log("Test successful:", testResult);
+      }
+
+      // Step 3: Create trophy card
       console.log("Creating trophy card...");
       const trophyResponse = await fetch("/api/admin/trophy-cards", {
         method: "POST",
