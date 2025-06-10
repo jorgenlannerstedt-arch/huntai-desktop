@@ -40,8 +40,8 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
         style={{ imageRendering: 'crisp-edges' }}
       />
       
-      {/* Text content centered in the illustration */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+      {/* Text content in the lower third of the illustration */}
+      <div className="absolute inset-x-0 bottom-0 h-1/3 flex flex-col items-center justify-center text-center">
         <h3 className="font-bold text-lg capitalize leading-tight mb-1 text-black">
           {species}
         </h3>
