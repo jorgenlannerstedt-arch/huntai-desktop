@@ -113,18 +113,42 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {trophySummary?.map((trophy) => (
-              <TrophyDisplay
-                key={trophy.species}
-                species={trophy.species}
-                count={trophy.count}
-                lastHuntDate={trophy.lastHuntDate}
-                bestDistance={trophy.bestDistance}
-                lastAmmunitionType={trophy.lastAmmunitionType}
-                lastAnimalAge={trophy.lastAnimalAge}
-                lastAnimalWeight={trophy.lastAnimalWeight}
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+            {trophySummary?.map((trophy, index) => (
+              <div key={trophy.species} className="relative">
+                <TrophyDisplay
+                  species={trophy.species}
+                  count={trophy.count}
+                  lastHuntDate={trophy.lastHuntDate}
+                  bestDistance={trophy.bestDistance}
+                  lastAmmunitionType={trophy.lastAmmunitionType}
+                  lastAnimalAge={trophy.lastAnimalAge}
+                  lastAnimalWeight={trophy.lastAnimalWeight}
+                />
+                {/* Vertical divider on right except for last column */}
+                {(index + 1) % 4 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute top-0 right-0 w-px h-full bg-gray-300 hidden xl:block" />
+                )}
+                {(index + 1) % 3 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute top-0 right-0 w-px h-full bg-gray-300 hidden lg:block xl:hidden" />
+                )}
+                {(index + 1) % 2 !== 0 && index !== (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute top-0 right-0 w-px h-full bg-gray-300 hidden sm:block lg:hidden" />
+                )}
+                {/* Horizontal divider at bottom except for last row */}
+                {index < (trophySummary?.length || 0) - 4 && (
+                  <div className="absolute bottom-0 left-0 w-full h-px bg-gray-300 hidden xl:block" />
+                )}
+                {index < (trophySummary?.length || 0) - 3 && (
+                  <div className="absolute bottom-0 left-0 w-full h-px bg-gray-300 hidden lg:block xl:hidden" />
+                )}
+                {index < (trophySummary?.length || 0) - 2 && (
+                  <div className="absolute bottom-0 left-0 w-full h-px bg-gray-300 hidden sm:block lg:hidden" />
+                )}
+                {index < (trophySummary?.length || 0) - 1 && (
+                  <div className="absolute bottom-0 left-0 w-full h-px bg-gray-300 block sm:hidden" />
+                )}
+              </div>
             ))}
             {(!trophySummary || trophySummary.length === 0) && (
               <div className="col-span-full text-center py-12">
