@@ -17,46 +17,6 @@ export default function BackgroundImageUpload() {
     queryKey: ["/api/admin/background-image"],
   });
 
-  const deleteMutation = useMutation({
-    mutationFn: async () => {
-      const response = await fetch('/api/admin/background-image', {
-        method: 'DELETE',
-      });
-      
-      if (!response.ok) {
-        throw new Error('Misslyckades att radera bakgrundsbild');
-      }
-      
-      return response.json();
-    },
-    onSuccess: () => {
-      // Invalidate all related queries immediately
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/background-image"] });
-      
-      // Clear any cached images from browser
-      queryClient.removeQueries({ queryKey: ["/api/admin/background-image"] });
-      queryClient.removeQueries({ queryKey: ["/api/background-image"] });
-      
-      toast({
-        title: "Framgång",
-        description: "Bakgrundsbild raderad!",
-      });
-      
-      // Force a hard refresh to clear browser image cache
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Fel",
-        description: error.message,
-        variant: "destructive",
-      });
-    },
-  });
-
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
       const formData = new FormData();
@@ -74,17 +34,7 @@ export default function BackgroundImageUpload() {
       return response.json();
     },
     onSuccess: () => {
-      // Invalidate all related queries immediately
       queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/background-image"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/trophy-summary"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/hunts"] });
-      
-      // Clear any cached images from browser
-      queryClient.removeQueries({ queryKey: ["/api/admin/background-image"] });
-      queryClient.removeQueries({ queryKey: ["/api/background-image"] });
-      
       toast({
         title: "Framgång",
         description: "Bakgrundsbild uppladdad!",
@@ -92,10 +42,11 @@ export default function BackgroundImageUpload() {
       setSelectedFile(null);
       setPreviewUrl(null);
       
-      // Force a hard refresh to clear browser image cache
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
+      // Force cache invalidation and reload to clear old images
+      import('@/lib/queryClient').then(({ queryClient }) => {
+        queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      });
+      setTimeout(() => window.location.reload(), 1000);
     },
     onError: (error: Error) => {
       toast({
@@ -133,10 +84,6 @@ export default function BackgroundImageUpload() {
     }
   };
 
-  const handleDeleteImage = () => {
-    deleteMutation.mutate();
-  };
-
   return (
     <Card className="w-full max-w-2xl">
       <CardHeader>
@@ -152,19 +99,10 @@ export default function BackgroundImageUpload() {
             <Label className="text-sm font-medium">Nuvarande bakgrundsbild:</Label>
             <div className="mt-2 relative">
               <img
-                src={`${currentImage.imageUrl}?t=${Date.now()}`}
+                src={currentImage.imageUrl}
                 alt="Nuvarande bakgrundsbild"
                 className="w-full h-32 object-cover rounded-lg border"
               />
-              <Button
-                variant="destructive"
-                size="sm"
-                className="absolute top-2 right-2"
-                onClick={handleDeleteImage}
-                disabled={uploadMutation.isPending || deleteMutation.isPending}
-              >
-                Radera
-              </Button>
             </div>
           </div>
         )}

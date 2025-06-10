@@ -47,7 +47,8 @@ export default function Home() {
   });
 
   const { data: backgroundImage } = useQuery<{ imageUrl?: string }>({
-    queryKey: ["/api/background-image"],
+    queryKey: ["/api/admin/background-image"],
+    enabled: isAuthenticated,
   });
 
   if (isLoading || !isAuthenticated) {
@@ -63,7 +64,7 @@ export default function Home() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${backgroundImage?.imageUrl ? `${backgroundImage.imageUrl}?t=${Date.now()}` : huntingBackground})`,
+        backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
