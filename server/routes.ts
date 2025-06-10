@@ -812,6 +812,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Trophy card management routes (admin only)
+  app.get("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
+    try {
+      const cards = await storage.getAllTrophyCards();
+      res.json(cards);
+    } catch (error) {
+      console.error("Error fetching trophy cards:", error);
+      res.status(500).json({ message: "Misslyckades att hämta trofékort" });
+    }
+  });
+
+  app.post("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
+    try {
+      const { species, imageUrl } = req.body;
+      
+      if (!species || !imageUrl) {
+        return res.status(400).json({ message: "Artnamn och bild-URL krävs" });
+      }
+
+      const card = await storage.updateTrophyCard(species, imageUrl);
+      res.json(card);
+    } catch (error) {
+      console.error("Error creating/updating trophy card:", error);
+      res.status(500).json({ message: "Misslyckades att spara trofékort" });
+    }
+  });
+
+  app.delete("/api/admin/trophy-cards/:species", isAuthenticated, async (req: any, res) => {
+    try {
+      const { species } = req.params;
+      await storage.deleteTrophyCard(species);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting trophy card:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort trofékort" });
+    }
+  });
+
+  // Public trophy card route for displaying on trophy wall
+  app.get("/api/trophy-cards/:species", async (req, res) => {
+    try {
+      const { species } = req.params;
+      const card = await storage.getTrophyCard(species);
+      
+      if (!card) {
+        return res.status(404).json({ message: "Trofékort hittades inte" });
+      }
+      
+      res.json(card);
+    } catch (error) {
+      console.error("Error fetching trophy card:", error);
+      res.status(500).json({ message: "Misslyckades att hämta trofékort" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
