@@ -114,8 +114,12 @@ export default function Home() {
           </div>
         ) : (
           <div 
-            className="grid gap-[5px] grid-cols-4 lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1"
-            style={{ margin: 0, padding: 0 }}
+            className="flex flex-wrap justify-start"
+            style={{ 
+              margin: 0, 
+              padding: 0,
+              gap: '20px'
+            }}
           >
             {trophySummary?.map((trophy, index) => (
               <TrophyDisplay
