@@ -625,6 +625,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // General file upload route for admin
+  app.post("/api/admin/upload", isAuthenticated, upload.single('file'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen fil uppladdad" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      res.json({ imageUrl: base64Image });
+    } catch (error) {
+      console.error("Error uploading file:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp fil" });
+    }
+  });
+
   // Background image upload route
   app.post("/api/admin/background-image", isAuthenticated, upload.single('image'), async (req: any, res) => {
     try {
