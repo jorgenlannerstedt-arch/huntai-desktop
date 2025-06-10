@@ -676,6 +676,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.delete("/api/admin/background-image", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("background_image", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting background image:", error);
+      res.status(500).json({ message: "Misslyckades att radera bakgrundsbild" });
+    }
+  });
+
   // Landing page background image routes
   app.post("/api/admin/landing-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
     try {
