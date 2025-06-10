@@ -523,19 +523,40 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getTrophyCard(species: string): Promise<TrophyCard | undefined> {
-    const [card] = await db
-      .select()
-      .from(trophyCards)
-      .where(eq(trophyCards.species, species));
-    return card;
+    const result = await db.execute(sql`
+      SELECT * FROM trophy_cards WHERE species = ${species} LIMIT 1
+    `);
+    
+    if (result.rows.length === 0) return undefined;
+    
+    const row = result.rows[0] as any;
+    return {
+      id: row.id,
+      species: row.species,
+      imageUrl: row.image_url,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    };
   }
 
   async getAllTrophyCards(): Promise<TrophyCard[]> {
-    return await db.select().from(trophyCards).orderBy(trophyCards.species);
+    const result = await db.execute(sql`
+      SELECT * FROM trophy_cards ORDER BY species
+    `);
+    
+    return result.rows.map((row: any) => ({
+      id: row.id,
+      species: row.species,
+      imageUrl: row.image_url,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    }));
   }
 
   async deleteTrophyCard(species: string): Promise<void> {
-    await db.delete(trophyCards).where(eq(trophyCards.species, species));
+    await db.execute(sql`
+      DELETE FROM trophy_cards WHERE species = ${species}
+    `);
   }
 }
 

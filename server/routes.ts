@@ -848,8 +848,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const cleanSpecies = species.toLowerCase().trim();
       
       console.log("Creating trophy card for species:", cleanSpecies, "with imageUrl length:", imageUrl.length);
+      console.log("ImageUrl starts with:", imageUrl.substring(0, 50));
       
       const card = await storage.updateTrophyCard(cleanSpecies, imageUrl);
+      console.log("Created trophy card:", { id: card.id, species: card.species, imageUrlLength: card.imageUrl.length });
       res.json(card);
     } catch (error) {
       console.error("Error creating/updating trophy card:", error);
