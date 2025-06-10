@@ -36,7 +36,17 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <div 
-      className={`cursor-pointer hover:scale-105 transition-transform flex flex-col ${className}`} 
+      className={`cursor-pointer hover:scale-105 flex flex-col ${className}`} 
+      style={{ 
+        transition: 'transform 0.5s ease-in',
+        willChange: 'transform'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transition = 'transform 0.2s ease-out';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transition = 'transform 0.5s ease-in';
+      }}
       onClick={handleClick}
     >
       {/* PNG image with transparent background */}
