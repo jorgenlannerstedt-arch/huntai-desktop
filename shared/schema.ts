@@ -137,6 +137,15 @@ export const huntComments = pgTable("hunt_comments", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Trophy cards table for custom trophy wall designs
+export const trophyCards = pgTable("trophy_cards", {
+  id: serial("id").primaryKey(),
+  species: varchar("species").notNull().unique(),
+  imageUrl: text("image_url").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   hunts: many(hunts),
@@ -259,6 +268,12 @@ export const insertHuntCommentSchema = createInsertSchema(huntComments).omit({
   createdAt: true,
 });
 
+export const insertTrophyCardSchema = createInsertSchema(trophyCards).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -274,6 +289,8 @@ export type InsertHuntLike = z.infer<typeof insertHuntLikeSchema>;
 export type HuntLike = typeof huntLikes.$inferSelect;
 export type InsertHuntComment = z.infer<typeof insertHuntCommentSchema>;
 export type HuntComment = typeof huntComments.$inferSelect;
+export type InsertTrophyCard = z.infer<typeof insertTrophyCardSchema>;
+export type TrophyCard = typeof trophyCards.$inferSelect;
 export type AppSetting = typeof appSettings.$inferSelect;
 export type InsertAppSetting = typeof appSettings.$inferInsert;
 

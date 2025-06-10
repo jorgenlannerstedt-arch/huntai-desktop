@@ -7,6 +7,7 @@ import {
   chatMessages,
   huntLikes,
   huntComments,
+  trophyCards,
   type User,
   type UpsertUser,
   type Hunt,
@@ -24,6 +25,8 @@ import {
   type InsertHuntLike,
   type HuntComment,
   type InsertHuntComment,
+  type TrophyCard,
+  type InsertTrophyCard,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count, ne } from "drizzle-orm";
@@ -87,6 +90,13 @@ export interface IStorage {
   addHuntComment(comment: InsertHuntComment): Promise<HuntComment>;
   getHuntComments(huntId: number): Promise<Array<HuntComment & { user: User }>>;
   deleteHuntComment(commentId: number, userId: string): Promise<void>;
+  
+  // Trophy card operations
+  createTrophyCard(trophyCard: InsertTrophyCard): Promise<TrophyCard>;
+  updateTrophyCard(species: string, imageUrl: string): Promise<TrophyCard>;
+  getTrophyCard(species: string): Promise<TrophyCard | undefined>;
+  getAllTrophyCards(): Promise<TrophyCard[]>;
+  deleteTrophyCard(species: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -480,6 +490,46 @@ export class DatabaseStorage implements IStorage {
     await db
       .delete(huntComments)
       .where(and(eq(huntComments.id, commentId), eq(huntComments.userId, userId)));
+  }
+
+  // Trophy card operations
+  async createTrophyCard(trophyCard: InsertTrophyCard): Promise<TrophyCard> {
+    const [newCard] = await db
+      .insert(trophyCards)
+      .values(trophyCard)
+      .returning();
+    return newCard;
+  }
+
+  async updateTrophyCard(species: string, imageUrl: string): Promise<TrophyCard> {
+    const [updatedCard] = await db
+      .insert(trophyCards)
+      .values({ species, imageUrl })
+      .onConflictDoUpdate({
+        target: trophyCards.species,
+        set: {
+          imageUrl,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return updatedCard;
+  }
+
+  async getTrophyCard(species: string): Promise<TrophyCard | undefined> {
+    const [card] = await db
+      .select()
+      .from(trophyCards)
+      .where(eq(trophyCards.species, species));
+    return card;
+  }
+
+  async getAllTrophyCards(): Promise<TrophyCard[]> {
+    return await db.select().from(trophyCards).orderBy(trophyCards.species);
+  }
+
+  async deleteTrophyCard(species: string): Promise<void> {
+    await db.delete(trophyCards).where(eq(trophyCards.species, species));
   }
 }
 
