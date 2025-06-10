@@ -86,7 +86,11 @@ export default function WorkingTrophyUpload() {
       });
 
       setSelectedSpecies("");
-      window.location.reload(); // Refresh to show new trophy card
+      // Clear the file input
+      const fileInput = event.target;
+      if (fileInput) {
+        fileInput.value = '';
+      }
 
     } catch (error) {
       console.error("Upload process error:", error);

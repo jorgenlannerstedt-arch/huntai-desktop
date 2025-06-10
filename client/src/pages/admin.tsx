@@ -9,6 +9,7 @@ import SimpleTrophyUpload from "@/components/simple-trophy-upload";
 import DebugTrophyTest from "@/components/debug-trophy-test";
 import MinimalTrophyTest from "@/components/minimal-trophy-test";
 import WorkingTrophyUpload from "@/components/working-trophy-upload";
+import TrophyCardsDisplay from "@/components/trophy-cards-display";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Admin() {
@@ -109,6 +110,7 @@ export default function Admin() {
             <h2 className="text-xl font-semibold text-charcoal mb-4">Anpassade Trofékort</h2>
             <div className="space-y-4">
               <WorkingTrophyUpload />
+              <TrophyCardsDisplay />
             </div>
           </div>
         </div>
