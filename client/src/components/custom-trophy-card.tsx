@@ -36,25 +36,26 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <div 
-      className={`relative overflow-hidden cursor-pointer hover:scale-105 transition-transform ${className}`} 
-      style={{ width: "179px", height: "179px" }}
+      className={`cursor-pointer hover:scale-105 transition-transform ${className}`} 
       onClick={handleClick}
     >
       {/* PNG image with transparent background */}
-      <img
-        src={trophyCard.imageUrl}
-        alt={species}
-        className="w-full h-full object-contain"
-        style={{ imageRendering: 'crisp-edges' }}
-      />
+      <div className="relative overflow-hidden" style={{ width: "179px", height: "179px" }}>
+        <img
+          src={trophyCard.imageUrl}
+          alt={species}
+          className="w-full h-full object-contain"
+          style={{ imageRendering: 'crisp-edges' }}
+        />
+      </div>
       
-      {/* Text content in the lower third of the illustration */}
-      <div className="absolute inset-x-0 bottom-0 h-1/3 flex flex-col items-center justify-center text-center">
-        <h3 className="font-bold text-lg capitalize leading-tight text-black" style={{ marginBottom: '2px', transform: 'translateY(-2px)' }}>
+      {/* Text content below the illustration */}
+      <div className="flex flex-col items-center justify-center text-center mt-2">
+        <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1">
           {species}
         </h3>
-        <div className="bg-gray-800/50 w-6 h-6 rounded-full flex items-center justify-center" style={{ marginTop: '-5px' }}>
-          <span className="text-xs font-bold text-white leading-none" style={{ transform: 'translate(1px, 1px)' }}>
+        <div className="bg-gray-800/80 w-6 h-6 rounded-full flex items-center justify-center">
+          <span className="text-xs font-bold text-white leading-none">
             {count}
           </span>
         </div>
