@@ -65,8 +65,8 @@ export default function Home() {
       className="min-h-screen relative"
       style={{
         backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
+        backgroundPosition: 'bottom right',
         backgroundRepeat: 'no-repeat'
       }}
     >
