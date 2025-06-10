@@ -13,7 +13,7 @@ export default function LandingBackgroundUpload() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: currentImage } = useQuery({
+  const { data: currentImage } = useQuery<{ imageUrl?: string }>({
     queryKey: ["/api/admin/landing-background"],
   });
 
