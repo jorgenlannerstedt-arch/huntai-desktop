@@ -55,8 +55,9 @@ export default function TrophyCardUpload() {
       }
 
       const { imageUrl } = await uploadResponse.json();
+      console.log("About to create trophy card with:", { species: selectedSpecies, imageUrlLength: imageUrl.length });
 
-      return await apiRequest(
+      const result = await apiRequest(
         "/api/admin/trophy-cards",
         "POST",
         {
@@ -64,6 +65,9 @@ export default function TrophyCardUpload() {
           imageUrl,
         }
       );
+      
+      console.log("Trophy card created successfully");
+      return result;
     },
     onSuccess: () => {
       toast({
