@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Logo from "@/components/logo";
-import huntingBackground from "@/assets/hunting-background.jpg";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Landing() {
   return (
     <div 
       className="min-h-screen flex items-center justify-center px-4 relative"
       style={{
-        backgroundImage: `url(${huntingBackground})`,
+        backgroundImage: `url(${forestBackground})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
