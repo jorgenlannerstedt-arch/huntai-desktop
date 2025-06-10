@@ -5,7 +5,7 @@ import { db } from "./db";
 import { users } from "@shared/schema";
 import { and, sql } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertTrophyCardSchema } from "@shared/schema";
+import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import { getWeatherData } from "./weather";
@@ -831,13 +831,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Artnamn och bild-URL krävs" });
       }
 
-      // Validate using our custom schema
-      const validationResult = insertTrophyCardSchema.safeParse({ species, imageUrl });
-      if (!validationResult.success) {
-        console.error("Validation error:", validationResult.error);
-        return res.status(400).json({ 
-          message: "Valideringsfel: " + validationResult.error.issues.map(i => i.message).join(", ")
-        });
+      // Simple validation without Zod
+      if (typeof species !== 'string' || typeof imageUrl !== 'string') {
+        return res.status(400).json({ message: "Ogiltiga datatyper" });
+      }
+
+      if (species.length < 1 || species.length > 100) {
+        return res.status(400).json({ message: "Artnamn måste vara mellan 1-100 tecken" });
+      }
+
+      if (imageUrl.length < 10) {
+        return res.status(400).json({ message: "Bild-URL för kort" });
       }
 
       // Clean species name
