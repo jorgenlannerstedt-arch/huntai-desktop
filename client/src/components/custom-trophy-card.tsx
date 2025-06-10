@@ -36,11 +36,11 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <div 
-      className={`cursor-pointer hover:scale-105 transition-transform ${className}`} 
+      className={`cursor-pointer hover:scale-105 transition-transform flex flex-col items-center ${className}`} 
       onClick={handleClick}
     >
       {/* PNG image with transparent background */}
-      <div className="relative overflow-hidden" style={{ width: "179px", height: "179px" }}>
+      <div className="relative overflow-hidden mx-auto" style={{ width: "179px", height: "179px" }}>
         <img
           src={trophyCard.imageUrl}
           alt={species}
@@ -50,12 +50,12 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       </div>
       
       {/* Text content below the illustration */}
-      <div className="flex flex-col items-center justify-center text-center mt-2 w-full">
-        <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1 text-center w-full">
+      <div className="flex flex-col items-center justify-center text-center mt-2" style={{ width: "179px" }}>
+        <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1 text-center">
           {species}
         </h3>
-        <div className="bg-gray-800/80 w-6 h-6 rounded-full flex items-center justify-center mx-auto">
-          <span className="text-xs font-bold text-white leading-none text-center">
+        <div className="bg-gray-800/80 w-6 h-6 rounded-full flex items-center justify-center">
+          <span className="text-xs font-bold text-white leading-none">
             {count}
           </span>
         </div>
