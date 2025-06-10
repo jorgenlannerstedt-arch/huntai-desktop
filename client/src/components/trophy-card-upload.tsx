@@ -56,14 +56,14 @@ export default function TrophyCardUpload() {
 
       const { imageUrl } = await uploadResponse.json();
 
-      return await apiRequest({
-        url: "/api/admin/trophy-cards",
-        method: "POST",
-        body: {
+      return await apiRequest(
+        "/api/admin/trophy-cards",
+        "POST",
+        {
           species: selectedSpecies,
           imageUrl,
-        },
-      });
+        }
+      );
     },
     onSuccess: () => {
       toast({
@@ -88,10 +88,10 @@ export default function TrophyCardUpload() {
   // Delete mutation
   const deleteMutation = useMutation({
     mutationFn: async (species: string) => {
-      return await apiRequest({
-        url: `/api/admin/trophy-cards/${encodeURIComponent(species)}`,
-        method: "DELETE",
-      });
+      return await apiRequest(
+        `/api/admin/trophy-cards/${encodeURIComponent(species)}`,
+        "DELETE"
+      );
     },
     onSuccess: () => {
       toast({
