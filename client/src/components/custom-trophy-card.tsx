@@ -16,11 +16,14 @@ interface TrophyCard {
 }
 
 export default function CustomTrophyCard({ species, count, className = "" }: CustomTrophyCardProps) {
-  // Fetch custom trophy card for this species
-  const { data: trophyCard } = useQuery<TrophyCard>({
-    queryKey: ["/api/trophy-cards", species],
+  // Fetch all custom trophy cards
+  const { data: trophyCards = [] } = useQuery<TrophyCard[]>({
+    queryKey: ["/api/trophy-cards"],
     retry: false,
   });
+
+  // Find trophy card for this specific species
+  const trophyCard = trophyCards.find(card => card.species === species);
 
   // If no custom card exists, return null so we fall back to default trophy display
   if (!trophyCard) {
