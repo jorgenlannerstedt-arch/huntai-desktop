@@ -140,7 +140,7 @@ export default function GoogleHuntHeatmap({ centerLat, centerLng, radius = 50, c
       filteredHunts.forEach((hunt) => {
         const color = speciesColors[hunt.species] || speciesColors.default;
         
-        // Create custom marker icon
+        // Create simple colored marker
         const marker = new google.maps.Marker({
           position: { lat: hunt.latitude, lng: hunt.longitude },
           map: map,
@@ -148,10 +148,10 @@ export default function GoogleHuntHeatmap({ centerLat, centerLng, radius = 50, c
           icon: {
             path: google.maps.SymbolPath.CIRCLE,
             fillColor: color,
-            fillOpacity: 0.8,
-            strokeColor: color,
-            strokeWeight: 2,
-            scale: 8,
+            fillOpacity: 0.9,
+            strokeColor: '#ffffff',
+            strokeWeight: 1,
+            scale: 6,
           }
         });
 

@@ -14,47 +14,33 @@ interface LeafletHuntDetailMapProps {
   className?: string;
 }
 
-// Create distinctive marker icons
+// Create simple colored marker icons
 const huntIcon = new L.DivIcon({
   className: 'hunt-marker-icon',
   html: `<div style="
     background-color: #dc2626; 
-    width: 24px; 
-    height: 24px; 
+    width: 16px; 
+    height: 16px; 
     border-radius: 50%; 
-    border: 3px solid white; 
-    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 12px;
-  ">🦌</div>`,
-  iconSize: [24, 24],
-  iconAnchor: [12, 12]
+    border: 2px solid white; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  "></div>`,
+  iconSize: [16, 16],
+  iconAnchor: [8, 8]
 });
 
 const shotIcon = new L.DivIcon({
   className: 'shot-marker-icon',
   html: `<div style="
     background-color: #2563eb; 
-    width: 20px; 
-    height: 20px; 
+    width: 16px; 
+    height: 16px; 
     border-radius: 50%; 
     border: 2px solid white; 
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 10px;
-  ">🎯</div>`,
-  iconSize: [20, 20],
-  iconAnchor: [10, 10]
+  "></div>`,
+  iconSize: [16, 16],
+  iconAnchor: [8, 8]
 });
 
 export default function LeafletHuntDetailMap({ 

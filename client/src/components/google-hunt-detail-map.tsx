@@ -97,11 +97,11 @@ export default function GoogleHuntDetailMap({
           title: 'Viltplats',
           icon: {
             path: google.maps.SymbolPath.CIRCLE,
-            scale: 12,
+            scale: 8,
             fillColor: '#dc2626',
-            fillOpacity: 1,
+            fillOpacity: 0.9,
             strokeColor: '#ffffff',
-            strokeWeight: 3,
+            strokeWeight: 1,
           },
         });
 
@@ -113,11 +113,11 @@ export default function GoogleHuntDetailMap({
             title: shotLatitude && shotLongitude ? 'Skottplats' : 'Beräknad skottplats',
             icon: {
               path: google.maps.SymbolPath.CIRCLE,
-              scale: 12,
+              scale: 8,
               fillColor: '#2563eb',
-              fillOpacity: shotLatitude && shotLongitude ? 1 : 0.6,
+              fillOpacity: shotLatitude && shotLongitude ? 0.9 : 0.6,
               strokeColor: '#ffffff',
-              strokeWeight: 3,
+              strokeWeight: 1,
             },
           });
 

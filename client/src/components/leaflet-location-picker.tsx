@@ -682,7 +682,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             }`}
           >
             <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm"></div>
-            <Target className="w-4 h-4" />
             Skottplats
           </Button>
           <Button
@@ -699,7 +698,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             }`}
           >
             <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
-            <Dog className="w-4 h-4" />
             Vilt
           </Button>
         </div>
