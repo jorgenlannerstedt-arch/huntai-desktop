@@ -78,7 +78,7 @@ export default function HuntForm() {
       longitude: undefined,
       shootingDistance: undefined,
       shotsFired: 1,
-      hitLocation: "",
+      hitLocation: undefined,
       weapon: "",
       animalAge: undefined,
       animalWeight: undefined,
@@ -615,7 +615,10 @@ export default function HuntForm() {
                     <FormLabel className="text-charcoal font-medium">Antal träff i vital del</FormLabel>
                     <FormControl>
                       <Input 
-                        placeholder="T.ex. hjärta, lungor" 
+                        type="number"
+                        min="0"
+                        max="10"
+                        placeholder="Antal träffar" 
                         className="focus:ring-forest"
                         {...field}
                       />
