@@ -42,12 +42,14 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       
       {/* Text content in the lower third of the illustration */}
       <div className="absolute inset-x-0 bottom-0 h-1/3 flex flex-col items-center justify-center text-center">
-        <h3 className="font-bold text-lg capitalize leading-tight text-black" style={{ marginBottom: '6px' }}>
+        <h3 className="font-bold text-lg capitalize leading-tight text-black" style={{ marginBottom: '2px' }}>
           {species}
         </h3>
-        <p className="text-sm font-medium text-black" style={{ marginTop: '-1px' }}>
-          {count} {count === 1 ? 'trofe' : 'troféer'}
-        </p>
+        <div className="bg-white/80 px-2 py-1 rounded-lg">
+          <p className="text-sm font-medium text-black">
+            {count} {count === 1 ? 'trofe' : 'troféer'}
+          </p>
+        </div>
       </div>
     </div>
   );
