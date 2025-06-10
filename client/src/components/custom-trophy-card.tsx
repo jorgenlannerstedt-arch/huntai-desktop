@@ -50,7 +50,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       
       {/* Text content in the lower third of the illustration */}
       <div className="absolute inset-x-0 bottom-0 h-1/3 flex flex-col items-center justify-center text-center">
-        <h3 className="font-bold text-lg capitalize leading-tight text-black" style={{ marginBottom: '2px' }}>
+        <h3 className="font-bold text-lg capitalize leading-tight text-black" style={{ marginBottom: '2px', transform: 'translateY(-2px)' }}>
           {species}
         </h3>
         <div className="bg-gray-800/50 w-6 h-6 rounded-full flex items-center justify-center" style={{ marginTop: '-5px' }}>
