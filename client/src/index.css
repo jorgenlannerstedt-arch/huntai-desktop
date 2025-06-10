@@ -21,7 +21,7 @@
 .trophy-grid > * > * {
   width: 100% !important;
   margin: 0 !important;
-  padding: 2px !important;
+  padding: 0 !important;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
