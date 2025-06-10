@@ -322,14 +322,14 @@ export default function HuntDetail() {
                       </div>
                     </div>
 
-                    {/* Rad 4: Antal skott, Träff i vital del */}
+                    {/* Rad 4: Antal skott, Antal träff i vital del */}
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Antal skott</p>
                         <p className="text-charcoal">{hunt.shotsFired || 1}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500 font-medium">Träff i vital del</p>
+                        <p className="text-sm text-gray-500 font-medium">Antal träff i vital del</p>
                         <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
                       </div>
                     </div>
@@ -536,9 +536,9 @@ export default function HuntDetail() {
                         />
                       </div>
 
-                      {/* Träff i vital del */}
+                      {/* Antal träff i vital del */}
                       <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Träff i vital del</label>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Antal träff i vital del</label>
                         <input
                           type="text"
                           value={editData.hitLocation || hunt.hitLocation || ''}

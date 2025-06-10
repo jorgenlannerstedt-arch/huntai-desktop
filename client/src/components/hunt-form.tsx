@@ -612,7 +612,7 @@ export default function HuntForm() {
                 name="hitLocation"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Träff i vital del</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Antal träff i vital del</FormLabel>
                     <FormControl>
                       <Input 
                         placeholder="T.ex. hjärta, lungor" 
