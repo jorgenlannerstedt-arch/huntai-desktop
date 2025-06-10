@@ -50,7 +50,14 @@ export default function SimpleTrophyUpload() {
         throw new Error("Misslyckades att ladda upp bild");
       }
 
-      const { imageUrl } = await uploadResponse.json();
+      const uploadResult = await uploadResponse.json();
+      console.log("Upload result:", uploadResult);
+      
+      if (!uploadResult.imageUrl) {
+        throw new Error("No imageUrl in upload response");
+      }
+      
+      const { imageUrl } = uploadResult;
       console.log("Image uploaded, URL length:", imageUrl.length);
 
       // Step 2: Create trophy card
