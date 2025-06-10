@@ -502,24 +502,28 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateTrophyCard(species: string, imageUrl: string): Promise<TrophyCard> {
-    // Use raw SQL to avoid Drizzle validation issues
-    const result = await db.execute(sql`
-      INSERT INTO trophy_cards (species, image_url) 
-      VALUES (${species}, ${imageUrl})
-      ON CONFLICT (species) DO UPDATE SET 
-        image_url = EXCLUDED.image_url,
-        updated_at = NOW()
-      RETURNING *
-    `);
-    
-    const row = result.rows[0] as any;
-    return {
-      id: row.id,
-      species: row.species,
-      imageUrl: row.image_url,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at,
-    };
+    try {
+      // First try to insert
+      const [card] = await db
+        .insert(trophyCards)
+        .values({
+          species: species,
+          imageUrl: imageUrl,
+        })
+        .returning();
+      return card;
+    } catch (error) {
+      // If species already exists, update it
+      const [card] = await db
+        .update(trophyCards)
+        .set({
+          imageUrl: imageUrl,
+          updatedAt: new Date(),
+        })
+        .where(eq(trophyCards.species, species))
+        .returning();
+      return card;
+    }
   }
 
   async getTrophyCard(species: string): Promise<TrophyCard | undefined> {
