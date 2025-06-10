@@ -583,8 +583,8 @@ export default function HuntForm() {
               />
             </div>
 
-            {/* Ammunition Type and Shots Fired Row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Ammunition Type, Shots Fired, and Hit Location Row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Ammunition Type */}
               <FormField
                 control={form.control}
@@ -596,7 +596,7 @@ export default function HuntForm() {
                       <RadioGroup
                         value={field.value || ""}
                         onValueChange={field.onChange}
-                        className="flex flex-row space-x-6"
+                        className="flex flex-col space-y-2"
                       >
                         {AMMUNITION_TYPES.map((type) => (
                           <div key={type} className="flex items-center space-x-2">
@@ -637,29 +637,29 @@ export default function HuntForm() {
                   </FormItem>
                 )}
               />
-            </div>
 
-            {/* Hit Location */}
-            <FormField
-              control={form.control}
-              name="hitLocation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Antal träff i vital del</FormLabel>
-                  <FormControl>
-                    <Input 
-                      type="number"
-                      min="0"
-                      max="10"
-                      placeholder="Antal träffar" 
-                      className="focus:ring-forest"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              {/* Hit Location */}
+              <FormField
+                control={form.control}
+                name="hitLocation"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Antal träff i vital del</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number"
+                        min="0"
+                        max="10"
+                        placeholder="Antal träffar" 
+                        className="focus:ring-forest"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             
             {/* Weapon Used */}
             <FormField
