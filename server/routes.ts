@@ -832,37 +832,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
     try {
+      console.log("=== TROPHY CARD REQUEST ===");
+      console.log("Full request body:", JSON.stringify(req.body, null, 2));
+      console.log("Content-Type:", req.headers['content-type']);
+      
       const { species, imageUrl } = req.body;
       
+      console.log("Extracted species:", species, "type:", typeof species);
+      console.log("Extracted imageUrl type:", typeof imageUrl, "length:", imageUrl?.length);
+      
       if (!species || !imageUrl) {
+        console.log("Missing required fields");
         return res.status(400).json({ message: "Artnamn och bild-URL krävs" });
       }
 
       // Simple validation without Zod
       if (typeof species !== 'string' || typeof imageUrl !== 'string') {
+        console.log("Invalid data types");
         return res.status(400).json({ message: "Ogiltiga datatyper" });
       }
 
       if (species.length < 1 || species.length > 100) {
+        console.log("Species length invalid:", species.length);
         return res.status(400).json({ message: "Artnamn måste vara mellan 1-100 tecken" });
       }
 
       if (imageUrl.length < 10) {
+        console.log("ImageUrl too short:", imageUrl.length);
         return res.status(400).json({ message: "Bild-URL för kort" });
       }
 
       // Clean species name
       const cleanSpecies = species.toLowerCase().trim();
       
-      console.log("Creating trophy card for species:", cleanSpecies, "with imageUrl length:", imageUrl.length);
-      console.log("ImageUrl starts with:", imageUrl.substring(0, 50));
+      console.log("About to call storage.updateTrophyCard with:", { cleanSpecies, imageUrlLength: imageUrl.length });
       
       const card = await storage.updateTrophyCard(cleanSpecies, imageUrl);
-      console.log("Created trophy card:", { id: card.id, species: card.species, imageUrlLength: card.imageUrl.length });
+      console.log("Successfully created/updated trophy card:", { id: card.id, species: card.species });
       res.json(card);
     } catch (error) {
-      console.error("Error creating/updating trophy card:", error);
-      console.error("Error details:", error instanceof Error ? error.message : error);
+      console.error("Error in trophy card route:", error);
+      console.error("Error stack:", error instanceof Error ? error.stack : error);
       res.status(500).json({ message: `Misslyckades att spara trofékort: ${error instanceof Error ? error.message : 'Okänt fel'}` });
     }
   });

@@ -502,25 +502,45 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateTrophyCard(species: string, imageUrl: string): Promise<TrophyCard> {
-    // Use raw SQL to completely bypass Drizzle validation
-    const result = await db.execute(sql`
-      INSERT INTO trophy_cards (species, image_url, created_at, updated_at)
-      VALUES (${species}, ${imageUrl}, NOW(), NOW())
-      ON CONFLICT (species) 
-      DO UPDATE SET 
-        image_url = EXCLUDED.image_url,
-        updated_at = NOW()
-      RETURNING id, species, image_url, created_at, updated_at
-    `);
+    console.log("=== STORAGE updateTrophyCard ===");
+    console.log("Input species:", species, "type:", typeof species);
+    console.log("Input imageUrl type:", typeof imageUrl, "length:", imageUrl.length);
+    console.log("ImageUrl sample:", imageUrl.substring(0, 100));
     
-    const row = result.rows[0] as any;
-    return {
-      id: row.id,
-      species: row.species,
-      imageUrl: row.image_url,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at,
-    };
+    try {
+      // Use raw SQL to completely bypass Drizzle validation
+      console.log("Executing raw SQL INSERT/UPDATE...");
+      const result = await db.execute(sql`
+        INSERT INTO trophy_cards (species, image_url, created_at, updated_at)
+        VALUES (${species}, ${imageUrl}, NOW(), NOW())
+        ON CONFLICT (species) 
+        DO UPDATE SET 
+          image_url = EXCLUDED.image_url,
+          updated_at = NOW()
+        RETURNING id, species, image_url, created_at, updated_at
+      `);
+      
+      console.log("Raw SQL executed successfully");
+      console.log("Result rows length:", result.rows.length);
+      
+      const row = result.rows[0] as any;
+      console.log("First row:", row);
+      
+      const trophyCard = {
+        id: row.id,
+        species: row.species,
+        imageUrl: row.image_url,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      };
+      
+      console.log("Returning trophy card:", trophyCard);
+      return trophyCard;
+    } catch (error) {
+      console.error("Error in updateTrophyCard storage:", error);
+      console.error("Error details:", error instanceof Error ? error.message : error);
+      throw error;
+    }
   }
 
   async getTrophyCard(species: string): Promise<TrophyCard | undefined> {
