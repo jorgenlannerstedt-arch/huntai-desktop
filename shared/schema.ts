@@ -61,6 +61,7 @@ export const hunts = pgTable("hunts", {
   ammunitionType: varchar("ammunition_type"), // "kula" eller "hagel"
   animalAge: integer("animal_age"), // djurets ålder i år
   animalWeight: real("animal_weight"), // djurets vikt i kg
+  hitLocation: varchar("hit_location"), // träff i vital del
   notes: text("notes"),
   huntImageUrl: varchar("hunt_image_url"), // URL to uploaded hunt image
   // Dog information

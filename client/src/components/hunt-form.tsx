@@ -24,7 +24,7 @@ const formSchema = insertHuntSchema.extend({
   huntTime: z.string().optional(),
   animalAge: z.number().min(0, "Ålder måste vara 0 eller högre").optional(),
   animalWeight: z.number().min(0, "Vikt måste vara 0 eller högre").optional(),
-  vitalHits: z.number().min(0, "Träffar i vital del måste vara 0 eller högre").optional(),
+  hitLocation: z.string().optional(),
   birdCount: z.number().min(1, "Antal måste vara minst 1").optional(),
 });
 
@@ -78,7 +78,7 @@ export default function HuntForm() {
       longitude: undefined,
       shootingDistance: undefined,
       shotsFired: 1,
-      vitalHits: 1,
+      hitLocation: "",
       weapon: "",
       animalAge: undefined,
       animalWeight: undefined,
@@ -606,40 +606,24 @@ export default function HuntForm() {
                 )}
               />
 
-              {/* Vital Hits */}
+              {/* Hit Location */}
               <FormField
                 control={form.control}
-                name="vitalHits"
+                name="hitLocation"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Antal träff i vital del</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Träff i vital del</FormLabel>
                     <FormControl>
                       <Input 
-                        type="number" 
-                        min="0"
-                        placeholder="1" 
+                        placeholder="T.ex. hjärta, lungor" 
                         className="focus:ring-forest"
-                        value={field.value || ""}
-                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : 1)}
+                        {...field}
                       />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-
-              {/* Hit Percentage Display */}
-              {form.watch('shotsFired') && form.watch('vitalHits') && (
-                <div className="col-span-2 p-3 bg-gray-50 rounded-lg">
-                  <p className="text-sm font-medium text-gray-700">
-                    Träffprocent: {(() => {
-                      const shots = form.watch('shotsFired') || 1;
-                      const hits = form.watch('vitalHits') || 0;
-                      return Math.round((hits / shots) * 100);
-                    })()}%
-                  </p>
-                </div>
-              )}
               
 
             </div>
