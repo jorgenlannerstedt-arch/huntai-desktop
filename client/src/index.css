@@ -3,23 +3,19 @@
 @tailwind utilities;
 
 .trophy-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
   margin: 0;
   padding: 0;
 }
 
 .trophy-grid > * {
-  flex: 0 0 calc(25% - 3.75px);
-  width: calc(25% - 3.75px);
-  margin: 0 5px 5px 0;
+  width: 100%;
+  margin: 0;
   padding: 0;
   border: none;
   box-sizing: border-box;
-}
-
-.trophy-grid > *:nth-child(4n) {
-  margin-right: 0;
 }
 
 .trophy-grid > * > * {
@@ -47,42 +43,20 @@
 }
 
 @media (max-width: 1279px) {
-  .trophy-grid > * {
-    flex: 0 0 calc(33.333% - 3.33px);
-    width: calc(33.333% - 3.33px);
-    margin: 0 5px 5px 0;
-  }
-  
-  .trophy-grid > *:nth-child(4n) {
-    margin-right: 5px;
-  }
-  
-  .trophy-grid > *:nth-child(3n) {
-    margin-right: 0;
+  .trophy-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (max-width: 1023px) {
-  .trophy-grid > * {
-    flex: 0 0 calc(50% - 2.5px);
-    width: calc(50% - 2.5px);
-    margin: 0 5px 5px 0;
-  }
-  
-  .trophy-grid > *:nth-child(3n) {
-    margin-right: 5px;
-  }
-  
-  .trophy-grid > *:nth-child(2n) {
-    margin-right: 0;
+  .trophy-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 639px) {
-  .trophy-grid > * {
-    flex: 0 0 100%;
-    width: 100%;
-    margin-right: 0;
+  .trophy-grid {
+    grid-template-columns: 1fr;
   }
 }
 
