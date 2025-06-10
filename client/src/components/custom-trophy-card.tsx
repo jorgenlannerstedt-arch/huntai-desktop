@@ -54,13 +54,11 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
         <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1 text-center" style={{ transform: "translateY(2px)" }}>
           {species}
         </h3>
-        <div className="bg-gray-800/80 w-6 h-5 rounded-md relative">
-          <span className="text-xs font-bold text-white absolute" style={{ 
-            top: '50%', 
-            left: '50%', 
-            transform: 'translate(-50%, -50%)',
+        <div className="bg-gray-800/80 w-5 h-5 rounded-md flex items-center justify-center">
+          <span className="text-xs font-bold text-white" style={{ 
             lineHeight: '1',
-            fontFamily: 'monospace'
+            fontFamily: 'Arial, sans-serif',
+            fontSize: '10px'
           }}>
             {count}
           </span>
