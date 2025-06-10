@@ -38,7 +38,12 @@ export default function TrophyCardUpload() {
   // Upload mutation
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
+      console.log("=== STARTING MUTATION ===");
+      console.log("Selected species:", selectedSpecies);
+      console.log("File:", file.name, file.size);
+      
       if (!selectedSpecies) {
+        console.error("No species selected");
         throw new Error("Välj en art först");
       }
 
@@ -55,30 +60,41 @@ export default function TrophyCardUpload() {
         throw new Error("Misslyckades att ladda upp bild");
       }
 
-      const { imageUrl } = await uploadResponse.json();
+      const uploadResult = await uploadResponse.json();
+      console.log("Upload response:", uploadResult);
+      const { imageUrl } = uploadResult;
       console.log("About to create trophy card with:", { species: selectedSpecies, imageUrlLength: imageUrl.length });
 
-      // Try direct fetch instead of apiRequest
-      const trophyResponse = await fetch("/api/admin/trophy-cards", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          species: selectedSpecies,
-          imageUrl,
-        }),
-        credentials: "include",
-      });
+      try {
+        console.log("Sending POST to /api/admin/trophy-cards");
+        const trophyResponse = await fetch("/api/admin/trophy-cards", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            species: selectedSpecies,
+            imageUrl,
+          }),
+          credentials: "include",
+        });
 
-      if (!trophyResponse.ok) {
-        const errorText = await trophyResponse.text();
-        throw new Error(`Failed to create trophy card: ${errorText}`);
+        console.log("Trophy response status:", trophyResponse.status);
+        console.log("Trophy response ok:", trophyResponse.ok);
+
+        if (!trophyResponse.ok) {
+          const errorText = await trophyResponse.text();
+          console.error("Trophy creation failed:", errorText);
+          throw new Error(`Failed to create trophy card: ${errorText}`);
+        }
+        
+        const result = await trophyResponse.json();
+        console.log("Trophy card created successfully:", result);
+        return result;
+      } catch (fetchError) {
+        console.error("Fetch error:", fetchError);
+        throw fetchError;
       }
-      
-      const result = await trophyResponse.json();
-      console.log("Trophy card created successfully:", result);
-      return result;
     },
     onSuccess: () => {
       toast({
