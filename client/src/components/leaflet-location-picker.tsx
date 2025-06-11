@@ -757,7 +757,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         </div>
 
         {/* Marker Mode Toggle - Above Map */}
-        <div className="flex gap-2 p-3 bg-gray-50 rounded-lg justify-start">
+        <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
           <Button
             type="button"
             variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
@@ -765,7 +765,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             onClick={() => {
               setActiveMarkerMode('shot');
             }}
-            className={`flex items-center gap-2 ${
+            className={`flex-1 flex items-center gap-2 ${
               activeMarkerMode === 'shot' 
                 ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
                 : 'border-red-300 text-red-700 hover:bg-red-50'
@@ -781,7 +781,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             onClick={() => {
               setActiveMarkerMode('hunt');
             }}
-            className={`flex items-center gap-2 ${
+            className={`flex-1 flex items-center gap-2 ${
               activeMarkerMode === 'hunt' 
                 ? 'bg-green-600 hover:bg-green-700 text-white border-green-600' 
                 : 'border-green-300 text-green-700 hover:bg-green-50'
