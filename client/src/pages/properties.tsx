@@ -135,14 +135,16 @@ export default function PropertiesPage() {
   return (
     <>
       <Navigation />
-      <div className="container mx-auto p-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-6">
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Jaktmark</h1>
+          <p className="text-gray-600 mb-6">
+            Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
+          </p>
+        </div>
+        
         <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
-            <p className="text-gray-600 dark:text-gray-300 mt-2">
-              Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
-            </p>
-          </div>
+          <div></div>
         {properties.length > 0 && (
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
             <DialogTrigger asChild>
