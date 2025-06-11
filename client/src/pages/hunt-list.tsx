@@ -70,7 +70,7 @@ export default function HuntList() {
           <div className="mb-6">
           <Button 
             variant="ghost" 
-            className="text-hunter hover:text-orange-600 flex items-center mb-4"
+            className="text-orange-600 hover:text-orange-700 flex items-center mb-4"
             onClick={() => window.history.back()}
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
