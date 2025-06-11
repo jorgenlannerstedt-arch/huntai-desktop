@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Calendar, MapPin, Target, Users } from "lucide-react";
 import "leaflet/dist/leaflet.css";
+import { SPECIES_OPTIONS } from "../../../shared/schema";
 
 interface PropertyHeatmapProps {
   propertyId: number;
@@ -214,7 +215,8 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     queryKey: [`/api/properties/${propertyId}/members`],
   });
 
-  const uniqueSpecies = Array.from(new Set(hunts.map((hunt: HuntData) => hunt.species)));
+  // Use complete species list from schema instead of just hunts data
+  const uniqueSpecies = SPECIES_OPTIONS;
   
   // In heatmap mode, always show all species for proper heat visualization
   const filteredHunts = hunts.filter((hunt: HuntData) => {
@@ -518,7 +520,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
 
               {/* Hunt markers or heatmap */}
               {isHeatmapMode ? (
-                <HeatmapLayer hunts={filteredHunts} />
+                <HeatmapLayer hunts={hunts} />
               ) : (
                 <HuntMarkers hunts={filteredHunts} getSpeciesIcon={getSpeciesIcon} />
               )}
