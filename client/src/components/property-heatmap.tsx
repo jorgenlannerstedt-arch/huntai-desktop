@@ -118,68 +118,52 @@ function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
   
   if (hunts.length === 0) {
     console.log('No hunts to display in heatmap');
-    return null;
+    return (
+      <Circle
+        center={[59.3293, 18.0686]}
+        radius={200}
+        pathOptions={{
+          color: '#ff0000',
+          fillColor: '#ff0000',
+          fillOpacity: 0.5,
+          weight: 2,
+          opacity: 0.8
+        }}
+      >
+        <Popup>Test circle - no hunt data</Popup>
+      </Circle>
+    );
   }
 
-  // Group hunts by proximity to create heat zones
-  const heatZones = hunts.reduce((zones: { [key: string]: { lat: number, lng: number, count: number } }, hunt) => {
-    // Use less precise rounding to group nearby hunts together
-    const gridLat = Math.round(hunt.latitude * 100) / 100;
-    const gridLng = Math.round(hunt.longitude * 100) / 100;
-    const key = `${gridLat}-${gridLng}`;
-    
-    if (zones[key]) {
-      zones[key].count++;
-    } else {
-      zones[key] = {
-        lat: hunt.latitude, // Use actual coordinates, not rounded
-        lng: hunt.longitude,
-        count: 1
-      };
-    }
-    
-    return zones;
-  }, {});
-
-  const zoneArray = Object.values(heatZones);
-  const maxCount = Math.max(...zoneArray.map(zone => zone.count), 1);
-  
-  console.log('Created', zoneArray.length, 'heat zones, max count:', maxCount);
+  console.log('First hunt coordinates:', hunts[0].latitude, hunts[0].longitude);
 
   return (
     <>
-      {zoneArray.map((zone, index) => {
-        const intensity = zone.count / maxCount;
-        const radius = 50 + (intensity * 150); // 50-200m radius
-        const opacity = 0.4 + (intensity * 0.4); // 0.4-0.8 opacity
+      {hunts.map((hunt, index) => {
+        // Simple approach: show a circle for each hunt
+        const colors = ['#ff0000', '#ff6600', '#ffcc00', '#00cc66', '#0066cc'];
+        const color = colors[index % colors.length];
         
-        // Color gradient from blue to red
-        let color = '#0066cc'; // blue for low intensity
-        if (intensity > 0.2) color = '#00cc66'; // green
-        if (intensity > 0.4) color = '#ffcc00'; // yellow
-        if (intensity > 0.6) color = '#ff6600'; // orange
-        if (intensity > 0.8) color = '#ff0000'; // red for high intensity
-
-        console.log(`Zone ${index}: intensity=${intensity.toFixed(2)}, count=${zone.count}, color=${color}`);
+        console.log(`Hunt ${index}: ${hunt.species} at ${hunt.latitude}, ${hunt.longitude}`);
 
         return (
           <Circle
-            key={`heat-${index}-${zone.lat}-${zone.lng}`}
-            center={[zone.lat, zone.lng]}
-            radius={radius}
+            key={`heat-simple-${hunt.id}`}
+            center={[hunt.latitude, hunt.longitude]}
+            radius={100}
             pathOptions={{
               color: color,
               fillColor: color,
-              fillOpacity: opacity,
-              weight: 1,
-              opacity: 0.8
+              fillOpacity: 0.6,
+              weight: 2,
+              opacity: 0.9
             }}
           >
             <Popup>
               <div className="text-sm">
-                <strong>{zone.count}</strong> jakt{zone.count !== 1 ? 'er' : ''} i detta område
+                <strong>{hunt.species}</strong>
                 <br />
-                <small>Intensitet: {(intensity * 100).toFixed(0)}%</small>
+                Jakt #{hunt.id}
               </div>
             </Popup>
           </Circle>
