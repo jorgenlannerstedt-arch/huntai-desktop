@@ -497,9 +497,9 @@ export default function PropertyDetailPage() {
                     {/* Hunt markers - only show harvested animals */}
                     {showHunts && hunts && hunts.length > 0 && hunts
                       .filter((hunt: Hunt) => {
-                        console.log('Hunt data:', hunt, 'hitLocation:', hunt.hitLocation);
-                        // Show all hunts for now to debug what's in the data
-                        return (!selectedSpecies || hunt.species === selectedSpecies);
+                        // Show only harvested animals (hitLocation exists and > 0, or if hitLocation doesn't exist assume it's harvested)
+                        const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
+                        return isHarvested && (!selectedSpecies || hunt.species === selectedSpecies);
                       })
                       .map((hunt: Hunt) => (
                         <Marker
