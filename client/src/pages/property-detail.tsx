@@ -7,7 +7,8 @@ import "leaflet/dist/leaflet.css";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -28,10 +29,19 @@ interface PropertyDetailData {
 export default function PropertyDetailPage() {
   const [, params] = useRoute("/property/:id");
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showHunters, setShowHunters] = useState(true);
+  const [showWildlife, setShowWildlife] = useState(true);
   const mapRef = useRef<L.Map | null>(null);
+  const huntersLayerRef = useRef<L.LayerGroup | null>(null);
+  const wildlifeLayerRef = useRef<L.LayerGroup | null>(null);
 
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
+    enabled: !!params?.id,
+  });
+
+  const { data: hunts } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'hunts'],
     enabled: !!params?.id,
   });
 
@@ -80,6 +90,10 @@ export default function PropertyDetailPage() {
 
       // Anpassa vyn till polygonen
       map.fitBounds(polygon.getBounds(), { padding: [20, 20] });
+      
+      // Skapa lager för jägare och vilt
+      huntersLayerRef.current = L.layerGroup().addTo(map);
+      wildlifeLayerRef.current = L.layerGroup().addTo(map);
     }
 
     return () => {
@@ -89,6 +103,82 @@ export default function PropertyDetailPage() {
       }
     };
   }, [property]);
+
+  // Uppdatera markörer när jaktdata laddas
+  useEffect(() => {
+    if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current || !hunts) return;
+
+    // Rensa befintliga markörer
+    huntersLayerRef.current.clearLayers();
+    wildlifeLayerRef.current.clearLayers();
+
+    (hunts as any[])?.forEach((hunt: any) => {
+      if (!hunt.latitude || !hunt.longitude) return;
+
+      // Jägarposition (blå markör)
+      if (showHunters) {
+        const hunterIcon = L.divIcon({
+          html: '<div class="w-3 h-3 bg-blue-500 border-2 border-white rounded-full shadow-lg"></div>',
+          className: 'custom-marker',
+          iconSize: [12, 12],
+          iconAnchor: [6, 6]
+        });
+
+        const hunterMarker = L.marker([hunt.latitude, hunt.longitude], { icon: hunterIcon });
+        hunterMarker.bindPopup(`
+          <div class="p-2 min-w-[200px]">
+            <h4 class="font-semibold text-blue-600">Jägarposition</h4>
+            <p class="text-sm"><strong>Jägare:</strong> ${hunt.user?.firstName || 'Okänd'} ${hunt.user?.lastName || ''}</p>
+            <p class="text-sm"><strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</p>
+            <p class="text-sm"><strong>Tid:</strong> ${hunt.huntTime || 'Ej angivet'}</p>
+            <p class="text-sm"><strong>Väder:</strong> ${hunt.weather || 'Ej angivet'}</p>
+          </div>
+        `);
+        huntersLayerRef.current!.addLayer(hunterMarker);
+      }
+
+      // Fällt vilt (röd markör om det finns shot)
+      if (showWildlife && hunt.shotTaken) {
+        const wildlifeIcon = L.divIcon({
+          html: '<div class="w-3 h-3 bg-red-500 border-2 border-white rounded-full shadow-lg"></div>',
+          className: 'custom-marker',
+          iconSize: [12, 12],
+          iconAnchor: [6, 6]
+        });
+
+        const wildlifeMarker = L.marker([hunt.latitude, hunt.longitude], { icon: wildlifeIcon });
+        wildlifeMarker.bindPopup(`
+          <div class="p-2 min-w-[200px]">
+            <h4 class="font-semibold text-red-600">Fällt vilt</h4>
+            <p class="text-sm"><strong>Art:</strong> ${hunt.species}</p>
+            <p class="text-sm"><strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</p>
+            <p class="text-sm"><strong>Tid:</strong> ${hunt.huntTime || 'Ej angivet'}</p>
+            <p class="text-sm"><strong>Avstånd:</strong> ${hunt.shotDistance || 'Ej angivet'} m</p>
+            <p class="text-sm"><strong>Ammunition:</strong> ${hunt.ammunitionType || 'Ej angivet'}</p>
+            ${hunt.animalWeight ? `<p class="text-sm"><strong>Vikt:</strong> ${hunt.animalWeight} kg</p>` : ''}
+          </div>
+        `);
+        wildlifeLayerRef.current!.addLayer(wildlifeMarker);
+      }
+    });
+  }, [hunts, showHunters, showWildlife]);
+
+  // Hantera visning/döljning av lager
+  useEffect(() => {
+    if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current) return;
+
+    if (showHunters) {
+      mapRef.current.addLayer(huntersLayerRef.current);
+    } else {
+      mapRef.current.removeLayer(huntersLayerRef.current);
+    }
+
+    if (showWildlife) {
+      mapRef.current.addLayer(wildlifeLayerRef.current);
+    } else {
+      mapRef.current.removeLayer(wildlifeLayerRef.current);
+    }
+  }, [showHunters, showWildlife]);
 
   useEffect(() => {
     if (mapRef.current) {
