@@ -1,6 +1,37 @@
+/* Leaflet CSS imports */
+@import 'leaflet/dist/leaflet.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Fix Leaflet map z-index issues */
+.leaflet-container {
+  z-index: 1 !important;
+}
+
+.leaflet-control-container {
+  z-index: 2 !important;
+}
+
+.leaflet-popup {
+  z-index: 3 !important;
+}
+
+/* Ensure dialog content has proper z-index */
+[data-radix-dialog-content] {
+  z-index: 50 !important;
+}
+
+/* Property minimap should not interfere with main map */
+.property-minimap {
+  z-index: 1 !important;
+}
+
+/* Main property boundary drawer map */
+.property-boundary-map {
+  z-index: 1 !important;
+}
 
 .trophy-grid {
   display: grid;

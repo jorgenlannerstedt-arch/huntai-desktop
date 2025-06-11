@@ -70,7 +70,7 @@ export default function PropertyBoundaryDrawer({
   };
 
   return (
-    <div className={className} style={{ position: 'relative', zIndex: 1 }}>
+    <div className={className} style={{ position: 'relative', zIndex: 1, minHeight: '400px' }}>
       <div className="mb-3 flex justify-between items-center">
         <div className="flex items-center gap-2 text-sm text-gray-600">
           <MapPin className="h-4 w-4" />
@@ -105,12 +105,12 @@ export default function PropertyBoundaryDrawer({
         </div>
       </div>
       
-      <div className="relative" style={{ zIndex: 1 }}>
+      <div className="relative w-full property-boundary-map" style={{ height: '350px', zIndex: 1 }}>
         <MapContainer
           center={mapCenter}
           zoom={13}
           style={{ height: '100%', width: '100%', zIndex: 1 }}
-          className="rounded-lg"
+          className="rounded-lg border leaflet-container"
         >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -132,13 +132,6 @@ export default function PropertyBoundaryDrawer({
               }}
             />
           )}
-          
-          {/* Show individual points */}
-          {coordinates.map((coord, index) => (
-            <div key={index}>
-              {/* Render markers manually with divIcon to avoid z-index issues */}
-            </div>
-          ))}
         </MapContainer>
       </div>
       
