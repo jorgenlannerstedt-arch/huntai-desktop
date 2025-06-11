@@ -707,8 +707,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteProperty(id: number): Promise<void> {
-    await db.update(huntingProperties)
-      .set({ isActive: false })
+    await db.delete(huntingProperties)
       .where(eq(huntingProperties.id, id));
   }
 
