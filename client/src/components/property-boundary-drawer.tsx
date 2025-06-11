@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { MapContainer, TileLayer, useMapEvents, Polygon, Marker, useMap } from "react-leaflet";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
-import { Trash2, RotateCcw, MapPin } from "lucide-react";
+import { Trash2, RotateCcw, MapPin, Edit3, Save, X } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
 interface PropertyBoundaryDrawerProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
   className?: string;
   initialBoundary?: number[][];
+  editMode?: boolean;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -53,12 +54,15 @@ function LocationFinder({ onLocationFound }: { onLocationFound: (lat: number, ln
 export default function PropertyBoundaryDrawer({ 
   onBoundaryComplete, 
   className = "",
-  initialBoundary = []
+  initialBoundary = [],
+  editMode = false
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [mapRef, setMapRef] = useState<any>(null);
+  const [isEditMode, setIsEditMode] = useState<boolean>(editMode);
+  const [selectedPointIndex, setSelectedPointIndex] = useState<number | null>(null);
   
   useEffect(() => {
     if (initialBoundary.length > 0) {
@@ -70,10 +74,55 @@ export default function PropertyBoundaryDrawer({
   }, [initialBoundary]);
 
   const handleMapClick = (lat: number, lng: number) => {
-    const newCoordinates = [...coordinates, [lat, lng]];
-    setCoordinates(newCoordinates);
+    if (!isEditMode) {
+      // Normal mode: add new points
+      const newCoordinates = [...coordinates, [lat, lng]];
+      setCoordinates(newCoordinates);
+      
+      if (newCoordinates.length >= 3) {
+        const center = calculatePolygonCenter(newCoordinates);
+        onBoundaryComplete(newCoordinates, center);
+      }
+    } else {
+      // Edit mode: add point at clicked location
+      const newCoordinates = [...coordinates, [lat, lng]];
+      setCoordinates(newCoordinates);
+      
+      if (newCoordinates.length >= 3) {
+        const center = calculatePolygonCenter(newCoordinates);
+        onBoundaryComplete(newCoordinates, center);
+      }
+    }
+  };
 
-    // Notify parent component
+  const handlePointClick = (index: number, e: any) => {
+    e.originalEvent.stopPropagation();
+    if (isEditMode) {
+      setSelectedPointIndex(selectedPointIndex === index ? null : index);
+    }
+  };
+
+  const handlePointDrag = (index: number, lat: number, lng: number) => {
+    const newCoordinates = [...coordinates];
+    newCoordinates[index] = [lat, lng];
+    setCoordinates(newCoordinates);
+    
+    if (newCoordinates.length >= 3) {
+      const center = calculatePolygonCenter(newCoordinates);
+      onBoundaryComplete(newCoordinates, center);
+    }
+  };
+
+  const removePoint = (index: number) => {
+    if (coordinates.length <= 3) {
+      alert("En jaktmark måste ha minst 3 punkter.");
+      return;
+    }
+    
+    const newCoordinates = coordinates.filter((_, i) => i !== index);
+    setCoordinates(newCoordinates);
+    setSelectedPointIndex(null);
+    
     if (newCoordinates.length >= 3) {
       const center = calculatePolygonCenter(newCoordinates);
       onBoundaryComplete(newCoordinates, center);
@@ -158,12 +207,21 @@ export default function PropertyBoundaryDrawer({
           <Marker
             key={index}
             position={[coord[0], coord[1]]}
+            draggable={isEditMode}
             icon={L.divIcon({
               className: 'custom-marker',
-              html: `<div style="background: #FF6B35; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
-              iconSize: [12, 12],
-              iconAnchor: [6, 6],
+              html: `<div style="background: ${isEditMode ? (selectedPointIndex === index ? '#10B981' : '#3B82F6') : '#FF6B35'}; width: ${isEditMode ? '16px' : '12px'}; height: ${isEditMode ? '16px' : '12px'}; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: ${isEditMode ? 'pointer' : 'default'};"></div>`,
+              iconSize: [isEditMode ? 16 : 12, isEditMode ? 16 : 12],
+              iconAnchor: [isEditMode ? 8 : 6, isEditMode ? 8 : 6],
             })}
+            eventHandlers={{
+              click: (e) => handlePointClick(index, e),
+              dragend: (e) => {
+                const marker = e.target;
+                const position = marker.getLatLng();
+                handlePointDrag(index, position.lat, position.lng);
+              }
+            }}
           />
         ))}
         
@@ -206,6 +264,31 @@ export default function PropertyBoundaryDrawer({
         >
           <MapPin className="h-4 w-4" />
         </Button>
+        
+        {coordinates.length >= 3 && (
+          <Button
+            size="sm"
+            variant={isEditMode ? "default" : "secondary"}
+            onClick={() => setIsEditMode(!isEditMode)}
+            className={isEditMode ? "bg-blue-600 hover:bg-blue-700 text-white shadow-md" : "bg-white hover:bg-gray-100 shadow-md"}
+            title={isEditMode ? "Spara ändringar" : "Redigera gränser"}
+          >
+            {isEditMode ? <Save className="h-4 w-4" /> : <Edit3 className="h-4 w-4" />}
+          </Button>
+        )}
+        
+        {selectedPointIndex !== null && isEditMode && (
+          <Button
+            size="sm"
+            variant="destructive"
+            onClick={() => removePoint(selectedPointIndex)}
+            className="bg-red-600 hover:bg-red-700 text-white shadow-md"
+            title="Ta bort vald punkt"
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        )}
+        
         <Button
           size="sm"
           variant="secondary"
