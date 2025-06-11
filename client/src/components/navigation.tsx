@@ -15,8 +15,8 @@ export default function Navigation() {
   return (
     <nav className="bg-gray-800 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-16">
-          <div className="flex items-center mr-12">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex items-center">
             <a href="/" className="flex items-center hover:opacity-80 transition-opacity">
               <Logo size="medium" className="mr-3" />
               <span className="text-white font-bold text-xl flex items-center">Huntbook</span>
@@ -24,7 +24,7 @@ export default function Navigation() {
           </div>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center flex-1 justify-center space-x-12">
+          <div className="hidden md:flex items-center space-x-6 flex-1 justify-center">
             <a 
               href="/"
               className="nav-btn text-white hover:text-amber transition-colors px-3 py-2 rounded flex items-center"
@@ -106,35 +106,37 @@ export default function Navigation() {
               Admin
             </a>
             
-            <div className="flex items-center ml-6 pl-6 border-l border-hunter min-w-0">
-              {user?.profileImageUrl ? (
-                <img 
-                  src={user.profileImageUrl} 
-                  alt="Profile" 
-                  className="h-8 w-8 rounded-full object-cover flex-shrink-0"
-                />
-              ) : (
-                <div className="h-8 w-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium flex-shrink-0">
-                  {user?.firstName?.[0] || user?.email?.[0] || '?'}
-                </div>
-              )}
-              <span className="text-white ml-2 font-medium truncate max-w-32">
-                {user?.firstName && user?.lastName 
-                  ? `${user.firstName} ${user.lastName}` 
-                  : user?.email || 'Hunter'
-                }
-              </span>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-white hover:text-amber ml-2 flex-shrink-0"
-                onClick={() => window.location.href = '/api/logout'}
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                </svg>
-              </Button>
-            </div>
+          </div>
+          
+          {/* Desktop User Section */}
+          <div className="hidden md:flex items-center">
+            {user?.profileImageUrl ? (
+              <img 
+                src={user.profileImageUrl} 
+                alt="Profile" 
+                className="h-8 w-8 rounded-full object-cover flex-shrink-0"
+              />
+            ) : (
+              <div className="h-8 w-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium flex-shrink-0">
+                {user?.firstName?.[0] || user?.email?.[0] || '?'}
+              </div>
+            )}
+            <span className="text-white ml-2 font-medium truncate max-w-24">
+              {user?.firstName && user?.lastName 
+                ? `${user.firstName} ${user.lastName}` 
+                : user?.email || 'Hunter'
+              }
+            </span>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white hover:text-amber ml-2 flex-shrink-0"
+              onClick={() => window.location.href = '/api/logout'}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </Button>
           </div>
           
           {/* Mobile menu button */}
