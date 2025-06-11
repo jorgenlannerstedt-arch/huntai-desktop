@@ -283,6 +283,42 @@ export const huntCommentsRelations = relations(huntComments, ({ one }) => ({
   }),
 }));
 
+export const huntingPropertiesRelations = relations(huntingProperties, ({ one, many }) => ({
+  owner: one(users, {
+    fields: [huntingProperties.ownerId],
+    references: [users.id],
+  }),
+  invitations: many(propertyInvitations),
+  members: many(propertyMembers),
+}));
+
+export const propertyInvitationsRelations = relations(propertyInvitations, ({ one }) => ({
+  property: one(huntingProperties, {
+    fields: [propertyInvitations.propertyId],
+    references: [huntingProperties.id],
+  }),
+  inviter: one(users, {
+    fields: [propertyInvitations.invitedBy],
+    references: [users.id],
+    relationName: "inviter",
+  }),
+  invitee: one(users, {
+    fields: [propertyInvitations.invitedUserId],
+    references: [users.id],
+  }),
+}));
+
+export const propertyMembersRelations = relations(propertyMembers, ({ one }) => ({
+  property: one(huntingProperties, {
+    fields: [propertyMembers.propertyId],
+    references: [huntingProperties.id],
+  }),
+  user: one(users, {
+    fields: [propertyMembers.userId],
+    references: [users.id],
+  }),
+}));
+
 // Zod schemas
 export const insertHuntSchema = createInsertSchema(hunts).omit({
   id: true,
@@ -323,6 +359,23 @@ export const insertTrophyCardSchema = z.object({
   imageUrl: z.string().min(10), // Basic length check for image data
 });
 
+export const insertHuntingPropertySchema = createInsertSchema(huntingProperties).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertPropertyMemberSchema = createInsertSchema(propertyMembers).omit({
+  id: true,
+  joinedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -342,6 +395,12 @@ export type InsertTrophyCard = z.infer<typeof insertTrophyCardSchema>;
 export type TrophyCard = typeof trophyCards.$inferSelect;
 export type AppSetting = typeof appSettings.$inferSelect;
 export type InsertAppSetting = typeof appSettings.$inferInsert;
+export type InsertHuntingProperty = z.infer<typeof insertHuntingPropertySchema>;
+export type HuntingProperty = typeof huntingProperties.$inferSelect;
+export type InsertPropertyInvitation = z.infer<typeof insertPropertyInvitationSchema>;
+export type PropertyInvitation = typeof propertyInvitations.$inferSelect;
+export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;
+export type PropertyMember = typeof propertyMembers.$inferSelect;
 
 // Hunt with user info type for API responses
 export type HuntWithUser = Hunt & {

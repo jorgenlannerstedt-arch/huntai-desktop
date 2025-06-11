@@ -8,6 +8,9 @@ import {
   huntLikes,
   huntComments,
   trophyCards,
+  huntingProperties,
+  propertyInvitations,
+  propertyMembers,
   type User,
   type UpsertUser,
   type Hunt,
@@ -27,6 +30,12 @@ import {
   type InsertHuntComment,
   type TrophyCard,
   type InsertTrophyCard,
+  type HuntingProperty,
+  type InsertHuntingProperty,
+  type PropertyInvitation,
+  type InsertPropertyInvitation,
+  type PropertyMember,
+  type InsertPropertyMember,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count, ne } from "drizzle-orm";
@@ -97,6 +106,27 @@ export interface IStorage {
   getTrophyCard(species: string): Promise<TrophyCard | undefined>;
   getAllTrophyCards(): Promise<TrophyCard[]>;
   deleteTrophyCard(species: string): Promise<void>;
+  
+  // Hunting property operations
+  createHuntingProperty(ownerId: string, property: InsertHuntingProperty): Promise<HuntingProperty>;
+  getUserProperties(userId: string): Promise<Array<HuntingProperty & { memberCount: number }>>;
+  getProperty(id: number): Promise<HuntingProperty | undefined>;
+  updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty>;
+  deleteProperty(id: number): Promise<void>;
+  getPropertyHunts(propertyId: number, userId?: string): Promise<Hunt[]>;
+  isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean>;
+  
+  // Property invitation operations
+  createPropertyInvitation(invitation: InsertPropertyInvitation): Promise<PropertyInvitation>;
+  getPropertyInvitations(propertyId: number): Promise<Array<PropertyInvitation & { inviter: User }>>;
+  getUserPropertyInvitations(userId: string): Promise<Array<PropertyInvitation & { property: HuntingProperty; inviter: User }>>;
+  acceptPropertyInvitation(inviteCode: string, userId: string): Promise<PropertyMember>;
+  declinePropertyInvitation(inviteCode: string): Promise<void>;
+  
+  // Property member operations
+  getPropertyMembers(propertyId: number): Promise<Array<PropertyMember & { user: User }>>;
+  removePropertyMember(propertyId: number, userId: string): Promise<void>;
+  updatePropertyMemberRole(propertyId: number, userId: string, role: string, permissions: string[]): Promise<PropertyMember>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -584,6 +614,321 @@ export class DatabaseStorage implements IStorage {
     await db.execute(sql`
       DELETE FROM trophy_cards WHERE species = ${species}
     `);
+  }
+
+  // Hunting property operations
+  async createHuntingProperty(ownerId: string, property: InsertHuntingProperty): Promise<HuntingProperty> {
+    const [newProperty] = await db.insert(huntingProperties).values({
+      ...property,
+      ownerId,
+    }).returning();
+    
+    // Add owner as property member with owner role
+    await db.insert(propertyMembers).values({
+      propertyId: newProperty.id,
+      userId: ownerId,
+      role: "owner",
+      permissions: ["contribute_hunts", "view_analytics", "manage_members", "manage_property"],
+    });
+    
+    return newProperty;
+  }
+
+  async getUserProperties(userId: string): Promise<Array<HuntingProperty & { memberCount: number }>> {
+    const result = await db.execute(sql`
+      SELECT 
+        p.*,
+        COUNT(pm.id) as member_count
+      FROM hunting_properties p
+      LEFT JOIN property_members pm ON p.id = pm.property_id
+      WHERE p.owner_id = ${userId} OR p.id IN (
+        SELECT property_id FROM property_members WHERE user_id = ${userId}
+      )
+      AND p.is_active = true
+      GROUP BY p.id
+      ORDER BY p.created_at DESC
+    `);
+    
+    return result.rows.map((row: any) => ({
+      id: row.id,
+      ownerId: row.owner_id,
+      name: row.name,
+      description: row.description,
+      boundaryCoordinates: row.boundary_coordinates,
+      centerLatitude: row.center_latitude,
+      centerLongitude: row.center_longitude,
+      isActive: row.is_active,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      memberCount: parseInt(row.member_count),
+    }));
+  }
+
+  async getProperty(id: number): Promise<HuntingProperty | undefined> {
+    const [property] = await db.select().from(huntingProperties).where(eq(huntingProperties.id, id));
+    return property;
+  }
+
+  async updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty> {
+    const [updated] = await db.update(huntingProperties)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(huntingProperties.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteProperty(id: number): Promise<void> {
+    await db.update(huntingProperties)
+      .set({ isActive: false })
+      .where(eq(huntingProperties.id, id));
+  }
+
+  async getPropertyHunts(propertyId: number, userId?: string): Promise<Hunt[]> {
+    const property = await this.getProperty(propertyId);
+    if (!property) return [];
+
+    const coordinates = property.boundaryCoordinates as number[][];
+    
+    let query = db.select().from(hunts);
+    
+    if (userId) {
+      // Get hunts from specific user within property bounds
+      query = query.where(eq(hunts.userId, userId));
+    } else {
+      // Get hunts from all property members
+      query = query.where(sql`
+        user_id IN (
+          SELECT user_id FROM property_members WHERE property_id = ${propertyId}
+        )
+      `);
+    }
+
+    const allHunts = await query.execute();
+    
+    // Filter hunts that are within property boundaries
+    return allHunts.filter(hunt => {
+      if (!hunt.latitude || !hunt.longitude) return false;
+      return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
+    });
+  }
+
+  async isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean> {
+    const property = await this.getProperty(propertyId);
+    if (!property) return false;
+
+    const coordinates = property.boundaryCoordinates as number[][];
+    return this.isPointInPolygon(latitude, longitude, coordinates);
+  }
+
+  private isPointInPolygon(lat: number, lng: number, polygon: number[][]): boolean {
+    let inside = false;
+    for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+      const xi = polygon[i][0], yi = polygon[i][1];
+      const xj = polygon[j][0], yj = polygon[j][1];
+      
+      if (((yi > lng) !== (yj > lng)) && (lat < (xj - xi) * (lng - yi) / (yj - yi) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  // Property invitation operations
+  async createPropertyInvitation(invitation: InsertPropertyInvitation): Promise<PropertyInvitation> {
+    const [newInvitation] = await db.insert(propertyInvitations).values(invitation).returning();
+    return newInvitation;
+  }
+
+  async getPropertyInvitations(propertyId: number): Promise<Array<PropertyInvitation & { inviter: User }>> {
+    const result = await db.execute(sql`
+      SELECT 
+        pi.*,
+        u.id as inviter_id,
+        u.username as inviter_username,
+        u.first_name as inviter_first_name,
+        u.last_name as inviter_last_name,
+        u.email as inviter_email,
+        u.profile_image_url as inviter_profile_image_url
+      FROM property_invitations pi
+      JOIN users u ON pi.invited_by = u.id
+      WHERE pi.property_id = ${propertyId}
+      AND pi.status = 'pending'
+      AND pi.expires_at > NOW()
+      ORDER BY pi.created_at DESC
+    `);
+
+    return result.rows.map((row: any) => ({
+      id: row.id,
+      propertyId: row.property_id,
+      invitedBy: row.invited_by,
+      invitedEmail: row.invited_email,
+      invitedUserId: row.invited_user_id,
+      status: row.status,
+      permissions: row.permissions,
+      inviteCode: row.invite_code,
+      expiresAt: row.expires_at,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      inviter: {
+        id: row.inviter_id,
+        username: row.inviter_username,
+        firstName: row.inviter_first_name,
+        lastName: row.inviter_last_name,
+        email: row.inviter_email,
+        profileImageUrl: row.inviter_profile_image_url,
+      },
+    }));
+  }
+
+  async getUserPropertyInvitations(userId: string): Promise<Array<PropertyInvitation & { property: HuntingProperty; inviter: User }>> {
+    const result = await db.execute(sql`
+      SELECT 
+        pi.*,
+        hp.name as property_name,
+        hp.description as property_description,
+        u.id as inviter_id,
+        u.username as inviter_username,
+        u.first_name as inviter_first_name,
+        u.last_name as inviter_last_name,
+        u.email as inviter_email,
+        u.profile_image_url as inviter_profile_image_url
+      FROM property_invitations pi
+      JOIN hunting_properties hp ON pi.property_id = hp.id
+      JOIN users u ON pi.invited_by = u.id
+      WHERE pi.invited_user_id = ${userId}
+      AND pi.status = 'pending'
+      AND pi.expires_at > NOW()
+      ORDER BY pi.created_at DESC
+    `);
+
+    return result.rows.map((row: any) => ({
+      id: row.id,
+      propertyId: row.property_id,
+      invitedBy: row.invited_by,
+      invitedEmail: row.invited_email,
+      invitedUserId: row.invited_user_id,
+      status: row.status,
+      permissions: row.permissions,
+      inviteCode: row.invite_code,
+      expiresAt: row.expires_at,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      property: {
+        id: row.property_id,
+        name: row.property_name,
+        description: row.property_description,
+      } as HuntingProperty,
+      inviter: {
+        id: row.inviter_id,
+        username: row.inviter_username,
+        firstName: row.inviter_first_name,
+        lastName: row.inviter_last_name,
+        email: row.inviter_email,
+        profileImageUrl: row.inviter_profile_image_url,
+      },
+    }));
+  }
+
+  async acceptPropertyInvitation(inviteCode: string, userId: string): Promise<PropertyMember> {
+    // Get the invitation
+    const [invitation] = await db.select()
+      .from(propertyInvitations)
+      .where(and(
+        eq(propertyInvitations.inviteCode, inviteCode),
+        eq(propertyInvitations.status, "pending")
+      ));
+
+    if (!invitation || invitation.expiresAt < new Date()) {
+      throw new Error("Invalid or expired invitation");
+    }
+
+    // Update invitation status
+    await db.update(propertyInvitations)
+      .set({ 
+        status: "accepted", 
+        invitedUserId: userId,
+        updatedAt: new Date() 
+      })
+      .where(eq(propertyInvitations.id, invitation.id));
+
+    // Create property member
+    const [member] = await db.insert(propertyMembers).values({
+      propertyId: invitation.propertyId,
+      userId,
+      role: "contributor",
+      permissions: invitation.permissions,
+    }).returning();
+
+    return member;
+  }
+
+  async declinePropertyInvitation(inviteCode: string): Promise<void> {
+    await db.update(propertyInvitations)
+      .set({ 
+        status: "declined",
+        updatedAt: new Date() 
+      })
+      .where(eq(propertyInvitations.inviteCode, inviteCode));
+  }
+
+  // Property member operations
+  async getPropertyMembers(propertyId: number): Promise<Array<PropertyMember & { user: User }>> {
+    const result = await db.execute(sql`
+      SELECT 
+        pm.*,
+        u.id as user_id,
+        u.username,
+        u.first_name,
+        u.last_name,
+        u.email,
+        u.profile_image_url
+      FROM property_members pm
+      JOIN users u ON pm.user_id = u.id
+      WHERE pm.property_id = ${propertyId}
+      ORDER BY 
+        CASE pm.role 
+          WHEN 'owner' THEN 1 
+          WHEN 'contributor' THEN 2 
+          ELSE 3 
+        END,
+        pm.joined_at ASC
+    `);
+
+    return result.rows.map((row: any) => ({
+      id: row.id,
+      propertyId: row.property_id,
+      userId: row.user_id,
+      role: row.role,
+      permissions: row.permissions,
+      joinedAt: row.joined_at,
+      user: {
+        id: row.user_id,
+        username: row.username,
+        firstName: row.first_name,
+        lastName: row.last_name,
+        email: row.email,
+        profileImageUrl: row.profile_image_url,
+      },
+    }));
+  }
+
+  async removePropertyMember(propertyId: number, userId: string): Promise<void> {
+    await db.delete(propertyMembers)
+      .where(and(
+        eq(propertyMembers.propertyId, propertyId),
+        eq(propertyMembers.userId, userId)
+      ));
+  }
+
+  async updatePropertyMemberRole(propertyId: number, userId: string, role: string, permissions: string[]): Promise<PropertyMember> {
+    const [updated] = await db.update(propertyMembers)
+      .set({ role, permissions })
+      .where(and(
+        eq(propertyMembers.propertyId, propertyId),
+        eq(propertyMembers.userId, userId)
+      ))
+      .returning();
+    return updated;
   }
 }
 
