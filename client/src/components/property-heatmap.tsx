@@ -600,7 +600,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
 
               {/* Hunt markers or heatmap */}
               {isHeatmapMode ? (
-                <HeatmapLayer hunts={hunts} />
+                <HeatmapLayer hunts={filteredHunts} />
               ) : (
                 <HuntMarkers hunts={filteredHunts} getSpeciesIcon={getSpeciesIcon} />
               )}
