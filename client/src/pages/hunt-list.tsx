@@ -128,7 +128,7 @@ export default function HuntList() {
               return years.map(year => (
                 <div key={year}>
                   {/* Year Header */}
-                  <h2 className="text-xl font-bold text-charcoal mb-4 mt-6 first:mt-0">{year}</h2>
+                  <h2 className="text-lg font-bold text-charcoal mb-4 mt-6 first:mt-0">{year}</h2>
                   
                   {/* Hunts for this year */}
                   <div className="space-y-4">
