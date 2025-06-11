@@ -94,11 +94,17 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     queryKey: [`/api/properties/${propertyId}/members`],
   });
 
+  const uniqueSpecies = Array.from(new Set(hunts.map((hunt: HuntData) => hunt.species)));
+  
   const filteredHunts = hunts.filter((hunt: HuntData) => 
     selectedSpecies === "all" || hunt.species === selectedSpecies
   );
 
-  const uniqueSpecies = Array.from(new Set(hunts.map((hunt: HuntData) => hunt.species)));
+  // Debug logging
+  console.log('Selected species:', selectedSpecies);
+  console.log('Total hunts:', hunts.length);
+  console.log('Filtered hunts:', filteredHunts.length);
+  console.log('Unique species:', uniqueSpecies);
   const huntStats = calculateHuntStats(filteredHunts);
 
   useEffect(() => {
@@ -326,6 +332,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
               className="w-full h-96 rounded-lg"
               style={{ height: '400px' }}
               ref={setMapRef}
+              key={`${selectedSpecies}-${selectedUserId}-${filteredHunts.length}`}
             >
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
