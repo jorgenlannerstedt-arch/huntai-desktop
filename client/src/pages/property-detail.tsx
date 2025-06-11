@@ -530,17 +530,17 @@ export default function PropertyDetailPage() {
                           <Tooltip permanent={false} direction="top" offset={[0, -10]} opacity={0.9}>
                             <div className="text-xs">
                               <strong>{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
-                              {hunt.date ? new Date(hunt.date).toLocaleDateString('sv-SE') : 'Okänt datum'}
-                              {hunt.distance && <><br />Skottavstånd: {hunt.distance}m</>}
+                              {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}
+                              {hunt.shootingDistance && <><br />Skottavstånd: {hunt.shootingDistance}m</>}
                             </div>
                           </Tooltip>
                           <Popup>
                             <div className="p-2 min-w-[200px]">
                               <h3 className="font-semibold text-sm mb-2">Fällt {hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</h3>
                               <div className="space-y-1 text-xs">
-                                <p><span className="font-medium">Datum:</span> {hunt.date ? new Date(hunt.date).toLocaleDateString('sv-SE') : 'Okänt datum'}</p>
-                                <p><span className="font-medium">Tid:</span> {hunt.time}</p>
-                                {hunt.distance && <p><span className="font-medium">Skottavstånd:</span> {hunt.distance}m</p>}
+                                <p><span className="font-medium">Datum:</span> {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}</p>
+                                <p><span className="font-medium">Tid:</span> {hunt.huntTime}</p>
+                                {hunt.shootingDistance && <p><span className="font-medium">Skottavstånd:</span> {hunt.shootingDistance}m</p>}
                                 {hunt.notes && (
                                   <p><span className="font-medium">Anteckningar:</span> {hunt.notes}</p>
                                 )}
