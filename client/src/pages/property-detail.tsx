@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { MapContainer, TileLayer, Polygon, Popup, Marker } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Popup, Marker, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,20 @@ interface Hunt {
   shotTaken: boolean;
   distance?: number;
   notes?: string;
+}
+
+// Component to handle map resize when fullscreen changes
+function MapResizer({ isFullscreen }: { isFullscreen: boolean }) {
+  const map = useMap();
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [isFullscreen, map]);
+  
+  return null;
 }
 
 export default function PropertyDetailPage() {
@@ -317,6 +331,7 @@ export default function PropertyDetailPage() {
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
                   >
+                    <MapResizer isFullscreen={isFullscreen} />
                     <TileLayer
                       url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                       attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
