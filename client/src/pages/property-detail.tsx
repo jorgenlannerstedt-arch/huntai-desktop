@@ -247,30 +247,7 @@ export default function PropertyDetailPage() {
                 </Button>
               </div>
 
-              <div className="border-t pt-4">
-                <h4 className="font-medium text-sm mb-2">Markgränser</h4>
-                <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
-                  <div>Gränspunkter: {property.boundaryCoordinates?.length || 0}</div>
-                  {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
-                    <div>
-                      <p className="mb-1">Första 5 koordinaterna:</p>
-                      <div className="max-h-32 overflow-y-auto space-y-1 text-xs font-mono">
-                        {property.boundaryCoordinates.slice(0, 5).map((coord, index) => (
-                          <div key={index} className="flex justify-between">
-                            <span>Punkt {index + 1}:</span>
-                            <span>{coord[0].toFixed(6)}, {coord[1].toFixed(6)}</span>
-                          </div>
-                        ))}
-                        {property.boundaryCoordinates.length > 5 && (
-                          <div className="text-gray-500">
-                            ... och {property.boundaryCoordinates.length - 5} till
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+
             </CardContent>
           </Card>
           
