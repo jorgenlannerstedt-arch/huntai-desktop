@@ -35,6 +35,11 @@ export default function HuntList() {
     enabled: isAuthenticated && !!species,
   });
 
+  // Get custom background for hunt list
+  const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/hunt-list-background'],
+  });
+
   if (isLoading || !isAuthenticated) {
     return null;
   }
@@ -42,11 +47,14 @@ export default function HuntList() {
   const speciesDisplayName = species ? 
     species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
 
+  // Use custom background if available, otherwise fallback to default
+  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+
   return (
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
+        backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
@@ -105,22 +113,22 @@ export default function HuntList() {
                 className="cursor-pointer hover:shadow-lg transition-shadow"
                 onClick={() => window.location.href = `/hunt/${hunt.id}`}
               >
-                <CardContent className="p-6">
-                  <div className="flex gap-4 mb-4">
-                    {/* Hunt Image */}
+                <CardContent className="p-0">
+                  <div className="flex h-32">
+                    {/* Full-height Hunt Image */}
                     {hunt.huntImageUrl && (
-                      <div className="flex-shrink-0">
+                      <div className="flex-shrink-0 w-32 h-32">
                         <img 
                           src={hunt.huntImageUrl} 
                           alt="Jaktbild" 
-                          className="w-20 h-20 object-cover rounded-lg border-2 border-gray-200"
+                          className="w-full h-full object-cover rounded-l-lg"
                         />
                       </div>
                     )}
                     
                     {/* Content */}
-                    <div className="flex-grow">
-                      <div className="flex justify-between items-start mb-4">
+                    <div className="flex-grow p-6 flex flex-col justify-between">
+                      <div className="flex justify-between items-start mb-2">
                         <div>
                           <h3 className="font-bold text-lg text-charcoal">
                             {(() => {
@@ -132,16 +140,16 @@ export default function HuntList() {
                               return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
                             })()}
                           </h3>
-                          <p className="text-gray-600">{hunt.location}</p>
+                          <p className="text-gray-600 text-sm">{hunt.location}</p>
                         </div>
                         <div className="text-right">
-                          <p className="text-sm text-gray-500">Avstånd</p>
-                          <p className="font-bold text-forest">
+                          <p className="text-xs text-gray-500">Avstånd</p>
+                          <p className="font-bold text-forest text-sm">
                             {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
                           </p>
                         </div>
                       </div>
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="grid grid-cols-2 gap-4 text-xs">
                         <div>
                           <p className="text-gray-500">Skott</p>
                           <p className="font-medium">{hunt.shotsFired || 1}</p>
@@ -150,7 +158,7 @@ export default function HuntList() {
                           <p className="text-gray-500">Vapen</p>
                           <p className="font-medium">
                             {hunt.weapon ? 
-                              (hunt.weapon.length > 20 ? hunt.weapon.substring(0, 20) + '...' : hunt.weapon) 
+                              (hunt.weapon.length > 15 ? hunt.weapon.substring(0, 15) + '...' : hunt.weapon) 
                               : 'Ej angivet'
                             }
                           </p>
