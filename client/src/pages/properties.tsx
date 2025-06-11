@@ -48,10 +48,19 @@ export default function PropertiesPage() {
 
   const createPropertyMutation = useMutation({
     mutationFn: async (data: CreatePropertyData) => {
-      return apiRequest('/api/properties', {
+      const response = await fetch('/api/properties', {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify(data),
       });
+      
+      if (!response.ok) {
+        throw new Error('Failed to create property');
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
