@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, MapPin, Target, Users } from "lucide-react";
 import "leaflet/dist/leaflet.css";
@@ -39,10 +40,41 @@ interface PropertyData {
   memberCount: number;
 }
 
+function LocationFinder({ onLocationFound }: { onLocationFound: (lat: number, lng: number) => void }) {
+  const map = useMap();
+
+  const findLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          map.setView([lat, lng], 15);
+          onLocationFound(lat, lng);
+        },
+        (error) => {
+          console.error("Error getting location:", error);
+          alert("Kunde inte hämta din position. Kontrollera att platsåtkomst är aktiverat.");
+        }
+      );
+    } else {
+      alert("Geolocation stöds inte av din webbläsare.");
+    }
+  };
+
+  useEffect(() => {
+    (map as any).findUserLocation = findLocation;
+  }, [map]);
+
+  return null;
+}
+
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [mapRef, setMapRef] = useState<any>(null);
 
   const { data: property } = useQuery<PropertyData>({
     queryKey: [`/api/properties/${propertyId}`],

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, useMapEvents, Polygon, Marker } from "react-leaflet";
+import { MapContainer, TileLayer, useMapEvents, Polygon, Marker, useMap } from "react-leaflet";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
-import { Trash2, RotateCcw } from "lucide-react";
+import { Trash2, RotateCcw, MapPin } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
 interface PropertyBoundaryDrawerProps {
@@ -20,6 +20,36 @@ function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => v
   return null;
 }
 
+function LocationFinder({ onLocationFound }: { onLocationFound: (lat: number, lng: number) => void }) {
+  const map = useMap();
+
+  const findLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          map.setView([lat, lng], 15);
+          onLocationFound(lat, lng);
+        },
+        (error) => {
+          console.error("Error getting location:", error);
+          alert("Kunde inte hämta din position. Kontrollera att platsåtkomst är aktiverat.");
+        }
+      );
+    } else {
+      alert("Geolocation stöds inte av din webbläsare.");
+    }
+  };
+
+  useEffect(() => {
+    // Store the find location function on the map instance so it can be called from outside
+    (map as any).findUserLocation = findLocation;
+  }, [map]);
+
+  return null;
+}
+
 export default function PropertyBoundaryDrawer({ 
   onBoundaryComplete, 
   className = "",
@@ -27,6 +57,8 @@ export default function PropertyBoundaryDrawer({
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [mapRef, setMapRef] = useState<any>(null);
   
   useEffect(() => {
     if (initialBoundary.length > 0) {
@@ -90,6 +122,17 @@ export default function PropertyBoundaryDrawer({
     }
   };
 
+  const handleLocationFound = (lat: number, lng: number) => {
+    setUserLocation([lat, lng]);
+    setMapCenter([lat, lng]);
+  };
+
+  const findMyLocation = () => {
+    if (mapRef?.findUserLocation) {
+      mapRef.findUserLocation();
+    }
+  };
+
   // Convert coordinates to Leaflet format [lat, lng]
   const polygonPositions = coordinates.map(coord => [coord[0], coord[1]] as [number, number]);
 
@@ -100,6 +143,7 @@ export default function PropertyBoundaryDrawer({
         zoom={13}
         className="w-full h-full rounded-lg"
         style={{ height: '100%', minHeight: '400px' }}
+        ref={setMapRef}
       >
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -107,6 +151,7 @@ export default function PropertyBoundaryDrawer({
         />
         
         <MapEvents onMapClick={handleMapClick} />
+        <LocationFinder onLocationFound={handleLocationFound} />
         
         {/* Show individual markers for each point */}
         {coordinates.map((coord, index) => (
@@ -121,6 +166,19 @@ export default function PropertyBoundaryDrawer({
             })}
           />
         ))}
+        
+        {/* Show user location marker */}
+        {userLocation && (
+          <Marker
+            position={userLocation}
+            icon={L.divIcon({
+              className: 'user-location-marker',
+              html: `<div style="background: #2563eb; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(37,99,235,0.5); animation: pulse 2s infinite;"></div>`,
+              iconSize: [16, 16],
+              iconAnchor: [8, 8],
+            })}
+          />
+        )}
         
         {/* Show polygon when we have at least 3 points */}
         {coordinates.length >= 3 && (
@@ -142,9 +200,19 @@ export default function PropertyBoundaryDrawer({
         <Button
           size="sm"
           variant="secondary"
+          onClick={findMyLocation}
+          className="bg-white hover:bg-gray-100 shadow-md"
+          title="Hitta min plats"
+        >
+          <MapPin className="h-4 w-4" />
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
           onClick={undoLastPoint}
           disabled={coordinates.length === 0}
           className="bg-white hover:bg-gray-100 shadow-md"
+          title="Ångra senaste punkt"
         >
           <RotateCcw className="h-4 w-4" />
         </Button>
@@ -154,6 +222,7 @@ export default function PropertyBoundaryDrawer({
           onClick={clearPolygon}
           disabled={coordinates.length === 0}
           className="bg-white hover:bg-gray-100 shadow-md"
+          title="Rensa alla punkter"
         >
           <Trash2 className="h-4 w-4" />
         </Button>
