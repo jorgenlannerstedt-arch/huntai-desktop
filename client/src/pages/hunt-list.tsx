@@ -145,7 +145,7 @@ export default function HuntList() {
                         </div>
                         <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
                       </div>
-                      <div className="grid grid-cols-4 gap-3 text-xs text-left">
+                      <div className="flex gap-6 text-xs">
                         <div className="text-left">
                           <p className="text-gray-500">Skott</p>
                           <p className="font-medium">{hunt.shotsFired || 1}</p>
