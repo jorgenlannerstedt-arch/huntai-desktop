@@ -338,41 +338,32 @@ export default function PropertiesPage() {
               className="hover:shadow-lg transition-shadow cursor-pointer"
               onClick={() => handlePropertyClick(property)}
             >
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <CardTitle className="text-lg">{property.name}</CardTitle>
-                    <CardDescription className="mt-2">
-                      {property.description || "Ingen beskrivning"}
-                    </CardDescription>
-                  </div>
-                  <Badge variant={property.isActive ? "default" : "secondary"}>
-                    {property.isActive ? "Aktiv" : "Inaktiv"}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Users className="h-4 w-4 mr-2" />
-                    {property.memberCount} medlem{property.memberCount !== 1 ? "mar" : ""}
-                  </div>
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Skapad {new Date(property.createdAt).toLocaleDateString('sv-SE')}
-                  </div>
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <MapPin className="h-4 w-4 mr-2" />
-                    {property.centerLatitude.toFixed(4)}, {property.centerLongitude.toFixed(4)}
-                  </div>
-                </div>
-                
-                {/* Liten kartminiatyr */}
-                <div className="mt-4 mb-4">
+              <CardContent className="p-4">
+                {/* Kartminiatyr som huvudfokus */}
+                <div className="mb-3">
                   <PropertyHeatmap 
                     propertyId={property.id}
-                    className="h-24 w-full rounded-lg border"
+                    className="h-32 w-full rounded-lg border"
                   />
+                </div>
+                
+                {/* Minimal information */}
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <h3 className="font-semibold text-base">{property.name}</h3>
+                    <Badge variant={property.isActive ? "default" : "secondary"} className="text-xs">
+                      {property.isActive ? "Aktiv" : "Inaktiv"}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
+                    <span className="flex items-center">
+                      <Users className="h-3 w-3 mr-1" />
+                      {property.memberCount}
+                    </span>
+                    <span className="text-xs">
+                      Klicka för detaljer
+                    </span>
+                  </div>
                 </div>
               </CardContent>
             </Card>
