@@ -63,6 +63,7 @@ export default function PropertyBoundaryDrawer({
   const [mapRef, setMapRef] = useState<any>(null);
   const [isEditMode, setIsEditMode] = useState<boolean>(editMode);
   const [selectedPointIndex, setSelectedPointIndex] = useState<number | null>(null);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   
   useEffect(() => {
     if (initialBoundary.length > 0) {
@@ -177,8 +178,34 @@ export default function PropertyBoundaryDrawer({
   };
 
   const findMyLocation = () => {
-    if (mapRef?.findUserLocation) {
-      mapRef.findUserLocation();
+    if (navigator.geolocation) {
+      setIsLoadingLocation(true);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          setUserLocation([lat, lng]);
+          setMapCenter([lat, lng]);
+          
+          // If map ref is available, also update map view
+          if (mapRef) {
+            mapRef.setView([lat, lng], 15);
+          }
+          setIsLoadingLocation(false);
+        },
+        (error) => {
+          console.error("Error getting location:", error);
+          alert("Kunde inte hämta din position. Kontrollera att platsåtkomst är aktiverat.");
+          setIsLoadingLocation(false);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0
+        }
+      );
+    } else {
+      alert("Geolocation stöds inte av din webbläsare.");
     }
   };
 
@@ -259,10 +286,15 @@ export default function PropertyBoundaryDrawer({
           size="sm"
           variant="secondary"
           onClick={findMyLocation}
+          disabled={isLoadingLocation}
           className="bg-white hover:bg-gray-100 shadow-md"
           title="Hitta min plats"
         >
-          <MapPin className="h-4 w-4" />
+          {isLoadingLocation ? (
+            <div className="h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-orange-600"></div>
+          ) : (
+            <MapPin className="h-4 w-4" />
+          )}
         </Button>
         
         {coordinates.length >= 3 && (
