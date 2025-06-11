@@ -332,11 +332,33 @@ export default function PropertiesPage() {
                     </div>
                   </form>
                 </Form>
-              </DialogContent>
-            </Dialog>
-          </CardContent>
-        </Card>
-      ) : (
+                </DialogContent>
+              </Dialog>
+            )}
+          </div>
+          <p className="text-gray-600 mb-6">
+            Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
+          </p>
+        </div>
+        
+        {properties.length === 0 ? (
+          <Card className="text-center py-12">
+            <CardContent>
+              <h3 className="text-lg font-medium mb-4">Ingen jaktmark ännu</h3>
+              <p className="text-gray-600 mb-6">
+                Skapa din första jaktmark för att börja spåra jakter och hantera medlemmar
+              </p>
+              <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="bg-orange-600 hover:bg-orange-700">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Skapa en jaktmark till
+                  </Button>
+                </DialogTrigger>
+              </Dialog>
+            </CardContent>
+          </Card>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {properties.map((property: HuntingProperty) => (
             <Card key={property.id} className="hover:shadow-lg transition-shadow cursor-pointer">
