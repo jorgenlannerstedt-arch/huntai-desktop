@@ -201,6 +201,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post("/api/hunts/:id/share", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Check if hunt exists and user owns it
+      const existingHunt = await storage.getHunt(huntId);
+      if (!existingHunt) {
+        return res.status(404).json({ message: "Hunt not found" });
+      }
+      
+      if (existingHunt.userId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Get user's friends
+      const friends = await storage.getFriends(userId);
+      const user = await storage.getUser(userId);
+      
+      // Send notification to each friend
+      for (const friend of friends) {
+        await storage.createNotification({
+          userId: friend.id,
+          fromUserId: userId,
+          type: "hunt_shared",
+          title: "Jakt delad",
+          message: `${user?.firstName || user?.username || 'En vän'} delade en jakt: ${existingHunt.species}`,
+          huntId: huntId,
+        });
+      }
+      
+      res.json({ success: true, friendCount: friends.length });
+    } catch (error) {
+      console.error("Error sharing hunt:", error);
+      res.status(500).json({ message: "Failed to share hunt" });
+    }
+  });
+
   app.delete("/api/hunts/:id", isAuthenticated, async (req: any, res) => {
     try {
       const huntId = parseInt(req.params.id);

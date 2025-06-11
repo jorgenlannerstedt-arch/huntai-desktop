@@ -92,6 +92,36 @@ export default function HuntDetail() {
     },
   });
 
+  // Share hunt mutation
+  const shareHuntMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch(`/api/hunts/${id}/share`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      if (!response.ok) {
+        throw new Error('Failed to share hunt');
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Delat",
+        description: `Jakten har delats med ${data.friendCount} vänner.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/notifications'] });
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte dela jakten. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   // Delete hunt mutation
   const deleteHuntMutation = useMutation({
     mutationFn: async () => {
@@ -138,6 +168,10 @@ export default function HuntDetail() {
   const handleCancel = () => {
     setIsEditing(false);
     setEditData({});
+  };
+
+  const handleShare = () => {
+    shareHuntMutation.mutate();
   };
 
   const handleDelete = () => {
@@ -235,29 +269,18 @@ export default function HuntDetail() {
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-bold text-xl text-charcoal">Jaktinformation</h3>
                   {!isEditing ? (
-                    <div className="space-x-2">
-                      <Button 
-                        onClick={handleEdit}
-                        variant="outline"
-                        size="sm"
-                        className="text-forest border-forest hover:bg-forest hover:text-white"
-                      >
-                        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                        </svg>
-                        Redigera
-                      </Button>
-                      <Button 
-                        onClick={handleDelete}
-                        disabled={deleteHuntMutation.isPending}
-                        variant="outline"
-                        size="sm"
-                        className="text-red-600 border-red-600 hover:bg-red-600 hover:text-white"
-                      >
-                        <Trash2 className="w-4 h-4 mr-2" />
-                        {deleteHuntMutation.isPending ? "Raderar..." : "Radera"}
-                      </Button>
-                    </div>
+                    <Button 
+                      onClick={handleShare}
+                      disabled={shareHuntMutation.isPending}
+                      variant="outline"
+                      size="sm"
+                      className="text-orange-600 border-orange-600 hover:bg-orange-600 hover:text-white"
+                    >
+                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
+                      </svg>
+                      {shareHuntMutation.isPending ? "Delar..." : "Dela"}
+                    </Button>
                   ) : (
                     <div className="space-x-2">
                       <Button 
@@ -474,6 +497,33 @@ export default function HuntDetail() {
                     {!isEditing && (
                       <div className="mt-8">
                         <HuntInteractions huntId={hunt.id} />
+                      </div>
+                    )}
+
+                    {/* Edit and Delete buttons at bottom */}
+                    {!isEditing && (
+                      <div className="mt-8 pt-6 border-t border-gray-200 flex justify-end space-x-2">
+                        <Button 
+                          onClick={handleEdit}
+                          variant="outline"
+                          size="sm"
+                          className="text-forest border-forest hover:bg-forest hover:text-white"
+                        >
+                          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                          </svg>
+                          Redigera
+                        </Button>
+                        <Button 
+                          onClick={handleDelete}
+                          disabled={deleteHuntMutation.isPending}
+                          variant="outline"
+                          size="sm"
+                          className="text-red-600 border-red-600 hover:bg-red-600 hover:text-white"
+                        >
+                          <Trash2 className="w-4 h-4 mr-2" />
+                          {deleteHuntMutation.isPending ? "Raderar..." : "Radera"}
+                        </Button>
                       </div>
                     )}
                   </>
