@@ -1,9 +1,9 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
-import { MapPin, Trash2, RotateCcw } from "lucide-react";
+import { MapPin, Trash2, RotateCcw, Navigation } from "lucide-react";
 
 interface PropertyBoundaryDrawerProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -28,7 +28,46 @@ export default function PropertyBoundaryDrawer({
   editMode = false
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
-  const [mapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
+  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+
+  // Automatically get user location on component mount
+  useEffect(() => {
+    if (initialBoundary.length === 0) { // Only for new properties, not editing
+      getCurrentLocation();
+    }
+  }, [initialBoundary.length]);
+
+  const getCurrentLocation = () => {
+    setIsLoadingLocation(true);
+    
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const newCenter: [number, number] = [lat, lng];
+          
+          setUserLocation(newCenter);
+          setMapCenter(newCenter);
+          setIsLoadingLocation(false);
+        },
+        (error) => {
+          console.warn("Geolocation error:", error);
+          setIsLoadingLocation(false);
+          // Keep default Stockholm location
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 300000 // 5 minutes
+        }
+      );
+    } else {
+      setIsLoadingLocation(false);
+    }
+  };
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
     const newCoordinates = [...coordinates, [lat, lng]];
@@ -80,6 +119,16 @@ export default function PropertyBoundaryDrawer({
           )}
         </div>
         <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={getCurrentLocation}
+            disabled={isLoadingLocation}
+          >
+            <Navigation className="h-4 w-4 mr-1" />
+            {isLoadingLocation ? "Söker..." : "Hitta min plats"}
+          </Button>
           {coordinates.length > 0 && (
             <Button
               type="button"
