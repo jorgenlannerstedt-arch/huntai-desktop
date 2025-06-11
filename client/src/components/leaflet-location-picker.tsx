@@ -666,6 +666,29 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Current Location Button */}
+        <div className="flex gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={getCurrentLocation}
+            disabled={isGettingLocation}
+            className="flex-1"
+          >
+            {isGettingLocation ? (
+              <>
+                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
+                Hämtar position...
+              </>
+            ) : (
+              <>
+                <MapPin className="w-4 h-4 mr-2" />
+                Använd Min Position
+              </>
+            )}
+          </Button>
+        </div>
+
         {/* Search Field */}
         <div className="flex gap-2">
           <div className="flex-1 relative search-container">
@@ -729,28 +752,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin" />
             ) : (
               "Sök"
-            )}
-          </Button>
-        </div>
-
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={getCurrentLocation}
-            disabled={isGettingLocation}
-            className="flex-1"
-          >
-            {isGettingLocation ? (
-              <>
-                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
-                Hämtar position...
-              </>
-            ) : (
-              <>
-                <MapPin className="w-4 h-4 mr-2" />
-                Använd Min Position
-              </>
             )}
           </Button>
         </div>
