@@ -247,7 +247,7 @@ export default function PropertyDetailPage() {
   return (
     <>
       <Navigation />
-      <div className="container mx-auto p-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="mb-6">
           <div className="flex justify-start mb-4">
             <Link href="/properties">
