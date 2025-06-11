@@ -156,7 +156,7 @@ export default function HuntList() {
                         </div>
                         <div className="text-left">
                           <p className="text-gray-500">Avstånd</p>
-                          <p className="font-medium text-orange-600">
+                          <p className="font-medium">
                             {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
                           </p>
                         </div>
