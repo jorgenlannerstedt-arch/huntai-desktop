@@ -85,10 +85,10 @@ export default function PropertyDetailPage() {
   });
 
   const handleDeleteProperty = () => {
-    if (!property) return;
+    if (!property || !params?.id) return;
     
     if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
-      deletePropertyMutation.mutate(property.id);
+      deletePropertyMutation.mutate(parseInt(params.id));
     }
   };
 
