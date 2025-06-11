@@ -275,7 +275,7 @@ export default function PropertyDetailPage() {
           </Card>
           
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-            {property && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? (
+            {property && property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 ? (
               <MapContainer
                 center={[property.centerLatitude, property.centerLongitude]}
                 zoom={15}
