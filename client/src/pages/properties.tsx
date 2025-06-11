@@ -238,6 +238,81 @@ export default function PropertiesPage() {
                   Skapa din första jaktmark
                 </Button>
               </DialogTrigger>
+              <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>Skapa ny jaktmark</DialogTitle>
+                  <DialogDescription>
+                    Fyll i information om din jaktmark och rita upp gränserna på kartan
+                  </DialogDescription>
+                </DialogHeader>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Fastighetsnamn *</FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="t.ex. Skogsgläntan"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="description"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Beskrivning (valfritt)</FormLabel>
+                            <FormControl>
+                              <Textarea
+                                placeholder="Beskriv din jaktmark..."
+                                className="min-h-[80px]"
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+
+                    <div className="space-y-4">
+                      <Label className="text-base font-medium">Rita markgränser</Label>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
+                      </p>
+                      <PropertyBoundaryDrawer 
+                        onBoundaryComplete={handleBoundaryComplete}
+                        className="h-96 w-full rounded-lg border"
+                      />
+                    </div>
+
+                    <div className="flex justify-end gap-3">
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        onClick={() => setIsCreateDialogOpen(false)}
+                      >
+                        Avbryt
+                      </Button>
+                      <Button 
+                        type="submit" 
+                        disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
+                        className="bg-orange-600 hover:bg-orange-700"
+                      >
+                        {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </DialogContent>
             </Dialog>
           </CardContent>
         </Card>
