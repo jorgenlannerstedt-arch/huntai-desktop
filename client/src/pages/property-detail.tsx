@@ -9,7 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -63,6 +66,8 @@ export default function PropertyDetailPage() {
   const [showHunts, setShowHunts] = useState(false);
   const [selectedSpecies, setSelectedSpecies] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(15);
+  const [showInviteDialog, setShowInviteDialog] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState("");
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -219,7 +224,7 @@ export default function PropertyDetailPage() {
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0">
             <CardHeader className="pb-4">
-              <CardTitle className="text-lg">Markinformation</CardTitle>
+              <CardTitle className="text-lg">{property.name}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
@@ -243,16 +248,7 @@ export default function PropertyDetailPage() {
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-3">Kartlager</h4>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <NavigationIcon className="h-4 w-4 text-blue-500" />
-                      <span className="text-sm">Jägare</span>
-                    </div>
-                    <Switch
-                      checked={showHunters}
-                      onCheckedChange={setShowHunters}
-                    />
-                  </div>
+
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Target className="h-4 w-4 text-red-500" />
@@ -301,11 +297,22 @@ export default function PropertyDetailPage() {
 
 
               <div className="border-t pt-4">
-                <h4 className="font-medium text-sm mb-2">Åtgärder</h4>
+                <h4 className="font-medium text-sm mb-3">Jägare</h4>
+                <Button
+                  onClick={() => setShowInviteDialog(true)}
+                  className="w-full mb-4"
+                  variant="outline"
+                >
+                  <UserPlus className="h-4 w-4 mr-2" />
+                  Bjud in jägare
+                </Button>
+              </div>
+
+              <div className="border-t pt-4">
                 <Button
                   onClick={handleDeleteProperty}
                   disabled={deletePropertyMutation.isPending}
-                  className="w-full mb-4 bg-white text-black border border-black hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
+                  className="w-full bg-white text-black border border-black hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors"
                 >
                   <Trash2 className="h-4 w-4 mr-2" />
                   {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
