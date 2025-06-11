@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Popup } from "react-leaflet";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2 } from "lucide-react";
@@ -37,10 +34,6 @@ export default function PropertyDetailPage() {
   const [showWildlife, setShowWildlife] = useState(true);
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
-  const mapRef = useRef<L.Map | null>(null);
-  const huntersLayerRef = useRef<L.LayerGroup | null>(null);
-  const wildlifeLayerRef = useRef<L.LayerGroup | null>(null);
-  const heatmapLayerRef = useRef<any>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -92,205 +85,6 @@ export default function PropertyDetailPage() {
     }
   };
 
-  useEffect(() => {
-    if (!property || !property.boundaryCoordinates || property.centerLatitude === undefined || property.centerLongitude === undefined) return;
-
-    // Initialisera kartan
-    if (!mapRef.current) {
-      const map = L.map('property-detail-map').setView(
-        [property.centerLatitude, property.centerLongitude],
-        13
-      );
-
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
-      }).addTo(map);
-
-      mapRef.current = map;
-    }
-
-    const map = mapRef.current;
-
-    // Rensa befintliga lager
-    map.eachLayer((layer) => {
-      if (layer instanceof L.Polygon) {
-        map.removeLayer(layer);
-      }
-    });
-
-    // Lägg till markgränser
-    if (property.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
-      const polygon = L.polygon(property.boundaryCoordinates as L.LatLngExpression[], {
-        color: '#f97316',
-        weight: 3,
-        fillColor: '#f97316',
-        fillOpacity: 0.2
-      }).addTo(map);
-
-      polygon.bindPopup(`
-        <div class="p-2">
-          <h3 class="font-semibold">${property.name}</h3>
-          <p class="text-sm text-gray-600">Gränspunkter: ${property.boundaryCoordinates?.length || 0}</p>
-          <p class="text-sm text-gray-600">Centrum: ${property.centerLatitude?.toFixed(4) || 'N/A'}, ${property.centerLongitude?.toFixed(4) || 'N/A'}</p>
-        </div>
-      `);
-
-      // Anpassa vyn till polygonen
-      map.fitBounds(polygon.getBounds(), { padding: [20, 20] });
-      
-      // Skapa lager för jägare och vilt
-      huntersLayerRef.current = L.layerGroup().addTo(map);
-      wildlifeLayerRef.current = L.layerGroup().addTo(map);
-    }
-
-    return () => {
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
-    };
-  }, [property]);
-
-  // Uppdatera markörer när jaktdata laddas
-  useEffect(() => {
-    if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current || !hunts || !Array.isArray(hunts)) return;
-
-    // Rensa befintliga markörer
-    huntersLayerRef.current.clearLayers();
-    wildlifeLayerRef.current.clearLayers();
-
-    hunts.forEach((hunt: any) => {
-      if (!hunt.latitude || !hunt.longitude) return;
-
-      // Jägarposition (blå markör)
-      if (showHunters) {
-        const hunterIcon = L.divIcon({
-          html: '<div class="w-3 h-3 bg-blue-500 border-2 border-white rounded-full shadow-lg"></div>',
-          className: 'custom-marker',
-          iconSize: [12, 12],
-          iconAnchor: [6, 6]
-        });
-
-        const hunterMarker = L.marker([hunt.latitude, hunt.longitude], { icon: hunterIcon });
-        hunterMarker.bindPopup(`
-          <div class="p-2 min-w-[200px]">
-            <h4 class="font-semibold text-blue-600">Jägarposition</h4>
-            <p class="text-sm"><strong>Jägare:</strong> ${hunt.user?.firstName || 'Okänd'} ${hunt.user?.lastName || ''}</p>
-            <p class="text-sm"><strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</p>
-            <p class="text-sm"><strong>Tid:</strong> ${hunt.huntTime || 'Ej angivet'}</p>
-            <p class="text-sm"><strong>Väder:</strong> ${hunt.weather || 'Ej angivet'}</p>
-          </div>
-        `);
-        huntersLayerRef.current!.addLayer(hunterMarker);
-      }
-
-      // Fällt vilt (röd markör om det finns shot)
-      if (showWildlife && hunt.shotTaken) {
-        const wildlifeIcon = L.divIcon({
-          html: '<div class="w-3 h-3 bg-red-500 border-2 border-white rounded-full shadow-lg"></div>',
-          className: 'custom-marker',
-          iconSize: [12, 12],
-          iconAnchor: [6, 6]
-        });
-
-        const wildlifeMarker = L.marker([hunt.latitude, hunt.longitude], { icon: wildlifeIcon });
-        wildlifeMarker.bindPopup(`
-          <div class="p-2 min-w-[200px]">
-            <h4 class="font-semibold text-red-600">Fällt vilt</h4>
-            <p class="text-sm"><strong>Art:</strong> ${hunt.species}</p>
-            <p class="text-sm"><strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</p>
-            <p class="text-sm"><strong>Tid:</strong> ${hunt.huntTime || 'Ej angivet'}</p>
-            <p class="text-sm"><strong>Avstånd:</strong> ${hunt.shotDistance || 'Ej angivet'} m</p>
-            <p class="text-sm"><strong>Ammunition:</strong> ${hunt.ammunitionType || 'Ej angivet'}</p>
-            ${hunt.animalWeight ? `<p class="text-sm"><strong>Vikt:</strong> ${hunt.animalWeight} kg</p>` : ''}
-          </div>
-        `);
-        wildlifeLayerRef.current!.addLayer(wildlifeMarker);
-      }
-    });
-  }, [hunts, showHunters, showWildlife]);
-
-  // Skapa heatmap-lager
-  useEffect(() => {
-    if (!mapRef.current || !hunts || !Array.isArray(hunts)) return;
-
-    // Rensa befintligt heatmap-lager
-    if (heatmapLayerRef.current) {
-      mapRef.current.removeLayer(heatmapLayerRef.current);
-    }
-
-    if (showHeatmap) {
-      heatmapLayerRef.current = L.layerGroup();
-
-      // Filtrera jakter baserat på vald art
-      const filteredHunts = hunts.filter((hunt: any) => {
-        if (selectedSpecies === "all") return true;
-        return hunt.species?.toLowerCase() === selectedSpecies.toLowerCase();
-      });
-
-      // Skapa heatmap-punkter
-      filteredHunts.forEach((hunt: any) => {
-        if (!hunt.latitude || !hunt.longitude) return;
-
-        // Skapa en cirkel för varje jakt med gradient-effekt
-        const circle = L.circle([hunt.latitude, hunt.longitude], {
-          color: '#ff4444',
-          fillColor: '#ff4444',
-          fillOpacity: 0.3,
-          radius: 100, // 100 meter radie
-          weight: 2
-        });
-
-        circle.bindPopup(`
-          <div class="p-2">
-            <h4 class="font-semibold text-red-600">Heatmap-punkt</h4>
-            <p class="text-sm"><strong>Art:</strong> ${hunt.species}</p>
-            <p class="text-sm"><strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</p>
-            <p class="text-sm"><strong>Jägare:</strong> ${hunt.user?.firstName || 'Okänd'}</p>
-          </div>
-        `);
-
-        heatmapLayerRef.current!.addLayer(circle);
-      });
-
-      mapRef.current.addLayer(heatmapLayerRef.current);
-    }
-  }, [hunts, showHeatmap, selectedSpecies]);
-
-  // Hantera visning/döljning av lager
-  useEffect(() => {
-    if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current) return;
-
-    if (showHunters) {
-      mapRef.current.addLayer(huntersLayerRef.current);
-    } else {
-      mapRef.current.removeLayer(huntersLayerRef.current);
-    }
-
-    if (showWildlife) {
-      mapRef.current.addLayer(wildlifeLayerRef.current);
-    } else {
-      mapRef.current.removeLayer(wildlifeLayerRef.current);
-    }
-  }, [showHunters, showWildlife]);
-
-  useEffect(() => {
-    if (mapRef.current) {
-      setTimeout(() => {
-        mapRef.current?.invalidateSize();
-      }, 100);
-    }
-  }, [isFullscreen]);
-
-  // Cleanup när komponenten avmonteras
-  useEffect(() => {
-    return () => {
-      if (heatmapLayerRef.current && mapRef.current) {
-        mapRef.current.removeLayer(heatmapLayerRef.current);
-      }
-    };
-  }, []);
-
   if (isLoading) {
     return (
       <>
@@ -298,7 +92,7 @@ export default function PropertyDetailPage() {
         <div className="container mx-auto p-6">
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">Laddar markdetaljer...</p>
+            <p className="mt-4 text-gray-600">Laddar jaktmarksinformation...</p>
           </div>
         </div>
       </>
@@ -311,11 +105,13 @@ export default function PropertyDetailPage() {
         <Navigation />
         <div className="container mx-auto p-6">
           <div className="text-center py-12">
-            <p className="text-gray-600 dark:text-gray-400">Jaktmark hittades inte</p>
+            <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <h2 className="text-xl font-semibold text-gray-600 mb-2">Jaktmark hittades inte</h2>
+            <p className="text-gray-500 mb-6">Den begärda jaktmarken kunde inte hittas.</p>
             <Link href="/properties">
-              <Button className="mt-4">
+              <Button>
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Tillbaka till jaktmark
+                Tillbaka till jaktmarker
               </Button>
             </Link>
           </div>
@@ -327,73 +123,58 @@ export default function PropertyDetailPage() {
   return (
     <>
       <Navigation />
-      <div className={`${isFullscreen ? 'fixed inset-0 z-50 bg-white dark:bg-gray-900' : 'container mx-auto p-6'}`}>
-        {/* Header */}
-        <div className="flex justify-between items-center mb-6">
-          <div className="flex items-center space-x-4">
-            <Link href="/properties">
-              <Button variant="outline" size="sm">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Tillbaka
-              </Button>
-            </Link>
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{property.name}</h1>
-              <div className="flex items-center mt-2 space-x-4">
-                <Badge variant={property.isActive ? "default" : "secondary"}>
-                  {property.isActive ? "Aktiv" : "Inaktiv"}
-                </Badge>
-                <span className="text-sm text-gray-600 dark:text-gray-400">
-                  {property.memberCount} medlem{property.memberCount !== 1 ? "mar" : ""}
-                </span>
-              </div>
-            </div>
+      <div className="container mx-auto p-6">
+        <div className="flex items-center gap-4 mb-6">
+          <Link href="/properties">
+            <Button variant="outline" size="sm">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Tillbaka
+            </Button>
+          </Link>
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property.name}</h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Markinformation och aktivitetsöversikt
+            </p>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setIsFullscreen(!isFullscreen)}
-          >
-            {isFullscreen ? (
-              <Minimize2 className="h-4 w-4 mr-2" />
-            ) : (
-              <Maximize2 className="h-4 w-4 mr-2" />
-            )}
-            {isFullscreen ? "Minimera" : "Fullskärm"}
-          </Button>
         </div>
 
-        <div className={`${isFullscreen ? 'h-[calc(100vh-120px)]' : 'h-96'} flex gap-6 transition-all duration-300`}>
-          {/* Informationspanel */}
+        <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0">
-            <CardHeader>
-              <CardTitle className="text-lg">Markinformation</CardTitle>
+            <CardHeader className="pb-4">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg">{property.name}</CardTitle>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsFullscreen(!isFullscreen)}
+                >
+                  {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                </Button>
+              </div>
               {property.description && (
-                <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                  {property.description}
-                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{property.description}</p>
               )}
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-center text-sm">
-                  <Users className="h-4 w-4 mr-2 text-gray-500" />
-                  <span>{property.memberCount} medlem{property.memberCount !== 1 ? "mar" : ""}</span>
-                </div>
-                <div className="flex items-center text-sm">
-                  <Calendar className="h-4 w-4 mr-2 text-gray-500" />
-                  <span>Skapad {new Date(property.createdAt).toLocaleDateString('sv-SE')}</span>
-                </div>
-                <div className="flex items-center text-sm">
-                  <Clock className="h-4 w-4 mr-2 text-gray-500" />
-                  <span>Senast ändrad {new Date(property.updatedAt).toLocaleDateString('sv-SE')}</span>
-                </div>
-                <div className="flex items-center text-sm">
-                  <MapPin className="h-4 w-4 mr-2 text-gray-500" />
-                  <span>Centrum: {property.centerLatitude?.toFixed(4)}, {property.centerLongitude?.toFixed(4)}</span>
+            <CardContent className="space-y-6">
+              <div>
+                <h4 className="font-medium text-sm mb-3">Information</h4>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4 text-blue-500" />
+                    <span>Medlemmar: {property.memberCount || 0}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-green-500" />
+                    <span>Skapad: {new Date(property.createdAt).toLocaleDateString('sv-SE')}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-amber-500" />
+                    <span>Senast ändrad: {new Date(property.updatedAt).toLocaleDateString('sv-SE')}</span>
+                  </div>
                 </div>
               </div>
-              
+
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-3">Kartlager</h4>
                 <div className="space-y-3">
@@ -493,9 +274,46 @@ export default function PropertyDetailPage() {
             </CardContent>
           </Card>
           
-          {/* Karta */}
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-            <div id="property-detail-map" className="w-full h-full" />
+            {property && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? (
+              <MapContainer
+                center={[property.centerLatitude, property.centerLongitude]}
+                zoom={15}
+                className="w-full h-full"
+              >
+                <TileLayer
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                />
+                <Polygon
+                  positions={property.boundaryCoordinates as [number, number][]}
+                  pathOptions={{
+                    color: '#ff7800',
+                    weight: 3,
+                    opacity: 0.8,
+                    fillColor: '#ff7800',
+                    fillOpacity: 0.2
+                  }}
+                >
+                  <Popup>
+                    <div className="p-2">
+                      <h3 className="font-semibold">{property.name}</h3>
+                      {property.description && (
+                        <p className="text-sm text-gray-600">{property.description}</p>
+                      )}
+                    </div>
+                  </Popup>
+                </Polygon>
+              </MapContainer>
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800">
+                <div className="text-center">
+                  <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-500">Inga markgränser definierade</p>
+                  <p className="text-sm text-gray-400">Gränser behöver ritas upp för att visa kartan</p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
