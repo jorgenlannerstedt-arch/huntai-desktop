@@ -704,7 +704,7 @@ export class DatabaseStorage implements IStorage {
         if (memberUserIds.length === 0) return [];
         
         const userIds = memberUserIds.map(m => m.userId);
-        allHunts = await db.select().from(hunts).where(sql`${hunts.userId} = ANY(${userIds})`);
+        allHunts = await db.select().from(hunts).where(sql`${hunts.userId} = ANY(ARRAY[${userIds.map(id => `'${id}'`).join(',')}])`);
       }
       
       // Filter hunts that are within property boundaries

@@ -43,6 +43,8 @@ type CreatePropertyData = z.infer<typeof createPropertySchema>;
 
 export default function PropertiesPage() {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [selectedProperty, setSelectedProperty] = useState<HuntingProperty | null>(null);
+  const [isDetailDialogOpen, setIsDetailDialogOpen] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -102,6 +104,11 @@ export default function PropertiesPage() {
     form.setValue("boundaryCoordinates", coordinates);
     form.setValue("centerLatitude", center.lat);
     form.setValue("centerLongitude", center.lng);
+  };
+
+  const handlePropertyClick = (property: HuntingProperty) => {
+    setSelectedProperty(property);
+    setIsDetailDialogOpen(true);
   };
 
   if (isLoading) {
@@ -326,7 +333,11 @@ export default function PropertiesPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {properties.map((property: HuntingProperty) => (
-            <Card key={property.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+            <Card 
+              key={property.id} 
+              className="hover:shadow-lg transition-shadow cursor-pointer"
+              onClick={() => handlePropertyClick(property)}
+            >
               <CardHeader>
                 <div className="flex justify-between items-start">
                   <div>
@@ -356,35 +367,89 @@ export default function PropertiesPage() {
                   </div>
                 </div>
                 
-                {/* Aktiv karta som visar jaktmarken */}
+                {/* Liten kartminiatyr */}
                 <div className="mt-4 mb-4">
                   <PropertyHeatmap 
                     propertyId={property.id}
-                    className="h-48 w-full rounded-lg border"
+                    className="h-24 w-full rounded-lg border"
                   />
-                </div>
-                
-                <div className="flex gap-2">
-                  {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
-                    <PropertyBoundaryEditor
-                      property={{
-                        id: property.id,
-                        name: property.name,
-                        boundaryCoordinates: property.boundaryCoordinates,
-                        centerLatitude: property.centerLatitude,
-                        centerLongitude: property.centerLongitude,
-                      }}
-                    />
-                  )}
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <Settings className="h-4 w-4 mr-1" />
-                    Hantera
-                  </Button>
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
+      )}
+
+      {/* Property Detail Dialog */}
+      {selectedProperty && (
+        <Dialog open={isDetailDialogOpen} onOpenChange={setIsDetailDialogOpen}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-2xl">{selectedProperty.name}</DialogTitle>
+              <DialogDescription>
+                Detaljerad vy av jaktmarken med fullständig karta och hanteringsalternativ
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Left Column - Property Info */}
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Information</h3>
+                  <div className="space-y-2 text-sm">
+                    <p><strong>Beskrivning:</strong> {selectedProperty.description || "Ingen beskrivning"}</p>
+                    <p><strong>Status:</strong> {selectedProperty.isActive ? "Aktiv" : "Inaktiv"}</p>
+                    <p><strong>Medlemmar:</strong> {selectedProperty.memberCount}</p>
+                    <p><strong>Skapad:</strong> {new Date(selectedProperty.createdAt).toLocaleDateString('sv-SE')}</p>
+                    <p><strong>Koordinater:</strong> {selectedProperty.centerLatitude.toFixed(4)}, {selectedProperty.centerLongitude.toFixed(4)}</p>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="font-semibold">Hanteringsalternativ</h3>
+                  <div className="flex flex-col gap-2">
+                    {selectedProperty.boundaryCoordinates && selectedProperty.boundaryCoordinates.length > 0 && (
+                      <PropertyBoundaryEditor
+                        property={{
+                          id: selectedProperty.id,
+                          name: selectedProperty.name,
+                          boundaryCoordinates: selectedProperty.boundaryCoordinates,
+                          centerLatitude: selectedProperty.centerLatitude,
+                          centerLongitude: selectedProperty.centerLongitude,
+                        }}
+                      />
+                    )}
+                    <Button variant="outline" className="justify-start">
+                      <Settings className="h-4 w-4 mr-2" />
+                      Redigera fastighet
+                    </Button>
+                    <Button variant="outline" className="justify-start">
+                      <Users className="h-4 w-4 mr-2" />
+                      Hantera medlemmar
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column - Full Map */}
+              <div className="space-y-4">
+                <div>
+                  <h3 className="font-semibold mb-2">Karta och jaktaktivitet</h3>
+                  <PropertyHeatmap 
+                    propertyId={selectedProperty.id}
+                    className="h-96 w-full rounded-lg border"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-3 mt-6">
+              <Button variant="outline" onClick={() => setIsDetailDialogOpen(false)}>
+                Stäng
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
       )}
       </div>
     </>
