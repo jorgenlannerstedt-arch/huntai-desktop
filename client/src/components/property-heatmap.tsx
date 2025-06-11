@@ -113,19 +113,26 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
+  console.log('HeatmapLayer rendering with', hunts.length, 'hunts');
+  
+  if (hunts.length === 0) {
+    console.log('No hunts to display in heatmap');
+    return null;
+  }
+
   // Group hunts by proximity to create heat zones
   const heatZones = hunts.reduce((zones: { [key: string]: { lat: number, lng: number, count: number } }, hunt) => {
-    // Round coordinates to create grid zones
-    const gridLat = Math.round(hunt.latitude * 1000) / 1000;
-    const gridLng = Math.round(hunt.longitude * 1000) / 1000;
+    // Use less precise rounding to group nearby hunts together
+    const gridLat = Math.round(hunt.latitude * 100) / 100;
+    const gridLng = Math.round(hunt.longitude * 100) / 100;
     const key = `${gridLat}-${gridLng}`;
     
     if (zones[key]) {
       zones[key].count++;
     } else {
       zones[key] = {
-        lat: gridLat,
-        lng: gridLng,
+        lat: hunt.latitude, // Use actual coordinates, not rounded
+        lng: hunt.longitude,
         count: 1
       };
     }
@@ -133,14 +140,17 @@ function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
     return zones;
   }, {});
 
-  const maxCount = Math.max(...Object.values(heatZones).map(zone => zone.count));
+  const zoneArray = Object.values(heatZones);
+  const maxCount = Math.max(...zoneArray.map(zone => zone.count), 1);
+  
+  console.log('Created', zoneArray.length, 'heat zones, max count:', maxCount);
 
   return (
     <>
-      {Object.values(heatZones).map((zone, index) => {
+      {zoneArray.map((zone, index) => {
         const intensity = zone.count / maxCount;
-        const radius = 100 + (intensity * 300); // 100-400m radius
-        const opacity = 0.3 + (intensity * 0.5); // 0.3-0.8 opacity
+        const radius = 50 + (intensity * 150); // 50-200m radius
+        const opacity = 0.4 + (intensity * 0.4); // 0.4-0.8 opacity
         
         // Color gradient from blue to red
         let color = '#0066cc'; // blue for low intensity
@@ -149,22 +159,26 @@ function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
         if (intensity > 0.6) color = '#ff6600'; // orange
         if (intensity > 0.8) color = '#ff0000'; // red for high intensity
 
+        console.log(`Zone ${index}: intensity=${intensity.toFixed(2)}, count=${zone.count}, color=${color}`);
+
         return (
           <Circle
-            key={`heat-${index}`}
+            key={`heat-${index}-${zone.lat}-${zone.lng}`}
             center={[zone.lat, zone.lng]}
             radius={radius}
             pathOptions={{
               color: color,
               fillColor: color,
               fillOpacity: opacity,
-              weight: 2,
-              opacity: opacity * 0.8
+              weight: 1,
+              opacity: 0.8
             }}
           >
             <Popup>
               <div className="text-sm">
                 <strong>{zone.count}</strong> jakt{zone.count !== 1 ? 'er' : ''} i detta område
+                <br />
+                <small>Intensitet: {(intensity * 100).toFixed(0)}%</small>
               </div>
             </Popup>
           </Circle>
@@ -484,7 +498,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
                     weight: 3,
                     opacity: 0.8,
                     fillColor: '#FF6B35',
-                    fillOpacity: 0.1,
+                    fillOpacity: isHeatmapMode ? 0 : 0.1, // No fill in heatmap mode
                   }}
                 />
               )}
