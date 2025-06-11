@@ -80,7 +80,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     queryKey: [`/api/properties/${propertyId}`],
   });
 
-  const { data: hunts = [] } = useQuery<HuntData[]>({
+  const { data: huntsData = [] } = useQuery<HuntData[]>({
     queryKey: [`/api/properties/${propertyId}/hunts`, selectedUserId],
     queryFn: () => {
       const url = selectedUserId === "all" 
@@ -93,6 +93,9 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
   const { data: members = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${propertyId}/members`],
   });
+
+  // Ensure hunts is always an array
+  const hunts = Array.isArray(huntsData) ? huntsData : [];
 
   const filteredHunts = hunts.filter((hunt: HuntData) => 
     selectedSpecies === "all" || hunt.species === selectedSpecies
