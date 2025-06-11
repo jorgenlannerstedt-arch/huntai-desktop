@@ -233,19 +233,7 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
-              <div className="border-t pt-4">
-                <h4 className="font-medium text-sm mb-2">Åtgärder</h4>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  onClick={handleDeleteProperty}
-                  disabled={deletePropertyMutation.isPending}
-                  className="w-full"
-                >
-                  <Trash2 className="h-4 w-4 mr-2" />
-                  {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
-                </Button>
-              </div>
+
 
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-2">Markgränser</h4>
@@ -274,7 +262,22 @@ export default function PropertyDetailPage() {
             </CardContent>
           </Card>
           
-          <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+          <div className="flex-1 flex flex-col">
+            {/* Radera knapp - längst upp till höger */}
+            <div className="flex justify-end mb-2">
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={handleDeleteProperty}
+                disabled={deletePropertyMutation.isPending}
+                className="h-8 px-3"
+              >
+                <Trash2 className="h-3 w-3 mr-1" />
+                {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera'}
+              </Button>
+            </div>
+            
+            <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property && property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 ? (
               <MapContainer
                 center={[property.centerLatitude, property.centerLongitude]}
@@ -314,6 +317,7 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>
