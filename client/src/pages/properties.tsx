@@ -17,7 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import PropertyBoundaryEditor from "@/components/property-boundary-editor";
 import PropertyMinimap from "@/components/property-minimap";
-import PropertyMapViewer from "@/components/property-map-viewer";
+import { Link } from "wouter";
 import Navigation from "@/components/navigation";
 
 interface HuntingProperty {
@@ -45,8 +45,6 @@ type CreatePropertyData = z.infer<typeof createPropertySchema>;
 
 export default function PropertiesPage() {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
-  const [selectedProperty, setSelectedProperty] = useState<HuntingProperty | null>(null);
-  const [isMapViewerOpen, setIsMapViewerOpen] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -106,16 +104,6 @@ export default function PropertiesPage() {
     form.setValue("boundaryCoordinates", coordinates);
     form.setValue("centerLatitude", center.lat);
     form.setValue("centerLongitude", center.lng);
-  };
-
-  const handleOpenMap = (property: HuntingProperty) => {
-    setSelectedProperty(property);
-    setIsMapViewerOpen(true);
-  };
-
-  const handleCloseMapViewer = () => {
-    setIsMapViewerOpen(false);
-    setSelectedProperty(null);
   };
 
   if (isLoading) {
@@ -383,14 +371,12 @@ export default function PropertiesPage() {
                 </div>
                 
                 <div className="mt-4">
-                  <Button 
-                    size="sm" 
-                    className="w-full bg-orange-600 hover:bg-orange-700"
-                    onClick={() => handleOpenMap(property)}
-                  >
-                    <MapPin className="h-4 w-4 mr-2" />
-                    Öppna kartan
-                  </Button>
+                  <Link href={`/property/${property.id}`}>
+                    <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700">
+                      <MapPin className="h-4 w-4 mr-2" />
+                      Öppna kartan
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>
