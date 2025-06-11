@@ -689,7 +689,35 @@ export class DatabaseStorage implements IStorage {
 
     const coordinates = property.boundaryCoordinates as number[][];
     
-    let query = db.select().from(hunts);
+    let query = db.select({
+      id: hunts.id,
+      userId: hunts.userId,
+      species: hunts.species,
+      huntDate: hunts.huntDate,
+      latitude: hunts.latitude,
+      longitude: hunts.longitude,
+      shootingDistance: hunts.shootingDistance,
+      weapon: hunts.weapon,
+      ammunitionType: hunts.ammunitionType,
+      animalAge: hunts.animalAge,
+      animalWeight: hunts.animalWeight,
+      trophyImageUrl: hunts.trophyImageUrl,
+      notes: hunts.notes,
+      weather: hunts.weather,
+      temperature: hunts.temperature,
+      windSpeed: hunts.windSpeed,
+      windDirection: hunts.windDirection,
+      createdAt: hunts.createdAt,
+      updatedAt: hunts.updatedAt,
+      user: {
+        id: users.id,
+        username: users.username,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        email: users.email,
+        profileImageUrl: users.profileImageUrl,
+      }
+    }).from(hunts).innerJoin(users, eq(hunts.userId, users.id));
     
     if (userId) {
       // Get hunts from specific user within property bounds
@@ -697,7 +725,7 @@ export class DatabaseStorage implements IStorage {
     } else {
       // Get hunts from all property members
       query = query.where(sql`
-        user_id IN (
+        ${hunts.userId} IN (
           SELECT user_id FROM property_members WHERE property_id = ${propertyId}
         )
       `);
