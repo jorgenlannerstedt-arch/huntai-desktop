@@ -4,7 +4,6 @@ import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, MapPin, Target, Users } from "lucide-react";
 import "leaflet/dist/leaflet.css";
@@ -41,19 +40,15 @@ interface PropertyData {
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
-  const mapRef = useRef<HTMLDivElement>(null);
-  const [map, setMap] = useState<google.maps.Map | null>(null);
-  const [isMapLoaded, setIsMapLoaded] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
-  const [propertyPolygon, setPropertyPolygon] = useState<google.maps.Polygon | null>(null);
-  const [huntMarkers, setHuntMarkers] = useState<google.maps.Marker[]>([]);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
 
-  const { data: property } = useQuery({
+  const { data: property } = useQuery<PropertyData>({
     queryKey: [`/api/properties/${propertyId}`],
   });
 
-  const { data: hunts = [] } = useQuery({
+  const { data: hunts = [] } = useQuery<HuntData[]>({
     queryKey: [`/api/properties/${propertyId}/hunts`, selectedUserId],
     queryFn: () => {
       const url = selectedUserId === "all" 
@@ -63,7 +58,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     },
   });
 
-  const { data: members = [] } = useQuery({
+  const { data: members = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${propertyId}/members`],
   });
 
@@ -75,173 +70,10 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
   const huntStats = calculateHuntStats(filteredHunts);
 
   useEffect(() => {
-    const initMap = async () => {
-      if (!mapRef.current || !property) return;
-
-      const loader = new Loader({
-        apiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
-        version: "weekly",
-        libraries: ["visualization"],
-      });
-
-      try {
-        const google = await loader.load();
-        
-        const mapInstance = new google.maps.Map(mapRef.current, {
-          center: { lat: property.centerLatitude, lng: property.centerLongitude },
-          zoom: 14,
-          mapTypeId: google.maps.MapTypeId.SATELLITE,
-          disableDefaultUI: false,
-          zoomControl: true,
-          mapTypeControl: true,
-          scaleControl: true,
-          streetViewControl: false,
-          rotateControl: false,
-          fullscreenControl: true,
-        });
-
-        setMap(mapInstance);
-        setIsMapLoaded(true);
-
-        // Draw property boundary
-        drawPropertyBoundary(mapInstance, property);
-
-      } catch (error) {
-        console.error("Error loading Google Maps:", error);
-      }
-    };
-
-    initMap();
+    if (property) {
+      setMapCenter([property.centerLatitude, property.centerLongitude]);
+    }
   }, [property]);
-
-  useEffect(() => {
-    if (map && isMapLoaded) {
-      updateHuntMarkers();
-    }
-  }, [map, isMapLoaded, filteredHunts]);
-
-  const drawPropertyBoundary = (mapInstance: google.maps.Map, propertyData: PropertyData) => {
-    if (propertyPolygon) {
-      propertyPolygon.setMap(null);
-    }
-
-    const paths = propertyData.boundaryCoordinates.map(coord => 
-      ({ lat: coord[0], lng: coord[1] })
-    );
-    
-    const polygon = new google.maps.Polygon({
-      paths: paths,
-      strokeColor: "#FF6B35",
-      strokeOpacity: 0.8,
-      strokeWeight: 3,
-      fillColor: "#FF6B35",
-      fillOpacity: 0.1,
-      editable: false,
-      draggable: false,
-    });
-
-    polygon.setMap(mapInstance);
-    setPropertyPolygon(polygon);
-
-    // Fit map to property bounds
-    const bounds = new google.maps.LatLngBounds();
-    paths.forEach(path => bounds.extend(path));
-    mapInstance.fitBounds(bounds);
-  };
-
-  const updateHuntMarkers = () => {
-    if (!map) return;
-
-    // Clear existing markers
-    huntMarkers.forEach(marker => marker.setMap(null));
-    setHuntMarkers([]);
-
-    const newMarkers: google.maps.Marker[] = [];
-
-    filteredHunts.forEach((hunt: HuntData) => {
-      const marker = new google.maps.Marker({
-        position: { lat: hunt.latitude, lng: hunt.longitude },
-        map: map,
-        title: `${hunt.species} - ${hunt.user.username || hunt.user.firstName || 'Okänd jägare'}`,
-        icon: {
-          url: getSpeciesIcon(hunt.species),
-          scaledSize: new google.maps.Size(32, 32),
-        },
-      });
-
-      const infoWindow = new google.maps.InfoWindow({
-        content: createInfoWindowContent(hunt),
-      });
-
-      marker.addListener("click", () => {
-        infoWindow.open(map, marker);
-      });
-
-      newMarkers.push(marker);
-    });
-
-    setHuntMarkers(newMarkers);
-  };
-
-  const getSpeciesIcon = (species: string): string => {
-    const iconMap: { [key: string]: string } = {
-      "älg": "🦌",
-      "rådjur": "🦌",
-      "vildsvin": "🐗",
-      "björn": "🐻",
-      "varg": "🐺",
-      "lo": "🦫",
-      "bäver": "🦫",
-    };
-
-    const emoji = iconMap[species.toLowerCase()] || "🎯";
-    
-    // Create a data URL for the emoji icon
-    const canvas = document.createElement('canvas');
-    canvas.width = 32;
-    canvas.height = 32;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.font = '24px serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(emoji, 16, 16);
-    }
-    
-    return canvas.toDataURL();
-  };
-
-  const createInfoWindowContent = (hunt: HuntData): string => {
-    const userName = hunt.user.firstName && hunt.user.lastName 
-      ? `${hunt.user.firstName} ${hunt.user.lastName}`
-      : hunt.user.username || 'Okänd jägare';
-
-    return `
-      <div style="padding: 8px; min-width: 200px;">
-        <h3 style="margin: 0 0 8px 0; color: #1f2937; font-size: 16px; font-weight: bold;">
-          ${hunt.species}
-        </h3>
-        <div style="color: #6b7280; font-size: 14px; line-height: 1.4;">
-          <div style="margin: 4px 0;">
-            <strong>Jägare:</strong> ${userName}
-          </div>
-          <div style="margin: 4px 0;">
-            <strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
-          </div>
-          ${hunt.shootingDistance ? `
-            <div style="margin: 4px 0;">
-              <strong>Skottavstånd:</strong> ${hunt.shootingDistance}m
-            </div>
-          ` : ''}
-          ${hunt.weapon ? `
-            <div style="margin: 4px 0;">
-              <strong>Vapen:</strong> ${hunt.weapon}
-            </div>
-          ` : ''}
-        </div>
-      </div>
-    `;
-  };
 
   function calculateHuntStats(hunts: HuntData[]) {
     const totalHunts = hunts.length;
@@ -260,6 +92,27 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     };
   }
 
+  const getSpeciesIcon = (species: string): L.DivIcon => {
+    const iconMap: { [key: string]: string } = {
+      "älg": "🦌",
+      "rådjur": "🦌", 
+      "vildsvin": "🐗",
+      "björn": "🐻",
+      "varg": "🐺",
+      "lo": "🦫",
+      "bäver": "🦫",
+    };
+
+    const emoji = iconMap[species.toLowerCase()] || "🎯";
+    
+    return L.divIcon({
+      className: 'custom-hunt-marker',
+      html: `<div style="font-size: 20px; text-align: center;">${emoji}</div>`,
+      iconSize: [24, 24],
+      iconAnchor: [12, 12],
+    });
+  };
+
   if (!property) {
     return (
       <div className={`${className} animate-pulse`}>
@@ -267,6 +120,11 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
       </div>
     );
   }
+
+  // Convert boundary coordinates for Leaflet format
+  const boundaryPositions = property.boundaryCoordinates?.map(coord => 
+    [coord[0], coord[1]] as [number, number]
+  ) || [];
 
   return (
     <div className={className}>
@@ -360,11 +218,11 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">Alla jägare</SelectItem>
-              {members.map((member: any) => (
+              {Array.isArray(members) && members.map((member: any) => (
                 <SelectItem key={member.userId} value={member.userId}>
-                  {member.user.firstName && member.user.lastName 
+                  {member.user?.firstName && member.user?.lastName 
                     ? `${member.user.firstName} ${member.user.lastName}`
-                    : member.user.username || 'Okänd jägare'}
+                    : member.user?.username || 'Okänd jägare'}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -401,23 +259,73 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
             </Badge>
           </CardTitle>
           <CardDescription>
-            Orange område visar fastighetsgränser. Ikoner markerar jaktpositioner.
+            Orange område visar markgränser. Ikoner markerar jaktpositioner.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="relative">
-            <div ref={mapRef} className="w-full h-96 rounded-lg" />
-            
-            {!isMapLoaded && (
-              <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-8 h-8 border-4 border-orange-200 border-t-orange-600 rounded-full animate-spin mx-auto mb-2"></div>
-                  <div className="text-sm text-gray-600 dark:text-gray-400">
-                    Laddar karta...
-                  </div>
-                </div>
-              </div>
-            )}
+            <MapContainer
+              center={mapCenter}
+              zoom={14}
+              className="w-full h-96 rounded-lg"
+              style={{ height: '400px' }}
+            >
+              <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              />
+
+              {/* Property boundary */}
+              {boundaryPositions.length >= 3 && (
+                <Polygon
+                  positions={boundaryPositions}
+                  pathOptions={{
+                    color: '#FF6B35',
+                    weight: 3,
+                    opacity: 0.8,
+                    fillColor: '#FF6B35',
+                    fillOpacity: 0.1,
+                  }}
+                />
+              )}
+
+              {/* Hunt markers */}
+              {filteredHunts.map((hunt: HuntData) => (
+                <Marker
+                  key={hunt.id}
+                  position={[hunt.latitude, hunt.longitude]}
+                  icon={getSpeciesIcon(hunt.species)}
+                >
+                  <Popup>
+                    <div className="p-2 min-w-48">
+                      <h3 className="font-bold text-gray-900 mb-2">
+                        {hunt.species}
+                      </h3>
+                      <div className="text-sm text-gray-600 space-y-1">
+                        <div>
+                          <strong>Jägare:</strong> {hunt.user.firstName && hunt.user.lastName 
+                            ? `${hunt.user.firstName} ${hunt.user.lastName}`
+                            : hunt.user.username || 'Okänd jägare'}
+                        </div>
+                        <div>
+                          <strong>Datum:</strong> {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
+                        </div>
+                        {hunt.shootingDistance && (
+                          <div>
+                            <strong>Skottavstånd:</strong> {hunt.shootingDistance}m
+                          </div>
+                        )}
+                        {hunt.weapon && (
+                          <div>
+                            <strong>Vapen:</strong> {hunt.weapon}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </Popup>
+                </Marker>
+              ))}
+            </MapContainer>
           </div>
         </CardContent>
       </Card>
