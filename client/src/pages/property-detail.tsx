@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { MapContainer, TileLayer, Polygon, Popup, Marker, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -450,15 +450,9 @@ export default function PropertyDetailPage() {
                   </div>
                   {showHunts && (
                     <div className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2">
-                          <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                          <span>Viltvärn</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-                          <span>Skott</span>
-                        </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-green-600 rounded-full"></div>
+                        <span>Fällt vilt</span>
                       </div>
                     </div>
                   )}
@@ -500,32 +494,34 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     )}
 
-                    {/* Hunt markers */}
+                    {/* Hunt markers - only show harvested animals */}
                     {showHunts && hunts && hunts.length > 0 && hunts
-                      .filter((hunt: Hunt) => !selectedSpecies || hunt.species === selectedSpecies)
+                      .filter((hunt: Hunt) => hunt.shotTaken && (!selectedSpecies || hunt.species === selectedSpecies))
                       .map((hunt: Hunt) => (
                         <Marker
                           key={hunt.id}
                           position={[hunt.latitude, hunt.longitude]}
                           icon={L.divIcon({
                             className: 'custom-hunt-marker',
-                            html: `<div class="w-4 h-4 rounded-full ${hunt.shotTaken ? 'bg-red-500' : 'bg-green-500'} border-2 border-white shadow-lg"></div>`,
+                            html: `<div class="w-4 h-4 rounded-full bg-green-600 border-2 border-white shadow-lg" title="Fällt ${hunt.species}"></div>`,
                             iconSize: [16, 16],
                             iconAnchor: [8, 8]
                           })}
                         >
+                          <Tooltip permanent={false} direction="top" offset={[0, -10]} opacity={0.9}>
+                            <div className="text-xs">
+                              <strong>{hunt.species}</strong><br />
+                              {new Date(hunt.date).toLocaleDateString('sv-SE')}
+                              {hunt.distance && <><br />Skottavstånd: {hunt.distance}m</>}
+                            </div>
+                          </Tooltip>
                           <Popup>
                             <div className="p-2 min-w-[200px]">
-                              <h3 className="font-semibold text-sm mb-2">{hunt.species}</h3>
+                              <h3 className="font-semibold text-sm mb-2">Fällt {hunt.species}</h3>
                               <div className="space-y-1 text-xs">
                                 <p><span className="font-medium">Datum:</span> {new Date(hunt.date).toLocaleDateString('sv-SE')}</p>
                                 <p><span className="font-medium">Tid:</span> {hunt.time}</p>
-                                {hunt.shotTaken && (
-                                  <>
-                                    <p><span className="font-medium">Skott:</span> Ja</p>
-                                    {hunt.distance && <p><span className="font-medium">Avstånd:</span> {hunt.distance}m</p>}
-                                  </>
-                                )}
+                                {hunt.distance && <p><span className="font-medium">Skottavstånd:</span> {hunt.distance}m</p>}
                                 {hunt.notes && (
                                   <p><span className="font-medium">Anteckningar:</span> {hunt.notes}</p>
                                 )}
