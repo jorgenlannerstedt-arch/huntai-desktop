@@ -66,7 +66,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     selectedSpecies === "all" || hunt.species === selectedSpecies
   );
 
-  const uniqueSpecies = [...new Set(hunts.map((hunt: HuntData) => hunt.species))];
+  const uniqueSpecies = Array.from(new Set(hunts.map((hunt: HuntData) => hunt.species)));
   const huntStats = calculateHuntStats(filteredHunts);
 
   useEffect(() => {

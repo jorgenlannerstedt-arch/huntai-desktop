@@ -363,6 +363,7 @@ export const insertHuntingPropertySchema = createInsertSchema(huntingProperties)
   id: true,
   createdAt: true,
   updatedAt: true,
+  ownerId: true,
 });
 
 export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitations).omit({
