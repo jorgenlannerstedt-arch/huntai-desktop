@@ -384,26 +384,6 @@ export default function PropertiesPage() {
         </div>
       )}
       </div>
-
-      {/* Kartvisare dialog */}
-      {selectedProperty && (
-        <PropertyMapViewer
-          property={{
-            id: selectedProperty.id,
-            name: selectedProperty.name,
-            description: selectedProperty.description || undefined,
-            boundaryCoordinates: selectedProperty.boundaryCoordinates || [],
-            centerLatitude: selectedProperty.centerLatitude,
-            centerLongitude: selectedProperty.centerLongitude,
-            isActive: selectedProperty.isActive,
-            createdAt: selectedProperty.createdAt.toString(),
-            updatedAt: selectedProperty.updatedAt.toString(),
-            memberCount: selectedProperty.memberCount,
-          }}
-          isOpen={isMapViewerOpen}
-          onClose={handleCloseMapViewer}
-        />
-      )}
     </>
   );
 }
