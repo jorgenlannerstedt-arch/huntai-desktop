@@ -252,42 +252,46 @@ export default function PropertyDetailPage() {
           </Card>
           
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
-            {property && property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 ? (
-              <MapContainer
-                center={[property.centerLatitude, property.centerLongitude]}
-                zoom={15}
-                className="w-full h-full"
-              >
-                <TileLayer
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                />
-                <Polygon
-                  positions={property.boundaryCoordinates as [number, number][]}
-                  pathOptions={{
-                    color: '#ff7800',
-                    weight: 3,
-                    opacity: 0.8,
-                    fillColor: '#ff7800',
-                    fillOpacity: 0.2
-                  }}
+            {property ? (
+              <div className="w-full h-full">
+                <MapContainer
+                  center={[property.centerLatitude, property.centerLongitude]}
+                  zoom={15}
+                  className="w-full h-full"
+                  style={{ minHeight: '400px' }}
                 >
-                  <Popup>
-                    <div className="p-2">
-                      <h3 className="font-semibold">{property.name}</h3>
-                      {property.description && (
-                        <p className="text-sm text-gray-600">{property.description}</p>
-                      )}
-                    </div>
-                  </Popup>
-                </Polygon>
-              </MapContainer>
+                  <TileLayer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  />
+                  {property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (
+                    <Polygon
+                      positions={property.boundaryCoordinates as [number, number][]}
+                      pathOptions={{
+                        color: '#ff7800',
+                        weight: 3,
+                        opacity: 0.8,
+                        fillColor: '#ff7800',
+                        fillOpacity: 0.2
+                      }}
+                    >
+                      <Popup>
+                        <div className="p-2">
+                          <h3 className="font-semibold">{property.name}</h3>
+                          {property.description && (
+                            <p className="text-sm text-gray-600">{property.description}</p>
+                          )}
+                        </div>
+                      </Popup>
+                    </Polygon>
+                  )}
+                </MapContainer>
+              </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800">
                 <div className="text-center">
                   <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">Inga markgränser definierade</p>
-                  <p className="text-sm text-gray-400">Gränser behöver ritas upp för att visa kartan</p>
+                  <p className="text-gray-500">Laddar karta...</p>
                 </div>
               </div>
             )}
