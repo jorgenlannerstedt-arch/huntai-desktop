@@ -228,14 +228,14 @@ export default function HuntDetail() {
             Tillbaka till Jaktlista
           </Button>
           <h1 className="text-3xl font-bold text-charcoal mb-2">
-            Jaktdetaljer - {hunt ? (() => {
+            {hunt ? `${hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)} - ${(() => {
               const date = new Date(hunt.huntDate);
               const months = [
                 'januari', 'februari', 'mars', 'april', 'maj', 'juni',
                 'juli', 'augusti', 'september', 'oktober', 'november', 'december'
               ];
               return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-            })() : 'Laddar...'}
+            })()}` : 'Laddar...'}
           </h1>
         </div>
         
@@ -274,7 +274,7 @@ export default function HuntDetail() {
                       disabled={shareHuntMutation.isPending}
                       variant="outline"
                       size="sm"
-                      className="text-orange-600 border-orange-600 hover:bg-orange-600 hover:text-white"
+                      className="text-black border-black hover:bg-black hover:text-white"
                     >
                       <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
