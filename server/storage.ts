@@ -665,8 +665,37 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getProperty(id: number): Promise<HuntingProperty | undefined> {
-    const [property] = await db.select().from(huntingProperties).where(eq(huntingProperties.id, id));
-    return property;
+    const result = await db.execute(sql`
+      SELECT 
+        hp.*,
+        COALESCE(member_count.count, 1) as member_count
+      FROM hunting_properties hp
+      LEFT JOIN (
+        SELECT property_id, COUNT(*) as count
+        FROM property_members
+        GROUP BY property_id
+      ) member_count ON hp.id = member_count.property_id
+      WHERE hp.id = ${id}
+    `);
+    
+    if (result.rows.length === 0) {
+      return undefined;
+    }
+    
+    const row = result.rows[0] as any;
+    return {
+      id: row.id,
+      ownerId: row.owner_id,
+      name: row.name,
+      description: row.description,
+      boundaryCoordinates: row.boundary_coordinates,
+      centerLatitude: row.center_latitude,
+      centerLongitude: row.center_longitude,
+      isActive: row.is_active,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+      memberCount: parseInt(row.member_count),
+    } as HuntingProperty & { memberCount: number };
   }
 
   async updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty> {

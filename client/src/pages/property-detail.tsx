@@ -11,7 +11,7 @@ import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2 } from 
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
-interface HuntingProperty {
+interface PropertyDetailData {
   id: number;
   name: string;
   description?: string;
@@ -30,13 +30,13 @@ export default function PropertyDetailPage() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
 
-  const { data: property, isLoading } = useQuery<HuntingProperty>({
+  const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
     enabled: !!params?.id,
   });
 
   useEffect(() => {
-    if (!property || !property.boundaryCoordinates) return;
+    if (!property || !property.boundaryCoordinates || property.centerLatitude === undefined || property.centerLongitude === undefined) return;
 
     // Initialisera kartan
     if (!mapRef.current) {
@@ -73,8 +73,8 @@ export default function PropertyDetailPage() {
       polygon.bindPopup(`
         <div class="p-2">
           <h3 class="font-semibold">${property.name}</h3>
-          <p class="text-sm text-gray-600">Gränspunkter: ${property.boundaryCoordinates.length}</p>
-          <p class="text-sm text-gray-600">Centrum: ${property.centerLatitude.toFixed(4)}, ${property.centerLongitude.toFixed(4)}</p>
+          <p class="text-sm text-gray-600">Gränspunkter: ${property.boundaryCoordinates?.length || 0}</p>
+          <p class="text-sm text-gray-600">Centrum: ${property.centerLatitude?.toFixed(4) || 'N/A'}, ${property.centerLongitude?.toFixed(4) || 'N/A'}</p>
         </div>
       `);
 
@@ -197,7 +197,7 @@ export default function PropertyDetailPage() {
                 </div>
                 <div className="flex items-center text-sm">
                   <MapPin className="h-4 w-4 mr-2 text-gray-500" />
-                  <span>Centrum: {property.centerLatitude.toFixed(4)}, {property.centerLongitude.toFixed(4)}</span>
+                  <span>Centrum: {property.centerLatitude?.toFixed(4)}, {property.centerLongitude?.toFixed(4)}</span>
                 </div>
               </div>
               
