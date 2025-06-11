@@ -114,63 +114,92 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
-  console.log('HeatmapLayer rendering with', hunts.length, 'hunts');
-  
-  if (hunts.length === 0) {
-    console.log('No hunts to display in heatmap');
-    return (
-      <Circle
-        center={[59.3293, 18.0686]}
-        radius={200}
-        pathOptions={{
-          color: '#ff0000',
-          fillColor: '#ff0000',
-          fillOpacity: 0.5,
-          weight: 2,
-          opacity: 0.8
-        }}
-      >
-        <Popup>Test circle - no hunt data</Popup>
-      </Circle>
-    );
-  }
+  const map = useMap();
 
-  console.log('First hunt coordinates:', hunts[0].latitude, hunts[0].longitude);
+  useEffect(() => {
+    console.log('Creating canvas heatmap with', hunts.length, 'hunts');
+    
+    // Remove existing canvas overlay
+    const existingCanvas = document.querySelector('.heatmap-canvas');
+    if (existingCanvas) {
+      existingCanvas.remove();
+    }
 
-  return (
-    <>
-      {hunts.map((hunt, index) => {
-        // Simple approach: show a circle for each hunt
-        const colors = ['#ff0000', '#ff6600', '#ffcc00', '#00cc66', '#0066cc'];
-        const color = colors[index % colors.length];
+    if (hunts.length === 0) return;
+
+    // Create canvas element
+    const canvas = document.createElement('canvas');
+    canvas.className = 'heatmap-canvas';
+    canvas.style.position = 'absolute';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '500';
+    
+    const mapContainer = map.getContainer();
+    const mapSize = map.getSize();
+    canvas.width = mapSize.x;
+    canvas.height = mapSize.y;
+    
+    mapContainer.appendChild(canvas);
+    
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Create gradient for heatmap
+    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 50);
+    gradient.addColorStop(0, 'rgba(255, 0, 0, 0.8)');
+    gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.6)');
+    gradient.addColorStop(0.6, 'rgba(255, 200, 0, 0.4)');
+    gradient.addColorStop(1, 'rgba(255, 255, 0, 0.1)');
+
+    // Draw heat points
+    hunts.forEach(hunt => {
+      const point = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
+      
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = gradient;
+      ctx.save();
+      ctx.translate(point.x, point.y);
+      ctx.fillRect(-50, -50, 100, 100);
+      ctx.restore();
+    });
+
+    console.log('Canvas heatmap created successfully');
+
+    // Update canvas on map events
+    const updateCanvas = () => {
+      const newSize = map.getSize();
+      canvas.width = newSize.x;
+      canvas.height = newSize.y;
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      hunts.forEach(hunt => {
+        const point = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
         
-        console.log(`Hunt ${index}: ${hunt.species} at ${hunt.latitude}, ${hunt.longitude}`);
+        ctx.globalCompositeOperation = 'screen';
+        ctx.fillStyle = gradient;
+        ctx.save();
+        ctx.translate(point.x, point.y);
+        ctx.fillRect(-50, -50, 100, 100);
+        ctx.restore();
+      });
+    };
 
-        return (
-          <Circle
-            key={`heat-simple-${hunt.id}`}
-            center={[hunt.latitude, hunt.longitude]}
-            radius={100}
-            pathOptions={{
-              color: color,
-              fillColor: color,
-              fillOpacity: 0.6,
-              weight: 2,
-              opacity: 0.9
-            }}
-          >
-            <Popup>
-              <div className="text-sm">
-                <strong>{hunt.species}</strong>
-                <br />
-                Jakt #{hunt.id}
-              </div>
-            </Popup>
-          </Circle>
-        );
-      })}
-    </>
-  );
+    map.on('zoom', updateCanvas);
+    map.on('move', updateCanvas);
+
+    return () => {
+      map.off('zoom', updateCanvas);
+      map.off('move', updateCanvas);
+      if (canvas.parentNode) {
+        canvas.parentNode.removeChild(canvas);
+      }
+    };
+  }, [hunts, map]);
+
+  return null;
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
@@ -367,9 +396,8 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
             checked={isHeatmapMode} 
             onCheckedChange={(checked) => {
               setIsHeatmapMode(checked);
-              if (checked) {
-                setSelectedSpecies("all");
-              }
+              // Always set to "all" when enabling heatmap
+              setSelectedSpecies("all");
             }}
           />
           <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
