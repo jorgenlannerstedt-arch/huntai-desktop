@@ -37,7 +37,7 @@ interface Hunt {
   time: string;
   latitude: number;
   longitude: number;
-  shotTaken: boolean;
+  hitLocation?: number;
   distance?: number;
   notes?: string;
 }
@@ -496,7 +496,10 @@ export default function PropertyDetailPage() {
 
                     {/* Hunt markers - only show harvested animals */}
                     {showHunts && hunts && hunts.length > 0 && hunts
-                      .filter((hunt: Hunt) => hunt.shotTaken && (!selectedSpecies || hunt.species === selectedSpecies))
+                      .filter((hunt: Hunt) => {
+                        console.log('Hunt data:', hunt, 'hitLocation:', hunt.hitLocation);
+                        return hunt.hitLocation && hunt.hitLocation > 0 && (!selectedSpecies || hunt.species === selectedSpecies);
+                      })
                       .map((hunt: Hunt) => (
                         <Marker
                           key={hunt.id}
