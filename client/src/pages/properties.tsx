@@ -168,7 +168,7 @@ export default function PropertiesPage() {
                 Skapa en jaktmark till
               </Button>
             </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
             <DialogHeader>
               <DialogTitle>Skapa ny jaktmark</DialogTitle>
               <DialogDescription>
