@@ -1010,6 +1010,203 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hunting property management routes
+  app.post('/api/properties', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { name, description, boundaryCoordinates, centerLatitude, centerLongitude } = req.body;
+      
+      const property = await storage.createHuntingProperty(userId, {
+        name,
+        description,
+        boundaryCoordinates,
+        centerLatitude,
+        centerLongitude,
+      });
+      
+      res.json(property);
+    } catch (error) {
+      console.error("Error creating property:", error);
+      res.status(500).json({ message: "Misslyckades att skapa fastighet" });
+    }
+  });
+
+  app.get('/api/properties', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const properties = await storage.getUserProperties(userId);
+      res.json(properties);
+    } catch (error) {
+      console.error("Error fetching properties:", error);
+      res.status(500).json({ message: "Misslyckades att hämta fastigheter" });
+    }
+  });
+
+  app.get('/api/properties/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const property = await storage.getProperty(propertyId);
+      
+      if (!property) {
+        return res.status(404).json({ message: "Fastighet hittades inte" });
+      }
+      
+      res.json(property);
+    } catch (error) {
+      console.error("Error fetching property:", error);
+      res.status(500).json({ message: "Misslyckades att hämta fastighet" });
+    }
+  });
+
+  app.put('/api/properties/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const updates = req.body;
+      
+      const property = await storage.updateProperty(propertyId, updates);
+      res.json(property);
+    } catch (error) {
+      console.error("Error updating property:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera fastighet" });
+    }
+  });
+
+  app.delete('/api/properties/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      await storage.deleteProperty(propertyId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting property:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort fastighet" });
+    }
+  });
+
+  app.get('/api/properties/:id/hunts', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.query.userId as string;
+      
+      const hunts = await storage.getPropertyHunts(propertyId, userId);
+      res.json(hunts);
+    } catch (error) {
+      console.error("Error fetching property hunts:", error);
+      res.status(500).json({ message: "Misslyckades att hämta fastighetsjakter" });
+    }
+  });
+
+  // Property invitation routes
+  app.post('/api/properties/:id/invitations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const propertyId = parseInt(req.params.id);
+      const { invitedEmail, permissions, expiresAt } = req.body;
+      
+      // Generate unique invite code
+      const inviteCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      
+      const invitation = await storage.createPropertyInvitation({
+        propertyId,
+        invitedBy: userId,
+        invitedEmail,
+        permissions: permissions || ["contribute_hunts"],
+        inviteCode,
+        expiresAt: new Date(expiresAt),
+        status: "pending",
+      });
+      
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error creating invitation:", error);
+      res.status(500).json({ message: "Misslyckades att skapa inbjudan" });
+    }
+  });
+
+  app.get('/api/properties/:id/invitations', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const invitations = await storage.getPropertyInvitations(propertyId);
+      res.json(invitations);
+    } catch (error) {
+      console.error("Error fetching invitations:", error);
+      res.status(500).json({ message: "Misslyckades att hämta inbjudningar" });
+    }
+  });
+
+  app.get('/api/user/property-invitations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invitations = await storage.getUserPropertyInvitations(userId);
+      res.json(invitations);
+    } catch (error) {
+      console.error("Error fetching user invitations:", error);
+      res.status(500).json({ message: "Misslyckades att hämta användarinbjudningar" });
+    }
+  });
+
+  app.post('/api/property-invitations/:code/accept', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const inviteCode = req.params.code;
+      
+      const member = await storage.acceptPropertyInvitation(inviteCode, userId);
+      res.json(member);
+    } catch (error) {
+      console.error("Error accepting invitation:", error);
+      res.status(500).json({ message: "Misslyckades att acceptera inbjudan" });
+    }
+  });
+
+  app.post('/api/property-invitations/:code/decline', async (req: any, res) => {
+    try {
+      const inviteCode = req.params.code;
+      await storage.declinePropertyInvitation(inviteCode);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error declining invitation:", error);
+      res.status(500).json({ message: "Misslyckades att avböja inbjudan" });
+    }
+  });
+
+  // Property member routes
+  app.get('/api/properties/:id/members', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const members = await storage.getPropertyMembers(propertyId);
+      res.json(members);
+    } catch (error) {
+      console.error("Error fetching members:", error);
+      res.status(500).json({ message: "Misslyckades att hämta medlemmar" });
+    }
+  });
+
+  app.delete('/api/properties/:id/members/:userId', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.params.userId;
+      
+      await storage.removePropertyMember(propertyId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing member:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort medlem" });
+    }
+  });
+
+  app.put('/api/properties/:id/members/:userId', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.params.userId;
+      const { role, permissions } = req.body;
+      
+      const member = await storage.updatePropertyMemberRole(propertyId, userId, role, permissions);
+      res.json(member);
+    } catch (error) {
+      console.error("Error updating member role:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera medlemsroll" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
