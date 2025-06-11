@@ -170,16 +170,7 @@ export default function PropertyDetailPage() {
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0">
             <CardHeader className="pb-4">
-              <div className="flex items-center justify-between">
-                <CardTitle className="text-lg">{property.name}</CardTitle>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsFullscreen(!isFullscreen)}
-                >
-                  {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-                </Button>
-              </div>
+              <CardTitle className="text-lg">{property.name}</CardTitle>
               {property.description && (
                 <p className="text-sm text-gray-600 dark:text-gray-400">{property.description}</p>
               )}
@@ -284,25 +275,34 @@ export default function PropertyDetailPage() {
               <div className="w-full h-full flex flex-col">
                 {/* Map Controls */}
                 <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
-                  <div className="flex gap-2 flex-wrap">
+                  <div className="flex justify-between items-center">
+                    <div className="flex gap-2 flex-wrap">
+                      <Button
+                        onClick={() => setShowHunts(!showHunts)}
+                        variant={showHunts ? "default" : "outline"}
+                        size="sm"
+                        className="text-sm"
+                      >
+                        <Target className="h-4 w-4 mr-2" />
+                        {showHunts ? 'Dölj jakter' : 'Visa jakter'}
+                      </Button>
+                      <Button
+                        onClick={() => setSelectedSpecies('')}
+                        variant="outline"
+                        size="sm"
+                        className="text-sm"
+                        disabled={!selectedSpecies}
+                      >
+                        <X className="h-4 w-4 mr-2" />
+                        Rensa filter
+                      </Button>
+                    </div>
                     <Button
-                      onClick={() => setShowHunts(!showHunts)}
-                      variant={showHunts ? "default" : "outline"}
-                      size="sm"
-                      className="text-sm"
-                    >
-                      <Target className="h-4 w-4 mr-2" />
-                      {showHunts ? 'Dölj jakter' : 'Visa jakter'}
-                    </Button>
-                    <Button
-                      onClick={() => setSelectedSpecies('')}
                       variant="outline"
                       size="sm"
-                      className="text-sm"
-                      disabled={!selectedSpecies}
+                      onClick={() => setIsFullscreen(!isFullscreen)}
                     >
-                      <X className="h-4 w-4 mr-2" />
-                      Rensa filter
+                      {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                     </Button>
                   </div>
                   {showHunts && (
