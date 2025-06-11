@@ -222,16 +222,16 @@ export default function PropertiesPage() {
           <CardContent>
             <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-              Inga fastigheter ännu
+              Ingen jaktmark ännu
             </h3>
             <p className="text-gray-600 dark:text-gray-300 mb-6">
-              Skapa din första jaktfastighet för att börja hantera jakter och bjuda in andra jägare
+              Skapa din första jaktmark för att börja hantera jakter och bjuda in andra jägare
             </p>
             <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="bg-orange-600 hover:bg-orange-700">
                   <Plus className="h-4 w-4 mr-2" />
-                  Skapa din första fastighet
+                  Skapa din första jaktmark
                 </Button>
               </DialogTrigger>
             </Dialog>

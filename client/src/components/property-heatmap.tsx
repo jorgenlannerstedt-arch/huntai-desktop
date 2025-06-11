@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Loader } from "@googlemaps/js-api-loader";
+import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
+import L from "leaflet";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar, MapPin, Target, Users } from "lucide-react";
+import "leaflet/dist/leaflet.css";
 
 interface PropertyHeatmapProps {
   propertyId: number;

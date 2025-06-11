@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { Loader } from "@googlemaps/js-api-loader";
+import { useEffect, useState } from "react";
+import { MapContainer, TileLayer, useMapEvents, Polygon, Marker } from "react-leaflet";
+import L from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Trash2, RotateCcw } from "lucide-react";
+import "leaflet/dist/leaflet.css";
 
 interface PropertyBoundaryDrawerProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -9,122 +11,37 @@ interface PropertyBoundaryDrawerProps {
   initialBoundary?: number[][];
 }
 
+function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
+  useMapEvents({
+    click: (e) => {
+      onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+  });
+  return null;
+}
+
 export default function PropertyBoundaryDrawer({ 
   onBoundaryComplete, 
   className = "",
   initialBoundary = []
 }: PropertyBoundaryDrawerProps) {
-  const mapRef = useRef<HTMLDivElement>(null);
-  const [map, setMap] = useState<google.maps.Map | null>(null);
-  const [polygon, setPolygon] = useState<google.maps.Polygon | null>(null);
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
-  const [isMapLoaded, setIsMapLoaded] = useState(false);
-
+  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
+  
   useEffect(() => {
-    const initMap = async () => {
-      if (!mapRef.current) return;
-
-      const loader = new Loader({
-        apiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "",
-        version: "weekly",
-      });
-
-      try {
-        const google = await loader.load();
-        
-        const mapInstance = new google.maps.Map(mapRef.current, {
-          center: { lat: 59.3293, lng: 18.0686 }, // Stockholm default
-          zoom: 13,
-          mapTypeId: google.maps.MapTypeId.HYBRID,
-          disableDefaultUI: false,
-          zoomControl: true,
-          mapTypeControl: true,
-          scaleControl: true,
-          streetViewControl: false,
-          rotateControl: false,
-          fullscreenControl: true,
-        });
-
-        setMap(mapInstance);
-        setIsMapLoaded(true);
-
-        // Initialize polygon if we have initial boundary
-        if (initialBoundary.length > 0) {
-          createPolygonFromCoordinates(mapInstance, initialBoundary);
-        }
-
-        // Add click listener for drawing polygon
-        mapInstance.addListener("click", (event: google.maps.MapMouseEvent) => {
-          if (event.latLng) {
-            addPointToPolygon(mapInstance, event.latLng);
-          }
-        });
-
-      } catch (error) {
-        console.error("Error loading Google Maps:", error);
-      }
-    };
-
-    initMap();
-  }, []);
-
-  const createPolygonFromCoordinates = (mapInstance: google.maps.Map, coords: number[][]) => {
-    if (polygon) {
-      polygon.setMap(null);
+    if (initialBoundary.length > 0) {
+      setCoordinates(initialBoundary);
+      // Set map center to polygon center
+      const center = calculatePolygonCenter(initialBoundary);
+      setMapCenter([center.lat, center.lng]);
     }
+  }, [initialBoundary]);
 
-    const paths = coords.map(coord => ({ lat: coord[0], lng: coord[1] }));
-    
-    const newPolygon = new google.maps.Polygon({
-      paths: paths,
-      strokeColor: "#FF6B35",
-      strokeOpacity: 0.8,
-      strokeWeight: 3,
-      fillColor: "#FF6B35",
-      fillOpacity: 0.2,
-      editable: true,
-      draggable: false,
-    });
-
-    newPolygon.setMap(mapInstance);
-    setPolygon(newPolygon);
-
-    // Add listeners for polygon editing
-    newPolygon.getPath().addListener("set_at", () => updateCoordinatesFromPolygon(newPolygon));
-    newPolygon.getPath().addListener("insert_at", () => updateCoordinatesFromPolygon(newPolygon));
-    newPolygon.getPath().addListener("remove_at", () => updateCoordinatesFromPolygon(newPolygon));
-
-    // Fit map to polygon bounds
-    const bounds = new google.maps.LatLngBounds();
-    paths.forEach(path => bounds.extend(path));
-    mapInstance.fitBounds(bounds);
-
-    setCoordinates(coords);
-  };
-
-  const addPointToPolygon = (mapInstance: google.maps.Map, latLng: google.maps.LatLng) => {
-    const newCoordinates = [...coordinates, [latLng.lat(), latLng.lng()]];
+  const handleMapClick = (lat: number, lng: number) => {
+    const newCoordinates = [...coordinates, [lat, lng]];
     setCoordinates(newCoordinates);
-    createPolygonFromCoordinates(mapInstance, newCoordinates);
 
     // Notify parent component
-    if (newCoordinates.length >= 3) {
-      const center = calculatePolygonCenter(newCoordinates);
-      onBoundaryComplete(newCoordinates, center);
-    }
-  };
-
-  const updateCoordinatesFromPolygon = (currentPolygon: google.maps.Polygon) => {
-    const path = currentPolygon.getPath();
-    const newCoordinates: number[][] = [];
-    
-    for (let i = 0; i < path.getLength(); i++) {
-      const point = path.getAt(i);
-      newCoordinates.push([point.lat(), point.lng()]);
-    }
-    
-    setCoordinates(newCoordinates);
-
     if (newCoordinates.length >= 3) {
       const center = calculatePolygonCenter(newCoordinates);
       onBoundaryComplete(newCoordinates, center);
@@ -147,16 +64,15 @@ export default function PropertyBoundaryDrawer({
   };
 
   const clearPolygon = () => {
-    if (polygon) {
-      polygon.setMap(null);
-      setPolygon(null);
-    }
     setCoordinates([]);
   };
 
   const resetToInitial = () => {
-    if (map && initialBoundary.length > 0) {
-      createPolygonFromCoordinates(map, initialBoundary);
+    if (initialBoundary.length > 0) {
+      setCoordinates(initialBoundary);
+      const center = calculatePolygonCenter(initialBoundary);
+      setMapCenter([center.lat, center.lng]);
+      onBoundaryComplete(initialBoundary, center);
     } else {
       clearPolygon();
     }
@@ -167,43 +83,83 @@ export default function PropertyBoundaryDrawer({
       const newCoordinates = coordinates.slice(0, -1);
       setCoordinates(newCoordinates);
       
-      if (map) {
-        if (newCoordinates.length >= 3) {
-          createPolygonFromCoordinates(map, newCoordinates);
-        } else {
-          clearPolygon();
-        }
+      if (newCoordinates.length >= 3) {
+        const center = calculatePolygonCenter(newCoordinates);
+        onBoundaryComplete(newCoordinates, center);
       }
     }
   };
 
+  // Convert coordinates to Leaflet format [lat, lng]
+  const polygonPositions = coordinates.map(coord => [coord[0], coord[1]] as [number, number]);
+
   return (
     <div className={`relative ${className}`}>
-      <div ref={mapRef} className="w-full h-full rounded-lg" />
+      <MapContainer
+        center={mapCenter}
+        zoom={13}
+        className="w-full h-full rounded-lg"
+        style={{ height: '100%', minHeight: '400px' }}
+      >
+        <TileLayer
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        />
+        
+        <MapEvents onMapClick={handleMapClick} />
+        
+        {/* Show individual markers for each point */}
+        {coordinates.map((coord, index) => (
+          <Marker
+            key={index}
+            position={[coord[0], coord[1]]}
+            icon={L.divIcon({
+              className: 'custom-marker',
+              html: `<div style="background: #FF6B35; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+              iconSize: [12, 12],
+              iconAnchor: [6, 6],
+            })}
+          />
+        ))}
+        
+        {/* Show polygon when we have at least 3 points */}
+        {coordinates.length >= 3 && (
+          <Polygon
+            positions={polygonPositions}
+            pathOptions={{
+              color: '#FF6B35',
+              weight: 3,
+              opacity: 0.8,
+              fillColor: '#FF6B35',
+              fillOpacity: 0.2,
+            }}
+          />
+        )}
+      </MapContainer>
       
-      {isMapLoaded && (
-        <div className="absolute top-4 right-4 flex flex-col gap-2">
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={undoLastPoint}
-            disabled={coordinates.length === 0}
-            className="bg-white hover:bg-gray-100 shadow-md"
-          >
-            <RotateCcw className="h-4 w-4" />
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={clearPolygon}
-            disabled={coordinates.length === 0}
-            className="bg-white hover:bg-gray-100 shadow-md"
-          >
-            <Trash2 className="h-4 w-4" />
-          </Button>
-        </div>
-      )}
+      {/* Control buttons */}
+      <div className="absolute top-4 right-4 flex flex-col gap-2">
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={undoLastPoint}
+          disabled={coordinates.length === 0}
+          className="bg-white hover:bg-gray-100 shadow-md"
+        >
+          <RotateCcw className="h-4 w-4" />
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={clearPolygon}
+          disabled={coordinates.length === 0}
+          className="bg-white hover:bg-gray-100 shadow-md"
+        >
+          <Trash2 className="h-4 w-4" />
+        </Button>
+      </div>
 
+      {/* Instructions panel */}
       <div className="absolute bottom-4 left-4 bg-white dark:bg-gray-800 p-3 rounded-lg shadow-md">
         <div className="text-sm">
           <div className="font-medium text-gray-900 dark:text-white">
@@ -212,24 +168,13 @@ export default function PropertyBoundaryDrawer({
           <div className="text-gray-600 dark:text-gray-300 mt-1">
             • Klicka på kartan för att lägga till punkter
             • Minst 3 punkter krävs
-            • Dra punkter för att justera gränser
+            • Orange markeringar visar gränspunkter
           </div>
           <div className="mt-2 text-xs text-gray-500">
             Punkter: {coordinates.length}
           </div>
         </div>
       </div>
-
-      {!isMapLoaded && (
-        <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
-          <div className="text-center">
-            <div className="w-8 h-8 border-4 border-orange-200 border-t-orange-600 rounded-full animate-spin mx-auto mb-2"></div>
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              Laddar karta...
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
