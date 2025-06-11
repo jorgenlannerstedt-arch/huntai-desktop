@@ -255,7 +255,10 @@ export default function PropertyDetailPage() {
             {property ? (
               <div className="w-full h-full">
                 <MapContainer
-                  center={[property.centerLatitude, property.centerLongitude]}
+                  center={[
+                    property.centerLatitude || 59.3293, 
+                    property.centerLongitude || 18.0686
+                  ]}
                   zoom={15}
                   className="w-full h-full"
                   style={{ minHeight: '400px' }}
