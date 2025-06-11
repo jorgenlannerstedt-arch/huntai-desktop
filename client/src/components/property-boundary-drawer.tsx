@@ -227,7 +227,6 @@ export default function PropertyBoundaryDrawer({
         />
         
         <MapEvents onMapClick={handleMapClick} />
-        <LocationFinder onLocationFound={handleLocationFound} />
         
         {/* Show individual markers for each point */}
         {coordinates.map((coord, index) => (
