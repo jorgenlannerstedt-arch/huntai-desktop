@@ -219,10 +219,7 @@ export default function PropertyDetailPage() {
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0">
             <CardHeader className="pb-4">
-              <CardTitle className="text-lg">{property.name}</CardTitle>
-              {property.description && (
-                <p className="text-sm text-gray-600 dark:text-gray-400">{property.description}</p>
-              )}
+              <CardTitle className="text-lg">Markinformation</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
