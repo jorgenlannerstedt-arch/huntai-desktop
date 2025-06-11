@@ -16,6 +16,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import PropertyBoundaryEditor from "@/components/property-boundary-editor";
+import PropertyHeatmap from "@/components/property-heatmap";
 import Navigation from "@/components/navigation";
 
 interface HuntingProperty {
@@ -355,11 +356,15 @@ export default function PropertiesPage() {
                   </div>
                 </div>
                 
-                <div className="flex gap-2 mt-4">
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <Eye className="h-4 w-4 mr-1" />
-                    Visa
-                  </Button>
+                {/* Aktiv karta som visar jaktmarken */}
+                <div className="mt-4 mb-4">
+                  <PropertyHeatmap 
+                    propertyId={property.id}
+                    className="h-48 w-full rounded-lg border"
+                  />
+                </div>
+                
+                <div className="flex gap-2">
                   {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                     <PropertyBoundaryEditor
                       property={{
