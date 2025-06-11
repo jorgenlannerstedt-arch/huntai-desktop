@@ -200,10 +200,17 @@ export default function PropertyEditPage() {
                 <CardTitle>Redigera gränser</CardTitle>
               </CardHeader>
               <CardContent>
-                <PropertyBoundaryEditor
-                  initialBoundary={boundaryCoordinates}
-                  onBoundaryChange={setBoundaryCoordinates}
-                />
+                {property && (
+                  <PropertyBoundaryEditor
+                    property={{
+                      id: property.id,
+                      name: property.name,
+                      boundaryCoordinates: property.boundaryCoordinates || [],
+                      centerLatitude: property.centerLatitude,
+                      centerLongitude: property.centerLongitude
+                    }}
+                  />
+                )}
               </CardContent>
             </Card>
           </div>
