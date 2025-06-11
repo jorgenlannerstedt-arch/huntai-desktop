@@ -649,19 +649,33 @@ export class DatabaseStorage implements IStorage {
       ORDER BY p.created_at DESC
     `);
     
-    return result.rows.map((row: any) => ({
-      id: row.id,
-      ownerId: row.owner_id,
-      name: row.name,
-      description: row.description,
-      boundaryCoordinates: row.boundary_coordinates ? JSON.parse(row.boundary_coordinates) : [],
-      centerLatitude: row.center_latitude,
-      centerLongitude: row.center_longitude,
-      isActive: row.is_active,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at,
-      memberCount: parseInt(row.member_count),
-    }));
+    return result.rows.map((row: any) => {
+      let parsedCoordinates = [];
+      try {
+        if (row.boundary_coordinates) {
+          parsedCoordinates = typeof row.boundary_coordinates === 'string' 
+            ? JSON.parse(row.boundary_coordinates) 
+            : row.boundary_coordinates;
+        }
+      } catch (error) {
+        console.error('Error parsing boundary coordinates for property:', row.id, error);
+        parsedCoordinates = [];
+      }
+      
+      return {
+        id: row.id,
+        ownerId: row.owner_id,
+        name: row.name,
+        description: row.description,
+        boundaryCoordinates: parsedCoordinates,
+        centerLatitude: row.center_latitude,
+        centerLongitude: row.center_longitude,
+        isActive: row.is_active,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+        memberCount: parseInt(row.member_count),
+      };
+    });
   }
 
   async getProperty(id: number): Promise<HuntingProperty | undefined> {
@@ -683,12 +697,25 @@ export class DatabaseStorage implements IStorage {
     }
     
     const row = result.rows[0] as any;
+    
+    let parsedCoordinates = [];
+    try {
+      if (row.boundary_coordinates) {
+        parsedCoordinates = typeof row.boundary_coordinates === 'string' 
+          ? JSON.parse(row.boundary_coordinates) 
+          : row.boundary_coordinates;
+      }
+    } catch (error) {
+      console.error('Error parsing boundary coordinates for property:', row.id, error);
+      parsedCoordinates = [];
+    }
+    
     return {
       id: row.id,
       ownerId: row.owner_id,
       name: row.name,
       description: row.description,
-      boundaryCoordinates: row.boundary_coordinates ? JSON.parse(row.boundary_coordinates) : [],
+      boundaryCoordinates: parsedCoordinates,
       centerLatitude: row.center_latitude,
       centerLongitude: row.center_longitude,
       isActive: row.is_active,
