@@ -3,15 +3,22 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { X, Maximize2, Minimize2 } from "lucide-react";
+import { X, Maximize2, Minimize2, Users, Calendar, Clock, MapPin } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface PropertyMapViewerProps {
   property: {
     id: number;
     name: string;
+    description?: string;
     boundaryCoordinates: number[][];
     centerLatitude: number;
     centerLongitude: number;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+    memberCount: number;
   };
   isOpen: boolean;
   onClose: () => void;
@@ -133,16 +140,72 @@ export default function PropertyMapViewer({
           </div>
         </DialogHeader>
         
-        <div className={`${isFullscreen ? 'h-[calc(100vh-60px)]' : 'h-96'} w-full rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 transition-all duration-300`}>
-          <div ref={mapRef} className="w-full h-full" />
-        </div>
-        
-        <div className="flex justify-between items-center text-sm text-gray-600 dark:text-gray-400 pt-2">
-          <div>
-            <span className="font-medium">Koordinater:</span> {property.centerLatitude.toFixed(6)}, {property.centerLongitude.toFixed(6)}
-          </div>
-          <div>
-            <span className="font-medium">Gränspunkter:</span> {property.boundaryCoordinates?.length || 0}
+        <div className={`${isFullscreen ? 'h-[calc(100vh-60px)]' : 'h-96'} flex gap-4 transition-all duration-300`}>
+          {/* Informationspanel */}
+          <Card className="w-80 flex-shrink-0">
+            <CardHeader>
+              <div className="flex justify-between items-start">
+                <CardTitle className="text-lg">{property.name}</CardTitle>
+                <Badge variant={property.isActive ? "default" : "secondary"}>
+                  {property.isActive ? "Aktiv" : "Inaktiv"}
+                </Badge>
+              </div>
+              {property.description && (
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                  {property.description}
+                </p>
+              )}
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-3">
+                <div className="flex items-center text-sm">
+                  <Users className="h-4 w-4 mr-2 text-gray-500" />
+                  <span>{property.memberCount} medlem{property.memberCount !== 1 ? "mar" : ""}</span>
+                </div>
+                <div className="flex items-center text-sm">
+                  <Calendar className="h-4 w-4 mr-2 text-gray-500" />
+                  <span>Skapad {new Date(property.createdAt).toLocaleDateString('sv-SE')}</span>
+                </div>
+                <div className="flex items-center text-sm">
+                  <Clock className="h-4 w-4 mr-2 text-gray-500" />
+                  <span>Senast ändrad {new Date(property.updatedAt).toLocaleDateString('sv-SE')}</span>
+                </div>
+                <div className="flex items-center text-sm">
+                  <MapPin className="h-4 w-4 mr-2 text-gray-500" />
+                  <span>Centrum: {property.centerLatitude.toFixed(4)}, {property.centerLongitude.toFixed(4)}</span>
+                </div>
+              </div>
+              
+              <div className="border-t pt-4">
+                <h4 className="font-medium text-sm mb-2">Markgränser</h4>
+                <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                  <div>Gränspunkter: {property.boundaryCoordinates?.length || 0}</div>
+                  {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                    <div>
+                      <p className="mb-1">Koordinater:</p>
+                      <div className="max-h-32 overflow-y-auto space-y-1 text-xs font-mono">
+                        {property.boundaryCoordinates.slice(0, 5).map((coord, index) => (
+                          <div key={index} className="flex justify-between">
+                            <span>Punkt {index + 1}:</span>
+                            <span>{coord[0].toFixed(6)}, {coord[1].toFixed(6)}</span>
+                          </div>
+                        ))}
+                        {property.boundaryCoordinates.length > 5 && (
+                          <div className="text-gray-500">
+                            ... och {property.boundaryCoordinates.length - 5} till
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* Karta */}
+          <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+            <div ref={mapRef} className="w-full h-full" />
           </div>
         </div>
       </DialogContent>

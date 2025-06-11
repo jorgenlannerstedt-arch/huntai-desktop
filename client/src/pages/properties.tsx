@@ -50,7 +50,7 @@ export default function PropertiesPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: properties = [], isLoading } = useQuery({
+  const { data: properties = [], isLoading } = useQuery<HuntingProperty[]>({
     queryKey: ['/api/properties'],
   });
 
@@ -405,9 +405,14 @@ export default function PropertiesPage() {
           property={{
             id: selectedProperty.id,
             name: selectedProperty.name,
+            description: selectedProperty.description || undefined,
             boundaryCoordinates: selectedProperty.boundaryCoordinates || [],
             centerLatitude: selectedProperty.centerLatitude,
             centerLongitude: selectedProperty.centerLongitude,
+            isActive: selectedProperty.isActive,
+            createdAt: selectedProperty.createdAt.toString(),
+            updatedAt: selectedProperty.updatedAt.toString(),
+            memberCount: selectedProperty.memberCount,
           }}
           isOpen={isMapViewerOpen}
           onClose={handleCloseMapViewer}
