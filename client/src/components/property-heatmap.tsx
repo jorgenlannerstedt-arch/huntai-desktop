@@ -115,9 +115,36 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
   console.log('Creating marker-based heatmap with', hunts.length, 'hunts');
+  console.log('Hunt data:', hunts);
+  
+  // Always show a test marker to verify Marker component works
+  const testMarker = (
+    <Marker
+      position={[59.3293, 18.0686]}
+      icon={L.divIcon({
+        className: 'test-heat-marker',
+        html: `<div style="
+          width: 60px;
+          height: 60px;
+          background: red;
+          border-radius: 50%;
+          opacity: 0.8;
+          border: 3px solid white;
+          position: absolute;
+          top: -30px;
+          left: -30px;
+        "></div>`,
+        iconSize: [60, 60],
+        iconAnchor: [30, 30]
+      })}
+    >
+      <Popup>TEST HEATMAP MARKER</Popup>
+    </Marker>
+  );
   
   if (hunts.length === 0) {
-    return null;
+    console.log('No hunts available for heatmap - showing test marker only');
+    return <>{testMarker}</>;
   }
 
   // Group nearby hunts and create heat intensity markers
