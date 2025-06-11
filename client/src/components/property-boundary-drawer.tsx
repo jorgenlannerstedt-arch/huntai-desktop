@@ -281,7 +281,7 @@ export default function PropertyBoundaryDrawer({
       </MapContainer>
       
       {/* Control buttons */}
-      <div className="absolute top-4 right-4 flex flex-col gap-2">
+      <div className="absolute top-4 right-4 flex flex-col gap-2 z-[1000]">
         <Button
           size="sm"
           variant="secondary"
@@ -344,7 +344,7 @@ export default function PropertyBoundaryDrawer({
       </div>
 
       {/* Instructions panel */}
-      <div className="absolute bottom-4 left-4 bg-white dark:bg-gray-800 p-3 rounded-lg shadow-md">
+      <div className="absolute bottom-4 left-4 bg-white dark:bg-gray-800 p-3 rounded-lg shadow-md z-[1000]">
         <div className="text-sm">
           <div className="font-medium text-gray-900 dark:text-white">
             {isEditMode ? "Redigeringsläge" : "Ritinstruktioner"}
