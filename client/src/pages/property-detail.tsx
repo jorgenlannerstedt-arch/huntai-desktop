@@ -126,6 +126,11 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
+  const { data: propertyBackground } = useQuery({
+    queryKey: ['/api/property-background'],
+    queryFn: () => fetch('/api/property-background').then(res => res.json()),
+  });
+
   // Update zoom when property data changes to fit the property perfectly
   useEffect(() => {
     if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
@@ -247,7 +252,17 @@ export default function PropertyDetailPage() {
   return (
     <>
       <Navigation />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div 
+        className="min-h-screen"
+        style={{
+          backgroundImage: propertyBackground?.imageUrl ? `url(${propertyBackground.imageUrl})` : 'none',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          backgroundAttachment: 'fixed'
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="mb-6">
           <div className="flex justify-start mb-4">
             <Link href="/properties">
@@ -546,6 +561,7 @@ export default function PropertyDetailPage() {
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </>
