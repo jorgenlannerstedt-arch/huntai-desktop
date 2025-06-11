@@ -127,23 +127,23 @@ export default function PropertiesPage() {
     <div className="container mx-auto p-6">
       <div className="flex justify-between items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Jaktfastigheter</h1>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
           <p className="text-gray-600 dark:text-gray-300 mt-2">
-            Hantera dina jaktfastigheter, bjud in jägare och spåra jakter inom fastighetsgränser
+            Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
           </p>
         </div>
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button className="bg-orange-600 hover:bg-orange-700">
               <Plus className="h-4 w-4 mr-2" />
-              Skapa fastighet
+              Skapa jaktmark
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Skapa ny jaktfastighet</DialogTitle>
+              <DialogTitle>Skapa ny jaktmark</DialogTitle>
               <DialogDescription>
-                Rita upp gränserna för din jaktfastighet och hantera jaktaktiviteter
+                Rita upp gränserna för din jaktmark och hantera jaktaktiviteter
               </DialogDescription>
             </DialogHeader>
             
@@ -155,7 +155,7 @@ export default function PropertiesPage() {
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Fastighetsnamn</FormLabel>
+                        <FormLabel>Marknamn</FormLabel>
                         <FormControl>
                           <Input placeholder="t.ex. Skogsbacken Jaktmark" {...field} />
                         </FormControl>
@@ -172,7 +172,7 @@ export default function PropertiesPage() {
                         <FormLabel>Beskrivning (valfritt)</FormLabel>
                         <FormControl>
                           <Textarea 
-                            placeholder="Beskriv din jaktfastighet..."
+                            placeholder="Beskriv din jaktmark..."
                             className="resize-none"
                             rows={3}
                             {...field}
@@ -185,9 +185,9 @@ export default function PropertiesPage() {
                 </div>
 
                 <div className="space-y-4">
-                  <Label className="text-base font-medium">Rita fastighetsgränser</Label>
+                  <Label className="text-base font-medium">Rita markgränser</Label>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Klicka på kartan för att rita upp gränserna för din jaktfastighet. Minst 3 punkter krävs.
+                    Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
                   </p>
                   <PropertyBoundaryDrawer 
                     onBoundaryComplete={handleBoundaryComplete}
@@ -208,7 +208,7 @@ export default function PropertiesPage() {
                     disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
                     className="bg-orange-600 hover:bg-orange-700"
                   >
-                    {createPropertyMutation.isPending ? "Skapar..." : "Skapa fastighet"}
+                    {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
                   </Button>
                 </div>
               </form>
