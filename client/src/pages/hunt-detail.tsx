@@ -358,20 +358,7 @@ export default function HuntDetail() {
                       <div></div>
                     </div>
 
-                    {/* Datum separat */}
-                    <div>
-                      <p className="text-sm text-gray-500 font-medium">Datum</p>
-                      <p className="text-charcoal">
-                        {(() => {
-                          const date = new Date(hunt.huntDate);
-                          const months = [
-                            'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                            'juli', 'augusti', 'september', 'oktober', 'november', 'december'
-                          ];
-                          return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-                        })()}
-                      </p>
-                    </div>
+
 
                     {/* Dog Information */}
                     {(hunt.dogName || hunt.dogOwner || hunt.dogBreed || hunt.dogAge || hunt.dogRole) && (
