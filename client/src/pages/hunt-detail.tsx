@@ -302,7 +302,7 @@ export default function HuntDetail() {
                       <p className="text-charcoal">{hunt.location}</p>
                     </div>
 
-                    {/* Rad 3: Avstånd, Vapen, Antal träff i vital del */}
+                    {/* Rad 3: Avstånd, Vapen, Ammunition */}
                     <div className="grid grid-cols-3 gap-4 mb-4">
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Avstånd</p>
@@ -315,23 +315,24 @@ export default function HuntDetail() {
                         <p className="text-charcoal">{hunt.weapon || 'Ej registrerat'}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-500 font-medium">Antal träff i vital del</p>
-                        <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
-                      </div>
-                    </div>
-
-                    {/* Rad 4: Antal skott, Ammunition */}
-                    <div className="grid grid-cols-2 gap-4 mb-4">
-                      <div>
-                        <p className="text-sm text-gray-500 font-medium">Antal skott</p>
-                        <p className="text-charcoal">{hunt.shotsFired || 1}</p>
-                      </div>
-                      <div>
                         <p className="text-sm text-gray-500 font-medium">Ammunition</p>
                         <p className="text-charcoal">
                           {hunt.ammunitionType ? hunt.ammunitionType.charAt(0).toUpperCase() + hunt.ammunitionType.slice(1) : 'Ej registrerat'}
                         </p>
                       </div>
+                    </div>
+
+                    {/* Rad 4: Antal skott, Antal träff i vital del */}
+                    <div className="grid grid-cols-3 gap-4 mb-4">
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Antal skott</p>
+                        <p className="text-charcoal">{hunt.shotsFired || 1}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Antal träff i vital del</p>
+                        <p className="text-charcoal">{hunt.hitLocation || 'Ej registrerat'}</p>
+                      </div>
+                      <div></div>
                     </div>
 
                     {/* Datum separat */}
