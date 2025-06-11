@@ -146,7 +146,7 @@ export default function LeafletHuntDetailMap({
         </div>
         
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center gap-6">
             <p className="text-sm text-gray-600 flex items-center">
               <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm mr-2"></div>
               Skottplats
