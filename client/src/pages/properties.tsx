@@ -16,6 +16,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import PropertyBoundaryEditor from "@/components/property-boundary-editor";
+import Navigation from "@/components/navigation";
 
 interface HuntingProperty {
   id: number;
@@ -104,36 +105,41 @@ export default function PropertiesPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[...Array(6)].map((_, i) => (
-            <Card key={i} className="animate-pulse">
-              <CardHeader>
-                <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                <div className="h-3 bg-gray-200 rounded w-1/2"></div>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  <div className="h-3 bg-gray-200 rounded"></div>
-                  <div className="h-3 bg-gray-200 rounded w-2/3"></div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+      <>
+        <Navigation />
+        <div className="container mx-auto p-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <Card key={i} className="animate-pulse">
+                <CardHeader>
+                  <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                  <div className="h-3 bg-gray-200 rounded w-1/2"></div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    <div className="h-3 bg-gray-200 rounded"></div>
+                    <div className="h-3 bg-gray-200 rounded w-2/3"></div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
-          <p className="text-gray-600 dark:text-gray-300 mt-2">
-            Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
-          </p>
-        </div>
+    <>
+      <Navigation />
+      <div className="container mx-auto p-6">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
+            <p className="text-gray-600 dark:text-gray-300 mt-2">
+              Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
+            </p>
+          </div>
         {properties.length > 0 && (
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
             <DialogTrigger asChild>
@@ -375,6 +381,7 @@ export default function PropertiesPage() {
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
