@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MapContainer, TileLayer, Polygon, Marker, Popup, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Marker, Popup, Circle, useMap } from "react-leaflet";
 import L from "leaflet";
-import "leaflet.heat";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -114,68 +113,65 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
-  const map = useMap();
-
-  useEffect(() => {
-    console.log('HeatmapLayer: Processing', hunts.length, 'hunts');
-    console.log('L.heatLayer available:', typeof (L as any).heatLayer);
-
-    // Remove existing heatmap layers
-    map.eachLayer((layer: any) => {
-      if (layer._heat || (layer.options && layer.options.gradient)) {
-        console.log('Removing existing heatmap layer');
-        map.removeLayer(layer);
-      }
-    });
-
-    if (hunts.length > 0 && (L as any).heatLayer) {
-      // Convert hunt positions to heatmap data points
-      const heatmapData = hunts.map(hunt => [
-        hunt.latitude,
-        hunt.longitude,
-        0.8 // intensity value
-      ]);
-
-      console.log('Creating heatmap with data:', heatmapData);
-
-      try {
-        // Create heatmap layer
-        const heatmapLayer = (L as any).heatLayer(heatmapData, {
-          radius: 40,
-          blur: 25,
-          maxZoom: 18,
-          minOpacity: 0.4,
-          max: 1.0,
-          gradient: {
-            0.0: 'rgba(0,0,255,0)',
-            0.2: 'rgba(0,0,255,0.5)',
-            0.4: 'rgba(0,255,255,0.6)',
-            0.6: 'rgba(0,255,0,0.7)',
-            0.8: 'rgba(255,255,0,0.8)',
-            1.0: 'rgba(255,0,0,1.0)'
-          }
-        });
-
-        heatmapLayer.addTo(map);
-        console.log('Heatmap layer added successfully');
-      } catch (error) {
-        console.error('Error creating heatmap:', error);
-      }
+  // Group hunts by proximity to create heat zones
+  const heatZones = hunts.reduce((zones: { [key: string]: { lat: number, lng: number, count: number } }, hunt) => {
+    // Round coordinates to create grid zones
+    const gridLat = Math.round(hunt.latitude * 1000) / 1000;
+    const gridLng = Math.round(hunt.longitude * 1000) / 1000;
+    const key = `${gridLat}-${gridLng}`;
+    
+    if (zones[key]) {
+      zones[key].count++;
     } else {
-      console.log('No hunts or heatLayer not available');
+      zones[key] = {
+        lat: gridLat,
+        lng: gridLng,
+        count: 1
+      };
     }
+    
+    return zones;
+  }, {});
 
-    return () => {
-      // Cleanup on unmount
-      map.eachLayer((layer: any) => {
-        if (layer._heat || (layer.options && layer.options.gradient)) {
-          map.removeLayer(layer);
-        }
-      });
-    };
-  }, [hunts, map]);
+  const maxCount = Math.max(...Object.values(heatZones).map(zone => zone.count));
 
-  return null;
+  return (
+    <>
+      {Object.values(heatZones).map((zone, index) => {
+        const intensity = zone.count / maxCount;
+        const radius = 100 + (intensity * 300); // 100-400m radius
+        const opacity = 0.3 + (intensity * 0.5); // 0.3-0.8 opacity
+        
+        // Color gradient from blue to red
+        let color = '#0066cc'; // blue for low intensity
+        if (intensity > 0.2) color = '#00cc66'; // green
+        if (intensity > 0.4) color = '#ffcc00'; // yellow
+        if (intensity > 0.6) color = '#ff6600'; // orange
+        if (intensity > 0.8) color = '#ff0000'; // red for high intensity
+
+        return (
+          <Circle
+            key={`heat-${index}`}
+            center={[zone.lat, zone.lng]}
+            radius={radius}
+            pathOptions={{
+              color: color,
+              fillColor: color,
+              fillOpacity: opacity,
+              weight: 2,
+              opacity: opacity * 0.8
+            }}
+          >
+            <Popup>
+              <div className="text-sm">
+                <strong>{zone.count}</strong> jakt{zone.count !== 1 ? 'er' : ''} i detta område
+              </div>
+            </Popup>
+          </Circle>
+        );
+      })}
+    </>
+  );
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
