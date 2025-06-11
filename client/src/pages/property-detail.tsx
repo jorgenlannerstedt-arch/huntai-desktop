@@ -116,9 +116,6 @@ export default function PropertyDetailPage() {
     queryFn: () => fetch(`/api/properties/${params?.id}`).then(res => {
       if (!res.ok) throw new Error('Failed to fetch property');
       return res.json();
-    }).then(data => {
-      console.log('Property data received:', data);
-      return data;
     }),
     enabled: !!params?.id,
   });
@@ -212,8 +209,6 @@ export default function PropertyDetailPage() {
     inviteHunterMutation.mutate(inviteEmail.trim());
   };
 
-  console.log('Property state:', { isLoading, property, error, params });
-
   if (isLoading) {
     return (
       <>
@@ -261,7 +256,7 @@ export default function PropertyDetailPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property?.name || 'Jaktmark'}</h1>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
             <p className="text-gray-600 dark:text-gray-400">
               Markinformation och aktivitetsöversikt
             </p>
