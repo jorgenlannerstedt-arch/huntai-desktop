@@ -315,15 +315,24 @@ export default function PropertyBoundaryDrawer({
       <div className="absolute bottom-4 left-4 bg-white dark:bg-gray-800 p-3 rounded-lg shadow-md">
         <div className="text-sm">
           <div className="font-medium text-gray-900 dark:text-white">
-            Ritinstruktioner
+            {isEditMode ? "Redigeringsläge" : "Ritinstruktioner"}
           </div>
-          <div className="text-gray-600 dark:text-gray-300 mt-1">
-            • Klicka på kartan för att lägga till punkter
-            • Minst 3 punkter krävs
-            • Orange markeringar visar gränspunkter
-          </div>
+          {isEditMode ? (
+            <div className="text-gray-600 dark:text-gray-300 mt-1">
+              • Dra blå punkter för att flytta dem
+              • Klicka på punkter för att välja (gröna)
+              • Klicka på kartan för att lägga till nya punkter
+              • Använd X-knappen för att ta bort vald punkt
+            </div>
+          ) : (
+            <div className="text-gray-600 dark:text-gray-300 mt-1">
+              • Klicka på kartan för att lägga till punkter
+              • Minst 3 punkter krävs
+              • Orange markeringar visar gränspunkter
+            </div>
+          )}
           <div className="mt-2 text-xs text-gray-500">
-            Punkter: {coordinates.length}
+            Punkter: {coordinates.length} {selectedPointIndex !== null ? `(Vald: ${selectedPointIndex + 1})` : ''}
           </div>
         </div>
       </div>

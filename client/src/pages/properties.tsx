@@ -15,6 +15,7 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
+import PropertyBoundaryEditor from "@/components/property-boundary-editor";
 
 interface HuntingProperty {
   id: number;
@@ -22,6 +23,7 @@ interface HuntingProperty {
   description?: string;
   centerLatitude: number;
   centerLongitude: number;
+  boundaryCoordinates?: number[][];
   isActive: boolean;
   createdAt: string;
   memberCount: number;
@@ -275,6 +277,17 @@ export default function PropertiesPage() {
                     <Eye className="h-4 w-4 mr-1" />
                     Visa
                   </Button>
+                  {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                    <PropertyBoundaryEditor
+                      property={{
+                        id: property.id,
+                        name: property.name,
+                        boundaryCoordinates: property.boundaryCoordinates,
+                        centerLatitude: property.centerLatitude,
+                        centerLongitude: property.centerLongitude,
+                      }}
+                    />
+                  )}
                   <Button size="sm" variant="outline" className="flex-1">
                     <Settings className="h-4 w-4 mr-1" />
                     Hantera
