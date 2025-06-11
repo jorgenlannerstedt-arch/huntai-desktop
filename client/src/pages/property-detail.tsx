@@ -257,7 +257,7 @@ export default function PropertyDetailPage() {
               </Button>
             </Link>
           </div>
-          <div className="text-center">
+          <div className="text-left">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
             <p className="text-gray-600 dark:text-gray-400">
               Markinformation och aktivitetsöversikt
