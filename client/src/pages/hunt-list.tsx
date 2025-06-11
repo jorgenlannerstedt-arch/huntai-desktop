@@ -7,6 +7,7 @@ import Navigation from "@/components/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ChevronRight } from "lucide-react";
 import type { Hunt } from "@shared/schema";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
@@ -129,7 +130,7 @@ export default function HuntList() {
                     {/* Content */}
                     <div className="flex-grow p-6 flex flex-col justify-between">
                       <div className="flex justify-between items-start mb-2">
-                        <div>
+                        <div className="flex-grow">
                           <h3 className="font-bold text-lg text-charcoal">
                             {(() => {
                               const date = new Date(hunt.huntDate);
@@ -142,12 +143,7 @@ export default function HuntList() {
                           </h3>
                           <p className="text-gray-600 text-sm">{hunt.location}</p>
                         </div>
-                        <div className="text-right">
-                          <p className="text-xs text-gray-500">Avstånd</p>
-                          <p className="font-bold text-forest text-sm">
-                            {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
-                          </p>
-                        </div>
+                        <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
                       </div>
                       <div className="grid grid-cols-2 gap-4 text-xs">
                         <div>
@@ -155,12 +151,9 @@ export default function HuntList() {
                           <p className="font-medium">{hunt.shotsFired || 1}</p>
                         </div>
                         <div>
-                          <p className="text-gray-500">Vapen</p>
-                          <p className="font-medium">
-                            {hunt.weapon ? 
-                              (hunt.weapon.length > 15 ? hunt.weapon.substring(0, 15) + '...' : hunt.weapon) 
-                              : 'Ej angivet'
-                            }
+                          <p className="text-gray-500">Avstånd</p>
+                          <p className="font-medium text-forest">
+                            {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
                           </p>
                         </div>
                       </div>
