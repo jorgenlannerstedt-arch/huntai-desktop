@@ -62,8 +62,29 @@ export default function PropertyDetailPage() {
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [showHunts, setShowHunts] = useState(false);
   const [selectedSpecies, setSelectedSpecies] = useState<string>("");
+  const [mapZoom, setMapZoom] = useState(15);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  // Calculate optimal zoom level based on boundary coordinates
+  const calculateOptimalZoom = (boundaryCoordinates: number[][]) => {
+    if (!boundaryCoordinates || boundaryCoordinates.length === 0) return 15;
+
+    const lats = boundaryCoordinates.map(coord => coord[0]);
+    const lngs = boundaryCoordinates.map(coord => coord[1]);
+    
+    const latRange = Math.max(...lats) - Math.min(...lats);
+    const lngRange = Math.max(...lngs) - Math.min(...lngs);
+    const maxRange = Math.max(latRange, lngRange);
+
+    // Adjust zoom based on the size of the property
+    if (maxRange > 0.1) return 10;
+    if (maxRange > 0.05) return 12;
+    if (maxRange > 0.02) return 13;
+    if (maxRange > 0.01) return 14;
+    if (maxRange > 0.005) return 15;
+    return 16;
+  };
 
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
@@ -75,6 +96,14 @@ export default function PropertyDetailPage() {
     queryFn: () => fetch(`/api/properties/${params?.id}/hunts`).then(res => res.json()),
     enabled: !!params?.id,
   });
+
+  // Update zoom when property data changes
+  useEffect(() => {
+    if (property && property.boundaryCoordinates) {
+      const optimalZoom = calculateOptimalZoom(property.boundaryCoordinates);
+      setMapZoom(optimalZoom);
+    }
+  }, [property]);
 
   const deletePropertyMutation = useMutation({
     mutationFn: async (propertyId: number) => {
@@ -323,11 +352,8 @@ export default function PropertyDetailPage() {
 
                 <div className="flex-1">
                   <MapContainer
-                    center={[
-                      property.centerLatitude || 59.3293, 
-                      property.centerLongitude || 18.0686
-                    ]}
-                    zoom={15}
+                    center={[property.centerLatitude, property.centerLongitude]}
+                    zoom={mapZoom}
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
                   >
