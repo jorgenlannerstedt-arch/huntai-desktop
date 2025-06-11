@@ -248,14 +248,16 @@ export default function PropertyDetailPage() {
     <>
       <Navigation />
       <div className="container mx-auto p-6">
-        <div className="flex items-center gap-4 mb-6">
-          <Link href="/properties">
-            <Button variant="outline" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Tillbaka
-            </Button>
-          </Link>
-          <div>
+        <div className="mb-6">
+          <div className="flex justify-start mb-4">
+            <Link href="/properties">
+              <Button variant="outline" size="sm">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Tillbaka
+              </Button>
+            </Link>
+          </div>
+          <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
             <p className="text-gray-600 dark:text-gray-400">
               Markinformation och aktivitetsöversikt

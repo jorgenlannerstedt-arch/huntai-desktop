@@ -777,6 +777,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Property background image routes
+  app.post("/api/admin/property-background", isAuthenticated, upload.single('background'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen bild uppladdad" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      // Save as app setting
+      const setting = await storage.setAppSetting("property_background", base64Image);
+      res.json({ imageUrl: setting.value });
+    } catch (error) {
+      console.error("Error uploading property background:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp jaktmarks bakgrund" });
+    }
+  });
+
+  app.get("/api/admin/property-background", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("property_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching property background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktmarks bakgrund" });
+    }
+  });
+
+  app.delete("/api/admin/property-background", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("property_background", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing property background:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort jaktmarks bakgrund" });
+    }
+  });
+
+  // Public endpoint for property background
+  app.get("/api/property-background", async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("property_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching property background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktmarks bakgrund" });
+    }
+  });
+
   // Public endpoint for landing page background
   app.get("/api/landing-background", async (req: any, res) => {
     try {

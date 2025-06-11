@@ -6,6 +6,7 @@ import AppLogoUpload from "@/components/app-logo-upload";
 import BackgroundImageUpload from "@/components/background-image-upload";
 import LandingBackgroundUpload from "@/components/landing-background-upload";
 import HuntListBackgroundUpload from "@/components/hunt-list-background-upload";
+import PropertyBackgroundUpload from "@/components/property-background-upload";
 import SimpleTrophyUpload from "@/components/simple-trophy-upload";
 import DebugTrophyTest from "@/components/debug-trophy-test";
 import MinimalTrophyTest from "@/components/minimal-trophy-test";
@@ -95,7 +96,7 @@ export default function Admin() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
             <div>
               <h2 className="text-xl font-semibold text-charcoal mb-4">Trofévägg bakgrund</h2>
               <BackgroundImageUpload />
@@ -109,6 +110,11 @@ export default function Admin() {
             <div>
               <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktlista bakgrund</h2>
               <HuntListBackgroundUpload />
+            </div>
+
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktmarks bakgrund</h2>
+              <PropertyBackgroundUpload />
             </div>
           </div>
 
