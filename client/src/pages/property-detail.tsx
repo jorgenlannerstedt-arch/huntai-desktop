@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { MapContainer, TileLayer, Polygon, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Popup, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import L from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2 } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -26,6 +27,18 @@ interface PropertyDetailData {
   memberCount: number;
 }
 
+interface Hunt {
+  id: number;
+  species: string;
+  date: string;
+  time: string;
+  latitude: number;
+  longitude: number;
+  shotTaken: boolean;
+  distance?: number;
+  notes?: string;
+}
+
 export default function PropertyDetailPage() {
   const [, params] = useRoute("/property/:id");
   const [, setLocation] = useLocation();
@@ -33,7 +46,8 @@ export default function PropertyDetailPage() {
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
   const [showHeatmap, setShowHeatmap] = useState(false);
-  const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
+  const [showHunts, setShowHunts] = useState(false);
+  const [selectedSpecies, setSelectedSpecies] = useState<string>("");
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -42,7 +56,7 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
-  const { data: hunts } = useQuery({
+  const { data: hunts } = useQuery<Hunt[]>({
     queryKey: ['/api/properties', params?.id, 'hunts'],
     queryFn: () => fetch(`/api/properties/${params?.id}/hunts`).then(res => res.json()),
     enabled: !!params?.id,
@@ -253,42 +267,120 @@ export default function PropertyDetailPage() {
           
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property ? (
-              <div className="w-full h-full">
-                <MapContainer
-                  center={[
-                    property.centerLatitude || 59.3293, 
-                    property.centerLongitude || 18.0686
-                  ]}
-                  zoom={15}
-                  className="w-full h-full"
-                  style={{ minHeight: '400px' }}
-                >
-                  <TileLayer
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                  />
-                  {property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (
-                    <Polygon
-                      positions={property.boundaryCoordinates as [number, number][]}
-                      pathOptions={{
-                        color: '#ff7800',
-                        weight: 3,
-                        opacity: 0.8,
-                        fillColor: '#ff7800',
-                        fillOpacity: 0.2
-                      }}
+              <div className="w-full h-full flex flex-col">
+                {/* Map Controls */}
+                <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
+                  <div className="flex gap-2 flex-wrap">
+                    <Button
+                      onClick={() => setShowHunts(!showHunts)}
+                      variant={showHunts ? "default" : "outline"}
+                      size="sm"
+                      className="text-sm"
                     >
-                      <Popup>
-                        <div className="p-2">
-                          <h3 className="font-semibold">{property.name}</h3>
-                          {property.description && (
-                            <p className="text-sm text-gray-600">{property.description}</p>
-                          )}
+                      <Target className="h-4 w-4 mr-2" />
+                      {showHunts ? 'Dölj jakter' : 'Visa jakter'}
+                    </Button>
+                    <Button
+                      onClick={() => setSelectedSpecies('')}
+                      variant="outline"
+                      size="sm"
+                      className="text-sm"
+                      disabled={!selectedSpecies}
+                    >
+                      <X className="h-4 w-4 mr-2" />
+                      Rensa filter
+                    </Button>
+                  </div>
+                  {showHunts && (
+                    <div className="mt-3 text-sm text-gray-600 dark:text-gray-400">
+                      <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                          <span>Viltvärn</span>
                         </div>
-                      </Popup>
-                    </Polygon>
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                          <span>Skott</span>
+                        </div>
+                      </div>
+                    </div>
                   )}
-                </MapContainer>
+                </div>
+
+                <div className="flex-1">
+                  <MapContainer
+                    center={[
+                      property.centerLatitude || 59.3293, 
+                      property.centerLongitude || 18.0686
+                    ]}
+                    zoom={15}
+                    className="w-full h-full"
+                    style={{ minHeight: '400px' }}
+                  >
+                    <TileLayer
+                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    />
+                    
+                    {/* Property boundary */}
+                    {property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (
+                      <Polygon
+                        positions={property.boundaryCoordinates as [number, number][]}
+                        pathOptions={{
+                          color: '#ff7800',
+                          weight: 3,
+                          opacity: 0.8,
+                          fillColor: '#ff7800',
+                          fillOpacity: 0.2
+                        }}
+                      >
+                        <Popup>
+                          <div className="p-2">
+                            <h3 className="font-semibold">{property.name}</h3>
+                            {property.description && (
+                              <p className="text-sm text-gray-600">{property.description}</p>
+                            )}
+                          </div>
+                        </Popup>
+                      </Polygon>
+                    )}
+
+                    {/* Hunt markers */}
+                    {showHunts && hunts && hunts.length > 0 && hunts
+                      .filter(hunt => !selectedSpecies || hunt.species === selectedSpecies)
+                      .map((hunt) => (
+                        <Marker
+                          key={hunt.id}
+                          position={[hunt.latitude, hunt.longitude]}
+                          icon={L.divIcon({
+                            className: 'custom-hunt-marker',
+                            html: `<div class="w-4 h-4 rounded-full ${hunt.shotTaken ? 'bg-red-500' : 'bg-green-500'} border-2 border-white shadow-lg"></div>`,
+                            iconSize: [16, 16],
+                            iconAnchor: [8, 8]
+                          })}
+                        >
+                          <Popup>
+                            <div className="p-2 min-w-[200px]">
+                              <h3 className="font-semibold text-sm mb-2">{hunt.species}</h3>
+                              <div className="space-y-1 text-xs">
+                                <p><span className="font-medium">Datum:</span> {new Date(hunt.date).toLocaleDateString('sv-SE')}</p>
+                                <p><span className="font-medium">Tid:</span> {hunt.time}</p>
+                                {hunt.shotTaken && (
+                                  <>
+                                    <p><span className="font-medium">Skott:</span> Ja</p>
+                                    {hunt.distance && <p><span className="font-medium">Avstånd:</span> {hunt.distance}m</p>}
+                                  </>
+                                )}
+                                {hunt.notes && (
+                                  <p><span className="font-medium">Anteckningar:</span> {hunt.notes}</p>
+                                )}
+                              </div>
+                            </div>
+                          </Popup>
+                        </Marker>
+                      ))}
+                  </MapContainer>
+                </div>
               </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800">
