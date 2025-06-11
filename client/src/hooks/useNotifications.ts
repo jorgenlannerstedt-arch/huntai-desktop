@@ -28,7 +28,8 @@ export function useNotifications() {
 
   const { data: notifications } = useQuery<NotificationData[]>({
     queryKey: ["/api/notifications"],
-    refetchInterval: 2000, // Check for new notifications every 2 seconds
+    refetchInterval: 30000, // Check for new notifications every 30 seconds
+    staleTime: 25000, // Consider data fresh for 25 seconds
   });
 
   // Check for new notifications and show browser notifications

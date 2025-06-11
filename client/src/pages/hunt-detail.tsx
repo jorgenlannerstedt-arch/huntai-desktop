@@ -494,6 +494,7 @@ export default function HuntDetail() {
                         <img 
                           src={hunt.huntImageUrl} 
                           alt="Jaktbild" 
+                          loading="lazy"
                           className="w-full max-w-md rounded-lg shadow-md"
                         />
                       </div>
