@@ -4,7 +4,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Plus, MapPin, Users, Calendar, Settings, Eye } from "lucide-react";
+import { Plus, MapPin, Users, Calendar, Settings, Eye, Clock } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -28,6 +28,7 @@ interface HuntingProperty {
   boundaryCoordinates?: number[][];
   isActive: boolean;
   createdAt: string;
+  updatedAt: string;
   memberCount: number;
 }
 
@@ -363,8 +364,8 @@ export default function PropertiesPage() {
                     Skapad {new Date(property.createdAt).toLocaleDateString('sv-SE')}
                   </div>
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <MapPin className="h-4 w-4 mr-2" />
-                    {property.centerLatitude.toFixed(4)}, {property.centerLongitude.toFixed(4)}
+                    <Clock className="h-4 w-4 mr-2" />
+                    Senast ändrad {new Date(property.updatedAt).toLocaleDateString('sv-SE')}
                   </div>
                 </div>
                 
