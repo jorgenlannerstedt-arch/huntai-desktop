@@ -106,19 +106,19 @@ export default function Navigation() {
               Admin
             </a>
             
-            <div className="flex items-center ml-6 pl-6 border-l border-hunter">
+            <div className="flex items-center ml-6 pl-6 border-l border-hunter min-w-0">
               {user?.profileImageUrl ? (
                 <img 
                   src={user.profileImageUrl} 
                   alt="Profile" 
-                  className="h-8 w-8 rounded-full object-cover"
+                  className="h-8 w-8 rounded-full object-cover flex-shrink-0"
                 />
               ) : (
-                <div className="h-8 w-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium">
+                <div className="h-8 w-8 rounded-full bg-hunter flex items-center justify-center text-white font-medium flex-shrink-0">
                   {user?.firstName?.[0] || user?.email?.[0] || '?'}
                 </div>
               )}
-              <span className="text-white ml-2 font-medium">
+              <span className="text-white ml-2 font-medium truncate max-w-32">
                 {user?.firstName && user?.lastName 
                   ? `${user.firstName} ${user.lastName}` 
                   : user?.email || 'Hunter'
@@ -127,7 +127,7 @@ export default function Navigation() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white hover:text-amber ml-2"
+                className="text-white hover:text-amber ml-2 flex-shrink-0"
                 onClick={() => window.location.href = '/api/logout'}
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -213,8 +213,8 @@ export default function Navigation() {
                       {user?.firstName?.[0] || user?.email?.[0] || '?'}
                     </div>
                   )}
-                  <div className="ml-3">
-                    <div className="text-white text-sm font-medium">
+                  <div className="ml-3 min-w-0 flex-1">
+                    <div className="text-white text-sm font-medium truncate">
                       {user?.firstName && user?.lastName 
                         ? `${user.firstName} ${user.lastName}` 
                         : user?.email || 'Hunter'
