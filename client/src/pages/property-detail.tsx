@@ -122,11 +122,13 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
-  // Update zoom when property data changes
+  // Update zoom when property data changes to fit the property perfectly
   useEffect(() => {
-    if (property && property.boundaryCoordinates) {
+    if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
       const optimalZoom = calculateOptimalZoom(property.boundaryCoordinates);
       setMapZoom(optimalZoom);
+    } else {
+      setMapZoom(13); // Default closer zoom for properties without boundaries
     }
   }, [property]);
 
@@ -159,12 +161,48 @@ export default function PropertyDetailPage() {
     },
   });
 
+  const inviteHunterMutation = useMutation({
+    mutationFn: async (email: string) => {
+      const response = await fetch(`/api/properties/${params?.id}/invite`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to send invitation');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Inbjudan skickad",
+        description: "Inbjudan har skickats till jägaren.",
+      });
+      setShowInviteDialog(false);
+      setInviteEmail("");
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte skicka inbjudan. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleDeleteProperty = () => {
     if (!property || !params?.id) return;
     
     if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
       deletePropertyMutation.mutate(parseInt(params.id));
     }
+  };
+
+  const handleInviteHunter = () => {
+    if (!inviteEmail.trim()) return;
+    inviteHunterMutation.mutate(inviteEmail.trim());
   };
 
   if (isLoading) {
@@ -322,6 +360,42 @@ export default function PropertyDetailPage() {
 
             </CardContent>
           </Card>
+
+          <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Bjud in jägare till {property.name}</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="invite-email">E-postadress</Label>
+                  <Input
+                    id="invite-email"
+                    type="email"
+                    placeholder="jägare@exempel.se"
+                    value={inviteEmail}
+                    onChange={(e) => setInviteEmail(e.target.value)}
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleInviteHunter}
+                    disabled={!inviteEmail.trim() || inviteHunterMutation.isPending}
+                    className="flex-1"
+                  >
+                    <Mail className="h-4 w-4 mr-2" />
+                    {inviteHunterMutation.isPending ? 'Skickar...' : 'Skicka inbjudan'}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowInviteDialog(false)}
+                  >
+                    Avbryt
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
           
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property ? (

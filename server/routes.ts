@@ -1095,7 +1095,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Property invitation routes
+  // Property invitation routes - simple invite endpoint
+  app.post('/api/properties/:id/invite', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const propertyId = parseInt(req.params.id);
+      const { email } = req.body;
+      
+      // Generate unique invite code
+      const inviteCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      
+      // Set expiration to 30 days from now
+      const expiresAt = new Date();
+      expiresAt.setDate(expiresAt.getDate() + 30);
+      
+      const invitation = await storage.createPropertyInvitation({
+        propertyId,
+        invitedBy: userId,
+        invitedEmail: email,
+        permissions: ["contribute_hunts"],
+        inviteCode,
+        expiresAt,
+        status: "pending",
+      });
+      
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error creating invitation:", error);
+      res.status(500).json({ message: "Misslyckades att skapa inbjudan" });
+    }
+  });
+
   app.post('/api/properties/:id/invitations', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
