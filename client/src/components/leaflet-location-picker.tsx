@@ -666,44 +666,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Marker Mode Toggle */}
-        <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
-          <Button
-            type="button"
-            variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => {
-              setActiveMarkerMode('shot');
-            }}
-            className={`flex-1 flex items-center gap-2 ${
-              activeMarkerMode === 'shot' 
-                ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
-                : 'border-red-300 text-red-700 hover:bg-red-50'
-            }`}
-          >
-            <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
-            Skottplats
-          </Button>
-          <Button
-            type="button"
-            variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => {
-              setActiveMarkerMode('hunt');
-            }}
-            className={`flex-1 flex items-center gap-2 ${
-              activeMarkerMode === 'hunt' 
-                ? 'bg-green-600 hover:bg-green-700 text-white border-green-600' 
-                : 'border-green-300 text-green-700 hover:bg-green-50'
-            }`}
-          >
-            <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm"></div>
-            Vilt
-          </Button>
-        </div>
-
-
-
         {/* Search Field */}
         <div className="flex gap-2">
           <div className="flex-1 relative search-container">
@@ -790,6 +752,42 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 Använd Min Position
               </>
             )}
+          </Button>
+        </div>
+
+        {/* Marker Mode Toggle - Above Map */}
+        <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
+          <Button
+            type="button"
+            variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => {
+              setActiveMarkerMode('shot');
+            }}
+            className={`flex-1 flex items-center gap-2 ${
+              activeMarkerMode === 'shot' 
+                ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
+                : 'border-red-300 text-red-700 hover:bg-red-50'
+            }`}
+          >
+            <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
+            Skottplats
+          </Button>
+          <Button
+            type="button"
+            variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => {
+              setActiveMarkerMode('hunt');
+            }}
+            className={`flex-1 flex items-center gap-2 ${
+              activeMarkerMode === 'hunt' 
+                ? 'bg-green-600 hover:bg-green-700 text-white border-green-600' 
+                : 'border-green-300 text-green-700 hover:bg-green-50'
+            }`}
+          >
+            <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm"></div>
+            Vilt
           </Button>
         </div>
 
