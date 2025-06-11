@@ -236,7 +236,10 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     },
   });
 
+  console.log('=== HEATMAP DEBUG START ===');
   console.log('Raw hunts data:', hunts);
+  console.log('Raw hunts length:', hunts.length);
+  console.log('First hunt structure:', hunts[0]);
   console.log('Property ID:', propertyId);
   console.log('Selected user:', selectedUserId);
   console.log('Selected species:', selectedSpecies);
