@@ -114,92 +114,45 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
-  const map = useMap();
-
-  useEffect(() => {
-    console.log('Creating canvas heatmap with', hunts.length, 'hunts');
-    
-    // Remove existing canvas overlay
-    const existingCanvas = document.querySelector('.heatmap-canvas');
-    if (existingCanvas) {
-      existingCanvas.remove();
-    }
-
-    if (hunts.length === 0) return;
-
-    // Create canvas element
-    const canvas = document.createElement('canvas');
-    canvas.className = 'heatmap-canvas';
-    canvas.style.position = 'absolute';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.zIndex = '500';
-    
-    const mapContainer = map.getContainer();
-    const mapSize = map.getSize();
-    canvas.width = mapSize.x;
-    canvas.height = mapSize.y;
-    
-    mapContainer.appendChild(canvas);
-    
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    // Create gradient for heatmap
-    const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 50);
-    gradient.addColorStop(0, 'rgba(255, 0, 0, 0.8)');
-    gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.6)');
-    gradient.addColorStop(0.6, 'rgba(255, 200, 0, 0.4)');
-    gradient.addColorStop(1, 'rgba(255, 255, 0, 0.1)');
-
-    // Draw heat points
-    hunts.forEach(hunt => {
-      const point = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
+  console.log('Testing heatmap with static circle');
+  
+  // Always show a test circle first to verify Circle component works
+  return (
+    <>
+      <Circle
+        center={[59.3293, 18.0686]}
+        radius={500}
+        pathOptions={{
+          color: '#ff0000',
+          fillColor: '#ff0000',
+          fillOpacity: 0.6,
+          weight: 3,
+          opacity: 1
+        }}
+      >
+        <Popup>TEST HEATMAP CIRCLE</Popup>
+      </Circle>
       
-      ctx.globalCompositeOperation = 'screen';
-      ctx.fillStyle = gradient;
-      ctx.save();
-      ctx.translate(point.x, point.y);
-      ctx.fillRect(-50, -50, 100, 100);
-      ctx.restore();
-    });
-
-    console.log('Canvas heatmap created successfully');
-
-    // Update canvas on map events
-    const updateCanvas = () => {
-      const newSize = map.getSize();
-      canvas.width = newSize.x;
-      canvas.height = newSize.y;
-      
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      hunts.forEach(hunt => {
-        const point = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
-        
-        ctx.globalCompositeOperation = 'screen';
-        ctx.fillStyle = gradient;
-        ctx.save();
-        ctx.translate(point.x, point.y);
-        ctx.fillRect(-50, -50, 100, 100);
-        ctx.restore();
-      });
-    };
-
-    map.on('zoom', updateCanvas);
-    map.on('move', updateCanvas);
-
-    return () => {
-      map.off('zoom', updateCanvas);
-      map.off('move', updateCanvas);
-      if (canvas.parentNode) {
-        canvas.parentNode.removeChild(canvas);
-      }
-    };
-  }, [hunts, map]);
-
-  return null;
+      {hunts.length > 0 && hunts.map((hunt, index) => (
+        <Circle
+          key={`hunt-heat-${hunt.id}`}
+          center={[hunt.latitude, hunt.longitude]}
+          radius={300}
+          pathOptions={{
+            color: '#ff6600',
+            fillColor: '#ff0000',
+            fillOpacity: 0.4,
+            weight: 2,
+            opacity: 0.8
+          }}
+        >
+          <Popup>
+            Jakt: {hunt.species}
+          </Popup>
+        </Circle>
+      ))}
+    </>
+  );
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
