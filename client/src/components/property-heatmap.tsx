@@ -18,13 +18,14 @@ interface PropertyHeatmapProps {
 
 interface HuntData {
   id: number;
+  userId: string;
   species: string;
   huntDate: string;
   latitude: number;
   longitude: number;
   shootingDistance: number | null;
   weapon: string | null;
-  user: {
+  user?: {
     id: string;
     username: string;
     firstName?: string;
@@ -253,16 +254,18 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
   const uniqueSpecies = SPECIES_OPTIONS;
   
   // In heatmap mode, always show all species for proper heat visualization
-  const filteredHunts = hunts.filter((hunt: HuntData) => {
-    console.log('Filtering hunt:', hunt.id, 'Species:', hunt.species, 'User:', hunt.user?.id);
+  const filteredHunts = hunts.filter((hunt: any) => {
+    console.log('Filtering hunt:', hunt.id, 'Species:', hunt.species, 'User ID:', hunt.userId);
     console.log('Hunt coordinates:', hunt.latitude, hunt.longitude);
+    console.log('Hunt object keys:', Object.keys(hunt));
     
-    const userFilter = selectedUserId === "all" || hunt.user.id === selectedUserId;
+    const userFilter = selectedUserId === "all" || hunt.userId === selectedUserId;
     const speciesFilter = isHeatmapMode || selectedSpecies === "all" || hunt.species === selectedSpecies;
     
     console.log('User filter passed:', userFilter, 'Species filter passed:', speciesFilter);
+    console.log('Coordinates valid:', hunt.latitude && hunt.longitude);
     
-    return userFilter && speciesFilter;
+    return userFilter && speciesFilter && hunt.latitude && hunt.longitude;
   });
 
   console.log('Filtered hunts count:', filteredHunts.length);
@@ -288,9 +291,9 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     }
   };
 
-  function calculateHuntStats(hunts: HuntData[]) {
+  function calculateHuntStats(hunts: any[]) {
     const totalHunts = hunts.length;
-    const uniqueHunters = new Set(hunts.map(h => h.user.id)).size;
+    const uniqueHunters = new Set(hunts.map(h => h.userId)).size;
     const speciesCount = new Set(hunts.map(h => h.species)).size;
     const avgDistance = hunts
       .filter(h => h.shootingDistance)
