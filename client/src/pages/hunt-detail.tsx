@@ -47,6 +47,11 @@ export default function HuntDetail() {
     enabled: isAuthenticated && !!id,
   });
 
+  // Get custom background for hunt list (same as hunt list page)
+  const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/hunt-list-background'],
+  });
+
   const updateHuntMutation = useMutation({
     mutationFn: async (data: Partial<Hunt> & { huntImage?: File }) => {
       const formData = new FormData();
@@ -202,11 +207,14 @@ export default function HuntDetail() {
     return null;
   }
 
+  // Use custom background if available, otherwise fallback to default
+  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+
   return (
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
+        backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
