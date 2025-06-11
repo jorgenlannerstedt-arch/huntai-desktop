@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { useRoute } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useRoute, useLocation } from "wouter";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -9,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2 } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -29,6 +31,7 @@ interface PropertyDetailData {
 
 export default function PropertyDetailPage() {
   const [, params] = useRoute("/property/:id");
+  const [, setLocation] = useLocation();
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
@@ -38,6 +41,8 @@ export default function PropertyDetailPage() {
   const huntersLayerRef = useRef<L.LayerGroup | null>(null);
   const wildlifeLayerRef = useRef<L.LayerGroup | null>(null);
   const heatmapLayerRef = useRef<any>(null);
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
 
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
@@ -49,6 +54,43 @@ export default function PropertyDetailPage() {
     queryFn: () => fetch(`/api/properties/${params?.id}/hunts`).then(res => res.json()),
     enabled: !!params?.id,
   });
+
+  const deletePropertyMutation = useMutation({
+    mutationFn: async (propertyId: number) => {
+      return fetch(`/api/properties/${propertyId}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte radera jaktmarken');
+        return res.json();
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktmark raderad",
+        description: "Jaktmarken har raderats framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+      setLocation('/properties');
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte radera jaktmarken.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleDeleteProperty = () => {
+    if (!property) return;
+    
+    if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
+      deletePropertyMutation.mutate(property.id);
+    }
+  };
 
   useEffect(() => {
     if (!property || !property.boundaryCoordinates || property.centerLatitude === undefined || property.centerLongitude === undefined) return;
@@ -408,6 +450,20 @@ export default function PropertyDetailPage() {
                     </div>
                   )}
                 </div>
+              </div>
+
+              <div className="border-t pt-4">
+                <h4 className="font-medium text-sm mb-2">Åtgärder</h4>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={handleDeleteProperty}
+                  disabled={deletePropertyMutation.isPending}
+                  className="w-full"
+                >
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
+                </Button>
               </div>
 
               <div className="border-t pt-4">
