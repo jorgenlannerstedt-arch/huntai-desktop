@@ -1,0 +1,80 @@
+import { useEffect, useRef } from "react";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+
+interface PropertyMinimapProps {
+  boundaryCoordinates: number[][];
+  centerLatitude: number;
+  centerLongitude: number;
+  className?: string;
+}
+
+export default function PropertyMinimap({
+  boundaryCoordinates,
+  centerLatitude,
+  centerLongitude,
+  className = "w-full h-32"
+}: PropertyMinimapProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstanceRef = useRef<L.Map | null>(null);
+
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    // Cleanup previous map instance
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.remove();
+    }
+
+    // Create new map
+    const map = L.map(mapRef.current, {
+      center: [centerLatitude, centerLongitude],
+      zoom: 13,
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      touchZoom: false,
+      doubleClickZoom: false,
+      scrollWheelZoom: false,
+      boxZoom: false,
+      keyboard: false,
+    });
+
+    mapInstanceRef.current = map;
+
+    // Add tile layer
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "",
+    }).addTo(map);
+
+    // Add boundary polygon if coordinates exist
+    if (boundaryCoordinates && boundaryCoordinates.length >= 3) {
+      const polygon = L.polygon(
+        boundaryCoordinates.map(coord => [coord[0], coord[1]]),
+        {
+          color: "#f97316",
+          fillColor: "#f97316",
+          fillOpacity: 0.2,
+          weight: 2,
+        }
+      ).addTo(map);
+
+      // Fit map to polygon bounds with padding
+      const bounds = polygon.getBounds();
+      map.fitBounds(bounds, { padding: [10, 10] });
+    }
+
+    return () => {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+    };
+  }, [boundaryCoordinates, centerLatitude, centerLongitude]);
+
+  return (
+    <div className={`${className} rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700`}>
+      <div ref={mapRef} className="w-full h-full" />
+    </div>
+  );
+}

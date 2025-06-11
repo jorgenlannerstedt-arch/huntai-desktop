@@ -16,6 +16,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import PropertyBoundaryEditor from "@/components/property-boundary-editor";
+import PropertyMinimap from "@/components/property-minimap";
 import Navigation from "@/components/navigation";
 
 interface HuntingProperty {
@@ -340,6 +341,18 @@ export default function PropertiesPage() {
                 </div>
               </CardHeader>
               <CardContent>
+                {/* Miniatyr av kartan med gränser */}
+                {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                  <div className="mb-4">
+                    <PropertyMinimap
+                      boundaryCoordinates={property.boundaryCoordinates}
+                      centerLatitude={property.centerLatitude}
+                      centerLongitude={property.centerLongitude}
+                      className="w-full h-32"
+                    />
+                  </div>
+                )}
+                
                 <div className="space-y-3">
                   <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
                     <Users className="h-4 w-4 mr-2" />
