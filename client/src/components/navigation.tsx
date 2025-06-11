@@ -13,7 +13,7 @@ export default function Navigation() {
   const { unreadCount, messageCount, friendRequestCount } = useNotifications();
 
   return (
-    <nav className="bg-amber-800 shadow-lg sticky top-0 z-50">
+    <nav className="bg-gray-800 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center h-16">
           <div className="flex items-center mr-12">
