@@ -118,77 +118,64 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   const map = useMap();
 
   useEffect(() => {
-    console.log('=== HEATMAP LAYER START ===');
-    console.log('Hunts received in HeatmapLayer:', hunts.length);
-    console.log('Hunts data:', hunts);
+    console.log('=== HEATMAP LAYER ACTIVATED ===');
+    console.log('Total hunts received:', hunts.length);
+    
+    // Log each hunt's coordinates
+    hunts.forEach((hunt, i) => {
+      console.log(`Hunt ${i+1}:`, {
+        id: hunt.id,
+        species: hunt.species, 
+        lat: hunt.latitude,
+        lng: hunt.longitude,
+        userId: hunt.userId
+      });
+    });
     
     // Remove existing heatmap elements
     const existingHeatmap = document.querySelectorAll('.custom-heatmap-point');
     existingHeatmap.forEach(el => el.remove());
-    console.log('Removed', existingHeatmap.length, 'existing heatmap elements');
 
+    const container = map.getContainer();
+    
     if (hunts.length === 0) {
       console.log('No hunts for heatmap - returning early');
       return;
     }
 
-    // Group hunts by proximity
-    const heatPoints: { [key: string]: { lat: number, lng: number, count: number } } = {};
-    
-    hunts.forEach(hunt => {
-      const gridLat = Math.round(hunt.latitude * 1000) / 1000;
-      const gridLng = Math.round(hunt.longitude * 1000) / 1000;
-      const key = `${gridLat}-${gridLng}`;
-      
-      if (heatPoints[key]) {
-        heatPoints[key].count++;
-      } else {
-        heatPoints[key] = {
-          lat: hunt.latitude,
-          lng: hunt.longitude,
-          count: 1
-        };
+    // Create simple red circles for each hunt position
+    hunts.forEach((hunt, index) => {
+      if (!hunt.latitude || !hunt.longitude) {
+        console.log(`Hunt ${hunt.id} missing coordinates`);
+        return;
       }
-    });
-
-    const maxCount = Math.max(...Object.values(heatPoints).map(p => p.count));
-    const mapContainer = map.getContainer();
-
-    // Create heat points as DOM elements
-    Object.values(heatPoints).forEach((point, index) => {
-      const intensity = point.count / maxCount;
-      const pixelPoint = map.latLngToContainerPoint([point.lat, point.lng]);
       
-      // Create heat circle
+      console.log(`Creating heatmap point for hunt ${hunt.id} at ${hunt.latitude}, ${hunt.longitude}`);
+      
+      const pixelPoint = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
+      
       const heatElement = document.createElement('div');
       heatElement.className = 'custom-heatmap-point';
-      
-      const size = 40 + (intensity * 80); // 40-120px
-      const opacity = 0.4 + (intensity * 0.4); // 0.4-0.8
-      
-      // Color based on intensity
-      let color = '#ffff00'; // yellow for low
-      if (intensity > 0.3) color = '#ff6600'; // orange 
-      if (intensity > 0.6) color = '#ff0000'; // red for high
-      
       heatElement.style.cssText = `
         position: absolute;
-        width: ${size}px;
-        height: ${size}px;
-        background: ${color};
+        width: 80px;
+        height: 80px;
+        background: red;
         border-radius: 50%;
-        opacity: ${opacity};
+        opacity: 0.6;
         pointer-events: none;
         z-index: 1000;
-        left: ${pixelPoint.x - size/2}px;
-        top: ${pixelPoint.y - size/2}px;
-        box-shadow: 0 0 ${size/2}px ${color};
+        left: ${pixelPoint.x - 40}px;
+        top: ${pixelPoint.y - 40}px;
+        box-shadow: 0 0 20px red;
+        border: 2px solid white;
       `;
       
-      mapContainer.appendChild(heatElement);
+      container.appendChild(heatElement);
+      console.log(`Added heatmap element for hunt ${hunt.id}`);
     });
 
-    console.log('Created', Object.values(heatPoints).length, 'heatmap points');
+    console.log(`Created ${hunts.length} heatmap circles`);
 
     // Always create a test circle in Stockholm to verify DOM manipulation works
     const testElement = document.createElement('div');
@@ -209,29 +196,20 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
     const testPixelPoint = map.latLngToContainerPoint([59.3293, 18.0686]); // Stockholm
     testElement.style.left = `${testPixelPoint.x - 50}px`;
     testElement.style.top = `${testPixelPoint.y - 50}px`;
-    mapContainer.appendChild(testElement);
+    container.appendChild(testElement);
     console.log('Added test circle at Stockholm coordinates');
 
     // Update positions on map move/zoom
     const updateHeatmap = () => {
       const heatElements = document.querySelectorAll('.custom-heatmap-point');
-      console.log('Updating', heatElements.length, 'heatmap elements');
-      
-      // Update test element
-      const testEl = document.querySelector('.test-point') as HTMLElement;
-      if (testEl) {
-        const testPixelPoint = map.latLngToContainerPoint([59.3293, 18.0686]);
-        testEl.style.left = `${testPixelPoint.x - 50}px`;
-        testEl.style.top = `${testPixelPoint.y - 50}px`;
-      }
-      
-      Object.values(heatPoints).forEach((point, index) => {
-        const element = heatElements[index] as HTMLElement;
-        if (element && !element.classList.contains('test-point')) {
-          const pixelPoint = map.latLngToContainerPoint([point.lat, point.lng]);
-          const size = parseFloat(element.style.width);
-          element.style.left = `${pixelPoint.x - size/2}px`;
-          element.style.top = `${pixelPoint.y - size/2}px`;
+      hunts.forEach((hunt, index) => {
+        if (hunt.latitude && hunt.longitude) {
+          const element = heatElements[index] as HTMLElement;
+          if (element) {
+            const pixelPoint = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
+            element.style.left = `${pixelPoint.x - 40}px`;
+            element.style.top = `${pixelPoint.y - 40}px`;
+          }
         }
       });
     };
@@ -305,6 +283,9 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
 
   console.log('Filtered hunts count:', filteredHunts.length);
   console.log('Filtered hunts data:', filteredHunts);
+  console.log('=== SENDING TO HEATMAP ===');
+  console.log('Is heatmap mode:', isHeatmapMode);
+  console.log('Hunts being sent to HeatmapLayer:', filteredHunts);
 
 
   const huntStats = calculateHuntStats(filteredHunts);
