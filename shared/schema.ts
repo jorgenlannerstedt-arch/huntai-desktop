@@ -11,6 +11,8 @@ import {
   date,
   boolean,
   unique,
+  decimal,
+  json,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -148,6 +150,48 @@ export const trophyCards = pgTable("trophy_cards", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Hunting properties table
+export const huntingProperties = pgTable("hunting_properties", {
+  id: serial("id").primaryKey(),
+  ownerId: varchar("owner_id", { length: 255 }).notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  // Store boundary as GeoJSON polygon coordinates
+  boundaryCoordinates: jsonb("boundary_coordinates").notNull(), // [[lat, lng], [lat, lng], ...]
+  centerLatitude: real("center_latitude").notNull(),
+  centerLongitude: real("center_longitude").notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Property invitations table
+export const propertyInvitations = pgTable("property_invitations", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
+  invitedBy: varchar("invited_by", { length: 255 }).notNull(),
+  invitedEmail: varchar("invited_email", { length: 255 }).notNull(),
+  invitedUserId: varchar("invited_user_id", { length: 255 }), // null until user accepts
+  status: varchar("status", { length: 50 }).default("pending").notNull(), // pending, accepted, declined
+  permissions: jsonb("permissions").default(["contribute_hunts"]).notNull(), // ["contribute_hunts", "view_analytics"]
+  inviteCode: varchar("invite_code", { length: 100 }).notNull().unique(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Property members table (accepted invitations)
+export const propertyMembers = pgTable("property_members", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
+  userId: varchar("user_id", { length: 255 }).notNull(),
+  role: varchar("role", { length: 50 }).default("contributor").notNull(), // owner, contributor
+  permissions: jsonb("permissions").default(["contribute_hunts"]).notNull(),
+  joinedAt: timestamp("joined_at").defaultNow().notNull(),
+}, (table) => ({
+  uniquePropertyUser: unique().on(table.propertyId, table.userId),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   hunts: many(hunts),
@@ -158,6 +202,9 @@ export const usersRelations = relations(users, ({ many }) => ({
   receivedMessages: many(chatMessages, { relationName: "receiver" }),
   huntLikes: many(huntLikes),
   huntComments: many(huntComments),
+  ownedProperties: many(huntingProperties),
+  propertyMemberships: many(propertyMembers),
+  sentPropertyInvitations: many(propertyInvitations, { relationName: "inviter" }),
 }));
 
 export const huntsRelations = relations(hunts, ({ one, many }) => ({
