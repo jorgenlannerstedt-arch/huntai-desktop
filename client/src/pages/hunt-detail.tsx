@@ -26,6 +26,7 @@ export default function HuntDetail() {
   const queryClient = useQueryClient();
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState<Partial<Hunt> & { huntImage?: File }>({});
+  const [isShared, setIsShared] = useState(false);
   // Redirect to home if not authenticated
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -111,6 +112,7 @@ export default function HuntDetail() {
         title: "Delat",
         description: `Jakten har delats med ${data.friendCount} vänner.`,
       });
+      setIsShared(true);
       queryClient.invalidateQueries({ queryKey: ['/api/notifications'] });
     },
     onError: (error) => {
@@ -271,15 +273,24 @@ export default function HuntDetail() {
                   {!isEditing ? (
                     <Button 
                       onClick={handleShare}
-                      disabled={shareHuntMutation.isPending}
+                      disabled={shareHuntMutation.isPending || isShared}
                       variant="outline"
                       size="sm"
-                      className="text-black border-black hover:bg-black hover:text-white"
+                      className={isShared 
+                        ? "text-green-600 border-green-600 hover:bg-green-50" 
+                        : "text-black border-black hover:bg-black hover:text-white"
+                      }
                     >
-                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
-                      </svg>
-                      {shareHuntMutation.isPending ? "Delar..." : "Dela"}
+                      {isShared ? (
+                        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                      ) : (
+                        <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
+                        </svg>
+                      )}
+                      {shareHuntMutation.isPending ? "Delar..." : isShared ? "Delad" : "Dela"}
                     </Button>
                   ) : (
                     <div className="space-x-2">
