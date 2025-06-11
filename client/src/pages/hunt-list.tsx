@@ -70,7 +70,7 @@ export default function HuntList() {
           <div className="mb-6">
           <Button 
             variant="ghost" 
-            className="text-hunter hover:text-forest flex items-center mb-4"
+            className="text-hunter hover:text-orange-600 flex items-center mb-4"
             onClick={() => window.history.back()}
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ export default function HuntList() {
             </svg>
             Tillbaka till Trofévägg
           </Button>
-          <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName} Jakter</h1>
+          <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName}</h1>
           <p className="text-gray-600">Alla registrerade jakter för denna art</p>
         </div>
         
@@ -145,15 +145,28 @@ export default function HuntList() {
                         </div>
                         <ChevronRight className="w-5 h-5 text-gray-400 flex-shrink-0" />
                       </div>
-                      <div className="grid grid-cols-2 gap-4 text-xs">
+                      <div className="grid grid-cols-4 gap-3 text-xs">
                         <div>
                           <p className="text-gray-500">Skott</p>
                           <p className="font-medium">{hunt.shotsFired || 1}</p>
                         </div>
                         <div>
+                          <p className="text-gray-500">Träff vital</p>
+                          <p className="font-medium">{hunt.hitLocation || 0}</p>
+                        </div>
+                        <div>
                           <p className="text-gray-500">Avstånd</p>
-                          <p className="font-medium text-forest">
+                          <p className="font-medium text-orange-600">
                             {hunt.shootingDistance ? `${hunt.shootingDistance} m` : 'Ej angivet'}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-gray-500">Vapen</p>
+                          <p className="font-medium">
+                            {hunt.weapon ? 
+                              (hunt.weapon.length > 10 ? hunt.weapon.substring(0, 10) + '...' : hunt.weapon) 
+                              : 'Ej angivet'
+                            }
                           </p>
                         </div>
                       </div>
