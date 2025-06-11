@@ -134,13 +134,14 @@ export default function PropertiesPage() {
             Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
           </p>
         </div>
-        <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-orange-600 hover:bg-orange-700">
-              <Plus className="h-4 w-4 mr-2" />
-              Skapa jaktmark
-            </Button>
-          </DialogTrigger>
+        {properties.length > 0 && (
+          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-orange-600 hover:bg-orange-700">
+                <Plus className="h-4 w-4 mr-2" />
+                Skapa en jaktmark till
+              </Button>
+            </DialogTrigger>
           <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Skapa ny jaktmark</DialogTitle>
@@ -216,7 +217,8 @@ export default function PropertiesPage() {
               </form>
             </Form>
           </DialogContent>
-        </Dialog>
+          </Dialog>
+        )}
       </div>
 
       {properties.length === 0 ? (
