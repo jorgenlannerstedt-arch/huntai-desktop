@@ -33,12 +33,12 @@ interface PropertyDetailData {
 interface Hunt {
   id: number;
   species: string;
-  date: string;
-  time: string;
+  huntDate: string;
+  huntTime: string;
   latitude: number;
   longitude: number;
   hitLocation?: number;
-  distance?: number;
+  shootingDistance?: number;
   notes?: string;
 }
 
