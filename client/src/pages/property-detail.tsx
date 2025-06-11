@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -31,9 +32,12 @@ export default function PropertyDetailPage() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
+  const [showHeatmap, setShowHeatmap] = useState(false);
+  const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const mapRef = useRef<L.Map | null>(null);
   const huntersLayerRef = useRef<L.LayerGroup | null>(null);
   const wildlifeLayerRef = useRef<L.LayerGroup | null>(null);
+  const heatmapLayerRef = useRef<any>(null);
 
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
@@ -42,6 +46,7 @@ export default function PropertyDetailPage() {
 
   const { data: hunts } = useQuery({
     queryKey: ['/api/properties', params?.id, 'hunts'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/hunts`).then(res => res.json()),
     enabled: !!params?.id,
   });
 
@@ -163,6 +168,53 @@ export default function PropertyDetailPage() {
     });
   }, [hunts, showHunters, showWildlife]);
 
+  // Skapa heatmap-lager
+  useEffect(() => {
+    if (!mapRef.current || !hunts || !Array.isArray(hunts)) return;
+
+    // Rensa befintligt heatmap-lager
+    if (heatmapLayerRef.current) {
+      mapRef.current.removeLayer(heatmapLayerRef.current);
+    }
+
+    if (showHeatmap) {
+      heatmapLayerRef.current = L.layerGroup();
+
+      // Filtrera jakter baserat på vald art
+      const filteredHunts = hunts.filter((hunt: any) => {
+        if (selectedSpecies === "all") return true;
+        return hunt.species?.toLowerCase() === selectedSpecies.toLowerCase();
+      });
+
+      // Skapa heatmap-punkter
+      filteredHunts.forEach((hunt: any) => {
+        if (!hunt.latitude || !hunt.longitude) return;
+
+        // Skapa en cirkel för varje jakt med gradient-effekt
+        const circle = L.circle([hunt.latitude, hunt.longitude], {
+          color: '#ff4444',
+          fillColor: '#ff4444',
+          fillOpacity: 0.3,
+          radius: 100, // 100 meter radie
+          weight: 2
+        });
+
+        circle.bindPopup(`
+          <div class="p-2">
+            <h4 class="font-semibold text-red-600">Heatmap-punkt</h4>
+            <p class="text-sm"><strong>Art:</strong> ${hunt.species}</p>
+            <p class="text-sm"><strong>Datum:</strong> ${new Date(hunt.huntDate).toLocaleDateString('sv-SE')}</p>
+            <p class="text-sm"><strong>Jägare:</strong> ${hunt.user?.firstName || 'Okänd'}</p>
+          </div>
+        `);
+
+        heatmapLayerRef.current!.addLayer(circle);
+      });
+
+      mapRef.current.addLayer(heatmapLayerRef.current);
+    }
+  }, [hunts, showHeatmap, selectedSpecies]);
+
   // Hantera visning/döljning av lager
   useEffect(() => {
     if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current) return;
@@ -187,6 +239,15 @@ export default function PropertyDetailPage() {
       }, 100);
     }
   }, [isFullscreen]);
+
+  // Cleanup när komponenten avmonteras
+  useEffect(() => {
+    return () => {
+      if (heatmapLayerRef.current && mapRef.current) {
+        mapRef.current.removeLayer(heatmapLayerRef.current);
+      }
+    };
+  }, []);
 
   if (isLoading) {
     return (
@@ -314,6 +375,38 @@ export default function PropertyDetailPage() {
                       onCheckedChange={setShowWildlife}
                     />
                   </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Map className="h-4 w-4 text-orange-500" />
+                      <span className="text-sm">Heatmap</span>
+                    </div>
+                    <Switch
+                      checked={showHeatmap}
+                      onCheckedChange={setShowHeatmap}
+                    />
+                  </div>
+                  {showHeatmap && (
+                    <div className="ml-6">
+                      <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Välj art" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">Alla arter</SelectItem>
+                          <SelectItem value="rådjur">Rådjur</SelectItem>
+                          <SelectItem value="älg">Älg</SelectItem>
+                          <SelectItem value="vildsvin">Vildsvin</SelectItem>
+                          <SelectItem value="björn">Björn</SelectItem>
+                          <SelectItem value="varg">Varg</SelectItem>
+                          <SelectItem value="lodjur">Lodjur</SelectItem>
+                          <SelectItem value="räv">Räv</SelectItem>
+                          <SelectItem value="hare">Hare</SelectItem>
+                          <SelectItem value="fasan">Fasan</SelectItem>
+                          <SelectItem value="rapphöna">Rapphöna</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
                 </div>
               </div>
 
