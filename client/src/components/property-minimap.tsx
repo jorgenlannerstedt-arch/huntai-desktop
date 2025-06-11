@@ -21,9 +21,15 @@ export default function PropertyMinimap({
   useEffect(() => {
     if (!mapRef.current) return;
 
-    // Cleanup previous map instance
+    // Cleanup previous map instance with proper error handling
     if (mapInstanceRef.current) {
-      mapInstanceRef.current.remove();
+      try {
+        mapInstanceRef.current.off();
+        mapInstanceRef.current.remove();
+      } catch (error) {
+        console.warn('Error cleaning up map:', error);
+      }
+      mapInstanceRef.current = null;
     }
 
     // Create new map
@@ -66,7 +72,12 @@ export default function PropertyMinimap({
 
     return () => {
       if (mapInstanceRef.current) {
-        mapInstanceRef.current.remove();
+        try {
+          mapInstanceRef.current.off();
+          mapInstanceRef.current.remove();
+        } catch (error) {
+          console.warn('Error cleaning up map on unmount:', error);
+        }
         mapInstanceRef.current = null;
       }
     };

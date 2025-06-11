@@ -649,10 +649,18 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Cleanup function
   useEffect(() => {
     return () => {
-      forceCleanMap();
-      if (layerGroup && map && map.hasLayer(layerGroup)) {
-        layerGroup.clearLayers();
-        map.removeLayer(layerGroup);
+      try {
+        forceCleanMap();
+        if (layerGroup && map && map.hasLayer(layerGroup)) {
+          layerGroup.clearLayers();
+          map.removeLayer(layerGroup);
+        }
+        if (map) {
+          map.off();
+          map.remove();
+        }
+      } catch (error) {
+        console.warn('Error during Leaflet cleanup:', error);
       }
     };
   }, [layerGroup, map, forceCleanMap]);
