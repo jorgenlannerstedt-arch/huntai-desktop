@@ -344,7 +344,8 @@ export default function PropertyDetailPage() {
                 <h4 className="font-medium text-sm mb-3">Jägare</h4>
                 <Button
                   onClick={() => setShowInviteDialog(true)}
-                  className="w-full mb-4 bg-green-600 hover:bg-green-700 text-white border-green-600 hover:border-green-700"
+                  className="w-full mb-4 bg-white text-black border border-black hover:bg-gray-50"
+                  variant="outline"
                 >
                   <UserPlus className="h-4 w-4 mr-2" />
                   Bjud in jägare
@@ -354,7 +355,8 @@ export default function PropertyDetailPage() {
               <div className="border-t pt-4 space-y-3">
                 <Button
                   onClick={() => setLocation(`/properties/${params?.id}/edit`)}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white border-blue-600 hover:border-blue-700"
+                  className="w-full bg-white text-black border border-black hover:bg-gray-50"
+                  variant="outline"
                 >
                   <Edit className="h-4 w-4 mr-2" />
                   Redigera karta
