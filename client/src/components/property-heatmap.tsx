@@ -114,139 +114,104 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
-  console.log('Creating marker-based heatmap with', hunts.length, 'hunts');
-  console.log('Hunt data:', hunts);
-  
-  // Always show a test marker to verify Marker component works
-  const testMarker = (
-    <Marker
-      position={[59.3293, 18.0686]}
-      icon={L.divIcon({
-        className: 'test-heat-marker',
-        html: `<div style="
-          width: 60px;
-          height: 60px;
-          background: red;
-          border-radius: 50%;
-          opacity: 0.8;
-          border: 3px solid white;
-          position: absolute;
-          top: -30px;
-          left: -30px;
-        "></div>`,
-        iconSize: [60, 60],
-        iconAnchor: [30, 30]
-      })}
-    >
-      <Popup>TEST HEATMAP MARKER</Popup>
-    </Marker>
-  );
-  
-  if (hunts.length === 0) {
-    console.log('No hunts available for heatmap - showing test marker only');
-    return <>{testMarker}</>;
-  }
+  const map = useMap();
 
-  // Group nearby hunts and create heat intensity markers
-  const heatPoints: { [key: string]: { lat: number, lng: number, count: number } } = {};
-  
-  hunts.forEach(hunt => {
-    // Group hunts within ~111m grid (0.001 degrees ≈ 111m)
-    const gridLat = Math.round(hunt.latitude * 1000) / 1000;
-    const gridLng = Math.round(hunt.longitude * 1000) / 1000;
-    const key = `${gridLat}-${gridLng}`;
+  useEffect(() => {
+    console.log('Creating DOM-based heatmap with', hunts.length, 'hunts');
     
-    if (heatPoints[key]) {
-      heatPoints[key].count++;
-    } else {
-      heatPoints[key] = {
-        lat: hunt.latitude,
-        lng: hunt.longitude,
-        count: 1
-      };
-    }
-  });
+    // Remove existing heatmap elements
+    const existingHeatmap = document.querySelectorAll('.custom-heatmap-point');
+    existingHeatmap.forEach(el => el.remove());
 
-  const maxCount = Math.max(...Object.values(heatPoints).map(p => p.count));
-  
-  return (
-    <>
-      {Object.values(heatPoints).map((point, index) => {
-        const intensity = point.count / maxCount;
-        
-        // Create heat effect with multiple overlapping markers
-        const heatMarkers = [];
-        const baseSize = 30 + (intensity * 50); // 30-80px
-        
-        // Create concentric heat circles using multiple markers
-        for (let i = 0; i < 3; i++) {
-          const size = baseSize + (i * 20);
-          const opacity = (0.6 - (i * 0.15)) * intensity;
-          
-          // Color based on intensity
-          let color = '#ffff00'; // yellow for low
-          if (intensity > 0.3) color = '#ff6600'; // orange 
-          if (intensity > 0.6) color = '#ff0000'; // red for high
-          
-          heatMarkers.push(
-            <Marker
-              key={`heat-${index}-${i}`}
-              position={[point.lat, point.lng]}
-              icon={L.divIcon({
-                className: 'heat-marker',
-                html: `<div style="
-                  width: ${size}px;
-                  height: ${size}px;
-                  background: ${color};
-                  border-radius: 50%;
-                  opacity: ${opacity};
-                  position: absolute;
-                  top: -${size/2}px;
-                  left: -${size/2}px;
-                  pointer-events: none;
-                "></div>`,
-                iconSize: [size, size],
-                iconAnchor: [size/2, size/2]
-              })}
-            />
-          );
+    if (hunts.length === 0) {
+      console.log('No hunts for heatmap');
+      return;
+    }
+
+    // Group hunts by proximity
+    const heatPoints: { [key: string]: { lat: number, lng: number, count: number } } = {};
+    
+    hunts.forEach(hunt => {
+      const gridLat = Math.round(hunt.latitude * 1000) / 1000;
+      const gridLng = Math.round(hunt.longitude * 1000) / 1000;
+      const key = `${gridLat}-${gridLng}`;
+      
+      if (heatPoints[key]) {
+        heatPoints[key].count++;
+      } else {
+        heatPoints[key] = {
+          lat: hunt.latitude,
+          lng: hunt.longitude,
+          count: 1
+        };
+      }
+    });
+
+    const maxCount = Math.max(...Object.values(heatPoints).map(p => p.count));
+    const mapContainer = map.getContainer();
+
+    // Create heat points as DOM elements
+    Object.values(heatPoints).forEach((point, index) => {
+      const intensity = point.count / maxCount;
+      const pixelPoint = map.latLngToContainerPoint([point.lat, point.lng]);
+      
+      // Create heat circle
+      const heatElement = document.createElement('div');
+      heatElement.className = 'custom-heatmap-point';
+      
+      const size = 40 + (intensity * 80); // 40-120px
+      const opacity = 0.4 + (intensity * 0.4); // 0.4-0.8
+      
+      // Color based on intensity
+      let color = '#ffff00'; // yellow for low
+      if (intensity > 0.3) color = '#ff6600'; // orange 
+      if (intensity > 0.6) color = '#ff0000'; // red for high
+      
+      heatElement.style.cssText = `
+        position: absolute;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${color};
+        border-radius: 50%;
+        opacity: ${opacity};
+        pointer-events: none;
+        z-index: 1000;
+        left: ${pixelPoint.x - size/2}px;
+        top: ${pixelPoint.y - size/2}px;
+        box-shadow: 0 0 ${size/2}px ${color};
+      `;
+      
+      mapContainer.appendChild(heatElement);
+    });
+
+    console.log('Created', Object.values(heatPoints).length, 'heatmap points');
+
+    // Update positions on map move/zoom
+    const updateHeatmap = () => {
+      const heatElements = document.querySelectorAll('.custom-heatmap-point');
+      Object.values(heatPoints).forEach((point, index) => {
+        const element = heatElements[index] as HTMLElement;
+        if (element) {
+          const pixelPoint = map.latLngToContainerPoint([point.lat, point.lng]);
+          const size = parseFloat(element.style.width);
+          element.style.left = `${pixelPoint.x - size/2}px`;
+          element.style.top = `${pixelPoint.y - size/2}px`;
         }
-        
-        // Add center marker with popup
-        heatMarkers.push(
-          <Marker
-            key={`heat-center-${index}`}
-            position={[point.lat, point.lng]}
-            icon={L.divIcon({
-              className: 'heat-center',
-              html: `<div style="
-                width: 10px;
-                height: 10px;
-                background: white;
-                border: 2px solid #000;
-                border-radius: 50%;
-                position: absolute;
-                top: -7px;
-                left: -7px;
-              "></div>`,
-              iconSize: [10, 10],
-              iconAnchor: [5, 5]
-            })}
-          >
-            <Popup>
-              <div className="text-sm">
-                <strong>{point.count}</strong> jakt{point.count !== 1 ? 'er' : ''} här
-                <br />
-                <small>Intensitet: {Math.round(intensity * 100)}%</small>
-              </div>
-            </Popup>
-          </Marker>
-        );
-        
-        return heatMarkers;
-      })}
-    </>
-  );
+      });
+    };
+
+    map.on('move', updateHeatmap);
+    map.on('zoom', updateHeatmap);
+
+    return () => {
+      map.off('move', updateHeatmap);
+      map.off('zoom', updateHeatmap);
+      const elements = document.querySelectorAll('.custom-heatmap-point');
+      elements.forEach(el => el.remove());
+    };
+  }, [hunts, map]);
+
+  return null;
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
