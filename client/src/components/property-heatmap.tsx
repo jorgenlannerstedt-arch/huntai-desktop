@@ -236,6 +236,12 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     },
   });
 
+  console.log('Raw hunts data:', hunts);
+  console.log('Property ID:', propertyId);
+  console.log('Selected user:', selectedUserId);
+  console.log('Selected species:', selectedSpecies);
+  console.log('Heatmap mode:', isHeatmapMode);
+
   const { data: members = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${propertyId}/members`],
   });
@@ -245,10 +251,19 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
   
   // In heatmap mode, always show all species for proper heat visualization
   const filteredHunts = hunts.filter((hunt: HuntData) => {
+    console.log('Filtering hunt:', hunt.id, 'Species:', hunt.species, 'User:', hunt.user?.id);
+    console.log('Hunt coordinates:', hunt.latitude, hunt.longitude);
+    
     const userFilter = selectedUserId === "all" || hunt.user.id === selectedUserId;
     const speciesFilter = isHeatmapMode || selectedSpecies === "all" || hunt.species === selectedSpecies;
+    
+    console.log('User filter passed:', userFilter, 'Species filter passed:', speciesFilter);
+    
     return userFilter && speciesFilter;
   });
+
+  console.log('Filtered hunts count:', filteredHunts.length);
+  console.log('Filtered hunts data:', filteredHunts);
 
 
   const huntStats = calculateHuntStats(filteredHunts);
