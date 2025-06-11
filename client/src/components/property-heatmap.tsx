@@ -117,44 +117,58 @@ function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
   const map = useMap();
 
   useEffect(() => {
-    // Remove existing heatmap layer if it exists
+    console.log('HeatmapLayer: Processing', hunts.length, 'hunts');
+    console.log('L.heatLayer available:', typeof (L as any).heatLayer);
+
+    // Remove existing heatmap layers
     map.eachLayer((layer: any) => {
-      if (layer.options && layer.options.gradient) {
+      if (layer._heat || (layer.options && layer.options.gradient)) {
+        console.log('Removing existing heatmap layer');
         map.removeLayer(layer);
       }
     });
 
-    if (hunts.length > 0) {
+    if (hunts.length > 0 && (L as any).heatLayer) {
       // Convert hunt positions to heatmap data points
       const heatmapData = hunts.map(hunt => [
         hunt.latitude,
         hunt.longitude,
-        1 // intensity value
+        0.8 // intensity value
       ]);
 
-      // Create heatmap layer with optimized red gradient
-      const heatmapLayer = (L as any).heatLayer(heatmapData, {
-        radius: 30,
-        blur: 20,
-        maxZoom: 17,
-        minOpacity: 0.3,
-        gradient: {
-          0.0: 'transparent',
-          0.3: '#0066cc',
-          0.5: '#00cc66', 
-          0.7: '#ffcc00',
-          0.9: '#ff6600',
-          1.0: '#ff0000'
-        }
-      });
+      console.log('Creating heatmap with data:', heatmapData);
 
-      heatmapLayer.addTo(map);
+      try {
+        // Create heatmap layer
+        const heatmapLayer = (L as any).heatLayer(heatmapData, {
+          radius: 40,
+          blur: 25,
+          maxZoom: 18,
+          minOpacity: 0.4,
+          max: 1.0,
+          gradient: {
+            0.0: 'rgba(0,0,255,0)',
+            0.2: 'rgba(0,0,255,0.5)',
+            0.4: 'rgba(0,255,255,0.6)',
+            0.6: 'rgba(0,255,0,0.7)',
+            0.8: 'rgba(255,255,0,0.8)',
+            1.0: 'rgba(255,0,0,1.0)'
+          }
+        });
+
+        heatmapLayer.addTo(map);
+        console.log('Heatmap layer added successfully');
+      } catch (error) {
+        console.error('Error creating heatmap:', error);
+      }
+    } else {
+      console.log('No hunts or heatLayer not available');
     }
 
     return () => {
       // Cleanup on unmount
       map.eachLayer((layer: any) => {
-        if (layer.options && layer.options.gradient) {
+        if (layer._heat || (layer.options && layer.options.gradient)) {
           map.removeLayer(layer);
         }
       });
