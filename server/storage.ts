@@ -689,33 +689,27 @@ export class DatabaseStorage implements IStorage {
 
     const coordinates = property.boundaryCoordinates as number[][];
     
-    try {
-      let allHunts;
-      
-      if (userId) {
-        // Get hunts from specific user within property bounds
-        allHunts = await db.select().from(hunts).where(eq(hunts.userId, userId));
-      } else {
-        // Get hunts from all property members  
-        const memberUserIds = await db.select({ userId: propertyMembers.userId })
-          .from(propertyMembers)
-          .where(eq(propertyMembers.propertyId, propertyId));
-        
-        if (memberUserIds.length === 0) return [];
-        
-        const userIds = memberUserIds.map(m => m.userId);
-        allHunts = await db.select().from(hunts).where(sql`${hunts.userId} = ANY(ARRAY[${userIds.map(id => `'${id}'`).join(',')}])`);
-      }
-      
-      // Filter hunts that are within property boundaries
-      return allHunts.filter(hunt => {
-        if (!hunt.latitude || !hunt.longitude) return false;
-        return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
-      });
-    } catch (error) {
-      console.error('Error fetching property hunts:', error);
-      return [];
+    let query = db.select().from(hunts);
+    
+    if (userId) {
+      // Get hunts from specific user within property bounds
+      query = query.where(eq(hunts.userId, userId));
+    } else {
+      // Get hunts from all property members
+      query = query.where(sql`
+        user_id IN (
+          SELECT user_id FROM property_members WHERE property_id = ${propertyId}
+        )
+      `);
     }
+
+    const allHunts = await query.execute();
+    
+    // Filter hunts that are within property boundaries
+    return allHunts.filter(hunt => {
+      if (!hunt.latitude || !hunt.longitude) return false;
+      return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
+    });
   }
 
   async isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean> {
