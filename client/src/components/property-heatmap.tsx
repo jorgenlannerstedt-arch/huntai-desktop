@@ -114,18 +114,21 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
   );
 }
 
-function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
+function HeatmapLayer({ hunts }: { hunts: any[] }) {
   const map = useMap();
 
   useEffect(() => {
-    console.log('Creating DOM-based heatmap with', hunts.length, 'hunts');
+    console.log('=== HEATMAP LAYER START ===');
+    console.log('Hunts received in HeatmapLayer:', hunts.length);
+    console.log('Hunts data:', hunts);
     
     // Remove existing heatmap elements
     const existingHeatmap = document.querySelectorAll('.custom-heatmap-point');
     existingHeatmap.forEach(el => el.remove());
+    console.log('Removed', existingHeatmap.length, 'existing heatmap elements');
 
     if (hunts.length === 0) {
-      console.log('No hunts for heatmap');
+      console.log('No hunts for heatmap - returning early');
       return;
     }
 
@@ -187,12 +190,44 @@ function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
 
     console.log('Created', Object.values(heatPoints).length, 'heatmap points');
 
+    // Always create a test circle in Stockholm to verify DOM manipulation works
+    const testElement = document.createElement('div');
+    testElement.className = 'custom-heatmap-point test-point';
+    testElement.style.cssText = `
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: red;
+      border-radius: 50%;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 1000;
+      border: 3px solid white;
+      box-shadow: 0 0 20px red;
+    `;
+    
+    const testPixelPoint = map.latLngToContainerPoint([59.3293, 18.0686]); // Stockholm
+    testElement.style.left = `${testPixelPoint.x - 50}px`;
+    testElement.style.top = `${testPixelPoint.y - 50}px`;
+    mapContainer.appendChild(testElement);
+    console.log('Added test circle at Stockholm coordinates');
+
     // Update positions on map move/zoom
     const updateHeatmap = () => {
       const heatElements = document.querySelectorAll('.custom-heatmap-point');
+      console.log('Updating', heatElements.length, 'heatmap elements');
+      
+      // Update test element
+      const testEl = document.querySelector('.test-point') as HTMLElement;
+      if (testEl) {
+        const testPixelPoint = map.latLngToContainerPoint([59.3293, 18.0686]);
+        testEl.style.left = `${testPixelPoint.x - 50}px`;
+        testEl.style.top = `${testPixelPoint.y - 50}px`;
+      }
+      
       Object.values(heatPoints).forEach((point, index) => {
         const element = heatElements[index] as HTMLElement;
-        if (element) {
+        if (element && !element.classList.contains('test-point')) {
           const pixelPoint = map.latLngToContainerPoint([point.lat, point.lng]);
           const size = parseFloat(element.style.width);
           element.style.left = `${pixelPoint.x - size/2}px`;
