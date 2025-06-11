@@ -111,8 +111,15 @@ export default function PropertyDetailPage() {
     return [59.3293, 18.0686];
   };
 
-  const { data: property, isLoading } = useQuery<PropertyDetailData>({
+  const { data: property, isLoading, error } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
+    queryFn: () => fetch(`/api/properties/${params?.id}`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch property');
+      return res.json();
+    }).then(data => {
+      console.log('Property data received:', data);
+      return data;
+    }),
     enabled: !!params?.id,
   });
 
@@ -205,6 +212,8 @@ export default function PropertyDetailPage() {
     inviteHunterMutation.mutate(inviteEmail.trim());
   };
 
+  console.log('Property state:', { isLoading, property, error, params });
+
   if (isLoading) {
     return (
       <>
@@ -252,7 +261,7 @@ export default function PropertyDetailPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property.name}</h1>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property?.name || 'Jaktmark'}</h1>
             <p className="text-gray-600 dark:text-gray-400">
               Markinformation och aktivitetsöversikt
             </p>
@@ -262,7 +271,7 @@ export default function PropertyDetailPage() {
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0">
             <CardHeader className="pb-4">
-              <CardTitle className="text-lg">{property.name}</CardTitle>
+              <CardTitle className="text-lg">{property?.name || 'Jaktmark'}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
