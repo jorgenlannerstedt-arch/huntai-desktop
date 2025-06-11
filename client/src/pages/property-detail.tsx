@@ -86,6 +86,26 @@ export default function PropertyDetailPage() {
     return 16;
   };
 
+  // Calculate center coordinates from boundary if missing
+  const getMapCenter = (): [number, number] => {
+    if (property?.centerLatitude && property?.centerLongitude) {
+      return [property.centerLatitude, property.centerLongitude];
+    }
+    
+    if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
+      const lats = property.boundaryCoordinates.map(coord => coord[0]);
+      const lngs = property.boundaryCoordinates.map(coord => coord[1]);
+      
+      const centerLat = (Math.max(...lats) + Math.min(...lats)) / 2;
+      const centerLng = (Math.max(...lngs) + Math.min(...lngs)) / 2;
+      
+      return [centerLat, centerLng];
+    }
+    
+    // Fallback to Stockholm
+    return [59.3293, 18.0686];
+  };
+
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
     enabled: !!params?.id,
@@ -352,7 +372,7 @@ export default function PropertyDetailPage() {
 
                 <div className="flex-1">
                   <MapContainer
-                    center={[property.centerLatitude, property.centerLongitude]}
+                    center={getMapCenter()}
                     zoom={mapZoom}
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
