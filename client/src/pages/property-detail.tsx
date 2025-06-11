@@ -347,8 +347,8 @@ export default function PropertyDetailPage() {
 
                     {/* Hunt markers */}
                     {showHunts && hunts && hunts.length > 0 && hunts
-                      .filter(hunt => !selectedSpecies || hunt.species === selectedSpecies)
-                      .map((hunt) => (
+                      .filter((hunt: Hunt) => !selectedSpecies || hunt.species === selectedSpecies)
+                      .map((hunt: Hunt) => (
                         <Marker
                           key={hunt.id}
                           position={[hunt.latitude, hunt.longitude]}
