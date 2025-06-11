@@ -226,11 +226,27 @@ export default function HuntForm() {
 
   const createHuntMutation = useMutation({
     mutationFn: async (data: FormData) => {
-      // Convert huntDate to proper date format for backend
+      // Convert string values to proper types for backend
       const huntData = {
         ...data,
         huntDate: data.huntDate, // Keep huntDate as expected by backend
         huntImageUrl: huntImage || null,
+        // Convert numeric fields from strings to numbers
+        shootingDistance: data.shootingDistance ? Number(data.shootingDistance) : undefined,
+        shotsFired: data.shotsFired ? Number(data.shotsFired) : undefined,
+        animalAge: data.animalAge ? Number(data.animalAge) : undefined,
+        animalWeight: data.animalWeight ? Number(data.animalWeight) : undefined,
+        hitLocation: data.hitLocation ? Number(data.hitLocation) : undefined,
+        dogAge: data.dogAge ? Number(data.dogAge) : undefined,
+        weatherWindDirection: data.weatherWindDirection ? Number(data.weatherWindDirection) : undefined,
+        weatherHumidity: data.weatherHumidity ? Number(data.weatherHumidity) : undefined,
+        latitude: data.latitude ? Number(data.latitude) : undefined,
+        longitude: data.longitude ? Number(data.longitude) : undefined,
+        shotLatitude: data.shotLatitude ? Number(data.shotLatitude) : undefined,
+        shotLongitude: data.shotLongitude ? Number(data.shotLongitude) : undefined,
+        weatherTemp: data.weatherTemp ? Number(data.weatherTemp) : undefined,
+        weatherWindSpeed: data.weatherWindSpeed ? Number(data.weatherWindSpeed) : undefined,
+        weatherPressure: data.weatherPressure ? Number(data.weatherPressure) : undefined,
       };
       const response = await apiRequest("/api/hunts", "POST", huntData);
       return response.json();
