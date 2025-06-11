@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MapContainer, TileLayer, Polygon, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
+import "leaflet.heat";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Calendar, MapPin, Target, Users } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
@@ -111,9 +113,61 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
   );
 }
 
+function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
+  const map = useMap();
+
+  useEffect(() => {
+    // Remove existing heatmap layer if it exists
+    map.eachLayer((layer: any) => {
+      if (layer.options && layer.options.gradient) {
+        map.removeLayer(layer);
+      }
+    });
+
+    if (hunts.length > 0) {
+      // Convert hunt positions to heatmap data points
+      const heatmapData = hunts.map(hunt => [
+        hunt.latitude,
+        hunt.longitude,
+        1 // intensity value
+      ]);
+
+      // Create heatmap layer with optimized red gradient
+      const heatmapLayer = (L as any).heatLayer(heatmapData, {
+        radius: 30,
+        blur: 20,
+        maxZoom: 17,
+        minOpacity: 0.3,
+        gradient: {
+          0.0: 'transparent',
+          0.3: '#0066cc',
+          0.5: '#00cc66', 
+          0.7: '#ffcc00',
+          0.9: '#ff6600',
+          1.0: '#ff0000'
+        }
+      });
+
+      heatmapLayer.addTo(map);
+    }
+
+    return () => {
+      // Cleanup on unmount
+      map.eachLayer((layer: any) => {
+        if (layer.options && layer.options.gradient) {
+          map.removeLayer(layer);
+        }
+      });
+    };
+  }, [hunts, map]);
+
+  return null;
+}
+
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
+  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(false);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [mapRef, setMapRef] = useState<any>(null);
@@ -138,9 +192,12 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
 
   const uniqueSpecies = Array.from(new Set(hunts.map((hunt: HuntData) => hunt.species)));
   
-  const filteredHunts = hunts.filter((hunt: HuntData) => 
-    selectedSpecies === "all" || hunt.species === selectedSpecies
-  );
+  // In heatmap mode, always show all species for proper heat visualization
+  const filteredHunts = hunts.filter((hunt: HuntData) => {
+    const userFilter = selectedUserId === "all" || hunt.user.id === selectedUserId;
+    const speciesFilter = isHeatmapMode || selectedSpecies === "all" || hunt.species === selectedSpecies;
+    return userFilter && speciesFilter;
+  });
 
 
   const huntStats = calculateHuntStats(filteredHunts);
@@ -293,6 +350,27 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
         </Card>
       </div>
 
+      {/* Heatmap Toggle */}
+      <div className="mb-6">
+        <div className="flex items-center space-x-3">
+          <Switch 
+            checked={isHeatmapMode} 
+            onCheckedChange={(checked) => {
+              setIsHeatmapMode(checked);
+              if (checked) {
+                setSelectedSpecies("all");
+              }
+            }}
+          />
+          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+            Visa som heatmap
+          </label>
+        </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+          Rött visar områden med hög koncentration av nedlagt vilt
+        </p>
+      </div>
+
       {/* Filters */}
       <div className="flex flex-wrap gap-4 mb-6">
         <div className="flex-1 min-w-48">
@@ -320,7 +398,11 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Filtrera art
           </label>
-          <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
+          <Select 
+            value={selectedSpecies} 
+            onValueChange={setSelectedSpecies}
+            disabled={isHeatmapMode}
+          >
             <SelectTrigger>
               <SelectValue placeholder="Välj art" />
             </SelectTrigger>
@@ -333,6 +415,11 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
               ))}
             </SelectContent>
           </Select>
+          {isHeatmapMode && (
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              Artfilter är inaktiverat i heatmap-läge
+            </p>
+          )}
         </div>
       </div>
 
@@ -405,8 +492,12 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
                 />
               )}
 
-              {/* Hunt markers */}
-              <HuntMarkers hunts={filteredHunts} getSpeciesIcon={getSpeciesIcon} />
+              {/* Hunt markers or heatmap */}
+              {isHeatmapMode ? (
+                <HeatmapLayer hunts={filteredHunts} />
+              ) : (
+                <HuntMarkers hunts={filteredHunts} getSpeciesIcon={getSpeciesIcon} />
+              )}
             </MapContainer>
           </div>
         </CardContent>
