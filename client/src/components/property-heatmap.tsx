@@ -69,6 +69,48 @@ function LocationFinder({ onLocationFound }: { onLocationFound: (lat: number, ln
   return null;
 }
 
+function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesIcon: (species: string) => L.DivIcon }) {
+  return (
+    <>
+      {hunts.map((hunt: HuntData) => (
+        <Marker
+          key={`hunt-${hunt.id}-${hunt.species}`}
+          position={[hunt.latitude, hunt.longitude]}
+          icon={getSpeciesIcon(hunt.species)}
+        >
+          <Popup>
+            <div className="p-2 min-w-48">
+              <h3 className="font-bold text-gray-900 mb-2">
+                {hunt.species}
+              </h3>
+              <div className="text-sm text-gray-600 space-y-1">
+                <div>
+                  <strong>Jägare:</strong> {hunt.user.firstName && hunt.user.lastName 
+                    ? `${hunt.user.firstName} ${hunt.user.lastName}`
+                    : hunt.user.username || 'Okänd jägare'}
+                </div>
+                <div>
+                  <strong>Datum:</strong> {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
+                </div>
+                {hunt.shootingDistance && (
+                  <div>
+                    <strong>Skottavstånd:</strong> {hunt.shootingDistance}m
+                  </div>
+                )}
+                {hunt.weapon && (
+                  <div>
+                    <strong>Vapen:</strong> {hunt.weapon}
+                  </div>
+                )}
+              </div>
+            </div>
+          </Popup>
+        </Marker>
+      ))}
+    </>
+  );
+}
+
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
@@ -100,11 +142,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     selectedSpecies === "all" || hunt.species === selectedSpecies
   );
 
-  // Debug logging
-  console.log('Selected species:', selectedSpecies);
-  console.log('Total hunts:', hunts.length);
-  console.log('Filtered hunts:', filteredHunts.length);
-  console.log('Unique species:', uniqueSpecies);
+
   const huntStats = calculateHuntStats(filteredHunts);
 
   useEffect(() => {
@@ -332,7 +370,6 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
               className="w-full h-96 rounded-lg"
               style={{ height: '400px' }}
               ref={setMapRef}
-              key={`${selectedSpecies}-${selectedUserId}-${filteredHunts.length}`}
             >
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -369,41 +406,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
               )}
 
               {/* Hunt markers */}
-              {filteredHunts.map((hunt: HuntData) => (
-                <Marker
-                  key={hunt.id}
-                  position={[hunt.latitude, hunt.longitude]}
-                  icon={getSpeciesIcon(hunt.species)}
-                >
-                  <Popup>
-                    <div className="p-2 min-w-48">
-                      <h3 className="font-bold text-gray-900 mb-2">
-                        {hunt.species}
-                      </h3>
-                      <div className="text-sm text-gray-600 space-y-1">
-                        <div>
-                          <strong>Jägare:</strong> {hunt.user.firstName && hunt.user.lastName 
-                            ? `${hunt.user.firstName} ${hunt.user.lastName}`
-                            : hunt.user.username || 'Okänd jägare'}
-                        </div>
-                        <div>
-                          <strong>Datum:</strong> {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
-                        </div>
-                        {hunt.shootingDistance && (
-                          <div>
-                            <strong>Skottavstånd:</strong> {hunt.shootingDistance}m
-                          </div>
-                        )}
-                        {hunt.weapon && (
-                          <div>
-                            <strong>Vapen:</strong> {hunt.weapon}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </Popup>
-                </Marker>
-              ))}
+              <HuntMarkers hunts={filteredHunts} getSpeciesIcon={getSpeciesIcon} />
             </MapContainer>
           </div>
         </CardContent>
