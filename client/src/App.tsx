@@ -16,6 +16,7 @@ import Settings from "@/pages/settings";
 import Admin from "@/pages/admin";
 import Properties from "@/pages/properties";
 import PropertyDetail from "@/pages/property-detail";
+import PropertyEdit from "@/pages/property-edit";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -34,6 +35,7 @@ function Router() {
           <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
           <Route path="/properties" component={Properties} />
           <Route path="/property/:id" component={PropertyDetail} />
+          <Route path="/properties/:id/edit" component={PropertyEdit} />
           <Route path="/settings" component={Settings} />
           <Route path="/admin" component={Admin} />
         </>

@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 
@@ -350,7 +350,16 @@ export default function PropertyDetailPage() {
                 </Button>
               </div>
 
-              <div className="border-t pt-4">
+              <div className="border-t pt-4 space-y-3">
+                <Button
+                  onClick={() => setLocation(`/properties/${params?.id}/edit`)}
+                  className="w-full"
+                  variant="outline"
+                >
+                  <Edit className="h-4 w-4 mr-2" />
+                  Redigera karta
+                </Button>
+                
                 <Button
                   onClick={handleDeleteProperty}
                   disabled={deletePropertyMutation.isPending}

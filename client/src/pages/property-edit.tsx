@@ -1,0 +1,214 @@
+import { useState, useEffect } from "react";
+import { useRoute, useLocation } from "wouter";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { ArrowLeft, Save } from "lucide-react";
+import Navigation from "@/components/navigation";
+import { Link } from "wouter";
+import PropertyBoundaryEditor from "@/components/property-boundary-editor";
+
+interface PropertyData {
+  id: number;
+  name: string;
+  description?: string;
+  boundaryCoordinates: number[][];
+  centerLatitude: number;
+  centerLongitude: number;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+  ownerId: string;
+}
+
+export default function PropertyEditPage() {
+  const [, params] = useRoute("/properties/:id/edit");
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [boundaryCoordinates, setBoundaryCoordinates] = useState<number[][]>([]);
+
+  const { data: property, isLoading } = useQuery<PropertyData>({
+    queryKey: ['/api/properties', params?.id],
+    queryFn: () => fetch(`/api/properties/${params?.id}`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch property');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
+  useEffect(() => {
+    if (property) {
+      setName(property.name);
+      setDescription(property.description || "");
+      setBoundaryCoordinates(property.boundaryCoordinates || []);
+    }
+  }, [property]);
+
+  const updatePropertyMutation = useMutation({
+    mutationFn: async (data: { name: string; description: string; boundaryCoordinates: number[][] }) => {
+      const response = await fetch(`/api/properties/${params?.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to update property');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktmark uppdaterad",
+        description: "Jaktmarken har uppdaterats framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+      setLocation(`/property/${params?.id}`);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte uppdatera jaktmarken.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSave = () => {
+    if (!name.trim()) {
+      toast({
+        title: "Fel",
+        description: "Namn krävs för jaktmarken.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    updatePropertyMutation.mutate({
+      name: name.trim(),
+      description: description.trim(),
+      boundaryCoordinates,
+    });
+  };
+
+  if (isLoading) {
+    return (
+      <>
+        <Navigation />
+        <div className="container mx-auto p-6">
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
+            <p className="mt-4 text-gray-600">Laddar jaktmarksinformation...</p>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (!property) {
+    return (
+      <>
+        <Navigation />
+        <div className="container mx-auto p-6">
+          <div className="text-center py-12">
+            <h2 className="text-xl font-semibold text-gray-600 mb-2">Jaktmark hittades inte</h2>
+            <p className="text-gray-500 mb-6">Den begärda jaktmarken kunde inte hittas.</p>
+            <Link href="/properties">
+              <Button>
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Tillbaka till jaktmarker
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Navigation />
+      <div className="container mx-auto p-6">
+        <div className="flex items-center gap-4 mb-6">
+          <Link href={`/property/${params?.id}`}>
+            <Button variant="outline" size="sm">
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Tillbaka
+            </Button>
+          </Link>
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Uppdatera information och gränser för jaktmarken
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-1">
+            <Card>
+              <CardHeader>
+                <CardTitle>Information</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="name">Namn</Label>
+                  <Input
+                    id="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Ange namn på jaktmarken"
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="description">Beskrivning</Label>
+                  <Textarea
+                    id="description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Ange beskrivning (valfritt)"
+                    rows={3}
+                  />
+                </div>
+
+                <Button
+                  onClick={handleSave}
+                  disabled={updatePropertyMutation.isPending}
+                  className="w-full"
+                >
+                  <Save className="h-4 w-4 mr-2" />
+                  {updatePropertyMutation.isPending ? 'Sparar...' : 'Spara ändringar'}
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Redigera gränser</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <PropertyBoundaryEditor
+                  initialBoundary={boundaryCoordinates}
+                  onBoundaryChange={setBoundaryCoordinates}
+                />
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
