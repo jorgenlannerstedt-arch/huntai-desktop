@@ -368,25 +368,10 @@ export default function PropertiesPage() {
                   </div>
                 </div>
                 
-                <div className="flex gap-2 mt-4">
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <Eye className="h-4 w-4 mr-1" />
-                    Visa
-                  </Button>
-                  {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
-                    <PropertyBoundaryEditor
-                      property={{
-                        id: property.id,
-                        name: property.name,
-                        boundaryCoordinates: property.boundaryCoordinates,
-                        centerLatitude: property.centerLatitude,
-                        centerLongitude: property.centerLongitude,
-                      }}
-                    />
-                  )}
-                  <Button size="sm" variant="outline" className="flex-1">
-                    <Settings className="h-4 w-4 mr-1" />
-                    Hantera
+                <div className="mt-4">
+                  <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700">
+                    <MapPin className="h-4 w-4 mr-2" />
+                    Öppna kartan
                   </Button>
                 </div>
               </CardContent>
