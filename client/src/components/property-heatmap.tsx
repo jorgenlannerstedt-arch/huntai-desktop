@@ -107,6 +107,17 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     }
   }, [property]);
 
+  const handleLocationFound = (lat: number, lng: number) => {
+    setUserLocation([lat, lng]);
+    setMapCenter([lat, lng]);
+  };
+
+  const findMyLocation = () => {
+    if (mapRef?.findUserLocation) {
+      mapRef.findUserLocation();
+    }
+  };
+
   function calculateHuntStats(hunts: HuntData[]) {
     const totalHunts = hunts.length;
     const uniqueHunters = new Set(hunts.map(h => h.user.id)).size;
@@ -296,16 +307,32 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
         </CardHeader>
         <CardContent>
           <div className="relative">
+            {/* Find my location button */}
+            <div className="absolute top-4 right-4 z-10">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={findMyLocation}
+                className="bg-white hover:bg-gray-100 shadow-md"
+                title="Hitta min plats"
+              >
+                <MapPin className="h-4 w-4" />
+              </Button>
+            </div>
+            
             <MapContainer
               center={mapCenter}
               zoom={14}
               className="w-full h-96 rounded-lg"
               style={{ height: '400px' }}
+              ref={setMapRef}
             >
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               />
+              
+              <LocationFinder onLocationFound={handleLocationFound} />
 
               {/* Property boundary */}
               {boundaryPositions.length >= 3 && (
@@ -318,6 +345,19 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
                     fillColor: '#FF6B35',
                     fillOpacity: 0.1,
                   }}
+                />
+              )}
+
+              {/* User location marker */}
+              {userLocation && (
+                <Marker
+                  position={userLocation}
+                  icon={L.divIcon({
+                    className: 'user-location-marker',
+                    html: `<div style="background: #2563eb; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(37,99,235,0.5); animation: pulse 2s infinite;"></div>`,
+                    iconSize: [16, 16],
+                    iconAnchor: [8, 8],
+                  })}
                 />
               )}
 
