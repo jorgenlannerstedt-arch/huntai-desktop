@@ -114,43 +114,110 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: HuntData[] }) {
-  console.log('Testing heatmap with static circle');
+  console.log('Creating marker-based heatmap with', hunts.length, 'hunts');
   
-  // Always show a test circle first to verify Circle component works
+  if (hunts.length === 0) {
+    return null;
+  }
+
+  // Group nearby hunts and create heat intensity markers
+  const heatPoints: { [key: string]: { lat: number, lng: number, count: number } } = {};
+  
+  hunts.forEach(hunt => {
+    // Group hunts within ~111m grid (0.001 degrees ≈ 111m)
+    const gridLat = Math.round(hunt.latitude * 1000) / 1000;
+    const gridLng = Math.round(hunt.longitude * 1000) / 1000;
+    const key = `${gridLat}-${gridLng}`;
+    
+    if (heatPoints[key]) {
+      heatPoints[key].count++;
+    } else {
+      heatPoints[key] = {
+        lat: hunt.latitude,
+        lng: hunt.longitude,
+        count: 1
+      };
+    }
+  });
+
+  const maxCount = Math.max(...Object.values(heatPoints).map(p => p.count));
+  
   return (
     <>
-      <Circle
-        center={[59.3293, 18.0686]}
-        radius={500}
-        pathOptions={{
-          color: '#ff0000',
-          fillColor: '#ff0000',
-          fillOpacity: 0.6,
-          weight: 3,
-          opacity: 1
-        }}
-      >
-        <Popup>TEST HEATMAP CIRCLE</Popup>
-      </Circle>
-      
-      {hunts.length > 0 && hunts.map((hunt, index) => (
-        <Circle
-          key={`hunt-heat-${hunt.id}`}
-          center={[hunt.latitude, hunt.longitude]}
-          radius={300}
-          pathOptions={{
-            color: '#ff6600',
-            fillColor: '#ff0000',
-            fillOpacity: 0.4,
-            weight: 2,
-            opacity: 0.8
-          }}
-        >
-          <Popup>
-            Jakt: {hunt.species}
-          </Popup>
-        </Circle>
-      ))}
+      {Object.values(heatPoints).map((point, index) => {
+        const intensity = point.count / maxCount;
+        
+        // Create heat effect with multiple overlapping markers
+        const heatMarkers = [];
+        const baseSize = 30 + (intensity * 50); // 30-80px
+        
+        // Create concentric heat circles using multiple markers
+        for (let i = 0; i < 3; i++) {
+          const size = baseSize + (i * 20);
+          const opacity = (0.6 - (i * 0.15)) * intensity;
+          
+          // Color based on intensity
+          let color = '#ffff00'; // yellow for low
+          if (intensity > 0.3) color = '#ff6600'; // orange 
+          if (intensity > 0.6) color = '#ff0000'; // red for high
+          
+          heatMarkers.push(
+            <Marker
+              key={`heat-${index}-${i}`}
+              position={[point.lat, point.lng]}
+              icon={L.divIcon({
+                className: 'heat-marker',
+                html: `<div style="
+                  width: ${size}px;
+                  height: ${size}px;
+                  background: ${color};
+                  border-radius: 50%;
+                  opacity: ${opacity};
+                  position: absolute;
+                  top: -${size/2}px;
+                  left: -${size/2}px;
+                  pointer-events: none;
+                "></div>`,
+                iconSize: [size, size],
+                iconAnchor: [size/2, size/2]
+              })}
+            />
+          );
+        }
+        
+        // Add center marker with popup
+        heatMarkers.push(
+          <Marker
+            key={`heat-center-${index}`}
+            position={[point.lat, point.lng]}
+            icon={L.divIcon({
+              className: 'heat-center',
+              html: `<div style="
+                width: 10px;
+                height: 10px;
+                background: white;
+                border: 2px solid #000;
+                border-radius: 50%;
+                position: absolute;
+                top: -7px;
+                left: -7px;
+              "></div>`,
+              iconSize: [10, 10],
+              iconAnchor: [5, 5]
+            })}
+          >
+            <Popup>
+              <div className="text-sm">
+                <strong>{point.count}</strong> jakt{point.count !== 1 ? 'er' : ''} här
+                <br />
+                <small>Intensitet: {Math.round(intensity * 100)}%</small>
+              </div>
+            </Popup>
+          </Marker>
+        );
+        
+        return heatMarkers;
+      })}
     </>
   );
 }
