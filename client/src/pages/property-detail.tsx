@@ -106,13 +106,13 @@ export default function PropertyDetailPage() {
 
   // Uppdatera markörer när jaktdata laddas
   useEffect(() => {
-    if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current || !hunts) return;
+    if (!mapRef.current || !huntersLayerRef.current || !wildlifeLayerRef.current || !hunts || !Array.isArray(hunts)) return;
 
     // Rensa befintliga markörer
     huntersLayerRef.current.clearLayers();
     wildlifeLayerRef.current.clearLayers();
 
-    (hunts as any[])?.forEach((hunt: any) => {
+    hunts.forEach((hunt: any) => {
       if (!hunt.latitude || !hunt.longitude) return;
 
       // Jägarposition (blå markör)
@@ -291,6 +291,32 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
               
+              <div className="border-t pt-4">
+                <h4 className="font-medium text-sm mb-3">Kartlager</h4>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <NavigationIcon className="h-4 w-4 text-blue-500" />
+                      <span className="text-sm">Jägare</span>
+                    </div>
+                    <Switch
+                      checked={showHunters}
+                      onCheckedChange={setShowHunters}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Target className="h-4 w-4 text-red-500" />
+                      <span className="text-sm">Fällt vilt</span>
+                    </div>
+                    <Switch
+                      checked={showWildlife}
+                      onCheckedChange={setShowWildlife}
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-2">Markgränser</h4>
                 <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
