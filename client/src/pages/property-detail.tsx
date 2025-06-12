@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import "leaflet.heat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -53,6 +54,72 @@ function MapResizer({ isFullscreen }: { isFullscreen: boolean }) {
     return () => clearTimeout(timer);
   }, [isFullscreen, map]);
   
+  return null;
+}
+
+// Heatmap component using leaflet.heat
+function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpecies: string }) {
+  const map = useMap();
+  const heatLayerRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (!hunts || hunts.length === 0) return;
+
+    // Filter hunts based on selected species and harvested status
+    const filteredHunts = hunts.filter((hunt: Hunt) => {
+      const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
+      const speciesMatch = !selectedSpecies || selectedSpecies === 'all' || hunt.species === selectedSpecies;
+      return isHarvested && speciesMatch;
+    });
+
+    // Convert hunts to heatmap data points [lat, lng, intensity]
+    const heatPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
+      hunt.latitude,
+      hunt.longitude,
+      1 // intensity value - could be adjusted based on weight or other factors
+    ]);
+
+    // Remove existing heat layer
+    if (heatLayerRef.current) {
+      map.removeLayer(heatLayerRef.current);
+    }
+
+    // Create new heat layer with proper gradient and settings
+    if (heatPoints.length > 0) {
+      heatLayerRef.current = (L as any).heatLayer(heatPoints, {
+        radius: 50, // radius of each point
+        blur: 35, // blur radius
+        maxZoom: 18,
+        max: 3, // maximum point intensity
+        gradient: {
+          0.0: 'transparent',
+          0.2: 'blue',
+          0.4: 'cyan', 
+          0.6: 'lime',
+          0.8: 'yellow',
+          1.0: 'red'
+        }
+      }).addTo(map);
+    }
+
+    // Cleanup function
+    return () => {
+      if (heatLayerRef.current) {
+        map.removeLayer(heatLayerRef.current);
+        heatLayerRef.current = null;
+      }
+    };
+  }, [map, hunts, selectedSpecies]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (heatLayerRef.current) {
+        map.removeLayer(heatLayerRef.current);
+      }
+    };
+  }, [map]);
+
   return null;
 }
 
@@ -516,34 +583,10 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     )}
 
-                    {/* Heatmap markers - red dots for all harvested animals */}
-                    {showHeatmap && hunts && hunts.length > 0 && hunts
-                      .filter((hunt: Hunt) => {
-                        // Show only harvested animals
-                        const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
-                        // Filter by species if selected (and not "all")
-                        const speciesMatch = !selectedSpecies || selectedSpecies === 'all' || hunt.species === selectedSpecies;
-                        return isHarvested && speciesMatch;
-                      })
-                      .map((hunt: Hunt) => (
-                        <Marker
-                          key={`heatmap-${hunt.id}`}
-                          position={[hunt.latitude, hunt.longitude]}
-                          icon={L.divIcon({
-                            className: 'heatmap-marker',
-                            html: `<div style="background-color: red; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 1000; position: relative;"></div>`,
-                            iconSize: [20, 20],
-                            iconAnchor: [10, 10]
-                          })}
-                        >
-                          <Tooltip permanent={false} direction="top" offset={[0, -15]} opacity={0.9}>
-                            <div className="text-xs">
-                              <strong>{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
-                              {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}
-                            </div>
-                          </Tooltip>
-                        </Marker>
-                      ))}
+                    {/* Heatmap layer - color gradient based on hunt density */}
+                    {showHeatmap && hunts && (
+                      <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
+                    )}
 
                     {/* Hunt markers - only show harvested animals when not in heatmap mode */}
                     {showHunts && !showHeatmap && hunts && hunts.length > 0 && hunts
