@@ -134,12 +134,6 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   
   return (
     <>
-      {/* Test marker at property center */}
-      <Marker
-        position={[59.276028, 18.400007]}
-        icon={heatIcon}
-      />
-      
       {hunts.map((hunt, index) => {
         if (!hunt.latitude || !hunt.longitude) {
           console.log(`Hunt ${hunt.id} missing coordinates`);
@@ -171,7 +165,7 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
-  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(false);
+  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(true);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [mapRef, setMapRef] = useState<any>(null);
@@ -206,14 +200,14 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
   // Use complete species list from schema instead of just hunts data
   const uniqueSpecies = SPECIES_OPTIONS;
   
-  // In heatmap mode, always show all species for proper heat visualization
+  // In heatmap mode, show all hunts regardless of species filter for proper heat visualization
   const filteredHunts = hunts.filter((hunt: any) => {
     console.log('Filtering hunt:', hunt.id, 'Species:', hunt.species, 'User ID:', hunt.userId);
     console.log('Hunt coordinates:', hunt.latitude, hunt.longitude);
-    console.log('Hunt object keys:', Object.keys(hunt));
     
     const userFilter = selectedUserId === "all" || hunt.userId === selectedUserId;
-    const speciesFilter = isHeatmapMode || selectedSpecies === "all" || hunt.species === selectedSpecies;
+    // In heatmap mode, ignore species filter to show all hunt heat
+    const speciesFilter = isHeatmapMode ? true : (selectedSpecies === "all" || hunt.species === selectedSpecies);
     
     console.log('User filter passed:', userFilter, 'Species filter passed:', speciesFilter);
     console.log('Coordinates valid:', hunt.latitude && hunt.longitude);
