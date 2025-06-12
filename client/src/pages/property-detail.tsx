@@ -61,6 +61,42 @@ function MapResizer({ isFullscreen }: { isFullscreen: boolean }) {
 function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpecies: string }) {
   const map = useMap();
   const heatLayerRef = useRef<any>(null);
+  const [mapZoom, setMapZoom] = useState(map.getZoom());
+
+  const updateHeatLayer = (filteredHunts: Hunt[], currentZoom: number) => {
+    // Remove existing heat layer
+    if (heatLayerRef.current) {
+      map.removeLayer(heatLayerRef.current);
+    }
+
+    if (filteredHunts.length === 0) return;
+
+    // Convert hunts to heatmap data points [lat, lng, intensity]
+    const heatPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
+      hunt.latitude,
+      hunt.longitude,
+      1.5 // moderate intensity for subtle appearance
+    ]);
+
+    // Zoom-responsive settings for better appearance at all zoom levels
+    const radiusScale = Math.max(0.3, Math.min(1.5, currentZoom / 12));
+    
+    heatLayerRef.current = (L as any).heatLayer(heatPoints, {
+      radius: Math.round(25 * radiusScale), // smaller, zoom-responsive radius
+      blur: Math.round(35 * radiusScale), // more blur for smoother transitions
+      maxZoom: 18,
+      max: 3, // higher max for better color distribution
+      minOpacity: 0.2, // very subtle minimum
+      gradient: {
+        0.0: 'transparent',
+        0.15: 'rgba(0, 150, 255, 0.15)', // very subtle blue
+        0.35: 'rgba(0, 255, 200, 0.25)', // subtle cyan
+        0.55: 'rgba(150, 255, 150, 0.35)', // subtle green
+        0.75: 'rgba(255, 220, 100, 0.45)', // subtle yellow
+        1.0: 'rgba(255, 150, 100, 0.55)' // subtle orange
+      }
+    }).addTo(map);
+  };
 
   useEffect(() => {
     if (!hunts || hunts.length === 0) return;
@@ -72,36 +108,7 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
       return isHarvested && speciesMatch;
     });
 
-    // Convert hunts to heatmap data points [lat, lng, intensity]
-    const heatPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
-      hunt.latitude,
-      hunt.longitude,
-      2 // higher intensity value for better visibility
-    ]);
-
-    // Remove existing heat layer
-    if (heatLayerRef.current) {
-      map.removeLayer(heatLayerRef.current);
-    }
-
-    // Create new heat layer with proper gradient and settings
-    if (heatPoints.length > 0) {
-      heatLayerRef.current = (L as any).heatLayer(heatPoints, {
-        radius: 80, // larger radius for more visibility
-        blur: 25, // less blur for sharper edges
-        maxZoom: 18,
-        max: 1, // lower max for more intense colors on single points
-        minOpacity: 0.6, // minimum opacity to ensure visibility
-        gradient: {
-          0.0: 'transparent',
-          0.1: 'rgba(0, 0, 255, 0.6)', // semi-transparent blue
-          0.3: 'rgba(0, 255, 255, 0.7)', // cyan
-          0.5: 'rgba(0, 255, 0, 0.8)', // green
-          0.7: 'rgba(255, 255, 0, 0.9)', // yellow
-          1.0: 'rgba(255, 0, 0, 1.0)' // solid red
-        }
-      }).addTo(map);
-    }
+    updateHeatLayer(filteredHunts, mapZoom);
 
     // Cleanup function
     return () => {
@@ -110,7 +117,20 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
         heatLayerRef.current = null;
       }
     };
-  }, [map, hunts, selectedSpecies]);
+  }, [map, hunts, selectedSpecies, mapZoom]);
+
+  // Listen for zoom changes
+  useEffect(() => {
+    const handleZoom = () => {
+      setMapZoom(map.getZoom());
+    };
+
+    map.on('zoomend', handleZoom);
+    
+    return () => {
+      map.off('zoomend', handleZoom);
+    };
+  }, [map]);
 
   // Cleanup on unmount
   useEffect(() => {
