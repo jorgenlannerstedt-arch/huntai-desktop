@@ -405,7 +405,10 @@ export default function PropertyDetailPage() {
                     </div>
                     <Switch
                       checked={showWildlife}
-                      onCheckedChange={setShowWildlife}
+                      onCheckedChange={(checked) => {
+                        console.log('Fällt vilt toggled to:', checked);
+                        setShowWildlife(checked);
+                      }}
                     />
                   </div>
                   <div className="flex items-center justify-between">
@@ -415,7 +418,10 @@ export default function PropertyDetailPage() {
                     </div>
                     <Switch
                       checked={showHeatmap}
-                      onCheckedChange={setShowHeatmap}
+                      onCheckedChange={(checked) => {
+                        console.log('Heatmap toggled to:', checked);
+                        setShowHeatmap(checked);
+                      }}
                     />
                   </div>
                 </div>
