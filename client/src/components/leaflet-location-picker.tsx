@@ -35,10 +35,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     if (activeMarkerMode === 'hunt') {
       setPosition({ lat, lng });
       
-      if (markAsMoved) {
-        setHasMovedMarker(true);
-      }
-
       // Update hunt location marker
       if (huntLocationMarker && window.L) {
         huntLocationMarker.setLatLng([lat, lng]);
@@ -50,6 +46,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       if (shotLocationMarker && window.L) {
         shotLocationMarker.setLatLng([lat, lng]);
       }
+    }
+
+    if (markAsMoved) {
+      setHasMovedMarker(true);
     }
 
     // Get address using Nominatim reverse geocoding
@@ -593,6 +593,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           console.log('Hunt marker moved to:', newHuntPos, 'Shot at:', shotPos);
           setPosition(newHuntPos);
           setActiveMarkerMode('hunt');
+          setHasMovedMarker(true);
           // Force immediate distance update with both actual positions
           updateDistanceAndLine(newHuntPos, shotPos);
         });
@@ -615,6 +616,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           console.log('Shot marker moved to:', newShotPos, 'Hunt at:', huntPos);
           setShotPosition(newShotPos);
           setActiveMarkerMode('shot');
+          setHasMovedMarker(true);
           // Force immediate distance update with both actual positions
           updateDistanceAndLine(huntPos, newShotPos);
         });
