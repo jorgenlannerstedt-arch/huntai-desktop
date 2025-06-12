@@ -388,14 +388,14 @@ export default function HuntForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-charcoal font-medium">Jaktmark (Valfritt)</FormLabel>
-                    <Select onValueChange={(value) => field.onChange(value ? parseInt(value) : undefined)} value={field.value?.toString() || ""}>
+                    <Select onValueChange={(value) => field.onChange(value === "none" ? undefined : parseInt(value))} value={field.value?.toString() || "none"}>
                       <FormControl>
                         <SelectTrigger className="focus:ring-forest">
                           <SelectValue placeholder="Välj jaktmark eller lämna tom" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="">Ingen jaktmark</SelectItem>
+                        <SelectItem value="none">Ingen jaktmark</SelectItem>
                         {properties.map((property) => (
                           <SelectItem key={property.id} value={property.id.toString()}>
                             {property.name}
