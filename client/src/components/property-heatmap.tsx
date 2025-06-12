@@ -118,16 +118,6 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   console.log('=== HEATMAP LAYER RENDERING ===');
   console.log('Total hunts received:', hunts.length);
   
-  // Simple red icon using Leaflet's default marker with red color
-  const redIcon = new L.Icon({
-    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
-    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-  });
-  
   return (
     <>
       {hunts.map((hunt, index) => {
@@ -144,22 +134,29 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
           return null;
         }
         
-        console.log(`Creating RED heatmap marker for hunt ${hunt.id} at ${lat}, ${lng}`);
+        console.log(`Creating heatmap circle for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
-          <Marker
+          <CircleMarker
             key={`heatmap-${hunt.id}`}
-            position={[lat, lng]}
-            icon={redIcon}
+            center={[lat, lng]}
+            radius={20}
+            pathOptions={{
+              color: '#ff0000',
+              fillColor: '#ff0000',
+              fillOpacity: 0.6,
+              weight: 2,
+              opacity: 1.0,
+            }}
           >
             <Popup>
               <div>
-                <strong>Heatmap punkt</strong><br/>
+                <strong>Värmezon</strong><br/>
                 Art: {hunt.species}<br/>
-                Datum: {new Date(hunt.huntDate).toLocaleDateString()}
+                Datum: {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
               </div>
             </Popup>
-          </Marker>
+          </CircleMarker>
         );
       })}
     </>
