@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MapContainer, TileLayer, Polygon, Marker, Popup, Circle, useMap, CircleMarker } from "react-leaflet";
 import L from "leaflet";
+import "leaflet.heat";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -115,52 +116,70 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: any[] }) {
-  console.log('=== HEATMAP LAYER RENDERING ===');
-  console.log('Total hunts received:', hunts.length);
-  
-  return (
-    <>
-      {hunts.map((hunt, index) => {
-        if (!hunt.latitude || !hunt.longitude) {
-          console.log(`Hunt ${hunt.id} missing coordinates`);
-          return null;
-        }
-        
+  const map = useMap();
+
+  useEffect(() => {
+    console.log('=== LEAFLET.HEAT HEATMAP RENDERING ===');
+    console.log('Total hunts received:', hunts.length);
+    
+    if (!map || hunts.length === 0) {
+      console.log('Map not ready or no hunts available');
+      return;
+    }
+
+    // Prepare heat data: [latitude, longitude, intensity]
+    const heatData = hunts
+      .filter(hunt => hunt.latitude && hunt.longitude)
+      .map(hunt => {
         const lat = parseFloat(hunt.latitude);
         const lng = parseFloat(hunt.longitude);
         
         if (isNaN(lat) || isNaN(lng)) {
-          console.log(`Hunt ${hunt.id} has invalid coordinates: ${hunt.latitude}, ${hunt.longitude}`);
+          console.log(`Invalid coordinates for hunt ${hunt.id}`);
           return null;
         }
         
-        console.log(`Creating heatmap circle for hunt ${hunt.id} at ${lat}, ${lng}`);
-        
-        return (
-          <CircleMarker
-            key={`heatmap-${hunt.id}`}
-            center={[lat, lng]}
-            radius={20}
-            pathOptions={{
-              color: '#ff0000',
-              fillColor: '#ff0000',
-              fillOpacity: 0.6,
-              weight: 2,
-              opacity: 1.0,
-            }}
-          >
-            <Popup>
-              <div>
-                <strong>Värmezon</strong><br/>
-                Art: {hunt.species}<br/>
-                Datum: {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
-              </div>
-            </Popup>
-          </CircleMarker>
-        );
-      })}
-    </>
-  );
+        console.log(`Adding to heatmap: hunt ${hunt.id} at ${lat}, ${lng}`);
+        return [lat, lng, 1.0]; // [lat, lng, intensity]
+      })
+      .filter(Boolean) as [number, number, number][];
+
+    console.log('Heat data points:', heatData.length);
+    console.log('Heat data:', heatData);
+
+    if (heatData.length === 0) {
+      console.log('No valid heat data points');
+      return;
+    }
+
+    // Create heat layer with leaflet.heat
+    const heatLayer = (L as any).heatLayer(heatData, {
+      radius: 50,
+      blur: 25,
+      maxZoom: 18,
+      max: 1.0,
+      gradient: {
+        0.0: 'blue',
+        0.2: 'cyan',
+        0.4: 'lime',
+        0.6: 'yellow',
+        0.8: 'orange',
+        1.0: 'red'
+      }
+    });
+
+    // Add to map
+    heatLayer.addTo(map);
+    console.log('Heatmap layer added to map');
+
+    // Cleanup function
+    return () => {
+      console.log('Removing heatmap layer');
+      map.removeLayer(heatLayer);
+    };
+  }, [map, hunts]);
+
+  return null;
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
