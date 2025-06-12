@@ -381,33 +381,6 @@ export default function HuntForm() {
                 )}
               />
 
-              {/* Hunting Property Selection */}
-              <FormField
-                control={form.control}
-                name="propertyId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Jaktmark (Valfritt)</FormLabel>
-                    <Select onValueChange={(value) => field.onChange(value === "none" ? undefined : parseInt(value))} value={field.value?.toString() || "none"}>
-                      <FormControl>
-                        <SelectTrigger className="focus:ring-forest">
-                          <SelectValue placeholder="Välj jaktmark eller lämna tom" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="none">Ingen jaktmark</SelectItem>
-                        {properties.map((property) => (
-                          <SelectItem key={property.id} value={property.id.toString()}>
-                            {property.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
               {/* Animal Type for Klövvilt */}
               {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) && (
                 <FormField
@@ -513,6 +486,33 @@ export default function HuntForm() {
                             onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
                           />
                         </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Hunting Property Selection */}
+                  <FormField
+                    control={form.control}
+                    name="propertyId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Jaktmark (Valfritt)</FormLabel>
+                        <Select onValueChange={(value) => field.onChange(value === "none" ? undefined : parseInt(value))} value={field.value?.toString() || "none"}>
+                          <FormControl>
+                            <SelectTrigger className="focus:ring-forest">
+                              <SelectValue placeholder="Välj jaktmark eller lämna tom" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value="none">Ingen jaktmark</SelectItem>
+                            {properties.map((property) => (
+                              <SelectItem key={property.id} value={property.id.toString()}>
+                                {property.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                         <FormMessage />
                       </FormItem>
                     )}
