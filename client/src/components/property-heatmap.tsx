@@ -119,7 +119,7 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   const map = useMap();
 
   useEffect(() => {
-    console.log('=== LEAFLET.HEAT HEATMAP RENDERING ===');
+    console.log('=== CANVAS HEATMAP RENDERING ===');
     console.log('Total hunts received:', hunts.length);
     
     if (!map || hunts.length === 0) {
@@ -127,55 +127,101 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
       return;
     }
 
-    // Prepare heat data: [latitude, longitude, intensity]
-    const heatData = hunts
-      .filter(hunt => hunt.latitude && hunt.longitude)
-      .map(hunt => {
-        const lat = parseFloat(hunt.latitude);
-        const lng = parseFloat(hunt.longitude);
-        
-        if (isNaN(lat) || isNaN(lng)) {
-          console.log(`Invalid coordinates for hunt ${hunt.id}`);
-          return null;
-        }
-        
-        console.log(`Adding to heatmap: hunt ${hunt.id} at ${lat}, ${lng}`);
-        return [lat, lng, 1.0]; // [lat, lng, intensity]
-      })
-      .filter(Boolean) as [number, number, number][];
+    const container = map.getContainer();
+    const bounds = map.getBounds();
+    const size = map.getSize();
 
-    console.log('Heat data points:', heatData.length);
-    console.log('Heat data:', heatData);
+    // Create canvas overlay
+    const canvas = document.createElement('canvas');
+    canvas.width = size.x;
+    canvas.height = size.y;
+    canvas.style.position = 'absolute';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '400';
+    canvas.className = 'heatmap-canvas';
 
-    if (heatData.length === 0) {
-      console.log('No valid heat data points');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      console.log('Could not get canvas context');
       return;
     }
 
-    // Create heat layer with leaflet.heat
-    const heatLayer = (L as any).heatLayer(heatData, {
-      radius: 50,
-      blur: 25,
-      maxZoom: 18,
-      max: 1.0,
-      gradient: {
-        0.0: 'blue',
-        0.2: 'cyan',
-        0.4: 'lime',
-        0.6: 'yellow',
-        0.8: 'orange',
-        1.0: 'red'
-      }
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw heat points
+    hunts.forEach(hunt => {
+      if (!hunt.latitude || !hunt.longitude) return;
+      
+      const lat = parseFloat(hunt.latitude);
+      const lng = parseFloat(hunt.longitude);
+      
+      if (isNaN(lat) || isNaN(lng)) return;
+
+      const point = map.latLngToContainerPoint([lat, lng]);
+      
+      // Create radial gradient for heat effect
+      const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, 50);
+      gradient.addColorStop(0, 'rgba(255, 0, 0, 0.8)');
+      gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.6)');
+      gradient.addColorStop(0.6, 'rgba(255, 200, 0, 0.3)');
+      gradient.addColorStop(1, 'rgba(255, 255, 0, 0)');
+      
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, 50, 0, Math.PI * 2);
+      ctx.fill();
     });
 
-    // Add to map
-    heatLayer.addTo(map);
-    console.log('Heatmap layer added to map');
+    // Add canvas to map container
+    container.appendChild(canvas);
+    console.log('Canvas heatmap added to map');
+
+    // Update on map events
+    const updateCanvas = () => {
+      const newSize = map.getSize();
+      canvas.width = newSize.x;
+      canvas.height = newSize.y;
+      
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      hunts.forEach(hunt => {
+        if (!hunt.latitude || !hunt.longitude) return;
+        
+        const lat = parseFloat(hunt.latitude);
+        const lng = parseFloat(hunt.longitude);
+        
+        if (isNaN(lat) || isNaN(lng)) return;
+
+        const point = map.latLngToContainerPoint([lat, lng]);
+        
+        const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, 50);
+        gradient.addColorStop(0, 'rgba(255, 0, 0, 0.8)');
+        gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.6)');
+        gradient.addColorStop(0.6, 'rgba(255, 200, 0, 0.3)');
+        gradient.addColorStop(1, 'rgba(255, 255, 0, 0)');
+        
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 50, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    };
+
+    map.on('zoom', updateCanvas);
+    map.on('move', updateCanvas);
 
     // Cleanup function
     return () => {
-      console.log('Removing heatmap layer');
-      map.removeLayer(heatLayer);
+      console.log('Removing canvas heatmap');
+      map.off('zoom', updateCanvas);
+      map.off('move', updateCanvas);
+      const existingCanvas = container.querySelector('.heatmap-canvas');
+      if (existingCanvas) {
+        existingCanvas.remove();
+      }
     };
   }, [map, hunts]);
 
