@@ -577,10 +577,12 @@ export default function PropertyDetailPage() {
                   >
                     <MapResizer isFullscreen={isFullscreen} />
                     {showHeatmap ? (
-                      // Grayscale map tiles for heatmap mode
+                      // CartoDB grayscale map for heatmap mode
                       <TileLayer
-                        url="https://tiles.wmflabs.org/bw-mapnik/{z}/{x}/{y}.png"
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                        subdomains="abcd"
+                        maxZoom={20}
                       />
                     ) : (
                       // Normal colored map
