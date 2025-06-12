@@ -163,7 +163,7 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
-  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(true);
+  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(false);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [mapRef, setMapRef] = useState<any>(null);
@@ -510,19 +510,6 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
                   })}
                 />
               )}
-
-              {/* Always show test circle at property center */}
-              <Circle
-                center={[59.276028, 18.400007]}
-                radius={150}
-                pathOptions={{
-                  color: '#00ff00',
-                  fillColor: '#00ff00',
-                  fillOpacity: 0.7,
-                  weight: 4,
-                  opacity: 1.0,
-                }}
-              />
 
               {/* Hunt markers or heatmap */}
               {isHeatmapMode ? (
