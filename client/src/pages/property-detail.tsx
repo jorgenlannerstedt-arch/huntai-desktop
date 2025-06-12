@@ -89,11 +89,11 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
       minOpacity: 0.2, // very subtle minimum
       gradient: {
         0.0: 'transparent',
-        0.15: 'rgba(0, 150, 255, 0.15)', // very subtle blue
-        0.35: 'rgba(0, 255, 200, 0.25)', // subtle cyan
-        0.55: 'rgba(150, 255, 150, 0.35)', // subtle green
-        0.75: 'rgba(255, 220, 100, 0.45)', // subtle yellow
-        1.0: 'rgba(255, 150, 100, 0.55)' // subtle orange
+        0.2: 'rgba(0, 100, 255, 0.4)', // stronger blue
+        0.4: 'rgba(0, 200, 255, 0.5)', // stronger cyan
+        0.6: 'rgba(100, 255, 100, 0.6)', // stronger green
+        0.8: 'rgba(255, 200, 0, 0.7)', // stronger yellow
+        1.0: 'rgba(255, 100, 0, 0.8)' // stronger orange
       }
     }).addTo(map);
   };
@@ -576,10 +576,20 @@ export default function PropertyDetailPage() {
                     style={{ minHeight: '400px' }}
                   >
                     <MapResizer isFullscreen={isFullscreen} />
-                    <TileLayer
-                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                    />
+                    {showHeatmap ? (
+                      // Monochrome/grayscale map for heatmap mode
+                      <TileLayer
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        className="grayscale-map"
+                      />
+                    ) : (
+                      // Normal colored map
+                      <TileLayer
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                      />
+                    )}
                     
                     {/* Property boundary */}
                     {property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (

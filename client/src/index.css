@@ -23,6 +23,11 @@
   z-index: 50 !important;
 }
 
+/* Grayscale map for heatmap mode */
+.grayscale-map {
+  filter: grayscale(100%) contrast(1.2) brightness(1.1);
+}
+
 /* Property minimap should not interfere with main map */
 .property-minimap {
   z-index: 1 !important;
