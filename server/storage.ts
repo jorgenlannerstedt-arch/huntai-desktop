@@ -38,7 +38,7 @@ import {
   type InsertPropertyMember,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count, ne } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne, isNull } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -742,29 +742,47 @@ export class DatabaseStorage implements IStorage {
     const property = await this.getProperty(propertyId);
     if (!property) return [];
 
-    const coordinates = property.boundaryCoordinates as number[][];
-    
-    let query = db.select().from(hunts);
+    // First, get hunts directly assigned to this property
+    let directQuery = db.select().from(hunts);
     
     if (userId) {
-      // Get hunts from specific user within property bounds
-      query = query.where(eq(hunts.userId, userId));
+      directQuery = directQuery.where(and(
+        eq(hunts.propertyId, propertyId),
+        eq(hunts.userId, userId)
+      ));
     } else {
-      // Get hunts from all property members
-      query = query.where(sql`
-        user_id IN (
-          SELECT user_id FROM property_members WHERE property_id = ${propertyId}
-        )
-      `);
+      directQuery = directQuery.where(eq(hunts.propertyId, propertyId));
     }
 
-    const allHunts = await query.execute();
+    const directPropertyHunts = await directQuery.execute();
+
+    // Also get hunts from property members that fall within property boundaries (legacy support)
+    const coordinates = property.boundaryCoordinates as number[][];
     
-    // Filter hunts that are within property boundaries
-    return allHunts.filter(hunt => {
+    let legacyQuery = db.select().from(hunts);
+    
+    if (userId) {
+      legacyQuery = legacyQuery.where(and(
+        sql`property_id IS NULL`,
+        eq(hunts.userId, userId)
+      ));
+    } else {
+      legacyQuery = legacyQuery.where(and(
+        sql`property_id IS NULL`,
+        sql`user_id IN (SELECT user_id FROM property_members WHERE property_id = ${propertyId})`
+      ));
+    }
+
+    const legacyHunts = await legacyQuery.execute();
+    
+    // Filter legacy hunts that are within property boundaries
+    const boundaryFilteredHunts = legacyHunts.filter(hunt => {
       if (!hunt.latitude || !hunt.longitude) return false;
       return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
     });
+
+    // Combine both direct property hunts and boundary-filtered legacy hunts
+    return [...directPropertyHunts, ...boundaryFilteredHunts];
   }
 
   async isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean> {

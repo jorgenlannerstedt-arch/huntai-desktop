@@ -81,6 +81,7 @@ export default function HuntForm() {
       location: "",
       latitude: undefined,
       longitude: undefined,
+      propertyId: undefined,
       shootingDistance: undefined,
       shotsFired: 1,
       hitLocation: undefined,
@@ -371,6 +372,33 @@ export default function HuntForm() {
                         {SPECIES_CATEGORIES.FÅGEL.map((species) => (
                           <SelectItem key={species} value={species}>
                             {getSpeciesDisplayName(species)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {/* Hunting Property Selection */}
+              <FormField
+                control={form.control}
+                name="propertyId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Jaktmark (Valfritt)</FormLabel>
+                    <Select onValueChange={(value) => field.onChange(value ? parseInt(value) : undefined)} value={field.value?.toString() || ""}>
+                      <FormControl>
+                        <SelectTrigger className="focus:ring-forest">
+                          <SelectValue placeholder="Välj jaktmark eller lämna tom" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="">Ingen jaktmark</SelectItem>
+                        {properties.map((property: any) => (
+                          <SelectItem key={property.id} value={property.id.toString()}>
+                            {property.name}
                           </SelectItem>
                         ))}
                       </SelectContent>
