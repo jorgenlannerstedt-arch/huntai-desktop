@@ -14,7 +14,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import LeafletLocationPicker from "@/components/leaflet-location-picker";
-import GoogleHuntHeatmap from "@/components/google-hunt-heatmap";
+
 
 import { Camera, X } from "lucide-react";
 import { z } from "zod";
@@ -35,7 +35,7 @@ export default function HuntForm() {
   const queryClient = useQueryClient();
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const [showHeatmap, setShowHeatmap] = useState(false);
+
   const [huntImage, setHuntImage] = useState<string | null>(null);
   const [animalTypeClassification, setAnimalTypeClassification] = useState<{ animalType: string; confidence: number; explanation: string } | null>(null);
   const [isClassifying, setIsClassifying] = useState(false);
@@ -215,7 +215,7 @@ export default function HuntForm() {
       console.log('No address provided');
     }
     
-    setShowHeatmap(true);
+
   };
 
   // Function to calculate distance between two points in meters
@@ -270,7 +270,7 @@ export default function HuntForm() {
       // Reset form
       form.reset();
       setSelectedLocation(null);
-      setShowHeatmap(false);
+
       setHuntImage(null);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
@@ -592,15 +592,7 @@ export default function HuntForm() {
               />
             </div>
 
-            {/* Heatmap of previous hunts */}
-            {showHeatmap && selectedLocation && (
-              <GoogleHuntHeatmap 
-                centerLat={selectedLocation.lat}
-                centerLng={selectedLocation.lng}
-                radius={25}
-                className="mt-6"
-              />
-            )}
+
             
             {/* Shooting Distance - Full width on mobile */}
             <div className="w-full">
