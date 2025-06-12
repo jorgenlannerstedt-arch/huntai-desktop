@@ -406,8 +406,10 @@ export default function PropertyDetailPage() {
                     <Switch
                       checked={showWildlife}
                       onCheckedChange={(checked) => {
-                        console.log('Fällt vilt toggled to:', checked);
                         setShowWildlife(checked);
+                        if (checked) {
+                          setShowHeatmap(false);
+                        }
                       }}
                     />
                   </div>
@@ -419,8 +421,10 @@ export default function PropertyDetailPage() {
                     <Switch
                       checked={showHeatmap}
                       onCheckedChange={(checked) => {
-                        console.log('Heatmap toggled to:', checked);
                         setShowHeatmap(checked);
+                        if (checked) {
+                          setShowWildlife(false);
+                        }
                       }}
                     />
                   </div>
