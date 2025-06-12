@@ -119,9 +119,9 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   console.log('=== SIMPLE RED MARKERS HEATMAP ===');
   console.log('Total hunts received:', hunts.length);
   
-  // Use simple red dot icon
+  // Use simple red dot icon with high z-index
   const redDotIcon = L.divIcon({
-    html: '<div style="background-color: red; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"></div>',
+    html: '<div style="background-color: red; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 1000; position: relative;"></div>',
     iconSize: [20, 20],
     iconAnchor: [10, 10],
     className: 'red-heat-marker'
@@ -502,6 +502,7 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
                     fillColor: '#FF6B35',
                     fillOpacity: isHeatmapMode ? 0 : 0.1, // No fill in heatmap mode
                   }}
+                  pane={isHeatmapMode ? 'tilePane' : 'overlayPane'} // Lower pane in heatmap mode
                 />
               )}
 
