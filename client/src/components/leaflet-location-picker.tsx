@@ -896,7 +896,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             }
           }}
           disabled={!position}
-          className="w-full"
+          className={`w-full ${hasMovedMarker 
+            ? 'bg-black text-white hover:bg-gray-800 border-black' 
+            : 'bg-white text-black border-black border hover:bg-gray-50'
+          }`}
         >
           Bekräfta mina positioner
         </Button>
