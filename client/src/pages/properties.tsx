@@ -151,101 +151,100 @@ export default function PropertiesPage() {
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        {/* Add property button under navigation */}
+        <div className="mb-6">
+          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+            <DialogTrigger asChild>
+              <Button className="bg-orange-600 hover:bg-orange-700">
+                <Plus className="h-4 w-4 mr-2" />
+                Lägg till jaktmark
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
+              <DialogHeader>
+                <DialogTitle>Skapa ny jaktmark</DialogTitle>
+                <DialogDescription>
+                  Rita upp gränserna för din jaktmark och hantera jaktaktiviteter
+                </DialogDescription>
+              </DialogHeader>
+              
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Marknamn</FormLabel>
+                          <FormControl>
+                            <Input placeholder="t.ex. Skogsbacken Jaktmark" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={form.control}
+                      name="description"
+                      render={({ field }) => (
+                        <FormItem className="md:col-span-2">
+                          <FormLabel>Beskrivning (valfritt)</FormLabel>
+                          <FormControl>
+                            <Textarea 
+                              placeholder="Beskriv din jaktmark..."
+                              className="resize-none"
+                              rows={3}
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <div className="space-y-4">
+                    <Label className="text-base font-medium">Rita markgränser</Label>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
+                    </p>
+                    <PropertyBoundaryDrawer 
+                      onBoundaryComplete={handleBoundaryComplete}
+                      className="h-96 w-full rounded-lg border"
+                    />
+                  </div>
+
+                  <div className="flex justify-end gap-3">
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      onClick={() => setIsCreateDialogOpen(false)}
+                    >
+                      Avbryt
+                    </Button>
+                    <Button 
+                      type="submit" 
+                      disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
+                      className="bg-orange-600 hover:bg-orange-700"
+                    >
+                      {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
+                    </Button>
+                  </div>
+                </form>
+              </Form>
+            </DialogContent>
+          </Dialog>
+        </div>
+        
         <div className="mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Jaktmark</h1>
           <p className="text-gray-600 mb-6">
             Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
           </p>
         </div>
-        
-        <div className="flex justify-between items-center mb-8">
-          <div></div>
-        {properties.length > 0 && (
-          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="bg-orange-600 hover:bg-orange-700">
-                <Plus className="h-4 w-4 mr-2" />
-                Skapa en jaktmark till
-              </Button>
-            </DialogTrigger>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
-            <DialogHeader>
-              <DialogTitle>Skapa ny jaktmark</DialogTitle>
-              <DialogDescription>
-                Rita upp gränserna för din jaktmark och hantera jaktaktiviteter
-              </DialogDescription>
-            </DialogHeader>
-            
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Marknamn</FormLabel>
-                        <FormControl>
-                          <Input placeholder="t.ex. Skogsbacken Jaktmark" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="description"
-                    render={({ field }) => (
-                      <FormItem className="md:col-span-2">
-                        <FormLabel>Beskrivning (valfritt)</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Beskriv din jaktmark..."
-                            className="resize-none"
-                            rows={3}
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                <div className="space-y-4">
-                  <Label className="text-base font-medium">Rita markgränser</Label>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
-                  </p>
-                  <PropertyBoundaryDrawer 
-                    onBoundaryComplete={handleBoundaryComplete}
-                    className="h-96 w-full rounded-lg border"
-                  />
-                </div>
-
-                <div className="flex justify-end gap-3">
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    onClick={() => setIsCreateDialogOpen(false)}
-                  >
-                    Avbryt
-                  </Button>
-                  <Button 
-                    type="submit" 
-                    disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                    className="bg-orange-600 hover:bg-orange-700"
-                  >
-                    {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
-                  </Button>
-                </div>
-              </form>
-            </Form>
-          </DialogContent>
-          </Dialog>
-        )}
-      </div>
 
       {properties.length === 0 ? (
         <Card className="text-center py-12">
@@ -360,40 +359,43 @@ export default function PropertiesPage() {
                 </div>
               </CardHeader>
               <CardContent>
-                {/* Miniatyr av kartan med gränser */}
-                {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
-                  <div className="mb-4">
+                <div className="space-y-3">
+                  <div className="h-32 bg-gray-100 rounded-lg mb-4 overflow-hidden">
                     <PropertyMinimap
-                      boundaryCoordinates={property.boundaryCoordinates}
-                      centerLatitude={property.centerLatitude}
-                      centerLongitude={property.centerLongitude}
-                      className="w-full h-32"
+                      center={{
+                        lat: property.centerLatitude,
+                        lng: property.centerLongitude
+                      }}
+                      boundaryCoordinates={property.boundaryCoordinates || []}
+                      className="w-full h-full"
                     />
                   </div>
-                )}
-                
-                <div className="space-y-3">
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Users className="h-4 w-4 mr-2" />
-                    {property.memberCount} medlem{property.memberCount !== 1 ? "mar" : ""}
+                  
+                  <div className="flex items-center justify-between text-sm text-gray-600">
+                    <div className="flex items-center gap-1">
+                      <Users className="h-4 w-4" />
+                      <span>{property.memberCount} medlemmar</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Calendar className="h-4 w-4" />
+                      <span>{new Date(property.createdAt).toLocaleDateString('sv-SE')}</span>
+                    </div>
                   </div>
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Skapad {new Date(property.createdAt).toLocaleDateString('sv-SE')}
+                  
+                  <div className="flex gap-2 pt-2">
+                    <Link href={`/property/${property.id}`} className="flex-1">
+                      <Button size="sm" className="w-full" variant="outline">
+                        <Eye className="h-4 w-4 mr-1" />
+                        Visa
+                      </Button>
+                    </Link>
+                    <Link href={`/property/${property.id}/edit`} className="flex-1">
+                      <Button size="sm" className="w-full" variant="outline">
+                        <Settings className="h-4 w-4 mr-1" />
+                        Redigera
+                      </Button>
+                    </Link>
                   </div>
-                  <div className="flex items-center text-sm text-gray-600 dark:text-gray-400">
-                    <Clock className="h-4 w-4 mr-2" />
-                    Senast ändrad {new Date(property.updatedAt).toLocaleDateString('sv-SE')}
-                  </div>
-                </div>
-                
-                <div className="mt-4">
-                  <Link href={`/property/${property.id}`}>
-                    <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700">
-                      <MapPin className="h-4 w-4 mr-2" />
-                      Öppna kartan
-                    </Button>
-                  </Link>
                 </div>
               </CardContent>
             </Card>
