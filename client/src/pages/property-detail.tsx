@@ -577,11 +577,10 @@ export default function PropertyDetailPage() {
                   >
                     <MapResizer isFullscreen={isFullscreen} />
                     {showHeatmap ? (
-                      // Monochrome/grayscale map for heatmap mode
+                      // Grayscale map tiles for heatmap mode
                       <TileLayer
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        url="https://tiles.wmflabs.org/bw-mapnik/{z}/{x}/{y}.png"
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        className="grayscale-map"
                       />
                     ) : (
                       // Normal colored map
