@@ -50,7 +50,7 @@ export default function Landing() {
             
             <Button 
               variant="outline"
-              className="w-full border-forest text-forest hover:bg-forest hover:text-white"
+              className="w-full border-forest text-forest hover:bg-burnt-orange hover:text-white hover:border-burnt-orange"
               onClick={() => window.location.href = '/api/login'}
             >
               Skapa konto
