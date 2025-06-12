@@ -495,7 +495,7 @@ export default function PropertyDetailPage() {
                           weight: 3,
                           opacity: 0.8,
                           fillColor: '#ff7800',
-                          fillOpacity: 0.2
+                          fillOpacity: showHeatmap ? 0 : 0.2 // No fill in heatmap mode
                         }}
                       >
                         <Popup>
@@ -509,8 +509,37 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     )}
 
-                    {/* Hunt markers - only show harvested animals */}
-                    {showHunts && hunts && hunts.length > 0 && hunts
+                    {/* Heatmap markers - red dots for all harvested animals */}
+                    {showHeatmap && hunts && hunts.length > 0 && hunts
+                      .filter((hunt: Hunt) => {
+                        // Show only harvested animals
+                        const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
+                        // Filter by species if selected (and not "all")
+                        const speciesMatch = !selectedSpecies || selectedSpecies === 'all' || hunt.species === selectedSpecies;
+                        return isHarvested && speciesMatch;
+                      })
+                      .map((hunt: Hunt) => (
+                        <Marker
+                          key={`heatmap-${hunt.id}`}
+                          position={[hunt.latitude, hunt.longitude]}
+                          icon={L.divIcon({
+                            className: 'heatmap-marker',
+                            html: `<div style="background-color: red; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 1000; position: relative;"></div>`,
+                            iconSize: [20, 20],
+                            iconAnchor: [10, 10]
+                          })}
+                        >
+                          <Tooltip permanent={false} direction="top" offset={[0, -15]} opacity={0.9}>
+                            <div className="text-xs">
+                              <strong>{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
+                              {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}
+                            </div>
+                          </Tooltip>
+                        </Marker>
+                      ))}
+
+                    {/* Hunt markers - only show harvested animals when not in heatmap mode */}
+                    {showHunts && !showHeatmap && hunts && hunts.length > 0 && hunts
                       .filter((hunt: Hunt) => {
                         // Show only harvested animals (hitLocation exists and > 0, or if hitLocation doesn't exist assume it's harvested)
                         const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
