@@ -33,7 +33,7 @@ export default function Landing() {
           
           <div className="space-y-4">
             <Button 
-              className="w-full bg-forest hover:bg-amber text-white hover:text-black"
+              className="w-full bg-forest hover:bg-burnt-orange text-white"
               onClick={() => window.location.href = '/api/login'}
             >
               Logga in
