@@ -624,7 +624,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         // Set initial position
         if (!position) {
           setPosition(defaultPos);
-          handlePositionChange(defaultPos.lat, defaultPos.lng);
+          handlePositionChange(defaultPos.lat, defaultPos.lng, false);
         }
 
         console.log('Leaflet map initialized successfully');
@@ -884,6 +884,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 position.lat,      // Shot location (where hunter shot from)
                 position.lng
               );
+              setHasMovedMarker(false); // Reset after confirming
             } catch (error) {
               console.error('Error getting shot position address:', error);
               // Use coordinates as fallback
@@ -895,6 +896,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 position.lat,      // Shot location (where hunter shot from)
                 position.lng
               );
+              setHasMovedMarker(false); // Reset after confirming
             }
           }}
           disabled={!position}
