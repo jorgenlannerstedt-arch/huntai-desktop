@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
+import { SPECIES_OPTIONS } from "@shared/schema";
 
 interface PropertyDetailData {
   id: number;
@@ -151,8 +152,7 @@ export default function PropertyDetailPage() {
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
   const [showHeatmap, setShowHeatmap] = useState(false);
-  const [showHunts, setShowHunts] = useState(false);
-  const [selectedSpecies, setSelectedSpecies] = useState<string>("");
+  const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
@@ -423,32 +423,25 @@ export default function PropertyDetailPage() {
                       onCheckedChange={setShowHeatmap}
                     />
                   </div>
-                  {showHeatmap && (
-                    <div className="ml-6">
-                      <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
-                        <SelectTrigger className="w-full">
-                          <SelectValue placeholder="Välj art" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">Alla arter</SelectItem>
-                          <SelectItem value="rådjur">Rådjur</SelectItem>
-                          <SelectItem value="älg">Älg</SelectItem>
-                          <SelectItem value="vildsvin">Vildsvin</SelectItem>
-                          <SelectItem value="björn">Björn</SelectItem>
-                          <SelectItem value="varg">Varg</SelectItem>
-                          <SelectItem value="lodjur">Lodjur</SelectItem>
-                          <SelectItem value="räv">Räv</SelectItem>
-                          <SelectItem value="hare">Hare</SelectItem>
-                          <SelectItem value="fasan">Fasan</SelectItem>
-                          <SelectItem value="rapphöna">Rapphöna</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  )}
                 </div>
               </div>
 
-
+              <div className="border-t pt-4">
+                <h4 className="font-medium text-sm mb-3">Artfilter</h4>
+                <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Välj art" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alla arter</SelectItem>
+                    {SPECIES_OPTIONS.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {species.charAt(0).toUpperCase() + species.slice(1)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-3">Jägare</h4>
@@ -526,30 +519,9 @@ export default function PropertyDetailPage() {
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property ? (
               <div className="w-full h-full flex flex-col">
-                {/* Map Controls */}
+                {/* Fullscreen button only */}
                 <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
-                  <div className="flex justify-between items-center">
-                    <div className="flex gap-2 flex-wrap">
-                      <Button
-                        onClick={() => setShowHunts(!showHunts)}
-                        variant={showHunts ? "default" : "outline"}
-                        size="sm"
-                        className="text-sm"
-                      >
-                        <Target className="h-4 w-4 mr-2" />
-                        {showHunts ? 'Dölj jakter' : 'Visa jakter'}
-                      </Button>
-                      <Button
-                        onClick={() => setSelectedSpecies('')}
-                        variant="outline"
-                        size="sm"
-                        className="text-sm"
-                        disabled={!selectedSpecies}
-                      >
-                        <X className="h-4 w-4 mr-2" />
-                        Rensa filter
-                      </Button>
-                    </div>
+                  <div className="flex justify-end">
                     <Button
                       variant="outline"
                       size="sm"
@@ -558,14 +530,6 @@ export default function PropertyDetailPage() {
                       {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                     </Button>
                   </div>
-                  {showHunts && (
-                    <div className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 bg-green-600 rounded-full"></div>
-                        <span>Fällt vilt</span>
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 <div className="flex-1">
@@ -621,7 +585,7 @@ export default function PropertyDetailPage() {
                     )}
 
                     {/* Hunt markers - only show harvested animals when not in heatmap mode */}
-                    {showHunts && !showHeatmap && hunts && hunts.length > 0 && hunts
+                    {showWildlife && !showHeatmap && hunts && hunts.length > 0 && hunts
                       .filter((hunt: Hunt) => {
                         // Show only harvested animals (hitLocation exists and > 0, or if hitLocation doesn't exist assume it's harvested)
                         const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
