@@ -118,18 +118,26 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   console.log('=== HEATMAP LAYER RENDERING ===');
   console.log('Total hunts received:', hunts.length);
   
+  // Create red heat circle icon
+  const heatIcon = L.divIcon({
+    className: 'heat-marker',
+    html: `<div style="
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle, rgba(255,0,0,0.8) 0%, rgba(255,0,0,0.4) 70%, transparent 100%);
+      border-radius: 50%;
+      border: 2px solid rgba(255,0,0,0.9);
+    "></div>`,
+    iconSize: [40, 40],
+    iconAnchor: [20, 20],
+  });
+  
   return (
     <>
-      {/* Test marker at fixed coordinates */}
-      <CircleMarker
-        center={[59.276028, 18.400007]}
-        radius={30}
-        pathOptions={{
-          color: '#ff0000',
-          fillColor: '#ff0000',
-          fillOpacity: 0.8,
-          weight: 3,
-        }}
+      {/* Test marker at property center */}
+      <Marker
+        position={[59.276028, 18.400007]}
+        icon={heatIcon}
       />
       
       {hunts.map((hunt, index) => {
@@ -146,20 +154,13 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
           return null;
         }
         
-        console.log(`Creating heatmap circle for hunt ${hunt.id} at ${lat}, ${lng}`);
+        console.log(`Creating heatmap marker for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
-          <CircleMarker
+          <Marker
             key={`heatmap-${hunt.id}`}
-            center={[lat, lng]}
-            radius={25}
-            pathOptions={{
-              color: '#ff0000',
-              fillColor: '#ff0000',
-              fillOpacity: 0.6,
-              weight: 2,
-              opacity: 1.0,
-            }}
+            position={[lat, lng]}
+            icon={heatIcon}
           />
         );
       })}
@@ -385,7 +386,9 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
             onCheckedChange={(checked) => {
               setIsHeatmapMode(checked);
               // Always set to "all" when enabling heatmap
-              setSelectedSpecies("all");
+              if (checked) {
+                setSelectedSpecies("all");
+              }
             }}
           />
           <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
