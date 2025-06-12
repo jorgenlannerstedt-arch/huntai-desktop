@@ -117,42 +117,41 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 function HeatmapLayer({ hunts }: { hunts: any[] }) {
   console.log('=== HEATMAP LAYER RENDERING ===');
   console.log('Total hunts received:', hunts.length);
-  console.log('Hunt data:', hunts);
+  
+  if (hunts.length === 0) {
+    console.log('No hunts to render in heatmap');
+    return null;
+  }
 
   return (
     <>
-      {/* Test circle to verify rendering */}
-      <Circle
-        center={[59.3293, 18.0686]} // Stockholm coordinates
-        radius={500}
-        pathOptions={{
-          color: 'red',
-          fillColor: 'red',
-          fillOpacity: 0.6,
-          weight: 3,
-        }}
-      />
-      
-      {/* Hunt heat circles */}
       {hunts.map((hunt, index) => {
         if (!hunt.latitude || !hunt.longitude) {
           console.log(`Hunt ${hunt.id} missing coordinates`);
           return null;
         }
         
-        console.log(`Rendering heat circle for hunt ${hunt.id} at ${hunt.latitude}, ${hunt.longitude}`);
+        const lat = parseFloat(hunt.latitude);
+        const lng = parseFloat(hunt.longitude);
+        
+        if (isNaN(lat) || isNaN(lng)) {
+          console.log(`Hunt ${hunt.id} has invalid coordinates: ${hunt.latitude}, ${hunt.longitude}`);
+          return null;
+        }
+        
+        console.log(`Rendering heat circle for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
           <Circle
-            key={`heat-${hunt.id}-${index}`}
-            center={[hunt.latitude, hunt.longitude]}
-            radius={200}
+            key={`heat-${hunt.id}`}
+            center={[lat, lng]}
+            radius={100}
             pathOptions={{
-              color: '#FF0000',
-              fillColor: '#FF0000',
-              fillOpacity: 0.4,
-              weight: 2,
-              opacity: 0.8,
+              color: '#ff0000',
+              fillColor: '#ff0000',
+              fillOpacity: 0.6,
+              weight: 3,
+              opacity: 1.0,
             }}
           />
         );
@@ -511,6 +510,19 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
                   })}
                 />
               )}
+
+              {/* Always show test circle at property center */}
+              <Circle
+                center={[59.276028, 18.400007]}
+                radius={150}
+                pathOptions={{
+                  color: '#00ff00',
+                  fillColor: '#00ff00',
+                  fillOpacity: 0.7,
+                  weight: 4,
+                  opacity: 1.0,
+                }}
+              />
 
               {/* Hunt markers or heatmap */}
               {isHeatmapMode ? (
