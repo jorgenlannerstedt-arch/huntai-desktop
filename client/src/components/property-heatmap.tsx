@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { MapContainer, TileLayer, Polygon, Marker, Popup, Circle, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Marker, Popup, Circle, useMap, CircleMarker } from "react-leaflet";
 import L from "leaflet";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -120,14 +120,14 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   
   return (
     <>
-      {/* Test circle at fixed coordinates - should always be visible */}
-      <Circle
+      {/* Test marker at fixed coordinates */}
+      <CircleMarker
         center={[59.276028, 18.400007]}
-        radius={200}
+        radius={30}
         pathOptions={{
           color: '#ff0000',
           fillColor: '#ff0000',
-          fillOpacity: 0.5,
+          fillOpacity: 0.8,
           weight: 3,
         }}
       />
@@ -149,16 +149,16 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
         console.log(`Creating heatmap circle for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
-          <Circle
+          <CircleMarker
             key={`heatmap-${hunt.id}`}
             center={[lat, lng]}
-            radius={150}
+            radius={25}
             pathOptions={{
               color: '#ff0000',
               fillColor: '#ff0000',
-              fillOpacity: 0.4,
+              fillOpacity: 0.6,
               weight: 2,
-              opacity: 0.8,
+              opacity: 1.0,
             }}
           />
         );
