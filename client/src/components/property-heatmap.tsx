@@ -120,64 +120,26 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   useEffect(() => {
     console.log('=== HEATMAP LAYER ACTIVATED ===');
     console.log('Total hunts received:', hunts.length);
+    console.log('Map instance:', map);
+    console.log('Map container:', map?.getContainer());
     
-    // Log each hunt's coordinates
-    hunts.forEach((hunt, i) => {
-      console.log(`Hunt ${i+1}:`, {
-        id: hunt.id,
-        species: hunt.species, 
-        lat: hunt.latitude,
-        lng: hunt.longitude,
-        userId: hunt.userId
-      });
-    });
-    
-    // Remove existing heatmap elements
-    const existingHeatmap = document.querySelectorAll('.custom-heatmap-point');
-    existingHeatmap.forEach(el => el.remove());
-
-    const container = map.getContainer();
-    
-    if (hunts.length === 0) {
-      console.log('No hunts for heatmap - returning early');
+    if (!map) {
+      console.log('Map not ready yet');
       return;
     }
 
-    // Create simple red circles for each hunt position
-    hunts.forEach((hunt, index) => {
-      if (!hunt.latitude || !hunt.longitude) {
-        console.log(`Hunt ${hunt.id} missing coordinates`);
-        return;
-      }
-      
-      console.log(`Creating heatmap point for hunt ${hunt.id} at ${hunt.latitude}, ${hunt.longitude}`);
-      
-      const pixelPoint = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
-      
-      const heatElement = document.createElement('div');
-      heatElement.className = 'custom-heatmap-point';
-      heatElement.style.cssText = `
-        position: absolute;
-        width: 80px;
-        height: 80px;
-        background: red;
-        border-radius: 50%;
-        opacity: 0.6;
-        pointer-events: none;
-        z-index: 1000;
-        left: ${pixelPoint.x - 40}px;
-        top: ${pixelPoint.y - 40}px;
-        box-shadow: 0 0 20px red;
-        border: 2px solid white;
-      `;
-      
-      container.appendChild(heatElement);
-      console.log(`Added heatmap element for hunt ${hunt.id}`);
-    });
+    const container = map.getContainer();
+    if (!container) {
+      console.log('Map container not available');
+      return;
+    }
 
-    console.log(`Created ${hunts.length} heatmap circles`);
+    // Remove existing heatmap elements
+    const existingHeatmap = document.querySelectorAll('.custom-heatmap-point');
+    console.log('Removing existing heatmap elements:', existingHeatmap.length);
+    existingHeatmap.forEach(el => el.remove());
 
-    // Always create a test circle in Stockholm to verify DOM manipulation works
+    // Always create a test circle to verify functionality
     const testElement = document.createElement('div');
     testElement.className = 'custom-heatmap-point test-point';
     testElement.style.cssText = `
@@ -191,24 +153,80 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
       z-index: 1000;
       border: 3px solid white;
       box-shadow: 0 0 20px red;
+      top: 50px;
+      left: 50px;
     `;
     
-    const testPixelPoint = map.latLngToContainerPoint([59.3293, 18.0686]); // Stockholm
-    testElement.style.left = `${testPixelPoint.x - 50}px`;
-    testElement.style.top = `${testPixelPoint.y - 50}px`;
     container.appendChild(testElement);
-    console.log('Added test circle at Stockholm coordinates');
+    console.log('Added test circle at fixed position');
+    
+    if (hunts.length === 0) {
+      console.log('No hunts for heatmap - but test circle should be visible');
+      return;
+    }
+
+    // Log each hunt's coordinates
+    hunts.forEach((hunt, i) => {
+      console.log(`Hunt ${i+1}:`, {
+        id: hunt.id,
+        species: hunt.species, 
+        lat: hunt.latitude,
+        lng: hunt.longitude,
+        userId: hunt.userId,
+        hasValidCoords: !!(hunt.latitude && hunt.longitude)
+      });
+    });
+
+    // Create heat circles for each hunt
+    hunts.forEach((hunt, index) => {
+      if (!hunt.latitude || !hunt.longitude) {
+        console.log(`Hunt ${hunt.id} missing coordinates`);
+        return;
+      }
+      
+      try {
+        const pixelPoint = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
+        console.log(`Hunt ${hunt.id} pixel position:`, pixelPoint);
+        
+        const heatElement = document.createElement('div');
+        heatElement.className = 'custom-heatmap-point hunt-point';
+        heatElement.style.cssText = `
+          position: absolute;
+          width: 80px;
+          height: 80px;
+          background: rgba(255, 0, 0, 0.6);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 1000;
+          left: ${pixelPoint.x - 40}px;
+          top: ${pixelPoint.y - 40}px;
+          box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+          border: 2px solid white;
+        `;
+        
+        container.appendChild(heatElement);
+        console.log(`Successfully added heatmap element for hunt ${hunt.id}`);
+      } catch (error) {
+        console.error(`Error creating heatmap point for hunt ${hunt.id}:`, error);
+      }
+    });
+
+    console.log(`Total elements in container after adding:`, container.children.length);
+    console.log(`Custom heatmap points:`, document.querySelectorAll('.custom-heatmap-point').length);
 
     // Update positions on map move/zoom
     const updateHeatmap = () => {
-      const heatElements = document.querySelectorAll('.custom-heatmap-point');
+      console.log('Updating heatmap positions...');
+      const heatElements = document.querySelectorAll('.custom-heatmap-point.hunt-point');
       hunts.forEach((hunt, index) => {
-        if (hunt.latitude && hunt.longitude) {
+        if (hunt.latitude && hunt.longitude && heatElements[index]) {
           const element = heatElements[index] as HTMLElement;
-          if (element) {
+          try {
             const pixelPoint = map.latLngToContainerPoint([hunt.latitude, hunt.longitude]);
             element.style.left = `${pixelPoint.x - 40}px`;
             element.style.top = `${pixelPoint.y - 40}px`;
+          } catch (error) {
+            console.error('Error updating heatmap position:', error);
           }
         }
       });
@@ -218,6 +236,7 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
     map.on('zoom', updateHeatmap);
 
     return () => {
+      console.log('Cleaning up heatmap layer');
       map.off('move', updateHeatmap);
       map.off('zoom', updateHeatmap);
       const elements = document.querySelectorAll('.custom-heatmap-point');
