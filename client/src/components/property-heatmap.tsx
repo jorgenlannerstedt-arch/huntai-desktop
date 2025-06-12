@@ -231,7 +231,7 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
-  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(false);
+  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(true);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [mapRef, setMapRef] = useState<any>(null);
