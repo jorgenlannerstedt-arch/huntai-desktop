@@ -36,7 +36,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
 
   return (
     <div 
-      className={`cursor-pointer hover:scale-[1.02] flex flex-col ${className}`} 
+      className={`cursor-pointer hover:scale-[1.06] flex flex-col ${className}`} 
       style={{ 
         transition: 'transform 0.5s ease-in',
         willChange: 'transform'
