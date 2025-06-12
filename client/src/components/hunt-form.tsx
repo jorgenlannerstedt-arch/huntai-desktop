@@ -497,7 +497,7 @@ export default function HuntForm() {
                     name="propertyId"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Jaktmark (Valfritt)</FormLabel>
+                        <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark (Valfritt)</FormLabel>
                         <Select onValueChange={(value) => field.onChange(value === "none" ? undefined : parseInt(value))} value={field.value?.toString() || "none"}>
                           <FormControl>
                             <SelectTrigger className="focus:ring-forest">
