@@ -76,7 +76,7 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
     const heatPoints: [number, number, number][] = filteredHunts.map((hunt: Hunt) => [
       hunt.latitude,
       hunt.longitude,
-      1 // intensity value - could be adjusted based on weight or other factors
+      2 // higher intensity value for better visibility
     ]);
 
     // Remove existing heat layer
@@ -87,17 +87,18 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
     // Create new heat layer with proper gradient and settings
     if (heatPoints.length > 0) {
       heatLayerRef.current = (L as any).heatLayer(heatPoints, {
-        radius: 50, // radius of each point
-        blur: 35, // blur radius
+        radius: 80, // larger radius for more visibility
+        blur: 25, // less blur for sharper edges
         maxZoom: 18,
-        max: 3, // maximum point intensity
+        max: 1, // lower max for more intense colors on single points
+        minOpacity: 0.6, // minimum opacity to ensure visibility
         gradient: {
           0.0: 'transparent',
-          0.2: 'blue',
-          0.4: 'cyan', 
-          0.6: 'lime',
-          0.8: 'yellow',
-          1.0: 'red'
+          0.1: 'rgba(0, 0, 255, 0.6)', // semi-transparent blue
+          0.3: 'rgba(0, 255, 255, 0.7)', // cyan
+          0.5: 'rgba(0, 255, 0, 0.8)', // green
+          0.7: 'rgba(255, 255, 0, 0.9)', // yellow
+          1.0: 'rgba(255, 0, 0, 1.0)' // solid red
         }
       }).addTo(map);
     }
