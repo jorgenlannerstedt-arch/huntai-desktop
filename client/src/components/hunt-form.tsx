@@ -43,7 +43,7 @@ export default function HuntForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch user's hunting properties
-  const { data: properties = [] } = useQuery({
+  const { data: properties = [] } = useQuery<Array<{ id: number; name: string }>>({
     queryKey: ["/api/properties"],
   });
 
@@ -396,7 +396,7 @@ export default function HuntForm() {
                       </FormControl>
                       <SelectContent>
                         <SelectItem value="">Ingen jaktmark</SelectItem>
-                        {properties.map((property: any) => (
+                        {properties.map((property) => (
                           <SelectItem key={property.id} value={property.id.toString()}>
                             {property.name}
                           </SelectItem>
