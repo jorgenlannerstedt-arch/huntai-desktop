@@ -116,116 +116,53 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: any[] }) {
-  const map = useMap();
-
-  useEffect(() => {
-    console.log('=== CANVAS HEATMAP RENDERING ===');
-    console.log('Total hunts received:', hunts.length);
-    
-    if (!map || hunts.length === 0) {
-      console.log('Map not ready or no hunts available');
-      return;
-    }
-
-    const container = map.getContainer();
-    const bounds = map.getBounds();
-    const size = map.getSize();
-
-    // Create canvas overlay
-    const canvas = document.createElement('canvas');
-    canvas.width = size.x;
-    canvas.height = size.y;
-    canvas.style.position = 'absolute';
-    canvas.style.top = '0';
-    canvas.style.left = '0';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.zIndex = '400';
-    canvas.className = 'heatmap-canvas';
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      console.log('Could not get canvas context');
-      return;
-    }
-
-    // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Draw heat points
-    hunts.forEach(hunt => {
-      if (!hunt.latitude || !hunt.longitude) return;
-      
-      const lat = parseFloat(hunt.latitude);
-      const lng = parseFloat(hunt.longitude);
-      
-      if (isNaN(lat) || isNaN(lng)) return;
-
-      const point = map.latLngToContainerPoint([lat, lng]);
-      
-      // Create radial gradient for heat effect
-      const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, 50);
-      gradient.addColorStop(0, 'rgba(255, 0, 0, 0.8)');
-      gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.6)');
-      gradient.addColorStop(0.6, 'rgba(255, 200, 0, 0.3)');
-      gradient.addColorStop(1, 'rgba(255, 255, 0, 0)');
-      
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      ctx.arc(point.x, point.y, 50, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    // Add canvas to map container
-    container.appendChild(canvas);
-    console.log('Canvas heatmap added to map');
-
-    // Update on map events
-    const updateCanvas = () => {
-      const newSize = map.getSize();
-      canvas.width = newSize.x;
-      canvas.height = newSize.y;
-      
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      hunts.forEach(hunt => {
-        if (!hunt.latitude || !hunt.longitude) return;
+  console.log('=== SIMPLE RED MARKERS HEATMAP ===');
+  console.log('Total hunts received:', hunts.length);
+  
+  // Use simple red dot icon
+  const redDotIcon = L.divIcon({
+    html: '<div style="background-color: red; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"></div>',
+    iconSize: [20, 20],
+    iconAnchor: [10, 10],
+    className: 'red-heat-marker'
+  });
+  
+  return (
+    <>
+      {hunts.map((hunt, index) => {
+        if (!hunt.latitude || !hunt.longitude) {
+          console.log(`Hunt ${hunt.id} missing coordinates`);
+          return null;
+        }
         
         const lat = parseFloat(hunt.latitude);
         const lng = parseFloat(hunt.longitude);
         
-        if (isNaN(lat) || isNaN(lng)) return;
-
-        const point = map.latLngToContainerPoint([lat, lng]);
+        if (isNaN(lat) || isNaN(lng)) {
+          console.log(`Hunt ${hunt.id} has invalid coordinates`);
+          return null;
+        }
         
-        const gradient = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, 50);
-        gradient.addColorStop(0, 'rgba(255, 0, 0, 0.8)');
-        gradient.addColorStop(0.3, 'rgba(255, 100, 0, 0.6)');
-        gradient.addColorStop(0.6, 'rgba(255, 200, 0, 0.3)');
-        gradient.addColorStop(1, 'rgba(255, 255, 0, 0)');
+        console.log(`Creating simple red marker for hunt ${hunt.id} at ${lat}, ${lng}`);
         
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(point.x, point.y, 50, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    };
-
-    map.on('zoom', updateCanvas);
-    map.on('move', updateCanvas);
-
-    // Cleanup function
-    return () => {
-      console.log('Removing canvas heatmap');
-      map.off('zoom', updateCanvas);
-      map.off('move', updateCanvas);
-      const existingCanvas = container.querySelector('.heatmap-canvas');
-      if (existingCanvas) {
-        existingCanvas.remove();
-      }
-    };
-  }, [map, hunts]);
-
-  return null;
+        return (
+          <Marker
+            key={`simple-heat-${hunt.id}`}
+            position={[lat, lng]}
+            icon={redDotIcon}
+          >
+            <Popup>
+              <div>
+                <strong>Jaktpunkt</strong><br/>
+                Art: {hunt.species}<br/>
+                Datum: {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
+              </div>
+            </Popup>
+          </Marker>
+        );
+      })}
+    </>
+  );
 }
 
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
