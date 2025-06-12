@@ -33,7 +33,7 @@ export default function Landing() {
           
           <div className="space-y-4">
             <Button 
-              className="w-full bg-forest text-white hover:scale-103 transition-transform duration-200"
+              className="w-full bg-forest text-white hover:scale-[1.04] transition-transform duration-200"
               onClick={() => window.location.href = '/api/login'}
             >
               Logga in
@@ -50,7 +50,7 @@ export default function Landing() {
             
             <Button 
               variant="outline"
-              className="w-full border-forest text-forest hover:scale-103 transition-transform duration-200"
+              className="w-full border-forest text-forest hover:scale-[1.04] transition-transform duration-200"
               onClick={() => window.location.href = '/api/login'}
             >
               Skapa konto
