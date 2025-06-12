@@ -898,7 +898,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           disabled={!position}
           className="w-full"
         >
-          Bekräfta Positioner
+          Bekräfta mina positioner
         </Button>
       </CardContent>
     </Card>
