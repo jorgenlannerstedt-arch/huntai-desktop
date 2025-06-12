@@ -118,18 +118,14 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   console.log('=== HEATMAP LAYER RENDERING ===');
   console.log('Total hunts received:', hunts.length);
   
-  // Create red heat circle icon
-  const heatIcon = L.divIcon({
-    className: 'heat-marker',
-    html: `<div style="
-      width: 40px;
-      height: 40px;
-      background: radial-gradient(circle, rgba(255,0,0,0.8) 0%, rgba(255,0,0,0.4) 70%, transparent 100%);
-      border-radius: 50%;
-      border: 2px solid rgba(255,0,0,0.9);
-    "></div>`,
-    iconSize: [40, 40],
-    iconAnchor: [20, 20],
+  // Simple red icon using Leaflet's default marker with red color
+  const redIcon = new L.Icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
   });
   
   return (
@@ -148,14 +144,22 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
           return null;
         }
         
-        console.log(`Creating heatmap marker for hunt ${hunt.id} at ${lat}, ${lng}`);
+        console.log(`Creating RED heatmap marker for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
           <Marker
             key={`heatmap-${hunt.id}`}
             position={[lat, lng]}
-            icon={heatIcon}
-          />
+            icon={redIcon}
+          >
+            <Popup>
+              <div>
+                <strong>Heatmap punkt</strong><br/>
+                Art: {hunt.species}<br/>
+                Datum: {new Date(hunt.huntDate).toLocaleDateString()}
+              </div>
+            </Popup>
+          </Marker>
         );
       })}
     </>
