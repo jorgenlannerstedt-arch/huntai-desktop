@@ -905,7 +905,7 @@ export default function HuntForm() {
             <div className="flex justify-end">
               <Button 
                 type="submit" 
-                className="bg-forest hover:bg-hunter text-white font-medium px-8 py-3"
+                className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3"
                 disabled={createHuntMutation.isPending}
               >
                 {createHuntMutation.isPending ? (
@@ -921,7 +921,7 @@ export default function HuntForm() {
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                     </svg>
-                    Lägg till jaktanteckning
+                    Lägg till Jaktminne
                   </>
                 )}
               </Button>
