@@ -88,9 +88,9 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
               </h3>
               <div className="text-sm text-gray-600 space-y-1">
                 <div>
-                  <strong>Jägare:</strong> {hunt.user.firstName && hunt.user.lastName 
-                    ? `${hunt.user.firstName} ${hunt.user.lastName}`
-                    : hunt.user.username || 'Okänd jägare'}
+                  <strong>Jägare:</strong> {hunt.user?.firstName && hunt.user?.lastName 
+                    ? `${hunt.user?.firstName} ${hunt.user?.lastName}`
+                    : hunt.user?.username || 'Okänd jägare'}
                 </div>
                 <div>
                   <strong>Datum:</strong> {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
@@ -169,7 +169,7 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
 export default function PropertyHeatmap({ propertyId, className = "" }: PropertyHeatmapProps) {
   const [selectedUserId, setSelectedUserId] = useState<string>("all");
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
-  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(true);
+  const [isHeatmapMode, setIsHeatmapMode] = useState<boolean>(false);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [mapRef, setMapRef] = useState<any>(null);
