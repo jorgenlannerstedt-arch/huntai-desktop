@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MapContainer, TileLayer, Polygon, Marker, Popup, Circle, useMap } from "react-leaflet";
 import L from "leaflet";
@@ -118,13 +118,20 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
   console.log('=== HEATMAP LAYER RENDERING ===');
   console.log('Total hunts received:', hunts.length);
   
-  if (hunts.length === 0) {
-    console.log('No hunts to render in heatmap');
-    return null;
-  }
-
   return (
     <>
+      {/* Test circle at fixed coordinates - should always be visible */}
+      <Circle
+        center={[59.276028, 18.400007]}
+        radius={200}
+        pathOptions={{
+          color: '#ff0000',
+          fillColor: '#ff0000',
+          fillOpacity: 0.5,
+          weight: 3,
+        }}
+      />
+      
       {hunts.map((hunt, index) => {
         if (!hunt.latitude || !hunt.longitude) {
           console.log(`Hunt ${hunt.id} missing coordinates`);
@@ -139,19 +146,19 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
           return null;
         }
         
-        console.log(`Rendering heat circle for hunt ${hunt.id} at ${lat}, ${lng}`);
+        console.log(`Creating heatmap circle for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
           <Circle
-            key={`heat-${hunt.id}`}
+            key={`heatmap-${hunt.id}`}
             center={[lat, lng]}
-            radius={100}
+            radius={150}
             pathOptions={{
               color: '#ff0000',
               fillColor: '#ff0000',
-              fillOpacity: 0.6,
-              weight: 3,
-              opacity: 1.0,
+              fillOpacity: 0.4,
+              weight: 2,
+              opacity: 0.8,
             }}
           />
         );
