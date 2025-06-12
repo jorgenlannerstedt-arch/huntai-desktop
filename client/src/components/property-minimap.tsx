@@ -4,15 +4,13 @@ import "leaflet/dist/leaflet.css";
 
 interface PropertyMinimapProps {
   boundaryCoordinates: number[][];
-  centerLatitude: number;
-  centerLongitude: number;
+  center: { lat: number; lng: number };
   className?: string;
 }
 
 export default function PropertyMinimap({
   boundaryCoordinates,
-  centerLatitude,
-  centerLongitude,
+  center,
   className = "w-full h-32"
 }: PropertyMinimapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
@@ -20,6 +18,13 @@ export default function PropertyMinimap({
 
   useEffect(() => {
     if (!mapRef.current) return;
+    
+    // Validate coordinates before creating map
+    if (!center || typeof center.lat !== 'number' || typeof center.lng !== 'number' || 
+        isNaN(center.lat) || isNaN(center.lng)) {
+      console.warn('Invalid coordinates provided to PropertyMinimap:', center);
+      return;
+    }
 
     // Cleanup previous map instance with proper error handling
     if (mapInstanceRef.current) {
@@ -34,7 +39,7 @@ export default function PropertyMinimap({
 
     // Create new map
     const map = L.map(mapRef.current, {
-      center: [centerLatitude, centerLongitude],
+      center: [center.lat, center.lng],
       zoom: 13,
       zoomControl: false,
       attributionControl: false,
@@ -81,7 +86,7 @@ export default function PropertyMinimap({
         mapInstanceRef.current = null;
       }
     };
-  }, [boundaryCoordinates, centerLatitude, centerLongitude]);
+  }, [boundaryCoordinates, center]);
 
   return (
     <div className={`${className} rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700`}>
