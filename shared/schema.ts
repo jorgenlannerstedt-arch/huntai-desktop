@@ -48,6 +48,7 @@ export const users = pgTable("users", {
 export const hunts = pgTable("hunts", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull().references(() => users.id),
+  propertyId: integer("property_id").references(() => huntingProperties.id), // Optional reference to hunting property
   species: varchar("species").notNull(),
   animalType: varchar("animal_type"), // För klövvilt: "bock", "hondjur", "kalv", etc.
   huntDate: date("hunt_date").notNull(),
@@ -212,6 +213,10 @@ export const huntsRelations = relations(hunts, ({ one, many }) => ({
     fields: [hunts.userId],
     references: [users.id],
   }),
+  property: one(huntingProperties, {
+    fields: [hunts.propertyId],
+    references: [huntingProperties.id],
+  }),
   likes: many(huntLikes),
   comments: many(huntComments),
 }));
@@ -288,6 +293,7 @@ export const huntingPropertiesRelations = relations(huntingProperties, ({ one, m
     fields: [huntingProperties.ownerId],
     references: [users.id],
   }),
+  hunts: many(hunts),
   invitations: many(propertyInvitations),
   members: many(propertyMembers),
 }));
