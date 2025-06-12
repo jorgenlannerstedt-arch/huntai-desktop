@@ -141,6 +141,13 @@ export default function PropertyDetailPage() {
     }
   }, [property]);
 
+  // Set "Alla arter" as default when heatmap is activated
+  useEffect(() => {
+    if (showHeatmap && !selectedSpecies) {
+      setSelectedSpecies('all');
+    }
+  }, [showHeatmap, selectedSpecies]);
+
   const deletePropertyMutation = useMutation({
     mutationFn: async (propertyId: number) => {
       return fetch(`/api/properties/${propertyId}`, {
