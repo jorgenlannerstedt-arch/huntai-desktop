@@ -131,9 +131,17 @@ export default function PropertyEditPage() {
       return;
     }
 
+    // Calculate center from boundary coordinates
+    const latSum = areaBoundary.reduce((sum, coord) => sum + coord[0], 0);
+    const lngSum = areaBoundary.reduce((sum, coord) => sum + coord[1], 0);
+    const centerLat = latSum / areaBoundary.length;
+    const centerLng = lngSum / areaBoundary.length;
+
     createAreaMutation.mutate({
       name: areaName.trim(),
       boundaryCoordinates: areaBoundary,
+      centerLatitude: centerLat,
+      centerLongitude: centerLng,
     });
   };
 

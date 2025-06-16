@@ -25,12 +25,15 @@ function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => v
   return null;
 }
 
-function MapCenterController({ center, zoom }: { center: [number, number]; zoom: number }) {
+function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, number]; zoom: number; shouldUpdate?: boolean }) {
   const map = useMap();
   
   useEffect(() => {
-    map.setView(center, zoom);
-  }, [map, center, zoom]);
+    // Only update view when explicitly requested, not on every coordinate change
+    if (shouldUpdate !== false) {
+      map.setView(center, zoom);
+    }
+  }, [map, center, zoom, shouldUpdate]);
   
   return null;
 }
@@ -391,7 +394,7 @@ export default function PropertyBoundaryDrawer({
           />
           
           <MapEvents onMapClick={handleMapClick} />
-          <MapCenterController center={mapCenter} zoom={mapZoom} />
+          <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={coordinates.length === 0} />
           
           {/* Show property boundary as reference if provided */}
           {propertyBoundary.length >= 3 && (
