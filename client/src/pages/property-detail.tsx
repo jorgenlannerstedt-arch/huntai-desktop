@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import { SPECIES_OPTIONS } from "@shared/schema";
@@ -161,6 +161,7 @@ export default function PropertyDetailPage() {
   const [invitePhone, setInvitePhone] = useState("");
   const [inviteMethod, setInviteMethod] = useState<"email" | "phone">("email");
   const [showAreaDialog, setShowAreaDialog] = useState(false);
+  const [showMembersDialog, setShowMembersDialog] = useState(false);
   const [areaName, setAreaName] = useState("");
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
@@ -236,6 +237,15 @@ export default function PropertyDetailPage() {
     queryFn: () => fetch('/api/property-background').then(res => res.json()),
   });
 
+  const { data: members = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'members'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/members`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch members');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
   // Update zoom when property data changes to fit the property perfectly
   useEffect(() => {
     if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
@@ -309,6 +319,33 @@ export default function PropertyDetailPage() {
     },
   });
 
+  const removeMemberMutation = useMutation({
+    mutationFn: async ({ propertyId, userId }: { propertyId: number; userId: string }) => {
+      const response = await fetch(`/api/properties/${propertyId}/members/${userId}`, {
+        method: 'DELETE',
+      });
+      if (!response.ok) {
+        throw new Error('Failed to remove member');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Medlem borttagen",
+        description: "Medlemmen har tagits bort från jaktmarken.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte ta bort medlem. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleDeleteProperty = () => {
     if (!property || !params?.id) return;
     
@@ -324,6 +361,14 @@ export default function PropertyDetailPage() {
     } else {
       if (!invitePhone.trim()) return;
       inviteHunterMutation.mutate({ phone: invitePhone.trim() });
+    }
+  };
+
+  const handleRemoveMember = (userId: string, memberName: string) => {
+    if (!property || !params?.id) return;
+    
+    if (window.confirm(`Är du säker på att du vill ta bort ${memberName} från jaktmarken "${property.name}"?`)) {
+      removeMemberMutation.mutate({ propertyId: parseInt(params.id), userId });
     }
   };
 
@@ -530,14 +575,24 @@ export default function PropertyDetailPage() {
 
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-3">Jägare</h4>
-                <Button
-                  onClick={() => setShowInviteDialog(true)}
-                  className="w-full mb-4 bg-white text-black border border-black hover:bg-gray-50"
-                  variant="outline"
-                >
-                  <UserPlus className="h-4 w-4 mr-2" />
-                  Bjud in jägare
-                </Button>
+                <div className="space-y-2">
+                  <Button
+                    onClick={() => setShowMembersDialog(true)}
+                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
+                    variant="outline"
+                  >
+                    <Users className="h-4 w-4 mr-2" />
+                    Visa medlemmar ({members.length})
+                  </Button>
+                  <Button
+                    onClick={() => setShowInviteDialog(true)}
+                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
+                    variant="outline"
+                  >
+                    <UserPlus className="h-4 w-4 mr-2" />
+                    Bjud in jägare
+                  </Button>
+                </div>
               </div>
 
               <div className="border-t pt-4 space-y-3">
