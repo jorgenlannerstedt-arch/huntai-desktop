@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import { SPECIES_OPTIONS } from "@shared/schema";
@@ -953,7 +953,7 @@ export default function PropertyDetailPage() {
 
           {/* Members Management Dialog */}
           <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
-            <DialogContent className="max-w-2xl">
+            <DialogContent className="max-w-4xl">
               <DialogHeader>
                 <DialogTitle>Medlemmar på {property.name}</DialogTitle>
               </DialogHeader>
@@ -1078,51 +1078,62 @@ export default function PropertyDetailPage() {
                                 )}
                               </div>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {
-                                  setCurrentQRCode(`${window.location.origin}/guest-access/${invitation.qrCode}`);
-                                  setCurrentGuestName(invitation.guestName);
-                                  setShowQRDialog(true);
-                                }}
-                              >
-                                Visa QR-kod
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {
-                                  const url = `${window.location.origin}/guest-access/${invitation.qrCode}`;
-                                  navigator.clipboard.writeText(url);
-                                  toast({
-                                    title: "Länk kopierad",
-                                    description: "QR-kodlänken har kopierats till urklipp.",
-                                  });
-                                }}
-                              >
-                                Kopiera länk
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {
-                                  const emailPreviewUrl = `${window.location.origin}/api/email-preview/${invitation.qrCode}`;
-                                  window.open(emailPreviewUrl, '_blank');
-                                }}
-                              >
-                                Förhandsgranska e-post
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => handleDeleteGuestInvitation(invitation.id, invitation.guestName)}
-                                disabled={deleteGuestInvitationMutation.isPending}
-                                className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
+                            <div className="flex flex-col gap-2">
+                              <div className="flex items-center gap-2">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    setCurrentQRCode(`${window.location.origin}/guest-access/${invitation.qrCode}`);
+                                    setCurrentGuestName(invitation.guestName);
+                                    setShowQRDialog(true);
+                                  }}
+                                  className="flex-1"
+                                >
+                                  <QrCode className="h-4 w-4 mr-1" />
+                                  QR-kod
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    const url = `${window.location.origin}/guest-access/${invitation.qrCode}`;
+                                    navigator.clipboard.writeText(url);
+                                    toast({
+                                      title: "Länk kopierad",
+                                      description: "QR-kodlänken har kopierats till urklipp.",
+                                    });
+                                  }}
+                                  className="flex-1"
+                                >
+                                  <Copy className="h-4 w-4 mr-1" />
+                                  Kopiera
+                                </Button>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    const emailPreviewUrl = `${window.location.origin}/api/email-preview/${invitation.qrCode}`;
+                                    window.open(emailPreviewUrl, '_blank');
+                                  }}
+                                  className="flex-1"
+                                >
+                                  <Mail className="h-4 w-4 mr-1" />
+                                  E-post
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => handleDeleteGuestInvitation(invitation.id, invitation.guestName)}
+                                  disabled={deleteGuestInvitationMutation.isPending}
+                                  className="text-red-600 hover:text-red-700 hover:bg-red-50 flex-1"
+                                >
+                                  <Trash2 className="h-4 w-4 mr-1" />
+                                  Radera
+                                </Button>
+                              </div>
                             </div>
                           </div>
                         );
