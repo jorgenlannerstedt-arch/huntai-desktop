@@ -385,7 +385,7 @@ export default function PropertyBoundaryDrawer({
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
-          style={{ height: '100%', width: '100%', zIndex: 1 }}
+          style={{ height: '100%', width: '100%', zIndex: 1, cursor: 'crosshair' }}
           className="rounded-lg border leaflet-container"
         >
           <TileLayer

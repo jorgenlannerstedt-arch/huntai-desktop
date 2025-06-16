@@ -90,7 +90,7 @@ export default function PropertyEditPage() {
   });
 
   const createAreaMutation = useMutation({
-    mutationFn: async (areaData: { name: string; boundaryCoordinates: number[][] }) => {
+    mutationFn: async (areaData: { name: string; boundaryCoordinates: number[][]; centerLatitude: number; centerLongitude: number }) => {
       return apiRequest(`/api/properties/${params?.id}/areas`, "POST", areaData);
     },
     onSuccess: () => {

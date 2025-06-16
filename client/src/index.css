@@ -5,6 +5,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Leaflet map cursor styles for boundary drawing */
+.leaflet-container {
+  cursor: crosshair !important;
+}
+
+.leaflet-container .leaflet-marker-pane img {
+  cursor: move !important;
+}
+
 /* Fix Leaflet map z-index issues */
 .leaflet-container {
   z-index: 1 !important;
