@@ -7,8 +7,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Save, Plus } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
@@ -87,6 +88,54 @@ export default function PropertyEditPage() {
       });
     },
   });
+
+  const createAreaMutation = useMutation({
+    mutationFn: async (areaData: { name: string; boundaryCoordinates: number[][] }) => {
+      return apiRequest(`/api/properties/${params?.id}/areas`, "POST", areaData);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Framgång",
+        description: "Jaktområdet har skapats",
+      });
+      setShowAreaDialog(false);
+      setAreaName("");
+      setAreaBoundary([]);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Fel",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleCreateArea = () => {
+    if (!areaName.trim()) {
+      toast({
+        title: "Fel",
+        description: "Namn krävs för jaktområdet.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (areaBoundary.length < 3) {
+      toast({
+        title: "Fel", 
+        description: "Minst 3 punkter krävs för att skapa ett område.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    createAreaMutation.mutate({
+      name: areaName.trim(),
+      boundaryCoordinates: areaBoundary,
+    });
+  };
 
   const handleSave = () => {
     if (!name.trim()) {
@@ -233,6 +282,8 @@ export default function PropertyEditPage() {
                         }
                       }}
                       editMode={true}
+                      showAddAreaButton={true}
+                      onAddHuntingArea={() => setShowAreaDialog(true)}
                       className="h-full w-full"
                     />
                   </div>
@@ -241,6 +292,56 @@ export default function PropertyEditPage() {
             </Card>
           </div>
         </div>
+
+        {/* Dialog för att skapa jaktområde */}
+        <Dialog open={showAreaDialog} onOpenChange={setShowAreaDialog}>
+          <DialogContent className="max-w-6xl max-h-[90vh] p-0">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle>Skapa nytt jaktområde</DialogTitle>
+            </DialogHeader>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+              <div className="lg:col-span-1">
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="area-name">Namn på området</Label>
+                    <Input
+                      id="area-name"
+                      value={areaName}
+                      onChange={(e) => setAreaName(e.target.value)}
+                      placeholder="T.ex. Norra skogen"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={handleCreateArea}
+                      disabled={createAreaMutation.isPending}
+                      className="flex-1"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      {createAreaMutation.isPending ? 'Skapar...' : 'Skapa område'}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowAreaDialog(false)}
+                    >
+                      Avbryt
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:col-span-2">
+                <div className="h-[500px] w-full">
+                  <PropertyBoundaryDrawer
+                    onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
+                      setAreaBoundary(coordinates);
+                    }}
+                    className="h-full"
+                  />
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );

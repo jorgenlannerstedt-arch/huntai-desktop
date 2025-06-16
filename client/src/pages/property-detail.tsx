@@ -527,13 +527,7 @@ export default function PropertyDetailPage() {
                   Redigera karta
                 </Button>
                 
-                <Button
-                  onClick={() => setShowAreaDialog(true)}
-                  className="w-full bg-orange-600 text-white hover:bg-orange-700"
-                >
-                  <MapPin className="h-4 w-4 mr-2" />
-                  Lägg till Jaktområde
-                </Button>
+
                 
                 <Button
                   onClick={handleDeleteProperty}
