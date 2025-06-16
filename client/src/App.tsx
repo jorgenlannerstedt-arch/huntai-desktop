@@ -25,6 +25,7 @@ function Router() {
 
   return (
     <Switch>
+      <Route path="/guest-access/:qrCode" component={GuestAccess} />
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (
@@ -43,7 +44,6 @@ function Router() {
           <Route path="/admin" component={Admin} />
         </>
       )}
-      <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route component={NotFound} />
     </Switch>
   );

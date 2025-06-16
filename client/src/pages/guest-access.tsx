@@ -1,11 +1,5 @@
 import { useRoute } from 'wouter';
-import { useQuery } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Calendar, MapPin, User, Clock, CheckCircle, XCircle } from 'lucide-react';
-import { format } from 'date-fns';
-import { sv } from 'date-fns/locale';
+import { useState, useEffect } from 'react';
 
 interface GuestInvitation {
   guestName: string;
@@ -19,23 +13,37 @@ interface GuestInvitation {
 export default function GuestAccess() {
   const [match, params] = useRoute('/guest-access/:qrCode');
   const qrCode = params?.qrCode;
+  const [invitation, setInvitation] = useState<GuestInvitation | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const { data: invitation, isLoading, error } = useQuery<GuestInvitation>({
-    queryKey: ['/api/guest-access', qrCode],
-    enabled: !!qrCode,
-  });
+  useEffect(() => {
+    if (!qrCode) return;
+
+    fetch(`/api/guest-access/${qrCode}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          setError(data.error);
+        } else {
+          setInvitation(data);
+        }
+      })
+      .catch(err => {
+        setError('Fel vid hämtning av inbjudan');
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  }, [qrCode]);
 
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
-          <CardContent className="pt-6">
-            <div className="text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto"></div>
-              <p className="mt-4 text-gray-600">Laddar inbjudan...</p>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Laddar inbjudan...</p>
+        </div>
       </div>
     );
   }
@@ -43,28 +51,23 @@ export default function GuestAccess() {
   if (error || !invitation) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-red-50 to-orange-50 flex items-center justify-center p-4">
-        <Card className="w-full max-w-md border-red-200">
-          <CardHeader className="text-center">
-            <XCircle className="h-12 w-12 text-red-500 mx-auto mb-2" />
-            <CardTitle className="text-red-700">Inbjudan hittades inte</CardTitle>
-          </CardHeader>
-          <CardContent className="text-center">
-            <p className="text-gray-600 mb-4">
-              Denna QR-kod är ogiltig eller har gått ut.
-            </p>
-            <p className="text-sm text-gray-500">
-              Kontakta markägaren för en ny inbjudan.
-            </p>
-          </CardContent>
-        </Card>
+        <div className="bg-white rounded-lg shadow-lg p-8 max-w-md w-full text-center border-red-200 border">
+          <div className="text-red-500 text-6xl mb-4">❌</div>
+          <h1 className="text-xl font-bold text-red-700 mb-4">Inbjudan hittades inte</h1>
+          <p className="text-gray-600 mb-4">
+            Denna QR-kod är ogiltig eller har gått ut.
+          </p>
+          <p className="text-sm text-gray-500">
+            Kontakta markägaren för en ny inbjudan.
+          </p>
+        </div>
       </div>
     );
   }
 
-  const isActive = invitation?.isActive ?? false;
-  const startDate = invitation?.huntStartDate ? new Date(invitation.huntStartDate) : new Date();
-  const endDate = invitation?.huntEndDate ? new Date(invitation.huntEndDate) : new Date();
-  const now = new Date();
+  const isActive = invitation.isActive;
+  const startDate = new Date(invitation.huntStartDate);
+  const endDate = new Date(invitation.huntEndDate);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 p-4">
@@ -113,7 +116,7 @@ export default function GuestAccess() {
                 <div>
                   <p className="font-medium text-gray-900">Jaktperiod</p>
                   <p className="text-sm text-gray-600">
-                    {format(startDate, 'PPP', { locale: sv })} - {format(endDate, 'PPP', { locale: sv })}
+                    {startDate.toLocaleDateString('sv-SE')} - {endDate.toLocaleDateString('sv-SE')}
                   </p>
                 </div>
               </div>
@@ -160,7 +163,7 @@ export default function GuestAccess() {
         {/* Footer */}
         <div className="text-center text-gray-500 text-sm">
           <p>Powered by Huntbook - Digital jaktverktyg</p>
-          <p className="mt-1">Genererad: {format(new Date(), 'PPP HH:mm', { locale: sv })}</p>
+          <p className="mt-1">Genererad: {new Date().toLocaleString('sv-SE')}</p>
         </div>
       </div>
     </div>
