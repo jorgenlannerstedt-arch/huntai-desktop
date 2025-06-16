@@ -21,6 +21,7 @@ interface PropertyBoundaryDrawerProps {
     centerLatitude: number;
     centerLongitude: number;
   }>;
+  onAreaUpdate?: (areaId: number, newBoundary: number[][]) => void;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -151,7 +152,8 @@ export default function PropertyBoundaryDrawer({
   showAddAreaButton = false,
   propertyBoundary = [],
   initialCenter,
-  existingAreas = []
+  existingAreas = [],
+  onAreaUpdate
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
@@ -421,17 +423,43 @@ export default function PropertyBoundaryDrawer({
           
           {/* Show existing hunting areas */}
           {existingAreas.map((area, index) => (
-            <Polygon
-              key={`area-${area.id}`}
-              positions={area.boundaryCoordinates as [number, number][]}
-              pathOptions={{
-                color: '#10b981',
-                weight: 2,
-                opacity: 0.8,
-                fillColor: '#10b981',
-                fillOpacity: 0.2
-              }}
-            />
+            <div key={`area-${area.id}`}>
+              <Polygon
+                positions={area.boundaryCoordinates as [number, number][]}
+                pathOptions={{
+                  color: '#10b981',
+                  weight: 2,
+                  opacity: 0.8,
+                  fillColor: '#10b981',
+                  fillOpacity: 0.2
+                }}
+              />
+              {/* Show draggable points for existing areas in edit mode */}
+              {editMode && area.boundaryCoordinates.map((coord, pointIndex) => (
+                <DraggableBoundaryPoint
+                  key={`area-${area.id}-point-${pointIndex}`}
+                  position={coord as [number, number]}
+                  index={pointIndex}
+                  onDragEnd={(pointIdx, newPosition) => {
+                    // Update area boundary coordinates
+                    const newBoundary = [...area.boundaryCoordinates];
+                    newBoundary[pointIdx] = newPosition;
+                    if (onAreaUpdate) {
+                      onAreaUpdate(area.id, newBoundary);
+                    }
+                  }}
+                  onDoubleClick={(pointIdx) => {
+                    // Remove point from area boundary (minimum 3 points required)
+                    if (area.boundaryCoordinates.length > 3) {
+                      const newBoundary = area.boundaryCoordinates.filter((_, i) => i !== pointIdx);
+                      if (onAreaUpdate) {
+                        onAreaUpdate(area.id, newBoundary);
+                      }
+                    }
+                  }}
+                />
+              ))}
+            </div>
           ))}
           
           {/* Show polygon if we have at least 3 points */}

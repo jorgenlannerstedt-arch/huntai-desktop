@@ -121,6 +121,32 @@ export default function PropertyEditPage() {
     },
   });
 
+  const updateAreaMutation = useMutation({
+    mutationFn: async ({ areaId, boundaryCoordinates }: { areaId: number; boundaryCoordinates: number[][] }) => {
+      // Calculate new center coordinates
+      const latSum = boundaryCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = boundaryCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const centerLat = latSum / boundaryCoordinates.length;
+      const centerLng = lngSum / boundaryCoordinates.length;
+
+      return apiRequest(`/api/areas/${areaId}`, "PATCH", {
+        boundaryCoordinates,
+        centerLatitude: centerLat,
+        centerLongitude: centerLng,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte uppdatera jaktområdet",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleCreateArea = () => {
     if (!areaName.trim()) {
       toast({
@@ -302,6 +328,9 @@ export default function PropertyEditPage() {
                       showAddAreaButton={true}
                       onAddHuntingArea={() => setShowAreaDialog(true)}
                       existingAreas={areas}
+                      onAreaUpdate={(areaId, newBoundary) => {
+                        updateAreaMutation.mutate({ areaId, boundaryCoordinates: newBoundary });
+                      }}
                       className="h-full w-full"
                     />
                   </div>
