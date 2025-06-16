@@ -562,23 +562,64 @@ export default function PropertyDetailPage() {
                 <DialogTitle>Bjud in jägare till {property.name}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                <div>
-                  <Label htmlFor="invite-email">E-postadress</Label>
-                  <Input
-                    id="invite-email"
-                    type="email"
-                    placeholder="jägare@exempel.se"
-                    value={inviteEmail}
-                    onChange={(e) => setInviteEmail(e.target.value)}
-                  />
-                </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 mb-4">
                   <Button
-                    onClick={handleInviteHunter}
-                    disabled={!inviteEmail.trim() || inviteHunterMutation.isPending}
+                    variant={inviteMethod === "email" ? "default" : "outline"}
+                    onClick={() => setInviteMethod("email")}
                     className="flex-1"
                   >
                     <Mail className="h-4 w-4 mr-2" />
+                    E-post
+                  </Button>
+                  <Button
+                    variant={inviteMethod === "phone" ? "default" : "outline"}
+                    onClick={() => setInviteMethod("phone")}
+                    className="flex-1"
+                  >
+                    <Phone className="h-4 w-4 mr-2" />
+                    Telefon
+                  </Button>
+                </div>
+                
+                {inviteMethod === "email" ? (
+                  <div>
+                    <Label htmlFor="invite-email">E-postadress</Label>
+                    <Input
+                      id="invite-email"
+                      type="email"
+                      placeholder="jägare@exempel.se"
+                      value={inviteEmail}
+                      onChange={(e) => setInviteEmail(e.target.value)}
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <Label htmlFor="invite-phone">Telefonnummer</Label>
+                    <Input
+                      id="invite-phone"
+                      type="tel"
+                      placeholder="+46 70 123 45 67"
+                      value={invitePhone}
+                      onChange={(e) => setInvitePhone(e.target.value)}
+                    />
+                  </div>
+                )}
+                
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleInviteHunter}
+                    disabled={
+                      (inviteMethod === "email" && !inviteEmail.trim()) ||
+                      (inviteMethod === "phone" && !invitePhone.trim()) ||
+                      inviteHunterMutation.isPending
+                    }
+                    className="flex-1"
+                  >
+                    {inviteMethod === "email" ? (
+                      <Mail className="h-4 w-4 mr-2" />
+                    ) : (
+                      <Phone className="h-4 w-4 mr-2" />
+                    )}
                     {inviteHunterMutation.isPending ? 'Skickar...' : 'Skicka inbjudan'}
                   </Button>
                   <Button
