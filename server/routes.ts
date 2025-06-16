@@ -1404,6 +1404,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Direct HTML guest access for reliable rendering
+  app.get('/guest-access/:qrCode', async (req: any, res) => {
+    try {
+      const { qrCode } = req.params;
+      let invitation;
+      
+      // Handle test demo QR code
+      if (qrCode === 'test-demo-qr') {
+        invitation = {
+          guestName: "Test Gästjägare",
+          propertyName: "Test Jaktmark",
+          huntStartDate: "2025-06-20",
+          huntEndDate: "2025-06-22",
+          isActive: true,
+          qrCode: "test-demo-qr"
+        };
+      } else {
+        // Look up real guest invitation
+        const dbInvitation = await storage.getGuestHunterInvitationByQr(qrCode);
+        
+        if (!dbInvitation) {
+          return res.status(404).send(generateErrorPage('Inbjudan hittades inte', 'Denna QR-kod är ogiltig eller har gått ut.'));
+        }
+        
+        // Check if invitation is still valid
+        const now = new Date();
+        const startDate = new Date(dbInvitation.huntStartDate);
+        const endDate = new Date(dbInvitation.huntEndDate);
+        const isActive = now >= startDate && now <= endDate && dbInvitation.isActive;
+        
+        invitation = {
+          guestName: dbInvitation.guestName,
+          propertyName: "Jaktmark",
+          huntStartDate: dbInvitation.huntStartDate.toISOString().split('T')[0],
+          huntEndDate: dbInvitation.huntEndDate.toISOString().split('T')[0],
+          isActive,
+          qrCode: dbInvitation.qrCode
+        };
+      }
+      
+      const html = generateGuestAccessPage(invitation);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(html);
+    } catch (error) {
+      console.error("Error generating guest access page:", error);
+      res.status(500).send(generateErrorPage('Serverfel', 'Ett fel uppstod vid laddning av sidan.'));
+    }
+  });
+
   // Test email functionality
   app.post('/api/test-email', async (req: any, res) => {
     const { email, name } = req.body;

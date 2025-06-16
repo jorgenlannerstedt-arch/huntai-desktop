@@ -17,7 +17,7 @@ import Admin from "@/pages/admin";
 import Properties from "@/pages/properties";
 import PropertyDetail from "@/pages/property-detail";
 import PropertyEdit from "@/pages/property-edit";
-import GuestAccess from "@/pages/guest-access";
+import GuestAccess from "@/pages/guest-access-simple";
 import QRTest from "@/pages/qr-test";
 
 function Router() {
