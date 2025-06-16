@@ -680,17 +680,9 @@ export default function PropertyDetailPage() {
                     Visa medlemmar ({members.length})
                   </Button>
                   <Button
-                    onClick={() => setShowInviteDialog(true)}
+                    onClick={() => setShowGuestInviteDialog(true)}
                     className="w-full bg-white text-black border border-black hover:bg-gray-50"
                     variant="outline"
-                  >
-                    <UserPlus className="h-4 w-4 mr-2" />
-                    Bjud in Jaktlag
-                  </Button>
-                  <Button
-                    onClick={() => setShowGuestInviteDialog(true)}
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white"
-                    variant="default"
                   >
                     <UserPlus className="h-4 w-4 mr-2" />
                     Bjud in Gästjägare
