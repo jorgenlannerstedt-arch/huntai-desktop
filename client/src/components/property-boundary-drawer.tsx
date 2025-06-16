@@ -345,17 +345,6 @@ export default function PropertyBoundaryDrawer({
             <Navigation className="h-4 w-4 mr-1" />
             {isLoadingLocation ? "Söker..." : "Hitta min plats"}
           </Button>
-          {showAddAreaButton && editMode && onAddHuntingArea && (
-            <Button
-              type="button"
-              size="sm"
-              onClick={onAddHuntingArea}
-              className="bg-orange-600 text-white hover:bg-orange-700"
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              Lägg till Jaktområde
-            </Button>
-          )}
           {coordinates.length > 0 && (
             <Button
               type="button"
@@ -432,21 +421,34 @@ export default function PropertyBoundaryDrawer({
         </MapContainer>
       </div>
       
-      <div className="mt-3 text-xs text-gray-500">
-        {editMode ? (
-          <>
-            <div className="mb-1">
-              <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
-            </div>
-            <div className="mb-1">
-              <strong>Genomskinliga punkter:</strong> Klicka för att lägga till ny punkt mellan befintliga punkter.
-            </div>
-            <div>
-              <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
-            </div>
-          </>
-        ) : (
-          "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
+      <div className="mt-3 flex justify-between items-end">
+        <div className="text-xs text-gray-500">
+          {editMode ? (
+            <>
+              <div className="mb-1">
+                <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
+              </div>
+              <div className="mb-1">
+                <strong>Genomskinliga punkter:</strong> Klicka för att lägga till ny punkt mellan befintliga punkter.
+              </div>
+              <div>
+                <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
+              </div>
+            </>
+          ) : (
+            "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
+          )}
+        </div>
+        {showAddAreaButton && editMode && onAddHuntingArea && (
+          <Button
+            type="button"
+            size="sm"
+            onClick={onAddHuntingArea}
+            className="bg-orange-600 text-white hover:bg-orange-700"
+          >
+            <Plus className="h-4 w-4 mr-1" />
+            Lägg till Jaktområde
+          </Button>
         )}
       </div>
     </div>
