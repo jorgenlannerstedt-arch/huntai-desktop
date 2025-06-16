@@ -12,6 +12,8 @@ interface PropertyBoundaryDrawerProps {
   editMode?: boolean;
   onAddHuntingArea?: () => void;
   showAddAreaButton?: boolean;
+  propertyBoundary?: number[][];
+  initialCenter?: [number, number];
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -136,7 +138,9 @@ export default function PropertyBoundaryDrawer({
   initialBoundary = [],
   editMode = false,
   onAddHuntingArea,
-  showAddAreaButton = false
+  showAddAreaButton = false,
+  propertyBoundary = [],
+  initialCenter
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
@@ -144,9 +148,13 @@ export default function PropertyBoundaryDrawer({
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
-  // Set map center and zoom based on initial boundary or get user location
+  // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
-    if (initialBoundary.length > 0) {
+    if (initialCenter) {
+      // Use provided initial center (for area creation within property)
+      setMapCenter(initialCenter);
+      setMapZoom(14);
+    } else if (initialBoundary.length > 0) {
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
       
@@ -179,7 +187,7 @@ export default function PropertyBoundaryDrawer({
       // Only get user location for new properties
       getCurrentLocation();
     }
-  }, [initialBoundary]);
+  }, [initialBoundary, initialCenter]);
 
   const getCurrentLocation = () => {
     setIsLoadingLocation(true);
@@ -384,6 +392,21 @@ export default function PropertyBoundaryDrawer({
           
           <MapEvents onMapClick={handleMapClick} />
           <MapCenterController center={mapCenter} zoom={mapZoom} />
+          
+          {/* Show property boundary as reference if provided */}
+          {propertyBoundary.length >= 3 && (
+            <Polygon
+              positions={propertyBoundary as [number, number][]}
+              pathOptions={{
+                color: '#94a3b8',
+                weight: 2,
+                opacity: 0.6,
+                fillColor: '#94a3b8',
+                fillOpacity: 0.1,
+                dashArray: '5, 5'
+              }}
+            />
+          )}
           
           {/* Show polygon if we have at least 3 points */}
           {coordinates.length >= 3 && (

@@ -335,6 +335,8 @@ export default function PropertyEditPage() {
                     onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                       setAreaBoundary(coordinates);
                     }}
+                    propertyBoundary={property?.boundaryCoordinates || []}
+                    initialCenter={[property?.centerLatitude || 59.3293, property?.centerLongitude || 18.0686]}
                     className="h-full"
                   />
                 </div>
