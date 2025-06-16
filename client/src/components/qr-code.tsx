@@ -19,7 +19,7 @@ export default function QRCodeComponent({ value, size = 200, className = "" }: Q
           dark: '#000000',
           light: '#FFFFFF'
         }
-      }).catch(err => {
+      }).catch((err: Error) => {
         console.error('Error generating QR code:', err);
       });
     }

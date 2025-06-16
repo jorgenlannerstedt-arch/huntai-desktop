@@ -1110,6 +1110,55 @@ export default function PropertyDetailPage() {
               </div>
             </DialogContent>
           </Dialog>
+
+          {/* QR Code Display Dialog */}
+          <Dialog open={showQRDialog} onOpenChange={setShowQRDialog}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>QR-kod för {currentGuestName}</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 text-center">
+                <div className="bg-white p-6 rounded-lg border-2 border-gray-200 inline-block">
+                  <QRCodeComponent value={currentQRCode} size={200} />
+                </div>
+                <div className="space-y-2">
+                  <p className="text-sm text-gray-600">
+                    Dela denna QR-kod med gästjägaren för att ge tillgång till jaktmarken.
+                  </p>
+                  <div className="flex gap-2 justify-center">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        navigator.clipboard.writeText(currentQRCode);
+                        toast({
+                          title: "Länk kopierad",
+                          description: "QR-kodlänken har kopierats till urklipp.",
+                        });
+                      }}
+                    >
+                      Kopiera länk
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        const canvas = document.querySelector('canvas');
+                        if (canvas) {
+                          const link = document.createElement('a');
+                          link.download = `qr-kod-${currentGuestName.replace(/\s+/g, '-').toLowerCase()}.png`;
+                          link.href = canvas.toDataURL();
+                          link.click();
+                        }
+                      }}
+                    >
+                      Ladda ner QR-kod
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
           
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property ? (
