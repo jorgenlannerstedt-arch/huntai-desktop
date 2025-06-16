@@ -202,12 +202,6 @@ export default function PropertyEditPage() {
               <CardContent>
                 {property && (
                   <div className="h-[500px] w-full">
-                    {/* Debug info */}
-                    <div className="mb-4 p-2 bg-gray-100 rounded text-xs">
-                      <div>Boundary coordinates: {JSON.stringify(property.boundaryCoordinates?.slice(0, 2))}...</div>
-                      <div>Center: [{property.centerLatitude}, {property.centerLongitude}]</div>
-                      <div>Coordinates length: {property.boundaryCoordinates?.length || 0}</div>
-                    </div>
                     <PropertyBoundaryDrawer
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}

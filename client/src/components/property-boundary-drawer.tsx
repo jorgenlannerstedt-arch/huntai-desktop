@@ -1,5 +1,5 @@
-import { useState, useCallback, useEffect } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents, useMap } from "react-leaflet";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -25,11 +25,66 @@ function MapCenterController({ center, zoom }: { center: [number, number]; zoom:
   const map = useMap();
   
   useEffect(() => {
-    console.log('MapCenterController - setting view to:', center, 'zoom:', zoom);
     map.setView(center, zoom);
   }, [map, center, zoom]);
   
   return null;
+}
+
+// Create custom draggable point icon
+const createDraggableIcon = () => {
+  return L.divIcon({
+    className: 'boundary-point-marker',
+    html: `<div style="
+      width: 12px;
+      height: 12px;
+      background: #f97316;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      cursor: move;
+    "></div>`,
+    iconSize: [18, 18],
+    iconAnchor: [9, 9],
+  });
+};
+
+// Draggable boundary point component
+function DraggableBoundaryPoint({ 
+  position, 
+  index, 
+  onDragEnd,
+  onDoubleClick 
+}: { 
+  position: [number, number];
+  index: number;
+  onDragEnd: (index: number, newPosition: [number, number]) => void;
+  onDoubleClick: (index: number) => void;
+}) {
+  const markerRef = useRef<L.Marker>(null);
+
+  const eventHandlers = {
+    dragend() {
+      const marker = markerRef.current;
+      if (marker != null) {
+        const newPos = marker.getLatLng();
+        onDragEnd(index, [newPos.lat, newPos.lng]);
+      }
+    },
+    dblclick() {
+      onDoubleClick(index);
+    }
+  };
+
+  return (
+    <Marker
+      ref={markerRef}
+      position={position}
+      icon={createDraggableIcon()}
+      draggable={true}
+      eventHandlers={eventHandlers}
+    />
+  );
 }
 
 export default function PropertyBoundaryDrawer({ 
@@ -46,8 +101,6 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary or get user location
   useEffect(() => {
-    console.log('PropertyBoundaryDrawer useEffect - initialBoundary:', initialBoundary);
-    
     if (initialBoundary.length > 0) {
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
@@ -60,7 +113,6 @@ export default function PropertyBoundaryDrawer({
         lngSum / initialBoundary.length
       ];
       
-      console.log('Calculated center:', center);
       setMapCenter(center);
       
       // Calculate appropriate zoom level based on boundary size
@@ -77,10 +129,8 @@ export default function PropertyBoundaryDrawer({
       else if (maxDiff > 0.01) zoom = 13;
       else zoom = 14;
       
-      console.log('Calculated zoom:', zoom, 'maxDiff:', maxDiff);
       setMapZoom(zoom);
     } else {
-      console.log('No initial boundary, getting current location');
       // Only get user location for new properties
       getCurrentLocation();
     }
@@ -152,6 +202,41 @@ export default function PropertyBoundaryDrawer({
       onBoundaryComplete(newCoordinates, center);
     } else {
       onBoundaryComplete(newCoordinates, { lat: 0, lng: 0 });
+    }
+  };
+
+  const handlePointDrag = (index: number, newPosition: [number, number]) => {
+    const newCoordinates = [...coordinates];
+    newCoordinates[index] = newPosition;
+    setCoordinates(newCoordinates);
+    
+    if (newCoordinates.length >= 3) {
+      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const center = {
+        lat: latSum / newCoordinates.length,
+        lng: lngSum / newCoordinates.length
+      };
+      
+      onBoundaryComplete(newCoordinates, center);
+    }
+  };
+
+  const handlePointDoubleClick = (index: number) => {
+    if (coordinates.length <= 3) return; // Don't allow deletion if we have minimum points
+    
+    const newCoordinates = coordinates.filter((_, i) => i !== index);
+    setCoordinates(newCoordinates);
+    
+    if (newCoordinates.length >= 3) {
+      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const center = {
+        lat: latSum / newCoordinates.length,
+        lng: lngSum / newCoordinates.length
+      };
+      
+      onBoundaryComplete(newCoordinates, center);
     }
   };
 
