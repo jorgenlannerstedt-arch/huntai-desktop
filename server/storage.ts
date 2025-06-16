@@ -9,6 +9,7 @@ import {
   huntComments,
   trophyCards,
   huntingProperties,
+  huntingAreas,
   propertyInvitations,
   propertyMembers,
   type User,
@@ -32,6 +33,8 @@ import {
   type InsertTrophyCard,
   type HuntingProperty,
   type InsertHuntingProperty,
+  type HuntingArea,
+  type InsertHuntingArea,
   type PropertyInvitation,
   type InsertPropertyInvitation,
   type PropertyMember,
@@ -115,6 +118,15 @@ export interface IStorage {
   deleteProperty(id: number): Promise<void>;
   getPropertyHunts(propertyId: number, userId?: string): Promise<Hunt[]>;
   isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean>;
+  
+  // Hunting area operations
+  createHuntingArea(propertyId: number, area: InsertHuntingArea): Promise<HuntingArea>;
+  getPropertyAreas(propertyId: number): Promise<HuntingArea[]>;
+  getArea(id: number): Promise<HuntingArea | undefined>;
+  updateArea(id: number, updates: Partial<HuntingArea>): Promise<HuntingArea>;
+  deleteArea(id: number): Promise<void>;
+  getAreaHunts(areaId: number, userId?: string): Promise<Hunt[]>;
+  isPointInArea(areaId: number, latitude: number, longitude: number): Promise<boolean>;
   
   // Property invitation operations
   createPropertyInvitation(invitation: InsertPropertyInvitation): Promise<PropertyInvitation>;
@@ -990,6 +1002,81 @@ export class DatabaseStorage implements IStorage {
       ))
       .returning();
     return updated;
+  }
+
+  // Hunting area operations
+  async createHuntingArea(propertyId: number, area: InsertHuntingArea): Promise<HuntingArea> {
+    const [newArea] = await db
+      .insert(huntingAreas)
+      .values({
+        ...area,
+        propertyId,
+      })
+      .returning();
+    return newArea;
+  }
+
+  async getPropertyAreas(propertyId: number): Promise<HuntingArea[]> {
+    return await db
+      .select()
+      .from(huntingAreas)
+      .where(and(
+        eq(huntingAreas.propertyId, propertyId),
+        eq(huntingAreas.isActive, true)
+      ))
+      .orderBy(huntingAreas.createdAt);
+  }
+
+  async getArea(id: number): Promise<HuntingArea | undefined> {
+    const [area] = await db
+      .select()
+      .from(huntingAreas)
+      .where(eq(huntingAreas.id, id));
+    return area;
+  }
+
+  async updateArea(id: number, updates: Partial<HuntingArea>): Promise<HuntingArea> {
+    const [area] = await db
+      .update(huntingAreas)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(huntingAreas.id, id))
+      .returning();
+    return area;
+  }
+
+  async deleteArea(id: number): Promise<void> {
+    await db
+      .update(huntingAreas)
+      .set({ isActive: false })
+      .where(eq(huntingAreas.id, id));
+  }
+
+  async getAreaHunts(areaId: number, userId?: string): Promise<Hunt[]> {
+    let query = db
+      .select()
+      .from(hunts)
+      .where(eq(hunts.areaId, areaId))
+      .orderBy(desc(hunts.huntDate), desc(hunts.id));
+
+    if (userId) {
+      query = db
+        .select()
+        .from(hunts)
+        .where(and(eq(hunts.areaId, areaId), eq(hunts.userId, userId)))
+        .orderBy(desc(hunts.huntDate), desc(hunts.id));
+    }
+
+    return await query;
+  }
+
+  async isPointInArea(areaId: number, latitude: number, longitude: number): Promise<boolean> {
+    const area = await this.getArea(areaId);
+    if (!area || !area.boundaryCoordinates) {
+      return false;
+    }
+
+    const coordinates = area.boundaryCoordinates as number[][];
+    return this.isPointInPolygon(latitude, longitude, coordinates);
   }
 }
 
