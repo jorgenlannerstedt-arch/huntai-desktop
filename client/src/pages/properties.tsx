@@ -368,6 +368,7 @@ export default function PropertiesPage() {
                       }}
                       boundaryCoordinates={property.boundaryCoordinates || []}
                       className="w-full h-full"
+                      propertyId={property.id}
                     />
                   </div>
                   

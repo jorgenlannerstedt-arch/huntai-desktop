@@ -1,17 +1,30 @@
 import { MapContainer, TileLayer, Polygon } from "react-leaflet";
+import { useQuery } from "@tanstack/react-query";
 import "leaflet/dist/leaflet.css";
 
 interface PropertyMinimapProps {
   boundaryCoordinates: number[][];
   center: { lat: number; lng: number };
   className?: string;
+  propertyId?: number;
 }
 
 export default function PropertyMinimap({
   boundaryCoordinates,
   center,
-  className = "w-full h-32"
+  className = "w-full h-32",
+  propertyId
 }: PropertyMinimapProps) {
+  // Fetch hunting areas if propertyId is provided
+  const { data: areas = [] } = useQuery({
+    queryKey: ['/api/properties', propertyId, 'areas'],
+    queryFn: () => fetch(`/api/properties/${propertyId}/areas`).then(res => {
+      if (!res.ok) return [];
+      return res.json();
+    }),
+    enabled: !!propertyId,
+  });
+
   // Convert boundary coordinates for Leaflet format
   const boundaryPositions = boundaryCoordinates?.map(coord => 
     [coord[0], coord[1]] as [number, number]
@@ -67,6 +80,27 @@ export default function PropertyMinimap({
             }}
           />
         )}
+
+        {/* Hunting areas */}
+        {areas && areas.map((area: any) => {
+          const areaPositions = area.boundaryCoordinates?.map((coord: number[]) => 
+            [coord[0], coord[1]] as [number, number]
+          ) || [];
+          
+          return areaPositions.length >= 3 ? (
+            <Polygon
+              key={`area-${area.id}`}
+              positions={areaPositions}
+              pathOptions={{
+                color: '#10b981',
+                weight: 1.5,
+                opacity: 0.8,
+                fillColor: '#10b981',
+                fillOpacity: 0.15,
+              }}
+            />
+          ) : null;
+        })}
       </MapContainer>
     </div>
   );
