@@ -8,6 +8,7 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
+import { generateGuestAccessPage, generateErrorPage } from './guest-page-generator';
 import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail } from "./email-service";
