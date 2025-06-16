@@ -360,17 +360,19 @@ export default function PropertiesPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <div className="h-32 bg-gray-100 rounded-lg mb-4 overflow-hidden">
-                    <PropertyMinimap
-                      center={{
-                        lat: property.centerLatitude,
-                        lng: property.centerLongitude
-                      }}
-                      boundaryCoordinates={property.boundaryCoordinates || []}
-                      className="w-full h-full"
-                      propertyId={property.id}
-                    />
-                  </div>
+                  <Link href={`/property/${property.id}`} className="block">
+                    <div className="h-32 bg-gray-100 rounded-lg mb-4 overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+                      <PropertyMinimap
+                        center={{
+                          lat: property.centerLatitude,
+                          lng: property.centerLongitude
+                        }}
+                        boundaryCoordinates={property.boundaryCoordinates || []}
+                        className="w-full h-full"
+                        propertyId={property.id}
+                      />
+                    </div>
+                  </Link>
                   
                   <div className="flex items-center justify-between text-sm text-gray-600">
                     <div className="flex items-center gap-1">
@@ -388,12 +390,6 @@ export default function PropertiesPage() {
                       <Button size="sm" className="w-full" variant="outline">
                         <Eye className="h-4 w-4 mr-1" />
                         Visa
-                      </Button>
-                    </Link>
-                    <Link href={`/properties/${property.id}/edit`} className="flex-1">
-                      <Button size="sm" className="w-full" variant="outline">
-                        <Settings className="h-4 w-4 mr-1" />
-                        Redigera
                       </Button>
                     </Link>
                   </div>
