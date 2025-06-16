@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Save } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
@@ -34,6 +35,9 @@ export default function PropertyEditPage() {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [boundaryCoordinates, setBoundaryCoordinates] = useState<number[][]>([]);
+  const [showAreaDialog, setShowAreaDialog] = useState(false);
+  const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
+  const [areaName, setAreaName] = useState("");
 
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],

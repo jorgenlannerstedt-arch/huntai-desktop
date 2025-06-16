@@ -3,13 +3,15 @@ import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polylin
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
-import { MapPin, Trash2, RotateCcw, Navigation } from "lucide-react";
+import { MapPin, Trash2, RotateCcw, Navigation, Plus } from "lucide-react";
 
 interface PropertyBoundaryDrawerProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
   className?: string;
   initialBoundary?: number[][];
   editMode?: boolean;
+  onAddHuntingArea?: () => void;
+  showAddAreaButton?: boolean;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -132,7 +134,9 @@ export default function PropertyBoundaryDrawer({
   onBoundaryComplete, 
   className = "",
   initialBoundary = [],
-  editMode = false
+  editMode = false,
+  onAddHuntingArea,
+  showAddAreaButton = false
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
@@ -341,6 +345,17 @@ export default function PropertyBoundaryDrawer({
             <Navigation className="h-4 w-4 mr-1" />
             {isLoadingLocation ? "Söker..." : "Hitta min plats"}
           </Button>
+          {showAddAreaButton && editMode && onAddHuntingArea && (
+            <Button
+              type="button"
+              size="sm"
+              onClick={onAddHuntingArea}
+              className="bg-orange-600 text-white hover:bg-orange-700"
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              Lägg till Jaktområde
+            </Button>
+          )}
           {coordinates.length > 0 && (
             <Button
               type="button"
