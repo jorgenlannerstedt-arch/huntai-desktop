@@ -292,9 +292,9 @@ export default function PropertyEditPage() {
 
           <div className="lg:col-span-2">
             <Card>
-              <CardContent className="p-0">
+              <CardContent className="p-6">
                 {property && (
-                  <div className="h-[500px] w-full">
+                  <div className="h-[600px] w-full">
                     <PropertyBoundaryDrawer
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
