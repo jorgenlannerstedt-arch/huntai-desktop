@@ -746,14 +746,7 @@ export class DatabaseStorage implements IStorage {
       memberCount: parseInt(row.member_count),
     } as HuntingProperty & { memberCount: number };
     
-    console.log('🏠 getProperty returning:', {
-      id: property.id,
-      name: property.name,
-      centerLatitude: property.centerLatitude,
-      centerLongitude: property.centerLongitude,
-      boundaryCoordinatesLength: property.boundaryCoordinates?.length,
-      firstCoord: property.boundaryCoordinates?.[0]
-    });
+
     
     return property;
   }
