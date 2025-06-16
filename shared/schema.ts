@@ -187,7 +187,8 @@ export const propertyInvitations = pgTable("property_invitations", {
   id: serial("id").primaryKey(),
   propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
   invitedBy: varchar("invited_by", { length: 255 }).notNull(),
-  invitedEmail: varchar("invited_email", { length: 255 }).notNull(),
+  invitedEmail: varchar("invited_email", { length: 255 }), // nullable - either email or phone required
+  invitedPhone: varchar("invited_phone", { length: 50 }), // nullable - either email or phone required
   invitedUserId: varchar("invited_user_id", { length: 255 }), // null until user accepts
   status: varchar("status", { length: 50 }).default("pending").notNull(), // pending, accepted, declined
   permissions: jsonb("permissions").default(["contribute_hunts"]).notNull(), // ["contribute_hunts", "view_analytics"]
@@ -412,7 +413,13 @@ export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitat
   id: true,
   createdAt: true,
   updatedAt: true,
-});
+}).refine(
+  (data) => data.invitedEmail || data.invitedPhone,
+  {
+    message: "Either email or phone number is required",
+    path: ["invitedEmail"],
+  }
+);
 
 export const insertPropertyMemberSchema = createInsertSchema(propertyMembers).omit({
   id: true,
