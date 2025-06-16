@@ -92,10 +92,10 @@ export default function PropertyMinimap({
               key={`area-${area.id}`}
               positions={areaPositions}
               pathOptions={{
-                color: '#10b981',
+                color: '#FF6B35',
                 weight: 1.5,
                 opacity: 0.8,
-                fillColor: '#10b981',
+                fillColor: '#FF6B35',
                 fillOpacity: 0.15,
               }}
             />

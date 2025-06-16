@@ -719,10 +719,10 @@ export default function PropertyDetailPage() {
                         key={`area-${area.id}`}
                         positions={area.boundaryCoordinates as [number, number][]}
                         pathOptions={{
-                          color: '#10b981',
+                          color: '#ff7800',
                           weight: 2,
                           opacity: 0.8,
-                          fillColor: '#10b981',
+                          fillColor: '#ff7800',
                           fillOpacity: showHeatmap ? 0 : 0.15 // Lighter fill in normal mode, no fill in heatmap mode
                         }}
                       >
