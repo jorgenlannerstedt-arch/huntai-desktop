@@ -1,22 +1,25 @@
 import type { Request } from 'express';
 
 export function getBaseUrl(req: Request): string {
-  // In production, use the actual domain
+  // Get host and protocol information
   const host = req.get('host') || 'localhost:5000';
-  const protocol = req.secure || req.get('x-forwarded-proto') === 'https' ? 'https' : 'http';
+  const forwardedProto = req.get('x-forwarded-proto');
+  const isSecure = req.secure || forwardedProto === 'https';
   
-  // For Replit deployments, always use https and the proper domain
-  if (host.includes('.replit.') || host.includes('.repl.co')) {
+  // Check if we're in a production environment
+  const isProduction = process.env.NODE_ENV === 'production' || 
+                      host.includes('.replit.') || 
+                      host.includes('.repl.co') ||
+                      !host.includes('localhost');
+  
+  // For production environments, always use https
+  if (isProduction) {
     return `https://${host}`;
   }
   
-  // For local development
-  if (host.includes('localhost') || host.includes('127.0.0.1')) {
-    return `${protocol}://${host}`;
-  }
-  
-  // Default to https for any other domain
-  return `https://${host}`;
+  // For local development, respect the original protocol
+  const protocol = isSecure ? 'https' : 'http';
+  return `${protocol}://${host}`;
 }
 
 export function getGuestAccessUrl(req: Request, qrCode: string): string {
