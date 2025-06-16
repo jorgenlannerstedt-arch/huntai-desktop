@@ -439,10 +439,13 @@ export default function PropertyDetailPage() {
         return res.json();
       });
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      const hasEmail = guestEmail && guestEmail.trim();
       toast({
         title: "Gästjägarinbjudan skapad",
-        description: "QR-koden har genererats för gästjägaren.",
+        description: hasEmail 
+          ? "QR-kod genererad och e-post skickas till gästjägaren."
+          : "QR-kod genererad. Dela QR-koden manuellt med gästjägaren.",
       });
       setGuestName("");
       setGuestPhone("");

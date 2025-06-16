@@ -123,8 +123,14 @@ export async function sendGuestInvitationEmail(
     
     console.log(`Guest invitation email sent to ${guestEmail}`);
     return true;
-  } catch (error) {
-    console.error('SendGrid email error:', error);
+  } catch (error: any) {
+    if (error.code === 401) {
+      console.error('SendGrid authentication failed - check API key validity and permissions');
+    } else if (error.code === 403) {
+      console.error('SendGrid access forbidden - check API key permissions for Mail Send');
+    } else {
+      console.error('SendGrid email error:', error.message || error);
+    }
     return false;
   }
 }

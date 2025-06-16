@@ -1398,8 +1398,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: emailSent,
         message: emailSent 
           ? "Test e-post skickad framgångsrikt!" 
-          : "E-postfunktion är inte konfigurerad (SENDGRID_API_KEY saknas)",
-        emailConfigured: !!process.env.SENDGRID_API_KEY
+          : "SendGrid API-nyckel är ogiltig eller saknar behörigheter. Kontrollera att nyckeln har 'Mail Send' behörighet.",
+        emailConfigured: !!process.env.SENDGRID_API_KEY,
+        apiKeyPresent: !!process.env.SENDGRID_API_KEY
       });
     } catch (error) {
       console.error('Test email error:', error);
