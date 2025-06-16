@@ -17,6 +17,7 @@ import Admin from "@/pages/admin";
 import Properties from "@/pages/properties";
 import PropertyDetail from "@/pages/property-detail";
 import PropertyEdit from "@/pages/property-edit";
+import GuestAccess from "@/pages/guest-access";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();

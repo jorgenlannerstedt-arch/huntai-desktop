@@ -411,6 +411,95 @@ export default function PropertyDetailPage() {
     },
   });
 
+  // Guest hunter invitation queries and mutations
+  const { data: guestInvitations } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'guest-invitations'],
+    queryFn: async () => {
+      const res = await fetch(`/api/properties/${params?.id}/guest-invitations`);
+      if (!res.ok) throw new Error('Failed to fetch guest invitations');
+      return res.json();
+    },
+    enabled: !!params?.id,
+  });
+
+  const createGuestInvitationMutation = useMutation({
+    mutationFn: async (invitationData: { guestName: string; guestPhone?: string; guestEmail?: string; huntStartDate: string; huntEndDate: string }) => {
+      return fetch(`/api/properties/${params?.id}/guest-invitations`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(invitationData),
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte skapa gästjägarinbjudan');
+        return res.json();
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Gästjägarinbjudan skapad",
+        description: "QR-koden har genererats för gästjägaren.",
+      });
+      setGuestName("");
+      setGuestPhone("");
+      setGuestEmail("");
+      setHuntStartDate("");
+      setHuntEndDate("");
+      setShowGuestInviteDialog(false);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte skapa gästjägarinbjudan.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteGuestInvitationMutation = useMutation({
+    mutationFn: async (invitationId: number) => {
+      return fetch(`/api/properties/${params?.id}/guest-invitations/${invitationId}`, {
+        method: 'DELETE',
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte ta bort gästjägarinbjudan');
+        return res.json();
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Gästjägarinbjudan borttagen",
+        description: "Inbjudan har tagits bort framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte ta bort gästjägarinbjudan.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleCreateGuestInvitation = () => {
+    if (!guestName.trim() || !huntStartDate || !huntEndDate) return;
+    
+    createGuestInvitationMutation.mutate({
+      guestName: guestName.trim(),
+      guestPhone: guestPhone.trim() || undefined,
+      guestEmail: guestEmail.trim() || undefined,
+      huntStartDate,
+      huntEndDate,
+    });
+  };
+
+  const handleDeleteGuestInvitation = (invitationId: number, guestName: string) => {
+    if (window.confirm(`Är du säker på att du vill ta bort inbjudan för ${guestName}?`)) {
+      deleteGuestInvitationMutation.mutate(invitationId);
+    }
+  };
+
   const handleCreateArea = () => {
     if (!areaName.trim() || areaBoundary.length < 3) return;
     
@@ -694,6 +783,90 @@ export default function PropertyDetailPage() {
             </DialogContent>
           </Dialog>
 
+          {/* Guest Hunter Invitation Dialog */}
+          <Dialog open={showGuestInviteDialog} onOpenChange={setShowGuestInviteDialog}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>Bjud in Gästjägare</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="guest-name">Namn</Label>
+                  <Input
+                    id="guest-name"
+                    placeholder="Förnamn Efternamn"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="guest-phone">Telefonnummer (valfritt)</Label>
+                  <Input
+                    id="guest-phone"
+                    type="tel"
+                    placeholder="+46 70 123 45 67"
+                    value={guestPhone}
+                    onChange={(e) => setGuestPhone(e.target.value)}
+                  />
+                </div>
+                
+                <div>
+                  <Label htmlFor="guest-email">E-post (valfritt)</Label>
+                  <Input
+                    id="guest-email"
+                    type="email"
+                    placeholder="namn@exempel.se"
+                    value={guestEmail}
+                    onChange={(e) => setGuestEmail(e.target.value)}
+                  />
+                </div>
+                
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label htmlFor="hunt-start-date">Jaktstart</Label>
+                    <Input
+                      id="hunt-start-date"
+                      type="datetime-local"
+                      value={huntStartDate}
+                      onChange={(e) => setHuntStartDate(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="hunt-end-date">Jaktslut</Label>
+                    <Input
+                      id="hunt-end-date"
+                      type="datetime-local"
+                      value={huntEndDate}
+                      onChange={(e) => setHuntEndDate(e.target.value)}
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleCreateGuestInvitation}
+                    disabled={
+                      !guestName.trim() || 
+                      !huntStartDate || 
+                      !huntEndDate ||
+                      createGuestInvitationMutation.isPending
+                    }
+                    className="flex-1"
+                  >
+                    {createGuestInvitationMutation.isPending ? 'Skapar...' : 'Skapa QR-kod'}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowGuestInviteDialog(false)}
+                  >
+                    Avbryt
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
           {/* Add Hunting Area Dialog */}
           <Dialog open={showAreaDialog} onOpenChange={setShowAreaDialog}>
             <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
@@ -759,6 +932,19 @@ export default function PropertyDetailPage() {
                 <DialogTitle>Medlemmar på {property.name}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
+                {/* Guest Hunter Invitation Button */}
+                <div className="flex justify-between items-center pb-4 border-b">
+                  <h3 className="text-lg font-medium">Permanenta medlemmar</h3>
+                  <Button
+                    onClick={() => setShowGuestInviteDialog(true)}
+                    variant="outline"
+                    size="sm"
+                    className="text-orange-600 border-orange-600 hover:bg-orange-50"
+                  >
+                    <UserPlus className="h-4 w-4 mr-2" />
+                    Bjud in gäst
+                  </Button>
+                </div>
                 {members.length === 0 ? (
                   <div className="text-center py-8">
                     <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
@@ -790,10 +976,10 @@ export default function PropertyDetailPage() {
                                   : member.user.username || 'Okänd användare'}
                               </p>
                               {member.role === 'owner' && (
-                                <Crown className="h-4 w-4 text-yellow-500" title="Ägare" />
+                                <Crown className="h-4 w-4 text-yellow-500" />
                               )}
                               {member.role === 'contributor' && (
-                                <Shield className="h-4 w-4 text-blue-500" title="Bidragsgivare" />
+                                <Shield className="h-4 w-4 text-blue-500" />
                               )}
                             </div>
                             <p className="text-sm text-gray-500">
@@ -825,6 +1011,80 @@ export default function PropertyDetailPage() {
                     ))}
                   </div>
                 )}
+
+                {/* Guest Hunter Invitations Section */}
+                {guestInvitations && guestInvitations.length > 0 && (
+                  <div className="space-y-4 pt-4 border-t">
+                    <h3 className="text-lg font-medium">Gästjägarinbjudningar</h3>
+                    <div className="space-y-3">
+                      {guestInvitations.map((invitation: any) => {
+                        const now = new Date();
+                        const startDate = new Date(invitation.huntStartDate);
+                        const endDate = new Date(invitation.huntEndDate);
+                        const isActive = now >= startDate && now <= endDate;
+                        const isUpcoming = now < startDate;
+                        const isExpired = now > endDate;
+                        
+                        return (
+                          <div key={invitation.id} className="flex items-center justify-between p-4 border rounded-lg">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                                <UserPlus className="h-5 w-5 text-orange-600" />
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <p className="font-medium">{invitation.guestName}</p>
+                                  <span className={`px-2 py-1 text-xs rounded-full ${
+                                    isActive ? 'bg-green-100 text-green-800' :
+                                    isUpcoming ? 'bg-blue-100 text-blue-800' :
+                                    'bg-gray-100 text-gray-800'
+                                  }`}>
+                                    {isActive ? 'Aktiv' : isUpcoming ? 'Kommande' : 'Avslutad'}
+                                  </span>
+                                </div>
+                                <p className="text-sm text-gray-500">
+                                  {startDate.toLocaleDateString('sv-SE')} - {endDate.toLocaleDateString('sv-SE')}
+                                </p>
+                                {invitation.guestPhone && (
+                                  <p className="text-xs text-gray-400">{invitation.guestPhone}</p>
+                                )}
+                                {invitation.guestEmail && (
+                                  <p className="text-xs text-gray-400">{invitation.guestEmail}</p>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  const url = `${window.location.origin}/guest-access/${invitation.qrCode}`;
+                                  navigator.clipboard.writeText(url);
+                                  toast({
+                                    title: "Länk kopierad",
+                                    description: "QR-kodlänken har kopierats till urklipp.",
+                                  });
+                                }}
+                              >
+                                Kopiera QR-länk
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => handleDeleteGuestInvitation(invitation.id, invitation.guestName)}
+                                disabled={deleteGuestInvitationMutation.isPending}
+                                className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex justify-end pt-4 border-t">
                   <Button
                     variant="outline"
