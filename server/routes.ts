@@ -9,6 +9,7 @@ import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, ins
 import { z } from "zod";
 import multer from "multer";
 import { generateGuestAccessPage, generateErrorPage } from './guest-page-generator';
+import { getGuestAccessUrl } from './url-helper';
 import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail } from "./email-service";
@@ -1322,7 +1323,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (guestEmail) {
         try {
           const property = await storage.getProperty(propertyId);
-          const qrCodeUrl = `${req.protocol}://${req.get('host')}/guest-access/${qrCode}`;
+          const qrCodeUrl = getGuestAccessUrl(req, qrCode);
           
           const emailSent = await sendGuestInvitationEmail(
             guestEmail,
@@ -1463,7 +1464,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
-      const testQrUrl = `${req.protocol}://${req.get('host')}/guest-access/test-demo-qr`;
+      const testQrUrl = getGuestAccessUrl(req, 'test-demo-qr');
       
       const emailSent = await sendGuestInvitationEmail(
         email,
@@ -1508,7 +1509,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const property = await storage.getProperty(invitation.propertyId);
-      const qrCodeUrl = `${req.protocol}://${req.get('host')}/guest-access/${qrCode}`;
+      const qrCodeUrl = getGuestAccessUrl(req, qrCode);
       
       const emailHtml = generateEmailPreview(
         invitation.guestName,
