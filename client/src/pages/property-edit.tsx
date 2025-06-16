@@ -209,6 +209,7 @@ export default function PropertyEditPage() {
                       <div>Coordinates length: {property.boundaryCoordinates?.length || 0}</div>
                     </div>
                     <PropertyBoundaryDrawer
+                      key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
                       onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                         setBoundaryCoordinates(coordinates);
