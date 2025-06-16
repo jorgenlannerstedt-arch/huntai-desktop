@@ -1129,7 +1129,10 @@ export class DatabaseStorage implements IStorage {
       })
       .from(guestHunterInvitations)
       .leftJoin(users, eq(guestHunterInvitations.createdBy, users.id))
-      .where(eq(guestHunterInvitations.propertyId, propertyId))
+      .where(and(
+        eq(guestHunterInvitations.propertyId, propertyId),
+        eq(guestHunterInvitations.isActive, true)
+      ))
       .orderBy(desc(guestHunterInvitations.createdAt));
 
     return result.map(row => ({

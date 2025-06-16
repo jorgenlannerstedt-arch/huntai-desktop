@@ -473,33 +473,16 @@ export default function PropertyDetailPage() {
         return res.json();
       });
     },
-    onMutate: async (invitationId: number) => {
-      // Cancel any outgoing refetches
-      await queryClient.cancelQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
-      
-      // Snapshot the previous value
-      const previousInvitations = queryClient.getQueryData(['/api/properties', params?.id, 'guest-invitations']);
-      
-      // Optimistically update to remove the invitation
-      queryClient.setQueryData(['/api/properties', params?.id, 'guest-invitations'], (old: any[]) => {
-        return old?.filter(invitation => invitation.id !== invitationId) || [];
-      });
-      
-      return { previousInvitations };
-    },
     onSuccess: () => {
       toast({
         title: "Gästjägarinbjudan borttagen",
         description: "Inbjudan har tagits bort framgångsrikt.",
       });
-      // Ensure cache is fresh
+      // Force a fresh fetch from the server
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
+      queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
     },
-    onError: (error: any, invitationId, context) => {
-      // Rollback optimistic update on error
-      if (context?.previousInvitations) {
-        queryClient.setQueryData(['/api/properties', params?.id, 'guest-invitations'], context.previousInvitations);
-      }
+    onError: (error: any) => {
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte ta bort gästjägarinbjudan.",
