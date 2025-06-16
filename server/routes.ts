@@ -1456,6 +1456,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Test email functionality
+  // URL generation test endpoint
+  app.get('/api/test-url/:qrCode', (req: any, res) => {
+    const { qrCode } = req.params;
+    const guestAccessUrl = getGuestAccessUrl(req, qrCode);
+    const baseUrl = getBaseUrl(req);
+    
+    res.json({
+      qrCode,
+      baseUrl,
+      guestAccessUrl,
+      host: req.get('host'),
+      protocol: req.secure ? 'https' : 'http',
+      forwardedProto: req.get('x-forwarded-proto'),
+      isReplit: req.get('host')?.includes('.replit.') || req.get('host')?.includes('.repl.co')
+    });
+  });
+
   app.post('/api/test-email', async (req: any, res) => {
     const { email, name } = req.body;
     
