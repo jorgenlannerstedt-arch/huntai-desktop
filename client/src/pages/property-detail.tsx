@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import { SPECIES_OPTIONS } from "@shared/schema";
@@ -158,6 +158,8 @@ export default function PropertyDetailPage() {
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
+  const [invitePhone, setInvitePhone] = useState("");
+  const [inviteMethod, setInviteMethod] = useState<"email" | "phone">("email");
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [areaName, setAreaName] = useState("");
   const [areaDescription, setAreaDescription] = useState("");
@@ -276,13 +278,13 @@ export default function PropertyDetailPage() {
   });
 
   const inviteHunterMutation = useMutation({
-    mutationFn: async (email: string) => {
+    mutationFn: async (inviteData: { email?: string; phone?: string }) => {
       const response = await fetch(`/api/properties/${params?.id}/invite`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(inviteData),
       });
       if (!response.ok) {
         throw new Error('Failed to send invitation');
@@ -296,6 +298,7 @@ export default function PropertyDetailPage() {
       });
       setShowInviteDialog(false);
       setInviteEmail("");
+      setInvitePhone("");
     },
     onError: (error) => {
       toast({
@@ -315,8 +318,13 @@ export default function PropertyDetailPage() {
   };
 
   const handleInviteHunter = () => {
-    if (!inviteEmail.trim()) return;
-    inviteHunterMutation.mutate(inviteEmail.trim());
+    if (inviteMethod === "email") {
+      if (!inviteEmail.trim()) return;
+      inviteHunterMutation.mutate({ email: inviteEmail.trim() });
+    } else {
+      if (!invitePhone.trim()) return;
+      inviteHunterMutation.mutate({ phone: invitePhone.trim() });
+    }
   };
 
   const createAreaMutation = useMutation({

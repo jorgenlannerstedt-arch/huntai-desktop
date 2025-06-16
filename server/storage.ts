@@ -903,6 +903,9 @@ export class DatabaseStorage implements IStorage {
         lastName: row.inviter_last_name,
         email: row.inviter_email,
         profileImageUrl: row.inviter_profile_image_url,
+        country: null,
+        createdAt: null,
+        updatedAt: null,
       },
     }));
   }
@@ -986,6 +989,9 @@ export class DatabaseStorage implements IStorage {
         lastName: row.last_name,
         email: row.email,
         profileImageUrl: row.profile_image_url,
+        country: null,
+        createdAt: null,
+        updatedAt: null,
       },
     }));
   }
