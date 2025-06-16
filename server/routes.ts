@@ -10,6 +10,7 @@ import { z } from "zod";
 import multer from "multer";
 import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
+import { sendGuestInvitationEmail } from "./email-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -1314,6 +1315,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
         expiresAt,
         isActive: true,
       });
+
+      // Send email if email address is provided
+      if (guestEmail) {
+        try {
+          const property = await storage.getProperty(propertyId);
+          const qrCodeUrl = `${req.protocol}://${req.get('host')}/guest-access/${qrCode}`;
+          
+          const emailSent = await sendGuestInvitationEmail(
+            guestEmail,
+            guestName,
+            property?.name || 'Jaktmark',
+            qrCodeUrl,
+            huntStartDate,
+            huntEndDate
+          );
+          
+          if (emailSent) {
+            console.log(`✅ Guest invitation email sent successfully to ${guestEmail}`);
+          } else {
+            console.log(`⚠️ Email sending disabled (no SENDGRID_API_KEY) - would send to ${guestEmail}`);
+            console.log(`📧 Email content ready: QR code ${qrCodeUrl} for ${guestName} at ${property?.name}`);
+          }
+        } catch (emailError) {
+          console.error('❌ Error sending guest invitation email:', emailError);
+        }
+      }
       
       res.json(invitation);
     } catch (error) {
@@ -1345,6 +1372,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
       qrCode: "test-demo-qr",
       timestamp: new Date().toISOString()
     });
+  });
+
+  // Test email functionality
+  app.post('/api/test-email', async (req: any, res) => {
+    const { email, name } = req.body;
+    
+    if (!email || !name) {
+      return res.status(400).json({ message: "E-post och namn krävs" });
+    }
+
+    try {
+      const testQrUrl = `${req.protocol}://${req.get('host')}/guest-access/test-demo-qr`;
+      
+      const emailSent = await sendGuestInvitationEmail(
+        email,
+        name,
+        "Test Jaktmark",
+        testQrUrl,
+        "2025-06-20",
+        "2025-06-22"
+      );
+      
+      res.json({
+        success: emailSent,
+        message: emailSent 
+          ? "Test e-post skickad framgångsrikt!" 
+          : "E-postfunktion är inte konfigurerad (SENDGRID_API_KEY saknas)",
+        emailConfigured: !!process.env.SENDGRID_API_KEY
+      });
+    } catch (error) {
+      console.error('Test email error:', error);
+      res.status(500).json({ message: "Fel vid e-posttest" });
+    }
   });
 
   app.get('/api/guest-access/:qrCode', async (req: any, res) => {
