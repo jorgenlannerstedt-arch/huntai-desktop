@@ -49,6 +49,15 @@ export default function PropertyEditPage() {
     enabled: !!params?.id,
   });
 
+  const { data: areas = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'areas'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/areas`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch areas');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
   useEffect(() => {
     if (property) {
       setName(property.name);
@@ -345,6 +354,7 @@ export default function PropertyEditPage() {
                     }}
                     propertyBoundary={property?.boundaryCoordinates || []}
                     initialCenter={[property?.centerLatitude || 59.3293, property?.centerLongitude || 18.0686]}
+                    existingAreas={areas}
                     className="h-full"
                   />
                 </div>

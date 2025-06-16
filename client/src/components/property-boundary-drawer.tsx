@@ -14,6 +14,13 @@ interface PropertyBoundaryDrawerProps {
   showAddAreaButton?: boolean;
   propertyBoundary?: number[][];
   initialCenter?: [number, number];
+  existingAreas?: Array<{
+    id: number;
+    name: string;
+    boundaryCoordinates: number[][];
+    centerLatitude: number;
+    centerLongitude: number;
+  }>;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -143,7 +150,8 @@ export default function PropertyBoundaryDrawer({
   onAddHuntingArea,
   showAddAreaButton = false,
   propertyBoundary = [],
-  initialCenter
+  initialCenter,
+  existingAreas = []
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
@@ -410,6 +418,21 @@ export default function PropertyBoundaryDrawer({
               }}
             />
           )}
+          
+          {/* Show existing hunting areas */}
+          {existingAreas.map((area, index) => (
+            <Polygon
+              key={`area-${area.id}`}
+              positions={area.boundaryCoordinates as [number, number][]}
+              pathOptions={{
+                color: '#10b981',
+                weight: 2,
+                opacity: 0.8,
+                fillColor: '#10b981',
+                fillOpacity: 0.2
+              }}
+            />
+          ))}
           
           {/* Show polygon if we have at least 3 points */}
           {coordinates.length >= 3 && (
