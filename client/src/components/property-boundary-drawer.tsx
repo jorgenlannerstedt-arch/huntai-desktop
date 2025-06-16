@@ -314,11 +314,30 @@ export default function PropertyBoundaryDrawer({
               }}
             />
           )}
+          
+          {/* Show draggable points for editing existing boundaries */}
+          {editMode && coordinates.map((coord, index) => (
+            <DraggableBoundaryPoint
+              key={`point-${index}`}
+              position={coord as [number, number]}
+              index={index}
+              onDragEnd={handlePointDrag}
+              onDoubleClick={handlePointDoubleClick}
+            />
+          ))}
         </MapContainer>
       </div>
       
       <div className="mt-3 text-xs text-gray-500">
-        Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns.
+        {editMode ? (
+          <>
+            Dra orange punkter för att flytta gränser. Dubbelklicka på en punkt för att ta bort den (minst 3 punkter krävs).
+            <br />
+            Klicka på kartan för att lägga till nya punkter.
+          </>
+        ) : (
+          "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
+        )}
       </div>
     </div>
   );
