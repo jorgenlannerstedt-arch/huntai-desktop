@@ -647,7 +647,7 @@ export default function PropertyDetailPage() {
               <div className="w-full h-full flex flex-col">
                 {/* Edit and Fullscreen buttons */}
                 <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-between items-center">
                     <Button
                       variant="outline"
                       size="sm"
