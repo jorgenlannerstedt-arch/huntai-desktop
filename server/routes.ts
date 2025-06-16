@@ -11,6 +11,7 @@ import multer from "multer";
 import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail } from "./email-service";
+import { generateEmailPreview } from "./email-preview";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -1405,6 +1406,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Test email error:', error);
       res.status(500).json({ message: "Fel vid e-posttest" });
+    }
+  });
+
+  // Email preview endpoint for manual sharing
+  app.get('/api/email-preview/:qrCode', async (req: any, res) => {
+    try {
+      const { qrCode } = req.params;
+      const invitation = await storage.getGuestHunterInvitationByQr(qrCode);
+      
+      if (!invitation) {
+        return res.status(404).send('<h1>Inbjudan hittades inte</h1>');
+      }
+
+      const property = await storage.getProperty(invitation.propertyId);
+      const qrCodeUrl = `${req.protocol}://${req.get('host')}/guest-access/${qrCode}`;
+      
+      const emailHtml = generateEmailPreview(
+        invitation.guestName,
+        property?.name || 'Jaktmark',
+        qrCodeUrl,
+        invitation.huntStartDate.toISOString().split('T')[0],
+        invitation.huntEndDate.toISOString().split('T')[0]
+      );
+      
+      res.setHeader('Content-Type', 'text/html');
+      res.send(emailHtml);
+    } catch (error) {
+      console.error('Email preview error:', error);
+      res.status(500).send('<h1>Fel vid generering av e-postförhandsvisning</h1>');
     }
   });
 

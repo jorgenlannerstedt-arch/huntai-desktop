@@ -1107,6 +1107,16 @@ export default function PropertyDetailPage() {
                               <Button
                                 variant="outline"
                                 size="sm"
+                                onClick={() => {
+                                  const emailPreviewUrl = `${window.location.origin}/api/email-preview/${invitation.qrCode}`;
+                                  window.open(emailPreviewUrl, '_blank');
+                                }}
+                              >
+                                Förhandsgranska e-post
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
                                 onClick={() => handleDeleteGuestInvitation(invitation.id, invitation.guestName)}
                                 disabled={deleteGuestInvitationMutation.isPending}
                                 className="text-red-600 hover:text-red-700 hover:bg-red-50"
