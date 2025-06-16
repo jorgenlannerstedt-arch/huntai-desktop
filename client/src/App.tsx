@@ -18,6 +18,7 @@ import Properties from "@/pages/properties";
 import PropertyDetail from "@/pages/property-detail";
 import PropertyEdit from "@/pages/property-edit";
 import GuestAccess from "@/pages/guest-access";
+import QRTest from "@/pages/qr-test";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -37,6 +38,7 @@ function Router() {
           <Route path="/properties" component={Properties} />
           <Route path="/property/:id" component={PropertyDetail} />
           <Route path="/properties/:id/edit" component={PropertyEdit} />
+          <Route path="/qr-test" component={QRTest} />
           <Route path="/settings" component={Settings} />
           <Route path="/admin" component={Admin} />
         </>

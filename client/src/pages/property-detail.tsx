@@ -1113,7 +1113,7 @@ export default function PropertyDetailPage() {
 
           {/* QR Code Display Dialog */}
           <Dialog open={showQRDialog} onOpenChange={setShowQRDialog}>
-            <DialogContent className="max-w-md">
+            <DialogContent className="max-w-md" data-dialog="qr-code">
               <DialogHeader>
                 <DialogTitle>QR-kod för {currentGuestName}</DialogTitle>
               </DialogHeader>
