@@ -5,7 +5,7 @@ import { db } from "./db";
 import { users } from "@shared/schema";
 import { and, sql } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema } from "@shared/schema";
+import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import { getWeatherData } from "./weather";
@@ -1285,6 +1285,105 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating member role:", error);
       res.status(500).json({ message: "Misslyckades att uppdatera medlemsroll" });
+    }
+  });
+
+  // Guest hunter invitation routes
+  app.post('/api/properties/:id/guest-invitations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const propertyId = parseInt(req.params.id);
+      const { guestName, guestPhone, guestEmail, huntStartDate, huntEndDate } = req.body;
+      
+      // Generate unique QR code
+      const qrCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      
+      // Set expiration to hunt end date + 1 day for cleanup
+      const expiresAt = new Date(huntEndDate);
+      expiresAt.setDate(expiresAt.getDate() + 1);
+      
+      const invitation = await storage.createGuestHunterInvitation({
+        propertyId,
+        createdBy: userId,
+        guestName,
+        guestPhone: guestPhone || null,
+        guestEmail: guestEmail || null,
+        qrCode,
+        huntStartDate: new Date(huntStartDate),
+        huntEndDate: new Date(huntEndDate),
+        expiresAt,
+        isActive: true,
+      });
+      
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error creating guest invitation:", error);
+      res.status(500).json({ message: "Misslyckades att skapa gästjägarinbjudan" });
+    }
+  });
+
+  app.get('/api/properties/:id/guest-invitations', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const invitations = await storage.getGuestHunterInvitations(propertyId);
+      res.json(invitations);
+    } catch (error) {
+      console.error("Error fetching guest invitations:", error);
+      res.status(500).json({ message: "Misslyckades att hämta gästjägarinbjudningar" });
+    }
+  });
+
+  app.get('/api/guest-access/:qrCode', async (req: any, res) => {
+    try {
+      const qrCode = req.params.qrCode;
+      const invitation = await storage.getGuestHunterInvitationByQr(qrCode);
+      
+      if (!invitation || !invitation.isActive || invitation.expiresAt < new Date()) {
+        return res.status(404).json({ message: "Ogiltig eller utgången inbjudan" });
+      }
+      
+      // Check if hunt period is active
+      const now = new Date();
+      if (now < invitation.huntStartDate || now > invitation.huntEndDate) {
+        return res.status(403).json({ message: "Jaktperioden är inte aktiv" });
+      }
+      
+      // Mark as used if not already used
+      if (!invitation.usedAt) {
+        await storage.updateGuestHunterInvitation(invitation.id, {
+          usedAt: new Date(),
+        });
+      }
+      
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error accessing guest invitation:", error);
+      res.status(500).json({ message: "Misslyckades att komma åt gästjägarinbjudan" });
+    }
+  });
+
+  app.put('/api/properties/:id/guest-invitations/:invitationId', isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.invitationId);
+      const updates = req.body;
+      
+      const invitation = await storage.updateGuestHunterInvitation(invitationId, updates);
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error updating guest invitation:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera gästjägarinbjudan" });
+    }
+  });
+
+  app.delete('/api/properties/:id/guest-invitations/:invitationId', isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.invitationId);
+      
+      await storage.deleteGuestHunterInvitation(invitationId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting guest invitation:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort gästjägarinbjudan" });
     }
   });
 

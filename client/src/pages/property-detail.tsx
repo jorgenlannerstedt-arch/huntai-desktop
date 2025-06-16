@@ -162,6 +162,12 @@ export default function PropertyDetailPage() {
   const [inviteMethod, setInviteMethod] = useState<"email" | "phone">("email");
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
+  const [showGuestInviteDialog, setShowGuestInviteDialog] = useState(false);
+  const [guestName, setGuestName] = useState("");
+  const [guestPhone, setGuestPhone] = useState("");
+  const [guestEmail, setGuestEmail] = useState("");
+  const [huntStartDate, setHuntStartDate] = useState("");
+  const [huntEndDate, setHuntEndDate] = useState("");
   const [areaName, setAreaName] = useState("");
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);

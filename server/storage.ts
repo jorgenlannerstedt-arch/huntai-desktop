@@ -1099,6 +1099,83 @@ export class DatabaseStorage implements IStorage {
     const coordinates = area.boundaryCoordinates as number[][];
     return this.isPointInPolygon(latitude, longitude, coordinates);
   }
+
+  // Guest hunter invitation operations
+  async createGuestHunterInvitation(invitation: InsertGuestHunterInvitation): Promise<GuestHunterInvitation> {
+    const [guestInvitation] = await db
+      .insert(guestHunterInvitations)
+      .values(invitation)
+      .returning();
+    return guestInvitation;
+  }
+
+  async getGuestHunterInvitations(propertyId: number): Promise<Array<GuestHunterInvitation & { creator: User }>> {
+    const result = await db
+      .select({
+        id: guestHunterInvitations.id,
+        propertyId: guestHunterInvitations.propertyId,
+        createdBy: guestHunterInvitations.createdBy,
+        guestName: guestHunterInvitations.guestName,
+        guestPhone: guestHunterInvitations.guestPhone,
+        guestEmail: guestHunterInvitations.guestEmail,
+        qrCode: guestHunterInvitations.qrCode,
+        huntStartDate: guestHunterInvitations.huntStartDate,
+        huntEndDate: guestHunterInvitations.huntEndDate,
+        isActive: guestHunterInvitations.isActive,
+        usedAt: guestHunterInvitations.usedAt,
+        createdAt: guestHunterInvitations.createdAt,
+        expiresAt: guestHunterInvitations.expiresAt,
+        creator: users,
+      })
+      .from(guestHunterInvitations)
+      .leftJoin(users, eq(guestHunterInvitations.createdBy, users.id))
+      .where(eq(guestHunterInvitations.propertyId, propertyId))
+      .orderBy(desc(guestHunterInvitations.createdAt));
+
+    return result.map(row => ({
+      id: row.id,
+      propertyId: row.propertyId,
+      createdBy: row.createdBy,
+      guestName: row.guestName,
+      guestPhone: row.guestPhone,
+      guestEmail: row.guestEmail,
+      qrCode: row.qrCode,
+      huntStartDate: row.huntStartDate,
+      huntEndDate: row.huntEndDate,
+      isActive: row.isActive,
+      usedAt: row.usedAt,
+      createdAt: row.createdAt,
+      expiresAt: row.expiresAt,
+      creator: row.creator!,
+    }));
+  }
+
+  async getGuestHunterInvitationByQr(qrCode: string): Promise<GuestHunterInvitation | undefined> {
+    const [invitation] = await db
+      .select()
+      .from(guestHunterInvitations)
+      .where(and(
+        eq(guestHunterInvitations.qrCode, qrCode),
+        eq(guestHunterInvitations.isActive, true)
+      ));
+    return invitation;
+  }
+
+  async updateGuestHunterInvitation(id: number, updates: Partial<GuestHunterInvitation>): Promise<GuestHunterInvitation> {
+    const [invitation] = await db
+      .update(guestHunterInvitations)
+      .set(updates)
+      .where(eq(guestHunterInvitations.id, id))
+      .returning();
+    return invitation;
+  }
+
+  async deleteGuestHunterInvitation(id: number): Promise<void> {
+    await db
+      .update(guestHunterInvitations)
+      .set({ isActive: false })
+      .where(eq(guestHunterInvitations.id, id));
+  }
 }
 
 export const storage = new DatabaseStorage();
