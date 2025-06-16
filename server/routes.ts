@@ -1333,10 +1333,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           );
           
           if (emailSent) {
-            console.log(`✅ Guest invitation email sent successfully to ${guestEmail}`);
+            console.log(`Guest invitation email sent successfully to ${guestEmail}`);
           } else {
-            console.log(`⚠️ Email sending disabled (no SENDGRID_API_KEY) - would send to ${guestEmail}`);
-            console.log(`📧 Email content ready: QR code ${qrCodeUrl} for ${guestName} at ${property?.name}`);
+            console.log(`Email sending failed - API configuration needed. QR code available: ${qrCodeUrl}`);
           }
         } catch (emailError) {
           console.error('❌ Error sending guest invitation email:', emailError);

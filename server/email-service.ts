@@ -2,11 +2,17 @@ import { MailService } from '@sendgrid/mail';
 
 if (!process.env.SENDGRID_API_KEY) {
   console.warn("SENDGRID_API_KEY environment variable not set - email functionality disabled");
+} else if (!process.env.SENDGRID_API_KEY.startsWith('SG.')) {
+  console.warn("SENDGRID_API_KEY does not start with 'SG.' - verify API key format");
 }
 
 const mailService = new MailService();
 if (process.env.SENDGRID_API_KEY) {
-  mailService.setApiKey(process.env.SENDGRID_API_KEY);
+  try {
+    mailService.setApiKey(process.env.SENDGRID_API_KEY);
+  } catch (error) {
+    console.error("Error setting SendGrid API key:", error);
+  }
 }
 
 interface EmailParams {
