@@ -210,6 +210,23 @@ export const propertyMembers = pgTable("property_members", {
   uniquePropertyUser: unique().on(table.propertyId, table.userId),
 }));
 
+// Guest hunter invitations table
+export const guestHunterInvitations = pgTable("guest_hunter_invitations", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
+  createdBy: varchar("created_by", { length: 255 }).notNull(),
+  guestName: varchar("guest_name", { length: 255 }).notNull(),
+  guestPhone: varchar("guest_phone", { length: 50 }),
+  guestEmail: varchar("guest_email", { length: 255 }),
+  qrCode: varchar("qr_code", { length: 100 }).notNull().unique(),
+  huntStartDate: timestamp("hunt_start_date").notNull(),
+  huntEndDate: timestamp("hunt_end_date").notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  usedAt: timestamp("used_at"), // When guest first accessed
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+});
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   hunts: many(hunts),
@@ -318,6 +335,7 @@ export const huntingPropertiesRelations = relations(huntingProperties, ({ one, m
   areas: many(huntingAreas),
   invitations: many(propertyInvitations),
   members: many(propertyMembers),
+  guestInvitations: many(guestHunterInvitations),
 }));
 
 export const huntingAreasRelations = relations(huntingAreas, ({ one, many }) => ({
@@ -351,6 +369,17 @@ export const propertyMembersRelations = relations(propertyMembers, ({ one }) => 
   }),
   user: one(users, {
     fields: [propertyMembers.userId],
+    references: [users.id],
+  }),
+}));
+
+export const guestHunterInvitationsRelations = relations(guestHunterInvitations, ({ one }) => ({
+  property: one(huntingProperties, {
+    fields: [guestHunterInvitations.propertyId],
+    references: [huntingProperties.id],
+  }),
+  creator: one(users, {
+    fields: [guestHunterInvitations.createdBy],
     references: [users.id],
   }),
 }));
@@ -426,6 +455,12 @@ export const insertPropertyMemberSchema = createInsertSchema(propertyMembers).om
   joinedAt: true,
 });
 
+export const insertGuestHunterInvitationSchema = createInsertSchema(guestHunterInvitations).omit({
+  id: true,
+  createdAt: true,
+  usedAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -453,6 +488,8 @@ export type InsertPropertyInvitation = z.infer<typeof insertPropertyInvitationSc
 export type PropertyInvitation = typeof propertyInvitations.$inferSelect;
 export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;
 export type PropertyMember = typeof propertyMembers.$inferSelect;
+export type InsertGuestHunterInvitation = z.infer<typeof insertGuestHunterInvitationSchema>;
+export type GuestHunterInvitation = typeof guestHunterInvitations.$inferSelect;
 
 // Hunt with user info type for API responses
 export type HuntWithUser = Hunt & {

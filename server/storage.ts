@@ -12,6 +12,7 @@ import {
   huntingAreas,
   propertyInvitations,
   propertyMembers,
+  guestHunterInvitations,
   type User,
   type UpsertUser,
   type Hunt,
@@ -39,6 +40,8 @@ import {
   type InsertPropertyInvitation,
   type PropertyMember,
   type InsertPropertyMember,
+  type GuestHunterInvitation,
+  type InsertGuestHunterInvitation,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count, ne, isNull } from "drizzle-orm";
@@ -139,6 +142,13 @@ export interface IStorage {
   getPropertyMembers(propertyId: number): Promise<Array<PropertyMember & { user: User }>>;
   removePropertyMember(propertyId: number, userId: string): Promise<void>;
   updatePropertyMemberRole(propertyId: number, userId: string, role: string, permissions: string[]): Promise<PropertyMember>;
+  
+  // Guest hunter invitation operations
+  createGuestHunterInvitation(invitation: InsertGuestHunterInvitation): Promise<GuestHunterInvitation>;
+  getGuestHunterInvitations(propertyId: number): Promise<Array<GuestHunterInvitation & { creator: User }>>;
+  getGuestHunterInvitationByQr(qrCode: string): Promise<GuestHunterInvitation | undefined>;
+  updateGuestHunterInvitation(id: number, updates: Partial<GuestHunterInvitation>): Promise<GuestHunterInvitation>;
+  deleteGuestHunterInvitation(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
