@@ -82,7 +82,7 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
         <div className="h-[70vh] w-full">
           <PropertyBoundaryDrawer
             initialBoundary={property.boundaryCoordinates || []}
-            initialCenter={[property.centerLatitude, property.centerLongitude]}
+            initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
             onBoundaryComplete={handleBoundaryUpdate}
             editMode={true}
             className="h-full w-full"
