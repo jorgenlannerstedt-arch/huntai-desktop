@@ -19,6 +19,7 @@ import { Link } from "wouter";
 import { SPECIES_OPTIONS } from "@shared/schema";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import { Textarea } from "@/components/ui/textarea";
+import QRCodeComponent from "@/components/qr-code";
 
 interface PropertyDetailData {
   id: number;
@@ -168,6 +169,9 @@ export default function PropertyDetailPage() {
   const [guestEmail, setGuestEmail] = useState("");
   const [huntStartDate, setHuntStartDate] = useState("");
   const [huntEndDate, setHuntEndDate] = useState("");
+  const [showQRDialog, setShowQRDialog] = useState(false);
+  const [currentQRCode, setCurrentQRCode] = useState<string>("");
+  const [currentGuestName, setCurrentGuestName] = useState<string>("");
   const [areaName, setAreaName] = useState("");
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
@@ -1057,6 +1061,17 @@ export default function PropertyDetailPage() {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => {
+                                  setCurrentQRCode(`${window.location.origin}/guest-access/${invitation.qrCode}`);
+                                  setCurrentGuestName(invitation.guestName);
+                                  setShowQRDialog(true);
+                                }}
+                              >
+                                Visa QR-kod
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
                                   const url = `${window.location.origin}/guest-access/${invitation.qrCode}`;
                                   navigator.clipboard.writeText(url);
                                   toast({
@@ -1065,7 +1080,7 @@ export default function PropertyDetailPage() {
                                   });
                                 }}
                               >
-                                Kopiera QR-länk
+                                Kopiera länk
                               </Button>
                               <Button
                                 variant="outline"
