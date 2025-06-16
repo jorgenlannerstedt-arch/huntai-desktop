@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Save } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
-import PropertyBoundaryEditor from "@/components/property-boundary-editor";
+import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 
 interface PropertyData {
   id: number;
@@ -201,15 +201,36 @@ export default function PropertyEditPage() {
               </CardHeader>
               <CardContent>
                 {property && (
-                  <PropertyBoundaryEditor
-                    property={{
-                      id: property.id,
-                      name: property.name,
-                      boundaryCoordinates: property.boundaryCoordinates || [],
-                      centerLatitude: property.centerLatitude,
-                      centerLongitude: property.centerLongitude
-                    }}
-                  />
+                  <div className="h-[500px] w-full">
+                    <PropertyBoundaryDrawer
+                      initialBoundary={property.boundaryCoordinates || []}
+                      onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
+                        setBoundaryCoordinates(coordinates);
+                        // Auto-update property center when boundary changes
+                        if (property) {
+                          const updateData = {
+                            boundaryCoordinates: coordinates,
+                            centerLatitude: center.lat,
+                            centerLongitude: center.lng,
+                          };
+                          
+                          fetch(`/api/properties/${property.id}`, {
+                            method: "PATCH",
+                            headers: {
+                              "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify(updateData),
+                          }).then(() => {
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                          }).catch((error) => {
+                            console.error('Error updating property:', error);
+                          });
+                        }
+                      }}
+                      editMode={true}
+                      className="h-full w-full"
+                    />
+                  </div>
                 )}
               </CardContent>
             </Card>
