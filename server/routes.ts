@@ -1287,6 +1287,120 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hunting area routes
+  app.post('/api/properties/:id/areas', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const propertyId = parseInt(req.params.id);
+      const { name, description, boundaryCoordinates, centerLatitude, centerLongitude } = req.body;
+      
+      // Check if user owns the property or is a member with permission
+      const property = await storage.getProperty(propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Du har inte behörighet att lägga till områden" });
+      }
+      
+      const area = await storage.createHuntingArea(propertyId, {
+        name,
+        description,
+        boundaryCoordinates,
+        centerLatitude,
+        centerLongitude,
+      });
+      
+      res.json(area);
+    } catch (error) {
+      console.error("Error creating hunting area:", error);
+      res.status(500).json({ message: "Misslyckades att skapa jaktområde" });
+    }
+  });
+
+  app.get('/api/properties/:id/areas', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const areas = await storage.getPropertyAreas(propertyId);
+      res.json(areas);
+    } catch (error) {
+      console.error("Error fetching property areas:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktområden" });
+    }
+  });
+
+  app.get('/api/areas/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const areaId = parseInt(req.params.id);
+      const area = await storage.getArea(areaId);
+      if (!area) {
+        return res.status(404).json({ message: "Jaktområde hittades inte" });
+      }
+      res.json(area);
+    } catch (error) {
+      console.error("Error fetching area:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktområde" });
+    }
+  });
+
+  app.patch('/api/areas/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const areaId = parseInt(req.params.id);
+      const updates = req.body;
+      
+      // Get area and check ownership through property
+      const area = await storage.getArea(areaId);
+      if (!area) {
+        return res.status(404).json({ message: "Jaktområde hittades inte" });
+      }
+      
+      const property = await storage.getProperty(area.propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Du har inte behörighet att redigera detta område" });
+      }
+      
+      const updatedArea = await storage.updateArea(areaId, updates);
+      res.json(updatedArea);
+    } catch (error) {
+      console.error("Error updating area:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera jaktområde" });
+    }
+  });
+
+  app.delete('/api/areas/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const areaId = parseInt(req.params.id);
+      
+      // Get area and check ownership through property
+      const area = await storage.getArea(areaId);
+      if (!area) {
+        return res.status(404).json({ message: "Jaktområde hittades inte" });
+      }
+      
+      const property = await storage.getProperty(area.propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Du har inte behörighet att ta bort detta område" });
+      }
+      
+      await storage.deleteArea(areaId);
+      res.json({ message: "Jaktområde borttaget" });
+    } catch (error) {
+      console.error("Error deleting area:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort jaktområde" });
+    }
+  });
+
+  app.get('/api/areas/:id/hunts', isAuthenticated, async (req: any, res) => {
+    try {
+      const areaId = parseInt(req.params.id);
+      const userId = req.query.userId as string;
+      const hunts = await storage.getAreaHunts(areaId, userId);
+      res.json(hunts);
+    } catch (error) {
+      console.error("Error fetching area hunts:", error);
+      res.status(500).json({ message: "Misslyckades att hämta områdets jakter" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

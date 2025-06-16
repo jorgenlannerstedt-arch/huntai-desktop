@@ -13,10 +13,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus } from "lucide-react";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import { SPECIES_OPTIONS } from "@shared/schema";
+import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
+import { Textarea } from "@/components/ui/textarea";
 
 interface PropertyDetailData {
   id: number;
@@ -156,6 +158,10 @@ export default function PropertyDetailPage() {
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteEmail, setInviteEmail] = useState("");
+  const [showAreaDialog, setShowAreaDialog] = useState(false);
+  const [areaName, setAreaName] = useState("");
+  const [areaDescription, setAreaDescription] = useState("");
+  const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -468,6 +474,14 @@ export default function PropertyDetailPage() {
                 >
                   <Edit className="h-4 w-4 mr-2" />
                   Redigera karta
+                </Button>
+                
+                <Button
+                  onClick={() => setShowAreaDialog(true)}
+                  className="w-full bg-orange-600 text-white hover:bg-orange-700"
+                >
+                  <MapPin className="h-4 w-4 mr-2" />
+                  Lägg till Jaktområde
                 </Button>
                 
                 <Button
