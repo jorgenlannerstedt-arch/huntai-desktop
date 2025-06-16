@@ -35,6 +35,8 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary or get user location
   useEffect(() => {
+    console.log('PropertyBoundaryDrawer useEffect - initialBoundary:', initialBoundary);
+    
     if (initialBoundary.length > 0) {
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
@@ -46,6 +48,8 @@ export default function PropertyBoundaryDrawer({
         latSum / initialBoundary.length,
         lngSum / initialBoundary.length
       ];
+      
+      console.log('Calculated center:', center);
       setMapCenter(center);
       
       // Calculate appropriate zoom level based on boundary size
@@ -62,8 +66,10 @@ export default function PropertyBoundaryDrawer({
       else if (maxDiff > 0.01) zoom = 13;
       else zoom = 14;
       
+      console.log('Calculated zoom:', zoom, 'maxDiff:', maxDiff);
       setMapZoom(zoom);
     } else {
+      console.log('No initial boundary, getting current location');
       // Only get user location for new properties
       getCurrentLocation();
     }
