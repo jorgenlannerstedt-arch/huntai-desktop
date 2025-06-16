@@ -398,12 +398,12 @@ export default function PropertyBoundaryDrawer({
             <Polygon
               positions={propertyBoundary as [number, number][]}
               pathOptions={{
-                color: '#94a3b8',
+                color: '#f97316',
                 weight: 2,
-                opacity: 0.6,
-                fillColor: '#94a3b8',
+                opacity: 0.7,
+                fillColor: '#f97316',
                 fillOpacity: 0.1,
-                dashArray: '5, 5'
+                dashArray: '8, 4'
               }}
             />
           )}
