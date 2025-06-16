@@ -389,7 +389,7 @@ export default function PropertiesPage() {
                         Visa
                       </Button>
                     </Link>
-                    <Link href={`/property/${property.id}/edit`} className="flex-1">
+                    <Link href={`/properties/${property.id}/edit`} className="flex-1">
                       <Button size="sm" className="w-full" variant="outline">
                         <Settings className="h-4 w-4 mr-1" />
                         Redigera
