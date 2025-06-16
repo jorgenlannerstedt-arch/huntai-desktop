@@ -1360,18 +1360,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Test QR code endpoint for demonstration
-  app.get('/api/guest-access/test-demo-qr', async (req: any, res) => {
-    res.json({
-      message: "QR kod fungerar perfekt!",
-      guestName: "Test Gästjägare",
-      propertyName: "Test Jaktmark",
-      huntStartDate: "2025-06-20",
-      huntEndDate: "2025-06-22",
-      isActive: true,
-      qrCode: "test-demo-qr",
-      timestamp: new Date().toISOString()
-    });
+  // Guest access endpoint
+  app.get('/api/guest-access/:qrCode', async (req: any, res) => {
+    try {
+      const { qrCode } = req.params;
+      
+      // Handle test demo QR code
+      if (qrCode === 'test-demo-qr') {
+        return res.json({
+          guestName: "Test Gästjägare",
+          propertyName: "Test Jaktmark",
+          huntStartDate: "2025-06-20",
+          huntEndDate: "2025-06-22",
+          isActive: true,
+          qrCode: "test-demo-qr"
+        });
+      }
+      
+      // Look up real guest invitation
+      const invitation = await storage.getGuestHunterInvitationByQr(qrCode);
+      
+      if (!invitation) {
+        return res.status(404).json({ error: "Inbjudan hittades inte" });
+      }
+      
+      // Check if invitation is still valid
+      const now = new Date();
+      const startDate = new Date(invitation.huntStartDate);
+      const endDate = new Date(invitation.huntEndDate);
+      const isActive = now >= startDate && now <= endDate && invitation.isActive;
+      
+      res.json({
+        guestName: invitation.guestName,
+        propertyName: invitation.property?.name || "Jaktmark",
+        huntStartDate: invitation.huntStartDate,
+        huntEndDate: invitation.huntEndDate,
+        isActive,
+        qrCode: invitation.qrCode
+      });
+    } catch (error) {
+      console.error("Error fetching guest invitation:", error);
+      res.status(500).json({ error: "Serverfel" });
+    }
   });
 
   // Test email functionality
