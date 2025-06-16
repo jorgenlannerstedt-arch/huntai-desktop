@@ -29,15 +29,45 @@ export default function PropertyBoundaryDrawer({
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
+  const [mapZoom, setMapZoom] = useState(13);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
-  // Automatically get user location on component mount
+  // Set map center and zoom based on initial boundary or get user location
   useEffect(() => {
-    if (initialBoundary.length === 0) { // Only for new properties, not editing
+    if (initialBoundary.length > 0) {
+      // Update coordinates state when initialBoundary changes
+      setCoordinates(initialBoundary);
+      
+      // Calculate center from existing boundary
+      const latSum = initialBoundary.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = initialBoundary.reduce((sum, coord) => sum + coord[1], 0);
+      const center: [number, number] = [
+        latSum / initialBoundary.length,
+        lngSum / initialBoundary.length
+      ];
+      setMapCenter(center);
+      
+      // Calculate appropriate zoom level based on boundary size
+      const lats = initialBoundary.map(coord => coord[0]);
+      const lngs = initialBoundary.map(coord => coord[1]);
+      const latDiff = Math.max(...lats) - Math.min(...lats);
+      const lngDiff = Math.max(...lngs) - Math.min(...lngs);
+      const maxDiff = Math.max(latDiff, lngDiff);
+      
+      let zoom = 13;
+      if (maxDiff > 0.1) zoom = 10;
+      else if (maxDiff > 0.05) zoom = 11;
+      else if (maxDiff > 0.02) zoom = 12;
+      else if (maxDiff > 0.01) zoom = 13;
+      else zoom = 14;
+      
+      setMapZoom(zoom);
+    } else {
+      // Only get user location for new properties
       getCurrentLocation();
     }
-  }, [initialBoundary.length]);
+  }, [initialBoundary]);
 
   const getCurrentLocation = () => {
     setIsLoadingLocation(true);
@@ -157,7 +187,7 @@ export default function PropertyBoundaryDrawer({
       <div className="relative w-full property-boundary-map" style={{ height: '350px', zIndex: 1 }}>
         <MapContainer
           center={mapCenter}
-          zoom={13}
+          zoom={mapZoom}
           style={{ height: '100%', width: '100%', zIndex: 1 }}
           className="rounded-lg border leaflet-container"
         >
