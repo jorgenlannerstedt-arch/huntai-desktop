@@ -745,6 +745,91 @@ export default function PropertyDetailPage() {
               </div>
             </DialogContent>
           </Dialog>
+
+          {/* Members Management Dialog */}
+          <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Medlemmar på {property.name}</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                {members.length === 0 ? (
+                  <div className="text-center py-8">
+                    <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <p className="text-gray-500">Inga medlemmar än</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {members.map((member: any) => (
+                      <div key={member.id} className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                            {member.user.profileImageUrl ? (
+                              <img
+                                src={member.user.profileImageUrl}
+                                alt={member.user.firstName || member.user.username}
+                                className="w-10 h-10 rounded-full object-cover"
+                              />
+                            ) : (
+                              <span className="text-sm font-medium text-gray-600">
+                                {(member.user.firstName || member.user.username || 'U').charAt(0).toUpperCase()}
+                              </span>
+                            )}
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <p className="font-medium">
+                                {member.user.firstName && member.user.lastName
+                                  ? `${member.user.firstName} ${member.user.lastName}`
+                                  : member.user.username || 'Okänd användare'}
+                              </p>
+                              {member.role === 'owner' && (
+                                <Crown className="h-4 w-4 text-yellow-500" title="Ägare" />
+                              )}
+                              {member.role === 'contributor' && (
+                                <Shield className="h-4 w-4 text-blue-500" title="Bidragsgivare" />
+                              )}
+                            </div>
+                            <p className="text-sm text-gray-500">
+                              {member.role === 'owner' ? 'Ägare' : 'Bidragsgivare'}
+                              {member.user.email && ` • ${member.user.email}`}
+                            </p>
+                            <p className="text-xs text-gray-400">
+                              Medlem sedan {new Date(member.joinedAt).toLocaleDateString('sv-SE')}
+                            </p>
+                          </div>
+                        </div>
+                        {member.role !== 'owner' && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleRemoveMember(
+                              member.user.id,
+                              member.user.firstName && member.user.lastName
+                                ? `${member.user.firstName} ${member.user.lastName}`
+                                : member.user.username || 'denna medlem'
+                            )}
+                            disabled={removeMemberMutation.isPending}
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          >
+                            <UserMinus className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <div className="flex justify-end pt-4 border-t">
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowMembersDialog(false)}
+                  >
+                    Stäng
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
           
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property ? (
