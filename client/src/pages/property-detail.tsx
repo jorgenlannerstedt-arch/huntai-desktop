@@ -461,6 +461,23 @@ export default function PropertyDetailPage() {
               </div>
 
               <div className="border-t pt-4">
+                <h4 className="font-medium text-sm mb-3">Artfilter</h4>
+                <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Välj art" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alla arter</SelectItem>
+                    {SPECIES_OPTIONS.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {species.charAt(0).toUpperCase() + species.slice(1)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-3">Kartlager</h4>
                 <div className="space-y-3">
 
@@ -495,23 +512,6 @@ export default function PropertyDetailPage() {
                     />
                   </div>
                 </div>
-              </div>
-
-              <div className="border-t pt-4">
-                <h4 className="font-medium text-sm mb-3">Artfilter</h4>
-                <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Välj art" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Alla arter</SelectItem>
-                    {SPECIES_OPTIONS.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {species.charAt(0).toUpperCase() + species.slice(1)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
               </div>
 
               <div className="border-t pt-4">
