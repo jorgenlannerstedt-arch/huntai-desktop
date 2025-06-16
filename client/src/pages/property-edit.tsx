@@ -10,7 +10,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Save, Plus } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { apiRequest } from "@/lib/queryClient";
-import { playCompletionSound } from "@/utils/audio";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
@@ -99,7 +98,6 @@ export default function PropertyEditPage() {
         title: "Framgång",
         description: "Jaktområdet har skapats",
       });
-      playCompletionSound();
       setShowAreaDialog(false);
       setAreaName("");
       setAreaBoundary([]);
