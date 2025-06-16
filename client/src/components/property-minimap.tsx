@@ -1,6 +1,4 @@
-import { useRef, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon } from "react-leaflet";
-import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 interface PropertyMinimapProps {
@@ -9,42 +7,37 @@ interface PropertyMinimapProps {
   className?: string;
 }
 
-// Component to fit bounds when map loads
-function FitBounds({ bounds }: { bounds: L.LatLngBounds }) {
-  const map = L.useMap();
-  
-  useEffect(() => {
-    if (bounds.isValid()) {
-      map.fitBounds(bounds, { padding: [10, 10] });
-    }
-  }, [map, bounds]);
-  
-  return null;
-}
-
 export default function PropertyMinimap({
   boundaryCoordinates,
   center,
   className = "w-full h-32"
 }: PropertyMinimapProps) {
-  const mapRef = useRef<L.Map | null>(null);
-
   // Convert boundary coordinates for Leaflet format
   const boundaryPositions = boundaryCoordinates?.map(coord => 
     [coord[0], coord[1]] as [number, number]
   ) || [];
 
-  // Calculate bounds for the property
-  const bounds = boundaryPositions.length > 0 
-    ? L.latLngBounds(boundaryPositions)
-    : L.latLngBounds([[center.lat - 0.01, center.lng - 0.01], [center.lat + 0.01, center.lng + 0.01]]);
+  // Calculate appropriate zoom level based on boundary size
+  let zoomLevel = 13;
+  if (boundaryPositions.length > 0) {
+    const lats = boundaryPositions.map(pos => pos[0]);
+    const lngs = boundaryPositions.map(pos => pos[1]);
+    const latDiff = Math.max(...lats) - Math.min(...lats);
+    const lngDiff = Math.max(...lngs) - Math.min(...lngs);
+    const maxDiff = Math.max(latDiff, lngDiff);
+    
+    if (maxDiff > 0.1) zoomLevel = 10;
+    else if (maxDiff > 0.05) zoomLevel = 11;
+    else if (maxDiff > 0.02) zoomLevel = 12;
+    else if (maxDiff > 0.01) zoomLevel = 13;
+    else zoomLevel = 14;
+  }
 
   return (
     <div className={`${className} rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700`}>
       <MapContainer
-        ref={mapRef}
         center={[center.lat, center.lng]}
-        zoom={13}
+        zoom={zoomLevel}
         className="w-full h-full"
         style={{ minHeight: '128px' }}
         zoomControl={false}
@@ -74,8 +67,6 @@ export default function PropertyMinimap({
             }}
           />
         )}
-        
-        <FitBounds bounds={bounds} />
       </MapContainer>
     </div>
   );
