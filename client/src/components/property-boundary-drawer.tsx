@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polyline } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -49,6 +49,24 @@ const createDraggableIcon = () => {
   });
 };
 
+// Create midpoint icon for adding points between existing ones
+const createMidpointIcon = () => {
+  return L.divIcon({
+    className: 'midpoint-marker',
+    html: `<div style="
+      width: 8px;
+      height: 8px;
+      background: rgba(249, 115, 22, 0.6);
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      cursor: pointer;
+    "></div>`,
+    iconSize: [12, 12],
+    iconAnchor: [6, 6],
+  });
+};
+
 // Draggable boundary point component
 function DraggableBoundaryPoint({ 
   position, 
@@ -82,6 +100,29 @@ function DraggableBoundaryPoint({
       position={position}
       icon={createDraggableIcon()}
       draggable={true}
+      eventHandlers={eventHandlers}
+    />
+  );
+}
+
+// Midpoint marker for adding points between existing ones
+function MidpointMarker({ 
+  position, 
+  onInsert 
+}: { 
+  position: [number, number];
+  onInsert: () => void;
+}) {
+  const eventHandlers = {
+    click() {
+      onInsert();
+    }
+  };
+
+  return (
+    <Marker
+      position={position}
+      icon={createMidpointIcon()}
       eventHandlers={eventHandlers}
     />
   );
@@ -240,6 +281,45 @@ export default function PropertyBoundaryDrawer({
     }
   };
 
+  const handleInsertPoint = (afterIndex: number, newPoint: [number, number]) => {
+    const newCoordinates = [...coordinates];
+    newCoordinates.splice(afterIndex + 1, 0, newPoint);
+    setCoordinates(newCoordinates);
+    
+    if (newCoordinates.length >= 3) {
+      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const center = {
+        lat: latSum / newCoordinates.length,
+        lng: lngSum / newCoordinates.length
+      };
+      
+      onBoundaryComplete(newCoordinates, center);
+    }
+  };
+
+  // Calculate midpoints between consecutive boundary points
+  const getMidpoints = () => {
+    if (coordinates.length < 2) return [];
+    
+    const midpoints: Array<{ position: [number, number]; afterIndex: number }> = [];
+    
+    for (let i = 0; i < coordinates.length; i++) {
+      const current = coordinates[i];
+      const next = coordinates[(i + 1) % coordinates.length]; // Loop back to first point
+      
+      const midLat = (current[0] + next[0]) / 2;
+      const midLng = (current[1] + next[1]) / 2;
+      
+      midpoints.push({
+        position: [midLat, midLng],
+        afterIndex: i
+      });
+    }
+    
+    return midpoints;
+  };
+
   return (
     <div className={className} style={{ position: 'relative', zIndex: 1, minHeight: '400px' }}>
       <div className="mb-3 flex justify-between items-center">
@@ -325,15 +405,30 @@ export default function PropertyBoundaryDrawer({
               onDoubleClick={handlePointDoubleClick}
             />
           ))}
+          
+          {/* Show midpoint markers for adding points between existing ones */}
+          {editMode && coordinates.length >= 3 && getMidpoints().map((midpoint, index) => (
+            <MidpointMarker
+              key={`midpoint-${index}`}
+              position={midpoint.position}
+              onInsert={() => handleInsertPoint(midpoint.afterIndex, midpoint.position)}
+            />
+          ))}
         </MapContainer>
       </div>
       
       <div className="mt-3 text-xs text-gray-500">
         {editMode ? (
           <>
-            Dra orange punkter för att flytta gränser. Dubbelklicka på en punkt för att ta bort den (minst 3 punkter krävs).
-            <br />
-            Klicka på kartan för att lägga till nya punkter.
+            <div className="mb-1">
+              <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
+            </div>
+            <div className="mb-1">
+              <strong>Genomskinliga punkter:</strong> Klicka för att lägga till ny punkt mellan befintliga punkter.
+            </div>
+            <div>
+              <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
+            </div>
           </>
         ) : (
           "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
