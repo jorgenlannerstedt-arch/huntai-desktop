@@ -301,6 +301,7 @@ export default function PropertyEditPage() {
                     <PropertyBoundaryDrawer
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
+                      initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
                       onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                         setBoundaryCoordinates(coordinates);
                         // Auto-update property center when boundary changes
