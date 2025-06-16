@@ -1,19 +1,4 @@
-import { MailService } from '@sendgrid/mail';
-
-if (!process.env.SENDGRID_API_KEY) {
-  console.warn("SENDGRID_API_KEY environment variable not set - email functionality disabled");
-} else if (!process.env.SENDGRID_API_KEY.startsWith('SG.')) {
-  console.warn("SENDGRID_API_KEY does not start with 'SG.' - verify API key format");
-}
-
-const mailService = new MailService();
-if (process.env.SENDGRID_API_KEY) {
-  try {
-    mailService.setApiKey(process.env.SENDGRID_API_KEY);
-  } catch (error) {
-    console.error("Error setting SendGrid API key:", error);
-  }
-}
+import { emailProvider } from './email-providers';
 
 interface EmailParams {
   to: string;
@@ -32,11 +17,6 @@ export async function sendGuestInvitationEmail(
   huntEndDate: string,
   fromEmail: string = 'noreply@huntbook.se'
 ): Promise<boolean> {
-  if (!process.env.SENDGRID_API_KEY) {
-    console.log(`Email would be sent to ${guestEmail} with QR code: ${qrCodeUrl}`);
-    return false;
-  }
-
   const htmlContent = `
     <!DOCTYPE html>
     <html>
@@ -118,46 +98,34 @@ export async function sendGuestInvitationEmail(
     Huntbook - ditt digitala jaktverktyg
   `;
 
-  try {
-    await mailService.send({
-      to: guestEmail,
-      from: fromEmail,
-      subject: `🦌 Inbjudan till jaktmark: ${propertyName}`,
-      text: textContent,
-      html: htmlContent,
-    });
-    
-    console.log(`Guest invitation email sent to ${guestEmail}`);
-    return true;
-  } catch (error: any) {
-    if (error.code === 401) {
-      console.error('SendGrid authentication failed - check API key validity and permissions');
-    } else if (error.code === 403) {
-      console.error('SendGrid access forbidden - check API key permissions for Mail Send');
-    } else {
-      console.error('SendGrid email error:', error.message || error);
-    }
-    return false;
-  }
+  return await sendEmail({
+    to: guestEmail,
+    from: fromEmail,
+    subject: `🦌 Inbjudan till jaktmark: ${propertyName}`,
+    text: textContent,
+    html: htmlContent,
+  });
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
-  if (!process.env.SENDGRID_API_KEY) {
-    console.log(`Email would be sent to ${params.to}: ${params.subject}`);
-    return false;
-  }
-
   try {
-    await mailService.send({
+    const success = await emailProvider.send({
       to: params.to,
       from: params.from,
       subject: params.subject,
-      text: params.text || '',
       html: params.html || '',
+      text: params.text,
     });
-    return true;
-  } catch (error) {
-    console.error('SendGrid email error:', error);
+    
+    if (success) {
+      console.log(`Email sent successfully to ${params.to} via ${emailProvider.name}`);
+    } else {
+      console.log(`Failed to send email to ${params.to} via ${emailProvider.name}`);
+    }
+    
+    return success;
+  } catch (error: any) {
+    console.error(`Email error (${emailProvider.name}):`, error.message);
     return false;
   }
 }
