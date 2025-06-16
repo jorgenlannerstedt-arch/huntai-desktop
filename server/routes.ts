@@ -9,7 +9,7 @@ import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, ins
 import { z } from "zod";
 import multer from "multer";
 import { generateGuestAccessPage, generateErrorPage } from './guest-page-generator';
-import { getGuestAccessUrl } from './url-helper';
+import { getGuestAccessUrl, getBaseUrl } from './url-helper';
 import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail } from "./email-service";
