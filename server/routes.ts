@@ -1392,7 +1392,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json({
         guestName: invitation.guestName,
-        propertyName: invitation.property?.name || "Jaktmark",
+        propertyName: "Jaktmark", // Will be fetched separately if needed
         huntStartDate: invitation.huntStartDate,
         huntEndDate: invitation.huntEndDate,
         isActive,
