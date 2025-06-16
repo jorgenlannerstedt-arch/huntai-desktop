@@ -310,6 +310,57 @@ export default function PropertyDetailPage() {
     inviteHunterMutation.mutate(inviteEmail.trim());
   };
 
+  const createAreaMutation = useMutation({
+    mutationFn: async (areaData: { name: string; description: string; boundaryCoordinates: number[][]; centerLatitude: number; centerLongitude: number }) => {
+      return fetch(`/api/properties/${params?.id}/areas`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(areaData),
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte skapa jaktområde');
+        return res.json();
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktområde skapat",
+        description: "Det nya jaktområdet har skapats framgångsrikt.",
+      });
+      setAreaName("");
+      setAreaDescription("");
+      setAreaBoundary([]);
+      setShowAreaDialog(false);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte skapa jaktområde.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleCreateArea = () => {
+    if (!areaName.trim() || areaBoundary.length < 3) return;
+    
+    // Calculate center from boundary coordinates
+    const lats = areaBoundary.map(coord => coord[0]);
+    const lngs = areaBoundary.map(coord => coord[1]);
+    const centerLat = (Math.max(...lats) + Math.min(...lats)) / 2;
+    const centerLng = (Math.max(...lngs) + Math.min(...lngs)) / 2;
+    
+    createAreaMutation.mutate({
+      name: areaName.trim(),
+      description: areaDescription.trim(),
+      boundaryCoordinates: areaBoundary,
+      centerLatitude: centerLat,
+      centerLongitude: centerLng,
+    });
+  };
+
   if (isLoading) {
     return (
       <>
@@ -530,6 +581,65 @@ export default function PropertyDetailPage() {
                   >
                     Avbryt
                   </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Add Hunting Area Dialog */}
+          <Dialog open={showAreaDialog} onOpenChange={setShowAreaDialog}>
+            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Lägg till Jaktområde till {property.name}</DialogTitle>
+              </DialogHeader>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-1 space-y-4">
+                  <div>
+                    <Label htmlFor="area-name">Områdesnamn</Label>
+                    <Input
+                      id="area-name"
+                      placeholder="T.ex. Norra området"
+                      value={areaName}
+                      onChange={(e) => setAreaName(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="area-description">Beskrivning (valfritt)</Label>
+                    <Textarea
+                      id="area-description"
+                      placeholder="Beskrivning av området..."
+                      value={areaDescription}
+                      onChange={(e) => setAreaDescription(e.target.value)}
+                      rows={3}
+                    />
+                  </div>
+                  <div className="flex gap-2 pt-4">
+                    <Button
+                      onClick={handleCreateArea}
+                      disabled={!areaName.trim() || areaBoundary.length < 3 || createAreaMutation.isPending}
+                      className="flex-1"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      {createAreaMutation.isPending ? 'Skapar...' : 'Skapa område'}
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowAreaDialog(false)}
+                    >
+                      Avbryt
+                    </Button>
+                  </div>
+                </div>
+                <div className="lg:col-span-2">
+                  <div className="h-[500px] w-full">
+                    <PropertyBoundaryDrawer
+                      onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
+                        setAreaBoundary(coordinates);
+                      }}
+                      initialCenter={getMapCenter()}
+                      className="h-full"
+                    />
+                  </div>
                 </div>
               </div>
             </DialogContent>
