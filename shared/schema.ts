@@ -49,6 +49,7 @@ export const hunts = pgTable("hunts", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull().references(() => users.id),
   propertyId: integer("property_id").references(() => huntingProperties.id), // Optional reference to hunting property
+  areaId: integer("area_id").references(() => huntingAreas.id), // Optional reference to specific hunting area
   species: varchar("species").notNull(),
   animalType: varchar("animal_type"), // För klövvilt: "bock", "hondjur", "kalv", etc.
   huntDate: date("hunt_date").notNull(),
@@ -166,6 +167,21 @@ export const huntingProperties = pgTable("hunting_properties", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+// Hunting areas table - multiple areas can belong to one property
+export const huntingAreas = pgTable("hunting_areas", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  // Store boundary as GeoJSON polygon coordinates
+  boundaryCoordinates: jsonb("boundary_coordinates").notNull(), // [[lat, lng], [lat, lng], ...]
+  centerLatitude: real("center_latitude").notNull(),
+  centerLongitude: real("center_longitude").notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 // Property invitations table
 export const propertyInvitations = pgTable("property_invitations", {
   id: serial("id").primaryKey(),
@@ -216,6 +232,10 @@ export const huntsRelations = relations(hunts, ({ one, many }) => ({
   property: one(huntingProperties, {
     fields: [hunts.propertyId],
     references: [huntingProperties.id],
+  }),
+  area: one(huntingAreas, {
+    fields: [hunts.areaId],
+    references: [huntingAreas.id],
   }),
   likes: many(huntLikes),
   comments: many(huntComments),
@@ -294,8 +314,17 @@ export const huntingPropertiesRelations = relations(huntingProperties, ({ one, m
     references: [users.id],
   }),
   hunts: many(hunts),
+  areas: many(huntingAreas),
   invitations: many(propertyInvitations),
   members: many(propertyMembers),
+}));
+
+export const huntingAreasRelations = relations(huntingAreas, ({ one, many }) => ({
+  property: one(huntingProperties, {
+    fields: [huntingAreas.propertyId],
+    references: [huntingProperties.id],
+  }),
+  hunts: many(hunts),
 }));
 
 export const propertyInvitationsRelations = relations(propertyInvitations, ({ one }) => ({
@@ -372,6 +401,13 @@ export const insertHuntingPropertySchema = createInsertSchema(huntingProperties)
   ownerId: true,
 });
 
+export const insertHuntingAreaSchema = createInsertSchema(huntingAreas).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  propertyId: true,
+});
+
 export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitations).omit({
   id: true,
   createdAt: true,
@@ -404,6 +440,8 @@ export type AppSetting = typeof appSettings.$inferSelect;
 export type InsertAppSetting = typeof appSettings.$inferInsert;
 export type InsertHuntingProperty = z.infer<typeof insertHuntingPropertySchema>;
 export type HuntingProperty = typeof huntingProperties.$inferSelect;
+export type InsertHuntingArea = z.infer<typeof insertHuntingAreaSchema>;
+export type HuntingArea = typeof huntingAreas.$inferSelect;
 export type InsertPropertyInvitation = z.infer<typeof insertPropertyInvitationSchema>;
 export type PropertyInvitation = typeof propertyInvitations.$inferSelect;
 export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;
