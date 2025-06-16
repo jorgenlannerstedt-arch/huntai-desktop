@@ -41,6 +41,7 @@ function Router() {
           <Route path="/admin" component={Admin} />
         </>
       )}
+      <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route component={NotFound} />
     </Switch>
   );
