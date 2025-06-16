@@ -301,6 +301,7 @@ export default function PropertyEditPage() {
                       editMode={true}
                       showAddAreaButton={true}
                       onAddHuntingArea={() => setShowAreaDialog(true)}
+                      existingAreas={areas}
                       className="h-full w-full"
                     />
                   </div>
