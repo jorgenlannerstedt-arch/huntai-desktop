@@ -937,12 +937,11 @@ export default function PropertyDetailPage() {
                   <h3 className="text-lg font-medium">Permanenta medlemmar</h3>
                   <Button
                     onClick={() => setShowGuestInviteDialog(true)}
-                    variant="outline"
+                    className="bg-orange-600 hover:bg-orange-700 text-white"
                     size="sm"
-                    className="text-orange-600 border-orange-600 hover:bg-orange-50"
                   >
                     <UserPlus className="h-4 w-4 mr-2" />
-                    Bjud in gäst
+                    Bjud in Gästjägare
                   </Button>
                 </div>
                 {members.length === 0 ? (
