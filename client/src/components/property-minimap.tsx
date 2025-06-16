@@ -51,7 +51,7 @@ export default function PropertyMinimap({
       <MapContainer
         center={[center.lat, center.lng]}
         zoom={zoomLevel}
-        className="w-full h-full"
+        className="w-full h-full pointer-events-none"
         style={{ minHeight: '128px' }}
         zoomControl={false}
         dragging={false}
