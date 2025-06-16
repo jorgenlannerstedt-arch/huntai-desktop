@@ -534,17 +534,6 @@ export default function PropertyDetailPage() {
 
               <div className="border-t pt-4 space-y-3">
                 <Button
-                  onClick={() => setLocation(`/properties/${params?.id}/edit`)}
-                  className="w-full bg-white text-black border border-black hover:bg-gray-50"
-                  variant="outline"
-                >
-                  <Edit className="h-4 w-4 mr-2" />
-                  Redigera karta
-                </Button>
-                
-
-                
-                <Button
                   onClick={handleDeleteProperty}
                   disabled={deletePropertyMutation.isPending}
                   className="w-full bg-gray-300 text-gray-500 border border-gray-300 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors opacity-70"
@@ -656,9 +645,17 @@ export default function PropertyDetailPage() {
           <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
             {property ? (
               <div className="w-full h-full flex flex-col">
-                {/* Fullscreen button only */}
+                {/* Edit and Fullscreen buttons */}
                 <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
-                  <div className="flex justify-end">
+                  <div className="flex justify-end gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setLocation(`/properties/${params?.id}/edit`)}
+                    >
+                      <Edit className="h-4 w-4 mr-2" />
+                      Redigera karta
+                    </Button>
                     <Button
                       variant="outline"
                       size="sm"
