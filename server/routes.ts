@@ -1391,16 +1391,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         "Test Jaktmark",
         testQrUrl,
         "2025-06-20",
-        "2025-06-22"
+        "2025-06-22",
+        "onboarding@resend.dev"
       );
       
+      // Check which email providers are configured
+      const providers = {
+        sendgrid: !!process.env.SENDGRID_API_KEY,
+        resend: !!process.env.RESEND_API_KEY,
+        mailgun: !!(process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN),
+        smtp: !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS)
+      };
+
       res.json({
         success: emailSent,
         message: emailSent 
           ? "Test e-post skickad framgångsrikt!" 
-          : "SendGrid API-nyckel är ogiltig eller saknar behörigheter. Kontrollera att nyckeln har 'Mail Send' behörighet.",
-        emailConfigured: !!process.env.SENDGRID_API_KEY,
-        apiKeyPresent: !!process.env.SENDGRID_API_KEY
+          : "E-post kunde inte skickas - kontrollera API-nycklar för någon leverantör",
+        providers,
+        activeProviders: Object.entries(providers).filter(([_, configured]) => configured).map(([name]) => name)
       });
     } catch (error) {
       console.error('Test email error:', error);

@@ -56,6 +56,9 @@ class ResendProvider implements EmailProvider {
     }
 
     try {
+      // Use Resend's default testing domain for unverified accounts
+      const fromEmail = params.from.includes('@resend.dev') ? params.from : 'onboarding@resend.dev';
+      
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -64,7 +67,7 @@ class ResendProvider implements EmailProvider {
         },
         body: JSON.stringify({
           to: [params.to],
-          from: params.from,
+          from: fromEmail,
           subject: params.subject,
           html: params.html,
           text: params.text,
@@ -72,11 +75,13 @@ class ResendProvider implements EmailProvider {
       });
 
       if (!response.ok) {
-        const error = await response.text();
-        console.error('Resend error:', error);
+        const errorText = await response.text();
+        console.error('Resend error:', errorText);
         return false;
       }
 
+      const result = await response.json();
+      console.log('Resend email sent successfully:', result.id);
       return true;
     } catch (error) {
       console.error('Resend error:', error);
