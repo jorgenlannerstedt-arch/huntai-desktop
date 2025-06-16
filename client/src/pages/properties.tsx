@@ -344,7 +344,7 @@ export default function PropertiesPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {properties.map((property: HuntingProperty) => (
-            <Card key={property.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+            <Card key={property.id} className="hover:shadow-lg transition-shadow">
               <CardHeader>
                 <div className="flex justify-between items-start">
                   <div>
@@ -360,8 +360,8 @@ export default function PropertiesPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <Link href={`/property/${property.id}`} className="block">
-                    <div className="h-32 bg-gray-100 rounded-lg mb-4 overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+                  <Link href={`/property/${property.id}`} className="block cursor-pointer">
+                    <div className="h-32 bg-gray-100 rounded-lg mb-4 overflow-hidden hover:opacity-80 transition-opacity">
                       <PropertyMinimap
                         center={{
                           lat: property.centerLatitude,
