@@ -1143,12 +1143,17 @@ export default function PropertyDetailPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => {
-                        const canvas = document.querySelector('canvas');
+                        const qrDialog = document.querySelector('[data-dialog="qr-code"]');
+                        const canvas = qrDialog?.querySelector('canvas');
                         if (canvas) {
                           const link = document.createElement('a');
                           link.download = `qr-kod-${currentGuestName.replace(/\s+/g, '-').toLowerCase()}.png`;
-                          link.href = canvas.toDataURL();
+                          link.href = canvas.toDataURL('image/png');
                           link.click();
+                          toast({
+                            title: "QR-kod nedladdad",
+                            description: "QR-koden har sparats som PNG-fil.",
+                          });
                         }
                       }}
                     >
