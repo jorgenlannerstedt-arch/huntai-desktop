@@ -220,6 +220,15 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
+  const { data: areas = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'areas'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/areas`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch areas');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
   const { data: propertyBackground } = useQuery({
     queryKey: ['/api/property-background'],
     queryFn: () => fetch('/api/property-background').then(res => res.json()),
@@ -700,6 +709,30 @@ export default function PropertyDetailPage() {
                         </Popup>
                       </Polygon>
                     )}
+
+                    {/* Hunting areas */}
+                    {areas && areas.map((area: any) => (
+                      <Polygon
+                        key={`area-${area.id}`}
+                        positions={area.boundaryCoordinates as [number, number][]}
+                        pathOptions={{
+                          color: '#10b981',
+                          weight: 2,
+                          opacity: 0.8,
+                          fillColor: '#10b981',
+                          fillOpacity: showHeatmap ? 0 : 0.15 // Lighter fill in normal mode, no fill in heatmap mode
+                        }}
+                      >
+                        <Popup>
+                          <div className="p-2">
+                            <h3 className="font-semibold">{area.name}</h3>
+                            {area.description && (
+                              <p className="text-sm text-gray-600">{area.description}</p>
+                            )}
+                          </div>
+                        </Popup>
+                      </Polygon>
+                    ))}
 
                     {/* Heatmap layer - color gradient based on hunt density */}
                     {showHeatmap && hunts && (
