@@ -164,8 +164,16 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
+    console.log('PropertyBoundaryDrawer - useEffect triggered with:', {
+      initialBoundary,
+      initialCenter,
+      boundaryLength: initialBoundary?.length,
+      isArray: Array.isArray(initialBoundary)
+    });
+
     // Priority 1: Use boundary coordinates to calculate center
     if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
+      console.log('Using boundary coordinates for map center');
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
       
@@ -177,6 +185,7 @@ export default function PropertyBoundaryDrawer({
         lngSum / initialBoundary.length
       ];
       
+      console.log('Calculated center:', center);
       setMapCenter(center);
       
       // Calculate appropriate zoom level based on boundary size
@@ -193,13 +202,16 @@ export default function PropertyBoundaryDrawer({
       else if (maxDiff > 0.01) zoom = 13;
       else zoom = 14;
       
+      console.log('Setting zoom level:', zoom);
       setMapZoom(zoom);
     } else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       // Priority 2: Use provided initial center (for area creation within property)
+      console.log('Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(14);
     } else {
       // Priority 3: Get user location for new properties
+      console.log('No boundary or center found, getting user location');
       getCurrentLocation();
     }
   }, [initialBoundary, initialCenter]);

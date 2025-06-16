@@ -295,6 +295,15 @@ export default function PropertyEditPage() {
               <CardContent className="p-6">
                 {property && (
                   <div className="h-[600px] w-full">
+                    {console.log('PROPERTY EDIT - Property data:', {
+                      id: property.id,
+                      name: property.name,
+                      boundaryCoordinates: property.boundaryCoordinates,
+                      boundaryLength: property.boundaryCoordinates?.length,
+                      centerLatitude: property.centerLatitude,
+                      centerLongitude: property.centerLongitude,
+                      firstCoord: property.boundaryCoordinates?.[0]
+                    })}
                     <PropertyBoundaryDrawer
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
