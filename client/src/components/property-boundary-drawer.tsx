@@ -163,8 +163,12 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
-    if (initialCenter) {
+    console.log('PropertyBoundaryDrawer - initialCenter:', initialCenter);
+    console.log('PropertyBoundaryDrawer - initialBoundary:', initialBoundary);
+    
+    if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       // Use provided initial center (for area creation within property)
+      console.log('Using initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(14);
     } else if (initialBoundary.length > 0) {
@@ -415,8 +419,7 @@ export default function PropertyBoundaryDrawer({
                 weight: 2,
                 opacity: 0.7,
                 fillColor: '#f97316',
-                fillOpacity: 0.1,
-                dashArray: '8, 4'
+                fillOpacity: 0.1
               }}
             />
           )}
@@ -431,8 +434,7 @@ export default function PropertyBoundaryDrawer({
                   weight: 2,
                   opacity: 0.6,
                   fillColor: '#f97316',
-                  fillOpacity: 0.15,
-                  dashArray: '4, 4'
+                  fillOpacity: 0.15
                 }}
               />
               {/* Show draggable points for existing areas in edit mode */}
