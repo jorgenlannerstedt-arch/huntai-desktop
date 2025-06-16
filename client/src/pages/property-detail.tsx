@@ -428,11 +428,11 @@ export default function PropertyDetailPage() {
         </div>
 
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
-          <Card className="w-80 flex-shrink-0">
-            <CardHeader className="pb-4">
+          <Card className="w-80 flex-shrink-0 flex flex-col">
+            <CardHeader className="pb-4 flex-shrink-0">
               <CardTitle className="text-lg">{property?.name || 'Jaktmark'}</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 flex-1 overflow-y-auto">
               <div>
                 <h4 className="font-medium text-sm mb-3">Information</h4>
                 <div className="space-y-2 text-sm">
@@ -636,7 +636,6 @@ export default function PropertyDetailPage() {
                       onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                         setAreaBoundary(coordinates);
                       }}
-                      initialCenter={getMapCenter()}
                       className="h-full"
                     />
                   </div>
