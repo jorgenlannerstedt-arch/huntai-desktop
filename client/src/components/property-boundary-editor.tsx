@@ -62,10 +62,21 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
   });
 
   const handleBoundaryUpdate = (newCoordinates: number[][], center: { lat: number; lng: number }) => {
+    console.log('PropertyBoundaryEditor - handleBoundaryUpdate called with:', { newCoordinates, center });
     setCoordinates(newCoordinates);
     // Auto-save changes when boundary is updated
     updatePropertyMutation.mutate({ coordinates: newCoordinates, center });
   };
+
+  // Log property data when component renders
+  console.log('PropertyBoundaryEditor - property data:', {
+    id: property.id,
+    name: property.name,
+    boundaryCoordinates: property.boundaryCoordinates,
+    centerLatitude: property.centerLatitude,
+    centerLongitude: property.centerLongitude,
+    coordinatesLength: property.boundaryCoordinates?.length || 0
+  });
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
