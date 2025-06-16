@@ -669,7 +669,7 @@ export default function PropertyDetailPage() {
               </div>
 
               <div className="border-t pt-4">
-                <h4 className="font-medium text-sm mb-3">Jägare</h4>
+                <h4 className="font-medium text-sm mb-3">Jaktlag</h4>
                 <div className="space-y-2">
                   <Button
                     onClick={() => setShowMembersDialog(true)}
@@ -685,7 +685,15 @@ export default function PropertyDetailPage() {
                     variant="outline"
                   >
                     <UserPlus className="h-4 w-4 mr-2" />
-                    Bjud in jägare
+                    Bjud in Jaktlag
+                  </Button>
+                  <Button
+                    onClick={() => setShowGuestInviteDialog(true)}
+                    className="w-full bg-orange-600 hover:bg-orange-700 text-white"
+                    variant="default"
+                  >
+                    <UserPlus className="h-4 w-4 mr-2" />
+                    Bjud in Gästjägare
                   </Button>
                 </div>
               </div>
@@ -709,7 +717,7 @@ export default function PropertyDetailPage() {
           <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Bjud in jägare till {property.name}</DialogTitle>
+                <DialogTitle>Bjud in jaktlag till {property.name}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div className="flex gap-2 mb-4">
@@ -737,7 +745,7 @@ export default function PropertyDetailPage() {
                     <Input
                       id="invite-email"
                       type="email"
-                      placeholder="jägare@exempel.se"
+                      placeholder="jaktlag@exempel.se"
                       value={inviteEmail}
                       onChange={(e) => setInviteEmail(e.target.value)}
                     />
@@ -934,7 +942,7 @@ export default function PropertyDetailPage() {
               <div className="space-y-4">
                 {/* Guest Hunter Invitation Button */}
                 <div className="flex justify-between items-center pb-4 border-b">
-                  <h3 className="text-lg font-medium">Permanenta medlemmar</h3>
+                  <h3 className="text-lg font-medium">Permanenta jaktlagsmedlemmar</h3>
                   <Button
                     onClick={() => setShowGuestInviteDialog(true)}
                     className="bg-orange-600 hover:bg-orange-700 text-white"
@@ -947,7 +955,7 @@ export default function PropertyDetailPage() {
                 {members.length === 0 ? (
                   <div className="text-center py-8">
                     <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-500">Inga medlemmar än</p>
+                    <p className="text-gray-500">Inga jaktlagsmedlemmar än</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
