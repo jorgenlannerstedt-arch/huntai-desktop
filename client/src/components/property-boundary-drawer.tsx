@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polylin
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { MapPin, Trash2, RotateCcw, Navigation, Plus } from "lucide-react";
 
 interface PropertyBoundaryDrawerProps {
@@ -163,18 +164,8 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
-    // Always log what we received
-    console.log('🗺️ PropertyBoundaryDrawer - Received props:', {
-      initialBoundary,
-      initialCenter,
-      boundaryLength: initialBoundary?.length || 0,
-      firstCoord: initialBoundary?.[0],
-      lastCoord: initialBoundary?.[initialBoundary?.length - 1]
-    });
-    
     // Priority 1: Use boundary coordinates to calculate center
     if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
-      console.log('✅ Using boundary coordinates, length:', initialBoundary.length);
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
       
@@ -186,7 +177,6 @@ export default function PropertyBoundaryDrawer({
         lngSum / initialBoundary.length
       ];
       
-      console.log('📍 Calculated center from boundary:', center);
       setMapCenter(center);
       
       // Calculate appropriate zoom level based on boundary size
@@ -203,16 +193,13 @@ export default function PropertyBoundaryDrawer({
       else if (maxDiff > 0.01) zoom = 13;
       else zoom = 14;
       
-      console.log('🔍 Setting zoom to:', zoom);
       setMapZoom(zoom);
     } else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       // Priority 2: Use provided initial center (for area creation within property)
-      console.log('🎯 Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(14);
     } else {
       // Priority 3: Get user location for new properties
-      console.log('📍 No boundary or center, getting user location');
       getCurrentLocation();
     }
   }, [initialBoundary, initialCenter]);
@@ -393,15 +380,32 @@ export default function PropertyBoundaryDrawer({
             </Button>
           )}
           {coordinates.length > 0 && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={clearCoordinates}
-            >
-              <Trash2 className="h-4 w-4 mr-1" />
-              Rensa
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                >
+                  <Trash2 className="h-4 w-4 mr-1" />
+                  Rensa
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Bekräfta rensning</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Är du säker på att du vill rensa alla markgränser? Detta kommer att ta bort hela jaktmarken och kan inte ångras.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Avbryt</AlertDialogCancel>
+                  <AlertDialogAction onClick={clearCoordinates} className="bg-red-600 hover:bg-red-700">
+                    Rensa
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
         </div>
       </div>

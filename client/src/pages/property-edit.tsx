@@ -292,10 +292,7 @@ export default function PropertyEditPage() {
 
           <div className="lg:col-span-2">
             <Card>
-              <CardHeader>
-                <CardTitle>Redigera gränser</CardTitle>
-              </CardHeader>
-              <CardContent>
+              <CardContent className="p-0">
                 {property && (
                   <div className="h-[500px] w-full">
                     <PropertyBoundaryDrawer
