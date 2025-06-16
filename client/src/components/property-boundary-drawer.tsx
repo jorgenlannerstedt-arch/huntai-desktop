@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, useMapEvents, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,17 @@ function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => v
       onMapClick(e.latlng.lat, e.latlng.lng);
     },
   });
+  return null;
+}
+
+function MapCenterController({ center, zoom }: { center: [number, number]; zoom: number }) {
+  const map = useMap();
+  
+  useEffect(() => {
+    console.log('MapCenterController - setting view to:', center, 'zoom:', zoom);
+    map.setView(center, zoom);
+  }, [map, center, zoom]);
+  
   return null;
 }
 
@@ -203,6 +214,7 @@ export default function PropertyBoundaryDrawer({
           />
           
           <MapEvents onMapClick={handleMapClick} />
+          <MapCenterController center={mapCenter} zoom={mapZoom} />
           
           {/* Show polygon if we have at least 3 points */}
           {coordinates.length >= 3 && (
