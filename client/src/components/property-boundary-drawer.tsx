@@ -427,11 +427,12 @@ export default function PropertyBoundaryDrawer({
               <Polygon
                 positions={area.boundaryCoordinates as [number, number][]}
                 pathOptions={{
-                  color: '#10b981',
+                  color: '#f97316',
                   weight: 2,
-                  opacity: 0.8,
-                  fillColor: '#10b981',
-                  fillOpacity: 0.2
+                  opacity: 0.6,
+                  fillColor: '#f97316',
+                  fillOpacity: 0.15,
+                  dashArray: '4, 4'
                 }}
               />
               {/* Show draggable points for existing areas in edit mode */}
