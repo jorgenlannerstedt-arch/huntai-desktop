@@ -69,13 +69,16 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
   };
 
   // Log property data when component renders
-  console.log('PropertyBoundaryEditor - property data:', {
+  console.log('🏠 PropertyBoundaryEditor - Rendering with property:', {
     id: property.id,
     name: property.name,
     boundaryCoordinates: property.boundaryCoordinates,
     centerLatitude: property.centerLatitude,
     centerLongitude: property.centerLongitude,
-    coordinatesLength: property.boundaryCoordinates?.length || 0
+    coordinatesLength: property.boundaryCoordinates?.length || 0,
+    coordinatesType: typeof property.boundaryCoordinates,
+    isArray: Array.isArray(property.boundaryCoordinates),
+    firstCoord: property.boundaryCoordinates?.[0]
   });
 
   return (

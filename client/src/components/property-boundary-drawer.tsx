@@ -163,12 +163,18 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
-    console.log('PropertyBoundaryDrawer useEffect - initialBoundary:', initialBoundary);
-    console.log('PropertyBoundaryDrawer useEffect - initialCenter:', initialCenter);
+    // Always log what we received
+    console.log('🗺️ PropertyBoundaryDrawer - Received props:', {
+      initialBoundary,
+      initialCenter,
+      boundaryLength: initialBoundary?.length || 0,
+      firstCoord: initialBoundary?.[0],
+      lastCoord: initialBoundary?.[initialBoundary?.length - 1]
+    });
     
     // Priority 1: Use boundary coordinates to calculate center
-    if (initialBoundary && initialBoundary.length > 0) {
-      console.log('Using boundary coordinates, length:', initialBoundary.length);
+    if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
+      console.log('✅ Using boundary coordinates, length:', initialBoundary.length);
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
       
@@ -180,7 +186,7 @@ export default function PropertyBoundaryDrawer({
         lngSum / initialBoundary.length
       ];
       
-      console.log('Calculated center from boundary:', center);
+      console.log('📍 Calculated center from boundary:', center);
       setMapCenter(center);
       
       // Calculate appropriate zoom level based on boundary size
@@ -197,16 +203,16 @@ export default function PropertyBoundaryDrawer({
       else if (maxDiff > 0.01) zoom = 13;
       else zoom = 14;
       
-      console.log('Setting zoom to:', zoom);
+      console.log('🔍 Setting zoom to:', zoom);
       setMapZoom(zoom);
     } else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       // Priority 2: Use provided initial center (for area creation within property)
-      console.log('Using provided initial center:', initialCenter);
+      console.log('🎯 Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(14);
     } else {
       // Priority 3: Get user location for new properties
-      console.log('No boundary or center, getting user location');
+      console.log('📍 No boundary or center, getting user location');
       getCurrentLocation();
     }
   }, [initialBoundary, initialCenter]);

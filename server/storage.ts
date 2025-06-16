@@ -732,7 +732,7 @@ export class DatabaseStorage implements IStorage {
       parsedCoordinates = [];
     }
     
-    return {
+    const property = {
       id: row.id,
       ownerId: row.owner_id,
       name: row.name,
@@ -745,6 +745,17 @@ export class DatabaseStorage implements IStorage {
       updatedAt: row.updated_at,
       memberCount: parseInt(row.member_count),
     } as HuntingProperty & { memberCount: number };
+    
+    console.log('🏠 getProperty returning:', {
+      id: property.id,
+      name: property.name,
+      centerLatitude: property.centerLatitude,
+      centerLongitude: property.centerLongitude,
+      boundaryCoordinatesLength: property.boundaryCoordinates?.length,
+      firstCoord: property.boundaryCoordinates?.[0]
+    });
+    
+    return property;
   }
 
   async updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty> {

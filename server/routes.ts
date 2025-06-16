@@ -1125,6 +1125,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch('/api/properties/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const updates = req.body;
+      
+      console.log('🔧 PATCH property update - propertyId:', propertyId, 'updates:', updates);
+      
+      const property = await storage.updateProperty(propertyId, updates);
+      console.log('✅ Property updated successfully:', property);
+      res.json(property);
+    } catch (error) {
+      console.error("Error updating property:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera fastighet" });
+    }
+  });
+
   app.delete('/api/properties/:id', isAuthenticated, async (req: any, res) => {
     try {
       const propertyId = parseInt(req.params.id);
