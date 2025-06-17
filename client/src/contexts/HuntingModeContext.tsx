@@ -106,7 +106,12 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
       timestamp: new Date()
     };
 
-    setShotSessions(prev => [...prev, newSession]);
+    console.log('Creating shot session:', newSession);
+    setShotSessions(prev => {
+      const updated = [...prev, newSession];
+      console.log('Updated shotSessions:', updated);
+      return updated;
+    });
     setSessionCounter(prev => prev + 1);
     return sessionId;
   };
