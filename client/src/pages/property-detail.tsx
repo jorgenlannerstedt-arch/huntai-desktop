@@ -1573,6 +1573,56 @@ export default function PropertyDetailPage() {
         </div>
         </div>
         </div>
+
+        {/* GPX Import Dialog */}
+        <Dialog open={showGPXImportDialog} onOpenChange={setShowGPXImportDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Importera från WeHunt</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <p className="text-sm text-gray-600">
+                Välj en GPX-fil exporterad från WeHunt-appen för att importera jaktområden och jaktpass.
+              </p>
+              <div>
+                <Label htmlFor="gpx-file">GPX-fil</Label>
+                <Input
+                  id="gpx-file"
+                  type="file"
+                  accept=".gpx"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setGpxFile(file);
+                    }
+                  }}
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  onClick={() => {
+                    if (gpxFile) {
+                      importGPXMutation.mutate(gpxFile);
+                    }
+                  }}
+                  disabled={!gpxFile || importGPXMutation.isPending}
+                  className="flex-1"
+                >
+                  {importGPXMutation.isPending ? 'Importerar...' : 'Importera'}
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setShowGPXImportDialog(false);
+                    setGpxFile(null);
+                  }}
+                >
+                  Avbryt
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );
