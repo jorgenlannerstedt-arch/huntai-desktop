@@ -83,23 +83,23 @@ export default function HuntList() {
         </div>
         
         {isHuntsLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {[...Array(8)].map((_, i) => (
               <Card key={i} className="overflow-hidden">
-                <Skeleton className="h-48 w-full" />
-                <CardContent className="p-4">
-                  <Skeleton className="h-6 w-32 mb-2" />
-                  <Skeleton className="h-4 w-48 mb-4" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-4 w-full" />
-                    <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-32 w-full" />
+                <CardContent className="p-3">
+                  <Skeleton className="h-5 w-24 mb-2" />
+                  <Skeleton className="h-4 w-32 mb-3" />
+                  <div className="space-y-1">
+                    <Skeleton className="h-3 w-full" />
+                    <Skeleton className="h-3 w-full" />
                   </div>
                 </CardContent>
               </Card>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {(() => {
               // Sort hunts by date (newest first)
               const sortedHunts = hunts?.slice().sort((a, b) => 
@@ -109,100 +109,82 @@ export default function HuntList() {
               return sortedHunts.map((hunt) => (
                 <Card 
                   key={hunt.id}
-                  className="cursor-pointer hover:shadow-xl hover:scale-[1.02] transition-all duration-300 overflow-hidden"
+                  className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all duration-200 overflow-hidden"
                   onClick={() => window.location.href = `/hunt/${hunt.id}`}
                 >
-                  {/* Image or Map Section */}
-                  <div className="relative h-48 bg-gradient-to-br from-sage to-forest">
-                    {hunt.huntImageUrl ? (
+                  {/* Image Section */}
+                  {hunt.huntImageUrl ? (
+                    <div className="relative h-32 bg-gradient-to-br from-sage to-forest">
                       <img 
                         src={hunt.huntImageUrl} 
                         alt="Jaktbild" 
                         className="w-full h-full object-cover"
                       />
-                    ) : (
-                      /* Simple map visualization when no image */
-                      <div className="w-full h-full bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center relative overflow-hidden">
-                        {/* Map background pattern */}
-                        <div className="absolute inset-0 opacity-20">
-                          <svg width="100%" height="100%" viewBox="0 0 200 200">
-                            <defs>
-                              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#10b981" strokeWidth="0.5"/>
-                              </pattern>
-                            </defs>
-                            <rect width="100%" height="100%" fill="url(#grid)" />
-                          </svg>
-                        </div>
-                        {/* Location marker */}
-                        <div className="relative z-10 flex flex-col items-center">
-                          <MapPin className="w-8 h-8 text-forest mb-2" />
-                          <div className="bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full">
-                            <span className="text-xs font-medium text-forest">Skottplats</span>
-                          </div>
-                        </div>
-                        {/* Coordinates overlay */}
-                        {hunt.latitude && hunt.longitude && (
-                          <div className="absolute bottom-2 left-2 bg-black/60 text-white px-2 py-1 rounded text-xs">
-                            {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                    {/* Date overlay */}
-                    <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded-full text-xs font-medium">
-                      {(() => {
-                        const date = new Date(hunt.huntDate);
-                        const months = [
-                          'jan', 'feb', 'mar', 'apr', 'maj', 'jun',
-                          'jul', 'aug', 'sep', 'okt', 'nov', 'dec'
-                        ];
-                        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
-                      })()}
-                    </div>
-                  </div>
-                  
-                  {/* Content */}
-                  <CardContent className="p-4">
-                    <div className="mb-3">
-                      <h3 className="font-bold text-lg text-charcoal mb-1">
-                        {hunt.location || 'Okänd plats'}
-                      </h3>
-                      <p className="text-sm text-gray-600 flex items-center">
-                        <Calendar className="w-4 h-4 mr-1" />
+                      {/* Date overlay */}
+                      <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium">
                         {(() => {
                           const date = new Date(hunt.huntDate);
                           const months = [
-                            'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                            'juli', 'augusti', 'september', 'oktober', 'november', 'december'
+                            'jan', 'feb', 'mar', 'apr', 'maj', 'jun',
+                            'jul', 'aug', 'sep', 'okt', 'nov', 'dec'
                           ];
-                          return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+                          return `${date.getDate()} ${months[date.getMonth()]}`;
+                        })()}
+                      </div>
+                    </div>
+                  ) : (
+                    /* No image - just show gradient background */
+                    <div className="relative h-32 bg-gradient-to-br from-sage to-forest flex items-center justify-center">
+                      <MapPin className="w-6 h-6 text-white/70" />
+                      {/* Date overlay */}
+                      <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium">
+                        {(() => {
+                          const date = new Date(hunt.huntDate);
+                          const months = [
+                            'jan', 'feb', 'mar', 'apr', 'maj', 'jun',
+                            'jul', 'aug', 'sep', 'okt', 'nov', 'dec'
+                          ];
+                          return `${date.getDate()} ${months[date.getMonth()]}`;
+                        })()}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Content */}
+                  <CardContent className="p-3">
+                    <div className="mb-2">
+                      <h3 className="font-bold text-sm text-charcoal mb-1 line-clamp-1">
+                        {hunt.location || 'Okänd plats'}
+                      </h3>
+                      <p className="text-xs text-gray-600">
+                        {(() => {
+                          const date = new Date(hunt.huntDate);
+                          return `${date.getFullYear()}`;
                         })()}
                       </p>
                     </div>
                     
                     {/* Hunt details */}
-                    <div className="grid grid-cols-2 gap-2 text-sm">
-                      <div className="flex items-center">
-                        <Target className="w-4 h-4 mr-1 text-forest" />
+                    <div className="space-y-1 text-xs">
+                      <div className="flex justify-between">
                         <span className="text-gray-600">Avstånd:</span>
-                        <span className="ml-1 font-medium">
+                        <span className="font-medium">
                           {hunt.shootingDistance ? `${hunt.shootingDistance}m` : '—'}
                         </span>
                       </div>
-                      <div className="flex items-center">
-                        <Crosshair className="w-4 h-4 mr-1 text-forest" />
+                      <div className="flex justify-between">
                         <span className="text-gray-600">Skott:</span>
-                        <span className="ml-1 font-medium">{hunt.shotsFired || 1}</span>
+                        <span className="font-medium">{hunt.shotsFired || 1}</span>
                       </div>
+                      {hunt.weapon && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Vapen:</span>
+                          <span className="font-medium truncate ml-2" title={hunt.weapon}>
+                            {hunt.weapon.length > 12 ? hunt.weapon.substring(0, 12) + '...' : hunt.weapon}
+                          </span>
+                        </div>
+                      )}
                     </div>
-                    
-                    {hunt.weapon && (
-                      <div className="mt-2 pt-2 border-t border-gray-100">
-                        <span className="text-xs text-gray-500">Vapen: </span>
-                        <span className="text-xs font-medium">{hunt.weapon}</span>
-                      </div>
-                    )}
                   </CardContent>
                 </Card>
               ));
