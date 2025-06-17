@@ -38,11 +38,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/auth/profile/update', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { profileImageUrl, country } = req.body;
+      const { profileImageUrl, country, username } = req.body;
       
       const updates: any = {};
       if (profileImageUrl !== undefined) updates.profileImageUrl = profileImageUrl;
       if (country !== undefined) updates.country = country;
+      if (username !== undefined) updates.username = username;
       
       const updatedUser = await storage.updateUserProfile(userId, updates);
       res.json(updatedUser);
