@@ -42,10 +42,48 @@ interface HuntingModeProviderProps {
 }
 
 export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
-  const [shotSessions, setShotSessions] = useState<ShotSession[]>([]);
+  // Load initial state from localStorage
+  const [shotSessions, setShotSessions] = useState<ShotSession[]>(() => {
+    try {
+      const saved = localStorage.getItem('huntbook-shot-sessions');
+      return saved ? JSON.parse(saved).map((session: any) => ({
+        ...session,
+        timestamp: new Date(session.timestamp),
+        shotPosition: session.shotPosition ? {
+          ...session.shotPosition,
+          timestamp: new Date(session.shotPosition.timestamp)
+        } : undefined,
+        gamePosition: session.gamePosition ? {
+          ...session.gamePosition,
+          timestamp: new Date(session.gamePosition.timestamp)
+        } : undefined
+      })) : [];
+    } catch {
+      return [];
+    }
+  });
+  
   const [isLocationEnabled, setIsLocationEnabled] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
-  const [sessionCounter, setSessionCounter] = useState(1);
+  
+  const [sessionCounter, setSessionCounter] = useState(() => {
+    try {
+      const saved = localStorage.getItem('huntbook-session-counter');
+      return saved ? parseInt(saved, 10) : 1;
+    } catch {
+      return 1;
+    }
+  });
+
+  // Save to localStorage whenever shotSessions change
+  useEffect(() => {
+    localStorage.setItem('huntbook-shot-sessions', JSON.stringify(shotSessions));
+  }, [shotSessions]);
+
+  // Save to localStorage whenever sessionCounter changes
+  useEffect(() => {
+    localStorage.setItem('huntbook-session-counter', sessionCounter.toString());
+  }, [sessionCounter]);
 
   // Check geolocation availability on mount
   useEffect(() => {
@@ -147,6 +185,8 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
   const clearAllSessions = () => {
     setShotSessions([]);
     setSessionCounter(1);
+    localStorage.removeItem('huntbook-shot-sessions');
+    localStorage.removeItem('huntbook-session-counter');
   };
 
   const removeSession = (sessionId: string) => {
