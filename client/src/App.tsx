@@ -12,7 +12,7 @@ import HuntList from "@/pages/hunt-list";
 import HuntDetail from "@/pages/hunt-detail";
 import Friends from "@/pages/friends";
 import FriendTrophies from "@/pages/friend-trophies";
-import Messages from "@/pages/messages";
+
 import Settings from "@/pages/settings";
 import Admin from "@/pages/admin";
 import Properties from "@/pages/properties";
@@ -37,7 +37,7 @@ function Router() {
           <Route path="/hunt/:id" component={HuntDetail} />
           <Route path="/friends" component={Friends} />
           <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
-          <Route path="/messages" component={Messages} />
+
           <Route path="/properties" component={Properties} />
           <Route path="/property/:id" component={PropertyDetail} />
           <Route path="/properties/:id/edit" component={PropertyEdit} />
