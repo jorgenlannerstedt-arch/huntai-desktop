@@ -7,16 +7,17 @@ import { Search, MapPin, Plus, Minus, Target, Dog } from 'lucide-react';
 interface LeafletLocationPickerProps {
   onLocationSelect: (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => void;
   initialPosition?: { lat: number; lng: number };
+  initialShotPosition?: { lat: number; lng: number };
   className?: string;
 }
 
-export default function LeafletLocationPicker({ onLocationSelect, initialPosition, className }: LeafletLocationPickerProps) {
+export default function LeafletLocationPicker({ onLocationSelect, initialPosition, initialShotPosition, className }: LeafletLocationPickerProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<any>(null);
   const [huntLocationMarker, setHuntLocationMarker] = useState<any>(null);
   const [shotLocationMarker, setShotLocationMarker] = useState<any>(null);
   const [position, setPosition] = useState<{ lat: number; lng: number } | null>(initialPosition || null);
-  const [shotPosition, setShotPosition] = useState<{ lat: number; lng: number } | null>(null);
+  const [shotPosition, setShotPosition] = useState<{ lat: number; lng: number } | null>(initialShotPosition || null);
   const [address, setAddress] = useState<string>('');
   const [isGettingLocation, setIsGettingLocation] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>('');

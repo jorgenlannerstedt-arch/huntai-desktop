@@ -38,6 +38,7 @@ export default function HuntForm() {
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
+  const [mapKey, setMapKey] = useState(0); // Force map re-render when positions change
 
   // Debug: Log shot sessions
   console.log('HuntForm shotSessions:', shotSessions);
@@ -68,6 +69,9 @@ export default function HuntForm() {
         form.setValue("shotLatitude", session.shotPosition.latitude);
         form.setValue("shotLongitude", session.shotPosition.longitude);
       }
+      
+      // Force map re-render to show new positions
+      setMapKey(prev => prev + 1);
       
       toast({
         title: "Markering hämtad",
@@ -660,8 +664,10 @@ export default function HuntForm() {
             {/* Location Picker with Leaflet/OpenStreetMap */}
             <div className="space-y-4">
               <LeafletLocationPicker 
+                key={mapKey}
                 onLocationSelect={handleLocationSelect}
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
+                initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
               />
               
               {/* Location and Pass Input */}
