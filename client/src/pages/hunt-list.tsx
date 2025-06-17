@@ -136,12 +136,17 @@ export default function HuntList() {
                     /* No image - show map with hunting location */
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
-                        <iframe
-                          src={`https://www.openstreetmap.org/export/embed.html?bbox=${hunt.longitude-0.01},${hunt.latitude-0.01},${hunt.longitude+0.01},${hunt.latitude+0.01}&layer=mapnik&marker=${hunt.latitude},${hunt.longitude}`}
-                          className="w-full h-full border-0"
-                          style={{ pointerEvents: 'none' }}
-                          title="Skottplats"
-                        />
+                        <div className="w-full h-full relative overflow-hidden">
+                          <img
+                            src={`https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/static/pin-s-hunting+ff7800(${hunt.longitude},${hunt.latitude})/${hunt.longitude},${hunt.latitude},14,0/320x128@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`}
+                            alt="Skottplats karta"
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              // Fallback to OpenStreetMap static image if Mapbox fails
+                              e.currentTarget.src = `https://staticmap.openstreetmap.de/staticmap.php?center=${hunt.latitude},${hunt.longitude}&zoom=14&size=320x128&maptype=mapnik&markers=${hunt.latitude},${hunt.longitude},red-pushpin`;
+                            }}
+                          />
+                        </div>
                       ) : (
                         <div className="w-full h-full bg-gray-200 flex items-center justify-center">
                           <div className="text-center">
