@@ -168,20 +168,11 @@ export default function Settings() {
                   <Button 
                     onClick={handleSaveUsername} 
                     disabled={updateProfileMutation.isPending || !usernameAvailable}
-                    className="mt-3 bg-rust hover:bg-rust/90 w-full"
-                    size="sm"
+                    className="mt-4 bg-rust hover:bg-rust/90 text-white font-semibold w-full py-3 text-base shadow-lg"
                   >
-                    {updateProfileMutation.isPending ? "Sparar..." : "Spara användarnamn"}
+                    {updateProfileMutation.isPending ? "Sparar användarnamn..." : "Spara användarnamn"}
                   </Button>
                 )}
-                
-                {/* Debug info - temporary */}
-                <div className="text-xs text-gray-500 mt-2 p-2 bg-gray-50 rounded">
-                  <div>Aktuellt: "{(user as any)?.username || 'inget'}"</div>
-                  <div>Nytt: "{username}"</div>
-                  <div>Tillgängligt: {usernameAvailable === null ? 'okontrollerat' : usernameAvailable ? 'ja' : 'nej'}</div>
-                  <div>Visar knapp: {username && username.trim() && username !== (user as any)?.username ? 'ja' : 'nej'}</div>
-                </div>
                 
                 {!username && (
                   <p className="text-sm text-gray-500 mt-2">
