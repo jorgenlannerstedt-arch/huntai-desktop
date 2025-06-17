@@ -16,6 +16,7 @@ export default function Navigation() {
   const [location] = useLocation();
   
   const { unreadCount, friendRequestCount } = useNotifications();
+  const { isHuntingMode, toggleHuntingMode } = useHuntingMode();
 
   // Function to check if a path is active
   const isActive = (path: string) => {
@@ -110,8 +111,18 @@ export default function Navigation() {
               )}
             </a>
             
-
-            
+            {/* Hunting Mode Toggle */}
+            <Button
+              onClick={toggleHuntingMode}
+              className={`${
+                isHuntingMode 
+                  ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-600" 
+                  : "bg-orange-500 hover:bg-orange-600 text-white"
+              } font-semibold text-sm px-4 py-2 rounded-lg flex items-center transition-all duration-200`}
+            >
+              <Target className="h-4 w-4 mr-2" />
+              {isHuntingMode ? 'Jaktläge av' : 'Jaktläge på'}
+            </Button>
           </div>
           
           {/* Desktop User Section */}
@@ -248,7 +259,21 @@ export default function Navigation() {
                 )}
               </a>
               
-
+              {/* Mobile Hunting Mode Toggle */}
+              <Button
+                onClick={() => {
+                  toggleHuntingMode();
+                  setIsMobileMenuOpen(false);
+                }}
+                className={`${
+                  isHuntingMode 
+                    ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-600" 
+                    : "bg-orange-500 hover:bg-orange-600 text-white"
+                } font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start`}
+              >
+                <Target className="h-4 w-4 mr-3" />
+                {isHuntingMode ? 'Jaktläge av' : 'Jaktläge på'}
+              </Button>
               
               {/* Mobile Profile and Settings */}
               <div className="border-t border-white/10 pt-3 mt-3 space-y-2">
