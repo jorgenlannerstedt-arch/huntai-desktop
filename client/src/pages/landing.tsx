@@ -28,7 +28,7 @@ export default function Landing() {
           
           <h1 className="text-3xl font-bold text-charcoal mb-2">Huntbook</h1>
           <p className="text-gray-600 mb-8">
-            Med Huntbook blir dina jaktupplevelser digitala minnen som du säkert kan dela med andra om du vill. Appen är utvecklad av jägare, för jägare.
+            Huntbook är en säker plats för att spara dina jaktminnen och hålla koll på jaktinventeringen av din mark. Appen är skapad av jägare, för jägare.
           </p>
           
           <div className="space-y-4">
