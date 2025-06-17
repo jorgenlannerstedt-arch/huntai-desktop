@@ -9,7 +9,7 @@ export default function MinimalTrophyTest() {
   const testDirectTrophyCreation = async () => {
     try {
       setLoading(true);
-      setStatus("Skapar trofékort direkt...");
+      setStatus("Skapar jaktminneskort direkt...");
       
       const response = await fetch("/api/admin/trophy-cards", {
         method: "POST",

@@ -89,7 +89,7 @@ export default function BackgroundImageUpload() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Image className="w-5 h-5" />
-          Ladda upp bakgrundsbild för trofévägg
+          Ladda upp bakgrundsbild för jaktminnen
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">

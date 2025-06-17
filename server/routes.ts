@@ -1021,7 +1021,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error in trophy card route:", error);
       console.error("Error stack:", error instanceof Error ? error.stack : error);
-      res.status(500).json({ message: `Misslyckades att spara trofékort: ${error instanceof Error ? error.message : 'Okänt fel'}` });
+      res.status(500).json({ message: `Misslyckades att spara jaktminneskort: ${error instanceof Error ? error.message : 'Okänt fel'}` });
     }
   });
 

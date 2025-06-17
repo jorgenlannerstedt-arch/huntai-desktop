@@ -80,7 +80,7 @@ export default function SimpleTrophyUpload() {
       if (!trophyResponse.ok) {
         const errorText = await trophyResponse.text();
         console.error("Trophy creation failed:", errorText);
-        throw new Error(`Misslyckades att skapa trofékort: ${errorText}`);
+        throw new Error(`Misslyckades att skapa jaktminneskort: ${errorText}`);
       }
 
       const result = await trophyResponse.json();
@@ -88,7 +88,7 @@ export default function SimpleTrophyUpload() {
 
       toast({
         title: "Framgång",
-        description: "Trofékort har sparats",
+        description: "Jaktminneskort har sparats",
       });
 
       setSelectedSpecies("");
