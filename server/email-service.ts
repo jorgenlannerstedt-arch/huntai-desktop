@@ -15,7 +15,7 @@ export async function sendGuestInvitationEmail(
   qrCodeUrl: string,
   huntStartDate: string,
   huntEndDate: string,
-  fromEmail: string = 'onboarding@resend.dev'
+  fromEmail: string = 'huntbook@resend.dev'
 ): Promise<boolean> {
   const htmlContent = `
     <!DOCTYPE html>
@@ -98,13 +98,29 @@ export async function sendGuestInvitationEmail(
     Huntbook - ditt digitala jaktverktyg
   `;
 
-  return await sendEmail({
+  console.log(`📧 Sending guest invitation email:
+    To: ${guestEmail}
+    From: ${fromEmail}
+    Property: ${propertyName}
+    Guest: ${guestName}
+    Hunt Period: ${huntStartDate} - ${huntEndDate}
+    QR URL: ${qrCodeUrl}`);
+
+  const success = await sendEmail({
     to: guestEmail,
     from: fromEmail,
-    subject: `🦌 Inbjudan till jaktmark: ${propertyName}`,
+    subject: `Inbjudan till jaktmark: ${propertyName}`,
     text: textContent,
     html: htmlContent,
   });
+
+  if (success) {
+    console.log(`✅ Guest invitation sent to ${guestEmail}. Check spam/junk folder if not received within 5 minutes.`);
+  } else {
+    console.error(`❌ Failed to send guest invitation to ${guestEmail}`);
+  }
+
+  return success;
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {

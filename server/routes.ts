@@ -12,7 +12,7 @@ import { generateGuestAccessPage, generateErrorPage } from './guest-page-generat
 import { getGuestAccessUrl, getBaseUrl } from './url-helper';
 import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
-import { sendGuestInvitationEmail } from "./email-service";
+import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
 
 export async function registerRoutes(app: Express): Promise<Server> {
