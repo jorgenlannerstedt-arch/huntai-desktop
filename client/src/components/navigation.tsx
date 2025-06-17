@@ -40,7 +40,7 @@ export default function Navigation() {
     return false;
   };
 
-  // Handle click outside to close dropdown
+  // Close dropdown when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -48,27 +48,28 @@ export default function Navigation() {
       }
     }
 
-    if (isUserDropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
-    }
-  }, [isUserDropdownOpen]);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   return (
     <>
-      <nav className="bg-gradient-to-r from-forest to-emerald-800 shadow-xl backdrop-blur-sm sticky top-0 z-50 border-b border-emerald-700/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+      <nav className="sticky top-0 z-50 bg-gradient-to-r from-emerald-800 via-forest to-emerald-800 backdrop-blur-sm border-b border-white/10">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="flex justify-between items-center h-16">
+            {/* Logo */}
             <div className="flex items-center">
-              <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" className="mr-3" />
-                <span className="text-black font-bold text-xl flex items-center" style={{marginTop: '2px'}}>Huntbook</span>
+              <a href="/" className="flex items-center space-x-3">
+                <Logo className="h-8 w-8" />
+                <span className="text-white font-bold text-xl tracking-tight">Huntbook</span>
               </a>
             </div>
-            
+
             {/* Desktop Navigation */}
             {user && (
-              <div className="hidden md:flex items-center space-x-4 flex-1 justify-center">
+              <div className="hidden md:flex items-center space-x-1">
                 <a 
                   href="/"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-4 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
@@ -129,14 +130,14 @@ export default function Navigation() {
                 </Button>
               </div>
             )}
-            
-            {/* Desktop User Section */}
-            {user && (
-              <div className="hidden md:flex items-center space-x-3">
+
+            {/* User Profile and Mobile Menu Button */}
+            <div className="flex items-center space-x-3">
+              {user && (
                 <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                    className="flex items-center space-x-3 px-4 py-2 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/35 transition-all duration-200 ease-out"
+                    className="flex items-center space-x-2 text-white hover:text-white/80 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-white/10"
                   >
                     {(user as any)?.profileImageUrl ? (
                       <img 
@@ -193,11 +194,9 @@ export default function Navigation() {
                     </div>
                   )}
                 </div>
-              </div>
-            )}
-            
-            {/* Mobile menu button */}
-            <div className="md:hidden">
+              )}
+
+              {/* Mobile menu button */}
               <Button
                 variant="ghost"
                 size="sm"
@@ -230,9 +229,7 @@ export default function Navigation() {
                   className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
+                  <Plus className="w-4 h-4 mr-3" />
                   Nytt vilt
                 </a>
                 <a 
@@ -240,10 +237,7 @@ export default function Navigation() {
                   className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
+                  <MapPin className="w-4 h-4 mr-3" />
                   Jaktmark
                 </a>
                 <a 
@@ -251,9 +245,7 @@ export default function Navigation() {
                   className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40 relative"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
+                  <Users className="w-4 h-4 mr-3" />
                   Vänner
                   {friendRequestCount > 0 && (
                     <Badge className="ml-auto bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0 shadow-lg">
@@ -273,71 +265,17 @@ export default function Navigation() {
                   <Target className="h-4 w-4 mr-3" />
                   Skott avlossat
                 </Button>
-                
-                {/* Mobile Profile and Settings */}
-                <div className="border-t border-white/10 pt-3 mt-3 space-y-2">
-                  <div className="flex items-center px-3 py-2 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 mb-2">
-                    {(user as any)?.profileImageUrl ? (
-                      <img 
-                        src={(user as any).profileImageUrl} 
-                        alt="Profile" 
-                        className="h-10 w-10 rounded-full object-cover mr-3"
-                      />
-                    ) : (
-                      <div className="h-10 w-10 rounded-full bg-forest/60 flex items-center justify-center mr-3">
-                        <span className="text-white text-sm font-semibold">
-                          {(user as any)?.firstName?.[0] || (user as any)?.email?.[0]?.toUpperCase() || 'U'}
-                        </span>
-                      </div>
-                    )}
-                    <div>
-                      <p className="text-sm font-medium text-white">
-                        {(user as any)?.firstName && (user as any)?.lastName 
-                          ? `${(user as any).firstName} ${(user as any).lastName}` 
-                          : (user as any)?.firstName || (user as any)?.email || 'User'}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <a 
-                    href="/settings"
-                    className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Settings className="w-4 h-4 mr-3" />
-                    Inställningar
-                  </a>
-                  
-                  <a 
-                    href="/admin"
-                    className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Shield className="w-4 h-4 mr-3" />
-                    Admin
-                  </a>
-                  
-                  <button
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      window.location.href = '/api/logout';
-                    }}
-                    className="flex items-center w-full text-left text-red-600 hover:text-red-700 hover:bg-red-50/10 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-red-300/40"
-                  >
-                    <LogOut className="w-4 h-4 mr-3" />
-                    Logga ut
-                  </button>
-                </div>
               </div>
             </div>
           )}
         </div>
       </nav>
-      
-      <ShotDialog 
-        isOpen={shotDialogOpen} 
+
+      {/* Shot Dialog */}
+      <ShotDialog
+        isOpen={shotDialogOpen}
         onClose={() => setShotDialogOpen(false)}
-        sessionId={currentSessionId || undefined}
+        sessionId={currentSessionId}
       />
     </>
   );
