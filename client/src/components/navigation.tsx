@@ -56,7 +56,7 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-gradient-to-r from-emerald-800 via-forest to-emerald-800 backdrop-blur-sm border-b border-white/10">
+      <nav className="sticky top-0 z-50 bg-gradient-to-r from-orange-600 via-orange-700 to-orange-800 backdrop-blur-sm border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
@@ -215,7 +215,7 @@ export default function Navigation() {
           {/* Mobile Navigation Menu */}
           {isMobileMenuOpen && user && (
             <div className="md:hidden">
-              <div className="px-3 pt-4 pb-6 space-y-2 bg-gradient-to-b from-emerald-800 to-forest border-t border-white/10 backdrop-blur-sm">
+              <div className="px-3 pt-4 pb-6 space-y-2 bg-gradient-to-b from-orange-700 to-orange-800 border-t border-white/10 backdrop-blur-sm">
                 <a 
                   href="/"
                   className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
