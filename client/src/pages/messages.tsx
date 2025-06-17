@@ -151,7 +151,7 @@ export default function Messages() {
       <Navigation />
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl font-bold text-white mb-8 flex items-center">
+          <h1 className="text-3xl font-bold text-charcoal mb-8 flex items-center">
             <MessageSquare className="mr-3 h-8 w-8" />
             Meddelanden
           </h1>
