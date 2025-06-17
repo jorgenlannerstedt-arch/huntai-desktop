@@ -133,12 +133,23 @@ export default function HuntList() {
                       </div>
                     </div>
                   ) : (
-                    /* No image - show location placeholder */
-                    <div className="relative h-32 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
-                      <div className="text-center">
-                        <MapPin className="w-8 h-8 text-gray-400 mx-auto mb-1" />
-                        <span className="text-xs text-gray-500 font-medium">Ingen bild</span>
-                      </div>
+                    /* No image - show map with hunting location */
+                    <div className="relative h-32 bg-gray-100">
+                      {hunt.latitude && hunt.longitude ? (
+                        <iframe
+                          src={`https://www.openstreetmap.org/export/embed.html?bbox=${hunt.longitude-0.01},${hunt.latitude-0.01},${hunt.longitude+0.01},${hunt.latitude+0.01}&layer=mapnik&marker=${hunt.latitude},${hunt.longitude}`}
+                          className="w-full h-full border-0"
+                          style={{ pointerEvents: 'none' }}
+                          title="Skottplats"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                          <div className="text-center">
+                            <MapPin className="w-6 h-6 text-gray-400 mx-auto mb-1" />
+                            <span className="text-xs text-gray-500">Ingen position</span>
+                          </div>
+                        </div>
+                      )}
                       {/* Date overlay */}
                       <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium">
                         {(() => {
