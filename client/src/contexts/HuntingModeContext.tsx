@@ -7,16 +7,22 @@ export interface HuntingPosition {
   longitude: number;
   timestamp: Date;
   accuracy?: number;
-  sequenceNumber: number;
+}
+
+export interface ShotSession {
+  id: string;
+  sessionNumber: number;
+  shotPosition?: HuntingPosition;
+  gamePosition?: HuntingPosition;
+  timestamp: Date;
 }
 
 interface HuntingModeContextType {
-  isHuntingMode: boolean;
-  toggleHuntingMode: () => void;
-  positions: HuntingPosition[];
-  addPosition: (type: 'shot' | 'game') => Promise<void>;
-  clearPositions: () => void;
-  removePosition: (id: string) => void;
+  shotSessions: ShotSession[];
+  createShotSession: () => Promise<string>;
+  addPositionToSession: (sessionId: string, type: 'shot' | 'game') => Promise<void>;
+  clearAllSessions: () => void;
+  removeSession: (sessionId: string) => void;
   isLocationEnabled: boolean;
   locationError: string | null;
 }
@@ -36,11 +42,10 @@ interface HuntingModeProviderProps {
 }
 
 export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
-  const [isHuntingMode, setIsHuntingMode] = useState(false);
-  const [positions, setPositions] = useState<HuntingPosition[]>([]);
+  const [shotSessions, setShotSessions] = useState<ShotSession[]>([]);
   const [isLocationEnabled, setIsLocationEnabled] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
-  const [sequenceCounter, setSequenceCounter] = useState(1);
+  const [sessionCounter, setSessionCounter] = useState(1);
 
   // Check geolocation availability on mount
   useEffect(() => {
@@ -54,7 +59,7 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
           setIsLocationEnabled(false);
           switch (error.code) {
             case error.PERMISSION_DENIED:
-              setLocationError('GPS-åtkomst nekad. Aktivera platsdelning för att använda jaktläge.');
+              setLocationError('GPS-åtkomst nekad. Aktivera platsdelning för att använda skottfunktion.');
               break;
             case error.POSITION_UNAVAILABLE:
               setLocationError('GPS-position otillgänglig.');
@@ -93,7 +98,20 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
     });
   };
 
-  const addPosition = async (type: 'shot' | 'game') => {
+  const createShotSession = async (): Promise<string> => {
+    const sessionId = `session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    const newSession: ShotSession = {
+      id: sessionId,
+      sessionNumber: sessionCounter,
+      timestamp: new Date()
+    };
+
+    setShotSessions(prev => [...prev, newSession]);
+    setSessionCounter(prev => prev + 1);
+    return sessionId;
+  };
+
+  const addPositionToSession = async (sessionId: string, type: 'shot' | 'game') => {
     try {
       const position = await getCurrentPosition();
       
@@ -103,42 +121,39 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
         latitude: position.coords.latitude,
         longitude: position.coords.longitude,
         timestamp: new Date(),
-        accuracy: position.coords.accuracy,
-        sequenceNumber: sequenceCounter
+        accuracy: position.coords.accuracy
       };
 
-      setPositions(prev => [...prev, newPosition]);
-      setSequenceCounter(prev => prev + 1);
+      setShotSessions(prev => prev.map(session => {
+        if (session.id === sessionId) {
+          return {
+            ...session,
+            [type === 'shot' ? 'shotPosition' : 'gamePosition']: newPosition
+          };
+        }
+        return session;
+      }));
     } catch (error) {
       console.error('Error getting position:', error);
       throw error;
     }
   };
 
-  const toggleHuntingMode = () => {
-    setIsHuntingMode(prev => !prev);
-    if (isHuntingMode) {
-      // When turning off hunting mode, keep positions for potential use
-      // They will be cleared when user explicitly clears them or creates a hunt
-    }
+  const clearAllSessions = () => {
+    setShotSessions([]);
+    setSessionCounter(1);
   };
 
-  const clearPositions = () => {
-    setPositions([]);
-    setSequenceCounter(1);
-  };
-
-  const removePosition = (id: string) => {
-    setPositions(prev => prev.filter(pos => pos.id !== id));
+  const removeSession = (sessionId: string) => {
+    setShotSessions(prev => prev.filter(session => session.id !== sessionId));
   };
 
   const value = {
-    isHuntingMode,
-    toggleHuntingMode,
-    positions,
-    addPosition,
-    clearPositions,
-    removePosition,
+    shotSessions,
+    createShotSession,
+    addPositionToSession,
+    clearAllSessions,
+    removeSession,
     isLocationEnabled,
     locationError
   };

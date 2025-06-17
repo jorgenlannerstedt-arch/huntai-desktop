@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target } from "lucide-react";
 import Logo from "@/components/logo";
+import ShotDialog from "@/components/ShotDialog";
 
 export default function Navigation() {
   const { user } = useAuth();
@@ -16,7 +17,9 @@ export default function Navigation() {
   const [location] = useLocation();
   
   const { unreadCount, friendRequestCount } = useNotifications();
-  const { isHuntingMode, toggleHuntingMode } = useHuntingMode();
+  const { createShotSession } = useHuntingMode();
+  const [shotDialogOpen, setShotDialogOpen] = useState(false);
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
 
   // Function to check if a path is active
   const isActive = (path: string) => {
