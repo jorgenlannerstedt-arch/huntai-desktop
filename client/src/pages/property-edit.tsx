@@ -60,15 +60,7 @@ export default function PropertyEditPage() {
 
   useEffect(() => {
     if (property) {
-      console.log('PROPERTY EDIT - Property data:', {
-        id: property.id,
-        name: property.name,
-        boundaryCoordinates: property.boundaryCoordinates,
-        boundaryLength: property.boundaryCoordinates?.length,
-        centerLatitude: property.centerLatitude,
-        centerLongitude: property.centerLongitude,
-        firstCoord: property.boundaryCoordinates?.[0]
-      });
+
       setName(property.name);
       setDescription(property.description || "");
       setBoundaryCoordinates(property.boundaryCoordinates || []);

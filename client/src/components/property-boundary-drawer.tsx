@@ -39,7 +39,7 @@ function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, 
   
   useEffect(() => {
     if (shouldUpdate !== false) {
-      console.log('MapCenterController - Forcing map center to:', center, 'zoom:', zoom);
+
       // Force map update with a slight delay to ensure map is ready
       setTimeout(() => {
         map.setView(center, zoom);
@@ -168,18 +168,11 @@ export default function PropertyBoundaryDrawer({
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
-    console.log('PropertyBoundaryDrawer - useEffect triggered with:', {
-      initialBoundary,
-      initialCenter,
-      boundaryLength: initialBoundary?.length,
-      isArray: Array.isArray(initialBoundary),
-      firstCoord: initialBoundary?.[0],
-      centerProvided: initialCenter
-    });
+
 
     // Priority 1: Use boundary coordinates to calculate center
     if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
-      console.log('Using boundary coordinates for map center');
+
       // Update coordinates state when initialBoundary changes
       setCoordinates(initialBoundary);
       
