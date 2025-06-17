@@ -133,9 +133,12 @@ export default function HuntList() {
                       </div>
                     </div>
                   ) : (
-                    /* No image - just show gradient background */
-                    <div className="relative h-32 bg-gradient-to-br from-sage to-forest flex items-center justify-center">
-                      <MapPin className="w-6 h-6 text-white/70" />
+                    /* No image - show location placeholder */
+                    <div className="relative h-32 bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
+                      <div className="text-center">
+                        <MapPin className="w-8 h-8 text-gray-400 mx-auto mb-1" />
+                        <span className="text-xs text-gray-500 font-medium">Ingen bild</span>
+                      </div>
                       {/* Date overlay */}
                       <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium">
                         {(() => {
@@ -153,7 +156,7 @@ export default function HuntList() {
                   {/* Content */}
                   <CardContent className="p-3">
                     <div className="mb-2">
-                      <h3 className="font-bold text-sm text-charcoal mb-1 line-clamp-1">
+                      <h3 className="font-bold text-sm text-charcoal mb-1 truncate">
                         {hunt.location || 'Okänd plats'}
                       </h3>
                       <p className="text-xs text-gray-600">
