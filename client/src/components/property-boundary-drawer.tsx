@@ -38,9 +38,13 @@ function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, 
   const map = useMap();
   
   useEffect(() => {
-    // Only update view when explicitly requested, not on every coordinate change
     if (shouldUpdate !== false) {
-      map.setView(center, zoom);
+      console.log('MapCenterController - Forcing map center to:', center, 'zoom:', zoom);
+      // Force map update with a slight delay to ensure map is ready
+      setTimeout(() => {
+        map.setView(center, zoom);
+        map.invalidateSize();
+      }, 100);
     }
   }, [map, center, zoom, shouldUpdate]);
   
@@ -168,7 +172,9 @@ export default function PropertyBoundaryDrawer({
       initialBoundary,
       initialCenter,
       boundaryLength: initialBoundary?.length,
-      isArray: Array.isArray(initialBoundary)
+      isArray: Array.isArray(initialBoundary),
+      firstCoord: initialBoundary?.[0],
+      centerProvided: initialCenter
     });
 
     // Priority 1: Use boundary coordinates to calculate center
@@ -435,7 +441,7 @@ export default function PropertyBoundaryDrawer({
           />
           
           <MapEvents onMapClick={handleMapClick} />
-          <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={coordinates.length === 0} />
+          <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={true} />
           
           {/* Show property boundary as reference if provided */}
           {propertyBoundary.length >= 3 && (
