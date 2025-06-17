@@ -159,19 +159,21 @@ export default function HuntForm() {
     setHasValidSpecies(!!watchedValues.species && watchedValues.species.trim().length > 0);
   }, [watchedValues]);
 
-  // Warn user before leaving if form is started but species is not filled
+  // Show subtle reminder when form is started but species is not filled
   useEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (formStarted && !hasValidSpecies) {
-        e.preventDefault();
-        e.returnValue = "Du har påbörjat att lägga till ett jaktminne men inte valt art. Vill du verkligen lämna sidan?";
-        return e.returnValue;
-      }
-    };
+    if (formStarted && !hasValidSpecies) {
+      // Show subtle toast reminder instead of blocking popup
+      const timeoutId = setTimeout(() => {
+        toast({
+          title: "Påminnelse",
+          description: "Glöm inte att välja art för ditt jaktminne",
+          variant: "default",
+        });
+      }, 10000); // Show after 10 seconds of inactivity
 
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [formStarted, hasValidSpecies]);
+      return () => clearTimeout(timeoutId);
+    }
+  }, [formStarted, hasValidSpecies, toast]);
   
   // Auto-classify animal type when species changes
   useEffect(() => {
