@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3 } from "lucide-react";
+import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
@@ -184,6 +184,8 @@ export default function PropertyDetailPage() {
   const [areaName, setAreaName] = useState("");
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
+  const [showGPXImportDialog, setShowGPXImportDialog] = useState(false);
+  const [gpxFile, setGpxFile] = useState<File | null>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -440,6 +442,37 @@ export default function PropertyDetailPage() {
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte skapa jaktområde.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const importGPXMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const formData = new FormData();
+      formData.append('gpxFile', file);
+      
+      return fetch(`/api/properties/${params?.id}/import-gpx`, {
+        method: 'POST',
+        body: formData,
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte importera GPX-fil');
+        return res.json();
+      });
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "GPX importerad",
+        description: `${data.areas?.length || 0} jaktområden importerade från WeHunt. ${data.huntingStands?.length > 0 ? `${data.huntingStands.length} jaktpass hittades.` : ''}`,
+      });
+      setGpxFile(null);
+      setShowGPXImportDialog(false);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "GPX-import misslyckades",
+        description: error?.message || "Kunde inte importera GPX-fil från WeHunt.",
         variant: "destructive",
       });
     },
@@ -736,6 +769,28 @@ export default function PropertyDetailPage() {
                       }}
                     />
                   </div>
+                </div>
+              </div>
+
+              <div className="border-t pt-4">
+                <h4 className="font-medium text-sm mb-3">Jaktområden</h4>
+                <div className="space-y-2">
+                  <Button
+                    onClick={() => setShowAreaDialog(true)}
+                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
+                    variant="outline"
+                  >
+                    <Plus className="h-4 w-4 mr-2" />
+                    Lägg till område
+                  </Button>
+                  <Button
+                    onClick={() => setShowGPXImportDialog(true)}
+                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
+                    variant="outline"
+                  >
+                    <Upload className="h-4 w-4 mr-2" />
+                    Importera från WeHunt
+                  </Button>
                 </div>
               </div>
 

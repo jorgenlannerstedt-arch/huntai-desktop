@@ -136,13 +136,19 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
       boundary.push([firstPoint[0], firstPoint[1]]);
     }
 
+    // Calculate center coordinates
+    const lats = boundary.map(point => point[0]);
+    const lngs = boundary.map(point => point[1]);
+    const centerLatitude = (Math.max(...lats) + Math.min(...lats)) / 2;
+    const centerLongitude = (Math.max(...lngs) + Math.min(...lngs)) / 2;
+
     areas.push({
-      propertyId,
       name: track.name,
       description: `Importerat från WeHunt GPX - ${gpxData.name || ''}`.trim(),
-      boundary,
-      createdAt: new Date(),
-      updatedAt: new Date()
+      boundaryCoordinates: boundary,
+      centerLatitude,
+      centerLongitude,
+      isActive: true
     });
   }
 
