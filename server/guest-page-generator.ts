@@ -1,3 +1,5 @@
+import QRCode from 'qrcode';
+
 interface GuestInvitation {
   guestName: string;
   propertyName: string;
@@ -7,9 +9,24 @@ interface GuestInvitation {
   qrCode: string;
 }
 
-export function generateGuestAccessPage(invitation: GuestInvitation): string {
+export async function generateGuestAccessPage(invitation: GuestInvitation, fullUrl: string): Promise<string> {
   const startDate = new Date(invitation.huntStartDate).toLocaleDateString('sv-SE');
   const endDate = new Date(invitation.huntEndDate).toLocaleDateString('sv-SE');
+  
+  // Generate QR code as data URL
+  let qrCodeDataUrl = '';
+  try {
+    qrCodeDataUrl = await QRCode.toDataURL(fullUrl, {
+      width: 200,
+      margin: 2,
+      color: {
+        dark: '#000000',
+        light: '#FFFFFF'
+      }
+    });
+  } catch (error) {
+    console.error('Error generating QR code:', error);
+  }
   
   return `
     <!DOCTYPE html>
@@ -233,6 +250,25 @@ export function generateGuestAccessPage(invitation: GuestInvitation): string {
                   </span>
                 </div>
               </div>
+
+              <!-- QR Code -->
+              ${qrCodeDataUrl ? `
+              <div class="info-item" style="flex-direction: column; text-align: center;">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                  <span class="info-icon">📱</span>
+                  <div class="info-content">
+                    <h3>QR-kod för tillgång</h3>
+                    <p>Scanna koden för enkel åtkomst</p>
+                  </div>
+                </div>
+                <div style="background: white; padding: 1rem; border-radius: 8px; border: 2px solid #e5e7eb; display: inline-block;">
+                  <img src="${qrCodeDataUrl}" alt="QR-kod för gästtillgång" style="display: block; width: 200px; height: 200px;" />
+                </div>
+                <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.5rem;">
+                  Spara denna sida eller ta en skärmbild av QR-koden
+                </p>
+              </div>
+              ` : ''}
 
               <!-- Instructions -->
               <div class="instructions">

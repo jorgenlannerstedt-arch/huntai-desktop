@@ -1635,6 +1635,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           isActive: true,
           qrCode: "test-demo-qr"
         };
+        const fullUrl = getGuestAccessUrl(req, invitation.qrCode);
+        const html = await generateGuestAccessPage(invitation, fullUrl);
+        return res.setHeader('Content-Type', 'text/html').send(html);
       } else {
         // Look up real guest invitation
         const dbInvitation = await storage.getGuestHunterInvitationByQr(qrCode);
@@ -1659,7 +1662,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         };
       }
       
-      const html = generateGuestAccessPage(invitation);
+      const fullUrl = getGuestAccessUrl(req, invitation.qrCode);
+      const html = await generateGuestAccessPage(invitation, fullUrl);
       res.setHeader('Content-Type', 'text/html');
       res.send(html);
     } catch (error) {
