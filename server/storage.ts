@@ -124,6 +124,7 @@ export interface IStorage {
   
   // Hunting property operations
   createHuntingProperty(ownerId: string, property: InsertHuntingProperty): Promise<HuntingProperty>;
+  createProperty(ownerId: string, property: InsertHuntingProperty): Promise<HuntingProperty>;
   getUserProperties(userId: string): Promise<Array<HuntingProperty & { memberCount: number }>>;
   getProperty(id: number): Promise<HuntingProperty | undefined>;
   updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty>;
@@ -811,6 +812,17 @@ export class DatabaseStorage implements IStorage {
 
     
     return property;
+  }
+
+  async createProperty(ownerId: string, property: InsertHuntingProperty): Promise<HuntingProperty> {
+    const [newProperty] = await db
+      .insert(huntingProperties)
+      .values({
+        ...property,
+        ownerId,
+      })
+      .returning();
+    return newProperty;
   }
 
   async updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty> {
