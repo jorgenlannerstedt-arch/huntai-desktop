@@ -40,21 +40,6 @@ export default function PropertyEditPage() {
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [areaName, setAreaName] = useState("");
 
-  // Debug logging to see property data
-  useEffect(() => {
-    if (property) {
-      console.log('PROPERTY EDIT - Property data:', {
-        id: property.id,
-        name: property.name,
-        boundaryCoordinates: property.boundaryCoordinates,
-        boundaryLength: property.boundaryCoordinates?.length,
-        centerLatitude: property.centerLatitude,
-        centerLongitude: property.centerLongitude,
-        firstCoord: property.boundaryCoordinates?.[0]
-      });
-    }
-  }, [property]);
-
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],
     queryFn: () => fetch(`/api/properties/${params?.id}`).then(res => {
@@ -75,6 +60,15 @@ export default function PropertyEditPage() {
 
   useEffect(() => {
     if (property) {
+      console.log('PROPERTY EDIT - Property data:', {
+        id: property.id,
+        name: property.name,
+        boundaryCoordinates: property.boundaryCoordinates,
+        boundaryLength: property.boundaryCoordinates?.length,
+        centerLatitude: property.centerLatitude,
+        centerLongitude: property.centerLongitude,
+        firstCoord: property.boundaryCoordinates?.[0]
+      });
       setName(property.name);
       setDescription(property.description || "");
       setBoundaryCoordinates(property.boundaryCoordinates || []);
