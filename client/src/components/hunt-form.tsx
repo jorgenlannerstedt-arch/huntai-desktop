@@ -148,6 +148,31 @@ export default function HuntForm() {
   const selectedSpecies = form.watch("species");
   const isBird = selectedSpecies && SPECIES_CATEGORIES.FÅGEL.includes(selectedSpecies as any);
   
+  // Watch for form changes to detect if user started filling it
+  const watchedValues = form.watch();
+  
+  useEffect(() => {
+    const hasAnyValue = Object.values(watchedValues).some(value => 
+      value !== "" && value !== undefined && value !== null
+    );
+    setFormStarted(hasAnyValue);
+    setHasValidSpecies(!!watchedValues.species && watchedValues.species.trim().length > 0);
+  }, [watchedValues]);
+
+  // Warn user before leaving if form is started but species is not filled
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (formStarted && !hasValidSpecies) {
+        e.preventDefault();
+        e.returnValue = "Du har påbörjat att lägga till ett jaktminne men inte valt art. Vill du verkligen lämna sidan?";
+        return e.returnValue;
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [formStarted, hasValidSpecies]);
+  
   // Auto-classify animal type when species changes
   useEffect(() => {
     if (selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any)) {
