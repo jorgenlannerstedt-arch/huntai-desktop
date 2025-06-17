@@ -98,7 +98,7 @@ export default function Admin() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
             <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Trofévägg bakgrund</h2>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktminnen bakgrund</h2>
               <BackgroundImageUpload />
             </div>
             
