@@ -179,23 +179,35 @@ export default function PropertyDetailPage() {
   const { toast } = useToast();
 
   // Calculate optimal zoom level based on boundary coordinates
-  const calculateOptimalZoom = (boundaryCoordinates: number[][]) => {
-    if (!boundaryCoordinates || boundaryCoordinates.length === 0) return 15;
+  const calculateOptimalZoom = (boundaryCoordinates: number[][], areas: any[] = []) => {
+    if (!boundaryCoordinates || boundaryCoordinates.length === 0) return 13;
 
     const lats = boundaryCoordinates.map(coord => coord[0]);
     const lngs = boundaryCoordinates.map(coord => coord[1]);
+    
+    // Include area coordinates for a more comprehensive view
+    if (areas && areas.length > 0) {
+      areas.forEach(area => {
+        if (area.boundaryCoordinates && Array.isArray(area.boundaryCoordinates)) {
+          area.boundaryCoordinates.forEach((coord: number[]) => {
+            lats.push(coord[0]);
+            lngs.push(coord[1]);
+          });
+        }
+      });
+    }
     
     const latRange = Math.max(...lats) - Math.min(...lats);
     const lngRange = Math.max(...lngs) - Math.min(...lngs);
     const maxRange = Math.max(latRange, lngRange);
 
-    // Adjust zoom based on the size of the property
-    if (maxRange > 0.1) return 10;
-    if (maxRange > 0.05) return 12;
-    if (maxRange > 0.02) return 13;
-    if (maxRange > 0.01) return 14;
-    if (maxRange > 0.005) return 15;
-    return 16;
+    // More conservative zoom levels to show larger areas
+    if (maxRange > 0.08) return 9;
+    if (maxRange > 0.04) return 10;
+    if (maxRange > 0.02) return 11;
+    if (maxRange > 0.01) return 12;
+    if (maxRange > 0.005) return 13;
+    return 14;
   };
 
   // Calculate center coordinates from boundary if missing
@@ -256,15 +268,15 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
-  // Update zoom when property data changes to fit the property perfectly
+  // Update zoom when property data or areas change to fit everything perfectly
   useEffect(() => {
     if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
-      const optimalZoom = calculateOptimalZoom(property.boundaryCoordinates);
+      const optimalZoom = calculateOptimalZoom(property.boundaryCoordinates, areas);
       setMapZoom(optimalZoom);
     } else {
       setMapZoom(13); // Default closer zoom for properties without boundaries
     }
-  }, [property]);
+  }, [property, areas]);
 
 
 
