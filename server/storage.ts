@@ -247,12 +247,27 @@ export class DatabaseStorage implements IStorage {
     await db.delete(hunts).where(eq(hunts.id, id));
   }
 
-  async getHuntsBySpecies(userId: string, species: string): Promise<Hunt[]> {
-    return await db
-      .select()
+  async getHuntsBySpecies(userId: string, species: string): Promise<any[]> {
+    const result = await db
+      .select({
+        hunt: hunts,
+        primaryImage: huntImages,
+      })
       .from(hunts)
+      .leftJoin(
+        huntImages,
+        and(
+          eq(huntImages.huntId, hunts.id),
+          eq(huntImages.isPrimary, true)
+        )
+      )
       .where(and(eq(hunts.userId, userId), eq(hunts.species, species)))
       .orderBy(desc(hunts.huntDate));
+
+    return result.map(row => ({
+      ...row.hunt,
+      primaryImageUrl: row.primaryImage?.imageUrl || null,
+    })) as Hunt[];
   }
 
   async getTrophySummary(userId: string): Promise<Array<{

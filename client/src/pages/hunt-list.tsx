@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Calendar, Target, Crosshair } from "lucide-react";
-import type { Hunt } from "@shared/schema";
+import type { HuntWithPrimaryImage } from "@shared/schema";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function HuntList() {
@@ -31,7 +31,7 @@ export default function HuntList() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const { data: hunts, isLoading: isHuntsLoading } = useQuery<Hunt[]>({
+  const { data: hunts, isLoading: isHuntsLoading } = useQuery<HuntWithPrimaryImage[]>({
     queryKey: [`/api/hunts/species/${species}`],
     enabled: isAuthenticated && !!species,
   });
@@ -113,10 +113,10 @@ export default function HuntList() {
                   onClick={() => window.location.href = `/hunt/${hunt.id}`}
                 >
                   {/* Image Section */}
-                  {hunt.huntImageUrl ? (
+                  {hunt.primaryImageUrl || hunt.huntImageUrl ? (
                     <div className="relative h-32 bg-gradient-to-br from-sage to-forest">
                       <img 
-                        src={hunt.huntImageUrl} 
+                        src={hunt.primaryImageUrl || hunt.huntImageUrl} 
                         alt="Jaktbild" 
                         className="w-full h-full object-cover"
                       />

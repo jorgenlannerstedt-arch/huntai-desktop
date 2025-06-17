@@ -521,6 +521,11 @@ export type HuntWithUser = Hunt & {
   user: User;
 };
 
+// Hunt with primary image URL for list views
+export type HuntWithPrimaryImage = Hunt & {
+  primaryImageUrl?: string | null;
+};
+
 // Swedish hunting species organized by categories according to Jägarnas Riksförbund
 export const SPECIES_CATEGORIES = {
   KLÖVVILT: [
