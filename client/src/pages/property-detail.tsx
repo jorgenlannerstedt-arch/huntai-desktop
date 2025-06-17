@@ -173,6 +173,7 @@ export default function PropertyDetailPage() {
   const [showQRDialog, setShowQRDialog] = useState(false);
   const [currentQRCode, setCurrentQRCode] = useState<string>("");
   const [currentGuestName, setCurrentGuestName] = useState<string>("");
+  const [statisticsSpeciesFilter, setStatisticsSpeciesFilter] = useState<string>('all');
   const [areaName, setAreaName] = useState("");
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
@@ -264,6 +265,15 @@ export default function PropertyDetailPage() {
     queryKey: ['/api/properties', params?.id, 'members'],
     queryFn: () => fetch(`/api/properties/${params?.id}/members`).then(res => {
       if (!res.ok) throw new Error('Failed to fetch members');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
+  const { data: passStatistics = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'pass-statistics', statisticsSpeciesFilter],
+    queryFn: () => fetch(`/api/properties/${params?.id}/pass-statistics?species=${statisticsSpeciesFilter}`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch pass statistics');
       return res.json();
     }),
     enabled: !!params?.id,
@@ -1325,13 +1335,13 @@ export default function PropertyDetailPage() {
                             iconAnchor: [8, 8]
                           })}
                         >
-                          <Tooltip permanent={false} direction="top" offset={[0, -10]} opacity={0.9}>
+                          <LeafletTooltip permanent={false} direction="top" offset={[0, -10]} opacity={0.9}>
                             <div className="text-xs">
                               <strong>{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
                               {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}
                               {hunt.shootingDistance && <><br />Skottavstånd: {hunt.shootingDistance}m</>}
                             </div>
-                          </Tooltip>
+                          </LeafletTooltip>
                           <Popup>
                             <div className="p-2 min-w-[200px]">
                               <h3 className="font-semibold text-sm mb-2">Fällt {hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</h3>
@@ -1359,6 +1369,74 @@ export default function PropertyDetailPage() {
               </div>
             )}
           </div>
+        </div>
+
+        {/* Pass Statistics Section */}
+        <div className="mt-6">
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-orange-600" />
+                  <CardTitle>Passstatistik</CardTitle>
+                </div>
+                <Select value={statisticsSpeciesFilter} onValueChange={setStatisticsSpeciesFilter}>
+                  <SelectTrigger className="w-48">
+                    <SelectValue placeholder="Filtrera på art" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alla djur</SelectItem>
+                    {SPECIES_OPTIONS.map(species => (
+                      <SelectItem key={species} value={species}>
+                        {species.charAt(0).toUpperCase() + species.slice(1)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </CardHeader>
+            <CardContent>
+              {passStatistics.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                  <p>Ingen passdata tillgänglig</p>
+                  <p className="text-sm mt-1">Pass måste anges i jaktminnena för att visa statistik</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Pass med flest fällda djur {statisticsSpeciesFilter !== 'all' ? `(${statisticsSpeciesFilter})` : ''}
+                  </p>
+                  <div className="h-64">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={passStatistics}
+                        layout="horizontal"
+                        margin={{ top: 5, right: 30, left: 80, bottom: 5 }}
+                      >
+                        <XAxis type="number" />
+                        <YAxis 
+                          type="category" 
+                          dataKey="pass" 
+                          width={70}
+                          tick={{ fontSize: 12 }}
+                        />
+                        <RechartsTooltip 
+                          formatter={(value: number, name: string) => [value, 'Antal fällda']}
+                          labelFormatter={(label: string) => `Pass: ${label}`}
+                        />
+                        <Bar 
+                          dataKey="count" 
+                          fill="#ff7800" 
+                          radius={[0, 4, 4, 0]}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
         </div>
       </div>
