@@ -186,7 +186,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
+    const [user] = await db.select().from(users).where(sql`LOWER(${users.username}) = LOWER(${username})`);
     return user;
   }
 
@@ -203,7 +203,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async checkUsernameAvailability(username: string): Promise<boolean> {
-    const [existingUser] = await db.select().from(users).where(eq(users.username, username));
+    const [existingUser] = await db.select().from(users).where(sql`LOWER(${users.username}) = LOWER(${username})`);
     return !existingUser;
   }
 
