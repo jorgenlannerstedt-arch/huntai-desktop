@@ -168,7 +168,7 @@ export default function Settings() {
                   <Button 
                     onClick={handleSaveUsername} 
                     disabled={updateProfileMutation.isPending || !usernameAvailable}
-                    className="mt-4 bg-rust hover:bg-rust/90 text-white font-semibold w-full py-3 text-base shadow-lg"
+                    className="mt-4 bg-white border-2 border-charcoal text-charcoal hover:bg-gray-50 font-semibold w-full py-3 text-base shadow-lg"
                   >
                     {updateProfileMutation.isPending ? "Sparar användarnamn..." : "Spara användarnamn"}
                   </Button>
