@@ -83,6 +83,16 @@ export const hunts = pgTable("hunts", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Hunt images table for multiple images per hunt
+export const huntImages = pgTable("hunt_images", {
+  id: serial("id").primaryKey(),
+  huntId: integer("hunt_id").notNull().references(() => hunts.id, { onDelete: "cascade" }),
+  imageUrl: varchar("image_url").notNull(),
+  caption: text("caption"), // Optional description for the image
+  isPrimary: boolean("is_primary").default(false), // Mark one image as primary/main
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Friendships table for hunter connections
 export const friendships = pgTable("friendships", {
   id: serial("id").primaryKey(),
@@ -257,6 +267,14 @@ export const huntsRelations = relations(hunts, ({ one, many }) => ({
   }),
   likes: many(huntLikes),
   comments: many(huntComments),
+  images: many(huntImages),
+}));
+
+export const huntImagesRelations = relations(huntImages, ({ one }) => ({
+  hunt: one(hunts, {
+    fields: [huntImages.huntId],
+    references: [hunts.id],
+  }),
 }));
 
 export const friendshipsRelations = relations(friendships, ({ one }) => ({
@@ -461,6 +479,11 @@ export const insertGuestHunterInvitationSchema = createInsertSchema(guestHunterI
   usedAt: true,
 });
 
+export const insertHuntImageSchema = createInsertSchema(huntImages).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -490,6 +513,8 @@ export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;
 export type PropertyMember = typeof propertyMembers.$inferSelect;
 export type InsertGuestHunterInvitation = z.infer<typeof insertGuestHunterInvitationSchema>;
 export type GuestHunterInvitation = typeof guestHunterInvitations.$inferSelect;
+export type InsertHuntImage = z.infer<typeof insertHuntImageSchema>;
+export type HuntImage = typeof huntImages.$inferSelect;
 
 // Hunt with user info type for API responses
 export type HuntWithUser = Hunt & {
