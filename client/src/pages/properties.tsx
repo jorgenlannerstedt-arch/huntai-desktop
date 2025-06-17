@@ -19,6 +19,7 @@ import PropertyBoundaryEditor from "@/components/property-boundary-editor";
 import PropertyMinimap from "@/components/property-minimap";
 import { Link } from "wouter";
 import Navigation from "@/components/navigation";
+import BackButton from "@/components/back-button";
 
 interface HuntingProperty {
   id: number;
@@ -152,8 +153,9 @@ export default function PropertiesPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
-        {/* Add property button under navigation */}
-        <div className="mb-6">
+        {/* Back button and add property button */}
+        <div className="mb-6 flex items-center gap-4">
+          <BackButton text="Tillbaka" onClick={() => window.location.href = "/"} className="text-orange-600 hover:text-orange-700 flex items-center" />
           <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
             <DialogTrigger asChild>
               <Button className="bg-orange-600 hover:bg-orange-700">
