@@ -349,10 +349,10 @@ export default function HuntForm() {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
             {/* Shot Session Import */}
-            {shotSessions.length > 0 && (
-              <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-lg font-semibold text-orange-800">Hämta markering</h3>
+            <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-lg font-semibold text-orange-800">Hämta markering</h3>
+                {shotSessions.length > 0 && (
                   <Button
                     type="button"
                     variant="ghost"
@@ -362,7 +362,10 @@ export default function HuntForm() {
                   >
                     Rensa alla skott
                   </Button>
-                </div>
+                )}
+              </div>
+              
+              {shotSessions.length > 0 ? (
                 <div className="space-y-3">
                   <p className="text-sm text-orange-700">
                     Välj ett skott för att automatiskt fylla i GPS-positioner:
@@ -396,8 +399,18 @@ export default function HuntForm() {
                     </SelectContent>
                   </Select>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="text-center py-4">
+                  <p className="text-sm text-orange-700 mb-2">
+                    Inga skott markerade ännu
+                  </p>
+                  <p className="text-xs text-orange-600">
+                    Använd "Skott avlossat"-knappen i navigationen för att markera GPS-positioner under jakten. 
+                    Dessa kan sedan importeras här automatiskt.
+                  </p>
+                </div>
+              )}
+            </div>
 
             {/* Species, Age and Weight row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
