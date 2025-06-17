@@ -136,16 +136,28 @@ export default function HuntList() {
                     /* No image - show map with hunting location */
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
-                        <div className="w-full h-full relative overflow-hidden">
-                          <img
-                            src={`https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/static/pin-s-hunting+ff7800(${hunt.longitude},${hunt.latitude})/${hunt.longitude},${hunt.latitude},14,0/320x128@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`}
-                            alt="Skottplats karta"
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              // Fallback to OpenStreetMap static image if Mapbox fails
-                              e.currentTarget.src = `https://staticmap.openstreetmap.de/staticmap.php?center=${hunt.latitude},${hunt.longitude}&zoom=14&size=320x128&maptype=mapnik&markers=${hunt.latitude},${hunt.longitude},red-pushpin`;
-                            }}
-                          />
+                        <div className="w-full h-full relative overflow-hidden bg-green-50">
+                          {/* Simple visual map representation */}
+                          <div className="w-full h-full bg-gradient-to-br from-green-100 to-green-200 relative">
+                            {/* Grid pattern to simulate map */}
+                            <div className="absolute inset-0 opacity-30" style={{
+                              backgroundImage: `
+                                linear-gradient(rgba(34, 197, 94, 0.1) 1px, transparent 1px),
+                                linear-gradient(90deg, rgba(34, 197, 94, 0.1) 1px, transparent 1px)
+                              `,
+                              backgroundSize: '20px 20px'
+                            }}>
+                            </div>
+                            {/* Location marker */}
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <div className="relative">
+                                <MapPin className="w-8 h-8 text-orange-600 drop-shadow-lg" fill="#ea580c" />
+                                <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
+                                  {hunt.latitude.toFixed(3)}, {hunt.longitude.toFixed(3)}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       ) : (
                         <div className="w-full h-full bg-gray-200 flex items-center justify-center">
