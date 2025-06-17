@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
+import BackButton from "@/components/back-button";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 
 interface PropertyData {
@@ -237,12 +238,7 @@ export default function PropertyEditPage() {
       <Navigation />
       <div className="container mx-auto p-6">
         <div className="flex items-center gap-4 mb-6">
-          <Link href={`/property/${params?.id}`}>
-            <Button variant="outline" size="sm">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Tillbaka
-            </Button>
-          </Link>
+          <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
             <p className="text-gray-600 dark:text-gray-400">

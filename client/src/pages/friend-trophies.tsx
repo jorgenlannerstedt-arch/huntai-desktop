@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
+import BackButton from "@/components/back-button";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface TrophySummary {
@@ -109,14 +110,7 @@ export default function FriendTrophies() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
             <div className="flex items-center mb-4">
-              <Button 
-                variant="ghost" 
-                onClick={() => window.history.back()}
-                className="mr-4 text-charcoal hover:text-hunter"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Tillbaka
-              </Button>
+              <BackButton text="Tillbaka" className="mr-4 text-charcoal hover:text-hunter flex items-center" />
             </div>
 
             {isFriendLoading ? (

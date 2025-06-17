@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import HuntForm from "@/components/hunt-form";
+import BackButton from "@/components/back-button";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function AddHunt() {

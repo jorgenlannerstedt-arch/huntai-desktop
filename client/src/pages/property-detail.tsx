@@ -17,6 +17,7 @@ import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
+import BackButton from "@/components/back-button";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import { Textarea } from "@/components/ui/textarea";
@@ -606,12 +607,7 @@ export default function PropertyDetailPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="mb-6">
           <div className="flex justify-start mb-4">
-            <Link href="/properties">
-              <Button variant="outline" size="sm">
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Tillbaka
-              </Button>
-            </Link>
+            <BackButton text="Tillbaka" onClick={() => window.location.href = "/properties"} className="text-gray-900 hover:text-gray-700 flex items-center" />
           </div>
           <div className="text-left">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
