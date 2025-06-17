@@ -16,6 +16,7 @@ import { SPECIES_OPTIONS, DOG_ROLES } from "@shared/schema";
 import { Trash2, Plus, Star, StarOff, X } from "lucide-react";
 import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
 import HuntInteractions from "@/components/hunt-interactions";
+import BackButton from "@/components/back-button";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function HuntDetail() {
@@ -342,16 +343,7 @@ export default function HuntDetail() {
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
-          <Button 
-            variant="ghost" 
-            className="text-orange-600 hover:text-orange-700 flex items-center mb-4"
-            onClick={() => window.history.back()}
-          >
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Tillbaka till Jaktlista
-          </Button>
+          <BackButton text="Tillbaka" />
           <h1 className="text-3xl font-bold text-charcoal mb-2">
             {hunt ? `${hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)} - ${(() => {
               const date = new Date(hunt.huntDate);

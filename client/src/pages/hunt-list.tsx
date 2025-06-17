@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Calendar, Target, Crosshair } from "lucide-react";
 import type { HuntWithPrimaryImage } from "@shared/schema";
+import BackButton from "@/components/back-button";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function HuntList() {
@@ -68,16 +69,7 @@ export default function HuntList() {
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-6">
-          <Button 
-            variant="ghost" 
-            className="text-orange-600 hover:text-orange-700 flex items-center mb-4"
-            onClick={() => window.history.back()}
-          >
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Tillbaka till Jaktminnen
-          </Button>
+          <BackButton text="Tillbaka till Jaktminnen" />
           <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName}</h1>
           <p className="text-gray-600">Alla registrerade jakter för denna art</p>
         </div>
