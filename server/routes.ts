@@ -53,6 +53,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test email endpoint for debugging delivery issues
+  app.post("/api/test-email", isAuthenticated, async (req: any, res) => {
+    try {
+      const { email, name } = req.body;
+      const testEmail = email || 'jorgen@medcontent.se';
+      const testName = name || 'Test User';
+      
+      console.log(`🧪 Testing email delivery to: ${testEmail}`);
+      
+      const success = await sendEmail({
+        to: testEmail,
+        from: 'huntbook@resend.dev',
+        subject: 'Test från Huntbook - Kontrollera e-postleverans',
+        html: `
+          <h2>Test av e-postfunktion</h2>
+          <p>Hej ${testName}!</p>
+          <p>Om du får detta meddelande fungerar e-postleveransen korrekt.</p>
+          <p><strong>Tid:</strong> ${new Date().toLocaleString('sv-SE')}</p>
+          <p>Vänliga hälsningar,<br>Huntbook System</p>
+        `,
+        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntbook System`
+      });
+
+      res.json({ 
+        success, 
+        message: success ? 'Test e-post skickad framgångsrikt' : 'Kunde inte skicka test e-post',
+        timestamp: new Date().toISOString(),
+        testEmail,
+        provider: 'Resend'
+      });
+    } catch (error) {
+      console.error('Test email error:', error);
+      res.status(500).json({ error: 'Fel vid test av e-post' });
+    }
+  });
+
   // Hunt routes
   app.post("/api/hunts", isAuthenticated, async (req: any, res) => {
     try {

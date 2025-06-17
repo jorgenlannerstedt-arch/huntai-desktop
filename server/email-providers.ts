@@ -56,8 +56,8 @@ class ResendProvider implements EmailProvider {
     }
 
     try {
-      // Use Resend's default testing domain for unverified accounts
-      const fromEmail = params.from.includes('@resend.dev') ? params.from : 'onboarding@resend.dev';
+      // Use Resend's most reliable sending domain
+      const fromEmail = params.from.includes('@resend.dev') ? params.from : 'noreply@resend.dev';
       
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',

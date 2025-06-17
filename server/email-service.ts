@@ -15,7 +15,7 @@ export async function sendGuestInvitationEmail(
   qrCodeUrl: string,
   huntStartDate: string,
   huntEndDate: string,
-  fromEmail: string = 'huntbook@resend.dev'
+  fromEmail: string = 'noreply@resend.dev'
 ): Promise<boolean> {
   const htmlContent = `
     <!DOCTYPE html>
