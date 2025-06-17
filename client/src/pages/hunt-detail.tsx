@@ -453,10 +453,16 @@ export default function HuntDetail() {
                       </div>
                     </div>
 
-                    {/* Rad 2: Plats */}
-                    <div className="mb-4">
-                      <p className="text-sm text-gray-500 font-medium">Plats</p>
-                      <p className="text-charcoal">{hunt.location}</p>
+                    {/* Rad 2: Plats och Pass */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Plats</p>
+                        <p className="text-charcoal">{hunt.location}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Pass</p>
+                        <p className="text-charcoal">{hunt.pass || 'Ej registrerat'}</p>
+                      </div>
                     </div>
 
                     {/* Rad 3: Avstånd, Vapen, Ammunition */}
@@ -810,7 +816,7 @@ export default function HuntDetail() {
                       </div>
 
                       {/* Plats */}
-                      <div className="sm:col-span-2">
+                      <div>
                         <label className="text-sm text-gray-500 font-medium block mb-1">Plats</label>
                         <input
                           type="text"
@@ -818,6 +824,18 @@ export default function HuntDetail() {
                           onChange={(e) => setEditData({...editData, location: e.target.value})}
                           className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
                           placeholder="Ange plats"
+                        />
+                      </div>
+
+                      {/* Pass */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Pass</label>
+                        <input
+                          type="text"
+                          value={editData.pass || hunt.pass || ''}
+                          onChange={(e) => setEditData({...editData, pass: e.target.value || null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          placeholder="t.ex. Tallpasset, Stenen"
                         />
                       </div>
 
