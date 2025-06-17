@@ -568,6 +568,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const hunts = await storage.getUserHunts(friendId);
       res.json(hunts);
     } catch (error) {
+      console.error("Error fetching friend hunts:", error);
+      res.status(500).json({ message: "Failed to fetch friend hunts" });
+    }
+  });
+
+  // Trophy cards API endpoints
+  app.get("/api/trophy-cards", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { friendId } = req.params;
+      
+      // Check if the requested user is a friend
+      const friends = await storage.getFriends(userId);
+      const isFriend = friends.some(friend => friend.id === friendId);
+      
+      if (!isFriend) {
+        return res.status(403).json({ message: "Not authorized to view this user's hunts" });
+      }
+      
+      const hunts = await storage.getUserHunts(friendId);
+      res.json(hunts);
+    } catch (error) {
       console.error("Error fetching user hunts:", error);
       res.status(500).json({ message: "Failed to fetch user hunts" });
     }

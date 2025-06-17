@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
-import huntingBackground from "@assets/hunting_1749142021698.jpg";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface TrophySummary {
   species: string;
@@ -95,7 +95,7 @@ export default function FriendTrophies() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
+        backgroundImage: `url(${backgroundImage?.imageUrl || forestBackground})`,
         backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
         backgroundPosition: 'right bottom 20px',
         backgroundRepeat: 'no-repeat'
@@ -197,10 +197,6 @@ export default function FriendTrophies() {
                       lastAmmunitionType={trophy.lastAmmunitionType}
                       lastAnimalAge={trophy.lastAnimalAge}
                       lastAnimalWeight={trophy.lastAnimalWeight}
-                      onClick={() => {
-                        // Navigate to friend's hunt list for this species
-                        window.location.href = `/friend/${friendId}/hunts/species/${encodeURIComponent(trophy.species)}`;
-                      }}
                     />
                   ))
                 ) : (
