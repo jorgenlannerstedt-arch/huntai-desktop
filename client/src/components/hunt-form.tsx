@@ -23,6 +23,7 @@ import { z } from "zod";
 const formSchema = insertHuntSchema.extend({
   huntDate: z.string().min(1, "Hunt date is required"),
   huntTime: z.string().optional(),
+  species: z.string().min(1, "Art är obligatorisk - välj vilken art du fällde"),
   animalAge: z.number().min(0, "Ålder måste vara 0 eller högre").optional(),
   animalWeight: z.number().min(0, "Vikt måste vara 0 eller högre").optional(),
   hitLocation: z.string().optional(),
@@ -42,6 +43,10 @@ export default function HuntForm() {
 
   // Debug: Log shot sessions
   console.log('HuntForm shotSessions:', shotSessions);
+
+  // Track if form has been started (user has entered any data)
+  const [formStarted, setFormStarted] = useState(false);
+  const [hasValidSpecies, setHasValidSpecies] = useState(false);
 
   // Handle shot session selection for location import
   const handleShotSessionSelect = (sessionId: string) => {
@@ -414,7 +419,7 @@ export default function HuntForm() {
                 name="species"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Art</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Art <span className="text-red-500">*</span></FormLabel>
                     <Select onValueChange={(value) => {
                       field.onChange(value);
                       // Clear animal type when species changes
