@@ -99,7 +99,7 @@ export default function TrophyCardUpload() {
     onSuccess: () => {
       toast({
         title: "Framgång",
-        description: "Trofékort har sparats",
+        description: "Jaktminneskort har sparats",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/trophy-cards"] });
       setSelectedSpecies("");
@@ -109,7 +109,7 @@ export default function TrophyCardUpload() {
       console.error("Upload error:", error);
       toast({
         title: "Fel",
-        description: error.message || "Misslyckades att spara trofékort",
+        description: error.message || "Misslyckades att spara jaktminneskort",
         variant: "destructive",
       });
       setUploadingSpecies("");
@@ -127,14 +127,14 @@ export default function TrophyCardUpload() {
     onSuccess: () => {
       toast({
         title: "Framgång",
-        description: "Trofékort har tagits bort",
+        description: "Jaktminneskort har tagits bort",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/trophy-cards"] });
     },
     onError: (error: Error) => {
       toast({
         title: "Fel",
-        description: "Misslyckades att ta bort trofékort",
+        description: "Misslyckades att ta bort jaktminneskort",
         variant: "destructive",
       });
     },

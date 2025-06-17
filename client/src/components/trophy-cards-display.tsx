@@ -27,12 +27,12 @@ export default function TrophyCardsDisplay() {
       });
 
       if (!response.ok) {
-        throw new Error("Misslyckades att ta bort trofëkort");
+        throw new Error("Misslyckades att ta bort jaktminneskort");
       }
 
       toast({
         title: "Framgång",
-        description: `Trofëkort för ${species} har tagits bort`,
+        description: `Jaktminneskort för ${species} har tagits bort`,
       });
 
       refetch();
@@ -49,7 +49,7 @@ export default function TrophyCardsDisplay() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Befintliga Trofëkort</CardTitle>
+          <CardTitle>Befintliga Jaktminneskort</CardTitle>
         </CardHeader>
         <CardContent>
           <p>Laddar...</p>
@@ -61,11 +61,11 @@ export default function TrophyCardsDisplay() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Befintliga Trofëkort ({trophyCards.length})</CardTitle>
+        <CardTitle>Befintliga Jaktminneskort ({trophyCards.length})</CardTitle>
       </CardHeader>
       <CardContent>
         {trophyCards.length === 0 ? (
-          <p className="text-muted-foreground">Inga trofëkort uppladdade ännu.</p>
+          <p className="text-muted-foreground">Inga jaktminneskort uppladdade ännu.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {trophyCards.map((card) => (
