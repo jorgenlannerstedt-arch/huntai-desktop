@@ -129,6 +129,7 @@ export interface IStorage {
   updateProperty(id: number, updates: Partial<HuntingProperty>): Promise<HuntingProperty>;
   deleteProperty(id: number): Promise<void>;
   getPropertyHunts(propertyId: number, userId?: string): Promise<Hunt[]>;
+  getPropertyPassStatistics(propertyId: number, species?: string): Promise<Array<{ pass: string; count: number; species: string[] }>>;
   isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean>;
   
   // Hunting area operations
@@ -858,6 +859,33 @@ export class DatabaseStorage implements IStorage {
 
     // Combine both direct property hunts and boundary-filtered legacy hunts
     return [...directHunts, ...boundaryFilteredHunts];
+  }
+
+  async getPropertyPassStatistics(propertyId: number, species?: string): Promise<Array<{ pass: string; count: number; species: string[] }>> {
+    let speciesFilter = '';
+    if (species && species !== 'all') {
+      speciesFilter = `AND h.species = '${species}'`;
+    }
+
+    const result = await db.execute(sql`
+      SELECT 
+        h.pass,
+        COUNT(*) as count,
+        ARRAY_AGG(DISTINCT h.species) as species_list
+      FROM hunts h
+      WHERE h.property_id = ${propertyId}
+        AND h.pass IS NOT NULL 
+        AND h.pass != ''
+        ${sql.raw(speciesFilter)}
+      GROUP BY h.pass
+      ORDER BY count DESC
+    `);
+
+    return result.rows.map((row: any) => ({
+      pass: row.pass,
+      count: parseInt(row.count),
+      species: row.species_list || [],
+    }));
   }
 
   async isPointInProperty(propertyId: number, latitude: number, longitude: number): Promise<boolean> {

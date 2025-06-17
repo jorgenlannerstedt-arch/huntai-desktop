@@ -1269,6 +1269,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.get('/api/properties/:id/pass-statistics', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const species = req.query.species as string || 'all';
+      const statistics = await storage.getPropertyPassStatistics(propertyId, species);
+      res.json(statistics);
+    } catch (error) {
+      console.error("Error fetching pass statistics:", error);
+      res.status(500).json({ message: "Misslyckades att hämta passstatistik" });
+    }
+  });
+
   // Property invitation routes - simple invite endpoint
   app.post('/api/properties/:id/invite', isAuthenticated, async (req: any, res) => {
     try {
