@@ -960,14 +960,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Trophy card management routes (admin only)
+  // Jaktminneskort management routes (admin only)
   app.get("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
     try {
       const cards = await storage.getAllTrophyCards();
       res.json(cards);
     } catch (error) {
       console.error("Error fetching trophy cards:", error);
-      res.status(500).json({ message: "Misslyckades att hämta trofékort" });
+      res.status(500).json({ message: "Misslyckades att hämta jaktminneskort" });
     }
   });
 
@@ -1032,35 +1032,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error) {
       console.error("Error deleting trophy card:", error);
-      res.status(500).json({ message: "Misslyckades att ta bort trofékort" });
+      res.status(500).json({ message: "Misslyckades att ta bort jaktminneskort" });
     }
   });
 
-  // Public trophy cards route for displaying on trophy wall
+  // Public jaktminneskort route for displaying on jaktminnen wall
   app.get("/api/trophy-cards", async (req, res) => {
     try {
       const cards = await storage.getAllTrophyCards();
       res.json(cards);
     } catch (error) {
       console.error("Error fetching trophy cards:", error);
-      res.status(500).json({ message: "Misslyckades att hämta trofékort" });
+      res.status(500).json({ message: "Misslyckades att hämta jaktminneskort" });
     }
   });
 
-  // Public trophy card route for displaying on trophy wall
+  // Public jaktminneskort route for displaying on jaktminnen wall
   app.get("/api/trophy-cards/:species", async (req, res) => {
     try {
       const { species } = req.params;
       const card = await storage.getTrophyCard(species);
       
       if (!card) {
-        return res.status(404).json({ message: "Trofékort hittades inte" });
+        return res.status(404).json({ message: "Jaktminneskort hittades inte" });
       }
       
       res.json(card);
     } catch (error) {
       console.error("Error fetching trophy card:", error);
-      res.status(500).json({ message: "Misslyckades att hämta trofékort" });
+      res.status(500).json({ message: "Misslyckades att hämta jaktminneskort" });
     }
   });
 
