@@ -1636,6 +1636,96 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // GPX import endpoint for creating new property from WeHunt
+  app.post('/api/import-gpx-property', isAuthenticated, upload.single('gpxFile'), async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "GPX-fil krävs" });
+      }
+
+      // Parse GPX file
+      const gpxContent = req.file.buffer.toString('utf-8');
+      const gpxData = await parseGPXContent(gpxContent);
+      
+      if (!gpxData.tracks || gpxData.tracks.length === 0) {
+        return res.status(400).json({ message: "Ingen giltig områdesdata hittades i GPX-filen" });
+      }
+
+      // Calculate overall boundary from all tracks
+      const allPoints = gpxData.tracks.flatMap(track => track.points);
+      if (allPoints.length < 3) {
+        return res.status(400).json({ message: "Otillräckligt med koordinater för att skapa jaktmark" });
+      }
+
+      // Calculate center coordinates
+      const lats = allPoints.map(point => point.lat);
+      const lngs = allPoints.map(point => point.lon);
+      const centerLatitude = (Math.max(...lats) + Math.min(...lats)) / 2;
+      const centerLongitude = (Math.max(...lngs) + Math.min(...lngs)) / 2;
+
+      // Use the first track as the main property boundary
+      const mainTrack = gpxData.tracks[0];
+      const propertyBoundary = mainTrack.points.map(point => [point.lat, point.lon]);
+      
+      // Ensure polygon is closed
+      const firstPoint = propertyBoundary[0];
+      const lastPoint = propertyBoundary[propertyBoundary.length - 1];
+      if (firstPoint[0] !== lastPoint[0] || firstPoint[1] !== lastPoint[1]) {
+        propertyBoundary.push([firstPoint[0], firstPoint[1]]);
+      }
+
+      // Create the property
+      const propertyName = gpxData.name || mainTrack.name || `WeHunt Import ${new Date().toLocaleDateString('sv-SE')}`;
+      const property = await storage.createProperty(userId, {
+        name: propertyName,
+        description: gpxData.description || `Importerat från WeHunt GPX - ${new Date().toLocaleDateString('sv-SE')}`,
+        boundaryCoordinates: propertyBoundary,
+        centerLatitude,
+        centerLongitude,
+        isActive: true,
+      });
+
+      // Convert remaining tracks to hunting areas
+      const huntingAreas = convertGPXToHuntingArea(gpxData, property.id);
+      
+      // Create hunting areas in database
+      const createdAreas = [];
+      for (const areaData of huntingAreas) {
+        try {
+          const area = await storage.createHuntingArea(property.id, areaData);
+          createdAreas.push(area);
+        } catch (error) {
+          console.error(`Failed to create hunting area ${areaData.name}:`, error);
+        }
+      }
+
+      // Extract hunting stands if any
+      const huntingStands = extractHuntingStands(gpxData);
+      
+      res.json({
+        success: true,
+        message: `Jaktmark "${property.name}" skapad med ${createdAreas.length} jaktområden`,
+        property,
+        areas: createdAreas,
+        huntingStands: huntingStands.length > 0 ? huntingStands : undefined,
+        metadata: {
+          originalName: gpxData.name,
+          description: gpxData.description,
+          totalTracks: gpxData.tracks.length,
+          totalWaypoints: gpxData.waypoints.length
+        }
+      });
+    } catch (error) {
+      console.error("Error importing GPX for new property:", error);
+      res.status(500).json({ 
+        message: "Misslyckades att importera GPX-fil och skapa jaktmark",
+        details: error instanceof Error ? error.message : "Okänt fel"
+      });
+    }
+  });
+
   // Guest access endpoint
   app.get('/api/guest-access/:qrCode', async (req: any, res) => {
     try {
