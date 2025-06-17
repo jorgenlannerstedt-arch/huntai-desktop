@@ -181,6 +181,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (req.body.huntDate) updateData.huntDate = req.body.huntDate;
       if (req.body.huntTime) updateData.huntTime = req.body.huntTime;
       if (req.body.location) updateData.location = req.body.location;
+      if (req.body.pass !== undefined) updateData.pass = req.body.pass;
       if (req.body.latitude) updateData.latitude = parseFloat(req.body.latitude);
       if (req.body.longitude) updateData.longitude = parseFloat(req.body.longitude);
       if (req.body.shootingDistance) updateData.shootingDistance = parseInt(req.body.shootingDistance);
