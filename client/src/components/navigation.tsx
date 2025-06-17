@@ -21,6 +21,16 @@ export default function Navigation() {
   const [shotDialogOpen, setShotDialogOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
 
+  const handleShotFired = async () => {
+    try {
+      const sessionId = await createShotSession();
+      setCurrentSessionId(sessionId);
+      setShotDialogOpen(true);
+    } catch (error) {
+      console.error('Error creating shot session:', error);
+    }
+  };
+
   // Function to check if a path is active
   const isActive = (path: string) => {
     if (path === "/" && location === "/") return true;
@@ -43,7 +53,8 @@ export default function Navigation() {
   }, [isUserDropdownOpen]);
 
   return (
-    <nav className="bg-gradient-to-r from-forest to-emerald-800 shadow-xl backdrop-blur-sm sticky top-0 z-50 border-b border-emerald-700/20">
+    <>
+      <nav className="bg-gradient-to-r from-forest to-emerald-800 shadow-xl backdrop-blur-sm sticky top-0 z-50 border-b border-emerald-700/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
@@ -114,17 +125,13 @@ export default function Navigation() {
               )}
             </a>
             
-            {/* Hunting Mode Toggle */}
+            {/* Shot Fired Button */}
             <Button
-              onClick={toggleHuntingMode}
-              className={`${
-                isHuntingMode 
-                  ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-600" 
-                  : "bg-orange-500 hover:bg-orange-600 text-white"
-              } font-semibold text-sm px-4 py-2 rounded-lg flex items-center transition-all duration-200`}
+              onClick={handleShotFired}
+              className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-4 py-2 rounded-lg flex items-center transition-all duration-200"
             >
               <Target className="h-4 w-4 mr-2" />
-              {isHuntingMode ? 'Jaktläge av' : 'Jaktläge på'}
+              Skott avlossat
             </Button>
           </div>
           
@@ -262,20 +269,16 @@ export default function Navigation() {
                 )}
               </a>
               
-              {/* Mobile Hunting Mode Toggle */}
+              {/* Mobile Shot Fired Button */}
               <Button
                 onClick={() => {
-                  toggleHuntingMode();
+                  handleShotFired();
                   setIsMobileMenuOpen(false);
                 }}
-                className={`${
-                  isHuntingMode 
-                    ? "bg-orange-500 hover:bg-orange-600 text-white border-orange-600" 
-                    : "bg-orange-500 hover:bg-orange-600 text-white"
-                } font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start`}
+                className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start"
               >
                 <Target className="h-4 w-4 mr-3" />
-                {isHuntingMode ? 'Jaktläge av' : 'Jaktläge på'}
+                Skott avlossat
               </Button>
               
               {/* Mobile Profile and Settings */}
@@ -336,5 +339,12 @@ export default function Navigation() {
         )}
       </div>
     </nav>
+    
+    <ShotDialog 
+      isOpen={shotDialogOpen} 
+      onClose={() => setShotDialogOpen(false)}
+      sessionId={currentSessionId || undefined}
+    />
+  </>
   );
 }
