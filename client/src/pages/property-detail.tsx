@@ -1423,6 +1423,7 @@ export default function PropertyDetailPage() {
                         <YAxis 
                           tick={{ fontSize: 12 }}
                           label={{ value: 'Antal fällda djur', angle: -90, position: 'insideLeft' }}
+                          allowDecimals={false}
                         />
                         <RechartsTooltip 
                           formatter={(value: number, name: string) => [value, 'Antal fällda']}
