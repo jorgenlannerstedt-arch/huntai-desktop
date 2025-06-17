@@ -11,9 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest } from "@/lib/queryClient";
-import type { Hunt } from "@shared/schema";
+import type { Hunt, HuntImage } from "@shared/schema";
 import { SPECIES_OPTIONS, DOG_ROLES } from "@shared/schema";
-import { Trash2 } from "lucide-react";
+import { Trash2, Plus, Star, StarOff, X } from "lucide-react";
 import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
 import HuntInteractions from "@/components/hunt-interactions";
 import forestBackground from "@assets/forest_1749141956319.jpg";
@@ -27,6 +27,8 @@ export default function HuntDetail() {
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState<Partial<Hunt> & { huntImage?: File }>({});
   const [isShared, setIsShared] = useState(false);
+  const [newImages, setNewImages] = useState<File[]>([]);
+  const [showImageUpload, setShowImageUpload] = useState(false);
   // Redirect to home if not authenticated
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {

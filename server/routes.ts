@@ -2,8 +2,8 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users } from "@shared/schema";
-import { and, sql } from "drizzle-orm";
+import { users, hunts, huntImages } from "@shared/schema";
+import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema } from "@shared/schema";
 import { z } from "zod";
@@ -286,6 +286,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching trophy summary:", error);
       res.status(500).json({ message: "Failed to fetch trophy summary" });
+    }
+  });
+
+  // Hunt images endpoints
+  app.get("/api/hunts/:id/images", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const images = await storage.getHuntImages(huntId);
+      res.json(images);
+    } catch (error) {
+      console.error("Error fetching hunt images:", error);
+      res.status(500).json({ message: "Failed to fetch hunt images" });
+    }
+  });
+
+  app.post("/api/hunts/:id/images", isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Check if hunt exists and user owns it
+      const hunt = await storage.getHunt(huntId);
+      if (!hunt || hunt.userId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      if (!req.file) {
+        return res.status(400).json({ message: "No image file provided" });
+      }
+
+      const imageUrl = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      const caption = req.body.caption || '';
+      
+      // Check if this is the first image for this hunt
+      const existingImages = await storage.getHuntImages(huntId);
+      const isPrimary = existingImages.length === 0;
+
+      const huntImage = await storage.addHuntImage({
+        huntId,
+        imageUrl,
+        caption,
+        isPrimary,
+      });
+
+      res.json(huntImage);
+    } catch (error) {
+      console.error("Error adding hunt image:", error);
+      res.status(500).json({ message: "Failed to add hunt image" });
+    }
+  });
+
+  app.delete("/api/hunt-images/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Get all hunt images to find the one we're deleting
+      const allImages = await db.select()
+        .from(huntImages)
+        .innerJoin(hunts, eq(huntImages.huntId, hunts.id))
+        .where(eq(huntImages.id, imageId));
+
+      if (allImages.length === 0) {
+        return res.status(404).json({ message: "Image not found" });
+      }
+
+      const hunt = allImages[0].hunts;
+      if (hunt.userId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      await storage.deleteHuntImage(imageId);
+      res.json({ message: "Image deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting hunt image:", error);
+      res.status(500).json({ message: "Failed to delete hunt image" });
+    }
+  });
+
+  app.put("/api/hunt-images/:id/primary", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Get the image to verify ownership
+      const allImages = await db.select()
+        .from(huntImages)
+        .innerJoin(hunts, eq(huntImages.huntId, hunts.id))
+        .where(eq(huntImages.id, imageId));
+
+      if (allImages.length === 0) {
+        return res.status(404).json({ message: "Image not found" });
+      }
+
+      const hunt = allImages[0].hunts;
+      const image = allImages[0].hunt_images;
+      
+      if (hunt.userId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+
+      await storage.setPrimaryHuntImage(image.huntId, imageId);
+      res.json({ message: "Primary image set successfully" });
+    } catch (error) {
+      console.error("Error setting primary image:", error);
+      res.status(500).json({ message: "Failed to set primary image" });
     }
   });
 

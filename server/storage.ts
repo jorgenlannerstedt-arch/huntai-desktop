@@ -1,6 +1,7 @@
 import {
   users,
   hunts,
+  huntImages,
   friendships,
   notifications,
   appSettings,
@@ -18,6 +19,8 @@ import {
   type Hunt,
   type InsertHunt,
   type HuntWithUser,
+  type HuntImage,
+  type InsertHuntImage,
   type Friendship,
   type InsertFriendship,
   type Notification,
@@ -72,6 +75,12 @@ export interface IStorage {
     lastAnimalAge: number | null;
     lastAnimalWeight: number | null;
   }>>;
+  
+  // Hunt image operations
+  addHuntImage(huntImage: InsertHuntImage): Promise<HuntImage>;
+  getHuntImages(huntId: number): Promise<HuntImage[]>;
+  deleteHuntImage(id: number): Promise<void>;
+  setPrimaryHuntImage(huntId: number, imageId: number): Promise<void>;
   
   // Friend operations
   sendFriendRequest(requesterId: string, addresseeId: string): Promise<Friendship>;
@@ -299,6 +308,43 @@ export class DatabaseStorage implements IStorage {
       lastAnimalAge: row.lastAnimalAge,
       lastAnimalWeight: row.lastAnimalWeight,
     }));
+  }
+
+  // Hunt image operations
+  async addHuntImage(huntImage: InsertHuntImage): Promise<HuntImage> {
+    const [newImage] = await db
+      .insert(huntImages)
+      .values(huntImage)
+      .returning();
+    return newImage;
+  }
+
+  async getHuntImages(huntId: number): Promise<HuntImage[]> {
+    return await db
+      .select()
+      .from(huntImages)
+      .where(eq(huntImages.huntId, huntId))
+      .orderBy(desc(huntImages.isPrimary), desc(huntImages.createdAt));
+  }
+
+  async deleteHuntImage(id: number): Promise<void> {
+    await db
+      .delete(huntImages)
+      .where(eq(huntImages.id, id));
+  }
+
+  async setPrimaryHuntImage(huntId: number, imageId: number): Promise<void> {
+    // First, remove primary status from all images for this hunt
+    await db
+      .update(huntImages)
+      .set({ isPrimary: false })
+      .where(eq(huntImages.huntId, huntId));
+    
+    // Then set the specified image as primary
+    await db
+      .update(huntImages)
+      .set({ isPrimary: true })
+      .where(eq(huntImages.id, imageId));
   }
 
   // Friend operations
