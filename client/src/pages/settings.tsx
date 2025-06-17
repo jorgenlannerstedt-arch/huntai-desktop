@@ -164,7 +164,7 @@ export default function Settings() {
                   <p className="text-sm text-green-500 mt-1">Användarnamnet är tillgängligt</p>
                 )}
                 
-                {username && username !== (user as any)?.username && (
+                {username && username.trim() && username !== (user as any)?.username && (
                   <Button 
                     onClick={handleSaveUsername} 
                     disabled={updateProfileMutation.isPending || !usernameAvailable}
@@ -174,6 +174,14 @@ export default function Settings() {
                     {updateProfileMutation.isPending ? "Sparar..." : "Spara användarnamn"}
                   </Button>
                 )}
+                
+                {/* Debug info - temporary */}
+                <div className="text-xs text-gray-500 mt-2 p-2 bg-gray-50 rounded">
+                  <div>Aktuellt: "{(user as any)?.username || 'inget'}"</div>
+                  <div>Nytt: "{username}"</div>
+                  <div>Tillgängligt: {usernameAvailable === null ? 'okontrollerat' : usernameAvailable ? 'ja' : 'nej'}</div>
+                  <div>Visar knapp: {username && username.trim() && username !== (user as any)?.username ? 'ja' : 'nej'}</div>
+                </div>
                 
                 {!username && (
                   <p className="text-sm text-gray-500 mt-2">
