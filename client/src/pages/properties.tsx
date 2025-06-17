@@ -4,7 +4,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Plus, MapPin, Users, Calendar, Settings, Eye, Clock } from "lucide-react";
+import { Plus, MapPin, Users, Calendar, Settings, Eye, Clock, Upload } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -46,6 +46,8 @@ type CreatePropertyData = z.infer<typeof createPropertySchema>;
 
 export default function PropertiesPage() {
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [showGPXImportDialog, setShowGPXImportDialog] = useState(false);
+  const [gpxFile, setGpxFile] = useState<File | null>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -86,6 +88,37 @@ export default function PropertiesPage() {
       toast({
         title: "Fel",
         description: error.message || "Misslyckades att skapa fastighet",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const importGPXMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const formData = new FormData();
+      formData.append('gpxFile', file);
+      
+      return fetch('/api/import-gpx-property', {
+        method: 'POST',
+        body: formData,
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte importera GPX-fil');
+        return res.json();
+      });
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "GPX importerad",
+        description: `Jaktmark "${data.property.name}" skapad med ${data.areas?.length || 0} jaktområden från WeHunt.`,
+      });
+      setGpxFile(null);
+      setShowGPXImportDialog(false);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "GPX-import misslyckades",
+        description: error?.message || "Kunde inte importera GPX-fil från WeHunt.",
         variant: "destructive",
       });
     },
@@ -163,6 +196,14 @@ export default function PropertiesPage() {
                 Lägg till jaktmark
               </Button>
             </DialogTrigger>
+          <Button
+            onClick={() => setShowGPXImportDialog(true)}
+            className="bg-white text-black border border-black hover:bg-gray-50"
+            variant="outline"
+          >
+            <Upload className="h-4 w-4 mr-2" />
+            Importera från WeHunt
+          </Button>
             <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
               <DialogHeader>
                 <DialogTitle>Skapa ny jaktmark</DialogTitle>
@@ -403,6 +444,56 @@ export default function PropertiesPage() {
       )}
         </div>
       </div>
+
+      {/* GPX Import Dialog */}
+      <Dialog open={showGPXImportDialog} onOpenChange={setShowGPXImportDialog}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Importera från WeHunt</DialogTitle>
+            <DialogDescription>
+              Välj en GPX-fil exporterad från WeHunt-appen för att skapa en ny jaktmark med jaktområden automatiskt.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="gpx-file">GPX-fil</Label>
+              <Input
+                id="gpx-file"
+                type="file"
+                accept=".gpx"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) {
+                    setGpxFile(file);
+                  }
+                }}
+              />
+            </div>
+            <div className="flex gap-2">
+              <Button
+                onClick={() => {
+                  if (gpxFile) {
+                    importGPXMutation.mutate(gpxFile);
+                  }
+                }}
+                disabled={!gpxFile || importGPXMutation.isPending}
+                className="flex-1"
+              >
+                {importGPXMutation.isPending ? 'Importerar...' : 'Importera'}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setShowGPXImportDialog(false);
+                  setGpxFile(null);
+                }}
+              >
+                Avbryt
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
