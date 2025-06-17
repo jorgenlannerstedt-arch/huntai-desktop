@@ -730,6 +730,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Message API aliases for /api/messages/ 
+  app.post('/api/messages', isAuthenticated, async (req: any, res) => {
+    try {
+      const fromUserId = req.user.claims.sub;
+      const { toUserId, message } = req.body;
+      
+      const newMessage = await storage.sendMessage({
+        fromUserId,
+        toUserId, 
+        message,
+        isRead: false,
+      });
+      
+      res.json(newMessage);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      res.status(500).json({ error: 'Failed to send message' });
+    }
+  });
+
+  app.get('/api/messages/:userId', isAuthenticated, async (req: any, res) => {
+    try {
+      const currentUserId = req.user.claims.sub;
+      const { userId } = req.params;
+      
+      const conversation = await storage.getConversation(currentUserId, userId);
+      res.json(conversation);
+    } catch (error) {
+      console.error('Error fetching conversation:', error);
+      res.status(500).json({ error: 'Failed to fetch conversation' });
+    }
+  });
+
   // Public endpoint for app logo (accessible without authentication)
   app.get("/api/app-logo", async (req: any, res) => {
     try {
