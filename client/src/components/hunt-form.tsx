@@ -79,6 +79,7 @@ export default function HuntForm() {
       huntDate: new Date().toISOString().split('T')[0], // Today's date in YYYY-MM-DD format
       huntTime: "",
       location: "",
+      pass: "",
       latitude: undefined,
       longitude: undefined,
       propertyId: undefined,
@@ -572,24 +573,45 @@ export default function HuntForm() {
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
               />
               
-              {/* Manual Location Input (optional) */}
-              <FormField
-                control={form.control}
-                name="location"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Plats (text)</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="Ange eller redigera platsnamn" 
-                        className="focus:ring-forest"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {/* Location and Pass Input */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="Ange eller redigera platsnamn" 
+                          className="focus:ring-forest"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="pass"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="t.ex. Tallpasset, Stenen" 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
             </div>
 
 
