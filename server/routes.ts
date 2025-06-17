@@ -14,6 +14,7 @@ import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
+import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands } from "./gpx-parser";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -1572,6 +1573,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching guest invitations:", error);
       res.status(500).json({ message: "Misslyckades att hämta gästjägarinbjudningar" });
+    }
+  });
+
+  // GPX import endpoint for hunting areas from WeHunt
+  app.post('/api/properties/:id/import-gpx', isAuthenticated, upload.single('gpxFile'), async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "GPX-fil krävs" });
+      }
+
+      // Parse GPX file
+      const gpxContent = req.file.buffer.toString('utf-8');
+      const gpxData = await parseGPXContent(gpxContent);
+      
+      if (!gpxData.tracks || gpxData.tracks.length === 0) {
+        return res.status(400).json({ message: "Ingen giltig områdesdata hittades i GPX-filen" });
+      }
+
+      // Convert GPX tracks to hunting areas
+      const huntingAreas = convertGPXToHuntingArea(gpxData, propertyId);
+      
+      if (huntingAreas.length === 0) {
+        return res.status(400).json({ message: "Kunde inte skapa giltiga jaktområden från GPX-data" });
+      }
+
+      // Create hunting areas in database
+      const createdAreas = [];
+      for (const areaData of huntingAreas) {
+        try {
+          const area = await storage.createHuntingArea(propertyId, areaData);
+          createdAreas.push(area);
+        } catch (error) {
+          console.error(`Failed to create hunting area ${areaData.name}:`, error);
+        }
+      }
+
+      // Extract hunting stands if any
+      const huntingStands = extractHuntingStands(gpxData);
+      
+      res.json({
+        success: true,
+        message: `${createdAreas.length} jaktområden importerade från WeHunt`,
+        areas: createdAreas,
+        huntingStands: huntingStands.length > 0 ? huntingStands : undefined,
+        metadata: {
+          originalName: gpxData.name,
+          description: gpxData.description,
+          totalTracks: gpxData.tracks.length,
+          totalWaypoints: gpxData.waypoints.length
+        }
+      });
+    } catch (error) {
+      console.error("Error importing GPX:", error);
+      res.status(500).json({ 
+        message: "Misslyckades att importera GPX-fil",
+        details: error instanceof Error ? error.message : "Okänt fel"
+      });
     }
   });
 
