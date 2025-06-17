@@ -49,6 +49,11 @@ export default function HuntDetail() {
     enabled: isAuthenticated && !!id,
   });
 
+  const { data: huntImages = [], isLoading: isImagesLoading } = useQuery<HuntImage[]>({
+    queryKey: [`/api/hunts/${id}/images`],
+    enabled: isAuthenticated && !!id,
+  });
+
   // Get custom background for hunt list (same as hunt list page)
   const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
     queryKey: ['/api/hunt-list-background'],
@@ -163,6 +168,93 @@ export default function HuntDetail() {
     },
   });
 
+  // Image upload mutation
+  const uploadImageMutation = useMutation({
+    mutationFn: async (files: File[]) => {
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append('image', file);
+        
+        const response = await fetch(`/api/hunts/${id}/images`, {
+          method: 'POST',
+          body: formData,
+        });
+        
+        if (!response.ok) {
+          throw new Error('Failed to upload image');
+        }
+      }
+    },
+    onSuccess: () => {
+      toast({
+        title: "Uppladdning lyckades",
+        description: "Bilderna har laddats upp.",
+      });
+      setNewImages([]);
+      setShowImageUpload(false);
+      queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}/images`] });
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte ladda upp bilderna. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete image mutation
+  const deleteImageMutation = useMutation({
+    mutationFn: async (imageId: number) => {
+      const response = await fetch(`/api/hunt-images/${imageId}`, {
+        method: 'DELETE',
+      });
+      if (!response.ok) {
+        throw new Error('Failed to delete image');
+      }
+    },
+    onSuccess: () => {
+      toast({
+        title: "Raderat",
+        description: "Bilden har raderats.",
+      });
+      queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}/images`] });
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte radera bilden. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Set primary image mutation
+  const setPrimaryImageMutation = useMutation({
+    mutationFn: async (imageId: number) => {
+      const response = await fetch(`/api/hunt-images/${imageId}/primary`, {
+        method: 'PUT',
+      });
+      if (!response.ok) {
+        throw new Error('Failed to set primary image');
+      }
+    },
+    onSuccess: () => {
+      toast({
+        title: "Uppdaterat",
+        description: "Huvudbilden har uppdaterats.",
+      });
+      queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}/images`] });
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte sätta huvudbild. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleEdit = () => {
     if (hunt) {
       setEditData({ ...hunt });
@@ -194,6 +286,27 @@ export default function HuntDetail() {
     if (file) {
       setEditData({ ...editData, huntImage: file });
     }
+  };
+
+  const handleMultipleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    setNewImages(files);
+  };
+
+  const handleUploadImages = () => {
+    if (newImages.length > 0) {
+      uploadImageMutation.mutate(newImages);
+    }
+  };
+
+  const handleDeleteImage = (imageId: number) => {
+    if (window.confirm('Är du säker på att du vill radera denna bild?')) {
+      deleteImageMutation.mutate(imageId);
+    }
+  };
+
+  const handleSetPrimaryImage = (imageId: number) => {
+    setPrimaryImageMutation.mutate(imageId);
   };
 
   const getWindDirection = (degrees: number): string => {
@@ -489,18 +602,148 @@ export default function HuntDetail() {
                       </div>
                     )}
                     
-                    {/* Hunt Image */}
-                    {hunt.huntImageUrl && (
-                      <div className="mt-6">
-                        <p className="text-sm text-gray-500 font-medium mb-2">Jaktbild</p>
-                        <img 
-                          src={hunt.huntImageUrl} 
-                          alt="Jaktbild" 
-                          loading="lazy"
-                          className="w-full max-w-md rounded-lg shadow-md"
-                        />
+                    {/* Hunt Images */}
+                    <div className="mt-6">
+                      <div className="flex justify-between items-center mb-4">
+                        <h4 className="text-sm text-gray-500 font-medium">Jaktbilder</h4>
+                        {!isEditing && (
+                          <Button
+                            onClick={() => setShowImageUpload(!showImageUpload)}
+                            variant="outline"
+                            size="sm"
+                            className="text-forest border-forest hover:bg-forest hover:text-white"
+                          >
+                            <Plus className="w-4 h-4 mr-2" />
+                            Lägg till bilder
+                          </Button>
+                        )}
                       </div>
-                    )}
+
+                      {/* Image Upload Section */}
+                      {showImageUpload && (
+                        <div className="mb-4 p-4 bg-gray-50 rounded-lg border">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            onChange={handleMultipleImageChange}
+                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent mb-2"
+                          />
+                          {newImages.length > 0 && (
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600">
+                                {newImages.length} bild(er) valda
+                              </span>
+                              <div className="space-x-2">
+                                <Button
+                                  onClick={handleUploadImages}
+                                  disabled={uploadImageMutation.isPending}
+                                  size="sm"
+                                  className="bg-forest hover:bg-orange-500"
+                                >
+                                  {uploadImageMutation.isPending ? "Laddar upp..." : "Ladda upp"}
+                                </Button>
+                                <Button
+                                  onClick={() => {
+                                    setNewImages([]);
+                                    setShowImageUpload(false);
+                                  }}
+                                  variant="outline"
+                                  size="sm"
+                                >
+                                  <X className="w-4 h-4" />
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* Images Grid */}
+                      {isImagesLoading ? (
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          {[...Array(3)].map((_, i) => (
+                            <Skeleton key={i} className="aspect-square rounded-lg" />
+                          ))}
+                        </div>
+                      ) : huntImages.length > 0 ? (
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          {huntImages.map((image) => (
+                            <div key={image.id} className="relative group">
+                              <img
+                                src={image.imageUrl}
+                                alt={image.caption || "Jaktbild"}
+                                className="w-full aspect-square object-cover rounded-lg shadow-md"
+                              />
+                              
+                              {/* Image Controls */}
+                              <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div className="flex space-x-1">
+                                  <Button
+                                    onClick={() => handleSetPrimaryImage(image.id)}
+                                    disabled={setPrimaryImageMutation.isPending}
+                                    size="sm"
+                                    variant="outline"
+                                    className={`bg-white/90 hover:bg-white ${
+                                      image.isPrimary ? 'text-yellow-600' : 'text-gray-600'
+                                    }`}
+                                    title={image.isPrimary ? "Huvudbild" : "Sätt som huvudbild"}
+                                  >
+                                    {image.isPrimary ? <Star className="w-3 h-3 fill-current" /> : <StarOff className="w-3 h-3" />}
+                                  </Button>
+                                  <Button
+                                    onClick={() => handleDeleteImage(image.id)}
+                                    disabled={deleteImageMutation.isPending}
+                                    size="sm"
+                                    variant="outline"
+                                    className="bg-white/90 hover:bg-red-50 text-red-600"
+                                    title="Radera bild"
+                                  >
+                                    <Trash2 className="w-3 h-3" />
+                                  </Button>
+                                </div>
+                              </div>
+
+                              {/* Primary Badge */}
+                              {image.isPrimary && (
+                                <div className="absolute top-2 left-2">
+                                  <span className="bg-yellow-500 text-white text-xs px-2 py-1 rounded-full shadow">
+                                    Huvudbild
+                                  </span>
+                                </div>
+                              )}
+
+                              {/* Caption */}
+                              {image.caption && (
+                                <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-2 rounded-b-lg">
+                                  {image.caption}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      ) : hunt.huntImageUrl ? (
+                        // Fallback to legacy single image
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          <div className="relative">
+                            <img 
+                              src={hunt.huntImageUrl} 
+                              alt="Jaktbild" 
+                              className="w-full aspect-square object-cover rounded-lg shadow-md"
+                            />
+                            <div className="absolute top-2 left-2">
+                              <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded-full shadow">
+                                Legacy
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-center py-8 text-gray-500">
+                          <p>Inga bilder uppladdade än</p>
+                        </div>
+                      )}
+                    </div>
                     
                     {/* Likes and Comments Section */}
                     {!isEditing && (
