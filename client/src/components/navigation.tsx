@@ -43,7 +43,7 @@ export default function Navigation() {
           <div className="hidden md:flex items-center space-x-4 flex-1 justify-center">
             <a 
               href="/"
-              className="nav-btn text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+              className="nav-btn text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -52,7 +52,7 @@ export default function Navigation() {
             </a>
             <a 
               href="/add-hunt"
-              className="nav-btn text-gray-100 hover:text-white hover:bg-burnt-orange/20 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-burnt-orange/20 hover:border-burnt-orange/40"
+              className="nav-btn text-gray-700 hover:text-gray-900 hover:bg-burnt-orange/20 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-burnt-orange/20 hover:border-burnt-orange/40"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -61,7 +61,7 @@ export default function Navigation() {
             </a>
             <a 
               href="/friends"
-              className="nav-btn text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg relative flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+              className="nav-btn text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg relative flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -75,7 +75,7 @@ export default function Navigation() {
             </a>
             <a 
               href="/properties"
-              className="nav-btn text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+              className="nav-btn text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -87,7 +87,7 @@ export default function Navigation() {
             {/* Messages indicator */}
             <div className="relative">
               <button 
-                className="nav-btn text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+                className="nav-btn text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-2 rounded-lg flex items-center font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
                 title="Meddelanden"
               >
                 <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,13 +122,13 @@ export default function Navigation() {
                     {user?.firstName?.[0] || user?.email?.[0] || '?'}
                   </div>
                 )}
-                <span className="text-white font-medium truncate max-w-32">
+                <span className="text-gray-700 font-medium truncate max-w-32">
                   {user?.firstName && user?.lastName 
                     ? `${user.firstName} ${user.lastName}` 
                     : user?.email || 'Hunter'
                   }
                 </span>
-                <ChevronDown className={`w-4 h-4 text-white transition-transform duration-200 ${isUserDropdownOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-4 h-4 text-gray-700 transition-transform duration-200 ${isUserDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {/* User Dropdown */}
@@ -189,7 +189,7 @@ export default function Navigation() {
             <div className="px-3 pt-4 pb-6 space-y-2 bg-gradient-to-b from-emerald-800 to-forest border-t border-white/10 backdrop-blur-sm">
               <a 
                 href="/"
-                className="flex items-center text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+                className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -199,7 +199,7 @@ export default function Navigation() {
               </a>
               <a 
                 href="/add-hunt"
-                className="flex items-center text-gray-100 hover:text-white hover:bg-burnt-orange/20 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-burnt-orange/20 hover:border-burnt-orange/40"
+                className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-burnt-orange/20 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-burnt-orange/20 hover:border-burnt-orange/40"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -209,7 +209,7 @@ export default function Navigation() {
               </a>
               <a 
                 href="/friends"
-                className="flex items-center text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20 relative"
+                className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20 relative"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -224,7 +224,7 @@ export default function Navigation() {
               </a>
               <a 
                 href="/properties"
-                className="flex items-center text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+                className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -236,7 +236,7 @@ export default function Navigation() {
               
               {/* Messages */}
               <button
-                className="flex items-center w-full text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20 relative"
+                className="flex items-center w-full text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20 relative"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -265,7 +265,7 @@ export default function Navigation() {
                     </div>
                   )}
                   <div className="ml-3 min-w-0 flex-1">
-                    <div className="text-white font-medium text-sm truncate">
+                    <div className="text-gray-700 font-medium text-sm truncate">
                       {user?.firstName && user?.lastName 
                         ? `${user.firstName} ${user.lastName}` 
                         : user?.email || 'Hunter'
@@ -276,7 +276,7 @@ export default function Navigation() {
                 
                 <a 
                   href="/settings"
-                  className="flex items-center text-gray-100 hover:text-white hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
+                  className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/10 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-white/10 hover:border-white/20"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <Settings className="w-4 h-4 mr-3" />
@@ -285,7 +285,7 @@ export default function Navigation() {
                 
                 <a 
                   href="/admin"
-                  className="flex items-center text-gray-100 hover:text-white hover:bg-yellow-500/20 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-yellow-500/20 hover:border-yellow-500/40"
+                  className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-yellow-500/20 transition-all duration-200 px-4 py-3 rounded-lg font-medium text-sm backdrop-blur-sm border border-yellow-500/20 hover:border-yellow-500/40"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <Shield className="w-4 h-4 mr-3" />
