@@ -77,6 +77,20 @@ export default function Navigation() {
               <span className="whitespace-nowrap">Nytt vilt</span>
             </a>
             <a 
+              href="/properties"
+              className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-4 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
+                isActive("/properties") 
+                  ? "bg-white/35 border-white/40" 
+                  : "hover:bg-white/35 hover:border-white/40"
+              }`}
+            >
+              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Jaktmark
+            </a>
+            <a 
               href="/friends"
               className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-4 py-2 rounded-lg relative flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
                 isActive("/friends") 
@@ -93,20 +107,6 @@ export default function Navigation() {
                   {friendRequestCount}
                 </Badge>
               )}
-            </a>
-            <a 
-              href="/properties"
-              className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-4 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                isActive("/properties") 
-                  ? "bg-white/35 border-white/40" 
-                  : "hover:bg-white/35 hover:border-white/40"
-              }`}
-            >
-              <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              Jaktmark
             </a>
             
 
@@ -221,21 +221,6 @@ export default function Navigation() {
                 Nytt vilt
               </a>
               <a 
-                href="/friends"
-                className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40 relative"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-                Vänner
-                {friendRequestCount > 0 && (
-                  <Badge className="ml-auto bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0 shadow-lg">
-                    {friendRequestCount}
-                  </Badge>
-                )}
-              </a>
-              <a 
                 href="/properties"
                 className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -245,6 +230,21 @@ export default function Navigation() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 Jaktmark
+              </a>
+              <a 
+                href="/friends"
+                className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40 relative"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Vänner
+                {friendRequestCount > 0 && (
+                  <Badge className="ml-auto bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0 shadow-lg">
+                    {friendRequestCount}
+                  </Badge>
+                )}
               </a>
               
 
