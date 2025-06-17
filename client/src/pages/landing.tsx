@@ -57,7 +57,7 @@ export default function Landing() {
             </Button>
             
             <p className="text-sm text-gray-500 text-center">
-              Börja bygga din trofévägg idag
+              Börja att bygga dina jaktminnen idag!
             </p>
           </div>
           

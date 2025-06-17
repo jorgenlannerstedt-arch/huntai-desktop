@@ -137,7 +137,7 @@ export default function FriendTrophies() {
                 )}
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2 flex items-center">
-                    {friendName}s Trofévägg
+                    {friendName}s Jaktminnen
                     {getCountryFlag(friendInfo?.country) && (
                       <span className="ml-3 text-2xl">
                         {getCountryFlag(friendInfo?.country)}

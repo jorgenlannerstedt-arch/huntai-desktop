@@ -251,7 +251,7 @@ export default function Settings() {
               <h4 className="font-medium text-charcoal text-sm">Funktioner:</h4>
               <ul className="text-sm text-gray-600 space-y-1 mt-1">
                 <li>• Spåra jakter med detaljerad information</li>
-                <li>• Trofévägg med artspecifika statistik</li>
+                <li>• Jaktminnen med artspecifika statistik</li>
                 <li>• Vänskap och notifikationer</li>
                 <li>• Chattfunktionalitet</li>
                 <li>• Nordiska jaktbara arter</li>
