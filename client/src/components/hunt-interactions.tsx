@@ -217,7 +217,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
       <Card>
         <CardContent className="p-4">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-lg">Gillningar</h3>
+            <h3 className="font-semibold text-lg">Likes</h3>
             <Button
               onClick={handleLike}
               disabled={likeMutation.isPending}
@@ -258,7 +258,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
               </div>
             </div>
           ) : (
-            <p className="text-gray-500 text-sm">Inga gillningar än</p>
+            <p className="text-gray-500 text-sm">Inga likes än</p>
           )}
         </CardContent>
       </Card>

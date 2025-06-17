@@ -971,7 +971,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error) {
       console.error("Error unliking hunt:", error);
-      res.status(500).json({ message: "Misslyckades att ta bort gillning" });
+      res.status(500).json({ message: "Misslyckades att ta bort like" });
     }
   });
 
@@ -982,7 +982,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(likes);
     } catch (error) {
       console.error("Error fetching hunt likes:", error);
-      res.status(500).json({ message: "Misslyckades att hämta gillningar" });
+      res.status(500).json({ message: "Misslyckades att hämta likes" });
     }
   });
 
@@ -995,7 +995,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ isLiked });
     } catch (error) {
       console.error("Error checking if hunt is liked:", error);
-      res.status(500).json({ message: "Misslyckades att kontrollera gillning" });
+      res.status(500).json({ message: "Misslyckades att kontrollera like" });
     }
   });
 
