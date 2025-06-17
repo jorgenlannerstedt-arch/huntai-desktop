@@ -338,13 +338,13 @@ export default function Navigation() {
           </div>
         )}
       </div>
-    </nav>
-    
-    <ShotDialog 
-      isOpen={shotDialogOpen} 
-      onClose={() => setShotDialogOpen(false)}
-      sessionId={currentSessionId || undefined}
-    />
-  </>
+      </nav>
+      
+      <ShotDialog 
+        isOpen={shotDialogOpen} 
+        onClose={() => setShotDialogOpen(false)}
+        sessionId={currentSessionId || undefined}
+      />
+    </>
   );
 }

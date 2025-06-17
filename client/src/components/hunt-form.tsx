@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useHuntingMode } from "@/contexts/HuntingModeContext";
 import { insertHuntSchema, SPECIES_CATEGORIES, SPECIES_OPTIONS, DOG_ROLES, AMMUNITION_TYPES, ANIMAL_TYPES } from "@shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -33,8 +34,44 @@ type FormData = z.infer<typeof formSchema>;
 export default function HuntForm() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { shotSessions, clearAllSessions } = useHuntingMode();
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
+
+  // Handle shot session selection for location import
+  const handleShotSessionSelect = (sessionId: string) => {
+    const session = shotSessions.find(s => s.id === sessionId);
+    if (session) {
+      setSelectedShotSession(sessionId);
+      
+      // Set game location from session if available
+      if (session.gamePosition) {
+        setSelectedLocation({
+          lat: session.gamePosition.latitude,
+          lng: session.gamePosition.longitude,
+          address: `Viltplats från Skott ${session.sessionNumber}`
+        });
+        form.setValue("latitude", session.gamePosition.latitude);
+        form.setValue("longitude", session.gamePosition.longitude);
+      }
+      
+      // Set shot location from session if available
+      if (session.shotPosition) {
+        setShotLocation({
+          lat: session.shotPosition.latitude,
+          lng: session.shotPosition.longitude
+        });
+        form.setValue("shotLatitude", session.shotPosition.latitude);
+        form.setValue("shotLongitude", session.shotPosition.longitude);
+      }
+      
+      toast({
+        title: "Markering hämtad",
+        description: `GPS-positioner från Skott ${session.sessionNumber} har importerats`,
+      });
+    }
+  };
 
   const [huntImage, setHuntImage] = useState<string | null>(null);
   const [animalTypeClassification, setAnimalTypeClassification] = useState<{ animalType: string; confidence: number; explanation: string } | null>(null);
@@ -311,6 +348,57 @@ export default function HuntForm() {
       <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
+            {/* Shot Session Import */}
+            {shotSessions.length > 0 && (
+              <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-lg font-semibold text-orange-800">Hämta markering</h3>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={clearAllSessions}
+                    className="text-orange-600 hover:text-orange-700 text-sm"
+                  >
+                    Rensa alla skott
+                  </Button>
+                </div>
+                <div className="space-y-3">
+                  <p className="text-sm text-orange-700">
+                    Välj ett skott för att automatiskt fylla i GPS-positioner:
+                  </p>
+                  <Select onValueChange={handleShotSessionSelect} value={selectedShotSession || ""}>
+                    <SelectTrigger className="bg-white border-orange-300 focus:ring-orange-500">
+                      <SelectValue placeholder="Välj skott att hämta positioner från" />
+                    </SelectTrigger>
+                    <SelectContent className="z-[9999]">
+                      {shotSessions.map((session) => (
+                        <SelectItem key={session.id} value={session.id}>
+                          <div className="flex items-center gap-2">
+                            <span>Skott {session.sessionNumber}</span>
+                            <span className="text-gray-500 text-xs">
+                              {session.timestamp.toLocaleTimeString('sv-SE', { 
+                                hour: '2-digit', 
+                                minute: '2-digit' 
+                              })}
+                            </span>
+                            <div className="flex gap-1">
+                              {session.shotPosition && (
+                                <span className="bg-red-100 text-red-700 text-xs px-1 rounded">S</span>
+                              )}
+                              {session.gamePosition && (
+                                <span className="bg-green-100 text-green-700 text-xs px-1 rounded">V</span>
+                              )}
+                            </div>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            )}
+
             {/* Species, Age and Weight row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {/* Species Selection */}

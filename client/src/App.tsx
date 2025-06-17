@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { HuntingModeProvider } from "@/contexts/HuntingModeContext";
-import HuntingModeOverlay from "@/components/HuntingModeOverlay";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
@@ -61,7 +60,6 @@ function App() {
           <div className="min-h-screen bg-sage">
             <Toaster />
             <Router />
-            <HuntingModeOverlay />
           </div>
         </HuntingModeProvider>
       </TooltipProvider>
