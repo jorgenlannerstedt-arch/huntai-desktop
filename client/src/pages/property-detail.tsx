@@ -17,7 +17,7 @@ import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
-import { SPECIES_OPTIONS } from "@shared/schema";
+import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import { Textarea } from "@/components/ui/textarea";
 import QRCodeComponent from "@/components/qr-code";
@@ -152,6 +152,11 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
 export default function PropertyDetailPage() {
   const [, params] = useRoute("/property/:id");
   const [, setLocation] = useLocation();
+
+  // Function to get species display name with proper capitalization
+  const getSpeciesDisplayName = (species: string): string => {
+    return species.charAt(0).toUpperCase() + species.slice(1);
+  };
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
@@ -654,9 +659,44 @@ export default function PropertyDetailPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Alla arter</SelectItem>
-                    {SPECIES_OPTIONS.map((species) => (
+                    
+                    {/* Klövvilt section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800">
+                      Klövvilt
+                    </div>
+                    {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
                       <SelectItem key={species} value={species}>
-                        {species.charAt(0).toUpperCase() + species.slice(1)}
+                        {getSpeciesDisplayName(species)}
+                      </SelectItem>
+                    ))}
+                    
+                    {/* Småvilt section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
+                      Småvilt
+                    </div>
+                    {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {getSpeciesDisplayName(species)}
+                      </SelectItem>
+                    ))}
+                    
+                    {/* Rovdjur section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
+                      Rovdjur
+                    </div>
+                    {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {getSpeciesDisplayName(species)}
+                      </SelectItem>
+                    ))}
+                    
+                    {/* Fågel section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
+                      Fågel
+                    </div>
+                    {SPECIES_CATEGORIES.FÅGEL.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {getSpeciesDisplayName(species)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1386,9 +1426,44 @@ export default function PropertyDetailPage() {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Alla djur</SelectItem>
-                    {SPECIES_OPTIONS.map(species => (
+                    
+                    {/* Klövvilt section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800">
+                      Klövvilt
+                    </div>
+                    {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
                       <SelectItem key={species} value={species}>
-                        {species.charAt(0).toUpperCase() + species.slice(1)}
+                        {getSpeciesDisplayName(species)}
+                      </SelectItem>
+                    ))}
+                    
+                    {/* Småvilt section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
+                      Småvilt
+                    </div>
+                    {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {getSpeciesDisplayName(species)}
+                      </SelectItem>
+                    ))}
+                    
+                    {/* Rovdjur section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
+                      Rovdjur
+                    </div>
+                    {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {getSpeciesDisplayName(species)}
+                      </SelectItem>
+                    ))}
+                    
+                    {/* Fågel section */}
+                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
+                      Fågel
+                    </div>
+                    {SPECIES_CATEGORIES.FÅGEL.map((species) => (
+                      <SelectItem key={species} value={species}>
+                        {getSpeciesDisplayName(species)}
                       </SelectItem>
                     ))}
                   </SelectContent>
