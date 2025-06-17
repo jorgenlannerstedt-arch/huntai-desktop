@@ -67,7 +67,6 @@ export function useNotifications() {
   return {
     notifications: notifications || [],
     unreadCount: notifications?.filter(n => n.isRead === 0).length || 0,
-    messageCount: notifications?.filter(n => n.isRead === 0 && n.type === 'message').length || 0,
     friendRequestCount: notifications?.filter(n => n.isRead === 0 && n.type === 'friend_request').length || 0,
   };
 }

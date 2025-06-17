@@ -14,7 +14,7 @@ export default function Navigation() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [location] = useLocation();
   
-  const { unreadCount, messageCount, friendRequestCount } = useNotifications();
+  const { unreadCount, friendRequestCount } = useNotifications();
 
   // Function to check if a path is active
   const isActive = (path: string) => {
