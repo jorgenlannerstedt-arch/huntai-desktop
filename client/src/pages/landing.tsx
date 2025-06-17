@@ -55,10 +55,6 @@ export default function Landing() {
             >
               Skapa konto
             </Button>
-            
-            <p className="text-sm text-gray-500 text-center">
-              Börja att bygga dina jaktminnen idag!
-            </p>
           </div>
           
           <div className="mt-6 pt-4 border-t border-gray-200">
