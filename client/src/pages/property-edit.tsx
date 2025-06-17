@@ -40,6 +40,21 @@ export default function PropertyEditPage() {
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [areaName, setAreaName] = useState("");
 
+  // Debug logging to see property data
+  useEffect(() => {
+    if (property) {
+      console.log('PROPERTY EDIT - Property data:', {
+        id: property.id,
+        name: property.name,
+        boundaryCoordinates: property.boundaryCoordinates,
+        boundaryLength: property.boundaryCoordinates?.length,
+        centerLatitude: property.centerLatitude,
+        centerLongitude: property.centerLongitude,
+        firstCoord: property.boundaryCoordinates?.[0]
+      });
+    }
+  }, [property]);
+
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],
     queryFn: () => fetch(`/api/properties/${params?.id}`).then(res => {
@@ -295,15 +310,6 @@ export default function PropertyEditPage() {
               <CardContent className="p-6">
                 {property && (
                   <div className="h-[600px] w-full">
-                    {console.log('PROPERTY EDIT - Property data:', {
-                      id: property.id,
-                      name: property.name,
-                      boundaryCoordinates: property.boundaryCoordinates,
-                      boundaryLength: property.boundaryCoordinates?.length,
-                      centerLatitude: property.centerLatitude,
-                      centerLongitude: property.centerLongitude,
-                      firstCoord: property.boundaryCoordinates?.[0]
-                    })}
                     <PropertyBoundaryDrawer
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
