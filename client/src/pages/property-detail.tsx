@@ -1411,15 +1411,18 @@ export default function PropertyDetailPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart
                         data={passStatistics}
-                        layout="horizontal"
-                        margin={{ top: 5, right: 30, left: 80, bottom: 5 }}
+                        margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
                       >
-                        <XAxis type="number" />
-                        <YAxis 
-                          type="category" 
+                        <XAxis 
                           dataKey="pass" 
-                          width={70}
                           tick={{ fontSize: 12 }}
+                          angle={-45}
+                          textAnchor="end"
+                          height={60}
+                        />
+                        <YAxis 
+                          tick={{ fontSize: 12 }}
+                          label={{ value: 'Antal fällda djur', angle: -90, position: 'insideLeft' }}
                         />
                         <RechartsTooltip 
                           formatter={(value: number, name: string) => [value, 'Antal fällda']}
@@ -1428,7 +1431,7 @@ export default function PropertyDetailPage() {
                         <Bar 
                           dataKey="count" 
                           fill="#ff7800" 
-                          radius={[0, 4, 4, 0]}
+                          radius={[4, 4, 0, 0]}
                         />
                       </BarChart>
                     </ResponsiveContainer>
