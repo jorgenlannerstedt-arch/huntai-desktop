@@ -159,13 +159,13 @@ export default function Navigation() {
                       </div>
                     )}
                     <div className="text-left">
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-charcoal">
                         {(user as any)?.firstName && (user as any)?.lastName 
                           ? `${(user as any).firstName} ${(user as any).lastName}` 
                           : (user as any)?.firstName || (user as any)?.email || 'User'}
                       </p>
                     </div>
-                    <ChevronDown className="h-4 w-4 text-white/80" />
+                    <ChevronDown className="h-4 w-4 text-charcoal/80" />
                   </button>
                   
                   {isUserDropdownOpen && (
