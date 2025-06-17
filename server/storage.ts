@@ -106,7 +106,7 @@ export interface IStorage {
   getHuntComments(huntId: number): Promise<Array<HuntComment & { user: User }>>;
   deleteHuntComment(commentId: number, userId: string): Promise<void>;
   
-  // Trophy card operations
+  // Jaktminneskort operations
   createTrophyCard(trophyCard: InsertTrophyCard): Promise<TrophyCard>;
   updateTrophyCard(species: string, imageUrl: string): Promise<TrophyCard>;
   getTrophyCard(species: string): Promise<TrophyCard | undefined>;
@@ -550,7 +550,7 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(huntComments.id, commentId), eq(huntComments.userId, userId)));
   }
 
-  // Trophy card operations
+  // Jaktminneskort operations
   async createTrophyCard(trophyCard: InsertTrophyCard): Promise<TrophyCard> {
     const [newCard] = await db
       .insert(trophyCards)

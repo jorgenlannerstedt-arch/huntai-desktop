@@ -143,7 +143,7 @@ export const huntComments = pgTable("hunt_comments", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Trophy cards table for custom trophy wall designs
+// Jaktminneskort table for custom jaktminnen wall designs
 export const trophyCards = pgTable("trophy_cards", {
   id: serial("id").primaryKey(),
   species: varchar("species").notNull().unique(),

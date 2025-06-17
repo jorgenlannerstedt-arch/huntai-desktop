@@ -60,7 +60,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
       <div className="p-6 text-center">
         <img 
           src={getSpeciesImage(species)} 
-          alt={`${species} trophy`} 
+          alt={`${species} jaktminne`} 
           loading="lazy"
           className="w-20 h-20 mx-auto mb-4 rounded-full object-cover border-4 border-warm-brown"
         />

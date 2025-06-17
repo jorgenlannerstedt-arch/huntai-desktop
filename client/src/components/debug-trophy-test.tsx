@@ -7,8 +7,8 @@ export default function DebugTrophyTest() {
 
   const testAPI = async () => {
     try {
-      setStatus("Testar trophy-cards API...");
-      console.log("Starting trophy-cards API test");
+      setStatus("Testar jaktminneskort API...");
+      console.log("Starting jaktminneskort API test");
 
       const response = await fetch("/api/admin/trophy-cards", {
         method: "POST",

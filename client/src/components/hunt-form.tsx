@@ -276,7 +276,7 @@ export default function HuntForm() {
         fileInputRef.current.value = '';
       }
       
-      // Redirect to trophy wall
+      // Redirect to jaktminnen wall
       window.location.href = "/";
     },
     onError: (error) => {
