@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+import huntingBackground from "@assets/hunting_1749142021698.jpg";
 
 interface TrophySummary {
   species: string;
@@ -68,31 +68,36 @@ export default function FriendTrophies() {
     enabled: isAuthenticated && !!friendId,
   });
 
-  const { data: hunts, isLoading: isHuntsLoading } = useQuery({
+  const { data: hunts = [], isLoading: isHuntsLoading } = useQuery<any[]>({
     queryKey: [`/api/users/${friendId}/hunts`],
     enabled: isAuthenticated && !!friendId,
+  });
+
+  const { data: backgroundImage } = useQuery<{ imageUrl?: string }>({
+    queryKey: ["/api/admin/background-image"],
+    enabled: isAuthenticated,
   });
 
   if (isLoading || !isAuthenticated || !friendId) {
     return null;
   }
 
-  const totalHunts = hunts?.length || 0;
-  const totalSpecies = trophySummary?.length || 0;
-  const yearsActive = hunts?.length > 0 ? 
-    new Date().getFullYear() - new Date(hunts[hunts.length - 1].huntDate).getFullYear() + 1 : 0;
-
   const friendName = friendInfo?.firstName && friendInfo?.lastName 
     ? `${friendInfo.firstName} ${friendInfo.lastName}` 
     : friendInfo?.email || 'Okänd användare';
+
+  const totalHunts = Array.isArray(hunts) ? hunts.length : 0;
+  const totalSpecies = Array.isArray(trophySummary) ? trophySummary.length : 0;
+  const yearsActive = Array.isArray(hunts) && hunts.length > 0 ? 
+    new Date().getFullYear() - new Date(hunts[hunts.length - 1]?.huntDate || new Date()).getFullYear() + 1 : 0;
 
   return (
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
+        backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
+        backgroundPosition: 'right bottom 20px',
         backgroundRepeat: 'no-repeat'
       }}
     >
@@ -144,70 +149,68 @@ export default function FriendTrophies() {
                       </span>
                     )}
                   </h1>
-                  <p className="text-gray-600">Jaktprestationer och rekord</p>
+                  <div className="mt-2 flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm text-gray-500">
+                    <span>
+                      <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+                      </svg>
+                      Totalt Jakter: <strong className="text-charcoal">{totalHunts}</strong>
+                    </span>
+                    <span>
+                      <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+                      </svg>
+                      Arter: <strong className="text-charcoal">{totalSpecies}</strong>
+                    </span>
+                    <span>
+                      <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                      </svg>
+                      Aktiva år: <strong className="text-charcoal">{yearsActive}</strong>
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
-
-            <div className="mt-4 flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm text-gray-500">
-              <span>
-                <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
-                </svg>
-                Totalt Jakter: <strong className="text-charcoal">{totalHunts}</strong>
-              </span>
-              <span>
-                <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M5 16L3 14v-4l2-2v1.5L7 12l2-2.5V8l2 2v4l-2 2v-1.5L7 12l-2 2.5V16z"/>
-                </svg>
-                Arter: <strong className="text-charcoal">{totalSpecies}</strong>
-              </span>
-              <span>
-                <svg className="inline w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V8h14v11H5z"/>
-                </svg>
-                År Aktiv: <strong className="text-charcoal">{yearsActive}</strong>
-              </span>
-            </div>
           </div>
 
-          {isTrophyLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {[...Array(8)].map((_, i) => (
-                <div key={i} className="bg-white rounded-xl shadow-lg p-6">
-                  <Skeleton className="w-20 h-20 mx-auto mb-4 rounded-full" />
-                  <Skeleton className="h-6 w-24 mx-auto mb-2" />
-                  <Skeleton className="h-8 w-8 mx-auto mb-3" />
-                  <Skeleton className="h-4 w-full mb-1" />
-                  <Skeleton className="h-4 w-full" />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {trophySummary?.map((trophy) => (
-                <TrophyCard
-                  key={trophy.species}
-                  species={trophy.species}
-                  count={trophy.count}
-                  lastHuntDate={trophy.lastHuntDate}
-                  bestDistance={trophy.bestDistance}
-                  lastAmmunitionType={trophy.lastAmmunitionType}
-                  lastAnimalAge={trophy.lastAnimalAge}
-                  lastAnimalWeight={trophy.lastAnimalWeight}
-                />
-              ))}
-              {(!trophySummary || trophySummary.length === 0) && (
-                <div className="col-span-full text-center py-12">
-                  <svg className="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
-                  </svg>
-                  <h3 className="text-lg font-medium text-gray-900 mb-2">Inga jakter registrerade än</h3>
-                  <p className="text-gray-500">Den här användaren har inte lagt till några jakter än</p>
-                </div>
-              )}
-            </div>
-          )}
+          {/* Trophy Cards Section */}
+          <div className="mb-8">
+            <h2 className="text-xl font-semibold mb-4 text-charcoal">Jaktminnen</h2>
+            
+            {isTrophyLoading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                {[...Array(5)].map((_, i) => (
+                  <Skeleton key={i} className="h-48 w-full rounded-lg" />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                {trophySummary && trophySummary.length > 0 ? (
+                  trophySummary.map((trophy) => (
+                    <TrophyCard
+                      key={trophy.species}
+                      species={trophy.species}
+                      count={trophy.count}
+                      lastHuntDate={trophy.lastHuntDate}
+                      bestDistance={trophy.bestDistance}
+                      lastAmmunitionType={trophy.lastAmmunitionType}
+                      lastAnimalAge={trophy.lastAnimalAge}
+                      lastAnimalWeight={trophy.lastAnimalWeight}
+                      onClick={() => {
+                        // Navigate to friend's hunt list for this species
+                        window.location.href = `/friend/${friendId}/hunts/species/${encodeURIComponent(trophy.species)}`;
+                      }}
+                    />
+                  ))
+                ) : (
+                  <div className="col-span-full text-center py-8">
+                    <p className="text-gray-500 text-lg">Inga jaktminnen registrerade än.</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </main>
       </div>
     </div>
