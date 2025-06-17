@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useHuntingMode } from "@/contexts/HuntingModeContext";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Menu, X, ChevronDown, Settings, Shield, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target } from "lucide-react";
 import Logo from "@/components/logo";
 
 export default function Navigation() {
