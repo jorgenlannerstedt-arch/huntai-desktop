@@ -123,6 +123,7 @@ export default function Settings() {
         
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
+          <BackButton text="Tillbaka" onClick={() => window.location.href = "/"} className="text-orange-600 hover:text-orange-700 flex items-center mb-4" />
           <h1 className="text-3xl font-bold text-charcoal mb-2">Inställningar</h1>
           <p className="text-gray-600">Anpassa din Huntbook-upplevelse</p>
         </div>
