@@ -208,7 +208,7 @@ export default function Navigation() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200 p-2.5 rounded-lg backdrop-blur-sm border border-white/10 hover:border-white/20"
+                className="text-gray-800 hover:text-gray-900 hover:bg-white/20 transition-all duration-200 p-2.5 rounded-lg backdrop-blur-sm border border-gray-300 hover:border-gray-400 bg-white/80"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               >
                 {isMobileMenuOpen ? (
@@ -223,10 +223,14 @@ export default function Navigation() {
           {/* Mobile Navigation Menu */}
           {isMobileMenuOpen && user && (
             <div className="md:hidden">
-              <div className="px-3 pt-4 pb-6 space-y-2 bg-gradient-to-b from-emerald-800 to-forest border-t border-white/10 backdrop-blur-sm">
+              <div className="px-3 pt-4 pb-6 space-y-2 bg-white/95 backdrop-blur-sm border-t border-gray-200 shadow-lg">
                 <a 
                   href="/"
-                  className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                    isActive("/") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -236,7 +240,11 @@ export default function Navigation() {
                 </a>
                 <a 
                   href="/add-hunt"
-                  className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                    isActive("/add-hunt") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -246,7 +254,11 @@ export default function Navigation() {
                 </a>
                 <a 
                   href="/properties"
-                  className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                    isActive("/properties") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -257,12 +269,14 @@ export default function Navigation() {
                 </a>
                 <a 
                   href="/friends"
-                  className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40 relative"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border relative ${
+                    isActive("/friends") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <svg className="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 515.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
+                  <Users className="w-4 h-4 mr-3" />
                   Vänner
                   {friendRequestCount > 0 && (
                     <Badge className="ml-auto bg-burnt-orange text-white text-xs h-5 w-5 flex items-center justify-center p-0 shadow-lg">
@@ -284,8 +298,8 @@ export default function Navigation() {
                 </Button>
                 
                 {/* Mobile Profile and Settings */}
-                <div className="border-t border-white/10 pt-3 mt-3 space-y-2">
-                  <div className="flex items-center px-3 py-2 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 mb-2">
+                <div className="border-t border-gray-200 pt-3 mt-3 space-y-2">
+                  <div className="flex items-center px-3 py-2 rounded-lg bg-gray-50 border border-gray-200 mb-2">
                     {(user as any)?.profileImageUrl ? (
                       <img 
                         src={(user as any).profileImageUrl} 
@@ -293,14 +307,14 @@ export default function Navigation() {
                         className="h-10 w-10 rounded-full object-cover mr-3"
                       />
                     ) : (
-                      <div className="h-10 w-10 rounded-full bg-forest/60 flex items-center justify-center mr-3">
+                      <div className="h-10 w-10 rounded-full bg-gray-400 flex items-center justify-center mr-3">
                         <span className="text-white text-sm font-semibold">
                           {(user as any)?.firstName?.[0] || (user as any)?.email?.[0]?.toUpperCase() || 'U'}
                         </span>
                       </div>
                     )}
                     <div>
-                      <p className="text-sm font-medium text-white">
+                      <p className="text-sm font-medium text-gray-800">
                         {(user as any)?.firstName && (user as any)?.lastName 
                           ? `${(user as any).firstName} ${(user as any).lastName}` 
                           : (user as any)?.firstName || (user as any)?.email || 'User'}
@@ -310,7 +324,11 @@ export default function Navigation() {
                   
                   <a 
                     href="/settings"
-                    className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
+                    className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                      isActive("/settings") 
+                        ? "bg-orange-100 border-orange-200 text-orange-900" 
+                        : "border-gray-200 hover:border-orange-300"
+                    }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Settings className="w-4 h-4 mr-3" />
@@ -319,7 +337,11 @@ export default function Navigation() {
                   
                   <a 
                     href="/admin"
-                    className="flex items-center text-gray-700 hover:text-gray-900 hover:bg-white/35 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-white/40"
+                    className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                      isActive("/admin") 
+                        ? "bg-orange-100 border-orange-200 text-orange-900" 
+                        : "border-gray-200 hover:border-orange-300"
+                    }`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Shield className="w-4 h-4 mr-3" />
@@ -331,7 +353,7 @@ export default function Navigation() {
                       setIsMobileMenuOpen(false);
                       window.location.href = '/api/logout';
                     }}
-                    className="flex items-center w-full text-left text-red-600 hover:text-red-700 hover:bg-red-50/10 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm backdrop-blur-sm border border-white/10 hover:border-red-300/40"
+                    className="flex items-center w-full text-left text-red-600 hover:text-red-700 hover:bg-red-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border border-gray-200 hover:border-red-300"
                   >
                     <LogOut className="w-4 h-4 mr-3" />
                     Logga ut
