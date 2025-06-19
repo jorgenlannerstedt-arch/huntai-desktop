@@ -2114,7 +2114,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const invitationData = { ...req.body, creatorId: userId };
+      const { huntDate, huntEndDate, rsvpDeadline, ...rest } = req.body;
+      
+      const invitationData = {
+        ...rest,
+        creatorId: userId,
+        huntDate: new Date(huntDate),
+        huntEndDate: huntEndDate ? new Date(huntEndDate) : null,
+        rsvpDeadline: rsvpDeadline ? new Date(rsvpDeadline) : null,
+      };
       
       const invitation = await storage.createHuntInvitation(invitationData);
       res.json(invitation);
