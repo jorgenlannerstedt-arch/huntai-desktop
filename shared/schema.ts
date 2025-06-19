@@ -704,7 +704,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   description: text("description"),
   huntHosts: jsonb("hunt_hosts"), // [{ name: string, phone?: string, email?: string, isPrimaryContact: boolean }]
   headerImageUrl: varchar("header_image_url"),
-  huntDate: timestamp("hunt_date").notNull(),
+  huntDate: timestamp("hunt_date"),
   huntEndDate: timestamp("hunt_end_date"),
   huntTime: varchar("hunt_time"),
   endTime: varchar("end_time"),
