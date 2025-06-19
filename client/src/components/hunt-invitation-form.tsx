@@ -26,7 +26,7 @@ const huntInvitationSchema = z.object({
     isPrimaryContact: z.boolean().default(false),
   })).optional(),
   propertyId: z.number().optional(),
-  huntDate: z.string().min(1, "Jaktdatum krävs"),
+  huntDate: z.string().optional(),
   huntEndDate: z.string().optional(),
   huntTime: z.string().optional(),
   endTime: z.string().optional(),
