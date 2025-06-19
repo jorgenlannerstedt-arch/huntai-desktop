@@ -510,19 +510,30 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const convertFormDataForServer = (data: any) => {
-    console.log("convertFormDataForServer - raw data:", data);
+    console.log("=== convertFormDataForServer DEBUG ===");
+    console.log("Raw data.huntDate:", data.huntDate, "type:", typeof data.huntDate);
+    console.log("Raw data.rsvpDeadline:", data.rsvpDeadline, "type:", typeof data.rsvpDeadline);
+    console.log("Raw data.huntEndDate:", data.huntEndDate, "type:", typeof data.huntEndDate);
+    
+    const huntDateConverted = data.huntDate && typeof data.huntDate === 'string' && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null;
+    const rsvpDeadlineConverted = data.rsvpDeadline && typeof data.rsvpDeadline === 'string' && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null;
+    const huntEndDateConverted = data.huntEndDate && typeof data.huntEndDate === 'string' && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null;
+    
+    console.log("Converted huntDate:", huntDateConverted);
+    console.log("Converted rsvpDeadline:", rsvpDeadlineConverted);
+    console.log("Converted huntEndDate:", huntEndDateConverted);
     
     const converted = {
       ...data,
-      huntDate: data.huntDate && typeof data.huntDate === 'string' && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null,
-      huntEndDate: data.huntEndDate && typeof data.huntEndDate === 'string' && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null,
-      rsvpDeadline: data.rsvpDeadline && typeof data.rsvpDeadline === 'string' && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null,
+      huntDate: huntDateConverted,
+      huntEndDate: huntEndDateConverted,
+      rsvpDeadline: rsvpDeadlineConverted,
       animalQuotas,
       huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
-    console.log("convertFormDataForServer - converted data:", converted);
+    
     return converted;
   };
 
