@@ -555,6 +555,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
+    // Debug alert to see state values
+    alert(`huntDateState: "${huntDateState}", rsvpDeadlineState: "${rsvpDeadlineState}"`);
+    
     // Simple direct approach - just send the data to mutation
     const data = form.getValues();
     const formData = {
