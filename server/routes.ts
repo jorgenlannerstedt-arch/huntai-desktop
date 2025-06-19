@@ -2119,9 +2119,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const invitationData = {
         ...rest,
         creatorId: userId,
-        huntDate: new Date(huntDate),
-        huntEndDate: huntEndDate ? new Date(huntEndDate) : null,
-        rsvpDeadline: rsvpDeadline ? new Date(rsvpDeadline) : null,
+        huntDate: huntDate && huntDate.trim() !== '' ? new Date(huntDate) : new Date(),
+        huntEndDate: huntEndDate && huntEndDate.trim() !== '' ? new Date(huntEndDate) : null,
+        rsvpDeadline: rsvpDeadline && rsvpDeadline.trim() !== '' ? new Date(rsvpDeadline) : null,
       };
       
       const invitation = await storage.createHuntInvitation(invitationData);
@@ -2181,16 +2181,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Access denied" });
       }
       
-      // Convert date strings to Date objects
+      // Convert date strings to Date objects, handle empty strings
       const updateData = { ...req.body };
-      if (updateData.huntDate && typeof updateData.huntDate === 'string') {
+      if (updateData.huntDate && typeof updateData.huntDate === 'string' && updateData.huntDate.trim() !== '') {
         updateData.huntDate = new Date(updateData.huntDate);
+      } else if (updateData.huntDate === '') {
+        updateData.huntDate = null;
       }
-      if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string') {
+      if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string' && updateData.huntEndDate.trim() !== '') {
         updateData.huntEndDate = new Date(updateData.huntEndDate);
+      } else if (updateData.huntEndDate === '') {
+        updateData.huntEndDate = null;
       }
-      if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string') {
+      if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string' && updateData.rsvpDeadline.trim() !== '') {
         updateData.rsvpDeadline = new Date(updateData.rsvpDeadline);
+      } else if (updateData.rsvpDeadline === '') {
+        updateData.rsvpDeadline = null;
       }
       
       const updated = await storage.updateHuntInvitation(invitationId, updateData);

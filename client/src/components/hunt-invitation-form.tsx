@@ -481,7 +481,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     createInvitationMutation.mutate(formData as any);
   }
 
-  const handleSaveDraft = () => {
+  const handleSaveDraft = async () => {
+    // Trigger form validation but don't stop on errors for draft
     const data = form.getValues();
     const formData = {
       ...data,
@@ -489,15 +490,27 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
+      status: "utkast"
     };
     saveDraftMutation.mutate(formData as any);
   };
 
-  const handleSendNow = () => {
+  const handleSendNow = async () => {
     if (recipients.length === 0) {
       toast({
         title: "Inga mottagare",
         description: "Du måste lägga till minst en mottagare för att skicka inbjudan.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Validate form before sending
+    const isValid = await form.trigger();
+    if (!isValid) {
+      toast({
+        title: "Formulärfel",
+        description: "Vänligen korrigera felen i formuläret innan du skickar.",
         variant: "destructive",
       });
       return;
