@@ -519,20 +519,26 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const rsvpDeadlineConverted = data.rsvpDeadline && typeof data.rsvpDeadline === 'string' && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null;
     const huntEndDateConverted = data.huntEndDate && typeof data.huntEndDate === 'string' && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null;
     
+    // Force conversion regardless of validation - for debugging
+    const forcedHuntDate = data.huntDate ? new Date(data.huntDate).toISOString() : null;
+    const forcedRsvpDeadline = data.rsvpDeadline ? new Date(data.rsvpDeadline).toISOString() : null;
+    
     console.log("Converted huntDate:", huntDateConverted);
     console.log("Converted rsvpDeadline:", rsvpDeadlineConverted);
     console.log("Converted huntEndDate:", huntEndDateConverted);
     
     const converted = {
       ...data,
-      huntDate: huntDateConverted,
+      huntDate: forcedHuntDate, // Use forced conversion for debugging
       huntEndDate: huntEndDateConverted,
-      rsvpDeadline: rsvpDeadlineConverted,
+      rsvpDeadline: forcedRsvpDeadline, // Use forced conversion for debugging
       animalQuotas,
       huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
+    
+    console.log("Final converted object:", converted);
     
     return converted;
   };
