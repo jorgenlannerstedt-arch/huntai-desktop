@@ -549,27 +549,34 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
+    alert("handleSaveDraft called!");
+    
     // Get all date inputs by type
-    const huntDateInput = document.querySelector('input[type="date"]') as HTMLInputElement;
     const allDateInputs = document.querySelectorAll('input[type="date"]') as NodeListOf<HTMLInputElement>;
+    
+    console.log("=== SAVE DRAFT DEBUG ===");
+    console.log("Total date inputs found:", allDateInputs.length);
     
     let huntDateValue = "";
     let rsvpDeadlineValue = "";
     
-    // Find the correct inputs by their position or ref
-    if (allDateInputs.length >= 1) {
-      huntDateValue = allDateInputs[0]?.value || ""; // First date input is huntDate
-    }
-    if (allDateInputs.length >= 2) {
-      rsvpDeadlineValue = allDateInputs[1]?.value || ""; // Second date input is rsvpDeadline  
-    }
+    // Log all date inputs and their values
+    allDateInputs.forEach((input, index) => {
+      console.log(`Date input ${index}:`, input.value);
+      if (index === 0) huntDateValue = input.value || "";
+      if (index === 1) rsvpDeadlineValue = input.value || "";
+    });
     
-    console.log("handleSaveDraft - All date inputs found:", allDateInputs.length);
-    console.log("huntDate from DOM:", huntDateValue);
-    console.log("rsvpDeadline from DOM:", rsvpDeadlineValue);
+    console.log("Final huntDate:", huntDateValue);
+    console.log("Final rsvpDeadline:", rsvpDeadlineValue);
+    
+    // Also try refs
+    console.log("huntDateRef current:", huntDateRef.current?.value);
+    console.log("rsvpDeadlineRef current:", rsvpDeadlineRef.current?.value);
     
     // Trigger form validation but don't stop on errors for draft
     const data = form.getValues();
+    console.log("Form data:", data);
     
     // Merge DOM values with form data
     const dataWithDates = {
@@ -578,10 +585,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       rsvpDeadline: rsvpDeadlineValue,
     };
     
+    console.log("Data with dates:", dataWithDates);
+    
     const formData = {
       ...convertFormDataForServer(dataWithDates),
       status: "utkast"
     };
+    
+    console.log("Final form data to save:", formData);
     saveDraftMutation.mutate(formData as any);
   };
 
