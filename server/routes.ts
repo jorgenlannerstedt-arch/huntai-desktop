@@ -2225,32 +2225,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.log("Final updateData being sent to storage:", JSON.stringify(updateData, null, 2));
       
       // Use raw SQL to bypass any Drizzle date conversion issues
-      if (updateData.huntDate || updateData.rsvpDeadline) {
+      if (updateData.huntDate !== undefined || updateData.rsvpDeadline !== undefined) {
         const { sql } = await import('drizzle-orm');
         const { db } = await import('./db');
         
-        const sqlParts = [];
-        const params = [];
+        console.error("Using raw SQL approach for date fields");
+        
+        let query = 'UPDATE hunt_invitations SET ';
+        const setParts = [];
         
         if (updateData.huntDate !== undefined) {
-          sqlParts.push('hunt_date = ' + (updateData.huntDate ? '$' + (params.length + 1) + '::timestamp' : 'NULL'));
-          if (updateData.huntDate) params.push(updateData.huntDate.toISOString());
+          if (updateData.huntDate === null) {
+            setParts.push('hunt_date = NULL');
+          } else {
+            setParts.push(`hunt_date = '${updateData.huntDate.toISOString()}'::timestamp`);
+          }
         }
         
         if (updateData.rsvpDeadline !== undefined) {
-          sqlParts.push('rsvp_deadline = ' + (updateData.rsvpDeadline ? '$' + (params.length + 1) + '::timestamp' : 'NULL'));
-          if (updateData.rsvpDeadline) params.push(updateData.rsvpDeadline.toISOString());
+          if (updateData.rsvpDeadline === null) {
+            setParts.push('rsvp_deadline = NULL');
+          } else {
+            setParts.push(`rsvp_deadline = '${updateData.rsvpDeadline.toISOString()}'::timestamp`);
+          }
         }
         
-        sqlParts.push('updated_at = NOW()');
+        setParts.push('updated_at = NOW()');
+        query += setParts.join(', ');
+        query += ` WHERE id = ${invitationId} RETURNING *`;
         
-        const query = `UPDATE hunt_invitations SET ${sqlParts.join(', ')} WHERE id = $${params.length + 1} RETURNING *`;
-        params.push(invitationId);
+        console.error("Executing query:", query);
         
-        console.error("Executing raw SQL:", query);
-        console.error("With params:", params);
-        
-        const result = await db.execute(sql.raw(query, params));
+        const result = await db.execute(sql`${sql.raw(query)}`);
         const updated = result.rows[0];
         console.error("Raw SQL result:", updated);
         res.json(updated);
