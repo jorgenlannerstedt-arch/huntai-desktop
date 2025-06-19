@@ -69,13 +69,18 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
-  const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string }>>({});
+  const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string }>>(() => {
+    return initialData?.animalQuotas || {};
+  });
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
   const [locationInput, setLocationInput] = useState("");
   const [mapsUrl, setMapsUrl] = useState("");
-  const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>([
-    { name: "", phone: "", email: "", isPrimaryContact: true }
-  ]);
+  const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
+    if (initialData?.huntHosts && Array.isArray(initialData.huntHosts) && initialData.huntHosts.length > 0) {
+      return initialData.huntHosts;
+    }
+    return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
+  });
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
@@ -122,17 +127,21 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const createInvitationMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
-      return await apiRequest("/api/hunt-invitations", "POST", data);
+      if (initialData?.id) {
+        return await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", data);
+      } else {
+        return await apiRequest("/api/hunt-invitations", "POST", data);
+      }
     },
     onSuccess: async (invitation: any) => {
-      // Add recipients if any
-      if (recipients.length > 0) {
+      // Add recipients if any (only for new invitations)
+      if (!initialData?.id && recipients.length > 0) {
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       
       toast({
-        title: "Jaktinbjudan skapad",
-        description: "Din jaktinbjudan har skapats framgångsrikt!",
+        title: initialData?.id ? "Jaktinbjudan uppdaterad" : "Jaktinbjudan skapad",
+        description: initialData?.id ? "Din jaktinbjudan har uppdaterats framgångsrikt!" : "Din jaktinbjudan har skapats framgångsrikt!",
       });
       
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
@@ -141,7 +150,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     onError: (error) => {
       toast({
         title: "Fel",
-        description: "Kunde inte skapa jaktinbjudan. Försök igen.",
+        description: initialData?.id ? "Kunde inte uppdatera jaktinbjudan. Försök igen." : "Kunde inte skapa jaktinbjudan. Försök igen.",
         variant: "destructive",
       });
     },
