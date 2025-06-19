@@ -524,22 +524,31 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
-    // Get form values - dates should now work correctly with React Hook Form
+    // Get values directly from DOM as fallback
+    const huntDateInput = document.querySelector('input[placeholder="YYYY-MM-DD"]') as HTMLInputElement;
+    const rsvpDeadlineInputs = document.querySelectorAll('input[placeholder="YYYY-MM-DD"]') as NodeListOf<HTMLInputElement>;
+    const rsvpDeadlineInput = rsvpDeadlineInputs[1]; // Second one is rsvpDeadline
+    
+    const huntDateValue = huntDateInput?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
+    
+    alert(`Found huntDate: ${huntDateValue}, rsvpDeadline: ${rsvpDeadlineValue}`);
+    
+    // Get form values
     const data = form.getValues();
     
-    console.log("=== DEBUG handleSaveDraft ===");
-    console.log("Raw form data:", data);
-    console.log("huntDate value:", data.huntDate);
-    console.log("rsvpDeadline value:", data.rsvpDeadline);
-    console.log("Type of huntDate:", typeof data.huntDate);
-    console.log("Type of rsvpDeadline:", typeof data.rsvpDeadline);
+    // Override date values with DOM values
+    const dataWithCorrectDates = {
+      ...data,
+      huntDate: huntDateValue,
+      rsvpDeadline: rsvpDeadlineValue,
+    };
     
     const formData = {
-      ...convertFormDataForServer(data),
+      ...convertFormDataForServer(dataWithCorrectDates),
       status: "utkast"
     };
     
-    console.log("Final formData before mutation:", formData);
     saveDraftMutation.mutate(formData as any);
   };
 
