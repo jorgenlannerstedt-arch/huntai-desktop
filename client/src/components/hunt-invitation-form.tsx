@@ -69,6 +69,12 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
     retry: false,
   });
 
+  // Fetch security template and species quotas
+  const { data: securityData } = useQuery({
+    queryKey: ["/api/security-template"],
+    retry: false,
+  });
+
   const form = useForm<FormData>({
     resolver: zodResolver(huntInvitationSchema),
     defaultValues: {
@@ -80,7 +86,11 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
       meetingPoint: "",
       radioFrequency: "",
       allowedAnimals: [],
+      animalQuotas: {},
       securityDetails: "",
+      securityTemplate: "",
+      wehuntCode: "",
+      autoConnectAcceptedUsers: false,
       huntLeaderName: "",
       huntLeaderPhone: "",
       huntLeaderEmail: "",
@@ -221,9 +231,49 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
     window.URL.revokeObjectURL(url);
   };
 
+  const addAnimalQuota = (species: string) => {
+    if (!animalQuotas[species]) {
+      setAnimalQuotas(prev => ({
+        ...prev,
+        [species]: { count: 1, details: "" }
+      }));
+    }
+  };
+
+  const updateAnimalQuota = (species: string, field: 'count' | 'details', value: number | string) => {
+    setAnimalQuotas(prev => ({
+      ...prev,
+      [species]: {
+        ...prev[species],
+        [field]: value
+      }
+    }));
+  };
+
+  const removeAnimalQuota = (species: string) => {
+    setAnimalQuotas(prev => {
+      const updated = { ...prev };
+      delete updated[species];
+      return updated;
+    });
+  };
+
+  const loadSecurityTemplate = () => {
+    if (securityData?.template) {
+      const template = securityData.template
+        .replace("[RADIOFREKVENS]", form.getValues("radioFrequency") || "")
+        .replace("[JAKTLEDARE]", form.getValues("huntLeaderName") || "")
+        .replace("[TELEFON]", form.getValues("huntLeaderPhone") || "");
+      
+      form.setValue("securityDetails", template);
+      setUseSecurityTemplate(true);
+    }
+  };
+
   const onSubmit = (data: FormData) => {
     const formData = {
       ...data,
+      animalQuotas,
       ...(headerImage && { headerImageUrl: headerImage }),
     };
     createInvitationMutation.mutate(formData);
@@ -500,8 +550,10 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                             onCheckedChange={(checked) => {
                               if (checked) {
                                 field.onChange([...(field.value || []), species]);
+                                addAnimalQuota(species);
                               } else {
                                 field.onChange(field.value?.filter(s => s !== species) || []);
+                                removeAnimalQuota(species);
                               }
                             }}
                           />
@@ -516,19 +568,118 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                 )}
               />
 
+              {/* Animal Quotas */}
+              {Object.keys(animalQuotas).length > 0 && (
+                <div className="space-y-4">
+                  <h4 className="text-sm font-medium">Antal och krav per djurart</h4>
+                  {Object.entries(animalQuotas).map(([species, quota]) => (
+                    <div key={species} className="border rounded-lg p-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h5 className="font-medium capitalize">{species}</h5>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => removeAnimalQuota(species)}
+                          className="text-red-600"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium">Antal</label>
+                          <Input
+                            type="number"
+                            min="0"
+                            value={quota.count}
+                            onChange={(e) => updateAnimalQuota(species, 'count', parseInt(e.target.value) || 0)}
+                            placeholder="Antal tillåtna"
+                          />
+                        </div>
+                        
+                        <div>
+                          <label className="text-sm font-medium">Specifika krav</label>
+                          <Input
+                            value={quota.details}
+                            onChange={(e) => updateAnimalQuota(species, 'details', e.target.value)}
+                            placeholder={
+                              securityData?.speciesQuotas?.[species]?.defaultDetails || 
+                              "T.ex. minst 4 horn, tjur över 3 år"
+                            }
+                          />
+                        </div>
+                      </div>
+                      
+                      {securityData?.speciesQuotas?.[species]?.suggestions && (
+                        <div className="flex flex-wrap gap-1">
+                          {securityData.speciesQuotas[species].suggestions.map((suggestion: string) => (
+                            <Badge
+                              key={suggestion}
+                              variant="outline"
+                              className="cursor-pointer hover:bg-gray-100"
+                              onClick={() => updateAnimalQuota(species, 'details', suggestion)}
+                            >
+                              {suggestion}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <FormField
                 control={form.control}
                 name="securityDetails"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Säkerhetsdetaljer</FormLabel>
+                    <div className="flex items-center justify-between">
+                      <FormLabel>Säkerhetsdetaljer</FormLabel>
+                      {securityData?.template && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={loadSecurityTemplate}
+                        >
+                          <Shield className="h-4 w-4 mr-1" />
+                          Använd säkerhetsmall
+                        </Button>
+                      )}
+                    </div>
                     <FormControl>
                       <Textarea 
                         placeholder="Viktiga säkerhetsregler, skjutsektorer, varningar..."
-                        className="min-h-[100px]"
+                        className="min-h-[150px]"
                         {...field} 
                       />
                     </FormControl>
+                    <FormDescription>
+                      Ange viktiga säkerhetsregler för jakten. Klicka på "Använd säkerhetsmall" för en förifylld mall som du kan anpassa.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="wehuntCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>WeHunt kod</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="T.ex. WH2024-ABC123"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Ange WeHunt kod för att integrera med WeHunt appen för spårning och kommunikation.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -672,6 +823,27 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                         <FormLabel>Offentlig inbjudan</FormLabel>
                         <FormDescription>
                           Synlig för alla användare
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="autoConnectAcceptedUsers"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Anslut jägare automatiskt</FormLabel>
+                        <FormDescription>
+                          Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbook
                         </FormDescription>
                       </div>
                     </FormItem>
