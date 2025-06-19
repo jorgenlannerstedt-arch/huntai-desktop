@@ -1359,25 +1359,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateHuntInvitation(id: number, updates: Partial<HuntInvitation>): Promise<HuntInvitation> {
-    console.log("=== STORAGE updateHuntInvitation DEBUG ===");
-    console.log("ID:", id);
-    console.log("Updates object:", JSON.stringify(updates, null, 2));
-    console.log("huntDate in updates:", updates.huntDate, "type:", typeof updates.huntDate);
-    console.log("rsvpDeadline in updates:", updates.rsvpDeadline, "type:", typeof updates.rsvpDeadline);
-    console.log("huntEndDate in updates:", updates.huntEndDate, "type:", typeof updates.huntEndDate);
-    
     const [updated] = await db
       .update(huntInvitations)
       .set({ ...updates, updatedAt: new Date() })
       .where(eq(huntInvitations.id, id))
       .returning();
-      
-    console.log("=== STORAGE RESULT ===");
-    console.log("Updated result:", JSON.stringify(updated, null, 2));
-    console.log("huntDate in result:", updated.huntDate, "type:", typeof updated.huntDate);
-    console.log("rsvpDeadline in result:", updated.rsvpDeadline, "type:", typeof updated.rsvpDeadline);
-    console.log("huntEndDate in result:", updated.huntEndDate, "type:", typeof updated.huntEndDate);
-    
     return updated;
   }
 

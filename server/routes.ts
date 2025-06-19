@@ -2174,7 +2174,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
     try {
-      console.error("=== PUT HUNT INVITATION ROUTE HIT ===");
       const invitationId = parseInt(req.params.id);
       const userId = req.user.claims.sub;
       
@@ -2186,50 +2185,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
       const updateData = { ...req.body };
-      console.error("=== HUNT INVITATION UPDATE DEBUG ===");
-      console.error("Raw huntDate:", req.body.huntDate, "type:", typeof req.body.huntDate);
-      console.error("Raw rsvpDeadline:", req.body.rsvpDeadline, "type:", typeof req.body.rsvpDeadline);
-      console.error("Raw huntEndDate:", req.body.huntEndDate, "type:", typeof req.body.huntEndDate);
       
-      // Convert ISO strings to Date objects for Drizzle, set to null if empty
-      console.log("DEBUG: Before huntDate conversion:", updateData.huntDate, "type:", typeof updateData.huntDate);
+      // Convert ISO strings to Date objects for date fields
       if (updateData.huntDate === '' || updateData.huntDate === null || updateData.huntDate === undefined) {
-        console.log("DEBUG: Setting huntDate to null");
         updateData.huntDate = null;
       } else if (updateData.huntDate && typeof updateData.huntDate === 'string') {
-        console.log("DEBUG: Converting huntDate string to Date:", updateData.huntDate);
         updateData.huntDate = new Date(updateData.huntDate);
-        console.log("DEBUG: Converted huntDate:", updateData.huntDate);
       }
       
-      console.log("DEBUG: Before huntEndDate conversion:", updateData.huntEndDate, "type:", typeof updateData.huntEndDate);
       if (updateData.huntEndDate === '' || updateData.huntEndDate === null || updateData.huntEndDate === undefined) {
-        console.log("DEBUG: Setting huntEndDate to null");
         updateData.huntEndDate = null;
       } else if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string') {
-        console.log("DEBUG: Converting huntEndDate string to Date:", updateData.huntEndDate);
         updateData.huntEndDate = new Date(updateData.huntEndDate);
-        console.log("DEBUG: Converted huntEndDate:", updateData.huntEndDate);
       }
       
-      console.log("DEBUG: Before rsvpDeadline conversion:", updateData.rsvpDeadline, "type:", typeof updateData.rsvpDeadline);  
       if (updateData.rsvpDeadline === '' || updateData.rsvpDeadline === null || updateData.rsvpDeadline === undefined) {
-        console.log("DEBUG: Setting rsvpDeadline to null");
         updateData.rsvpDeadline = null;
       } else if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string') {
-        console.log("DEBUG: Converting rsvpDeadline string to Date:", updateData.rsvpDeadline);
         updateData.rsvpDeadline = new Date(updateData.rsvpDeadline);
-        console.log("DEBUG: Converted rsvpDeadline:", updateData.rsvpDeadline);
       }
-      
-      console.log("Final updateData being sent to storage:", JSON.stringify(updateData, null, 2));
       
       // Use raw SQL to bypass any Drizzle date conversion issues
       if (updateData.huntDate !== undefined || updateData.rsvpDeadline !== undefined) {
         const { sql } = await import('drizzle-orm');
         const { db } = await import('./db');
-        
-        console.error("Using raw SQL approach for date fields");
         
         let query = 'UPDATE hunt_invitations SET ';
         const setParts = [];
@@ -2254,11 +2233,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         query += setParts.join(', ');
         query += ` WHERE id = ${invitationId} RETURNING *`;
         
-        console.error("Executing query:", query);
-        
         const result = await db.execute(sql`${sql.raw(query)}`);
         const updated = result.rows[0];
-        console.error("Raw SQL result:", updated);
         res.json(updated);
       } else {
         const updated = await storage.updateHuntInvitation(invitationId, updateData);

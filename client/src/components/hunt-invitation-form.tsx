@@ -147,9 +147,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   // Debug form values
   useEffect(() => {
     const subscription = form.watch((values) => {
-      console.log("Form values changed:", values);
-      console.log("huntDate:", values.huntDate);
-      console.log("rsvpDeadline:", values.rsvpDeadline);
+
     });
     return () => subscription.unsubscribe();
   }, [form]);
@@ -510,10 +508,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const convertFormDataForServer = (data: any) => {
-    console.log("=== convertFormDataForServer DEBUG ===");
-    console.log("Raw data.huntDate:", data.huntDate, "type:", typeof data.huntDate);
-    console.log("Raw data.rsvpDeadline:", data.rsvpDeadline, "type:", typeof data.rsvpDeadline);
-    console.log("Raw data.huntEndDate:", data.huntEndDate, "type:", typeof data.huntEndDate);
+
     
     const huntDateConverted = data.huntDate && typeof data.huntDate === 'string' && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null;
     const rsvpDeadlineConverted = data.rsvpDeadline && typeof data.rsvpDeadline === 'string' && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null;
@@ -523,9 +518,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const forcedHuntDate = data.huntDate ? new Date(data.huntDate).toISOString() : null;
     const forcedRsvpDeadline = data.rsvpDeadline ? new Date(data.rsvpDeadline).toISOString() : null;
     
-    console.log("Converted huntDate:", huntDateConverted);
-    console.log("Converted rsvpDeadline:", rsvpDeadlineConverted);
-    console.log("Converted huntEndDate:", huntEndDateConverted);
+
     
     const converted = {
       ...data,
@@ -545,11 +538,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const handleSaveDraft = async () => {
     const data = form.getValues();
-    console.log("=== DIRECT FORM DATA BEFORE CONVERSION ===");
-    console.log("Direct form.getValues():", data);
-    console.log("huntDate from form:", data.huntDate);
-    console.log("rsvpDeadline from form:", data.rsvpDeadline);
-    console.log("huntEndDate from form:", data.huntEndDate);
+
     
     const formData = {
       ...convertFormDataForServer(data),
