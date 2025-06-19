@@ -2165,6 +2165,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
       
+      console.error("GET invitation response:", {
+        id: invitation.id,
+        huntDate: invitation.huntDate,
+        rsvpDeadline: invitation.rsvpDeadline,
+        huntEndDate: invitation.huntEndDate
+      });
+      
       res.json(invitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);
