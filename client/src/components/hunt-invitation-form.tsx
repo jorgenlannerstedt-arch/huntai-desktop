@@ -518,9 +518,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const convertFormDataForServer = (data: any) => {
     console.log("convertFormDataForServer - raw data:", data);
+    console.log("convertFormDataForServer - huntDate from data:", data.huntDate);
+    console.log("convertFormDataForServer - rsvpDeadline from data:", data.rsvpDeadline);
+    
     const converted = {
       ...data,
-      huntDate: data.huntDate && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : (initialData?.id ? null : new Date().toISOString()),
+      huntDate: data.huntDate && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : new Date().toISOString(),
       huntEndDate: data.huntEndDate && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null,
       rsvpDeadline: data.rsvpDeadline && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null,
       animalQuotas,
