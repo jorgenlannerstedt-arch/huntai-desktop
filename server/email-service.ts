@@ -125,6 +125,12 @@ export async function sendGuestInvitationEmail(
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
+    console.log(`Attempting email send:
+      Provider: ${emailProvider.name}
+      To: ${params.to}
+      From: ${params.from}
+      Subject: ${params.subject}`);
+      
     const success = await emailProvider.send({
       to: params.to,
       from: params.from,
@@ -134,9 +140,9 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
     });
     
     if (success) {
-      console.log(`Email sent successfully to ${params.to} via ${emailProvider.name}`);
+      console.log(`✅ Email sent successfully to ${params.to} via ${emailProvider.name}`);
     } else {
-      console.log(`Failed to send email to ${params.to} via ${emailProvider.name}`);
+      console.log(`❌ Failed to send email to ${params.to} via ${emailProvider.name}`);
     }
     
     return success;

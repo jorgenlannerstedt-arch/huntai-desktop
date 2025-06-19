@@ -2140,11 +2140,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Serialize dates properly for JSON response
       const serializedInvitations = invitations.map(invitation => ({
         ...invitation,
-        huntDate: invitation.huntDate?.toISOString() || null,
-        huntEndDate: invitation.huntEndDate?.toISOString() || null,
-        rsvpDeadline: invitation.rsvpDeadline?.toISOString() || null,
-        createdAt: invitation.createdAt?.toISOString() || null,
-        updatedAt: invitation.updatedAt?.toISOString() || null,
+        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : null,
+        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : null,
+        rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
+        createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
+        updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
       }));
       
       res.json(serializedInvitations);
@@ -2306,6 +2306,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             </html>
           `;
           
+          console.log(`Attempting to send email to: ${recipient.recipientEmail}`);
           const emailSent = await sendEmail({
             to: recipient.recipientEmail,
             from: "onboarding@resend.dev",
@@ -2313,6 +2314,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
             html: emailContent,
             text: `Jaktinbjudan: ${invitation.title}`
           });
+          
+          console.log(`Email send result for ${recipient.recipientEmail}: ${emailSent}`);
           
           if (emailSent) {
             emailsSent++;
