@@ -129,18 +129,23 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const saveDraftMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       const draftData = { ...data, status: "utkast" };
+      let invitation: any;
       if (initialData?.id) {
-        return await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
+        invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
       } else {
-        return await apiRequest("/api/hunt-invitations", "POST", draftData);
+        invitation = await apiRequest("/api/hunt-invitations", "POST", draftData);
       }
-    },
-    onSuccess: async (invitation: any) => {
+      
+      console.log("Saved draft invitation:", invitation);
+      
       // Add recipients if any (only for new invitations)
-      if (!initialData?.id && recipients.length > 0) {
+      if (!initialData?.id && recipients.length > 0 && invitation?.id) {
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       
+      return invitation;
+    },
+    onSuccess: async (invitation: any) => {
       toast({
         title: "Utkast sparat",
         description: "Din jaktinbjudan har sparats som utkast. Du kan skicka den senare.",
@@ -161,20 +166,26 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const sendInvitationMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       // First create/update the invitation
-      let invitation;
+      let invitation: any;
       if (initialData?.id) {
         invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", data);
       } else {
         invitation = await apiRequest("/api/hunt-invitations", "POST", data);
       }
       
+      console.log("Created invitation:", invitation);
+      
       // Add recipients if any (only for new invitations)
-      if (!initialData?.id && recipients.length > 0) {
+      if (!initialData?.id && recipients.length > 0 && invitation?.id) {
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       
       // Send the invitation immediately
-      return await apiRequest(`/api/hunt-invitations/${invitation.id}/send`, "POST", {});
+      if (invitation?.id) {
+        return await apiRequest(`/api/hunt-invitations/${invitation.id}/send`, "POST", {});
+      } else {
+        throw new Error("Could not get invitation ID");
+      }
     },
     onSuccess: (result: any) => {
       toast({
