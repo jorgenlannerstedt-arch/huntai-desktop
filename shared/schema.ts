@@ -709,7 +709,11 @@ export const huntInvitations = pgTable("hunt_invitations", {
   meetingPoint: varchar("meeting_point"),
   radioFrequency: varchar("radio_frequency"),
   allowedAnimals: text("allowed_animals").array(),
+  animalQuotas: jsonb("animal_quotas"), // { "älg": { count: 2, details: "Minst 4 horn" }, "vildsvin": { count: 5 } }
   securityDetails: text("security_details"),
+  securityTemplate: text("security_template"), // Predefined safety template
+  wehuntCode: varchar("wehunt_code"),
+  autoConnectAcceptedUsers: boolean("auto_connect_accepted_users").default(false),
   huntLeaderName: varchar("hunt_leader_name"),
   huntLeaderPhone: varchar("hunt_leader_phone"),
   huntLeaderEmail: varchar("hunt_leader_email"),

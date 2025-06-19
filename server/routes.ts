@@ -2096,6 +2096,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
+  // Security template endpoint
+  app.get("/api/security-template", isAuthenticated, async (req, res) => {
+    try {
+      const { DEFAULT_SECURITY_TEMPLATE, SPECIES_SPECIFIC_QUOTAS } = await import("./security-templates");
+      res.json({ 
+        template: DEFAULT_SECURITY_TEMPLATE,
+        speciesQuotas: SPECIES_SPECIFIC_QUOTAS 
+      });
+    } catch (error) {
+      console.error("Error fetching security template:", error);
+      res.status(500).json({ message: "Failed to fetch security template" });
+    }
+  });
+
   // Hunt Invitation Routes
   app.post("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
     try {

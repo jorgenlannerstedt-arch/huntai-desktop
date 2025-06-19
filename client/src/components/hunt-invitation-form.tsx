@@ -26,7 +26,14 @@ const huntInvitationSchema = z.object({
   meetingPoint: z.string().optional(),
   radioFrequency: z.string().optional(),
   allowedAnimals: z.array(z.string()).optional(),
+  animalQuotas: z.record(z.object({
+    count: z.number().min(0),
+    details: z.string().optional()
+  })).optional(),
   securityDetails: z.string().optional(),
+  securityTemplate: z.string().optional(),
+  wehuntCode: z.string().optional(),
+  autoConnectAcceptedUsers: z.boolean().default(false),
   huntLeaderName: z.string().optional(),
   huntLeaderPhone: z.string().optional(),
   huntLeaderEmail: z.string().optional(),
@@ -53,6 +60,8 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
+  const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string }>>({});
+  const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
