@@ -162,7 +162,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const saveDraftMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
-      const draftData = { ...data, status: "utkast" };
+      // Force correct dates from state before sending
+      const draftData = { 
+        ...data, 
+        status: "utkast",
+        huntDate: huntDateState && huntDateState.trim() !== '' ? new Date(huntDateState).toISOString() : null,
+        rsvpDeadline: rsvpDeadlineState && rsvpDeadlineState.trim() !== '' ? new Date(rsvpDeadlineState).toISOString() : null,
+      };
+      
+      console.log("Draft data with forced dates:", draftData);
+      
       let invitation: any;
       if (initialData?.id) {
         invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
@@ -544,17 +553,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
-    // Get form values
+    // Simple direct approach - just send the data to mutation
     const data = form.getValues();
-    
-    // Convert form data but override dates manually with state values
-    const baseFormData = convertFormDataForServer(data);
-    
-    // Use state values for dates
     const formData = {
-      ...baseFormData,
-      huntDate: huntDateState && huntDateState.trim() !== '' ? new Date(huntDateState).toISOString() : null,
-      rsvpDeadline: rsvpDeadlineState && rsvpDeadlineState.trim() !== '' ? new Date(rsvpDeadlineState).toISOString() : null,
+      ...convertFormDataForServer(data),
       status: "utkast"
     };
     
