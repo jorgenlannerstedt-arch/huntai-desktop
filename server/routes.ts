@@ -2315,7 +2315,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log(`Attempting to send email to: ${recipient.recipientEmail}`);
           const emailSent = await sendEmail({
             to: recipient.recipientEmail,
-            from: "noreply@huntbook.se",
+            from: "onboarding@resend.dev",
             subject: subject,
             html: emailContent,
             text: `Jaktinbjudan: ${invitation.title}`

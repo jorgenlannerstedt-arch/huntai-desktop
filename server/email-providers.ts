@@ -146,14 +146,14 @@ class SMTPProvider implements EmailProvider {
 // Provider factory
 export function createEmailProvider(): EmailProvider {
   // Försök providers i ordning baserat på tillgängliga API-nycklar
-  if (process.env.SENDGRID_API_KEY) {
-    console.log('Using SendGrid email provider');
-    return new SendGridProvider();
-  }
-  
   if (process.env.RESEND_API_KEY) {
     console.log('Using Resend email provider');
     return new ResendProvider();
+  }
+  
+  if (process.env.SENDGRID_API_KEY) {
+    console.log('Using SendGrid email provider');
+    return new SendGridProvider();
   }
   
   if (process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN) {
