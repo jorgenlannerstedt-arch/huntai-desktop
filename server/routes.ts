@@ -2119,9 +2119,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const invitationData = {
         ...rest,
         creatorId: userId,
-        huntDate: huntDate && huntDate.trim() !== '' ? new Date(huntDate) : new Date(),
-        huntEndDate: huntEndDate && huntEndDate.trim() !== '' ? new Date(huntEndDate) : null,
-        rsvpDeadline: rsvpDeadline && rsvpDeadline.trim() !== '' ? new Date(rsvpDeadline) : null,
+        huntDate: huntDate && huntDate.trim() !== '' ? huntDate : new Date().toISOString(),
+        huntEndDate: huntEndDate && huntEndDate.trim() !== '' ? huntEndDate : null,
+        rsvpDeadline: rsvpDeadline && rsvpDeadline.trim() !== '' ? rsvpDeadline : null,
       };
       
       const invitation = await storage.createHuntInvitation(invitationData);
@@ -2183,24 +2183,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Access denied" });
       }
       
-      // Convert date strings to Date objects, handle empty strings
+      // Handle date fields - they come as ISO strings from client, no conversion needed
       const updateData = { ...req.body };
       console.log("PUT /api/hunt-invitations/:id - Raw request body:", JSON.stringify(req.body, null, 2));
       
-      if (updateData.huntDate && typeof updateData.huntDate === 'string' && updateData.huntDate.trim() !== '') {
-        updateData.huntDate = new Date(updateData.huntDate);
-        console.log("Converted huntDate:", updateData.huntDate);
-      } else if (updateData.huntDate === '') {
+      // Only set to null if explicitly empty string, otherwise keep the ISO string
+      if (updateData.huntDate === '') {
         updateData.huntDate = null;
       }
-      if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string' && updateData.huntEndDate.trim() !== '') {
-        updateData.huntEndDate = new Date(updateData.huntEndDate);
-      } else if (updateData.huntEndDate === '') {
+      if (updateData.huntEndDate === '') {
         updateData.huntEndDate = null;
       }
-      if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string' && updateData.rsvpDeadline.trim() !== '') {
-        updateData.rsvpDeadline = new Date(updateData.rsvpDeadline);
-      } else if (updateData.rsvpDeadline === '') {
+      if (updateData.rsvpDeadline === '') {
         updateData.rsvpDeadline = null;
       }
       
