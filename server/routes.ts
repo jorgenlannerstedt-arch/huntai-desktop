@@ -2204,7 +2204,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         updateData.rsvpDeadline = null;
       }
       
+      console.log("Final updateData being sent to storage:", JSON.stringify(updateData, null, 2));
       const updated = await storage.updateHuntInvitation(invitationId, updateData);
+      console.log("Updated invitation from storage:", JSON.stringify(updated, null, 2));
       res.json(updated);
     } catch (error) {
       console.error("Error updating hunt invitation:", error);
