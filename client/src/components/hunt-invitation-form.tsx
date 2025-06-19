@@ -343,6 +343,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
     const formData = {
       ...data,
       animalQuotas,
+      huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
