@@ -112,7 +112,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
-      huntDate: initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+      huntDate: initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : "",
       huntEndDate: initialData?.huntEndDate ? new Date(initialData.huntEndDate).toISOString().split('T')[0] : "",
       huntTime: initialData?.huntTime || "",
       endTime: initialData?.endTime || "",
@@ -495,9 +495,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     console.log("convertFormDataForServer - raw data:", data);
     const converted = {
       ...data,
-      huntDate: data.huntDate ? new Date(data.huntDate).toISOString() : null,
-      huntEndDate: data.huntEndDate ? new Date(data.huntEndDate).toISOString() : null,
-      rsvpDeadline: data.rsvpDeadline ? new Date(data.rsvpDeadline).toISOString() : null,
+      huntDate: data.huntDate && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : (initialData?.id ? null : new Date().toISOString()),
+      huntEndDate: data.huntEndDate && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null,
+      rsvpDeadline: data.rsvpDeadline && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null,
       animalQuotas,
       huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
