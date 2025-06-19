@@ -511,11 +511,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const convertFormDataForServer = (data: any) => {
     console.log("convertFormDataForServer - raw data:", data);
-    console.log("convertFormDataForServer - huntDate from data:", data.huntDate);
-    console.log("convertFormDataForServer - rsvpDeadline from data:", data.rsvpDeadline);
-    
-    console.log("DEBUG: data.huntDate type:", typeof data.huntDate, "value:", data.huntDate);
-    console.log("DEBUG: data.rsvpDeadline type:", typeof data.rsvpDeadline, "value:", data.rsvpDeadline);
     
     const converted = {
       ...data,
@@ -563,17 +558,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
 
     const data = form.getValues();
-    
-    // Convert form data but override dates manually with state values
-    const baseFormData = convertFormDataForServer(data);
-    
-    // Use state values for dates
-    const formData = {
-      ...baseFormData,
-      huntDate: huntDateState && huntDateState.trim() !== '' ? new Date(huntDateState).toISOString() : null,
-      rsvpDeadline: rsvpDeadlineState && rsvpDeadlineState.trim() !== '' ? new Date(rsvpDeadlineState).toISOString() : null,
-    };
-    
+    const formData = convertFormDataForServer(data);
     sendInvitationMutation.mutate(formData as any);
   };
 
