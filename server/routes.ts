@@ -2119,9 +2119,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const invitationData = {
         ...rest,
         creatorId: userId,
-        huntDate: huntDate && huntDate.trim() !== '' ? huntDate : new Date().toISOString(),
-        huntEndDate: huntEndDate && huntEndDate.trim() !== '' ? huntEndDate : null,
-        rsvpDeadline: rsvpDeadline && rsvpDeadline.trim() !== '' ? rsvpDeadline : null,
+        huntDate: huntDate && huntDate.trim() !== '' ? new Date(huntDate) : new Date(),
+        huntEndDate: huntEndDate && huntEndDate.trim() !== '' ? new Date(huntEndDate) : null,
+        rsvpDeadline: rsvpDeadline && rsvpDeadline.trim() !== '' ? new Date(rsvpDeadline) : null,
       };
       
       const invitation = await storage.createHuntInvitation(invitationData);
@@ -2183,19 +2183,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Access denied" });
       }
       
-      // Handle date fields - they come as ISO strings from client, no conversion needed
+      // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
       const updateData = { ...req.body };
       console.log("PUT /api/hunt-invitations/:id - Raw request body:", JSON.stringify(req.body, null, 2));
       
-      // Only set to null if explicitly empty string, otherwise keep the ISO string
-      if (updateData.huntDate === '') {
+      // Convert ISO strings to Date objects for Drizzle, set to null if empty
+      if (updateData.huntDate === '' || updateData.huntDate === null) {
         updateData.huntDate = null;
+      } else if (updateData.huntDate && typeof updateData.huntDate === 'string') {
+        updateData.huntDate = new Date(updateData.huntDate);
       }
-      if (updateData.huntEndDate === '') {
+      
+      if (updateData.huntEndDate === '' || updateData.huntEndDate === null) {
         updateData.huntEndDate = null;
+      } else if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string') {
+        updateData.huntEndDate = new Date(updateData.huntEndDate);
       }
-      if (updateData.rsvpDeadline === '') {
+      
+      if (updateData.rsvpDeadline === '' || updateData.rsvpDeadline === null) {
         updateData.rsvpDeadline = null;
+      } else if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string') {
+        updateData.rsvpDeadline = new Date(updateData.rsvpDeadline);
       }
       
       console.log("Final updateData being sent to storage:", JSON.stringify(updateData, null, 2));
