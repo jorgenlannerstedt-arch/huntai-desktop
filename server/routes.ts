@@ -2137,6 +2137,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const invitations = await storage.getHuntInvitations(userId);
       
+      console.error("Raw invitations from storage:", invitations.map(inv => ({
+        id: inv.id,
+        huntDate: inv.huntDate,
+        hunt_date: inv.hunt_date,
+        rsvpDeadline: inv.rsvpDeadline,
+        rsvp_deadline: inv.rsvp_deadline,
+        huntEndDate: inv.huntEndDate,
+        hunt_end_date: inv.hunt_end_date
+      })));
+      
       // Serialize dates properly for JSON response
       const serializedInvitations = invitations.map(invitation => ({
         ...invitation,
