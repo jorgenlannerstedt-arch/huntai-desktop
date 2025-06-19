@@ -126,6 +126,74 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     },
   });
 
+  const saveDraftMutation = useMutation({
+    mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
+      const draftData = { ...data, status: "utkast" };
+      if (initialData?.id) {
+        return await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
+      } else {
+        return await apiRequest("/api/hunt-invitations", "POST", draftData);
+      }
+    },
+    onSuccess: async (invitation: any) => {
+      // Add recipients if any (only for new invitations)
+      if (!initialData?.id && recipients.length > 0) {
+        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
+      }
+      
+      toast({
+        title: "Utkast sparat",
+        description: "Din jaktinbjudan har sparats som utkast. Du kan skicka den senare.",
+      });
+      
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      onSuccess?.();
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte spara utkast. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const sendInvitationMutation = useMutation({
+    mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
+      // First create/update the invitation
+      let invitation;
+      if (initialData?.id) {
+        invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", data);
+      } else {
+        invitation = await apiRequest("/api/hunt-invitations", "POST", data);
+      }
+      
+      // Add recipients if any (only for new invitations)
+      if (!initialData?.id && recipients.length > 0) {
+        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
+      }
+      
+      // Send the invitation immediately
+      return await apiRequest(`/api/hunt-invitations/${invitation.id}/send`, "POST", {});
+    },
+    onSuccess: (result: any) => {
+      toast({
+        title: "Inbjudan skickad",
+        description: result.message || "Din jaktinbjudan har skickats framgångsrikt!",
+      });
+      
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      onSuccess?.();
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte skicka jaktinbjudan. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const createInvitationMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       if (initialData?.id) {
@@ -400,7 +468,40 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       ...(mapsUrl && { mapsUrl }),
     };
     createInvitationMutation.mutate(formData as any);
+  }
+
+  const handleSaveDraft = () => {
+    const data = form.getValues();
+    const formData = {
+      ...data,
+      animalQuotas,
+      huntHosts,
+      ...(headerImage && { headerImageUrl: headerImage }),
+      ...(mapsUrl && { mapsUrl }),
+    };
+    saveDraftMutation.mutate(formData as any);
   };
+
+  const handleSendNow = () => {
+    if (recipients.length === 0) {
+      toast({
+        title: "Inga mottagare",
+        description: "Du måste lägga till minst en mottagare för att skicka inbjudan.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const data = form.getValues();
+    const formData = {
+      ...data,
+      animalQuotas,
+      huntHosts,
+      ...(headerImage && { headerImageUrl: headerImage }),
+      ...(mapsUrl && { mapsUrl }),
+    };
+    sendInvitationMutation.mutate(formData as any);
+  };;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -1265,15 +1366,21 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           </Card>
 
           <div className="flex justify-end gap-4">
-            <Button type="button" variant="outline">
-              Spara utkast
+            <Button 
+              type="button" 
+              variant="outline"
+              onClick={handleSaveDraft}
+              disabled={saveDraftMutation.isPending}
+            >
+              {saveDraftMutation.isPending ? "Sparar..." : "Spara utkast"}
             </Button>
             <Button 
-              type="submit" 
-              disabled={createInvitationMutation.isPending}
+              type="button" 
+              onClick={handleSendNow}
+              disabled={sendInvitationMutation.isPending}
               className="bg-orange-500 hover:bg-orange-600"
             >
-              {createInvitationMutation.isPending ? "Skapar..." : "Skapa inbjudan"}
+              {sendInvitationMutation.isPending ? "Skickar..." : "Skicka nu"}
             </Button>
           </div>
         </form>
