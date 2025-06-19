@@ -500,7 +500,21 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const onSubmit = (data: FormData) => {
-    const formData = convertFormDataForServer(data);
+    // Get values directly from DOM using IDs
+    const huntDateInput = document.getElementById('huntDate') as HTMLInputElement;
+    const rsvpDeadlineInput = document.getElementById('rsvpDeadline') as HTMLInputElement;
+    
+    const huntDateValue = huntDateInput?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
+    
+    // Override date values with DOM values
+    const dataWithCorrectDates = {
+      ...data,
+      huntDate: huntDateValue,
+      rsvpDeadline: rsvpDeadlineValue,
+    };
+    
+    const formData = convertFormDataForServer(dataWithCorrectDates);
     createInvitationMutation.mutate(formData as any);
   };
 
@@ -524,15 +538,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
-    // Get values directly from DOM as fallback
-    const huntDateInput = document.querySelector('input[placeholder="YYYY-MM-DD"]') as HTMLInputElement;
-    const rsvpDeadlineInputs = document.querySelectorAll('input[placeholder="YYYY-MM-DD"]') as NodeListOf<HTMLInputElement>;
-    const rsvpDeadlineInput = rsvpDeadlineInputs[1]; // Second one is rsvpDeadline
+    // Get values directly from DOM using IDs
+    const huntDateInput = document.getElementById('huntDate') as HTMLInputElement;
+    const rsvpDeadlineInput = document.getElementById('rsvpDeadline') as HTMLInputElement;
     
     const huntDateValue = huntDateInput?.value || "";
     const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
-    
-    alert(`Found huntDate: ${huntDateValue}, rsvpDeadline: ${rsvpDeadlineValue}`);
     
     // Get form values
     const data = form.getValues();
@@ -573,8 +584,23 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       return;
     }
 
+    // Get values directly from DOM using IDs
+    const huntDateInput = document.getElementById('huntDate') as HTMLInputElement;
+    const rsvpDeadlineInput = document.getElementById('rsvpDeadline') as HTMLInputElement;
+    
+    const huntDateValue = huntDateInput?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
+    
     const data = form.getValues();
-    const formData = convertFormDataForServer(data);
+    
+    // Override date values with DOM values
+    const dataWithCorrectDates = {
+      ...data,
+      huntDate: huntDateValue,
+      rsvpDeadline: rsvpDeadlineValue,
+    };
+    
+    const formData = convertFormDataForServer(dataWithCorrectDates);
     sendInvitationMutation.mutate(formData as any);
   };
 
@@ -815,16 +841,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   name="huntDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Startdatum * (Debug)</FormLabel>
+                      <FormLabel>Startdatum *</FormLabel>
                       <FormControl>
                         <Input 
-                          type="text"
-                          placeholder="YYYY-MM-DD"
+                          type="date"
+                          id="huntDate"
                           {...field}
-                          onChange={(e) => {
-                            console.log("huntDate input changed:", e.target.value);
-                            field.onChange(e);
-                          }}
                         />
                       </FormControl>
                       <FormMessage />
@@ -885,16 +907,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 name="rsvpDeadline"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Sista svarsdatum (Debug)</FormLabel>
+                    <FormLabel>Sista svarsdatum</FormLabel>
                     <FormControl>
                       <Input 
-                        type="text"
-                        placeholder="YYYY-MM-DD"
+                        type="date"
+                        id="rsvpDeadline"
                         {...field}
-                        onChange={(e) => {
-                          console.log("rsvpDeadline input changed:", e.target.value);
-                          field.onChange(e);
-                        }}
                       />
                     </FormControl>
                     <FormDescription>
