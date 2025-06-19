@@ -507,14 +507,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const huntDateValue = huntDateInput?.value || "";
     const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
     
-    // Override date values with DOM values
-    const dataWithCorrectDates = {
-      ...data,
-      huntDate: huntDateValue,
-      rsvpDeadline: rsvpDeadlineValue,
+    // Convert form data but override dates manually
+    const baseFormData = convertFormDataForServer(data);
+    
+    // Manually set the dates from DOM
+    const formData = {
+      ...baseFormData,
+      huntDate: huntDateValue && huntDateValue.trim() !== '' ? new Date(huntDateValue).toISOString() : null,
+      rsvpDeadline: rsvpDeadlineValue && rsvpDeadlineValue.trim() !== '' ? new Date(rsvpDeadlineValue).toISOString() : null,
     };
     
-    const formData = convertFormDataForServer(dataWithCorrectDates);
     createInvitationMutation.mutate(formData as any);
   };
 
@@ -548,27 +550,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const huntDateValue = huntDateInput?.value || "";
     const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
     
-    // Debug alert to verify values
-    alert(`Debug - huntDate: "${huntDateValue}", rsvpDeadline: "${rsvpDeadlineValue}"`);
-    
     // Get form values
     const data = form.getValues();
     
-    // Override date values with DOM values
-    const dataWithCorrectDates = {
-      ...data,
-      huntDate: huntDateValue,
-      rsvpDeadline: rsvpDeadlineValue,
-    };
+    // Convert form data but override dates manually
+    const baseFormData = convertFormDataForServer(data);
     
-    console.log("Data being sent to convertFormDataForServer:", dataWithCorrectDates);
-    
+    // Manually set the dates from DOM
     const formData = {
-      ...convertFormDataForServer(dataWithCorrectDates),
+      ...baseFormData,
+      huntDate: huntDateValue && huntDateValue.trim() !== '' ? new Date(huntDateValue).toISOString() : null,
+      rsvpDeadline: rsvpDeadlineValue && rsvpDeadlineValue.trim() !== '' ? new Date(rsvpDeadlineValue).toISOString() : null,
       status: "utkast"
     };
-    
-    console.log("Final formData being sent to server:", formData);
     
     saveDraftMutation.mutate(formData as any);
   };
@@ -603,14 +597,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     
     const data = form.getValues();
     
-    // Override date values with DOM values
-    const dataWithCorrectDates = {
-      ...data,
-      huntDate: huntDateValue,
-      rsvpDeadline: rsvpDeadlineValue,
+    // Convert form data but override dates manually
+    const baseFormData = convertFormDataForServer(data);
+    
+    // Manually set the dates from DOM
+    const formData = {
+      ...baseFormData,
+      huntDate: huntDateValue && huntDateValue.trim() !== '' ? new Date(huntDateValue).toISOString() : null,
+      rsvpDeadline: rsvpDeadlineValue && rsvpDeadlineValue.trim() !== '' ? new Date(rsvpDeadlineValue).toISOString() : null,
     };
     
-    const formData = convertFormDataForServer(dataWithCorrectDates);
     sendInvitationMutation.mutate(formData as any);
   };
 
