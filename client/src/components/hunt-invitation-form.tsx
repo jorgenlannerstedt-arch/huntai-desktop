@@ -511,7 +511,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     
     const converted = {
       ...data,
-      huntDate: data.huntDate && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : new Date().toISOString(),
+      huntDate: data.huntDate && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null,
       huntEndDate: data.huntEndDate && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null,
       rsvpDeadline: data.rsvpDeadline && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null,
       animalQuotas,
