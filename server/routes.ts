@@ -2217,6 +2217,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post("/api/hunt-invitations/:id/send", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Check if the user owns this invitation
+      const invitation = await storage.getHuntInvitation(invitationId);
+      if (!invitation || invitation.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Get all recipients for this invitation
+      const recipients = await storage.getHuntInvitationRecipients(invitationId);
+      
+      if (recipients.length === 0) {
+        return res.status(400).json({ message: "Inga mottagare tillagda" });
+      }
+      
+      // Send emails to all recipients
+      let emailsSent = 0;
+      for (const recipient of recipients) {
+        try {
+          const subject = `Jaktinbjudan: ${invitation.title}`;
+          const emailContent = `
+            <h2>${invitation.title}</h2>
+            <p>Du har fått en jaktinbjudan!</p>
+            <p><strong>Datum:</strong> ${new Date(invitation.huntDate).toLocaleDateString('sv-SE')}</p>
+            ${invitation.huntEndDate ? `<p><strong>Slutdatum:</strong> ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}</p>` : ''}
+            ${invitation.huntTime ? `<p><strong>Tid:</strong> ${invitation.huntTime}</p>` : ''}
+            ${invitation.meetingPoint ? `<p><strong>Samlingsplats:</strong> ${invitation.meetingPoint}</p>` : ''}
+            ${invitation.description ? `<p><strong>Beskrivning:</strong> ${invitation.description}</p>` : ''}
+          `;
+          
+          const emailSent = await sendEmail({
+            to: recipient.email,
+            from: "noreply@huntbook.se",
+            subject: subject,
+            html: emailContent,
+            text: `Jaktinbjudan: ${invitation.title}`
+          });
+          
+          if (emailSent) {
+            emailsSent++;
+          }
+        } catch (emailError) {
+          console.error(`Failed to send email to ${recipient.email}:`, emailError);
+        }
+      }
+      
+      // Update invitation status to sent
+      await storage.updateHuntInvitationStatus(invitationId, "sent");
+      
+      res.json({ 
+        message: `Inbjudan skickad till ${emailsSent} av ${recipients.length} mottagare`,
+        emailsSent,
+        totalRecipients: recipients.length
+      });
+    } catch (error) {
+      console.error("Error sending hunt invitation:", error);
+      res.status(500).json({ message: "Misslyckades att skicka jaktinbjudan" });
+    }
+  });
+
   app.put("/api/hunt-invitation-recipients/:id/rsvp", async (req, res) => {
     try {
       const recipientId = parseInt(req.params.id);

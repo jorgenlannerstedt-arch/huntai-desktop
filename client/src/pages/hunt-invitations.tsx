@@ -52,6 +52,35 @@ export default function HuntInvitations() {
     setShowEditForm(true);
   };
 
+  const sendInvitationMutation = useMutation({
+    mutationFn: async (id: number) => {
+      return await fetch(`/api/hunt-invitations/${id}/send`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      toast({
+        title: "Skickad",
+        description: "Jaktinbjudan har skickats till alla mottagare",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte skicka jaktinbjudan",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSend = (id: number) => {
+    if (confirm("Är du säker på att du vill skicka denna jaktinbjudan? Den kan inte ångras.")) {
+      sendInvitationMutation.mutate(id);
+    }
+  };
+
   const handleDelete = (id: number) => {
     if (confirm("Är du säker på att du vill radera denna jaktinbjudan?")) {
       deleteInvitationMutation.mutate(id);
@@ -269,7 +298,12 @@ export default function HuntInvitations() {
                               )}
                               
                               {invitation.status === "draft" && totalRecipients > 0 && (
-                                <Button size="sm" className="bg-orange-500 hover:bg-orange-600">
+                                <Button 
+                                  size="sm" 
+                                  className="bg-orange-500 hover:bg-orange-600"
+                                  onClick={() => handleSend(invitation.id)}
+                                  disabled={sendInvitationMutation.isPending}
+                                >
                                   <Send className="h-4 w-4 mr-1" />
                                   Skicka
                                 </Button>
