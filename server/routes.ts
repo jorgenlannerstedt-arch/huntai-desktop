@@ -838,13 +838,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/admin/app-settings", isAuthenticated, async (req: any, res) => {
     try {
       const logoSetting = await storage.getAppSetting("app_logo");
-      res.json({ logoUrl: logoSetting?.value || null });
+      const logoStandingSetting = await storage.getAppSetting("logo_standing");
+      const logoHorizontalSetting = await storage.getAppSetting("logo_horizontal");
+      
+      res.json({ 
+        logoUrl: logoSetting?.value || null,
+        logoStandingUrl: logoStandingSetting?.value || null,
+        logoHorizontalUrl: logoHorizontalSetting?.value || null
+      });
     } catch (error) {
       console.error("Error fetching app settings:", error);
       res.status(500).json({ message: "Misslyckades att hämta appinställningar" });
     }
   });
 
+  // Standing logo for login page
+  app.post("/api/admin/logo-standing", isAuthenticated, async (req: any, res) => {
+    try {
+      const { logoUrl } = req.body;
+      const setting = await storage.setAppSetting("logo_standing", logoUrl || "");
+      res.json({ logoUrl: setting.value });
+    } catch (error) {
+      console.error("Error updating standing logo:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera stående logotyp" });
+    }
+  });
+
+  // Horizontal logo for navbar
+  app.post("/api/admin/logo-horizontal", isAuthenticated, async (req: any, res) => {
+    try {
+      const { logoUrl } = req.body;
+      const setting = await storage.setAppSetting("logo_horizontal", logoUrl || "");
+      res.json({ logoUrl: setting.value });
+    } catch (error) {
+      console.error("Error updating horizontal logo:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera liggande logotyp" });
+    }
+  });
+
+  // Legacy route - kept for backwards compatibility
   app.post("/api/admin/app-logo", isAuthenticated, async (req: any, res) => {
     try {
       const { logoUrl } = req.body;
@@ -2167,12 +2199,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
       
-      console.error("GET invitation response:", {
-        id: invitation.id,
-        huntDate: invitation.huntDate,
-        rsvpDeadline: invitation.rsvpDeadline,
-        huntEndDate: invitation.huntEndDate
-      });
+
       
       res.json(invitation);
     } catch (error) {

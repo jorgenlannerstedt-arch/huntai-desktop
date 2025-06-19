@@ -45,7 +45,6 @@ export default function HuntInvitations() {
   });
 
   const handleEdit = (invitation: any) => {
-    console.log("Invitation data for editing:", invitation);
     setSelectedInvitation(invitation);
     setShowEditForm(true);
   };

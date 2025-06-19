@@ -112,20 +112,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
   }, [initialData]);
 
-  // Debug initial data
-  useEffect(() => {
-    if (initialData) {
-      console.log("Initial data received:", initialData);
-      console.log("huntDate raw:", initialData.huntDate, "type:", typeof initialData.huntDate);
-      console.log("rsvpDeadline raw:", initialData.rsvpDeadline, "type:", typeof initialData.rsvpDeadline);
-      console.log("huntEndDate raw:", initialData.huntEndDate, "type:", typeof initialData.huntEndDate);
-      
-      // Check what formatDateForInput returns for each field
-      console.log("huntDate formatted:", formatDateForInput(initialData.huntDate));
-      console.log("rsvpDeadline formatted:", formatDateForInput(initialData.rsvpDeadline));
-      console.log("huntEndDate formatted:", formatDateForInput(initialData.huntEndDate));
-    }
-  }, [initialData]);
+
 
   const formatDateForInput = (dateValue: any): string => {
     if (!dateValue) return "";
@@ -633,23 +620,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* Debug Section - Temporary */}
-      {initialData && (
-        <Card className="bg-yellow-50 border-yellow-200">
-          <CardHeader>
-            <CardTitle className="text-sm text-yellow-800">Debug Info (Temporary)</CardTitle>
-          </CardHeader>
-          <CardContent className="text-xs text-yellow-700">
-            <p>huntDate raw: {JSON.stringify(initialData.huntDate)} (type: {typeof initialData.huntDate})</p>
-            <p>huntDate formatted: {formatDateForInput(initialData.huntDate)}</p>
-            <p>rsvpDeadline raw: {JSON.stringify(initialData.rsvpDeadline)} (type: {typeof initialData.rsvpDeadline})</p>
-            <p>rsvpDeadline formatted: {formatDateForInput(initialData.rsvpDeadline)}</p>
-            <p>huntEndDate raw: {JSON.stringify(initialData.huntEndDate)} (type: {typeof initialData.huntEndDate})</p>
-            <p>huntEndDate formatted: {formatDateForInput(initialData.huntEndDate)}</p>
-          </CardContent>
-        </Card>
-      )}
-      
+
       {/* Header Image Section */}
       <Card>
         <CardHeader>
