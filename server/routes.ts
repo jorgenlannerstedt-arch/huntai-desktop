@@ -2215,7 +2215,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Use raw SQL to bypass any Drizzle date conversion issues
-      if (updateData.huntDate !== undefined || updateData.rsvpDeadline !== undefined) {
+      if (updateData.huntDate !== undefined || updateData.huntEndDate !== undefined || updateData.rsvpDeadline !== undefined) {
         const { sql } = await import('drizzle-orm');
         const { db } = await import('./db');
         
@@ -2227,6 +2227,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
             setParts.push('hunt_date = NULL');
           } else {
             setParts.push(`hunt_date = '${updateData.huntDate.toISOString()}'::timestamp`);
+          }
+        }
+        
+        if (updateData.huntEndDate !== undefined) {
+          if (updateData.huntEndDate === null) {
+            setParts.push('hunt_end_date = NULL');
+          } else {
+            setParts.push(`hunt_end_date = '${updateData.huntEndDate.toISOString()}'::timestamp`);
           }
         }
         
