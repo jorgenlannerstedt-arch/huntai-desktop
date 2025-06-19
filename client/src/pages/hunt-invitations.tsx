@@ -24,6 +24,40 @@ export default function HuntInvitations() {
     retry: false,
   });
 
+  const deleteInvitationMutation = useMutation({
+    mutationFn: async (id: number) => {
+      return await fetch(`/api/hunt-invitations/${id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      toast({
+        title: "Raderad",
+        description: "Jaktinbjudan har raderats",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte radera jaktinbjudan",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleEdit = (invitation: any) => {
+    setSelectedInvitation(invitation);
+    setShowEditForm(true);
+  };
+
+  const handleDelete = (id: number) => {
+    if (confirm("Är du säker på att du vill radera denna jaktinbjudan?")) {
+      deleteInvitationMutation.mutate(id);
+    }
+  };
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case "draft": return "bg-gray-500";
@@ -96,6 +130,24 @@ export default function HuntInvitations() {
               </DialogContent>
             </Dialog>
           </div>
+
+          {/* Edit Form Dialog */}
+          <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Redigera jaktinbjudan</DialogTitle>
+              </DialogHeader>
+              {selectedInvitation && (
+                <HuntInvitationForm 
+                  initialData={selectedInvitation}
+                  onSuccess={() => {
+                    setShowEditForm(false);
+                    setSelectedInvitation(null);
+                  }} 
+                />
+              )}
+            </DialogContent>
+          </Dialog>
 
           {/* Invitations List */}
           {invitations.length === 0 ? (
@@ -206,7 +258,11 @@ export default function HuntInvitations() {
                               </Button>
                               
                               {invitation.status === "draft" && (
-                                <Button variant="outline" size="sm">
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => handleEdit(invitation)}
+                                >
                                   <Edit className="h-4 w-4 mr-1" />
                                   Redigera
                                 </Button>
@@ -219,7 +275,13 @@ export default function HuntInvitations() {
                                 </Button>
                               )}
                               
-                              <Button variant="outline" size="sm" className="text-red-600 hover:text-red-700">
+                              <Button 
+                                variant="outline" 
+                                size="sm" 
+                                className="text-red-600 hover:text-red-700"
+                                onClick={() => handleDelete(invitation.id)}
+                                disabled={deleteInvitationMutation.isPending}
+                              >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </div>

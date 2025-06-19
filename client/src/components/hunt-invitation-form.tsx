@@ -57,9 +57,10 @@ type FormData = z.infer<typeof huntInvitationSchema>;
 
 interface HuntInvitationFormProps {
   onSuccess?: () => void;
+  initialData?: any;
 }
 
-export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProps) {
+export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvitationFormProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -91,30 +92,31 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   const form = useForm<FormData>({
     resolver: zodResolver(huntInvitationSchema),
     defaultValues: {
-      title: "",
-      description: "",
-      huntDate: new Date().toISOString().split('T')[0],
-      huntEndDate: "",
-      huntTime: "",
-      endTime: "",
-      meetingPoint: "",
-      radioFrequency: "",
-      allowedAnimals: [],
-      animalQuotas: {},
-      securityDetails: "",
-      securityTemplate: "",
-      wehuntCode: "",
-      autoConnectAcceptedUsers: false,
-      huntLeaderName: "",
-      huntLeaderPhone: "",
-      huntLeaderEmail: "",
-      drivingInstructions: "",
-      additionalNotes: "",
-      maxParticipants: undefined,
-      requiresRsvp: true,
-      rsvpDeadline: "",
-      isPublic: false,
-      showParticipantsToAll: true,
+      title: initialData?.title || "",
+      description: initialData?.description || "",
+      huntDate: initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+      huntEndDate: initialData?.huntEndDate ? new Date(initialData.huntEndDate).toISOString().split('T')[0] : "",
+      huntTime: initialData?.huntTime || "",
+      endTime: initialData?.endTime || "",
+      meetingPoint: initialData?.meetingPoint || "",
+      radioFrequency: initialData?.radioFrequency || "",
+      allowedAnimals: initialData?.allowedAnimals || [],
+      animalQuotas: initialData?.animalQuotas || {},
+      securityDetails: initialData?.securityDetails || "",
+      securityTemplate: initialData?.securityTemplate || "",
+      wehuntCode: initialData?.wehuntCode || "",
+      autoConnectAcceptedUsers: initialData?.autoConnectAcceptedUsers || false,
+      huntLeaderName: initialData?.huntLeaderName || "",
+      huntLeaderPhone: initialData?.huntLeaderPhone || "",
+      huntLeaderEmail: initialData?.huntLeaderEmail || "",
+      drivingInstructions: initialData?.drivingInstructions || "",
+      additionalNotes: initialData?.additionalNotes || "",
+      maxParticipants: initialData?.maxParticipants || undefined,
+      requiresRsvp: initialData?.requiresRsvp ?? true,
+      rsvpDeadline: initialData?.rsvpDeadline ? new Date(initialData.rsvpDeadline).toISOString().split('T')[0] : "",
+      isPublic: initialData?.isPublic || false,
+      showParticipantsToAll: initialData?.showParticipantsToAll ?? true,
+      propertyId: initialData?.propertyId || undefined,
     },
   });
 
