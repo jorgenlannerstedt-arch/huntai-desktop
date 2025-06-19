@@ -61,8 +61,7 @@ export default function Navigation() {
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center flex-shrink-0">
               <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" className="mr-2" />
-                <span className="text-black font-bold text-lg flex items-center" style={{marginTop: '2px'}}>Huntbook</span>
+                <Logo size="medium" type="horizontal" />
               </a>
             </div>
             
