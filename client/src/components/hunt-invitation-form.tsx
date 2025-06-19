@@ -523,11 +523,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     console.log("convertFormDataForServer - huntDate from data:", data.huntDate);
     console.log("convertFormDataForServer - rsvpDeadline from data:", data.rsvpDeadline);
     
+    console.log("DEBUG: data.huntDate type:", typeof data.huntDate, "value:", data.huntDate);
+    console.log("DEBUG: data.rsvpDeadline type:", typeof data.rsvpDeadline, "value:", data.rsvpDeadline);
+    
     const converted = {
       ...data,
-      huntDate: data.huntDate && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null,
-      huntEndDate: data.huntEndDate && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null,
-      rsvpDeadline: data.rsvpDeadline && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null,
+      huntDate: data.huntDate && typeof data.huntDate === 'string' && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null,
+      huntEndDate: data.huntEndDate && typeof data.huntEndDate === 'string' && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null,
+      rsvpDeadline: data.rsvpDeadline && typeof data.rsvpDeadline === 'string' && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null,
       animalQuotas,
       huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
