@@ -1312,20 +1312,63 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[] }>> {
-    const invitations = await db
-      .select()
-      .from(huntInvitations)
-      .where(eq(huntInvitations.creatorId, creatorId))
-      .orderBy(desc(huntInvitations.createdAt));
+    // Use raw SQL to properly handle date fields
+    const invitations = await db.execute(sql`
+      SELECT 
+        id,
+        creator_id,
+        property_id,
+        title,
+        description,
+        hunt_date,
+        hunt_end_date,
+        rsvp_deadline,
+        meeting_point,
+        notes,
+        safety_briefing,
+        weather_info,
+        equipment_list,
+        species_quotas,
+        created_at,
+        updated_at,
+        status,
+        header_image
+      FROM hunt_invitations 
+      WHERE creator_id = ${creatorId}
+      ORDER BY created_at DESC
+    `);
 
     const result = [];
-    for (const invitation of invitations) {
+    for (const invitation of invitations.rows) {
       const recipients = await db
         .select()
         .from(huntInvitationRecipients)
-        .where(eq(huntInvitationRecipients.invitationId, invitation.id));
+        .where(eq(huntInvitationRecipients.invitationId, invitation.id as number));
       
-      result.push({ ...invitation, recipients });
+      // Convert snake_case to camelCase for consistency
+      const formattedInvitation = {
+        id: invitation.id,
+        creatorId: invitation.creator_id,
+        propertyId: invitation.property_id,
+        title: invitation.title,
+        description: invitation.description,
+        huntDate: invitation.hunt_date,
+        huntEndDate: invitation.hunt_end_date,
+        rsvpDeadline: invitation.rsvp_deadline,
+        meetingPoint: invitation.meeting_point,
+        notes: invitation.notes,
+        safetyBriefing: invitation.safety_briefing,
+        weatherInfo: invitation.weather_info,
+        equipmentList: invitation.equipment_list,
+        speciesQuotas: invitation.species_quotas,
+        createdAt: invitation.created_at,
+        updatedAt: invitation.updated_at,
+        status: invitation.status,
+        headerImage: invitation.header_image,
+        recipients
+      };
+      
+      result.push(formattedInvitation);
     }
     
     return result;
