@@ -2251,7 +2251,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           `;
           
           const emailSent = await sendEmail({
-            to: recipient.email,
+            to: recipient.recipientEmail,
             from: "noreply@huntbook.se",
             subject: subject,
             html: emailContent,
@@ -2262,7 +2262,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             emailsSent++;
           }
         } catch (emailError) {
-          console.error(`Failed to send email to ${recipient.email}:`, emailError);
+          console.error(`Failed to send email to ${recipient.recipientEmail}:`, emailError);
         }
       }
       
