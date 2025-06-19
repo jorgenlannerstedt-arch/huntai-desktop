@@ -125,15 +125,23 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const formatDateForInput = (dateValue: any): string => {
     if (!dateValue) return "";
     try {
-      // Handle different date formats from database
-      let date: Date;
+      // Handle simple date format from PostgreSQL (YYYY-MM-DD)
       if (typeof dateValue === 'string') {
-        // Try parsing as ISO string first, then as simple date string
-        date = dateValue.includes('T') ? new Date(dateValue) : new Date(dateValue + 'T00:00:00.000Z');
-      } else {
-        date = new Date(dateValue);
+        // If it's already in YYYY-MM-DD format (like "2025-06-28"), return as-is
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+          console.log("Simple date format, returning as-is:", dateValue);
+          return dateValue;
+        }
+        // If it has time component, extract just the date part
+        if (dateValue.includes('T') || dateValue.includes(' ')) {
+          const datePart = dateValue.split('T')[0].split(' ')[0];
+          console.log("Extracted date part:", dateValue, "->", datePart);
+          return datePart;
+        }
       }
       
+      // Fallback to Date parsing for other formats
+      const date = new Date(dateValue);
       if (isNaN(date.getTime())) {
         console.warn("Invalid date:", dateValue);
         return "";
