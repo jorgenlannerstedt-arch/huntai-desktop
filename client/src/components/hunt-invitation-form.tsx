@@ -539,6 +539,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const handleSaveDraft = async () => {
     const data = form.getValues();
+    console.log("=== DIRECT FORM DATA BEFORE CONVERSION ===");
+    console.log("Direct form.getValues():", data);
+    console.log("huntDate from form:", data.huntDate);
+    console.log("rsvpDeadline from form:", data.rsvpDeadline);
+    console.log("huntEndDate from form:", data.huntEndDate);
+    
     const formData = {
       ...convertFormDataForServer(data),
       status: "utkast"
