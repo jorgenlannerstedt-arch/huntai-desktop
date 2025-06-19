@@ -549,18 +549,29 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
+    // Get all date inputs by type
+    const huntDateInput = document.querySelector('input[type="date"]') as HTMLInputElement;
+    const allDateInputs = document.querySelectorAll('input[type="date"]') as NodeListOf<HTMLInputElement>;
+    
+    let huntDateValue = "";
+    let rsvpDeadlineValue = "";
+    
+    // Find the correct inputs by their position or ref
+    if (allDateInputs.length >= 1) {
+      huntDateValue = allDateInputs[0]?.value || ""; // First date input is huntDate
+    }
+    if (allDateInputs.length >= 2) {
+      rsvpDeadlineValue = allDateInputs[1]?.value || ""; // Second date input is rsvpDeadline  
+    }
+    
+    console.log("handleSaveDraft - All date inputs found:", allDateInputs.length);
+    console.log("huntDate from DOM:", huntDateValue);
+    console.log("rsvpDeadline from DOM:", rsvpDeadlineValue);
+    
     // Trigger form validation but don't stop on errors for draft
     const data = form.getValues();
     
-    // Get date values from refs
-    const huntDateValue = huntDateRef.current?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineRef.current?.value || "";
-    
-    console.log("handleSaveDraft - form.getValues():", data);
-    console.log("huntDate from ref:", huntDateValue);
-    console.log("rsvpDeadline from ref:", rsvpDeadlineValue);
-    
-    // Merge ref values with form data
+    // Merge DOM values with form data
     const dataWithDates = {
       ...data,
       huntDate: huntDateValue,
