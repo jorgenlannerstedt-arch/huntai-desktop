@@ -798,10 +798,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <FormControl>
                         <Input 
                           type="date" 
-                          {...field}
+                          value={field.value || ""}
                           onChange={(e) => {
                             console.log("huntDate changed:", e.target.value);
-                            field.onChange(e.target.value);
+                            form.setValue("huntDate", e.target.value);
                           }}
                         />
                       </FormControl>
@@ -867,10 +867,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     <FormControl>
                       <Input 
                         type="date" 
-                        {...field}
+                        value={field.value || ""}
                         onChange={(e) => {
                           console.log("rsvpDeadline changed:", e.target.value);
-                          field.onChange(e.target.value);
+                          form.setValue("rsvpDeadline", e.target.value);
                         }}
                       />
                     </FormControl>
