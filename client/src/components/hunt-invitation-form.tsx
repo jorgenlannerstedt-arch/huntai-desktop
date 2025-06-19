@@ -108,19 +108,13 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   });
 
   const createInvitationMutation = useMutation({
-    mutationFn: async (data: FormData & { headerImageUrl?: string }) => {
-      return await apiRequest("/api/hunt-invitations", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+    mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
+      return await apiRequest("/api/hunt-invitations", "POST", data);
     },
-    onSuccess: async (invitation) => {
+    onSuccess: async (invitation: any) => {
       // Add recipients if any
       if (recipients.length > 0) {
-        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, {
-          method: "POST",
-          body: JSON.stringify({ recipients }),
-        });
+        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       
       toast({
@@ -265,7 +259,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   const loadSecurityTemplate = () => {
     if (securityData?.template) {
       const template = securityData.template
-        .replace("[RADIOFREKVENS]", form.getValues("radioFrequency") || "")
+        .replace("[RADIOKANAL]", form.getValues("radioFrequency") || "")
         .replace("[JAKTLEDARE]", form.getValues("huntLeaderName") || "")
         .replace("[TELEFON]", form.getValues("huntLeaderPhone") || "");
       
@@ -616,7 +610,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                 name="radioFrequency"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Radiofrekvens</FormLabel>
+                    <FormLabel>Radiokanal</FormLabel>
                     <FormControl>
                       <Input placeholder="T.ex. 155.475 MHz" {...field} />
                     </FormControl>

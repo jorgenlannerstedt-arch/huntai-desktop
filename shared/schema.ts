@@ -725,6 +725,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   requiresRsvp: boolean("requires_rsvp").default(true),
   rsvpDeadline: timestamp("rsvp_deadline"),
   isPublic: boolean("is_public").default(false),
+  showParticipantsToAll: boolean("show_participants_to_all").default(true),
   status: varchar("status").default("draft"), // draft, sent, cancelled
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),

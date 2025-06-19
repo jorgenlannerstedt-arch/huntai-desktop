@@ -12,8 +12,8 @@ SKJUTSEKTORER:
 • Var medveten om andra jägares positioner
 • Håll kontakt via radio
 
-RADIOFREKVENS:
-• Använd angiven radiofrekvens: [RADIOFREKVENS]
+RADIOKANAL:
+• Använd angiven radiokanal: [RADIOKANAL]
 • Testa radion innan jakten börjar
 • Rapportera alla skott omedelbart
 • Håll radiotrafiken kort och tydlig
