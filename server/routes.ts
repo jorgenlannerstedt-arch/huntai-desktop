@@ -2270,6 +2270,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       let emailsSent = 0;
       for (const recipient of recipients) {
         try {
+          console.log(`Debug invitation data:`, {
+            huntDate: invitation.huntDate,
+            huntEndDate: invitation.huntEndDate,
+            huntTime: invitation.huntTime,
+            meetingPoint: invitation.meetingPoint,
+            description: invitation.description
+          });
+          
           const subject = `Jaktinbjudan: ${invitation.title}`;
           const emailContent = `
             <!DOCTYPE html>
@@ -2293,8 +2301,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 <p>Du har fått en jaktinbjudan!</p>
                 
                 <div class="detail-box">
-                  <p><strong>📅 Datum:</strong> ${new Date(invitation.huntDate).toLocaleDateString('sv-SE')}</p>
-                  ${invitation.huntEndDate ? `<p><strong>📅 Slutdatum:</strong> ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}</p>` : ''}
+                  <p><strong>📅 Datum:</strong> ${invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Datum ej angivet'}</p>
+                  ${invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? `<p><strong>📅 Slutdatum:</strong> ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}</p>` : ''}
                   ${invitation.huntTime ? `<p><strong>⏰ Tid:</strong> ${invitation.huntTime}</p>` : ''}
                   ${invitation.meetingPoint ? `<p><strong>📍 Samlingsplats:</strong> ${invitation.meetingPoint}</p>` : ''}
                 </div>
@@ -2306,8 +2314,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 </div>
                 ` : ''}
                 
+                ${invitation.property ? `
+                <div class="detail-box">
+                  <p><strong>🏞️ Jaktområde:</strong> ${invitation.property.name}</p>
+                  ${invitation.property.location ? `<p><strong>📍 Plats:</strong> ${invitation.property.location}</p>` : ''}
+                </div>
+                ` : ''}
+                
+                ${invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? `
+                <div class="detail-box">
+                  <p><strong>⏰ Svara senast:</strong> ${new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE')}</p>
+                </div>
+                ` : ''}
+                
+                <div class="detail-box">
+                  <p><strong>👥 Värden:</strong> ${invitation.creator ? `${invitation.creator.firstName || ''} ${invitation.creator.lastName || ''}`.trim() || invitation.creator.email : 'Okänd värd'}</p>
+                </div>
+                
                 <div class="footer">
                   <p>Skickat från Huntbook - Din digitala jaktplattform</p>
+                  <p style="font-size: 12px; color: #999;">Svara på denna inbjudan via Huntbook-appen</p>
                 </div>
               </div>
             </body>
