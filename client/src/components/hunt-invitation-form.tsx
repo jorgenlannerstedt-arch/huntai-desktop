@@ -510,6 +510,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const handleSaveDraft = async () => {
     // Trigger form validation but don't stop on errors for draft
     const data = form.getValues();
+    console.log("handleSaveDraft - form.getValues():", data);
+    console.log("huntDate value:", data.huntDate, typeof data.huntDate);
+    console.log("rsvpDeadline value:", data.rsvpDeadline, typeof data.rsvpDeadline);
+    
     const formData = {
       ...convertFormDataForServer(data),
       status: "utkast"
