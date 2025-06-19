@@ -2264,18 +2264,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
         try {
           const subject = `Jaktinbjudan: ${invitation.title}`;
           const emailContent = `
-            <h2>${invitation.title}</h2>
-            <p>Du har fått en jaktinbjudan!</p>
-            <p><strong>Datum:</strong> ${new Date(invitation.huntDate).toLocaleDateString('sv-SE')}</p>
-            ${invitation.huntEndDate ? `<p><strong>Slutdatum:</strong> ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}</p>` : ''}
-            ${invitation.huntTime ? `<p><strong>Tid:</strong> ${invitation.huntTime}</p>` : ''}
-            ${invitation.meetingPoint ? `<p><strong>Samlingsplats:</strong> ${invitation.meetingPoint}</p>` : ''}
-            ${invitation.description ? `<p><strong>Beskrivning:</strong> ${invitation.description}</p>` : ''}
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <style>
+                body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background-color: #ff7800; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
+                .content { background-color: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; }
+                .detail-box { background-color: white; padding: 15px; border-radius: 8px; margin: 10px 0; }
+                .footer { color: #666; font-size: 14px; margin-top: 20px; }
+              </style>
+            </head>
+            <body>
+              <div class="header">
+                <h1>🦌 Huntbook</h1>
+                <h2>${invitation.title}</h2>
+              </div>
+              
+              <div class="content">
+                <p>Du har fått en jaktinbjudan!</p>
+                
+                <div class="detail-box">
+                  <p><strong>📅 Datum:</strong> ${new Date(invitation.huntDate).toLocaleDateString('sv-SE')}</p>
+                  ${invitation.huntEndDate ? `<p><strong>📅 Slutdatum:</strong> ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}</p>` : ''}
+                  ${invitation.huntTime ? `<p><strong>⏰ Tid:</strong> ${invitation.huntTime}</p>` : ''}
+                  ${invitation.meetingPoint ? `<p><strong>📍 Samlingsplats:</strong> ${invitation.meetingPoint}</p>` : ''}
+                </div>
+                
+                ${invitation.description ? `
+                <div class="detail-box">
+                  <p><strong>📝 Beskrivning:</strong></p>
+                  <p>${invitation.description}</p>
+                </div>
+                ` : ''}
+                
+                <div class="footer">
+                  <p>Skickat från Huntbook - Din digitala jaktplattform</p>
+                </div>
+              </div>
+            </body>
+            </html>
           `;
           
           const emailSent = await sendEmail({
             to: recipient.recipientEmail,
-            from: "noreply@huntbook.se",
+            from: "onboarding@resend.dev",
             subject: subject,
             html: emailContent,
             text: `Jaktinbjudan: ${invitation.title}`
