@@ -31,6 +31,7 @@ const huntInvitationSchema = z.object({
   huntTime: z.string().optional(),
   endTime: z.string().optional(),
   meetingPoint: z.string().optional(),
+  googleMapsAddress: z.string().optional(),
   radioFrequency: z.string().optional(),
   allowedAnimals: z.array(z.string()).optional(),
   animalQuotas: z.record(z.object({
@@ -73,7 +74,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     return initialData?.animalQuotas || {};
   });
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
-  const [locationInput, setLocationInput] = useState(initialData?.meetingPoint || "");
+  const [locationInput, setLocationInput] = useState(initialData?.googleMapsAddress || "");
   const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
   const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
@@ -116,6 +117,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       huntTime: initialData?.huntTime || "",
       endTime: initialData?.endTime || "",
       meetingPoint: initialData?.meetingPoint || "",
+      googleMapsAddress: initialData?.googleMapsAddress || "",
       radioFrequency: initialData?.radioFrequency || "",
       allowedAnimals: initialData?.allowedAnimals || [],
       animalQuotas: initialData?.animalQuotas || {},
@@ -445,6 +447,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     setLocationInput(value);
     const url = generateMapsUrl(value);
     setMapsUrl(url);
+    
+    // Save to form field
+    form.setValue("googleMapsAddress", value);
     
     if (url) {
       // Auto-generate driving instructions with Google Maps link

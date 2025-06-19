@@ -709,6 +709,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   huntTime: varchar("hunt_time"),
   endTime: varchar("end_time"),
   meetingPoint: varchar("meeting_point"),
+  googleMapsAddress: varchar("google_maps_address"),
   radioFrequency: varchar("radio_frequency"),
   allowedAnimals: text("allowed_animals").array(),
   animalQuotas: jsonb("animal_quotas"), // { "älg": { count: 2, details: "Minst 4 horn" }, "vildsvin": { count: 5 } }
