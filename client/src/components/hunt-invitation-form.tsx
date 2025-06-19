@@ -84,6 +84,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
     return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
   });
+
+  // Separate state for dates that React Hook Form can't handle properly
+  const [huntDateState, setHuntDateState] = useState(
+    initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : ""
+  );
+  const [rsvpDeadlineState, setRsvpDeadlineState] = useState(
+    initialData?.rsvpDeadline ? new Date(initialData.rsvpDeadline).toISOString().split('T')[0] : ""
+  );
   
 
 
@@ -500,21 +508,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const onSubmit = (data: FormData) => {
-    // Get values directly from DOM using IDs
-    const huntDateInput = document.getElementById('huntDate') as HTMLInputElement;
-    const rsvpDeadlineInput = document.getElementById('rsvpDeadline') as HTMLInputElement;
-    
-    const huntDateValue = huntDateInput?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
-    
-    // Convert form data but override dates manually
+    // Convert form data but override dates manually with state values
     const baseFormData = convertFormDataForServer(data);
     
-    // Manually set the dates from DOM
+    // Use state values for dates
     const formData = {
       ...baseFormData,
-      huntDate: huntDateValue && huntDateValue.trim() !== '' ? new Date(huntDateValue).toISOString() : null,
-      rsvpDeadline: rsvpDeadlineValue && rsvpDeadlineValue.trim() !== '' ? new Date(rsvpDeadlineValue).toISOString() : null,
+      huntDate: huntDateState && huntDateState.trim() !== '' ? new Date(huntDateState).toISOString() : null,
+      rsvpDeadline: rsvpDeadlineState && rsvpDeadlineState.trim() !== '' ? new Date(rsvpDeadlineState).toISOString() : null,
     };
     
     createInvitationMutation.mutate(formData as any);
@@ -543,24 +544,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
-    // Get values directly from DOM using IDs
-    const huntDateInput = document.getElementById('huntDate') as HTMLInputElement;
-    const rsvpDeadlineInput = document.getElementById('rsvpDeadline') as HTMLInputElement;
-    
-    const huntDateValue = huntDateInput?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
-    
     // Get form values
     const data = form.getValues();
     
-    // Convert form data but override dates manually
+    // Convert form data but override dates manually with state values
     const baseFormData = convertFormDataForServer(data);
     
-    // Manually set the dates from DOM
+    // Use state values for dates
     const formData = {
       ...baseFormData,
-      huntDate: huntDateValue && huntDateValue.trim() !== '' ? new Date(huntDateValue).toISOString() : null,
-      rsvpDeadline: rsvpDeadlineValue && rsvpDeadlineValue.trim() !== '' ? new Date(rsvpDeadlineValue).toISOString() : null,
+      huntDate: huntDateState && huntDateState.trim() !== '' ? new Date(huntDateState).toISOString() : null,
+      rsvpDeadline: rsvpDeadlineState && rsvpDeadlineState.trim() !== '' ? new Date(rsvpDeadlineState).toISOString() : null,
       status: "utkast"
     };
     
@@ -588,23 +582,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       return;
     }
 
-    // Get values directly from DOM using IDs
-    const huntDateInput = document.getElementById('huntDate') as HTMLInputElement;
-    const rsvpDeadlineInput = document.getElementById('rsvpDeadline') as HTMLInputElement;
-    
-    const huntDateValue = huntDateInput?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
-    
     const data = form.getValues();
     
-    // Convert form data but override dates manually
+    // Convert form data but override dates manually with state values
     const baseFormData = convertFormDataForServer(data);
     
-    // Manually set the dates from DOM
+    // Use state values for dates
     const formData = {
       ...baseFormData,
-      huntDate: huntDateValue && huntDateValue.trim() !== '' ? new Date(huntDateValue).toISOString() : null,
-      rsvpDeadline: rsvpDeadlineValue && rsvpDeadlineValue.trim() !== '' ? new Date(rsvpDeadlineValue).toISOString() : null,
+      huntDate: huntDateState && huntDateState.trim() !== '' ? new Date(huntDateState).toISOString() : null,
+      rsvpDeadline: rsvpDeadlineState && rsvpDeadlineState.trim() !== '' ? new Date(rsvpDeadlineState).toISOString() : null,
     };
     
     sendInvitationMutation.mutate(formData as any);
@@ -842,23 +829,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="huntDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Startdatum *</FormLabel>
-                      <FormControl>
-                        <Input 
-                          type="date"
-                          id="huntDate"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div>
+                  <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                    Startdatum *
+                  </label>
+                  <Input 
+                    type="date"
+                    value={huntDateState}
+                    onChange={(e) => setHuntDateState(e.target.value)}
+                    className="mt-1"
+                  />
+                </div>
 
                 <FormField
                   control={form.control}
@@ -908,26 +889,20 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 />
               </div>
 
-              <FormField
-                control={form.control}
-                name="rsvpDeadline"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Sista svarsdatum</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="date"
-                        id="rsvpDeadline"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      När ska deltagarna senast svara på inbjudan?
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div>
+                <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                  Sista svarsdatum
+                </label>
+                <Input 
+                  type="date"
+                  value={rsvpDeadlineState}
+                  onChange={(e) => setRsvpDeadlineState(e.target.value)}
+                  className="mt-1"
+                />
+                <p className="text-sm text-muted-foreground mt-1">
+                  När ska deltagarna senast svara på inbjudan?
+                </p>
+              </div>
             </CardContent>
           </Card>
 
