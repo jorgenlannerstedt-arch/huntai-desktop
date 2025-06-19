@@ -786,7 +786,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     <FormItem>
                       <FormLabel>Startdatum *</FormLabel>
                       <FormControl>
-                        <Input type="date" {...field} />
+                        <Input 
+                          type="date" 
+                          {...field}
+                          onChange={(e) => {
+                            console.log("huntDate changed:", e.target.value);
+                            field.onChange(e.target.value);
+                          }}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -848,7 +855,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   <FormItem>
                     <FormLabel>Sista svarsdatum</FormLabel>
                     <FormControl>
-                      <Input type="date" {...field} />
+                      <Input 
+                        type="date" 
+                        {...field}
+                        onChange={(e) => {
+                          console.log("rsvpDeadline changed:", e.target.value);
+                          field.onChange(e.target.value);
+                        }}
+                      />
                     </FormControl>
                     <FormDescription>
                       När ska deltagarna senast svara på inbjudan?
