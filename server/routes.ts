@@ -2186,6 +2186,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
       const updateData = { ...req.body };
       console.log("PUT /api/hunt-invitations/:id - Raw request body:", JSON.stringify(req.body, null, 2));
+      console.log("DEBUG: req.body.huntDate:", req.body.huntDate, "type:", typeof req.body.huntDate);
+      console.log("DEBUG: req.body.rsvpDeadline:", req.body.rsvpDeadline, "type:", typeof req.body.rsvpDeadline);
+      console.log("DEBUG: req.body.huntEndDate:", req.body.huntEndDate, "type:", typeof req.body.huntEndDate);
       
       // Convert ISO strings to Date objects for Drizzle, set to null if empty
       console.log("DEBUG: Before huntDate conversion:", updateData.huntDate, "type:", typeof updateData.huntDate);
