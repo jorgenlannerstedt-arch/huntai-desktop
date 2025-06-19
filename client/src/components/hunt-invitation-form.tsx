@@ -720,7 +720,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <MapPin className="h-5 w-5" />
-                Plats och mötespunkt
+                Plats och samlingsplats
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -729,7 +729,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 name="meetingPoint"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Mötespunkt</FormLabel>
+                    <FormLabel>Samlingsplats</FormLabel>
                     <FormControl>
                       <Input placeholder="T.ex. Bergsvik skjutbana, parkering" {...field} />
                     </FormControl>
