@@ -531,7 +531,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       ...(mapsUrl && { mapsUrl }),
     };
     
-    console.log("Final converted object:", converted);
+
     
     return converted;
   };
