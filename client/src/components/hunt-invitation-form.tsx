@@ -551,12 +551,24 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const handleSaveDraft = async () => {
     // Trigger form validation but don't stop on errors for draft
     const data = form.getValues();
+    
+    // Get date values from refs
+    const huntDateValue = huntDateRef.current?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineRef.current?.value || "";
+    
     console.log("handleSaveDraft - form.getValues():", data);
-    console.log("huntDate value:", data.huntDate, typeof data.huntDate);
-    console.log("rsvpDeadline value:", data.rsvpDeadline, typeof data.rsvpDeadline);
+    console.log("huntDate from ref:", huntDateValue);
+    console.log("rsvpDeadline from ref:", rsvpDeadlineValue);
+    
+    // Merge ref values with form data
+    const dataWithDates = {
+      ...data,
+      huntDate: huntDateValue,
+      rsvpDeadline: rsvpDeadlineValue,
+    };
     
     const formData = {
-      ...convertFormDataForServer(data),
+      ...convertFormDataForServer(dataWithDates),
       status: "utkast"
     };
     saveDraftMutation.mutate(formData as any);
@@ -584,7 +596,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
 
     const data = form.getValues();
-    const formData = convertFormDataForServer(data);
+    
+    // Get date values from refs
+    const huntDateValue = huntDateRef.current?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineRef.current?.value || "";
+    
+    console.log("handleSendNow - huntDate from ref:", huntDateValue);
+    console.log("handleSendNow - rsvpDeadline from ref:", rsvpDeadlineValue);
+    
+    // Merge ref values with form data
+    const dataWithDates = {
+      ...data,
+      huntDate: huntDateValue,
+      rsvpDeadline: rsvpDeadlineValue,
+    };
+    
+    const formData = convertFormDataForServer(dataWithDates);
     sendInvitationMutation.mutate(formData as any);
   };
 
