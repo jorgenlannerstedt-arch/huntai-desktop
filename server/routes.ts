@@ -2234,8 +2234,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
         query += ` WHERE id = ${invitationId} RETURNING *`;
         
         const result = await db.execute(sql`${sql.raw(query)}`);
-        const updated = result.rows[0];
-        res.json(updated);
+        const updated = result.rows[0] as any;
+        
+        // Convert database column names to camelCase for client consistency
+        const formattedResult = {
+          id: updated.id,
+          creatorId: updated.creator_id,
+          propertyId: updated.property_id,
+          title: updated.title,
+          description: updated.description,
+          huntHosts: updated.hunt_hosts,
+          headerImageUrl: updated.header_image_url,
+          huntDate: updated.hunt_date,
+          huntEndDate: updated.hunt_end_date,
+          huntTime: updated.hunt_time,
+          endTime: updated.end_time,
+          meetingPoint: updated.meeting_point,
+          googleMapsAddress: updated.google_maps_address,
+          radioFrequency: updated.radio_frequency,
+          allowedAnimals: updated.allowed_animals,
+          animalQuotas: updated.animal_quotas,
+          securityDetails: updated.security_details,
+          securityTemplate: updated.security_template,
+          wehuntCode: updated.wehunt_code,
+          autoConnectAcceptedUsers: updated.auto_connect_accepted_users,
+          huntLeaderName: updated.hunt_leader_name,
+          huntLeaderPhone: updated.hunt_leader_phone,
+          huntLeaderEmail: updated.hunt_leader_email,
+          drivingInstructions: updated.driving_instructions,
+          mapsUrl: updated.maps_url,
+          additionalNotes: updated.additional_notes,
+          maxParticipants: updated.max_participants,
+          requiresRsvp: updated.requires_rsvp,
+          rsvpDeadline: updated.rsvp_deadline,
+          isPublic: updated.is_public,
+          showParticipantsToAll: updated.show_participants_to_all,
+          status: updated.status,
+          createdAt: updated.created_at,
+          updatedAt: updated.updated_at,
+        };
+        
+        res.json(formattedResult);
       } else {
         const updated = await storage.updateHuntInvitation(invitationId, updateData);
         console.log("Updated invitation from storage:", JSON.stringify(updated, null, 2));
