@@ -171,6 +171,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       };
       
       console.log("Draft data with forced dates:", draftData);
+      console.log("huntDateState value:", huntDateState);
+      console.log("rsvpDeadlineState value:", rsvpDeadlineState);
       
       let invitation: any;
       if (initialData?.id) {
