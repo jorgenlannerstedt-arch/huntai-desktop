@@ -545,6 +545,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const huntDateValue = huntDateInput?.value || "";
     const rsvpDeadlineValue = rsvpDeadlineInput?.value || "";
     
+    // Debug alert to verify values
+    alert(`Debug - huntDate: "${huntDateValue}", rsvpDeadline: "${rsvpDeadlineValue}"`);
+    
     // Get form values
     const data = form.getValues();
     
@@ -555,10 +558,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       rsvpDeadline: rsvpDeadlineValue,
     };
     
+    console.log("Data being sent to convertFormDataForServer:", dataWithCorrectDates);
+    
     const formData = {
       ...convertFormDataForServer(dataWithCorrectDates),
       status: "utkast"
     };
+    
+    console.log("Final formData being sent to server:", formData);
     
     saveDraftMutation.mutate(formData as any);
   };
