@@ -2136,7 +2136,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const invitations = await storage.getHuntInvitations(userId);
-      res.json(invitations);
+      
+      // Serialize dates properly for JSON response
+      const serializedInvitations = invitations.map(invitation => ({
+        ...invitation,
+        huntDate: invitation.huntDate?.toISOString() || null,
+        huntEndDate: invitation.huntEndDate?.toISOString() || null,
+        rsvpDeadline: invitation.rsvpDeadline?.toISOString() || null,
+        createdAt: invitation.createdAt?.toISOString() || null,
+        updatedAt: invitation.updatedAt?.toISOString() || null,
+      }));
+      
+      res.json(serializedInvitations);
     } catch (error) {
       console.error("Error fetching hunt invitations:", error);
       res.status(500).json({ message: "Failed to fetch hunt invitations" });
