@@ -2185,8 +2185,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Convert date strings to Date objects, handle empty strings
       const updateData = { ...req.body };
+      console.log("PUT /api/hunt-invitations/:id - Raw request body:", JSON.stringify(req.body, null, 2));
+      
       if (updateData.huntDate && typeof updateData.huntDate === 'string' && updateData.huntDate.trim() !== '') {
         updateData.huntDate = new Date(updateData.huntDate);
+        console.log("Converted huntDate:", updateData.huntDate);
       } else if (updateData.huntDate === '') {
         updateData.huntDate = null;
       }
