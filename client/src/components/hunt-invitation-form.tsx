@@ -66,8 +66,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
-  const huntDateRef = useRef<HTMLInputElement>(null);
-  const rsvpDeadlineRef = useRef<HTMLInputElement>(null);
+
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
@@ -86,15 +85,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
   });
   
-  // Add separate state for dates to bypass form issues
-  const [huntDate, setHuntDate] = useState(initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : "");
-  const [rsvpDeadline, setRsvpDeadline] = useState(initialData?.rsvpDeadline ? new Date(initialData.rsvpDeadline).toISOString().split('T')[0] : "");
-  
-  // Debug state values
-  useEffect(() => {
-    console.log("Current huntDate state:", huntDate);
-    console.log("Current rsvpDeadline state:", rsvpDeadline);
-  }, [huntDate, rsvpDeadline]);
+
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
@@ -549,50 +540,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
-    alert("handleSaveDraft called!");
-    
-    // Get all date inputs by type
-    const allDateInputs = document.querySelectorAll('input[type="date"]') as NodeListOf<HTMLInputElement>;
-    
-    console.log("=== SAVE DRAFT DEBUG ===");
-    console.log("Total date inputs found:", allDateInputs.length);
-    
-    let huntDateValue = "";
-    let rsvpDeadlineValue = "";
-    
-    // Log all date inputs and their values
-    allDateInputs.forEach((input, index) => {
-      console.log(`Date input ${index}:`, input.value);
-      if (index === 0) huntDateValue = input.value || "";
-      if (index === 1) rsvpDeadlineValue = input.value || "";
-    });
-    
-    console.log("Final huntDate:", huntDateValue);
-    console.log("Final rsvpDeadline:", rsvpDeadlineValue);
-    
-    // Also try refs
-    console.log("huntDateRef current:", huntDateRef.current?.value);
-    console.log("rsvpDeadlineRef current:", rsvpDeadlineRef.current?.value);
-    
-    // Trigger form validation but don't stop on errors for draft
+    // Get form values - dates should now work correctly with React Hook Form
     const data = form.getValues();
-    console.log("Form data:", data);
-    
-    // Merge DOM values with form data
-    const dataWithDates = {
-      ...data,
-      huntDate: huntDateValue,
-      rsvpDeadline: rsvpDeadlineValue,
-    };
-    
-    console.log("Data with dates:", dataWithDates);
     
     const formData = {
-      ...convertFormDataForServer(dataWithDates),
+      ...convertFormDataForServer(data),
       status: "utkast"
     };
-    
-    console.log("Final form data to save:", formData);
     saveDraftMutation.mutate(formData as any);
   };
 
@@ -618,22 +572,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
 
     const data = form.getValues();
-    
-    // Get date values from refs
-    const huntDateValue = huntDateRef.current?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineRef.current?.value || "";
-    
-    console.log("handleSendNow - huntDate from ref:", huntDateValue);
-    console.log("handleSendNow - rsvpDeadline from ref:", rsvpDeadlineValue);
-    
-    // Merge ref values with form data
-    const dataWithDates = {
-      ...data,
-      huntDate: huntDateValue,
-      rsvpDeadline: rsvpDeadlineValue,
-    };
-    
-    const formData = convertFormDataForServer(dataWithDates);
+    const formData = convertFormDataForServer(data);
     sendInvitationMutation.mutate(formData as any);
   };
 
@@ -869,17 +808,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                    Startdatum *
-                  </label>
-                  <input 
-                    type="date" 
-                    ref={huntDateRef}
-                    defaultValue={huntDate}
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
-                  />
-                </div>
+                <FormField
+                  control={form.control}
+                  name="huntDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Startdatum *</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="date"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 <FormField
                   control={form.control}
@@ -929,20 +873,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 />
               </div>
 
-              <div>
-                <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                  Sista svarsdatum
-                </label>
-                <input 
-                  type="date" 
-                  ref={rsvpDeadlineRef}
-                  defaultValue={rsvpDeadline}
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
-                />
-                <p className="text-sm text-muted-foreground mt-1">
-                  När ska deltagarna senast svara på inbjudan?
-                </p>
-              </div>
+              <FormField
+                control={form.control}
+                name="rsvpDeadline"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Sista svarsdatum</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="date"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      När ska deltagarna senast svara på inbjudan?
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </CardContent>
           </Card>
 
