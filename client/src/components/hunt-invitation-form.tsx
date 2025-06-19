@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText, Upload, Download } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS } from "@shared/schema";
 
@@ -48,6 +48,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const csvInputRef = useRef<HTMLInputElement>(null);
   const [headerImage, setHeaderImage] = useState<string | null>(null);
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
@@ -137,6 +138,78 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
 
   const removeRecipient = (email: string) => {
     setRecipients(recipients.filter(r => r.email !== email));
+  };
+
+  const parseCSV = (csvText: string): Array<{ email: string; name?: string }> => {
+    const lines = csvText.split('\n').filter(line => line.trim());
+    const contacts: Array<{ email: string; name?: string }> = [];
+    
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+      
+      // Handle both comma and semicolon separators
+      const parts = line.split(/[,;]/).map(part => part.trim().replace(/"/g, ''));
+      
+      if (parts.length >= 1) {
+        const email = parts[0];
+        const name = parts[1] || undefined;
+        
+        // Basic email validation
+        if (email.includes('@') && email.includes('.')) {
+          contacts.push({ email, name });
+        }
+      }
+    }
+    
+    return contacts;
+  };
+
+  const handleCSVUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const csvText = e.target?.result as string;
+        const newContacts = parseCSV(csvText);
+        
+        // Merge with existing recipients, avoiding duplicates
+        const existingEmails = new Set(recipients.map(r => r.email));
+        const uniqueNewContacts = newContacts.filter(contact => !existingEmails.has(contact.email));
+        
+        setRecipients([...recipients, ...uniqueNewContacts]);
+        
+        toast({
+          title: "Kontakter importerade",
+          description: `${uniqueNewContacts.length} nya kontakter har lagts till.`,
+        });
+      } catch (error) {
+        toast({
+          title: "Fel vid import",
+          description: "Kunde inte läsa CSV-filen. Kontrollera att formatet är korrekt.",
+          variant: "destructive",
+        });
+      }
+    };
+    
+    reader.readAsText(file);
+    // Reset file input
+    if (csvInputRef.current) {
+      csvInputRef.current.value = '';
+    }
+  };
+
+  const downloadSampleCSV = () => {
+    const sampleData = "email,namn\njohn.doe@example.com,John Doe\njane.smith@example.com,Jane Smith\ntest.user@example.com,Test User";
+    const blob = new Blob([sampleData], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kontaktlista_mall.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
   };
 
   const onSubmit = (data: FormData) => {
@@ -608,6 +681,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
+              {/* Manual entry */}
               <div className="flex gap-2">
                 <Input
                   placeholder="E-postadress"
@@ -627,25 +701,83 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                 </Button>
               </div>
 
+              {/* CSV Import */}
+              <div className="border-t pt-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-sm font-medium">Importera från CSV-fil</h4>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={downloadSampleCSV}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    Ladda ner mall
+                  </Button>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => csvInputRef.current?.click()}
+                    className="flex-1"
+                  >
+                    <Upload className="h-4 w-4 mr-2" />
+                    Välj CSV-fil
+                  </Button>
+                </div>
+                
+                <p className="text-xs text-gray-600 mt-2">
+                  CSV-format: email,namn (en kontakt per rad). Namn är valfritt.
+                </p>
+                
+                <input
+                  ref={csvInputRef}
+                  type="file"
+                  accept=".csv,.txt"
+                  onChange={handleCSVUpload}
+                  className="hidden"
+                />
+              </div>
+
               {recipients.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {recipients.map((recipient, index) => (
-                    <Badge key={index} variant="secondary" className="flex items-center gap-1">
-                      {recipient.name || recipient.email}
-                      <button
-                        type="button"
-                        onClick={() => removeRecipient(recipient.email)}
-                        className="ml-1 hover:text-destructive"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </Badge>
-                  ))}
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium">
+                      {recipients.length} mottagare tillagda
+                    </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setRecipients([])}
+                      className="text-red-600 hover:text-red-700"
+                    >
+                      <X className="h-4 w-4 mr-1" />
+                      Rensa alla
+                    </Button>
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
+                    {recipients.map((recipient, index) => (
+                      <Badge key={index} variant="secondary" className="flex items-center gap-1">
+                        {recipient.name || recipient.email}
+                        <button
+                          type="button"
+                          onClick={() => removeRecipient(recipient.email)}
+                          className="ml-1 hover:text-destructive"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+                      </Badge>
+                    ))}
+                  </div>
                 </div>
               )}
 
               <p className="text-sm text-gray-600">
-                Lägg till e-postadresser för personer du vill bjuda in. Du kan också spara utkastet och lägga till mottagare senare.
+                Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare.
               </p>
             </CardContent>
           </Card>
