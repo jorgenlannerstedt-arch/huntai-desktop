@@ -63,6 +63,8 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   const [currentName, setCurrentName] = useState("");
   const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string }>>({});
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
+  const [locationInput, setLocationInput] = useState("");
+  const [mapsUrl, setMapsUrl] = useState("");
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
@@ -272,11 +274,44 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
     }
   };
 
+  const isCoordinates = (input: string): boolean => {
+    // Check for common coordinate formats: "lat,lng" or "lat, lng"
+    const coordPattern = /^-?\d+\.?\d*\s*,\s*-?\d+\.?\d*$/;
+    return coordPattern.test(input.trim());
+  };
+
+  const generateMapsUrl = (location: string): string => {
+    if (!location.trim()) return "";
+    
+    if (isCoordinates(location)) {
+      // Clean coordinates format
+      const cleanCoords = location.replace(/\s/g, "");
+      return `https://www.google.com/maps/search/?api=1&query=${cleanCoords}`;
+    } else {
+      // Address format
+      const encodedAddress = encodeURIComponent(location.trim());
+      return `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+    }
+  };
+
+  const handleLocationChange = (value: string) => {
+    setLocationInput(value);
+    const url = generateMapsUrl(value);
+    setMapsUrl(url);
+    
+    if (url) {
+      // Auto-generate driving instructions with Google Maps link
+      const instructions = `Navigera till: ${value}\n\nGoogle Maps länk: ${url}\n\nYtterligare instruktioner:\n`;
+      form.setValue("drivingInstructions", instructions);
+    }
+  };
+
   const onSubmit = (data: FormData) => {
     const formData = {
       ...data,
       animalQuotas,
       ...(headerImage && { headerImageUrl: headerImage }),
+      ...(mapsUrl && { mapsUrl }),
     };
     createInvitationMutation.mutate(formData);
   };
@@ -513,6 +548,37 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                 )}
               />
 
+              {/* Google Maps Integration */}
+              <div className="space-y-3">
+                <label className="text-sm font-medium">Navigering med Google Maps</label>
+                <div className="space-y-2">
+                  <Input
+                    placeholder="Ange adress eller koordinater (t.ex. 59.3293, 18.0686)"
+                    value={locationInput}
+                    onChange={(e) => handleLocationChange(e.target.value)}
+                  />
+                  <p className="text-xs text-gray-600">
+                    Skriv in en adress eller copy/paste koordinater från Google Maps. 
+                    Detta genererar automatiskt en navigeringslänk för deltagarna.
+                  </p>
+                  
+                  {mapsUrl && (
+                    <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
+                      <MapPin className="h-4 w-4 text-blue-600" />
+                      <span className="text-sm text-blue-700">Google Maps länk skapad</span>
+                      <a 
+                        href={mapsUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-blue-600 hover:text-blue-800 text-sm underline"
+                      >
+                        Testa länk
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <FormField
                 control={form.control}
                 name="drivingInstructions"
@@ -526,6 +592,9 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                         {...field} 
                       />
                     </FormControl>
+                    <FormDescription>
+                      Ytterligare instruktioner som komplement till Google Maps länken ovan.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}

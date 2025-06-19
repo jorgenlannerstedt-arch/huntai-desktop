@@ -719,6 +719,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   huntLeaderPhone: varchar("hunt_leader_phone"),
   huntLeaderEmail: varchar("hunt_leader_email"),
   drivingInstructions: text("driving_instructions"),
+  mapsUrl: varchar("maps_url"),
   additionalNotes: text("additional_notes"),
   maxParticipants: integer("max_participants"),
   requiresRsvp: boolean("requires_rsvp").default(true),
