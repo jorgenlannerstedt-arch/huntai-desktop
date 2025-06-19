@@ -12,10 +12,10 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
   });
 
   const sizeClasses = {
-    small: 'w-8 h-8',
-    medium: 'w-12 h-12', 
-    large: 'w-16 h-16',
-    'extra-large': 'w-24 h-24'
+    small: 'h-8',
+    medium: 'h-12', 
+    large: 'h-16',
+    'extra-large': 'h-24'
   };
   
   const textSizeClasses = {
@@ -28,13 +28,11 @@ export default function Logo({ size = 'medium', className = '' }: LogoProps) {
   // Show custom app logo if set, otherwise default to HB
   if (appSettings?.logoUrl) {
     return (
-      <div className={`${sizeClasses[size]} rounded-full overflow-hidden ${className}`}>
-        <img 
-          src={appSettings.logoUrl} 
-          alt="Huntbook" 
-          className="w-full h-full object-cover"
-        />
-      </div>
+      <img 
+        src={appSettings.logoUrl} 
+        alt="Huntbook" 
+        className={`${sizeClasses[size]} w-auto object-contain ${className}`}
+      />
     );
   }
 

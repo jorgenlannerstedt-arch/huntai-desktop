@@ -160,6 +160,15 @@ export interface IStorage {
   getGuestHunterInvitationByQr(qrCode: string): Promise<GuestHunterInvitation | undefined>;
   updateGuestHunterInvitation(id: number, updates: Partial<GuestHunterInvitation>): Promise<GuestHunterInvitation>;
   deleteGuestHunterInvitation(id: number): Promise<void>;
+  
+  // Hunt invitation operations
+  createHuntInvitation(invitation: InsertHuntInvitation): Promise<HuntInvitation>;
+  getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[] }>>;
+  getHuntInvitation(id: number): Promise<HuntInvitation & { recipients: HuntInvitationRecipient[], creator: User, property?: HuntingProperty } | undefined>;
+  updateHuntInvitation(id: number, updates: Partial<HuntInvitation>): Promise<HuntInvitation>;
+  deleteHuntInvitation(id: number): Promise<void>;
+  addHuntInvitationRecipients(invitationId: number, recipients: InsertHuntInvitationRecipient[]): Promise<HuntInvitationRecipient[]>;
+  updateRsvpStatus(recipientId: number, status: string, plusOnes?: number, specialRequests?: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {

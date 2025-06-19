@@ -694,3 +694,86 @@ export const COUNTRIES = [
   { code: "AU", name: "Australien", flag: "🇦🇺" },
   { code: "NZ", name: "Nya Zeeland", flag: "🇳🇿" }
 ] as const;
+
+// Hunt invitations table for Paperless Post-style invitations
+export const huntInvitations = pgTable("hunt_invitations", {
+  id: serial("id").primaryKey(),
+  creatorId: varchar("creator_id").notNull().references(() => users.id),
+  propertyId: integer("property_id").references(() => huntingProperties.id),
+  title: varchar("title").notNull(),
+  description: text("description"),
+  headerImageUrl: varchar("header_image_url"),
+  huntDate: timestamp("hunt_date").notNull(),
+  huntTime: varchar("hunt_time"),
+  endTime: varchar("end_time"),
+  meetingPoint: varchar("meeting_point"),
+  radioFrequency: varchar("radio_frequency"),
+  allowedAnimals: text("allowed_animals").array(),
+  securityDetails: text("security_details"),
+  huntLeaderName: varchar("hunt_leader_name"),
+  huntLeaderPhone: varchar("hunt_leader_phone"),
+  huntLeaderEmail: varchar("hunt_leader_email"),
+  drivingInstructions: text("driving_instructions"),
+  additionalNotes: text("additional_notes"),
+  maxParticipants: integer("max_participants"),
+  requiresRsvp: boolean("requires_rsvp").default(true),
+  rsvpDeadline: timestamp("rsvp_deadline"),
+  isPublic: boolean("is_public").default(false),
+  status: varchar("status").default("draft"), // draft, sent, cancelled
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Hunt invitation recipients
+export const huntInvitationRecipients = pgTable("hunt_invitation_recipients", {
+  id: serial("id").primaryKey(),
+  invitationId: integer("invitation_id").notNull().references(() => huntInvitations.id, { onDelete: "cascade" }),
+  recipientEmail: varchar("recipient_email").notNull(),
+  recipientName: varchar("recipient_name"),
+  userId: varchar("user_id").references(() => users.id), // If recipient is a registered user
+  status: varchar("status").default("pending"), // pending, accepted, declined, maybe
+  rsvpAt: timestamp("rsvp_at"),
+  plusOnes: integer("plus_ones").default(0),
+  specialRequests: text("special_requests"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Relations for hunt invitations
+export const huntInvitationsRelations = relations(huntInvitations, ({ one, many }) => ({
+  creator: one(users, {
+    fields: [huntInvitations.creatorId],
+    references: [users.id],
+  }),
+  property: one(huntingProperties, {
+    fields: [huntInvitations.propertyId],
+    references: [huntingProperties.id],
+  }),
+  recipients: many(huntInvitationRecipients),
+}));
+
+export const huntInvitationRecipientsRelations = relations(huntInvitationRecipients, ({ one }) => ({
+  invitation: one(huntInvitations, {
+    fields: [huntInvitationRecipients.invitationId],
+    references: [huntInvitations.id],
+  }),
+  user: one(users, {
+    fields: [huntInvitationRecipients.userId],
+    references: [users.id],
+  }),
+}));
+
+export type HuntInvitation = typeof huntInvitations.$inferSelect;
+export type InsertHuntInvitation = typeof huntInvitations.$inferInsert;
+export type HuntInvitationRecipient = typeof huntInvitationRecipients.$inferSelect;
+export type InsertHuntInvitationRecipient = typeof huntInvitationRecipients.$inferInsert;
+
+export const insertHuntInvitationSchema = createInsertSchema(huntInvitations).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertHuntInvitationRecipientSchema = createInsertSchema(huntInvitationRecipients).omit({
+  id: true,
+  createdAt: true,
+});
