@@ -26,10 +26,7 @@ export default function HuntInvitations() {
 
   const deleteInvitationMutation = useMutation({
     mutationFn: async (id: number) => {
-      return await fetch(`/api/hunt-invitations/${id}`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-      });
+      return await apiRequest(`/api/hunt-invitations/${id}`, "DELETE");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
@@ -38,10 +35,10 @@ export default function HuntInvitations() {
         description: "Jaktinbjudan har raderats",
       });
     },
-    onError: () => {
+    onError: (error: any) => {
       toast({
         title: "Fel",
-        description: "Kunde inte radera jaktinbjudan",
+        description: error.message || "Kunde inte radera jaktinbjudan",
         variant: "destructive",
       });
     },
@@ -54,22 +51,19 @@ export default function HuntInvitations() {
 
   const sendInvitationMutation = useMutation({
     mutationFn: async (id: number) => {
-      return await fetch(`/api/hunt-invitations/${id}/send`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-      });
+      return await apiRequest(`/api/hunt-invitations/${id}/send`, "POST", {});
     },
-    onSuccess: () => {
+    onSuccess: (result: any) => {
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
       toast({
         title: "Skickad",
-        description: "Jaktinbjudan har skickats till alla mottagare",
+        description: result.message || "Jaktinbjudan har skickats till alla mottagare",
       });
     },
-    onError: () => {
+    onError: (error: any) => {
       toast({
         title: "Fel",
-        description: "Kunde inte skicka jaktinbjudan",
+        description: error.message || "Kunde inte skicka jaktinbjudan",
         variant: "destructive",
       });
     },
