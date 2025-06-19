@@ -139,6 +139,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     },
   });
 
+  // Debug form values
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      console.log("Form values changed:", values);
+      console.log("huntDate:", values.huntDate);
+      console.log("rsvpDeadline:", values.rsvpDeadline);
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
+
   const saveDraftMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       const draftData = { ...data, status: "utkast" };
