@@ -2174,6 +2174,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.put("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
     try {
+      console.error("=== PUT HUNT INVITATION ROUTE HIT ===");
       const invitationId = parseInt(req.params.id);
       const userId = req.user.claims.sub;
       
@@ -2222,9 +2223,42 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       console.log("Final updateData being sent to storage:", JSON.stringify(updateData, null, 2));
-      const updated = await storage.updateHuntInvitation(invitationId, updateData);
-      console.log("Updated invitation from storage:", JSON.stringify(updated, null, 2));
-      res.json(updated);
+      
+      // Use raw SQL to bypass any Drizzle date conversion issues
+      if (updateData.huntDate || updateData.rsvpDeadline) {
+        const { sql } = await import('drizzle-orm');
+        const { db } = await import('./db');
+        
+        const sqlParts = [];
+        const params = [];
+        
+        if (updateData.huntDate !== undefined) {
+          sqlParts.push('hunt_date = ' + (updateData.huntDate ? '$' + (params.length + 1) + '::timestamp' : 'NULL'));
+          if (updateData.huntDate) params.push(updateData.huntDate.toISOString());
+        }
+        
+        if (updateData.rsvpDeadline !== undefined) {
+          sqlParts.push('rsvp_deadline = ' + (updateData.rsvpDeadline ? '$' + (params.length + 1) + '::timestamp' : 'NULL'));
+          if (updateData.rsvpDeadline) params.push(updateData.rsvpDeadline.toISOString());
+        }
+        
+        sqlParts.push('updated_at = NOW()');
+        
+        const query = `UPDATE hunt_invitations SET ${sqlParts.join(', ')} WHERE id = $${params.length + 1} RETURNING *`;
+        params.push(invitationId);
+        
+        console.error("Executing raw SQL:", query);
+        console.error("With params:", params);
+        
+        const result = await db.execute(sql.raw(query, params));
+        const updated = result.rows[0];
+        console.error("Raw SQL result:", updated);
+        res.json(updated);
+      } else {
+        const updated = await storage.updateHuntInvitation(invitationId, updateData);
+        console.log("Updated invitation from storage:", JSON.stringify(updated, null, 2));
+        res.json(updated);
+      }
     } catch (error) {
       console.error("Error updating hunt invitation:", error);
       res.status(500).json({ message: "Failed to update hunt invitation" });
