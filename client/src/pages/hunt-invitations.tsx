@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -9,10 +9,15 @@ import Navigation from "@/components/navigation";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
 import { formatDistanceToNow } from "date-fns";
 import { sv } from "date-fns/locale";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function HuntInvitations() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedInvitation, setSelectedInvitation] = useState<any>(null);
+  const [showEditForm, setShowEditForm] = useState(false);
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const { data: invitations = [], isLoading } = useQuery({
     queryKey: ["/api/hunt-invitations"],
