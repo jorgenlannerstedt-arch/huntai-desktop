@@ -487,25 +487,28 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const onSubmit = (data: FormData) => {
-    const formData = {
+    const formData = convertFormDataForServer(data);
+    createInvitationMutation.mutate(formData as any);
+  }
+
+  const convertFormDataForServer = (data: any) => {
+    return {
       ...data,
+      huntDate: data.huntDate ? new Date(data.huntDate).toISOString() : null,
+      huntEndDate: data.huntEndDate ? new Date(data.huntEndDate).toISOString() : null,
+      rsvpDeadline: data.rsvpDeadline ? new Date(data.rsvpDeadline).toISOString() : null,
       animalQuotas,
       huntHosts,
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
-    createInvitationMutation.mutate(formData as any);
-  }
+  };
 
   const handleSaveDraft = async () => {
     // Trigger form validation but don't stop on errors for draft
     const data = form.getValues();
     const formData = {
-      ...data,
-      animalQuotas,
-      huntHosts,
-      ...(headerImage && { headerImageUrl: headerImage }),
-      ...(mapsUrl && { mapsUrl }),
+      ...convertFormDataForServer(data),
       status: "utkast"
     };
     saveDraftMutation.mutate(formData as any);
@@ -533,15 +536,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
 
     const data = form.getValues();
-    const formData = {
-      ...data,
-      animalQuotas,
-      huntHosts,
-      ...(headerImage && { headerImageUrl: headerImage }),
-      ...(mapsUrl && { mapsUrl }),
-    };
+    const formData = convertFormDataForServer(data);
     sendInvitationMutation.mutate(formData as any);
-  };;
+  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
