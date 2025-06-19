@@ -45,7 +45,22 @@ export default function HuntInvitations() {
   });
 
   const handleEdit = (invitation: any) => {
-    setSelectedInvitation(invitation);
+    // Transform snake_case database fields to camelCase for the form
+    const transformedInvitation = {
+      ...invitation,
+      huntDate: invitation.hunt_date || invitation.huntDate,
+      huntEndDate: invitation.hunt_end_date || invitation.huntEndDate,
+      rsvpDeadline: invitation.rsvp_deadline || invitation.rsvpDeadline,
+      propertyId: invitation.property_id || invitation.propertyId,
+      creatorId: invitation.creator_id || invitation.creatorId,
+      createdAt: invitation.created_at || invitation.createdAt,
+      updatedAt: invitation.updated_at || invitation.updatedAt
+    };
+    
+    console.log("Original invitation data:", invitation);
+    console.log("Transformed invitation data:", transformedInvitation);
+    
+    setSelectedInvitation(transformedInvitation);
     setShowEditForm(true);
   };
 
