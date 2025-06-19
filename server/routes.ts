@@ -2096,5 +2096,117 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   const httpServer = createServer(app);
+  // Hunt Invitation Routes
+  app.post("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invitationData = { ...req.body, creatorId: userId };
+      
+      const invitation = await storage.createHuntInvitation(invitationData);
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error creating hunt invitation:", error);
+      res.status(500).json({ message: "Failed to create hunt invitation" });
+    }
+  });
+
+  app.get("/api/hunt-invitations", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invitations = await storage.getHuntInvitations(userId);
+      res.json(invitations);
+    } catch (error) {
+      console.error("Error fetching hunt invitations:", error);
+      res.status(500).json({ message: "Failed to fetch hunt invitations" });
+    }
+  });
+
+  app.get("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const invitation = await storage.getHuntInvitation(invitationId);
+      
+      if (!invitation) {
+        return res.status(404).json({ message: "Hunt invitation not found" });
+      }
+      
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error fetching hunt invitation:", error);
+      res.status(500).json({ message: "Failed to fetch hunt invitation" });
+    }
+  });
+
+  app.put("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // First check if the user owns this invitation
+      const existing = await storage.getHuntInvitation(invitationId);
+      if (!existing || existing.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      const updated = await storage.updateHuntInvitation(invitationId, req.body);
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating hunt invitation:", error);
+      res.status(500).json({ message: "Failed to update hunt invitation" });
+    }
+  });
+
+  app.delete("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // First check if the user owns this invitation
+      const existing = await storage.getHuntInvitation(invitationId);
+      if (!existing || existing.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      await storage.deleteHuntInvitation(invitationId);
+      res.json({ message: "Hunt invitation deleted successfully" });
+    } catch (error) {
+      console.error("Error deleting hunt invitation:", error);
+      res.status(500).json({ message: "Failed to delete hunt invitation" });
+    }
+  });
+
+  app.post("/api/hunt-invitations/:id/recipients", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      const { recipients } = req.body;
+      
+      // First check if the user owns this invitation
+      const existing = await storage.getHuntInvitation(invitationId);
+      if (!existing || existing.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      const addedRecipients = await storage.addHuntInvitationRecipients(invitationId, recipients);
+      res.json(addedRecipients);
+    } catch (error) {
+      console.error("Error adding recipients:", error);
+      res.status(500).json({ message: "Failed to add recipients" });
+    }
+  });
+
+  app.put("/api/hunt-invitation-recipients/:id/rsvp", async (req, res) => {
+    try {
+      const recipientId = parseInt(req.params.id);
+      const { status, plusOnes, specialRequests } = req.body;
+      
+      await storage.updateRsvpStatus(recipientId, status, plusOnes, specialRequests);
+      res.json({ message: "RSVP updated successfully" });
+    } catch (error) {
+      console.error("Error updating RSVP:", error);
+      res.status(500).json({ message: "Failed to update RSVP" });
+    }
+  });
+
   return httpServer;
 }

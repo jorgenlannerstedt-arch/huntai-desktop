@@ -14,6 +14,8 @@ import {
   propertyInvitations,
   propertyMembers,
   guestHunterInvitations,
+  huntInvitations,
+  huntInvitationRecipients,
   type User,
   type UpsertUser,
   type Hunt,
@@ -45,6 +47,10 @@ import {
   type InsertPropertyMember,
   type GuestHunterInvitation,
   type InsertGuestHunterInvitation,
+  type HuntInvitation,
+  type InsertHuntInvitation,
+  type HuntInvitationRecipient,
+  type InsertHuntInvitationRecipient,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count, ne, isNull } from "drizzle-orm";
@@ -1292,6 +1298,95 @@ export class DatabaseStorage implements IStorage {
       .update(guestHunterInvitations)
       .set({ isActive: false })
       .where(eq(guestHunterInvitations.id, id));
+  }
+
+  // Hunt invitation operations
+  async createHuntInvitation(invitation: InsertHuntInvitation): Promise<HuntInvitation> {
+    const [newInvitation] = await db
+      .insert(huntInvitations)
+      .values(invitation)
+      .returning();
+    return newInvitation;
+  }
+
+  async getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[] }>> {
+    const invitations = await db
+      .select()
+      .from(huntInvitations)
+      .where(eq(huntInvitations.creatorId, creatorId))
+      .orderBy(desc(huntInvitations.createdAt));
+
+    const result = [];
+    for (const invitation of invitations) {
+      const recipients = await db
+        .select()
+        .from(huntInvitationRecipients)
+        .where(eq(huntInvitationRecipients.invitationId, invitation.id));
+      
+      result.push({ ...invitation, recipients });
+    }
+    
+    return result;
+  }
+
+  async getHuntInvitation(id: number): Promise<HuntInvitation & { recipients: HuntInvitationRecipient[], creator: User, property?: HuntingProperty } | undefined> {
+    const [invitation] = await db
+      .select({
+        invitation: huntInvitations,
+        creator: users,
+        property: huntingProperties,
+      })
+      .from(huntInvitations)
+      .leftJoin(users, eq(huntInvitations.creatorId, users.id))
+      .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+      .where(eq(huntInvitations.id, id));
+
+    if (!invitation) return undefined;
+
+    const recipients = await db
+      .select()
+      .from(huntInvitationRecipients)
+      .where(eq(huntInvitationRecipients.invitationId, id));
+
+    return {
+      ...invitation.invitation,
+      recipients,
+      creator: invitation.creator!,
+      property: invitation.property || undefined,
+    };
+  }
+
+  async updateHuntInvitation(id: number, updates: Partial<HuntInvitation>): Promise<HuntInvitation> {
+    const [updated] = await db
+      .update(huntInvitations)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(huntInvitations.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteHuntInvitation(id: number): Promise<void> {
+    await db.delete(huntInvitations).where(eq(huntInvitations.id, id));
+  }
+
+  async addHuntInvitationRecipients(invitationId: number, recipients: InsertHuntInvitationRecipient[]): Promise<HuntInvitationRecipient[]> {
+    const recipientsWithInvitationId = recipients.map(r => ({ ...r, invitationId }));
+    return await db
+      .insert(huntInvitationRecipients)
+      .values(recipientsWithInvitationId)
+      .returning();
+  }
+
+  async updateRsvpStatus(recipientId: number, status: string, plusOnes?: number, specialRequests?: string): Promise<void> {
+    await db
+      .update(huntInvitationRecipients)
+      .set({ 
+        status, 
+        rsvpAt: new Date(),
+        ...(plusOnes !== undefined && { plusOnes }),
+        ...(specialRequests !== undefined && { specialRequests })
+      })
+      .where(eq(huntInvitationRecipients.id, recipientId));
   }
 }
 

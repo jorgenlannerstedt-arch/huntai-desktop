@@ -1,0 +1,669 @@
+import { useState, useRef } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText } from "lucide-react";
+import { z } from "zod";
+import { SPECIES_OPTIONS } from "@shared/schema";
+
+const huntInvitationSchema = z.object({
+  title: z.string().min(1, "Titel krävs"),
+  description: z.string().optional(),
+  propertyId: z.number().optional(),
+  huntDate: z.string().min(1, "Jaktdatum krävs"),
+  huntTime: z.string().optional(),
+  endTime: z.string().optional(),
+  meetingPoint: z.string().optional(),
+  radioFrequency: z.string().optional(),
+  allowedAnimals: z.array(z.string()).optional(),
+  securityDetails: z.string().optional(),
+  huntLeaderName: z.string().optional(),
+  huntLeaderPhone: z.string().optional(),
+  huntLeaderEmail: z.string().optional(),
+  drivingInstructions: z.string().optional(),
+  additionalNotes: z.string().optional(),
+  maxParticipants: z.number().optional(),
+  requiresRsvp: z.boolean().default(true),
+  rsvpDeadline: z.string().optional(),
+  isPublic: z.boolean().default(false),
+});
+
+type FormData = z.infer<typeof huntInvitationSchema>;
+
+interface HuntInvitationFormProps {
+  onSuccess?: () => void;
+}
+
+export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProps) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [headerImage, setHeaderImage] = useState<string | null>(null);
+  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
+  const [currentEmail, setCurrentEmail] = useState("");
+  const [currentName, setCurrentName] = useState("");
+
+  // Fetch user's properties
+  const { data: properties = [] } = useQuery({
+    queryKey: ["/api/properties"],
+    retry: false,
+  });
+
+  const form = useForm<FormData>({
+    resolver: zodResolver(huntInvitationSchema),
+    defaultValues: {
+      title: "",
+      description: "",
+      huntDate: new Date().toISOString().split('T')[0],
+      huntTime: "",
+      endTime: "",
+      meetingPoint: "",
+      radioFrequency: "",
+      allowedAnimals: [],
+      securityDetails: "",
+      huntLeaderName: "",
+      huntLeaderPhone: "",
+      huntLeaderEmail: "",
+      drivingInstructions: "",
+      additionalNotes: "",
+      maxParticipants: undefined,
+      requiresRsvp: true,
+      rsvpDeadline: "",
+      isPublic: false,
+    },
+  });
+
+  const createInvitationMutation = useMutation({
+    mutationFn: async (data: FormData & { headerImageUrl?: string }) => {
+      return await apiRequest("/api/hunt-invitations", {
+        method: "POST",
+        body: JSON.stringify(data),
+      });
+    },
+    onSuccess: async (invitation) => {
+      // Add recipients if any
+      if (recipients.length > 0) {
+        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, {
+          method: "POST",
+          body: JSON.stringify({ recipients }),
+        });
+      }
+      
+      toast({
+        title: "Jaktinbjudan skapad",
+        description: "Din jaktinbjudan har skapats framgångsrikt!",
+      });
+      
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      onSuccess?.();
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte skapa jaktinbjudan. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setHeaderImage(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const addRecipient = () => {
+    if (currentEmail && !recipients.find(r => r.email === currentEmail)) {
+      setRecipients([...recipients, { email: currentEmail, name: currentName || undefined }]);
+      setCurrentEmail("");
+      setCurrentName("");
+    }
+  };
+
+  const removeRecipient = (email: string) => {
+    setRecipients(recipients.filter(r => r.email !== email));
+  };
+
+  const onSubmit = (data: FormData) => {
+    const formData = {
+      ...data,
+      ...(headerImage && { headerImageUrl: headerImage }),
+    };
+    createInvitationMutation.mutate(formData);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-6">
+      {/* Header Image Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Camera className="h-5 w-5" />
+            Rubrikbild
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          {headerImage ? (
+            <div className="relative">
+              <img 
+                src={headerImage} 
+                alt="Header" 
+                className="w-full h-48 object-cover rounded-lg"
+              />
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="absolute top-2 right-2"
+                onClick={() => setHeaderImage(null)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          ) : (
+            <div 
+              className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-gray-400 transition-colors"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <Camera className="h-12 w-12 mx-auto text-gray-400 mb-4" />
+              <p className="text-gray-600">Klicka för att ladda upp rubrikbild</p>
+              <p className="text-sm text-gray-500 mt-1">PNG, JPG upp till 10MB</p>
+            </div>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            className="hidden"
+          />
+        </CardContent>
+      </Card>
+
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          {/* Basic Information */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <FileText className="h-5 w-5" />
+                Grundläggande information
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Titel *</FormLabel>
+                    <FormControl>
+                      <Input placeholder="T.ex. Älgjakt Bergsvik 2024" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Beskrivning</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Beskriv jakten, vad deltagarna kan förvänta sig..." 
+                        className="min-h-[100px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="propertyId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Jaktmark</FormLabel>
+                    <Select onValueChange={(value) => field.onChange(parseInt(value))} value={field.value?.toString()}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Välj jaktmark (valfritt)" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {properties.map((property: any) => (
+                          <SelectItem key={property.id} value={property.id.toString()}>
+                            {property.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Date and Time */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Calendar className="h-5 w-5" />
+                Datum och tid
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="huntDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Jaktdatum *</FormLabel>
+                      <FormControl>
+                        <Input type="date" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="huntTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Starttid</FormLabel>
+                      <FormControl>
+                        <Input type="time" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="endTime"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Sluttid</FormLabel>
+                      <FormControl>
+                        <Input type="time" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <FormField
+                control={form.control}
+                name="rsvpDeadline"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Sista svarsdatum</FormLabel>
+                    <FormControl>
+                      <Input type="date" {...field} />
+                    </FormControl>
+                    <FormDescription>
+                      När ska deltagarna senast svara på inbjudan?
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Location and Meeting */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="h-5 w-5" />
+                Plats och mötespunkt
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="meetingPoint"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Mötespunkt</FormLabel>
+                    <FormControl>
+                      <Input placeholder="T.ex. Bergsvik skjutbana, parkering" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="drivingInstructions"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Körbeskrivning</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Detaljerad beskrivning av hur man tar sig till platsen..."
+                        className="min-h-[100px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Hunt Details */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Radio className="h-5 w-5" />
+                Jaktdetaljer
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="radioFrequency"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Radiofrekvens</FormLabel>
+                    <FormControl>
+                      <Input placeholder="T.ex. 155.475 MHz" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="allowedAnimals"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tillåtna djur att jaga</FormLabel>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 p-4 border rounded-lg">
+                      {SPECIES_OPTIONS.map((species) => (
+                        <div key={species} className="flex items-center space-x-2">
+                          <Checkbox
+                            id={species}
+                            checked={field.value?.includes(species) || false}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                field.onChange([...(field.value || []), species]);
+                              } else {
+                                field.onChange(field.value?.filter(s => s !== species) || []);
+                              }
+                            }}
+                          />
+                          <label htmlFor={species} className="text-sm capitalize">
+                            {species}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="securityDetails"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Säkerhetsdetaljer</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Viktiga säkerhetsregler, skjutsektorer, varningar..."
+                        className="min-h-[100px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Hunt Leader Contact */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Jaktledare kontaktinfo
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="huntLeaderName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Namn</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Jaktledarens namn" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="huntLeaderPhone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Telefon</FormLabel>
+                      <FormControl>
+                        <Input placeholder="070-123 45 67" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="huntLeaderEmail"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>E-post</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder="jaktledare@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Additional Settings */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Ytterligare inställningar</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="maxParticipants"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Max antal deltagare</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        min="1"
+                        placeholder="Lämna tomt för obegränsat"
+                        {...field}
+                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="additionalNotes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ytterligare information</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Annan viktig information för deltagarna..."
+                        className="min-h-[100px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div className="flex items-center space-x-6">
+                <FormField
+                  control={form.control}
+                  name="requiresRsvp"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Kräv OSA</FormLabel>
+                        <FormDescription>
+                          Deltagare måste svara på inbjudan
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="isPublic"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Offentlig inbjudan</FormLabel>
+                        <FormDescription>
+                          Synlig för alla användare
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Recipients */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Send className="h-5 w-5" />
+                Mottagare
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex gap-2">
+                <Input
+                  placeholder="E-postadress"
+                  type="email"
+                  value={currentEmail}
+                  onChange={(e) => setCurrentEmail(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                />
+                <Input
+                  placeholder="Namn (valfritt)"
+                  value={currentName}
+                  onChange={(e) => setCurrentName(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                />
+                <Button type="button" onClick={addRecipient} disabled={!currentEmail}>
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
+
+              {recipients.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {recipients.map((recipient, index) => (
+                    <Badge key={index} variant="secondary" className="flex items-center gap-1">
+                      {recipient.name || recipient.email}
+                      <button
+                        type="button"
+                        onClick={() => removeRecipient(recipient.email)}
+                        className="ml-1 hover:text-destructive"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </Badge>
+                  ))}
+                </div>
+              )}
+
+              <p className="text-sm text-gray-600">
+                Lägg till e-postadresser för personer du vill bjuda in. Du kan också spara utkastet och lägga till mottagare senare.
+              </p>
+            </CardContent>
+          </Card>
+
+          <div className="flex justify-end gap-4">
+            <Button type="button" variant="outline">
+              Spara utkast
+            </Button>
+            <Button 
+              type="submit" 
+              disabled={createInvitationMutation.isPending}
+              className="bg-orange-500 hover:bg-orange-600"
+            >
+              {createInvitationMutation.isPending ? "Skapar..." : "Skapa inbjudan"}
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </div>
+  );
+}

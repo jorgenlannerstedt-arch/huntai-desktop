@@ -125,6 +125,17 @@ export default function Navigation() {
                     </Badge>
                   )}
                 </a>
+                <a 
+                  href="/hunt-invitations"
+                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-4 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
+                    isActive("/hunt-invitations") 
+                      ? "bg-white/35 border-white/40" 
+                      : "hover:bg-white/35 hover:border-white/40"
+                  }`}
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Inbjudningar
+                </a>
                 
                 {/* Shot Fired Button */}
                 <Button
