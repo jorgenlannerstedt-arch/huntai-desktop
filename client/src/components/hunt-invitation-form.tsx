@@ -149,8 +149,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("Saved draft invitation:", invitation);
       
-      // Add recipients if any (only for new invitations)
-      if (!initialData?.id && recipients.length > 0 && invitation?.id) {
+      // Add recipients if any
+      if (recipients.length > 0 && invitation?.id) {
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       
@@ -186,8 +186,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("Created invitation:", invitation);
       
-      // Add recipients if any (only for new invitations)
-      if (!initialData?.id && recipients.length > 0 && invitation?.id) {
+      // Add recipients if any
+      if (recipients.length > 0 && invitation?.id) {
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       
@@ -225,8 +225,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       }
     },
     onSuccess: async (invitation: any) => {
-      // Add recipients if any (only for new invitations)
-      if (!initialData?.id && recipients.length > 0) {
+      // Add recipients if any
+      if (recipients.length > 0) {
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "POST", { recipients });
       }
       

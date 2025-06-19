@@ -2248,6 +2248,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.put("/api/hunt-invitations/:id/recipients", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      const { recipients } = req.body;
+      
+      // First check if the user owns this invitation
+      const existing = await storage.getHuntInvitation(invitationId);
+      if (!existing || existing.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Delete existing recipients first
+      await db.delete(huntInvitationRecipients).where(eq(huntInvitationRecipients.invitationId, invitationId));
+      
+      // Add new recipients
+      if (recipients.length > 0) {
+        const addedRecipients = await storage.addHuntInvitationRecipients(invitationId, recipients);
+        res.json(addedRecipients);
+      } else {
+        res.json([]);
+      }
+    } catch (error) {
+      console.error("Error updating recipients:", error);
+      res.status(500).json({ message: "Failed to update recipients" });
+    }
+  });
+
   app.post("/api/hunt-invitations/:id/send", isAuthenticated, async (req: any, res) => {
     try {
       const invitationId = parseInt(req.params.id);
