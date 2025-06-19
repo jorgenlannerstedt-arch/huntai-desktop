@@ -17,8 +17,14 @@ import { z } from "zod";
 import { SPECIES_OPTIONS } from "@shared/schema";
 
 const huntInvitationSchema = z.object({
-  title: z.string().min(1, "Titel krävs"),
+  title: z.string().min(1, "Rubrik krävs"),
   description: z.string().optional(),
+  huntHosts: z.array(z.object({
+    name: z.string().min(1, "Namn krävs"),
+    phone: z.string().optional(),
+    email: z.string().email("Ogiltig e-postadress").optional(),
+    isPrimaryContact: z.boolean().default(false),
+  })).optional(),
   propertyId: z.number().optional(),
   huntDate: z.string().min(1, "Jaktdatum krävs"),
   huntEndDate: z.string().optional(),
@@ -66,6 +72,9 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
   const [locationInput, setLocationInput] = useState("");
   const [mapsUrl, setMapsUrl] = useState("");
+  const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>([
+    { name: "", phone: "", email: "", isPrimaryContact: true }
+  ]);
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
@@ -302,6 +311,34 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
     }
   };
 
+  const addHuntHost = () => {
+    setHuntHosts([...huntHosts, { name: "", phone: "", email: "", isPrimaryContact: false }]);
+  };
+
+  const removeHuntHost = (index: number) => {
+    if (huntHosts.length > 1) {
+      const updated = huntHosts.filter((_, i) => i !== index);
+      // If we removed the primary contact, make the first one primary
+      if (huntHosts[index].isPrimaryContact && updated.length > 0) {
+        updated[0].isPrimaryContact = true;
+      }
+      setHuntHosts(updated);
+    }
+  };
+
+  const updateHuntHost = (index: number, field: keyof typeof huntHosts[0], value: string | boolean) => {
+    const updated = [...huntHosts];
+    if (field === 'isPrimaryContact' && value === true) {
+      // Only one can be primary contact
+      updated.forEach((host, i) => {
+        host.isPrimaryContact = i === index;
+      });
+    } else {
+      (updated[index] as any)[field] = value;
+    }
+    setHuntHosts(updated);
+  };
+
   const onSubmit = (data: FormData) => {
     const formData = {
       ...data,
@@ -376,7 +413,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                 name="title"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Titel *</FormLabel>
+                    <FormLabel>Rubrik *</FormLabel>
                     <FormControl>
                       <Input placeholder="T.ex. Älgjakt Bergsvik 2024" {...field} />
                     </FormControl>
@@ -403,6 +440,97 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                 )}
               />
 
+            </CardContent>
+          </Card>
+
+          {/* Hunt Hosts */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Jaktvärd
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {huntHosts.map((host, index) => (
+                <div key={index} className="p-4 border rounded-lg space-y-4">
+                  <div className="flex justify-between items-center">
+                    <h4 className="font-medium">Jaktvärd {index + 1}</h4>
+                    {huntHosts.length > 1 && (
+                      <Button 
+                        type="button" 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => removeHuntHost(index)}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    )}
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="text-sm font-medium">Namn *</label>
+                      <Input
+                        placeholder="Förnamn Efternamn"
+                        value={host.name}
+                        onChange={(e) => updateHuntHost(index, 'name', e.target.value)}
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium">Telefon</label>
+                      <Input
+                        placeholder="070-123 45 67"
+                        value={host.phone}
+                        onChange={(e) => updateHuntHost(index, 'phone', e.target.value)}
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium">E-post</label>
+                      <Input
+                        type="email"
+                        placeholder="namn@exempel.se"
+                        value={host.email}
+                        onChange={(e) => updateHuntHost(index, 'email', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      checked={host.isPrimaryContact}
+                      onCheckedChange={(checked) => updateHuntHost(index, 'isPrimaryContact', checked as boolean)}
+                    />
+                    <label className="text-sm font-medium">
+                      Primär kontakt (svar på inbjudan går till denna e-post)
+                    </label>
+                  </div>
+                </div>
+              ))}
+              
+              <Button 
+                type="button" 
+                variant="outline" 
+                onClick={addHuntHost}
+                className="w-full"
+              >
+                <Plus className="h-4 w-4 mr-2" />
+                Lägg till fler jaktvärdar
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Property Selection */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <MapPin className="h-5 w-5" />
+                Jaktmark
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
               <FormField
                 control={form.control}
                 name="propertyId"
