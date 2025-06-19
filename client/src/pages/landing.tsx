@@ -21,7 +21,7 @@ export default function Landing() {
       {/* Overlay for better readability */}
       <div className="absolute inset-0 bg-black/20"></div>
       <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80 border border-gray-400/70">
-        <CardContent className="pt-6 text-center">
+        <CardContent className="pt-10 text-center">
           <div className="flex items-center justify-center mb-8">
             <div className="h-32 w-auto">
               <Logo size="extra-large" type="standing" className="h-32" />
