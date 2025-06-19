@@ -87,6 +87,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   // Add separate state for dates to bypass form issues
   const [huntDate, setHuntDate] = useState(initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : "");
   const [rsvpDeadline, setRsvpDeadline] = useState(initialData?.rsvpDeadline ? new Date(initialData.rsvpDeadline).toISOString().split('T')[0] : "");
+  
+  // Debug state values
+  useEffect(() => {
+    console.log("Current huntDate state:", huntDate);
+    console.log("Current rsvpDeadline state:", rsvpDeadline);
+  }, [huntDate, rsvpDeadline]);
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
