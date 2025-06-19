@@ -778,6 +778,11 @@ export const insertHuntInvitationSchema = createInsertSchema(huntInvitations).om
   id: true,
   createdAt: true,
   updatedAt: true,
+}).extend({
+  animalQuotas: z.record(z.object({
+    count: z.number(),
+    details: z.string().optional(),
+  })).optional(),
 });
 
 export const insertHuntInvitationRecipientSchema = createInsertSchema(huntInvitationRecipients).omit({

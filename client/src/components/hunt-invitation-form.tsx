@@ -104,6 +104,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
       requiresRsvp: true,
       rsvpDeadline: "",
       isPublic: false,
+      showParticipantsToAll: true,
     },
   });
 
@@ -257,8 +258,8 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   };
 
   const loadSecurityTemplate = () => {
-    if (securityData?.template) {
-      const template = securityData.template
+    if (securityData && 'template' in securityData) {
+      const template = (securityData as any).template
         .replace("[RADIOKANAL]", form.getValues("radioFrequency") || "")
         .replace("[JAKTLEDARE]", form.getValues("huntLeaderName") || "")
         .replace("[TELEFON]", form.getValues("huntLeaderPhone") || "");
@@ -934,6 +935,27 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                   )}
                 />
               </div>
+
+              <FormField
+                control={form.control}
+                name="showParticipantsToAll"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>Visa deltagare för alla</FormLabel>
+                      <FormDescription>
+                        Låt alla deltagare se vem som har svarat på inbjudan
+                      </FormDescription>
+                    </div>
+                  </FormItem>
+                )}
+              />
             </CardContent>
           </Card>
 
