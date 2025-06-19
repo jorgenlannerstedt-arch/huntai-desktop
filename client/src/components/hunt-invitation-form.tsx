@@ -83,6 +83,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
     return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
   });
+  
+  // Add separate state for dates to bypass form issues
+  const [huntDate, setHuntDate] = useState(initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : "");
+  const [rsvpDeadline, setRsvpDeadline] = useState(initialData?.rsvpDeadline ? new Date(initialData.rsvpDeadline).toISOString().split('T')[0] : "");
 
   // Fetch user's properties
   const { data: properties = [] } = useQuery({
@@ -497,7 +501,18 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const onSubmit = (data: FormData) => {
-    const formData = convertFormDataForServer(data);
+    console.log("Form submitted with data:", data);
+    console.log("Hunt date from state:", huntDate);
+    console.log("RSVP deadline from state:", rsvpDeadline);
+    
+    // Use state values for dates instead of form values
+    const formDataWithDates = {
+      ...data,
+      huntDate: huntDate,
+      rsvpDeadline: rsvpDeadline,
+    };
+    
+    const formData = convertFormDataForServer(formDataWithDates);
     createInvitationMutation.mutate(formData as any);
   }
 
@@ -789,26 +804,20 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="huntDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Startdatum *</FormLabel>
-                      <FormControl>
-                        <Input 
-                          type="date" 
-                          value={field.value || ""}
-                          onChange={(e) => {
-                            console.log("huntDate changed:", e.target.value);
-                            form.setValue("huntDate", e.target.value);
-                          }}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div>
+                  <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                    Startdatum *
+                  </label>
+                  <Input 
+                    type="date" 
+                    value={huntDate}
+                    onChange={(e) => {
+                      console.log("huntDate changed:", e.target.value);
+                      setHuntDate(e.target.value);
+                    }}
+                    className="mt-1"
+                  />
+                </div>
 
                 <FormField
                   control={form.control}
@@ -858,29 +867,23 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 />
               </div>
 
-              <FormField
-                control={form.control}
-                name="rsvpDeadline"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Sista svarsdatum</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="date" 
-                        value={field.value || ""}
-                        onChange={(e) => {
-                          console.log("rsvpDeadline changed:", e.target.value);
-                          form.setValue("rsvpDeadline", e.target.value);
-                        }}
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      När ska deltagarna senast svara på inbjudan?
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div>
+                <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                  Sista svarsdatum
+                </label>
+                <Input 
+                  type="date" 
+                  value={rsvpDeadline}
+                  onChange={(e) => {
+                    console.log("rsvpDeadline changed:", e.target.value);
+                    setRsvpDeadline(e.target.value);
+                  }}
+                  className="mt-1"
+                />
+                <p className="text-sm text-muted-foreground mt-1">
+                  När ska deltagarna senast svara på inbjudan?
+                </p>
+              </div>
             </CardContent>
           </Card>
 
