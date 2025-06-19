@@ -23,7 +23,7 @@ export default function Landing() {
       <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80 border border-gray-400/70">
         <CardContent className="pt-6 text-center">
           <div className="flex items-center justify-center mb-6">
-            <Logo size="extra-large" />
+            <Logo size="extra-large" type="standing" />
           </div>
           
           <h1 className="text-3xl font-bold text-charcoal mb-2">Huntbook</h1>

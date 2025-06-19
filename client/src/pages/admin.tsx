@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
-import AppLogoUpload from "@/components/app-logo-upload";
+import DualLogoUpload from "@/components/dual-logo-upload";
 import BackgroundImageUpload from "@/components/background-image-upload";
 import LandingBackgroundUpload from "@/components/landing-background-upload";
 import HuntListBackgroundUpload from "@/components/hunt-list-background-upload";
@@ -72,11 +72,12 @@ export default function Admin() {
         </div>
 
         <div className="space-y-8">
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Logotyper</h2>
+            <DualLogoUpload />
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Applogotyp</h2>
-              <AppLogoUpload />
-            </div>
             
             <div>
               <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>

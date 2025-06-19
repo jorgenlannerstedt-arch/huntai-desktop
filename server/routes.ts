@@ -822,6 +822,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public endpoint for standing logo (for login page)
+  app.get("/api/logo-standing", async (req: any, res) => {
+    try {
+      const logoSetting = await storage.getAppSetting("logo_standing");
+      res.json({ logoUrl: logoSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching standing logo:", error);
+      res.status(500).json({ message: "Misslyckades att hämta stående logotyp" });
+    }
+  });
+
+  // Public endpoint for horizontal logo (for navbar)
+  app.get("/api/logo-horizontal", async (req: any, res) => {
+    try {
+      const logoSetting = await storage.getAppSetting("logo_horizontal");
+      res.json({ logoUrl: logoSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching horizontal logo:", error);
+      res.status(500).json({ message: "Misslyckades att hämta liggande logotyp" });
+    }
+  });
+
   // Public endpoint for Google Maps API key
   app.get("/api/maps-config", async (req: any, res) => {
     try {
