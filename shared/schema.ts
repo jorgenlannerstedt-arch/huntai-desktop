@@ -727,7 +727,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   rsvpDeadline: timestamp("rsvp_deadline"),
   isPublic: boolean("is_public").default(false),
   showParticipantsToAll: boolean("show_participants_to_all").default(true),
-  status: varchar("status").default("draft"), // draft, sent, cancelled
+  status: varchar("status").default("utkast"), // utkast, aktiv, arkiverad
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

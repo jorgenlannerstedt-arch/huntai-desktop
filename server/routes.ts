@@ -2170,7 +2170,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(403).json({ message: "Access denied" });
       }
       
-      const updated = await storage.updateHuntInvitation(invitationId, req.body);
+      // Convert date strings to Date objects
+      const updateData = { ...req.body };
+      if (updateData.huntDate && typeof updateData.huntDate === 'string') {
+        updateData.huntDate = new Date(updateData.huntDate);
+      }
+      if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string') {
+        updateData.huntEndDate = new Date(updateData.huntEndDate);
+      }
+      if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string') {
+        updateData.rsvpDeadline = new Date(updateData.rsvpDeadline);
+      }
+      
+      const updated = await storage.updateHuntInvitation(invitationId, updateData);
       res.json(updated);
     } catch (error) {
       console.error("Error updating hunt invitation:", error);
@@ -2266,8 +2278,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
       
-      // Update invitation status to sent
-      await storage.updateHuntInvitationStatus(invitationId, "sent");
+      // Update invitation status to aktiv
+      await storage.updateHuntInvitationStatus(invitationId, "aktiv");
       
       res.json({ 
         message: `Inbjudan skickad till ${emailsSent} av ${recipients.length} mottagare`,

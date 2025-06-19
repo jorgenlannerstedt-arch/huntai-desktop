@@ -250,7 +250,7 @@ export default function HuntInvitations() {
                           </div>
 
                           {/* RSVP Status */}
-                          {totalRecipients > 0 && invitation.status === "sent" && (
+                          {totalRecipients > 0 && invitation.status === "aktiv" && (
                             <div className="flex items-center gap-4 text-sm">
                               <div className="flex items-center gap-1">
                                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -286,7 +286,7 @@ export default function HuntInvitations() {
                                 Visa
                               </Button>
                               
-                              {invitation.status === "draft" && (
+                              {invitation.status === "utkast" && (
                                 <Button 
                                   variant="outline" 
                                   size="sm"
@@ -297,7 +297,7 @@ export default function HuntInvitations() {
                                 </Button>
                               )}
                               
-                              {invitation.status === "draft" && totalRecipients > 0 && (
+                              {invitation.status === "utkast" && totalRecipients > 0 && (
                                 <Button 
                                   size="sm" 
                                   className="bg-orange-500 hover:bg-orange-600"
