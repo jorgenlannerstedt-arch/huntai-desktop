@@ -44,9 +44,10 @@ const huntInvitationSchema = z.object({
   requiresRsvp: z.boolean().default(true),
   rsvpDeadline: z.string().optional(),
   isPublic: z.boolean().default(false),
+  showParticipantsToAll: z.boolean().default(true),
 });
 
-type FormData = z.infer<typeof insertHuntInvitationSchema>;
+type FormData = z.infer<typeof huntInvitationSchema>;
 
 interface HuntInvitationFormProps {
   onSuccess?: () => void;
@@ -258,7 +259,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
   };
 
   const loadSecurityTemplate = () => {
-    if (securityData && 'template' in securityData) {
+    if (securityData && typeof securityData === 'object' && 'template' in securityData) {
       const template = (securityData as any).template
         .replace("[RADIOKANAL]", form.getValues("radioFrequency") || "")
         .replace("[JAKTLEDARE]", form.getValues("huntLeaderName") || "")
@@ -308,7 +309,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
-    createInvitationMutation.mutate(formData);
+    createInvitationMutation.mutate(formData as any);
   };
 
   return (
@@ -613,7 +614,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                   <FormItem>
                     <FormLabel>Radiokanal</FormLabel>
                     <FormControl>
-                      <Input placeholder="T.ex. 155.475 MHz" {...field} />
+                      <Input placeholder="T.ex. Kanal 1 öppen" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
