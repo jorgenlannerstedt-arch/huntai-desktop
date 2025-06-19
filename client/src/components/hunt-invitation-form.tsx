@@ -112,13 +112,49 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
   }, [initialData]);
 
+  // Debug initial data
+  useEffect(() => {
+    if (initialData) {
+      console.log("Initial data received:", initialData);
+      console.log("huntDate raw:", initialData.huntDate, "type:", typeof initialData.huntDate);
+      console.log("rsvpDeadline raw:", initialData.rsvpDeadline, "type:", typeof initialData.rsvpDeadline);
+      console.log("huntEndDate raw:", initialData.huntEndDate, "type:", typeof initialData.huntEndDate);
+    }
+  }, [initialData]);
+
+  const formatDateForInput = (dateValue: any): string => {
+    if (!dateValue) return "";
+    try {
+      // Handle different date formats from database
+      let date: Date;
+      if (typeof dateValue === 'string') {
+        // Try parsing as ISO string first, then as simple date string
+        date = dateValue.includes('T') ? new Date(dateValue) : new Date(dateValue + 'T00:00:00.000Z');
+      } else {
+        date = new Date(dateValue);
+      }
+      
+      if (isNaN(date.getTime())) {
+        console.warn("Invalid date:", dateValue);
+        return "";
+      }
+      
+      const formatted = date.toISOString().split('T')[0];
+      console.log("Formatted date:", dateValue, "->", formatted);
+      return formatted;
+    } catch (error) {
+      console.error("Date formatting error:", error, "for value:", dateValue);
+      return "";
+    }
+  };
+
   const form = useForm<FormData>({
     resolver: zodResolver(huntInvitationSchema),
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
-      huntDate: initialData?.huntDate ? new Date(initialData.huntDate).toISOString().split('T')[0] : "",
-      huntEndDate: initialData?.huntEndDate ? new Date(initialData.huntEndDate).toISOString().split('T')[0] : "",
+      huntDate: formatDateForInput(initialData?.huntDate),
+      huntEndDate: formatDateForInput(initialData?.huntEndDate),
       huntTime: initialData?.huntTime || "",
       endTime: initialData?.endTime || "",
       meetingPoint: initialData?.meetingPoint || "",
@@ -137,7 +173,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       additionalNotes: initialData?.additionalNotes || "",
       maxParticipants: initialData?.maxParticipants || undefined,
       requiresRsvp: initialData?.requiresRsvp ?? true,
-      rsvpDeadline: initialData?.rsvpDeadline ? new Date(initialData.rsvpDeadline).toISOString().split('T')[0] : "",
+      rsvpDeadline: formatDateForInput(initialData?.rsvpDeadline),
       isPublic: initialData?.isPublic || false,
       showParticipantsToAll: initialData?.showParticipantsToAll ?? true,
       propertyId: initialData?.propertyId || undefined,
