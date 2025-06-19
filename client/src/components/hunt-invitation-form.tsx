@@ -75,6 +75,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
   const [locationInput, setLocationInput] = useState("");
   const [mapsUrl, setMapsUrl] = useState("");
+  const [isDragOver, setIsDragOver] = useState(false);
   const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
     if (initialData?.huntHosts && Array.isArray(initialData.huntHosts) && initialData.huntHosts.length > 0) {
       return initialData.huntHosts;
@@ -159,11 +160,51 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
+      processImageFile(file);
+    }
+  };
+
+  const processImageFile = (file: File) => {
+    if (file.type.startsWith('image/')) {
       const reader = new FileReader();
       reader.onload = (e) => {
         setHeaderImage(e.target?.result as string);
       };
       reader.readAsDataURL(file);
+    } else {
+      toast({
+        title: "Fel filtyp",
+        description: "Endast bildfiler (JPG, PNG, GIF) är tillåtna",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    
+    const files = Array.from(e.dataTransfer.files);
+    const imageFile = files.find(file => file.type.startsWith('image/'));
+    
+    if (imageFile) {
+      processImageFile(imageFile);
+    } else if (files.length > 0) {
+      toast({
+        title: "Fel filtyp",
+        description: "Endast bildfiler (JPG, PNG, GIF) är tillåtna",
+        variant: "destructive",
+      });
     }
   };
 
@@ -391,12 +432,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </div>
           ) : (
             <div 
-              className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-gray-400 transition-colors"
+              className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
+                isDragOver 
+                  ? 'border-orange-400 bg-orange-50' 
+                  : 'border-gray-300 hover:border-gray-400'
+              }`}
               onClick={() => fileInputRef.current?.click()}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
             >
-              <Camera className="h-12 w-12 mx-auto text-gray-400 mb-4" />
-              <p className="text-gray-600">Klicka för att ladda upp rubrikbild</p>
-              <p className="text-sm text-gray-500 mt-1">PNG, JPG upp till 10MB</p>
+              <Camera className={`h-12 w-12 mx-auto mb-4 ${
+                isDragOver ? 'text-orange-500' : 'text-gray-400'
+              }`} />
+              <p className={`mb-2 ${
+                isDragOver ? 'text-orange-700' : 'text-gray-600'
+              }`}>
+                {isDragOver ? 'Släpp bilden här' : 'Klicka eller dra och släpp en bild'}
+              </p>
+              <p className="text-sm text-gray-500">PNG, JPG upp till 10MB</p>
             </div>
           )}
           <input
