@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
@@ -65,7 +65,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
-  const [headerImage, setHeaderImage] = useState<string | null>(null);
+  const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
@@ -73,8 +73,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     return initialData?.animalQuotas || {};
   });
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
-  const [locationInput, setLocationInput] = useState("");
-  const [mapsUrl, setMapsUrl] = useState("");
+  const [locationInput, setLocationInput] = useState(initialData?.meetingPoint || "");
+  const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
   const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
     if (initialData?.huntHosts && Array.isArray(initialData.huntHosts) && initialData.huntHosts.length > 0) {
@@ -94,6 +94,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     queryKey: ["/api/security-template"],
     retry: false,
   });
+
+  // Initialize recipients when editing existing invitation
+  useEffect(() => {
+    if (initialData?.recipients && Array.isArray(initialData.recipients)) {
+      const formattedRecipients = initialData.recipients.map((r: any) => ({
+        email: r.recipientEmail,
+        name: r.recipientName || undefined
+      }));
+      setRecipients(formattedRecipients);
+    }
+  }, [initialData]);
 
   const form = useForm<FormData>({
     resolver: zodResolver(huntInvitationSchema),
