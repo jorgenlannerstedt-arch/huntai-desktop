@@ -23,7 +23,9 @@ export default function Landing() {
       <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80 border border-gray-400/70">
         <CardContent className="pt-6 text-center">
           <div className="flex items-center justify-center mb-8">
-            <Logo size="extra-large" type="standing" />
+            <div className="h-32 w-auto">
+              <Logo size="extra-large" type="standing" className="h-32" />
+            </div>
           </div>
           
           <p className="text-gray-600 mb-8">
