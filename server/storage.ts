@@ -1325,7 +1325,18 @@ export class DatabaseStorage implements IStorage {
         .from(huntInvitationRecipients)
         .where(eq(huntInvitationRecipients.invitationId, invitation.id));
       
-      result.push({ ...invitation, recipients });
+      // Ensure dates are properly serialized as ISO strings
+      const serializedInvitation = {
+        ...invitation,
+        huntDate: invitation.huntDate?.toISOString() || null,
+        huntEndDate: invitation.huntEndDate?.toISOString() || null,
+        rsvpDeadline: invitation.rsvpDeadline?.toISOString() || null,
+        createdAt: invitation.createdAt?.toISOString() || null,
+        updatedAt: invitation.updatedAt?.toISOString() || null,
+        recipients
+      };
+      
+      result.push(serializedInvitation);
     }
     
     return result;
@@ -1352,6 +1363,11 @@ export class DatabaseStorage implements IStorage {
 
     return {
       ...invitation.invitation,
+      huntDate: invitation.invitation.huntDate?.toISOString() || null,
+      huntEndDate: invitation.invitation.huntEndDate?.toISOString() || null,
+      rsvpDeadline: invitation.invitation.rsvpDeadline?.toISOString() || null,
+      createdAt: invitation.invitation.createdAt?.toISOString() || null,
+      updatedAt: invitation.invitation.updatedAt?.toISOString() || null,
       recipients,
       creator: invitation.creator!,
       property: invitation.property || undefined,

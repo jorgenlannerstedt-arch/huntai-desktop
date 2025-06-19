@@ -228,7 +228,7 @@ export default function HuntInvitations() {
                             <div className="flex items-center gap-2 text-gray-600">
                               <Calendar className="h-4 w-4" />
                               <span>
-                                {new Date(invitation.huntDate).toLocaleDateString('sv-SE')}
+                                {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum'}
                                 {invitation.huntEndDate && 
                                   ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
                                 }
