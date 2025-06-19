@@ -119,6 +119,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       console.log("huntDate raw:", initialData.huntDate, "type:", typeof initialData.huntDate);
       console.log("rsvpDeadline raw:", initialData.rsvpDeadline, "type:", typeof initialData.rsvpDeadline);
       console.log("huntEndDate raw:", initialData.huntEndDate, "type:", typeof initialData.huntEndDate);
+      
+      // Check what formatDateForInput returns for each field
+      console.log("huntDate formatted:", formatDateForInput(initialData.huntDate));
+      console.log("rsvpDeadline formatted:", formatDateForInput(initialData.rsvpDeadline));
+      console.log("huntEndDate formatted:", formatDateForInput(initialData.huntEndDate));
     }
   }, [initialData]);
 
