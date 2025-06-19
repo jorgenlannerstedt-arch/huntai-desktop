@@ -66,6 +66,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
+  const huntDateRef = useRef<HTMLInputElement>(null);
+  const rsvpDeadlineRef = useRef<HTMLInputElement>(null);
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
@@ -509,17 +511,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const onSubmit = (data: FormData) => {
     console.log("Form submitted with data:", data);
     
-    // Get date values directly from DOM elements
-    const huntDateElement = document.getElementById('huntDate') as HTMLInputElement;
-    const rsvpDeadlineElement = document.getElementById('rsvpDeadline') as HTMLInputElement;
+    // Get date values directly from refs
+    const huntDateValue = huntDateRef.current?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineRef.current?.value || "";
     
-    const huntDateValue = huntDateElement?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineElement?.value || "";
+    console.log("Hunt date from ref:", huntDateValue);
+    console.log("RSVP deadline from ref:", rsvpDeadlineValue);
     
-    console.log("Hunt date from DOM:", huntDateValue);
-    console.log("RSVP deadline from DOM:", rsvpDeadlineValue);
-    
-    // Use DOM values for dates instead of form values
+    // Use ref values for dates instead of form values
     const formDataWithDates = {
       ...data,
       huntDate: huntDateValue,
@@ -827,13 +826,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   </label>
                   <input 
                     type="date" 
-                    id="huntDate"
+                    ref={huntDateRef}
                     defaultValue={huntDate}
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
-                    onChange={(e) => {
-                      console.log("huntDate changed:", e.target.value);
-                      setHuntDate(e.target.value);
-                    }}
                   />
                 </div>
 
@@ -891,13 +886,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 </label>
                 <input 
                   type="date" 
-                  id="rsvpDeadline"
+                  ref={rsvpDeadlineRef}
                   defaultValue={rsvpDeadline}
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
-                  onChange={(e) => {
-                    console.log("rsvpDeadline changed:", e.target.value);
-                    setRsvpDeadline(e.target.value);
-                  }}
                 />
                 <p className="text-sm text-muted-foreground mt-1">
                   När ska deltagarna senast svara på inbjudan?
