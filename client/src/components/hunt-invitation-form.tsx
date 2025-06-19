@@ -124,18 +124,26 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const formatDateForInput = (dateValue: any): string => {
     if (!dateValue) return "";
+    
     try {
-      // Handle simple date format from PostgreSQL (YYYY-MM-DD)
       if (typeof dateValue === 'string') {
-        // If it's already in YYYY-MM-DD format (like "2025-06-28"), return as-is
+        // Handle ISO strings from API (like "2025-06-27T00:00:00.000Z")
+        if (dateValue.includes('T')) {
+          const datePart = dateValue.split('T')[0];
+          console.log("ISO format, extracted date:", dateValue, "->", datePart);
+          return datePart;
+        }
+        
+        // Handle simple date format from PostgreSQL (YYYY-MM-DD)
         if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
-          console.log("Simple date format, returning as-is:", dateValue);
+          console.log("Simple date format:", dateValue);
           return dateValue;
         }
-        // If it has time component, extract just the date part
-        if (dateValue.includes('T') || dateValue.includes(' ')) {
-          const datePart = dateValue.split('T')[0].split(' ')[0];
-          console.log("Extracted date part:", dateValue, "->", datePart);
+        
+        // Handle date with time but no T separator
+        if (dateValue.includes(' ')) {
+          const datePart = dateValue.split(' ')[0];
+          console.log("Date with space separator:", dateValue, "->", datePart);
           return datePart;
         }
       }
@@ -148,7 +156,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       }
       
       const formatted = date.toISOString().split('T')[0];
-      console.log("Formatted date:", dateValue, "->", formatted);
+      console.log("Parsed and formatted date:", dateValue, "->", formatted);
       return formatted;
     } catch (error) {
       console.error("Date formatting error:", error, "for value:", dateValue);
