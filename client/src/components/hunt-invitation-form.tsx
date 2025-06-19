@@ -527,10 +527,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     // Get form values - dates should now work correctly with React Hook Form
     const data = form.getValues();
     
+    console.log("=== DEBUG handleSaveDraft ===");
+    console.log("Raw form data:", data);
+    console.log("huntDate value:", data.huntDate);
+    console.log("rsvpDeadline value:", data.rsvpDeadline);
+    console.log("Type of huntDate:", typeof data.huntDate);
+    console.log("Type of rsvpDeadline:", typeof data.rsvpDeadline);
+    
     const formData = {
       ...convertFormDataForServer(data),
       status: "utkast"
     };
+    
+    console.log("Final formData before mutation:", formData);
     saveDraftMutation.mutate(formData as any);
   };
 
