@@ -508,14 +508,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const onSubmit = (data: FormData) => {
     console.log("Form submitted with data:", data);
-    console.log("Hunt date from state:", huntDate);
-    console.log("RSVP deadline from state:", rsvpDeadline);
     
-    // Use state values for dates instead of form values
+    // Get date values directly from DOM elements
+    const huntDateElement = document.getElementById('huntDate') as HTMLInputElement;
+    const rsvpDeadlineElement = document.getElementById('rsvpDeadline') as HTMLInputElement;
+    
+    const huntDateValue = huntDateElement?.value || "";
+    const rsvpDeadlineValue = rsvpDeadlineElement?.value || "";
+    
+    console.log("Hunt date from DOM:", huntDateValue);
+    console.log("RSVP deadline from DOM:", rsvpDeadlineValue);
+    
+    // Use DOM values for dates instead of form values
     const formDataWithDates = {
       ...data,
-      huntDate: huntDate,
-      rsvpDeadline: rsvpDeadline,
+      huntDate: huntDateValue,
+      rsvpDeadline: rsvpDeadlineValue,
     };
     
     const formData = convertFormDataForServer(formDataWithDates);
@@ -817,14 +825,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                     Startdatum *
                   </label>
-                  <Input 
+                  <input 
                     type="date" 
-                    value={huntDate}
+                    id="huntDate"
+                    defaultValue={huntDate}
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
                     onChange={(e) => {
                       console.log("huntDate changed:", e.target.value);
                       setHuntDate(e.target.value);
                     }}
-                    className="mt-1"
                   />
                 </div>
 
@@ -880,14 +889,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                   Sista svarsdatum
                 </label>
-                <Input 
+                <input 
                   type="date" 
-                  value={rsvpDeadline}
+                  id="rsvpDeadline"
+                  defaultValue={rsvpDeadline}
+                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 mt-1"
                   onChange={(e) => {
                     console.log("rsvpDeadline changed:", e.target.value);
                     setRsvpDeadline(e.target.value);
                   }}
-                  className="mt-1"
                 />
                 <p className="text-sm text-muted-foreground mt-1">
                   När ska deltagarna senast svara på inbjudan?
