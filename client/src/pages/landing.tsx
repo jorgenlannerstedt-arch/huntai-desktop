@@ -22,13 +22,12 @@ export default function Landing() {
       <div className="absolute inset-0 bg-black/20"></div>
       <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80 border border-gray-400/70">
         <CardContent className="pt-6 text-center">
-          <div className="flex items-center justify-center mb-6">
+          <div className="flex items-center justify-center mb-8">
             <Logo size="extra-large" type="standing" />
           </div>
           
-          <h1 className="text-3xl font-bold text-charcoal mb-2">Huntbook</h1>
           <p className="text-gray-600 mb-8">
-            Huntbook är ditt optimala jaktverktyg före och efter jakten. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+            Ditt optimala jaktverktyg före och efter jakten. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
           </p>
           
           <div className="space-y-4">

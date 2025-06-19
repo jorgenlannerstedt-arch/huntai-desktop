@@ -50,8 +50,8 @@ export default function Logo({ size = 'medium', className = '', type = 'horizont
     );
   } else if (type === 'horizontal') {
     return (
-      <div className={`${sizeClasses[size]} bg-forest rounded flex items-center justify-center px-4 ${className}`} style={{ aspectRatio: '3/1', minWidth: '120px' }}>
-        <span className={`${textSizeClasses[size]} font-bold text-white`}>HUNTBOOK</span>
+      <div className={`${sizeClasses[size]} bg-forest rounded flex items-center justify-center ${className}`} style={{ aspectRatio: '2/1' }}>
+        <span className={`${textSizeClasses[size]} font-bold text-white`}>HB</span>
       </div>
     );
   } else {
