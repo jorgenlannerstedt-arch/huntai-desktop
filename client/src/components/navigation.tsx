@@ -5,7 +5,7 @@ import { useHuntingMode } from "@/contexts/HuntingModeContext";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users } from "lucide-react";
+import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send } from "lucide-react";
 import Logo from "@/components/logo";
 import ShotDialog from "@/components/ShotDialog";
 
