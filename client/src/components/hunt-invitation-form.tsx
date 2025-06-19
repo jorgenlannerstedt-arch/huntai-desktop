@@ -492,7 +492,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   }
 
   const convertFormDataForServer = (data: any) => {
-    return {
+    console.log("convertFormDataForServer - raw data:", data);
+    const converted = {
       ...data,
       huntDate: data.huntDate ? new Date(data.huntDate).toISOString() : null,
       huntEndDate: data.huntEndDate ? new Date(data.huntEndDate).toISOString() : null,
@@ -502,6 +503,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
+    console.log("convertFormDataForServer - converted data:", converted);
+    return converted;
   };
 
   const handleSaveDraft = async () => {
