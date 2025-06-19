@@ -46,7 +46,7 @@ const huntInvitationSchema = z.object({
   isPublic: z.boolean().default(false),
 });
 
-type FormData = z.infer<typeof huntInvitationSchema>;
+type FormData = z.infer<typeof insertHuntInvitationSchema>;
 
 interface HuntInvitationFormProps {
   onSuccess?: () => void;
