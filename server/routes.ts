@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, hunts, huntImages } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema } from "@shared/schema";
