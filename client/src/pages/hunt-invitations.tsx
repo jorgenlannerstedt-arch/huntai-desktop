@@ -143,6 +143,9 @@ export default function HuntInvitations() {
                               <Calendar className="h-4 w-4" />
                               <span>
                                 {new Date(invitation.huntDate).toLocaleDateString('sv-SE')}
+                                {invitation.huntEndDate && 
+                                  ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
+                                }
                                 {invitation.huntTime && ` kl. ${invitation.huntTime}`}
                               </span>
                             </div>

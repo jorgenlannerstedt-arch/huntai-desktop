@@ -704,6 +704,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   description: text("description"),
   headerImageUrl: varchar("header_image_url"),
   huntDate: timestamp("hunt_date").notNull(),
+  huntEndDate: timestamp("hunt_end_date"),
   huntTime: varchar("hunt_time"),
   endTime: varchar("end_time"),
   meetingPoint: varchar("meeting_point"),

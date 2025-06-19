@@ -21,6 +21,7 @@ const huntInvitationSchema = z.object({
   description: z.string().optional(),
   propertyId: z.number().optional(),
   huntDate: z.string().min(1, "Jaktdatum krävs"),
+  huntEndDate: z.string().optional(),
   huntTime: z.string().optional(),
   endTime: z.string().optional(),
   meetingPoint: z.string().optional(),
@@ -81,6 +82,7 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
       title: "",
       description: "",
       huntDate: new Date().toISOString().split('T')[0],
+      huntEndDate: "",
       huntTime: "",
       endTime: "",
       meetingPoint: "",
@@ -406,13 +408,13 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
                   name="huntDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Jaktdatum *</FormLabel>
+                      <FormLabel>Startdatum *</FormLabel>
                       <FormControl>
                         <Input type="date" {...field} />
                       </FormControl>
@@ -421,6 +423,25 @@ export default function HuntInvitationForm({ onSuccess }: HuntInvitationFormProp
                   )}
                 />
 
+                <FormField
+                  control={form.control}
+                  name="huntEndDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Slutdatum</FormLabel>
+                      <FormControl>
+                        <Input type="date" {...field} />
+                      </FormControl>
+                      <FormDescription>
+                        Lämna tomt för endagsjakt
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
                   name="huntTime"
