@@ -500,25 +500,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const onSubmit = (data: FormData) => {
-    console.log("Form submitted with data:", data);
-    
-    // Get date values directly from refs
-    const huntDateValue = huntDateRef.current?.value || "";
-    const rsvpDeadlineValue = rsvpDeadlineRef.current?.value || "";
-    
-    console.log("Hunt date from ref:", huntDateValue);
-    console.log("RSVP deadline from ref:", rsvpDeadlineValue);
-    
-    // Use ref values for dates instead of form values
-    const formDataWithDates = {
-      ...data,
-      huntDate: huntDateValue,
-      rsvpDeadline: rsvpDeadlineValue,
-    };
-    
-    const formData = convertFormDataForServer(formDataWithDates);
+    const formData = convertFormDataForServer(data);
     createInvitationMutation.mutate(formData as any);
-  }
+  };
 
   const convertFormDataForServer = (data: any) => {
     console.log("convertFormDataForServer - raw data:", data);
