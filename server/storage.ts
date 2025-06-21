@@ -161,6 +161,7 @@ export interface IStorage {
   
   // Property member operations
   getPropertyMembers(propertyId: number): Promise<Array<PropertyMember & { user: User }>>;
+  isPropertyMember(propertyId: number, userId: string): Promise<boolean>;
   removePropertyMember(propertyId: number, userId: string): Promise<void>;
   updatePropertyMemberRole(propertyId: number, userId: string, role: string, permissions: string[]): Promise<PropertyMember>;
   
@@ -964,9 +965,46 @@ export class DatabaseStorage implements IStorage {
     const property = await this.getProperty(propertyId);
     if (!property) return [];
 
-    // First, get hunts directly assigned to this property
-    const directHunts = await db.select()
+    // First, get hunts directly assigned to this property with user information
+    const directHunts = await db.select({
+      id: hunts.id,
+      userId: hunts.userId,
+      propertyId: hunts.propertyId,
+      areaId: hunts.areaId,
+      species: hunts.species,
+      subspecies: hunts.subspecies,
+      huntDate: hunts.huntDate,
+      huntTime: hunts.huntTime,
+      location: hunts.location,
+      latitude: hunts.latitude,
+      longitude: hunts.longitude,
+      weapon: hunts.weapon,
+      ammunition: hunts.ammunition,
+      shootingDistance: hunts.shootingDistance,
+      hitLocation: hunts.hitLocation,
+      animalWeight: hunts.animalWeight,
+      animalAge: hunts.animalAge,
+      animalGender: hunts.animalGender,
+      pass: hunts.pass,
+      weatherCondition: hunts.weatherCondition,
+      weatherTemperature: hunts.weatherTemperature,
+      weatherWindSpeed: hunts.weatherWindSpeed,
+      weatherWindDirection: hunts.weatherWindDirection,
+      weatherPressure: hunts.weatherPressure,
+      notes: hunts.notes,
+      huntType: hunts.huntType,
+      createdAt: hunts.createdAt,
+      updatedAt: hunts.updatedAt,
+      user: {
+        id: users.id,
+        username: users.username,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        email: users.email,
+      }
+    })
       .from(hunts)
+      .leftJoin(users, eq(hunts.userId, users.id))
       .where(
         userId 
           ? and(eq(hunts.propertyId, propertyId), eq(hunts.userId, userId))
@@ -976,8 +1014,45 @@ export class DatabaseStorage implements IStorage {
     // Also get hunts from property members that fall within property boundaries (legacy support)
     const coordinates = property.boundaryCoordinates as number[][];
     
-    const allHunts = await db.select()
+    const allHunts = await db.select({
+      id: hunts.id,
+      userId: hunts.userId,
+      propertyId: hunts.propertyId,
+      areaId: hunts.areaId,
+      species: hunts.species,
+      subspecies: hunts.subspecies,
+      huntDate: hunts.huntDate,
+      huntTime: hunts.huntTime,
+      location: hunts.location,
+      latitude: hunts.latitude,
+      longitude: hunts.longitude,
+      weapon: hunts.weapon,
+      ammunition: hunts.ammunition,
+      shootingDistance: hunts.shootingDistance,
+      hitLocation: hunts.hitLocation,
+      animalWeight: hunts.animalWeight,
+      animalAge: hunts.animalAge,
+      animalGender: hunts.animalGender,
+      pass: hunts.pass,
+      weatherCondition: hunts.weatherCondition,
+      weatherTemperature: hunts.weatherTemperature,
+      weatherWindSpeed: hunts.weatherWindSpeed,
+      weatherWindDirection: hunts.weatherWindDirection,
+      weatherPressure: hunts.weatherPressure,
+      notes: hunts.notes,
+      huntType: hunts.huntType,
+      createdAt: hunts.createdAt,
+      updatedAt: hunts.updatedAt,
+      user: {
+        id: users.id,
+        username: users.username,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        email: users.email,
+      }
+    })
       .from(hunts)
+      .leftJoin(users, eq(hunts.userId, users.id))
       .where(
         userId 
           ? eq(hunts.userId, userId)
@@ -1190,6 +1265,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Property member operations
+  async isPropertyMember(propertyId: number, userId: string): Promise<boolean> {
+    const [member] = await db
+      .select()
+      .from(propertyMembers)
+      .where(and(
+        eq(propertyMembers.propertyId, propertyId),
+        eq(propertyMembers.userId, userId)
+      ));
+    return !!member;
+  }
+
   async getPropertyMembers(propertyId: number): Promise<Array<PropertyMember & { user: User }>> {
     const result = await db.execute(sql`
       SELECT 

@@ -1394,9 +1394,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get('/api/properties/:id/hunts', isAuthenticated, async (req: any, res) => {
     try {
+      const currentUserId = req.user.claims.sub;
       const propertyId = parseInt(req.params.id);
       const userId = req.query.userId as string;
       
+      // Check if user is property owner or member
+      const property = await storage.getProperty(propertyId);
+      const isOwner = property?.ownerId === currentUserId;
+      const isMember = await storage.isPropertyMember(propertyId, currentUserId);
+      
+      if (!isOwner && !isMember) {
+        return res.status(403).json({ message: "Ingen behörighet att se fastighetsjakter" });
+      }
+      
+      // Property members and owners can see all hunts including guest hunter notes
       const hunts = await storage.getPropertyHunts(propertyId, userId);
       res.json(hunts);
     } catch (error) {
