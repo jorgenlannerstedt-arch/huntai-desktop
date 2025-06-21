@@ -1346,60 +1346,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   ))}
                 </div>
               )}
-
-              <FormField
-                control={form.control}
-                name="securityDetails"
-                render={({ field }) => (
-                  <FormItem>
-                    <div className="flex items-center justify-between">
-                      <FormLabel>Säkerhetsdetaljer</FormLabel>
-                      {securityData?.template && (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={loadSecurityTemplate}
-                        >
-                          <Shield className="h-4 w-4 mr-1" />
-                          Använd säkerhetsmall
-                        </Button>
-                      )}
-                    </div>
-                    <FormControl>
-                      <Textarea 
-                        placeholder="Viktiga säkerhetsregler, skjutsektorer, varningar..."
-                        className="min-h-[150px]"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Ange viktiga säkerhetsregler för jakten. Klicka på "Använd säkerhetsmall" för en förifylld mall som du kan anpassa.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="wehuntCode"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>WeHunt kod</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="T.ex. WH2024-ABC123"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Ange WeHunt kod för att integrera med WeHunt appen för spårning och kommunikation.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
             </CardContent>
           </Card>
 
@@ -1455,6 +1401,91 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   )}
                 />
               </div>
+
+              <FormField
+                control={form.control}
+                name="radioFrequency"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Radiokanal</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="T.ex. Kanal 2 (462.6125 MHz)"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Ange radiokanal för kommunikation under jakten.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Safety and Rules */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Säkerhet och regler
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="securityDetails"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="flex items-center justify-between">
+                      <FormLabel>Säkerhetsdetaljer</FormLabel>
+                      {securityData?.template && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={loadSecurityTemplate}
+                        >
+                          <Shield className="h-4 w-4 mr-1" />
+                          Använd säkerhetsmall
+                        </Button>
+                      )}
+                    </div>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Viktiga säkerhetsregler, skjutsektorer, varningar..."
+                        className="min-h-[150px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Ange viktiga säkerhetsregler för jakten. Klicka på "Använd säkerhetsmall" för en förifylld mall som du kan anpassa.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="wehuntCode"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>WeHunt kod</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="T.ex. WH2024-ABC123"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormDescription>
+                      Ange WeHunt kod för att integrera med WeHunt appen för spårning och kommunikation.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </CardContent>
           </Card>
 
