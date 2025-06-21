@@ -512,10 +512,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const loadSecurityTemplate = () => {
     if (securityData && typeof securityData === 'object' && 'template' in securityData) {
+      const radioFrequency = form.getValues("radioFrequency") || "";
+      const huntLeaderName = form.getValues("huntLeaderName") || "";
+      const huntLeaderPhone = form.getValues("huntLeaderPhone") || "";
+      const huntLeaderEmail = form.getValues("huntLeaderEmail") || "";
+      
+      // Get primary hunt host if huntLeaderName is empty
+      const primaryHost = huntHosts.find(host => host.isPrimaryContact) || huntHosts[0];
+      const leaderName = huntLeaderName || primaryHost?.name || "";
+      const leaderPhone = huntLeaderPhone || primaryHost?.phone || "";
+      const leaderEmail = huntLeaderEmail || primaryHost?.email || "";
+      
       const template = (securityData as any).template
-        .replace("[RADIOKANAL]", form.getValues("radioFrequency") || "")
-        .replace("[JAKTLEDARE]", form.getValues("huntLeaderName") || "")
-        .replace("[TELEFON]", form.getValues("huntLeaderPhone") || "");
+        .replace(/\[RADIOKANAL\]/g, radioFrequency)
+        .replace(/\[JAKTLEDARE\]/g, leaderName)
+        .replace(/\[TELEFON\]/g, leaderPhone)
+        .replace(/\[JAKTLEDARE_EMAIL\]/g, leaderEmail);
       
       form.setValue("securityDetails", template);
       setUseSecurityTemplate(true);
