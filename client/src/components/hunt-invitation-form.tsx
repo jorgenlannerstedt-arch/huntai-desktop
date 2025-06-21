@@ -71,7 +71,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
-  const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string }>>(() => {
+  const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string; subtypes?: Record<string, { count: number; details: string }> }>>(() => {
     return initialData?.animalQuotas || {};
   });
   const [useSecurityTemplate, setUseSecurityTemplate] = useState(false);
@@ -448,9 +448,48 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     if (!animalQuotas[species]) {
       setAnimalQuotas(prev => ({
         ...prev,
-        [species]: { count: 1, details: "" }
+        [species]: { count: 1, details: "", subtypes: {} }
       }));
     }
+  };
+
+  const addSubtypeQuota = (species: string, subtype: string) => {
+    setAnimalQuotas(prev => ({
+      ...prev,
+      [species]: {
+        ...prev[species],
+        subtypes: {
+          ...prev[species]?.subtypes,
+          [subtype]: { count: 1, details: "" }
+        }
+      }
+    }));
+  };
+
+  const updateSubtypeQuota = (species: string, subtype: string, field: 'count' | 'details', value: number | string) => {
+    setAnimalQuotas(prev => ({
+      ...prev,
+      [species]: {
+        ...prev[species],
+        subtypes: {
+          ...prev[species]?.subtypes,
+          [subtype]: {
+            ...prev[species]?.subtypes?.[subtype],
+            [field]: value
+          }
+        }
+      }
+    }));
+  };
+
+  const removeSubtypeQuota = (species: string, subtype: string) => {
+    setAnimalQuotas(prev => {
+      const updated = { ...prev };
+      if (updated[species]?.subtypes) {
+        delete updated[species].subtypes[subtype];
+      }
+      return updated;
+    });
   };
 
   const updateAnimalQuota = (species: string, field: 'count' | 'details', value: number | string) => {
@@ -1121,6 +1160,87 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                               {suggestion}
                             </Badge>
                           ))}
+                        </div>
+                      )}
+
+                      {/* Subtypes section */}
+                      {securityData?.speciesQuotas?.[species]?.subtypes && (
+                        <div className="mt-4 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
+                            <select
+                              className="text-sm border rounded px-2 py-1"
+                              onChange={(e) => {
+                                if (e.target.value) {
+                                  addSubtypeQuota(species, e.target.value);
+                                  e.target.value = "";
+                                }
+                              }}
+                            >
+                              <option value="">Lägg till underart...</option>
+                              {Object.entries(securityData.speciesQuotas[species].subtypes).map(([subtypeKey, subtypeData]: [string, any]) => (
+                                <option key={subtypeKey} value={subtypeKey}>
+                                  {subtypeData.label}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+
+                          {quota.subtypes && Object.entries(quota.subtypes).map(([subtype, subtypeQuota]) => {
+                            const subtypeConfig = securityData.speciesQuotas[species].subtypes[subtype];
+                            return (
+                              <div key={subtype} className="border-l-2 border-gray-200 pl-4 space-y-2">
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm font-medium">{subtypeConfig?.label || subtype}</span>
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => removeSubtypeQuota(species, subtype)}
+                                    className="text-red-600 h-6 w-6 p-0"
+                                  >
+                                    <X className="h-3 w-3" />
+                                  </Button>
+                                </div>
+                                
+                                <div className="grid grid-cols-2 gap-2">
+                                  <div>
+                                    <Input
+                                      type="number"
+                                      min="0"
+                                      value={subtypeQuota.count}
+                                      onChange={(e) => updateSubtypeQuota(species, subtype, 'count', parseInt(e.target.value) || 0)}
+                                      placeholder="Antal"
+                                      className="text-sm"
+                                    />
+                                  </div>
+                                  <div>
+                                    <Input
+                                      value={subtypeQuota.details}
+                                      onChange={(e) => updateSubtypeQuota(species, subtype, 'details', e.target.value)}
+                                      placeholder={subtypeConfig?.defaultDetails || "Krav"}
+                                      className="text-sm"
+                                    />
+                                  </div>
+                                </div>
+
+                                {subtypeConfig?.suggestions && (
+                                  <div className="flex flex-wrap gap-1">
+                                    {subtypeConfig.suggestions.map((suggestion: string) => (
+                                      <Badge
+                                        key={suggestion}
+                                        variant="outline"
+                                        className="cursor-pointer hover:bg-gray-100 text-xs"
+                                        onClick={() => updateSubtypeQuota(species, subtype, 'details', suggestion)}
+                                      >
+                                        {suggestion}
+                                      </Badge>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>
