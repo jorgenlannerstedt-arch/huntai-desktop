@@ -142,7 +142,7 @@ export default function Navigation() {
                   className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
                 >
                   <Target className="h-4 w-4 mr-1.5" />
-                  Skott avlossat
+                  Starta jakt
                 </Button>
               </div>
             )}
@@ -304,7 +304,7 @@ export default function Navigation() {
                   className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start"
                 >
                   <Target className="h-4 w-4 mr-3" />
-                  Skott avlossat
+                  Starta jakt
                 </Button>
                 
                 {/* Mobile Profile and Settings */}
