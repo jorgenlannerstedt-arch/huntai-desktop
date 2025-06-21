@@ -882,34 +882,36 @@ export default function PropertyDetailPage() {
                           />
                         </div>
                         
-                        <div>
-                          <Label htmlFor={`email-${index}`}>E-postadress (valfritt)</Label>
-                          <Input
-                            id={`email-${index}`}
-                            type="email"
-                            placeholder="namn@exempel.se"
-                            value={invite.email}
-                            onChange={(e) => {
-                              const newList = [...inviteList];
-                              newList[index].email = e.target.value;
-                              setInviteList(newList);
-                            }}
-                          />
-                        </div>
-                        
-                        <div>
-                          <Label htmlFor={`phone-${index}`}>Telefonnummer (valfritt)</Label>
-                          <Input
-                            id={`phone-${index}`}
-                            type="tel"
-                            placeholder="+46 70 123 45 67"
-                            value={invite.phone}
-                            onChange={(e) => {
-                              const newList = [...inviteList];
-                              newList[index].phone = e.target.value;
-                              setInviteList(newList);
-                            }}
-                          />
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <Label htmlFor={`email-${index}`}>E-postadress (valfritt)</Label>
+                            <Input
+                              id={`email-${index}`}
+                              type="email"
+                              placeholder="namn@exempel.se"
+                              value={invite.email}
+                              onChange={(e) => {
+                                const newList = [...inviteList];
+                                newList[index].email = e.target.value;
+                                setInviteList(newList);
+                              }}
+                            />
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor={`phone-${index}`}>Telefonnummer (valfritt)</Label>
+                            <Input
+                              id={`phone-${index}`}
+                              type="tel"
+                              placeholder="+46 70 123 45 67"
+                              value={invite.phone}
+                              onChange={(e) => {
+                                const newList = [...inviteList];
+                                newList[index].phone = e.target.value;
+                                setInviteList(newList);
+                              }}
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
