@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText, Upload, Download } from "lucide-react";
 import { z } from "zod";
-import { SPECIES_OPTIONS } from "@shared/schema";
+import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
 const huntInvitationSchema = z.object({
   title: z.string().min(1, "Rubrik krävs"),
