@@ -137,15 +137,13 @@ export default function Navigation() {
                 </a>
                 
                 {/* Shot Fired Button */}
-                {activeHunt && (
-                  <Button
-                    onClick={handleShotFired}
-                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
-                  >
-                    <Target className="h-4 w-4 mr-1.5" />
-                    Starta jakt
-                  </Button>
-                )}
+                <Button
+                  onClick={handleShotFired}
+                  className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
+                >
+                  <Target className="h-4 w-4 mr-1.5" />
+                  Starta jakt
+                </Button>
               </div>
             )}
             

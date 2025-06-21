@@ -5,21 +5,6 @@ import { db } from "./db";
 import { users, hunts, huntImages, huntInvitationRecipients } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-
-// Admin middleware
-const isAdmin = async (req: any, res: any, next: any) => {
-  const user = req.user as any;
-  
-  if (!req.isAuthenticated() || !user.claims?.email) {
-    return res.status(401).json({ message: "Unauthorized" });
-  }
-  
-  if (user.claims.email !== "jorgen@medcontent.se") {
-    return res.status(403).json({ message: "Forbidden - Admin access required" });
-  }
-  
-  return next();
-};
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
@@ -872,7 +857,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin routes for app settings
-  app.get("/api/admin/app-settings", isAdmin, async (req: any, res) => {
+  app.get("/api/admin/app-settings", isAuthenticated, async (req: any, res) => {
     try {
       const logoSetting = await storage.getAppSetting("app_logo");
       const logoStandingSetting = await storage.getAppSetting("logo_standing");
@@ -890,7 +875,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Standing logo for login page
-  app.post("/api/admin/logo-standing", isAdmin, async (req: any, res) => {
+  app.post("/api/admin/logo-standing", isAuthenticated, async (req: any, res) => {
     try {
       const { logoUrl } = req.body;
       const setting = await storage.setAppSetting("logo_standing", logoUrl || "");
@@ -902,7 +887,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Horizontal logo for navbar
-  app.post("/api/admin/logo-horizontal", isAdmin, async (req: any, res) => {
+  app.post("/api/admin/logo-horizontal", isAuthenticated, async (req: any, res) => {
     try {
       const { logoUrl } = req.body;
       const setting = await storage.setAppSetting("logo_horizontal", logoUrl || "");
@@ -914,7 +899,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Legacy route - kept for backwards compatibility
-  app.post("/api/admin/app-logo", isAdmin, async (req: any, res) => {
+  app.post("/api/admin/app-logo", isAuthenticated, async (req: any, res) => {
     try {
       const { logoUrl } = req.body;
       const setting = await storage.setAppSetting("app_logo", logoUrl || "");
@@ -926,7 +911,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // General file upload route for admin
-  app.post("/api/admin/upload", isAdmin, upload.single('file'), async (req: any, res) => {
+  app.post("/api/admin/upload", isAuthenticated, upload.single('file'), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "Ingen fil uppladdad" });
@@ -943,7 +928,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Background image upload route
-  app.post("/api/admin/background-image", isAdmin, upload.single('image'), async (req: any, res) => {
+  app.post("/api/admin/background-image", isAuthenticated, upload.single('image'), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "Ingen bild uppladdad" });
@@ -961,7 +946,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/background-image", isAdmin, async (req: any, res) => {
+  app.get("/api/admin/background-image", isAuthenticated, async (req: any, res) => {
     try {
       const imageSetting = await storage.getAppSetting("background_image");
       res.json({ imageUrl: imageSetting?.value || null });
@@ -972,7 +957,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Landing page background image routes
-  app.post("/api/admin/landing-background", isAdmin, upload.single('image'), async (req: any, res) => {
+  app.post("/api/admin/landing-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "Ingen bild uppladdad" });
@@ -990,7 +975,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/landing-background", isAdmin, async (req: any, res) => {
+  app.get("/api/admin/landing-background", isAuthenticated, async (req: any, res) => {
     try {
       const imageSetting = await storage.getAppSetting("landing_background");
       res.json({ imageUrl: imageSetting?.value || null });
@@ -1040,7 +1025,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Property background image routes
-  app.post("/api/admin/property-background", isAdmin, upload.single('background'), async (req: any, res) => {
+  app.post("/api/admin/property-background", isAuthenticated, upload.single('background'), async (req: any, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "Ingen bild uppladdad" });
@@ -1058,7 +1043,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/property-background", isAdmin, async (req: any, res) => {
+  app.get("/api/admin/property-background", isAuthenticated, async (req: any, res) => {
     try {
       const imageSetting = await storage.getAppSetting("property_background");
       res.json({ imageUrl: imageSetting?.value || null });
@@ -1068,7 +1053,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/property-background", isAdmin, async (req: any, res) => {
+  app.delete("/api/admin/property-background", isAuthenticated, async (req: any, res) => {
     try {
       await storage.setAppSetting("property_background", "");
       res.json({ success: true });
@@ -1219,7 +1204,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Jaktminneskort management routes (admin only)
-  app.get("/api/admin/trophy-cards", isAdmin, async (req: any, res) => {
+  app.get("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
     try {
       const cards = await storage.getAllTrophyCards();
       res.json(cards);
@@ -1236,7 +1221,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ success: true, received: req.body });
   });
 
-  app.post("/api/admin/trophy-cards", isAdmin, async (req: any, res) => {
+  app.post("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
     try {
       console.log("=== TROPHY CARD REQUEST ===");
       console.log("Full request body:", JSON.stringify(req.body, null, 2));
@@ -1283,7 +1268,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/admin/trophy-cards/:species", isAdmin, async (req: any, res) => {
+  app.delete("/api/admin/trophy-cards/:species", isAuthenticated, async (req: any, res) => {
     try {
       const { species } = req.params;
       await storage.deleteTrophyCard(species);
