@@ -1499,9 +1499,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <div className="mt-2 pt-2 border-t border-blue-300">
                         <strong>Vanliga pilotonfrekvenser i Sverige:</strong> 67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 88.5, 94.8, 100.0, 103.5 Hz
                       </div>
-                      <div className="mt-2">
-                        <strong>Köp radioapparater:</strong> Kjell & Company, Elgiganten, CDON, eller specialbutiker som Radiosystem i Stockholm
-                      </div>
+
                     </div>
                   </div>
                 )}
