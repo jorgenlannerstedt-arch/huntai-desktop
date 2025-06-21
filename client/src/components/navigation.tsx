@@ -26,6 +26,16 @@ export default function Navigation() {
   const { data: activeHunt } = useQuery({
     queryKey: ["/api/active-hunt"],
     retry: false,
+    enabled: !!user,
+  });
+
+  const isHuntbookAdmin = user?.email === "huntbook@admin.com";
+  const hasActiveHunt = !!activeHunt;
+
+  // Check for active hunt
+  const { data: activeHunt } = useQuery({
+    queryKey: ["/api/active-hunt"],
+    retry: false,
     enabled: !!user, // Only fetch when user is logged in
   });
 
