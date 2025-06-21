@@ -30,7 +30,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.getUser(userId);
       res.json(user);
     } catch (error) {
-      console.error("Error fetching user:", error);
       res.status(500).json({ message: "Misslyckades att hämta användare" });
     }
   });
@@ -49,7 +48,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const updatedUser = await storage.updateUserProfile(userId, updates);
       res.json(updatedUser);
     } catch (error) {
-      console.error("Error updating profile:", error);
       res.status(500).json({ message: "Misslyckades att uppdatera profil" });
     }
   });
@@ -60,8 +58,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { email, name } = req.body;
       const testEmail = email || 'jorgen@medcontent.se';
       const testName = name || 'Test User';
-      
-      console.log(`🧪 Testing email delivery to: ${testEmail}`);
       
       const success = await sendEmail({
         to: testEmail,
