@@ -414,6 +414,32 @@ export default function PropertyDetailPage() {
     }
   };
 
+  const updateMemberRoleMutation = useMutation({
+    mutationFn: async ({ propertyId, userId, role, permissions }: { propertyId: number, userId: string, role: string, permissions: string[] }) => {
+      const response = await fetch(`/api/properties/${propertyId}/members/${userId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role, permissions }),
+      });
+      if (!response.ok) throw new Error('Failed to update member role');
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', parseInt(params!.id), 'members'] });
+      toast({
+        title: "Medlemsroll uppdaterad",
+        description: "Medlemmens roll har uppdaterats framgångsrikt.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte uppdatera medlemsroll. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const createAreaMutation = useMutation({
     mutationFn: async (areaData: { name: string; description: string; boundaryCoordinates: number[][]; centerLatitude: number; centerLongitude: number }) => {
       return fetch(`/api/properties/${params?.id}/areas`, {
