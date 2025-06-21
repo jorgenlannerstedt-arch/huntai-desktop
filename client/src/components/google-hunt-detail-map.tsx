@@ -154,6 +154,7 @@ export default function GoogleHuntDetailMap({
         setMap(mapInstance);
         setMapLoading(false);
       } catch (error) {
+        console.error('Error initializing Google Map:', error);
         setMapError('Misslyckades att ladda kartan');
         setMapLoading(false);
       }

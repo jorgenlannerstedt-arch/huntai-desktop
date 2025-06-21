@@ -20,6 +20,7 @@ import Properties from "@/pages/properties";
 import PropertyDetail from "@/pages/property-detail";
 import PropertyEdit from "@/pages/property-edit";
 import GuestAccess from "@/pages/guest-access-simple";
+import QRTest from "@/pages/qr-test";
 import HuntInvitations from "@/pages/hunt-invitations";
 
 function Router() {
@@ -43,6 +44,7 @@ function Router() {
           <Route path="/property/:id" component={PropertyDetail} />
           <Route path="/properties/:id/edit" component={PropertyEdit} />
           <Route path="/hunt-invitations" component={HuntInvitations} />
+          <Route path="/qr-test" component={QRTest} />
           <Route path="/settings" component={Settings} />
           <Route path="/admin" component={Admin} />
         </>

@@ -32,6 +32,7 @@ export default function ProfileImageUpload() {
         description: "Kunde inte spara profilbilden. Försök igen.",
         variant: "destructive",
       });
+      console.error("Error updating profile image:", error);
     },
   });
 

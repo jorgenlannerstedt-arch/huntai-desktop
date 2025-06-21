@@ -48,7 +48,10 @@ function getFallbackClassification(species: string): AnimalClassification {
 
 export async function classifyAnimalType(species: string): Promise<AnimalClassification> {
   try {
+    console.log(`Classifying animal species: ${species}`);
+    
     if (!process.env.OPENAI_API_KEY) {
+      console.log("OpenAI API key not configured, using fallback");
       return getFallbackClassification(species);
     }
 

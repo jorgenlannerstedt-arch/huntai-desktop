@@ -79,6 +79,7 @@ export default function ShotDetector({ onShotDetected, isActive, onToggle }: Sho
       });
 
     } catch (error) {
+      console.error('Error accessing microphone:', error);
       toast({
         title: "Mikrofonfel",
         description: "Kunde inte komma åt mikrofonen. Kontrollera behörigheter.",
@@ -167,6 +168,7 @@ export default function ShotDetector({ onShotDetected, isActive, onToggle }: Sho
         });
       }
     } catch (error) {
+      console.error('Error handling shot detection:', error);
     }
   };
 
@@ -185,6 +187,7 @@ export default function ShotDetector({ onShotDetected, isActive, onToggle }: Sho
           });
         },
         (error) => {
+          console.error('Error getting location:', error);
           resolve(null);
         },
         {

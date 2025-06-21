@@ -98,25 +98,56 @@ export async function sendGuestInvitationEmail(
     Huntbook - ditt digitala jaktverktyg
   `;
 
-  return await sendEmail({
+  console.log(`📧 Sending guest invitation email:
+    To: ${guestEmail}
+    From: ${fromEmail}
+    Property: ${propertyName}
+    Guest: ${guestName}
+    Hunt Period: ${huntStartDate} - ${huntEndDate}
+    QR URL: ${qrCodeUrl}`);
+
+  const success = await sendEmail({
     to: guestEmail,
     from: fromEmail,
     subject: `Inbjudan till jaktmark: ${propertyName}`,
     text: textContent,
     html: htmlContent,
   });
+
+  if (success) {
+    console.log(`✅ Guest invitation sent to ${guestEmail}. Check spam/junk folder if not received within 5 minutes.`);
+  } else {
+    console.error(`❌ Failed to send guest invitation to ${guestEmail}`);
+  }
+
+  return success;
 }
 
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
-    return await emailProvider.send({
+    console.log(`Attempting email send:
+      Provider: ${emailProvider.name}
+      To: ${params.to}
+      From: ${params.from}
+      Subject: ${params.subject}`);
+      
+    const success = await emailProvider.send({
       to: params.to,
       from: params.from,
       subject: params.subject,
       html: params.html || '',
       text: params.text,
     });
-  } catch (error) {
+    
+    if (success) {
+      console.log(`✅ Email sent successfully to ${params.to} via ${emailProvider.name}`);
+    } else {
+      console.log(`❌ Failed to send email to ${params.to} via ${emailProvider.name}`);
+    }
+    
+    return success;
+  } catch (error: any) {
+    console.error(`Email error (${emailProvider.name}):`, error.message);
     return false;
   }
 }

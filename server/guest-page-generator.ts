@@ -25,6 +25,7 @@ export async function generateGuestAccessPage(invitation: GuestInvitation, fullU
       }
     });
   } catch (error) {
+    console.error('Error generating QR code:', error);
   }
   
   return `

@@ -65,6 +65,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         setAddress(`${lat.toFixed(6)}, ${lng.toFixed(6)}`);
       }
     } catch (error) {
+      console.error('Reverse geocoding error:', error);
       setAddress(`${lat.toFixed(6)}, ${lng.toFixed(6)}`);
     }
 
@@ -102,6 +103,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     const currentShotPos = shotPos || shotPosition;
     
     if (currentHuntPos && currentShotPos && map && window.L) {
+      console.log('Updating distance line - positions:', currentHuntPos, currentShotPos);
       
       // Force clean all polylines first
       forceCleanMap();
@@ -132,6 +134,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       newLine.addTo(map);
       setDistanceLine(newLine);
 
+      console.log('New distance line created between:', currentHuntPos, currentShotPos);
 
       // Don't call onLocationSelect here - only from confirm button
     } else {
@@ -148,6 +151,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
+          console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
           
           // Calculate position for hunt marker (offset from shot position)
           const offsetLat = latitude + 0.0002; // About 20-25 meters north
@@ -200,6 +204,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
         },
         (error) => {
+          console.error('Error getting location:', error);
           setIsGettingLocation(false);
           
           let errorMessage = "Kunde inte hämta din position.";
@@ -268,6 +273,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           setShowSuggestions(false);
         }
       } catch (error) {
+        console.error('Autocomplete error:', error);
         setSearchSuggestions([]);
         setShowSuggestions(false);
       }
@@ -280,8 +286,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     e.preventDefault();
     e.stopPropagation();
     
+    console.log('Search initiated with query:', searchQuery);
     
     if (!searchQuery.trim()) {
+      console.log('Empty search query, returning');
       return;
     }
     
@@ -291,10 +299,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     try {
       // Use Nominatim geocoding for search with better parameters
       const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1&addressdetails=1`;
+      console.log('Fetching URL:', url);
       
       const response = await fetch(url);
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
       
       const data = await response.json();
+      console.log('Response data:', data);
       
       if (data && data.length > 0) {
         const result = data[0];
@@ -308,6 +320,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         const shotLat = lat;
         const shotLng = lng - offsetDistance; // Shot marker to the west
         
+        console.log('Setting positions - Hunt:', { lat: huntLat, lng: huntLng }, 'Shot:', { lat: shotLat, lng: shotLng });
         
         // Update both position states
         setPosition({ lat: huntLat, lng: huntLng });
@@ -315,8 +328,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         
         // Update map view to center between markers
         if (map) {
+          console.log('Updating map view to:', [lat, lng]);
           map.setView([lat, lng], 16);
         } else {
+          console.log('Map not available');
         }
         
         // Update or create both markers
@@ -368,6 +383,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         alert(`Plats "${searchQuery}" hittades inte. Försök med en annan sökterm.`);
       }
     } catch (error) {
+      console.error('Search error:', error);
       alert('Ett fel uppstod vid sökningen. Försök igen.');
     } finally {
       setIsSearching(false);
@@ -575,6 +591,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
           const currentShotPos = shotMarkerInstance.getLatLng();
           const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
+          console.log('Hunt marker moved to:', newHuntPos, 'Shot at:', shotPos);
           setPosition(newHuntPos);
           setActiveMarkerMode('hunt');
           setHasMovedMarker(true);
@@ -597,6 +614,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const newShotPos = { lat: newPos.lat, lng: newPos.lng };
           const currentHuntPos = huntMarkerInstance.getLatLng();
           const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
+          console.log('Shot marker moved to:', newShotPos, 'Hunt at:', huntPos);
           setShotPosition(newShotPos);
           setActiveMarkerMode('shot');
           setHasMovedMarker(true);
@@ -610,8 +628,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           handlePositionChange(defaultPos.lat, defaultPos.lng, false);
         }
 
+        console.log('Leaflet map initialized successfully');
 
       } catch (error) {
+        console.error('Error initializing Leaflet map:', error);
       }
     };
 
@@ -621,6 +641,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Update distance line when positions change
   useEffect(() => {
     if (map && position && shotPosition) {
+      console.log('Updating distance line with positions:', position, shotPosition);
       // Add small delay to ensure previous cleanup is complete
       setTimeout(() => {
         updateDistanceAndLine();
@@ -642,6 +663,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           map.remove();
         }
       } catch (error) {
+        console.warn('Error during Leaflet cleanup:', error);
       }
     };
   }, [layerGroup, map, forceCleanMap]);
@@ -841,15 +863,19 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           onClick={async () => {
             if (!position || !shotPosition) return;
             
+            console.log('Confirming positions - Hunt:', position, 'Shot:', shotPosition);
             
             // Always get fresh address from shot position (blue marker)
             try {
               const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${shotPosition.lat}&lon=${shotPosition.lng}&addressdetails=1`;
+              console.log('Fetching shot position address from:', url);
               
               const response = await fetch(url);
               const data = await response.json();
+              console.log('Shot position address response:', data);
               
               const shotAddress = data.display_name || `Lat: ${shotPosition.lat.toFixed(6)}, Lng: ${shotPosition.lng.toFixed(6)}`;
+              console.log('Using shot address:', shotAddress);
               
               // Send hunt location (red marker) and shot location (blue marker)
               onLocationSelect(
@@ -861,6 +887,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               );
               setHasMovedMarker(false); // Reset after confirming
             } catch (error) {
+              console.error('Error getting shot position address:', error);
               // Use coordinates as fallback
               const fallbackAddress = `Lat: ${shotPosition.lat.toFixed(6)}, Lng: ${shotPosition.lng.toFixed(6)}`;
               onLocationSelect(

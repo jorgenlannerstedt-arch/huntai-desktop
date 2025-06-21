@@ -53,6 +53,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         setAddress('');
       }
     } catch (error) {
+      console.error('Geocoding error:', error);
       setAddress('');
     }
   };
@@ -70,6 +71,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
+          console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
           
           handlePositionChange(latitude, longitude, false); // Don't mark as moved when using GPS
           if (map) {
@@ -83,6 +85,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
           alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
         },
         (error) => {
+          console.error('Error getting location:', error);
           setIsGettingLocation(false);
           
           let errorMessage = "Kunde inte hämta din position.";
@@ -131,6 +134,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
     
     setIsSearching(true);
     try {
+      console.log('Manual search for:', searchQuery);
       
       // Predefined Swedish locations for quick testing
       const swedishLocations: { [key: string]: { lat: number; lng: number } } = {
@@ -165,10 +169,12 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
             }
           }
         } catch (geocodeError) {
+          console.warn('Geocoding failed, using predefined locations only:', geocodeError);
         }
       }
       
       if (targetLocation) {
+        console.log('Found location:', targetLocation);
         
         // Update map center and marker
         map.setCenter(targetLocation);
@@ -185,10 +191,12 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         // Clear search
         setSearchQuery('');
         
+        console.log('Search completed successfully');
       } else {
         alert(`Plats "${searchQuery}" hittades inte. Försök med en större stad som Stockholm, Göteborg, eller Malmö.`);
       }
     } catch (error) {
+      console.error('Search error:', error);
       alert('Ett fel uppstod vid sökningen. Försök igen.');
     } finally {
       setIsSearching(false);
@@ -197,6 +205,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
 
   const searchLocation = async () => {
     if (!searchQuery.trim() || !map) {
+      console.warn('Cannot search: missing query or map not initialized');
       return;
     }
     
@@ -214,6 +223,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         componentRestrictions: { country: 'SE' }
       });
       
+      console.log('Geocoding response:', response);
       
       if (response.results && response.results.length > 0) {
         const result = response.results[0];
@@ -221,6 +231,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         const lat = location.lat();
         const lng = location.lng();
         
+        console.log('Found location:', { lat, lng, address: result.formatted_address });
         
         // Update map and marker
         map.setCenter({ lat, lng });
@@ -229,9 +240,11 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         
         setSearchQuery(''); // Clear search after successful search
       } else {
+        console.warn('No results found for:', searchQuery);
         alert(`Inga resultat hittades för "${searchQuery}". Försök med en mer specifik adress.`);
       }
     } catch (error) {
+      console.error('Search error:', error);
       alert(`Fel vid sökning: ${error instanceof Error ? error.message : 'Okänt fel'}`);
     } finally {
       setIsSearching(false);
@@ -337,6 +350,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         // Initialize Google Places Autocomplete
         setTimeout(() => {
           if (searchInputRef.current && !autocomplete) {
+            console.log('Initializing Google Places Autocomplete...');
             try {
               const autocompleteInstance = new google.maps.places.Autocomplete(searchInputRef.current, {
                 types: ['geocode'],
@@ -345,11 +359,14 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
               });
 
               const handlePlaceChanged = () => {
+                console.log('Place changed event triggered');
                 const place = autocompleteInstance.getPlace();
+                console.log('Selected place:', place);
                 
                 if (place && place.geometry && place.geometry.location) {
                   const lat = place.geometry.location.lat();
                   const lng = place.geometry.location.lng();
+                  console.log('Moving map to coordinates:', { lat, lng });
                   
                   // Force map update with multiple methods
                   mapInstance.setCenter({ lat, lng });
@@ -366,7 +383,9 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
                   setPosition({ lat, lng });
                   handlePositionChange(lat, lng, true);
                   
+                  console.log('Map and marker forcefully updated');
                 } else {
+                  console.log('No valid geometry in place data');
                 }
               };
 
@@ -379,6 +398,7 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
                 pacItems.forEach(item => {
                   item.addEventListener('click', () => {
                     setTimeout(() => {
+                      console.log('Autocomplete item clicked');
                       handlePlaceChanged();
                     }, 100);
                   });
@@ -409,13 +429,17 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
               }
 
               setAutocomplete(autocompleteInstance);
+              console.log('Google Places Autocomplete initialized successfully');
             } catch (error) {
+              console.error('Failed to initialize autocomplete:', error);
             }
           }
         }, 1000);
         
+        console.log('Map initialized successfully');
 
       } catch (error) {
+        console.error('Error initializing map:', error);
       }
     };
 

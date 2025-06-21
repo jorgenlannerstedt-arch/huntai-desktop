@@ -315,6 +315,7 @@ export default function PropertyEditPage() {
                           }).then(() => {
                             queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
                           }).catch((error) => {
+                            console.error('Error updating property:', error);
                           });
                         }
                       }}

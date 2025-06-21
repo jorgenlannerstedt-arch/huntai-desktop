@@ -31,6 +31,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
         const config = await configResponse.json();
         
         if (!config.apiKey) {
+          console.error('Google Maps API key not configured');
           return;
         }
 
@@ -79,6 +80,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
                 setIsGettingLocation(false);
               },
               (error) => {
+                console.log('Could not get location:', error);
                 setIsGettingLocation(false);
               },
               { timeout: 10000, enableHighAccuracy: true }
@@ -144,6 +146,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
           }
         }
       } catch (error) {
+        console.error('Error loading Google Maps:', error);
       }
     };
 
@@ -190,6 +193,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
         setAddress(response.results[0].formatted_address);
       }
     } catch (error) {
+      console.error('Error getting address:', error);
       setAddress('');
     }
   };
@@ -204,6 +208,7 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
           setIsGettingLocation(false);
         },
         (error) => {
+          console.error('Error getting location:', error);
           setIsGettingLocation(false);
         },
         { enableHighAccuracy: true, timeout: 10000 }
