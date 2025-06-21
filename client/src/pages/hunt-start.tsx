@@ -34,7 +34,7 @@ export default function HuntStart() {
   const queryClient = useQueryClient();
   const [checkedAnimals, setCheckedAnimals] = useState<Set<string>>(new Set());
 
-  const isAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
+  const isAdmin = user?.email === "jorgen@medcontent.se";
   const isMobile = window.innerWidth < 768;
   const shouldShowPage = isMobile || isAdmin;
 

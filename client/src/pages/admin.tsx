@@ -17,22 +17,24 @@ import forestBackground from "@assets/forest_1749141956319.jpg";
 
 export default function Admin() {
   const { toast } = useToast();
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
+  
+  const isAdmin = user?.email === "jorgen@medcontent.se";
 
-  // Redirect to home if not authenticated
+  // Redirect to home if not authenticated or not admin
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    if (!isLoading && (!isAuthenticated || !isAdmin)) {
       toast({
         title: "Obehörig",
-        description: "Du är utloggad. Loggar in igen...",
+        description: isAuthenticated ? "Du har inte administratörsbehörighet." : "Du är utloggad. Loggar in igen...",
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        window.location.href = isAuthenticated ? "/" : "/api/login";
       }, 500);
       return;
     }
-  }, [isAuthenticated, isLoading, toast]);
+  }, [isAuthenticated, isAdmin, isLoading, toast]);
 
   if (isLoading) {
     return (
