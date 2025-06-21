@@ -611,13 +611,13 @@ export const SPECIES_CATEGORIES = {
   ]
 } as const;
 
-// Flat list for backwards compatibility
+// Flat list maintaining category order (no alphabetical sort)
 export const SPECIES_OPTIONS = [
   ...SPECIES_CATEGORIES.KLÖVVILT,
-  ...SPECIES_CATEGORIES.ROVDJUR,
   ...SPECIES_CATEGORIES.SMÅVILT,
+  ...SPECIES_CATEGORIES.ROVDJUR,
   ...SPECIES_CATEGORIES.FÅGEL
-].sort();
+];
 
 
 

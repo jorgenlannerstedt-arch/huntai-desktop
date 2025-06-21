@@ -1077,27 +1077,114 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Tillåtna djur att jaga</FormLabel>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-2 p-4 border rounded-lg">
-                      {SPECIES_OPTIONS.map((species) => (
-                        <div key={species} className="flex items-center space-x-2">
-                          <Checkbox
-                            id={species}
-                            checked={field.value?.includes(species) || false}
-                            onCheckedChange={(checked) => {
-                              if (checked) {
-                                field.onChange([...(field.value || []), species]);
-                                addAnimalQuota(species);
-                              } else {
-                                field.onChange(field.value?.filter(s => s !== species) || []);
-                                removeAnimalQuota(species);
-                              }
-                            }}
-                          />
-                          <label htmlFor={species} className="text-sm capitalize">
-                            {species}
-                          </label>
+                    <div className="space-y-4 p-4 border rounded-lg">
+                      {/* Klövvilt section */}
+                      <div>
+                        <h6 className="text-sm font-semibold text-gray-700 mb-2">Klövvilt</h6>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                          {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
+                            <div key={species} className="flex items-center space-x-2">
+                              <Checkbox
+                                id={species}
+                                checked={field.value?.includes(species) || false}
+                                onCheckedChange={(checked) => {
+                                  if (checked) {
+                                    field.onChange([...(field.value || []), species]);
+                                    addAnimalQuota(species);
+                                  } else {
+                                    field.onChange(field.value?.filter(s => s !== species) || []);
+                                    removeAnimalQuota(species);
+                                  }
+                                }}
+                              />
+                              <label htmlFor={species} className="text-sm capitalize">
+                                {species}
+                              </label>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </div>
+
+                      {/* Småvilt section */}
+                      <div>
+                        <h6 className="text-sm font-semibold text-gray-700 mb-2">Småvilt</h6>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                          {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
+                            <div key={species} className="flex items-center space-x-2">
+                              <Checkbox
+                                id={species}
+                                checked={field.value?.includes(species) || false}
+                                onCheckedChange={(checked) => {
+                                  if (checked) {
+                                    field.onChange([...(field.value || []), species]);
+                                    addAnimalQuota(species);
+                                  } else {
+                                    field.onChange(field.value?.filter(s => s !== species) || []);
+                                    removeAnimalQuota(species);
+                                  }
+                                }}
+                              />
+                              <label htmlFor={species} className="text-sm capitalize">
+                                {species}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Rovdjur section */}
+                      <div>
+                        <h6 className="text-sm font-semibold text-gray-700 mb-2">Rovdjur</h6>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                          {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
+                            <div key={species} className="flex items-center space-x-2">
+                              <Checkbox
+                                id={species}
+                                checked={field.value?.includes(species) || false}
+                                onCheckedChange={(checked) => {
+                                  if (checked) {
+                                    field.onChange([...(field.value || []), species]);
+                                    addAnimalQuota(species);
+                                  } else {
+                                    field.onChange(field.value?.filter(s => s !== species) || []);
+                                    removeAnimalQuota(species);
+                                  }
+                                }}
+                              />
+                              <label htmlFor={species} className="text-sm capitalize">
+                                {species}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Fågel section */}
+                      <div>
+                        <h6 className="text-sm font-semibold text-gray-700 mb-2">Fågel</h6>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                          {SPECIES_CATEGORIES.FÅGEL.map((species) => (
+                            <div key={species} className="flex items-center space-x-2">
+                              <Checkbox
+                                id={species}
+                                checked={field.value?.includes(species) || false}
+                                onCheckedChange={(checked) => {
+                                  if (checked) {
+                                    field.onChange([...(field.value || []), species]);
+                                    addAnimalQuota(species);
+                                  } else {
+                                    field.onChange(field.value?.filter(s => s !== species) || []);
+                                    removeAnimalQuota(species);
+                                  }
+                                }}
+                              />
+                              <label htmlFor={species} className="text-sm capitalize">
+                                {species}
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                     <FormMessage />
                   </FormItem>
