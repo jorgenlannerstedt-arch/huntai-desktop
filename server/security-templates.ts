@@ -63,7 +63,7 @@ VIKTIGT:
 Vid frågor eller osäkerhet - kontakta jaktledaren omedelbart!
 
 Jaktledare: [JAKTLEDARE]
-Telefon: [TELEFON]
+Telefon: [JAKTLEDARE_TELEFON]
 E-post: [JAKTLEDARE_EMAIL]
 Nödnummer: 112`;
 
