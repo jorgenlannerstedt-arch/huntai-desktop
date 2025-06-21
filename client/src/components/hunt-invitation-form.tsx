@@ -1406,7 +1406,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 control={form.control}
                 name="radioFrequency"
                 render={({ field }) => {
-                  const showPilottonHelp = field.value?.toLowerCase().includes('pilotton');
+                  const [localValue, setLocalValue] = useState(field.value || "");
+                  const showPilottonHelp = localValue.toLowerCase().includes('pilotton');
                   
                   return (
                     <FormItem>
@@ -1414,7 +1415,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <FormControl>
                         <Input 
                           placeholder="T.ex. Kanal 2 (462.6125 MHz) eller Pilotton"
-                          {...field} 
+                          value={localValue}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setLocalValue(value);
+                            field.onChange(value);
+                          }}
                         />
                       </FormControl>
                       <FormDescription>
