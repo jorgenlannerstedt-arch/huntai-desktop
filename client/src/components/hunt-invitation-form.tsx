@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -83,6 +83,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       return initialData.huntHosts;
     }
     return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
+  });
+
+  // Watch radio frequency field for Pilotton detection
+  const radioFrequency = useWatch({
+    control: form.control,
+    name: "radioFrequency",
+    defaultValue: ""
   });
 
 
@@ -1406,8 +1413,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 control={form.control}
                 name="radioFrequency"
                 render={({ field }) => {
-                  const [localValue, setLocalValue] = useState(field.value || "");
-                  const showPilottonHelp = localValue.toLowerCase().includes('pilotton');
+                  const showPilottonHelp = radioFrequency && radioFrequency.toLowerCase().includes('pilotton');
                   
                   return (
                     <FormItem>
@@ -1415,12 +1421,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <FormControl>
                         <Input 
                           placeholder="T.ex. Kanal 2 (462.6125 MHz) eller Pilotton"
-                          value={localValue}
-                          onChange={(e) => {
-                            const value = e.target.value;
-                            setLocalValue(value);
-                            field.onChange(value);
-                          }}
+                          {...field}
                         />
                       </FormControl>
                       <FormDescription>
