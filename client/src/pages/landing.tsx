@@ -5,17 +5,26 @@ import { useQuery } from "@tanstack/react-query";
 import huntingBackground from "@/assets/hunting-background.jpg";
 
 export default function Landing() {
-  const { data: landingBackground } = useQuery({
+  const { data: landingBackground, isLoading } = useQuery({
     queryKey: ["/api/landing-background"],
+    staleTime: 0, // Always refetch to get latest background
+    cacheTime: 0, // Don't cache old backgrounds
   });
+  
+  // Use a cache-busting parameter to ensure fresh background loads
+  const backgroundUrl = landingBackground?.imageUrl 
+    ? `${landingBackground.imageUrl}?v=${Date.now()}` 
+    : huntingBackground;
+  
   return (
     <div 
       className="min-h-screen flex items-center justify-center px-4 relative"
       style={{
-        backgroundImage: `url(${landingBackground?.imageUrl || huntingBackground})`,
+        backgroundImage: `url(${backgroundUrl})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+        backgroundRepeat: 'no-repeat',
+        transition: 'background-image 0.3s ease-in-out'
       }}
     >
       {/* Overlay for better readability */}
