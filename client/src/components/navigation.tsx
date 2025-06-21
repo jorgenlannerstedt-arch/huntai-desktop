@@ -32,13 +32,6 @@ export default function Navigation() {
   const isHuntbookAdmin = user?.email === "huntbook@admin.com";
   const hasActiveHunt = !!activeHunt;
 
-  // Check for active hunt
-  const { data: activeHunt } = useQuery({
-    queryKey: ["/api/active-hunt"],
-    retry: false,
-    enabled: !!user, // Only fetch when user is logged in
-  });
-
   const handleShotFired = async () => {
     window.location.href = '/hunt-start';
   };
@@ -147,13 +140,15 @@ export default function Navigation() {
                 </a>
                 
                 {/* Shot Fired Button */}
-                <Button
-                  onClick={handleShotFired}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
-                >
-                  <Target className="h-4 w-4 mr-1.5" />
-                  Starta jakt
-                </Button>
+                {hasActiveHunt && (
+                  <Button
+                    onClick={handleShotFired}
+                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
+                  >
+                    <Target className="h-4 w-4 mr-1.5" />
+                    Starta jakt
+                  </Button>
+                )}
               </div>
             )}
             
@@ -198,14 +193,16 @@ export default function Navigation() {
                         <Settings className="w-4 h-4 mr-3" />
                         Inställningar
                       </a>
-                      <a 
-                        href="/admin"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
-                        onClick={() => setIsUserDropdownOpen(false)}
-                      >
-                        <Shield className="w-4 h-4 mr-3" />
-                        Admin
-                      </a>
+                      {isHuntbookAdmin && (
+                        <a 
+                          href="/admin"
+                          className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                          onClick={() => setIsUserDropdownOpen(false)}
+                        >
+                          <Shield className="w-4 h-4 mr-3" />
+                          Admin
+                        </a>
+                      )}
                       <hr className="my-2 border-gray-200" />
                       <button
                         onClick={() => {
@@ -306,7 +303,7 @@ export default function Navigation() {
                 </a>
                 
                 {/* Mobile Shot Fired Button */}
-                {activeHunt && (
+                {hasActiveHunt && (
                   <Button
                     onClick={() => {
                       handleShotFired();
@@ -357,18 +354,20 @@ export default function Navigation() {
                     Inställningar
                   </a>
                   
-                  <a 
-                    href="/admin"
-                    className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                      isActive("/admin") 
-                        ? "bg-orange-100 border-orange-200 text-orange-900" 
-                        : "border-gray-200 hover:border-orange-300"
-                    }`}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Shield className="w-4 h-4 mr-3" />
-                    Admin
-                  </a>
+                  {isHuntbookAdmin && (
+                    <a 
+                      href="/admin"
+                      className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                        isActive("/admin") 
+                          ? "bg-orange-100 border-orange-200 text-orange-900" 
+                          : "border-gray-200 hover:border-orange-300"
+                      }`}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <Shield className="w-4 h-4 mr-3" />
+                      Admin
+                    </a>
+                  )}
                   
                   <button
                     onClick={() => {

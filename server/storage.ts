@@ -535,6 +535,107 @@ export class DatabaseStorage implements IStorage {
     return result.count;
   }
 
+  // Hunt operations
+  async getActiveHunt(userId: string): Promise<any> {
+    try {
+      const [hunt] = await db
+        .select({
+          id: huntInvitations.id,
+          title: huntInvitations.title,
+          huntDate: huntInvitations.huntDate,
+          huntTime: huntInvitations.huntTime,
+          endTime: huntInvitations.endTime,
+          allowedAnimals: huntInvitations.allowedAnimals,
+          animalQuotas: huntInvitations.animalQuotas,
+          propertyName: huntingProperties.name,
+        })
+        .from(huntInvitations)
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+        .where(
+          and(
+            eq(huntInvitations.creatorId, userId),
+            eq(huntInvitations.status, "sent"),
+            gte(huntInvitations.huntDate, new Date().toISOString().split('T')[0])
+          )
+        )
+        .orderBy(desc(huntInvitations.createdAt))
+        .limit(1);
+
+      if (!hunt) {
+        return null;
+      }
+
+      const animalQuotas = hunt.animalQuotas as any || {};
+      const allowedAnimals = hunt.allowedAnimals || [];
+      
+      const formattedAnimals = allowedAnimals.map((species: string) => {
+        const quota = animalQuotas[species] || { count: 1, taken: 0 };
+        return {
+          species,
+          quota: quota.count || 1,
+          taken: quota.taken || 0,
+          details: quota.details || undefined,
+        };
+      });
+
+      return {
+        id: hunt.id,
+        title: hunt.title,
+        propertyName: hunt.propertyName || "Okänd egendom",
+        huntDate: hunt.huntDate,
+        huntTime: hunt.huntTime,
+        endTime: hunt.endTime,
+        allowedAnimals: formattedAnimals,
+        participants: 1,
+        isActive: true,
+      };
+    } catch (error) {
+      console.error("Error in getActiveHunt:", error);
+      return null;
+    }
+  }
+
+  async updateAnimalHuntStatus(userId: string, species: string, taken: boolean): Promise<void> {
+    try {
+      const activeHunt = await this.getActiveHunt(userId);
+      if (!activeHunt) {
+        throw new Error("No active hunt found");
+      }
+
+      const [hunt] = await db
+        .select({ animalQuotas: huntInvitations.animalQuotas })
+        .from(huntInvitations)
+        .where(eq(huntInvitations.id, activeHunt.id));
+
+      const animalQuotas = (hunt?.animalQuotas as any) || {};
+      
+      if (!animalQuotas[species]) {
+        animalQuotas[species] = { count: 1, taken: 0 };
+      }
+
+      if (taken) {
+        animalQuotas[species].taken = Math.min(
+          (animalQuotas[species].taken || 0) + 1,
+          animalQuotas[species].count || 1
+        );
+      } else {
+        animalQuotas[species].taken = Math.max(
+          (animalQuotas[species].taken || 0) - 1,
+          0
+        );
+      }
+
+      await db
+        .update(huntInvitations)
+        .set({ animalQuotas })
+        .where(eq(huntInvitations.id, activeHunt.id));
+
+    } catch (error) {
+      console.error("Error updating animal hunt status:", error);
+      throw error;
+    }
+  }
+
   // App settings operations
   async getAppSetting(key: string): Promise<AppSetting | undefined> {
     const [setting] = await db
