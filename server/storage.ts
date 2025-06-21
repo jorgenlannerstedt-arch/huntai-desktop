@@ -105,6 +105,10 @@ export interface IStorage {
   markMessagesAsRead(fromUserId: string, toUserId: string): Promise<void>;
   getUnreadMessageCount(userId: string): Promise<number>;
   
+  // Hunt operations
+  getActiveHunt(userId: string): Promise<any>;
+  updateAnimalHuntStatus(userId: string, species: string, taken: boolean): Promise<void>;
+  
   // App settings operations
   getAppSetting(key: string): Promise<AppSetting | undefined>;
   setAppSetting(key: string, value: string): Promise<AppSetting>;
