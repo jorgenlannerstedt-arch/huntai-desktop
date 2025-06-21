@@ -965,46 +965,9 @@ export class DatabaseStorage implements IStorage {
     const property = await this.getProperty(propertyId);
     if (!property) return [];
 
-    // First, get hunts directly assigned to this property with user information
-    const directHunts = await db.select({
-      id: hunts.id,
-      userId: hunts.userId,
-      propertyId: hunts.propertyId,
-      areaId: hunts.areaId,
-      species: hunts.species,
-      subspecies: hunts.subspecies,
-      huntDate: hunts.huntDate,
-      huntTime: hunts.huntTime,
-      location: hunts.location,
-      latitude: hunts.latitude,
-      longitude: hunts.longitude,
-      weapon: hunts.weapon,
-      ammunition: hunts.ammunition,
-      shootingDistance: hunts.shootingDistance,
-      hitLocation: hunts.hitLocation,
-      animalWeight: hunts.animalWeight,
-      animalAge: hunts.animalAge,
-      animalGender: hunts.animalGender,
-      pass: hunts.pass,
-      weatherCondition: hunts.weatherCondition,
-      weatherTemperature: hunts.weatherTemperature,
-      weatherWindSpeed: hunts.weatherWindSpeed,
-      weatherWindDirection: hunts.weatherWindDirection,
-      weatherPressure: hunts.weatherPressure,
-      notes: hunts.notes,
-      huntType: hunts.huntType,
-      createdAt: hunts.createdAt,
-      updatedAt: hunts.updatedAt,
-      user: {
-        id: users.id,
-        username: users.username,
-        firstName: users.firstName,
-        lastName: users.lastName,
-        email: users.email,
-      }
-    })
+    // First, get hunts directly assigned to this property
+    const directHunts = await db.select()
       .from(hunts)
-      .leftJoin(users, eq(hunts.userId, users.id))
       .where(
         userId 
           ? and(eq(hunts.propertyId, propertyId), eq(hunts.userId, userId))
@@ -1014,45 +977,8 @@ export class DatabaseStorage implements IStorage {
     // Also get hunts from property members that fall within property boundaries (legacy support)
     const coordinates = property.boundaryCoordinates as number[][];
     
-    const allHunts = await db.select({
-      id: hunts.id,
-      userId: hunts.userId,
-      propertyId: hunts.propertyId,
-      areaId: hunts.areaId,
-      species: hunts.species,
-      subspecies: hunts.subspecies,
-      huntDate: hunts.huntDate,
-      huntTime: hunts.huntTime,
-      location: hunts.location,
-      latitude: hunts.latitude,
-      longitude: hunts.longitude,
-      weapon: hunts.weapon,
-      ammunition: hunts.ammunition,
-      shootingDistance: hunts.shootingDistance,
-      hitLocation: hunts.hitLocation,
-      animalWeight: hunts.animalWeight,
-      animalAge: hunts.animalAge,
-      animalGender: hunts.animalGender,
-      pass: hunts.pass,
-      weatherCondition: hunts.weatherCondition,
-      weatherTemperature: hunts.weatherTemperature,
-      weatherWindSpeed: hunts.weatherWindSpeed,
-      weatherWindDirection: hunts.weatherWindDirection,
-      weatherPressure: hunts.weatherPressure,
-      notes: hunts.notes,
-      huntType: hunts.huntType,
-      createdAt: hunts.createdAt,
-      updatedAt: hunts.updatedAt,
-      user: {
-        id: users.id,
-        username: users.username,
-        firstName: users.firstName,
-        lastName: users.lastName,
-        email: users.email,
-      }
-    })
+    const allHunts = await db.select()
       .from(hunts)
-      .leftJoin(users, eq(hunts.userId, users.id))
       .where(
         userId 
           ? eq(hunts.userId, userId)
@@ -1060,26 +986,14 @@ export class DatabaseStorage implements IStorage {
       );
     
     // Filter legacy hunts that are within property boundaries and not already assigned to a property
-    const boundaryFilteredHunts = allHunts.filter(row => {
-      const hunt = row.hunts;
+    const boundaryFilteredHunts = allHunts.filter(hunt => {
       if (hunt.propertyId !== null) return false; // Skip hunts already assigned to properties
       if (!hunt.latitude || !hunt.longitude) return false;
       return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
     });
 
-    // Transform to include user information and flatten structure
-    const formattedDirectHunts = directHunts.map(row => ({
-      ...row.hunts,
-      user: row.users
-    }));
-
-    const formattedBoundaryHunts = boundaryFilteredHunts.map(row => ({
-      ...row.hunts,
-      user: row.users
-    }));
-
     // Combine both direct property hunts and boundary-filtered legacy hunts
-    return [...formattedDirectHunts, ...formattedBoundaryHunts];
+    return [...directHunts, ...boundaryFilteredHunts];
   }
 
   async getPropertyPassStatistics(propertyId: number, species?: string): Promise<Array<{ pass: string; count: number; species: string[] }>> {

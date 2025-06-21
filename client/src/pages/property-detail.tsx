@@ -166,9 +166,10 @@ export default function PropertyDetailPage() {
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
-  const [inviteEmail, setInviteEmail] = useState("");
-  const [invitePhone, setInvitePhone] = useState("");
   const [inviteMethod, setInviteMethod] = useState<"email" | "phone">("email");
+  const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string}>>([
+    {name: "", email: "", phone: ""}
+  ]);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
   const [showGuestInviteDialog, setShowGuestInviteDialog] = useState(false);
@@ -396,13 +397,14 @@ export default function PropertyDetailPage() {
     }
   };
 
-  const handleInviteHunter = () => {
-    if (inviteMethod === "email") {
-      if (!inviteEmail.trim()) return;
-      inviteHunterMutation.mutate({ email: inviteEmail.trim() });
-    } else {
-      if (!invitePhone.trim()) return;
-      inviteHunterMutation.mutate({ phone: invitePhone.trim() });
+  const handleInviteMultipleHunters = () => {
+    for (const invite of inviteList) {
+      if (invite.name.trim() && 
+          ((inviteMethod === "email" && invite.email.trim()) || 
+           (inviteMethod === "phone" && invite.phone.trim()))) {
+        const contact = inviteMethod === "email" ? invite.email : invite.phone;
+        inviteHunterMutation.mutate(contact);
+      }
     }
   };
 
