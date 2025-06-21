@@ -872,7 +872,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Admin routes for app settings
-  app.get("/api/admin/app-settings", isAuthenticated, async (req: any, res) => {
+  app.get("/api/admin/app-settings", isAdmin, async (req: any, res) => {
     try {
       const logoSetting = await storage.getAppSetting("app_logo");
       const logoStandingSetting = await storage.getAppSetting("logo_standing");
@@ -961,7 +961,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/background-image", isAuthenticated, async (req: any, res) => {
+  app.get("/api/admin/background-image", isAdmin, async (req: any, res) => {
     try {
       const imageSetting = await storage.getAppSetting("background_image");
       res.json({ imageUrl: imageSetting?.value || null });
@@ -990,7 +990,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/landing-background", isAuthenticated, async (req: any, res) => {
+  app.get("/api/admin/landing-background", isAdmin, async (req: any, res) => {
     try {
       const imageSetting = await storage.getAppSetting("landing_background");
       res.json({ imageUrl: imageSetting?.value || null });
@@ -1058,7 +1058,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/property-background", isAuthenticated, async (req: any, res) => {
+  app.get("/api/admin/property-background", isAdmin, async (req: any, res) => {
     try {
       const imageSetting = await storage.getAppSetting("property_background");
       res.json({ imageUrl: imageSetting?.value || null });
@@ -1219,7 +1219,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Jaktminneskort management routes (admin only)
-  app.get("/api/admin/trophy-cards", isAuthenticated, async (req: any, res) => {
+  app.get("/api/admin/trophy-cards", isAdmin, async (req: any, res) => {
     try {
       const cards = await storage.getAllTrophyCards();
       res.json(cards);
