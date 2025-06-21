@@ -12,6 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText, Upload, Download, User } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
@@ -32,6 +34,7 @@ const huntInvitationSchema = z.object({
   endTime: z.string().optional(),
   meetingPoint: z.string().optional(),
   googleMapsAddress: z.string().optional(),
+  radioType: z.enum(["open", "pilotton"]).default("open"),
   radioFrequency: z.string().optional(),
   allowedAnimals: z.array(z.string()).optional(),
   animalQuotas: z.record(z.object({
@@ -169,6 +172,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       endTime: initialData?.endTime || "",
       meetingPoint: initialData?.meetingPoint || "",
       googleMapsAddress: initialData?.googleMapsAddress || "",
+      radioType: (initialData?.radioType as "open" | "pilotton") || "open",
       radioFrequency: initialData?.radioFrequency || "",
       allowedAnimals: initialData?.allowedAnimals || [],
       animalQuotas: initialData?.animalQuotas || {},
@@ -190,11 +194,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     },
   });
 
-  // Watch radio frequency field for Pilotton detection
-  const radioFrequency = useWatch({
+  // Watch radio type for Pilotton detection
+  const radioType = useWatch({
     control: form.control,
-    name: "radioFrequency",
-    defaultValue: ""
+    name: "radioType",
+    defaultValue: "open"
   });
 
   // Debug form values
@@ -1411,76 +1415,112 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 />
               </div>
 
-              <FormField
-                control={form.control}
-                name="radioFrequency"
-                render={({ field }) => {
-                  const showPilottonHelp = radioFrequency && typeof radioFrequency === 'string' && radioFrequency.toLowerCase().includes('pilotton');
-                  
-                  return (
+              <div className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="radioType"
+                  render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Radiokanal</FormLabel>
+                      <FormLabel>Radiokommunikation</FormLabel>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          value={field.value}
+                          className="flex flex-col space-y-2"
+                        >
+                          <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="open" id="open" />
+                            <Label htmlFor="open">Öppen kanal</Label>
+                          </div>
+                          <div className="flex items-center space-x-2">
+                            <RadioGroupItem value="pilotton" id="pilotton" />
+                            <Label htmlFor="pilotton">Pilotton</Label>
+                          </div>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormDescription>
+                        Välj typ av radiokommunikation för jakten.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="radioFrequency"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        {radioType === "pilotton" ? "Pilottonkanal och frekvens" : "Radiokanal"}
+                      </FormLabel>
                       <FormControl>
                         <Input 
-                          placeholder="T.ex. Kanal 2 (462.6125 MHz) eller Pilotton"
+                          placeholder={
+                            radioType === "pilotton" 
+                              ? "T.ex. Kanal 2 (462.6125 MHz) - Pilotton 67.0 Hz"
+                              : "T.ex. Kanal 2 (462.6125 MHz)"
+                          }
                           {...field}
                         />
                       </FormControl>
                       <FormDescription>
-                        Ange radiokanal för kommunikation under jakten.
+                        {radioType === "pilotton" 
+                          ? "Ange radiokanal och pilottonfrekvens för säker kommunikation."
+                          : "Ange radiokanal för kommunikation under jakten."
+                        }
                       </FormDescription>
-                      
-                      {showPilottonHelp && (
-                        <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                          <h4 className="text-sm font-medium text-blue-900 mb-2">
-                            📻 Pilotton-inställningar för vanliga jaktradio
-                          </h4>
-                          <div className="space-y-2 text-sm text-blue-800">
-                            <div>
-                              <strong>Motorola TLKR/T80:</strong>{" "}
-                              <a href="https://www.motorolasolutions.com/content/dam/msi/docs/products/two_way_radios/consumer_radios/tlkr_series/tlkr_t80_extreme/static_files/6866109Z45-B_TLKR_T80_Extreme_UG_SE.pdf" 
-                                 target="_blank" rel="noopener noreferrer" 
-                                 className="text-blue-600 hover:text-blue-800 underline">
-                                Instruktioner för pilotton (PDF)
-                              </a>
-                            </div>
-                            <div>
-                              <strong>Kenwood TK-3501:</strong>{" "}
-                              <a href="https://www.kenwood.com/i/products/info/care_support/manual/pdf/tk-3501e_im_e_web.pdf" 
-                                 target="_blank" rel="noopener noreferrer" 
-                                 className="text-blue-600 hover:text-blue-800 underline">
-                                Användarmanual med CTCSS (PDF)
-                              </a>
-                            </div>
-                            <div>
-                              <strong>Icom IC-F4003:</strong>{" "}
-                              <a href="https://www.icom.co.jp/world/support/download/manual/pdf/IC-F4003_5003_6003_instruction_manual.pdf" 
-                                 target="_blank" rel="noopener noreferrer" 
-                                 className="text-blue-600 hover:text-blue-800 underline">
-                                Manual för pilotton-inställningar (PDF)
-                              </a>
-                            </div>
-                            <div>
-                              <strong>Hytera PD405:</strong>{" "}
-                              <a href="https://www.hytera.com/upload/file/20200918/PD405%20User%20Manual_V1.02_EN.pdf" 
-                                 target="_blank" rel="noopener noreferrer" 
-                                 className="text-blue-600 hover:text-blue-800 underline">
-                                Användarmanual (PDF)
-                              </a>
-                            </div>
-                            <div className="mt-2 pt-2 border-t border-blue-300">
-                              <strong>Tips:</strong> Pilotton (CTCSS/DCS) hjälper till att filtrera bort störningar från andra användare på samma frekvens. 
-                              Vanliga pilotonkoder är 67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 85.4, 88.5 Hz.
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                      
                       <FormMessage />
                     </FormItem>
-                  );
-                }}
-              />
+                  )}
+                />
+
+                {radioType === "pilotton" && (
+                  <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 className="text-sm font-medium text-blue-900 mb-2">
+                      📻 Pilotton-inställningar för vanliga jaktradio
+                    </h4>
+                    <div className="space-y-2 text-sm text-blue-800">
+                      <div>
+                        <strong>Motorola TLKR/T80:</strong>{" "}
+                        <a href="https://www.motorolasolutions.com/content/dam/msi/docs/products/two_way_radios/consumer_radios/tlkr_series/tlkr_t80_extreme/static_files/6866109Z45-B_TLKR_T80_Extreme_UG_SE.pdf" 
+                           target="_blank" rel="noopener noreferrer" 
+                           className="text-blue-600 hover:text-blue-800 underline">
+                          Instruktioner för pilotton (PDF)
+                        </a>
+                      </div>
+                      <div>
+                        <strong>Kenwood TK-3501:</strong>{" "}
+                        <a href="https://www.kenwood.com/i/products/info/care_support/manual/pdf/tk-3501e_im_e_web.pdf" 
+                           target="_blank" rel="noopener noreferrer" 
+                           className="text-blue-600 hover:text-blue-800 underline">
+                          Användarmanual med CTCSS (PDF)
+                        </a>
+                      </div>
+                      <div>
+                        <strong>Icom IC-F4003:</strong>{" "}
+                        <a href="https://www.icom.co.jp/world/support/download/manual/pdf/IC-F4003_5003_6003_instruction_manual.pdf" 
+                           target="_blank" rel="noopener noreferrer" 
+                           className="text-blue-600 hover:text-blue-800 underline">
+                          Manual för pilotton-inställningar (PDF)
+                        </a>
+                      </div>
+                      <div>
+                        <strong>Hytera PD405:</strong>{" "}
+                        <a href="https://www.hytera.com/upload/file/20200918/PD405%20User%20Manual_V1.02_EN.pdf" 
+                           target="_blank" rel="noopener noreferrer" 
+                           className="text-blue-600 hover:text-blue-800 underline">
+                          Användarmanual (PDF)
+                        </a>
+                      </div>
+                      <div className="mt-2 pt-2 border-t border-blue-300">
+                        <strong>Tips:</strong> Pilotton (CTCSS/DCS) hjälper till att filtrera bort störningar från andra användare på samma frekvens. 
+                        Vanliga pilotonkoder är 67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 85.4, 88.5 Hz.
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
 
