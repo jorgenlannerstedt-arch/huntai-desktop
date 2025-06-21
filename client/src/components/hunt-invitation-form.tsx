@@ -85,12 +85,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
   });
 
-  // Watch radio frequency field for Pilotton detection
-  const radioFrequency = useWatch({
-    control: form.control,
-    name: "radioFrequency",
-    defaultValue: ""
-  });
+
 
 
   
@@ -193,6 +188,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       showParticipantsToAll: initialData?.showParticipantsToAll ?? true,
       propertyId: initialData?.propertyId || undefined,
     },
+  });
+
+  // Watch radio frequency field for Pilotton detection
+  const radioFrequency = useWatch({
+    control: form.control,
+    name: "radioFrequency",
+    defaultValue: ""
   });
 
   // Debug form values
@@ -1413,7 +1415,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 control={form.control}
                 name="radioFrequency"
                 render={({ field }) => {
-                  const showPilottonHelp = radioFrequency && radioFrequency.toLowerCase().includes('pilotton');
+                  const showPilottonHelp = radioFrequency && typeof radioFrequency === 'string' && radioFrequency.toLowerCase().includes('pilotton');
                   
                   return (
                     <FormItem>
