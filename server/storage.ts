@@ -1060,14 +1060,26 @@ export class DatabaseStorage implements IStorage {
       );
     
     // Filter legacy hunts that are within property boundaries and not already assigned to a property
-    const boundaryFilteredHunts = allHunts.filter(hunt => {
+    const boundaryFilteredHunts = allHunts.filter(row => {
+      const hunt = row.hunts;
       if (hunt.propertyId !== null) return false; // Skip hunts already assigned to properties
       if (!hunt.latitude || !hunt.longitude) return false;
       return this.isPointInPolygon(hunt.latitude, hunt.longitude, coordinates);
     });
 
+    // Transform to include user information and flatten structure
+    const formattedDirectHunts = directHunts.map(row => ({
+      ...row.hunts,
+      user: row.users
+    }));
+
+    const formattedBoundaryHunts = boundaryFilteredHunts.map(row => ({
+      ...row.hunts,
+      user: row.users
+    }));
+
     // Combine both direct property hunts and boundary-filtered legacy hunts
-    return [...directHunts, ...boundaryFilteredHunts];
+    return [...formattedDirectHunts, ...formattedBoundaryHunts];
   }
 
   async getPropertyPassStatistics(propertyId: number, species?: string): Promise<Array<{ pass: string; count: number; species: string[] }>> {

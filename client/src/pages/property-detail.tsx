@@ -1061,16 +1061,16 @@ export default function PropertyDetailPage() {
                 <DialogTitle>Medlemmar på {property.name}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                {/* Guest Hunter Invitation Button */}
+                {/* Add Member Button */}
                 <div className="flex justify-between items-center pb-4 border-b">
                   <h3 className="text-lg font-medium">Permanenta jaktlagsmedlemmar</h3>
                   <Button
-                    onClick={() => setShowGuestInviteDialog(true)}
+                    onClick={() => setShowInviteDialog(true)}
                     className="bg-orange-600 hover:bg-orange-700 text-white"
                     size="sm"
                   >
                     <UserPlus className="h-4 w-4 mr-2" />
-                    Bjud in Gästjägare
+                    Lägg till medlem
                   </Button>
                 </div>
                 {members.length === 0 ? (
