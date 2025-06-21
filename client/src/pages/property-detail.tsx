@@ -166,7 +166,6 @@ export default function PropertyDetailPage() {
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
-  const [inviteMethod, setInviteMethod] = useState<"email" | "phone">("email");
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string}>>([
     {name: "", email: "", phone: ""}
   ]);
@@ -399,10 +398,9 @@ export default function PropertyDetailPage() {
 
   const handleInviteMultipleHunters = () => {
     for (const invite of inviteList) {
-      if (invite.name.trim() && 
-          ((inviteMethod === "email" && invite.email.trim()) || 
-           (inviteMethod === "phone" && invite.phone.trim()))) {
-        const contact = inviteMethod === "email" ? invite.email : invite.phone;
+      if (invite.name.trim() && (invite.email.trim() || invite.phone.trim())) {
+        // Prefer email over phone if both are provided
+        const contact = invite.email.trim() || invite.phone.trim();
         inviteHunterMutation.mutate(contact);
       }
     }
@@ -840,25 +838,6 @@ export default function PropertyDetailPage() {
                 <DialogTitle>Bjud in jaktlag till {property.name}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                <div className="flex gap-2 mb-4">
-                  <Button
-                    variant={inviteMethod === "email" ? "default" : "outline"}
-                    onClick={() => setInviteMethod("email")}
-                    className="flex-1"
-                  >
-                    <Mail className="h-4 w-4 mr-2" />
-                    E-post
-                  </Button>
-                  <Button
-                    variant={inviteMethod === "phone" ? "default" : "outline"}
-                    onClick={() => setInviteMethod("phone")}
-                    className="flex-1"
-                  >
-                    <Phone className="h-4 w-4 mr-2" />
-                    Telefon
-                  </Button>
-                </div>
-                
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <h4 className="font-medium">Medlemmar att bjuda in</h4>
@@ -903,37 +882,35 @@ export default function PropertyDetailPage() {
                           />
                         </div>
                         
-                        {inviteMethod === "email" ? (
-                          <div>
-                            <Label htmlFor={`email-${index}`}>E-postadress</Label>
-                            <Input
-                              id={`email-${index}`}
-                              type="email"
-                              placeholder="namn@exempel.se"
-                              value={invite.email}
-                              onChange={(e) => {
-                                const newList = [...inviteList];
-                                newList[index].email = e.target.value;
-                                setInviteList(newList);
-                              }}
-                            />
-                          </div>
-                        ) : (
-                          <div>
-                            <Label htmlFor={`phone-${index}`}>Telefonnummer</Label>
-                            <Input
-                              id={`phone-${index}`}
-                              type="tel"
-                              placeholder="+46 70 123 45 67"
-                              value={invite.phone}
-                              onChange={(e) => {
-                                const newList = [...inviteList];
-                                newList[index].phone = e.target.value;
-                                setInviteList(newList);
-                              }}
-                            />
-                          </div>
-                        )}
+                        <div>
+                          <Label htmlFor={`email-${index}`}>E-postadress (valfritt)</Label>
+                          <Input
+                            id={`email-${index}`}
+                            type="email"
+                            placeholder="namn@exempel.se"
+                            value={invite.email}
+                            onChange={(e) => {
+                              const newList = [...inviteList];
+                              newList[index].email = e.target.value;
+                              setInviteList(newList);
+                            }}
+                          />
+                        </div>
+                        
+                        <div>
+                          <Label htmlFor={`phone-${index}`}>Telefonnummer (valfritt)</Label>
+                          <Input
+                            id={`phone-${index}`}
+                            type="tel"
+                            placeholder="+46 70 123 45 67"
+                            value={invite.phone}
+                            onChange={(e) => {
+                              const newList = [...inviteList];
+                              newList[index].phone = e.target.value;
+                              setInviteList(newList);
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -945,17 +922,12 @@ export default function PropertyDetailPage() {
                     disabled={
                       inviteList.some(invite => 
                         !invite.name.trim() || 
-                        (inviteMethod === "email" && !invite.email.trim()) ||
-                        (inviteMethod === "phone" && !invite.phone.trim())
+                        (!invite.email.trim() && !invite.phone.trim())
                       ) || inviteHunterMutation.isPending
                     }
                     className="flex-1"
                   >
-                    {inviteMethod === "email" ? (
-                      <Mail className="h-4 w-4 mr-2" />
-                    ) : (
-                      <Phone className="h-4 w-4 mr-2" />
-                    )}
+                    <UserPlus className="h-4 w-4 mr-2" />
                     {inviteHunterMutation.isPending ? 'Skickar...' : `Skicka ${inviteList.length} inbjudan${inviteList.length > 1 ? 'ar' : ''}`}
                   </Button>
                   <Button
