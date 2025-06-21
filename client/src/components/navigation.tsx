@@ -29,7 +29,7 @@ export default function Navigation() {
     enabled: !!user,
   });
 
-  const isHuntbookAdmin = user?.email === "huntbook@admin.com";
+  const isHuntbookAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
 
   const handleShotFired = async () => {
