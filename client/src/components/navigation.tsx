@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useHuntingMode } from "@/contexts/HuntingModeContext";
 import { useLocation } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send } from "lucide-react";
@@ -20,6 +21,13 @@ export default function Navigation() {
   const { createShotSession } = useHuntingMode();
   const [shotDialogOpen, setShotDialogOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+
+  // Check for active hunt
+  const { data: activeHunt } = useQuery({
+    queryKey: ["/api/active-hunt"],
+    retry: false,
+    enabled: !!user, // Only fetch when user is logged in
+  });
 
   const handleShotFired = async () => {
     window.location.href = '/hunt-start';
@@ -288,16 +296,18 @@ export default function Navigation() {
                 </a>
                 
                 {/* Mobile Shot Fired Button */}
-                <Button
-                  onClick={() => {
-                    handleShotFired();
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start"
-                >
-                  <Target className="h-4 w-4 mr-3" />
-                  Starta jakt
-                </Button>
+                {activeHunt && (
+                  <Button
+                    onClick={() => {
+                      handleShotFired();
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start"
+                  >
+                    <Target className="h-4 w-4 mr-3" />
+                    Starta jakt
+                  </Button>
+                )}
                 
                 {/* Mobile Profile and Settings */}
                 <div className="border-t border-gray-200 pt-3 mt-3 space-y-2">
