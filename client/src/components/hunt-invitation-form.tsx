@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText, Upload, Download } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText, Upload, Download, User } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -1353,7 +1353,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5" />
+                <User className="h-5 w-5" />
                 Jaktledare kontaktinfo
               </CardTitle>
             </CardHeader>
