@@ -1482,40 +1482,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     </h4>
                     <div className="space-y-2 text-sm text-blue-800">
                       <div>
-                        <strong>Motorola TLKR/T80:</strong>{" "}
-                        <a href="https://www.motorolasolutions.com/content/dam/msi/docs/products/two_way_radios/consumer_radios/tlkr_series/tlkr_t80_extreme/static_files/6866109Z45-B_TLKR_T80_Extreme_UG_SE.pdf" 
-                           target="_blank" rel="noopener noreferrer" 
-                           className="text-blue-600 hover:text-blue-800 underline">
-                          Instruktioner för pilotton (PDF)
-                        </a>
+                        <strong>Motorola TLKR T80 Extreme:</strong> Populär i Sverige, finns på Kjell & Company och Elgiganten. Pilotton-inställning: Meny → CTCSS
                       </div>
                       <div>
-                        <strong>Kenwood TK-3501:</strong>{" "}
-                        <a href="https://www.kenwood.com/i/products/info/care_support/manual/pdf/tk-3501e_im_e_web.pdf" 
-                           target="_blank" rel="noopener noreferrer" 
-                           className="text-blue-600 hover:text-blue-800 underline">
-                          Användarmanual med CTCSS (PDF)
-                        </a>
+                        <strong>Baofeng UV-5R:</strong> Mycket använd bland svenska jägare. Pilotton: Meny 13 (R-CTCS) och Meny 14 (T-CTCS)
                       </div>
                       <div>
-                        <strong>Icom IC-F4003:</strong>{" "}
-                        <a href="https://www.icom.co.jp/world/support/download/manual/pdf/IC-F4003_5003_6003_instruction_manual.pdf" 
-                           target="_blank" rel="noopener noreferrer" 
-                           className="text-blue-600 hover:text-blue-800 underline">
-                          Manual för pilotton-inställningar (PDF)
-                        </a>
+                        <strong>Midland G7 Pro:</strong> Godkänd för användning i Sverige utan licens. Pilotton via menyknapp
                       </div>
                       <div>
-                        <strong>Hytera PD405:</strong>{" "}
-                        <a href="https://www.hytera.com/upload/file/20200918/PD405%20User%20Manual_V1.02_EN.pdf" 
-                           target="_blank" rel="noopener noreferrer" 
-                           className="text-blue-600 hover:text-blue-800 underline">
-                          Användarmanual (PDF)
-                        </a>
+                        <strong>Kenwood TH-D75A:</strong> Professionell radio populär bland svenska radioamatörer och jägare
+                      </div>
+                      <div>
+                        <strong>Yaesu FT-4XE:</strong> Licensfri 446 MHz radio med CTCSS-stöd, säljs av svenska återförsäljare
                       </div>
                       <div className="mt-2 pt-2 border-t border-blue-300">
-                        <strong>Tips:</strong> Pilotton (CTCSS/DCS) hjälper till att filtrera bort störningar från andra användare på samma frekvens. 
-                        Vanliga pilotonkoder är 67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 85.4, 88.5 Hz.
+                        <strong>Vanliga pilotonfrekvenser i Sverige:</strong> 67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 88.5, 94.8, 100.0, 103.5 Hz
+                      </div>
+                      <div className="mt-2">
+                        <strong>Köp radioapparater:</strong> Kjell & Company, Elgiganten, CDON, eller specialbutiker som Radiosystem i Stockholm
                       </div>
                     </div>
                   </div>
