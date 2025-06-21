@@ -22,15 +22,7 @@ export default function Navigation() {
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
 
   const handleShotFired = async () => {
-    console.log('handleShotFired called');
-    try {
-      const sessionId = await createShotSession();
-      console.log('Shot session created:', sessionId);
-      setCurrentSessionId(sessionId);
-      setShotDialogOpen(true);
-    } catch (error) {
-      console.error('Error creating shot session:', error);
-    }
+    window.location.href = '/hunt-start';
   };
 
   // Function to check if a path is active
