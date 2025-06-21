@@ -122,20 +122,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         // Handle ISO strings from API (like "2025-06-27T00:00:00.000Z")
         if (dateValue.includes('T')) {
           const datePart = dateValue.split('T')[0];
-          console.log("ISO format, extracted date:", dateValue, "->", datePart);
           return datePart;
         }
         
         // Handle simple date format from PostgreSQL (YYYY-MM-DD)
         if (/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
-          console.log("Simple date format:", dateValue);
           return dateValue;
         }
         
         // Handle date with time but no T separator
         if (dateValue.includes(' ')) {
           const datePart = dateValue.split(' ')[0];
-          console.log("Date with space separator:", dateValue, "->", datePart);
           return datePart;
         }
       }
@@ -143,15 +140,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       // Fallback to Date parsing for other formats
       const date = new Date(dateValue);
       if (isNaN(date.getTime())) {
-        console.warn("Invalid date:", dateValue);
         return "";
       }
       
       const formatted = date.toISOString().split('T')[0];
-      console.log("Parsed and formatted date:", dateValue, "->", formatted);
       return formatted;
     } catch (error) {
-      console.error("Date formatting error:", error, "for value:", dateValue);
       return "";
     }
   };
@@ -200,7 +194,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       const draftData = { ...data, status: "utkast" };
       
-      console.log("Draft data:", draftData);
       
       let invitation: any;
       if (initialData?.id) {
@@ -209,7 +202,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         invitation = await apiRequest("/api/hunt-invitations", "POST", draftData);
       }
       
-      console.log("Saved draft invitation:", invitation);
       
       // Update recipients
       if (invitation?.id) {
@@ -246,7 +238,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         invitation = await apiRequest("/api/hunt-invitations", "POST", data);
       }
       
-      console.log("Created invitation:", invitation);
       
       // Update recipients
       if (invitation?.id) {

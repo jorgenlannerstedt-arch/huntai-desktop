@@ -28,7 +28,6 @@ export default function QRCodeComponent({ value, size = 200, className = "" }: Q
       }).then(() => {
         setIsLoading(false);
       }).catch((err: Error) => {
-        console.error('Error generating QR code:', err);
         setError('Kunde inte generera QR-kod');
         setIsLoading(false);
       });

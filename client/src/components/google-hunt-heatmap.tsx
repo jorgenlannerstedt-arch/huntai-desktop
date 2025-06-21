@@ -87,7 +87,6 @@ export default function GoogleHuntHeatmap({ centerLat, centerLng, radius = 50, c
         const config = await configResponse.json();
         
         if (!config.apiKey) {
-          console.error('Google Maps API key not configured');
           return;
         }
 
@@ -122,7 +121,6 @@ export default function GoogleHuntHeatmap({ centerLat, centerLng, radius = 50, c
           setIsLoaded(true);
         }
       } catch (error) {
-        console.error('Error loading Google Maps:', error);
       }
     };
 

@@ -144,10 +144,8 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
       timestamp: new Date()
     };
 
-    console.log('Creating shot session:', newSession);
     setShotSessions(prev => {
       const updated = [...prev, newSession];
-      console.log('Updated shotSessions:', updated);
       return updated;
     });
     setSessionCounter(prev => prev + 1);
@@ -177,7 +175,6 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
         return session;
       }));
     } catch (error) {
-      console.error('Error getting position:', error);
       throw error;
     }
   };

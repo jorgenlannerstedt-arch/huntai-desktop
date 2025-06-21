@@ -57,7 +57,6 @@ function LocationFinder({ onLocationFound }: { onLocationFound: (lat: number, ln
           onLocationFound(lat, lng);
         },
         (error) => {
-          console.error("Error getting location:", error);
           alert("Kunde inte hämta din position. Kontrollera att platsåtkomst är aktiverat.");
         }
       );
@@ -116,8 +115,6 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
 }
 
 function HeatmapLayer({ hunts }: { hunts: any[] }) {
-  console.log('=== SIMPLE RED MARKERS HEATMAP ===');
-  console.log('Total hunts received:', hunts.length);
   
   // Use simple red dot icon with high z-index
   const redDotIcon = L.divIcon({
@@ -131,7 +128,6 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
     <>
       {hunts.map((hunt, index) => {
         if (!hunt.latitude || !hunt.longitude) {
-          console.log(`Hunt ${hunt.id} missing coordinates`);
           return null;
         }
         
@@ -139,11 +135,9 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
         const lng = parseFloat(hunt.longitude);
         
         if (isNaN(lat) || isNaN(lng)) {
-          console.log(`Hunt ${hunt.id} has invalid coordinates`);
           return null;
         }
         
-        console.log(`Creating simple red marker for hunt ${hunt.id} at ${lat}, ${lng}`);
         
         return (
           <Marker
@@ -187,14 +181,6 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     },
   });
 
-  console.log('=== HEATMAP DEBUG START ===');
-  console.log('Raw hunts data:', hunts);
-  console.log('Raw hunts length:', hunts.length);
-  console.log('First hunt structure:', hunts[0]);
-  console.log('Property ID:', propertyId);
-  console.log('Selected user:', selectedUserId);
-  console.log('Selected species:', selectedSpecies);
-  console.log('Heatmap mode:', isHeatmapMode);
 
   const { data: members = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${propertyId}/members`],
@@ -205,24 +191,15 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
   
   // In heatmap mode, show all hunts regardless of species filter for proper heat visualization
   const filteredHunts = hunts.filter((hunt: any) => {
-    console.log('Filtering hunt:', hunt.id, 'Species:', hunt.species, 'User ID:', hunt.userId);
-    console.log('Hunt coordinates:', hunt.latitude, hunt.longitude);
     
     const userFilter = selectedUserId === "all" || hunt.userId === selectedUserId;
     // In heatmap mode, ignore species filter to show all hunt heat
     const speciesFilter = isHeatmapMode ? true : (selectedSpecies === "all" || hunt.species === selectedSpecies);
     
-    console.log('User filter passed:', userFilter, 'Species filter passed:', speciesFilter);
-    console.log('Coordinates valid:', hunt.latitude && hunt.longitude);
     
     return userFilter && speciesFilter && hunt.latitude && hunt.longitude;
   });
 
-  console.log('Filtered hunts count:', filteredHunts.length);
-  console.log('Filtered hunts data:', filteredHunts);
-  console.log('=== SENDING TO HEATMAP ===');
-  console.log('Is heatmap mode:', isHeatmapMode);
-  console.log('Hunts being sent to HeatmapLayer:', filteredHunts);
 
 
   const huntStats = calculateHuntStats(filteredHunts);

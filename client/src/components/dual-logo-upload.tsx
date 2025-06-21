@@ -38,7 +38,6 @@ export default function DualLogoUpload() {
         description: "Kunde inte spara den stående logotypen. Försök igen.",
         variant: "destructive",
       });
-      console.error("Error updating standing logo:", error);
     },
   });
 
@@ -63,7 +62,6 @@ export default function DualLogoUpload() {
         description: "Kunde inte spara den liggande logotypen. Försök igen.",
         variant: "destructive",
       });
-      console.error("Error updating horizontal logo:", error);
     },
   });
 

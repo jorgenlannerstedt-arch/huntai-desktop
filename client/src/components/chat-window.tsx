@@ -96,7 +96,6 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
       queryClient.refetchQueries({ queryKey: ["/api/chat/conversation", friendId] });
     },
     onError: (error) => {
-      console.error('Chat send error:', error);
       toast({
         title: "Fel",
         description: "Kunde inte skicka meddelandet.",

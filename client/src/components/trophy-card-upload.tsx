@@ -38,12 +38,8 @@ export default function TrophyCardUpload() {
   // Upload mutation
   const uploadMutation = useMutation({
     mutationFn: async ({ file, species }: { file: File; species: string }) => {
-      console.log("=== STARTING MUTATION ===");
-      console.log("Species:", species);
-      console.log("File:", file.name, file.size);
       
       if (!species) {
-        console.error("No species provided");
         throw new Error("Välj en art först");
       }
 
@@ -61,12 +57,9 @@ export default function TrophyCardUpload() {
       }
 
       const uploadResult = await uploadResponse.json();
-      console.log("Upload response:", uploadResult);
       const { imageUrl } = uploadResult;
-      console.log("About to create trophy card with:", { species: species, imageUrlLength: imageUrl.length });
 
       try {
-        console.log("Sending POST to /api/admin/trophy-cards");
         const trophyResponse = await fetch("/api/admin/trophy-cards", {
           method: "POST",
           headers: {
@@ -79,20 +72,15 @@ export default function TrophyCardUpload() {
           credentials: "include",
         });
 
-        console.log("Trophy response status:", trophyResponse.status);
-        console.log("Trophy response ok:", trophyResponse.ok);
 
         if (!trophyResponse.ok) {
           const errorText = await trophyResponse.text();
-          console.error("Trophy creation failed:", errorText);
           throw new Error(`Failed to create trophy card: ${errorText}`);
         }
         
         const result = await trophyResponse.json();
-        console.log("Trophy card created successfully:", result);
         return result;
       } catch (fetchError) {
-        console.error("Fetch error:", fetchError);
         throw fetchError;
       }
     },
@@ -106,7 +94,6 @@ export default function TrophyCardUpload() {
       setUploadingSpecies("");
     },
     onError: (error: Error) => {
-      console.error("Upload error:", error);
       toast({
         title: "Fel",
         description: error.message || "Misslyckades att spara jaktminneskort",

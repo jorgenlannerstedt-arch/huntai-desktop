@@ -640,14 +640,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateTrophyCard(species: string, imageUrl: string): Promise<TrophyCard> {
-    console.log("=== STORAGE updateTrophyCard ===");
-    console.log("Input species:", species, "type:", typeof species);
-    console.log("Input imageUrl type:", typeof imageUrl, "length:", imageUrl.length);
-    console.log("ImageUrl sample:", imageUrl.substring(0, 100));
-    
     try {
-      // Use raw SQL to completely bypass Drizzle validation
-      console.log("Executing raw SQL INSERT/UPDATE...");
       const result = await db.execute(sql`
         INSERT INTO trophy_cards (species, image_url, created_at, updated_at)
         VALUES (${species}, ${imageUrl}, NOW(), NOW())

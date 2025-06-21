@@ -184,7 +184,6 @@ export default function PropertyBoundaryDrawer({
         lngSum / initialBoundary.length
       ];
       
-      console.log('Calculated center:', center);
       setMapCenter(center);
       
       // Calculate appropriate zoom level based on boundary size
@@ -201,16 +200,13 @@ export default function PropertyBoundaryDrawer({
       else if (maxDiff > 0.01) zoom = 13;
       else zoom = 14;
       
-      console.log('Setting zoom level:', zoom);
       setMapZoom(zoom);
     } else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       // Priority 2: Use provided initial center (for area creation within property)
-      console.log('Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(14);
     } else {
       // Priority 3: Get user location for new properties
-      console.log('No boundary or center found, getting user location');
       getCurrentLocation();
     }
   }, [initialBoundary, initialCenter]);
@@ -230,7 +226,6 @@ export default function PropertyBoundaryDrawer({
           setIsLoadingLocation(false);
         },
         (error) => {
-          console.warn("Geolocation error:", error);
           setIsLoadingLocation(false);
           // Keep default Stockholm location
         },

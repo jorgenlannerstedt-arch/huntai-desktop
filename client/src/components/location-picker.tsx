@@ -60,7 +60,6 @@ export default function LocationPicker({ onLocationSelect, initialPosition, clas
           setIsGettingLocation(false);
         },
         (error) => {
-          console.error('Error getting location:', error);
           setIsGettingLocation(false);
         },
         { enableHighAccuracy: true, timeout: 10000 }
@@ -83,7 +82,6 @@ export default function LocationPicker({ onLocationSelect, initialPosition, clas
         setAddress(data.display_name);
       }
     } catch (error) {
-      console.error('Error getting address:', error);
       setAddress('');
     }
   };

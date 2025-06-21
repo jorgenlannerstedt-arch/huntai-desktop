@@ -33,13 +33,11 @@ export default function SimpleTrophyUpload() {
 
     try {
       setIsUploading(true);
-      console.log("Starting upload for species:", selectedSpecies);
 
       // Step 1: Upload image
       const formData = new FormData();
       formData.append("file", file);
 
-      console.log("Uploading image...");
       const uploadResponse = await fetch("/api/admin/upload", {
         method: "POST",
         body: formData,
@@ -51,18 +49,14 @@ export default function SimpleTrophyUpload() {
       }
 
       const uploadResult = await uploadResponse.json();
-      console.log("Upload result:", uploadResult);
       
       const imageUrl = uploadResult.imageUrl;
       if (!imageUrl || typeof imageUrl !== 'string') {
-        console.error("Invalid upload result:", uploadResult);
         throw new Error("Ingen giltig bild-URL returnerad från uppladdning");
       }
       
-      console.log("Image uploaded successfully, URL length:", imageUrl.length);
 
       // Step 2: Create trophy card
-      console.log("Creating trophy card...");
       const trophyResponse = await fetch("/api/admin/trophy-cards", {
         method: "POST",
         headers: {
@@ -75,16 +69,13 @@ export default function SimpleTrophyUpload() {
         credentials: "include",
       });
 
-      console.log("Trophy response status:", trophyResponse.status);
 
       if (!trophyResponse.ok) {
         const errorText = await trophyResponse.text();
-        console.error("Trophy creation failed:", errorText);
         throw new Error(`Misslyckades att skapa jaktminneskort: ${errorText}`);
       }
 
       const result = await trophyResponse.json();
-      console.log("Trophy card created successfully:", result);
 
       toast({
         title: "Framgång",
@@ -97,7 +88,6 @@ export default function SimpleTrophyUpload() {
       window.location.reload();
 
     } catch (error) {
-      console.error("Upload error:", error);
       toast({
         title: "Fel",
         description: error instanceof Error ? error.message : "Okänt fel",

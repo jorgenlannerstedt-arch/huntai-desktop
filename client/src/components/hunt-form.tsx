@@ -41,9 +41,6 @@ export default function HuntForm() {
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0); // Force map re-render when positions change
 
-  // Debug: Log shot sessions
-  console.log('HuntForm shotSessions:', shotSessions);
-
   // Track if form has been started (user has entered any data)
   const [formStarted, setFormStarted] = useState(false);
   const [hasValidSpecies, setHasValidSpecies] = useState(false);
@@ -213,7 +210,6 @@ export default function HuntForm() {
         });
       }
     } catch (error) {
-      console.error("Error classifying animal:", error);
       toast({
         title: "Klassificering misslyckades",
         description: "Kunde inte klassificera djurtyp automatiskt. Välj manuellt.",
@@ -255,11 +251,9 @@ export default function HuntForm() {
   };
 
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
-    console.log('Form received location data:', { huntLat, huntLng, address, shotLat, shotLng });
     
     // Use hunt location coordinates for main location (where animal was found)
     if (shotLat !== undefined && shotLng !== undefined) {
-      console.log('Using hunt location as main coordinates:', { huntLat, huntLng });
       setSelectedLocation({ lat: huntLat, lng: huntLng, address });
       form.setValue('latitude', huntLat);
       form.setValue('longitude', huntLng);
@@ -277,7 +271,6 @@ export default function HuntForm() {
       // Calculate distance and set shooting distance
       const distance = calculateDistance(huntLat, huntLng, shotLat, shotLng);
       form.setValue('shootingDistance', Math.round(distance));
-      console.log('Calculated shooting distance:', Math.round(distance), 'meters');
     } else {
       // Fallback to hunt location if no shot location
       setSelectedLocation({ lat: huntLat, lng: huntLng, address });
@@ -286,10 +279,8 @@ export default function HuntForm() {
     }
     
     if (address) {
-      console.log('Setting location field to:', address);
       form.setValue('location', address);
     } else {
-      console.log('No address provided');
     }
     
 
@@ -362,7 +353,6 @@ export default function HuntForm() {
         description: "Misslyckades att lägga till jaktregistrering. Försök igen.",
         variant: "destructive",
       });
-      console.error("Error creating hunt:", error);
     },
   });
 
