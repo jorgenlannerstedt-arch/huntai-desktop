@@ -1431,15 +1431,23 @@ export default function PropertyDetailPage() {
                         >
                           <LeafletTooltip permanent={false} direction="top" offset={[0, -10]} opacity={0.9}>
                             <div className="text-xs">
-                              <strong>{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
+                              <strong>{hunt.subspecies ? `${hunt.species} (${hunt.subspecies})` : hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
+                              <strong>Jägare:</strong> {hunt.user?.firstName && hunt.user?.lastName 
+                                ? `${hunt.user?.firstName} ${hunt.user?.lastName}`
+                                : hunt.user?.username || 'Okänd'}<br />
                               {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}
                               {hunt.shootingDistance && <><br />Skottavstånd: {hunt.shootingDistance}m</>}
                             </div>
                           </LeafletTooltip>
                           <Popup>
                             <div className="p-2 min-w-[200px]">
-                              <h3 className="font-semibold text-sm mb-2">Fällt {hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</h3>
+                              <h3 className="font-semibold text-sm mb-2">
+                                Fällt {hunt.subspecies ? `${hunt.species} (${hunt.subspecies})` : hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}
+                              </h3>
                               <div className="space-y-1 text-xs">
+                                <p><span className="font-medium">Jägare:</span> {hunt.user?.firstName && hunt.user?.lastName 
+                                  ? `${hunt.user?.firstName} ${hunt.user?.lastName}`
+                                  : hunt.user?.username || 'Okänd jägare'}</p>
                                 <p><span className="font-medium">Datum:</span> {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}</p>
                                 <p><span className="font-medium">Tid:</span> {hunt.huntTime}</p>
                                 {hunt.shootingDistance && <p><span className="font-medium">Skottavstånd:</span> {hunt.shootingDistance}m</p>}

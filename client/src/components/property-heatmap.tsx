@@ -85,7 +85,7 @@ function HuntMarkers({ hunts, getSpeciesIcon }: { hunts: HuntData[], getSpeciesI
           <Popup>
             <div className="p-2 min-w-48">
               <h3 className="font-bold text-gray-900 mb-2">
-                {hunt.species}
+                {hunt.subspecies ? `${hunt.species} (${hunt.subspecies})` : hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}
               </h3>
               <div className="text-sm text-gray-600 space-y-1">
                 <div>
@@ -154,7 +154,10 @@ function HeatmapLayer({ hunts }: { hunts: any[] }) {
             <Popup>
               <div>
                 <strong>Jaktpunkt</strong><br/>
-                Art: {hunt.species}<br/>
+                Art: {hunt.subspecies ? `${hunt.species} (${hunt.subspecies})` : hunt.species}<br/>
+                Jägare: {hunt.user?.firstName && hunt.user?.lastName 
+                  ? `${hunt.user?.firstName} ${hunt.user?.lastName}`
+                  : hunt.user?.username || 'Okänd jägare'}<br/>
                 Datum: {new Date(hunt.huntDate).toLocaleDateString('sv-SE')}
               </div>
             </Popup>
