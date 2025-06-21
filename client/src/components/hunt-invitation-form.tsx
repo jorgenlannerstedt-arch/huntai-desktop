@@ -539,7 +539,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       const template = (securityData as any).template
         .replace(/\[RADIOKANAL\]/g, radioFrequency)
         .replace(/\[JAKTLEDARE\]/g, leaderName)
-        .replace(/\[TELEFON\]/g, leaderPhone)
+        .replace(/\[JAKTLEDARE_TELEFON\]/g, leaderPhone)
         .replace(/\[JAKTLEDARE_EMAIL\]/g, leaderEmail);
       
       form.setValue("securityDetails", template);

@@ -18,6 +18,11 @@ RADIOKANAL:
 • Rapportera alla skott omedelbart
 • Håll radiotrafiken kort och tydlig
 
+JAKTLEDARE:
+• Namn: [JAKTLEDARE]
+• Telefon: [JAKTLEDARE_TELEFON]
+• E-post: [JAKTLEDARE_EMAIL]
+
 NÖDSITUATIONER:
 • Ring 112 vid allvarliga olyckor
 • Kontakta jaktledaren vid alla incidenter
