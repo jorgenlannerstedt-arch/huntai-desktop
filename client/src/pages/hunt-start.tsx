@@ -104,6 +104,127 @@ export default function HuntStart() {
     },
   });
 
+  // Get current GPS position
+  const getCurrentPosition = (): Promise<GeolocationPosition> => {
+    return new Promise((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(resolve, reject, {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 60000,
+      });
+    });
+  };
+
+  // Handle shot position marking
+  const handleMarkShotPosition = async () => {
+    if (!isLocationEnabled) {
+      toast({
+        title: "GPS krävs",
+        description: "Aktivera platsdelning för att markera skottplats",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const position = await getCurrentPosition();
+      const sessionId = `shot_${Date.now()}`;
+      const newSession = {
+        id: sessionId,
+        sessionNumber: shotSessions.length + 1,
+        shotPosition: {
+          id: `shot_${Date.now()}`,
+          type: 'shot' as const,
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          timestamp: new Date(),
+          accuracy: position.coords.accuracy,
+        },
+        timestamp: new Date(),
+      };
+      
+      setShotSessions(prev => [...prev, newSession]);
+      
+      toast({
+        title: "Skottplats markerad",
+        description: `GPS-position sparad (${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)})`,
+      });
+    } catch (error) {
+      toast({
+        title: "Fel",
+        description: "Kunde inte hämta GPS-position för skottplats",
+        variant: "destructive",
+      });
+    }
+  };
+
+  // Handle game position marking
+  const handleMarkGamePosition = async () => {
+    if (!isLocationEnabled) {
+      toast({
+        title: "GPS krävs",
+        description: "Aktivera platsdelning för att markera viltplats",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const position = await getCurrentPosition();
+      const latestSession = shotSessions[shotSessions.length - 1];
+      
+      if (latestSession && !latestSession.gamePosition) {
+        // Add to existing session
+        const updatedSession = {
+          ...latestSession,
+          gamePosition: {
+            id: `game_${Date.now()}`,
+            type: 'game' as const,
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            timestamp: new Date(),
+            accuracy: position.coords.accuracy,
+          }
+        };
+        
+        setShotSessions(prev => 
+          prev.map(session => 
+            session.id === latestSession.id ? updatedSession : session
+          )
+        );
+      } else {
+        // Create new session with just game position
+        const sessionId = `game_${Date.now()}`;
+        const newSession = {
+          id: sessionId,
+          sessionNumber: shotSessions.length + 1,
+          gamePosition: {
+            id: `game_${Date.now()}`,
+            type: 'game' as const,
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            timestamp: new Date(),
+            accuracy: position.coords.accuracy,
+          },
+          timestamp: new Date(),
+        };
+        
+        setShotSessions(prev => [...prev, newSession]);
+      }
+      
+      toast({
+        title: "Viltplats markerad",
+        description: `GPS-position sparad (${position.coords.latitude.toFixed(6)}, ${position.coords.longitude.toFixed(6)})`,
+      });
+    } catch (error) {
+      toast({
+        title: "Fel",
+        description: "Kunde inte hämta GPS-position för viltplats",
+        variant: "destructive",
+      });
+    }
+  };
+
   const handleAnimalCheck = (species: string, isChecked: boolean) => {
     const newChecked = new Set(checkedAnimals);
     if (isChecked) {
