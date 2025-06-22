@@ -349,8 +349,8 @@ export default function PropertyDetailPage() {
         description: "Inbjudan har skickats till jägaren.",
       });
       setShowInviteDialog(false);
-      setInviteEmail("");
-      setInvitePhone("");
+      setInviteList([{name: "", email: "", phone: ""}]);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', parseInt(params!.id), 'members'] });
     },
     onError: (error) => {
       toast({
@@ -399,9 +399,14 @@ export default function PropertyDetailPage() {
   const handleInviteMultipleHunters = () => {
     for (const invite of inviteList) {
       if (invite.name.trim() && (invite.email.trim() || invite.phone.trim())) {
-        // Prefer email over phone if both are provided
-        const contact = invite.email.trim() || invite.phone.trim();
-        inviteHunterMutation.mutate(contact);
+        const inviteData: { email?: string; phone?: string } = {};
+        if (invite.email.trim()) {
+          inviteData.email = invite.email.trim();
+        }
+        if (invite.phone.trim()) {
+          inviteData.phone = invite.phone.trim();
+        }
+        inviteHunterMutation.mutate(inviteData);
       }
     }
   };
