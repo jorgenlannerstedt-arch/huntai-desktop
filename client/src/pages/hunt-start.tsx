@@ -445,8 +445,15 @@ export default function HuntStart() {
     <div className="min-h-screen bg-gray-900 text-white">
       <div className="max-w-md mx-auto">
         {/* Simple Header */}
-        <div className="bg-orange-500 p-3 text-center">
+        <div className="bg-orange-500 p-3 flex items-center justify-between">
           <h1 className="text-lg font-bold text-white">{activeHunt.title}</h1>
+          <button
+            onClick={() => window.location.href = `/hunt-invitations/${activeHunt.id}/edit`}
+            className="bg-white/20 hover:bg-white/30 text-white px-3 py-1 rounded text-sm flex items-center gap-1"
+          >
+            <AlertCircle className="h-4 w-4" />
+            Redigera
+          </button>
         </div>
 
         {/* Full-Width Interactive Map */}
