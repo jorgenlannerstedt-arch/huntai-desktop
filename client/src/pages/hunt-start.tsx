@@ -471,11 +471,7 @@ export default function HuntStart() {
               </div>
             </div>
             
-            <div className="text-center text-white relative z-10">
-              <MapIcon className="h-12 w-12 mx-auto mb-2 text-green-300" />
-              <p className="font-bold text-base mb-1">Jaktområde</p>
-              <p className="text-xs text-green-200">GPS-navigation & passval</p>
-            </div>
+
             
             {/* Current Position Marker */}
             {currentPosition && (
@@ -521,21 +517,26 @@ export default function HuntStart() {
         {/* Stand Selection */}
         <div className="p-4 bg-gray-800">
           <p className="text-white font-medium mb-3">Välj ditt pass:</p>
-          <div className="grid grid-cols-2 gap-2">
-            {huntingStands.map((stand) => (
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { id: 1, name: "Pass A", standType: "Torn", latitude: 59.3293, longitude: 18.0686 },
+              { id: 2, name: "Pass B", standType: "Markpass", latitude: 59.3395, longitude: 18.0785 },
+              { id: 3, name: "Pass C", standType: "Drivpass", latitude: 59.3195, longitude: 18.0586 },
+              { id: 4, name: "Pass D", standType: "Torn", latitude: 59.3495, longitude: 18.0486 }
+            ].map((stand) => (
               <button
                 key={stand.id}
                 onClick={() => handleStandSelection(stand)}
-                className={`p-3 rounded-lg border-2 text-left transition-all ${
+                className={`p-4 rounded-lg border-2 text-left transition-all ${
                   selectedStand?.id === stand.id
-                    ? 'border-orange-500 bg-orange-500/20 text-white'
+                    ? 'border-orange-500 bg-orange-500/20 text-white shadow-lg'
                     : 'border-gray-600 bg-gray-700 text-gray-300 hover:border-gray-500'
                 }`}
               >
-                <div className="font-medium text-sm">{stand.name}</div>
-                <div className="text-xs opacity-75">{stand.standType}</div>
+                <div className="font-bold text-base">{stand.name}</div>
+                <div className="text-sm opacity-75 mt-1">{stand.standType}</div>
                 {currentPosition && (
-                  <div className="text-xs text-orange-400 mt-1">
+                  <div className="text-sm text-orange-400 mt-2 font-medium">
                     {Math.round(calculateDistance(
                       currentPosition.lat, currentPosition.lng,
                       stand.latitude, stand.longitude
