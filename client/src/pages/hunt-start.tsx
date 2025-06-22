@@ -444,23 +444,13 @@ export default function HuntStart() {
   return (
     <div className="min-h-screen bg-gray-900 text-white">
       <div className="max-w-md mx-auto">
-        {/* App Header */}
-        <div className="bg-orange-500 p-4 text-center">
-          <h1 className="text-xl font-bold text-white flex items-center justify-center gap-2">
-            <Target className="h-6 w-6" />
-            {activeHunt.title}
-          </h1>
-          <p className="text-orange-100 text-sm mt-1">{activeHunt.propertyName}</p>
-          {activeHunt.isActive && (
-            <div className="inline-flex items-center gap-1 bg-green-500 text-white px-2 py-1 rounded-full text-xs mt-2">
-              <CheckCircle className="h-3 w-3" />
-              Aktiv jakt
-            </div>
-          )}
+        {/* Simple Header */}
+        <div className="bg-orange-500 p-3 text-center">
+          <h1 className="text-lg font-bold text-white">{activeHunt.title}</h1>
         </div>
 
-        {/* Interactive Hunting Map */}
-        <div className="bg-gray-800 relative">
+        {/* Full-Width Interactive Map */}
+        <div className="relative">
           {locationError && (
             <div className="absolute top-4 left-4 right-4 z-10 p-3 bg-red-500 rounded-lg">
               <p className="text-sm text-white flex items-center gap-2">
@@ -470,109 +460,142 @@ export default function HuntStart() {
             </div>
           )}
           
-          <div className="bg-gradient-to-br from-green-800 to-green-900 min-h-[300px] flex items-center justify-center relative">
-            <div className="text-center text-white">
-              <MapIcon className="h-16 w-16 mx-auto mb-4 text-green-300" />
-              <p className="font-bold text-lg mb-2">Jaktområde</p>
-              <p className="text-sm text-green-200">Interaktiv karta med pass & navigation</p>
-              {currentPosition && (
-                <div className="mt-4 bg-black/30 rounded-lg p-2">
-                  <p className="text-xs text-green-200">
-                    Din position: {currentPosition.lat.toFixed(4)}, {currentPosition.lng.toFixed(4)}
-                  </p>
-                </div>
-              )}
-            </div>
-            
-            {/* Position indicator */}
-            {currentPosition && (
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <div className="w-4 h-4 bg-blue-500 rounded-full border-2 border-white animate-pulse"></div>
-              </div>
-            )}
-          </div>
-
-          {/* Hunting Stands Selection */}
-          {huntingStands.length > 0 && (
-            <div className="p-4 bg-gray-800">
-              <p className="text-white font-medium mb-3">Välj ditt pass:</p>
-              <div className="grid grid-cols-2 gap-2">
-                {huntingStands.map((stand) => (
-                  <button
-                    key={stand.id}
-                    onClick={() => handleStandSelection(stand)}
-                    className={`p-3 rounded-lg border-2 text-left transition-all ${
-                      selectedStand?.id === stand.id
-                        ? 'border-orange-500 bg-orange-500/20 text-white'
-                        : 'border-gray-600 bg-gray-700 text-gray-300 hover:border-gray-500'
-                    }`}
-                  >
-                    <div className="font-medium text-sm">{stand.name}</div>
-                    <div className="text-xs opacity-75">{stand.standType}</div>
-                    {currentPosition && (
-                      <div className="text-xs text-orange-400 mt-1">
-                        {Math.round(calculateDistance(
-                          currentPosition.lat, currentPosition.lng,
-                          stand.latitude, stand.longitude
-                        ) * 1000)}m bort
-                      </div>
-                    )}
-                  </button>
+          {/* Map View */}
+          <div className="bg-gradient-to-br from-green-700 via-green-800 to-green-900 h-64 flex items-center justify-center relative overflow-hidden">
+            {/* Map background pattern */}
+            <div className="absolute inset-0 opacity-20">
+              <div className="grid grid-cols-8 grid-rows-8 h-full">
+                {Array.from({ length: 64 }).map((_, i) => (
+                  <div key={i} className="border border-green-600/30"></div>
                 ))}
               </div>
             </div>
-          )}
+            
+            <div className="text-center text-white relative z-10">
+              <MapIcon className="h-12 w-12 mx-auto mb-2 text-green-300" />
+              <p className="font-bold text-base mb-1">Jaktområde</p>
+              <p className="text-xs text-green-200">GPS-navigation & passval</p>
+            </div>
+            
+            {/* Current Position Marker */}
+            {currentPosition && (
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <div className="relative">
+                  <div className="w-3 h-3 bg-blue-500 rounded-full border-2 border-white animate-pulse"></div>
+                  <div className="absolute -top-1 -left-1 w-5 h-5 border-2 border-blue-400 rounded-full animate-ping"></div>
+                </div>
+              </div>
+            )}
+            
+            {/* Stand Markers */}
+            {huntingStands.map((stand, index) => (
+              <div
+                key={stand.id}
+                className="absolute w-6 h-6 transform -translate-x-1/2 -translate-y-1/2 cursor-pointer z-15"
+                style={{
+                  left: `${20 + (index % 3) * 30}%`,
+                  top: `${25 + Math.floor(index / 3) * 25}%`
+                }}
+                onClick={() => handleStandSelection(stand)}
+              >
+                <div className={`w-full h-full rounded-full border-2 flex items-center justify-center text-xs font-bold ${
+                  selectedStand?.id === stand.id
+                    ? 'bg-orange-500 border-white text-white'
+                    : 'bg-blue-600 border-white text-white hover:bg-blue-500'
+                }`}>
+                  {index + 1}
+                </div>
+              </div>
+            ))}
+            
+            {currentPosition && (
+              <div className="absolute bottom-2 left-2 bg-black/50 rounded px-2 py-1">
+                <p className="text-xs text-white">
+                  {currentPosition.lat.toFixed(4)}, {currentPosition.lng.toFixed(4)}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
 
-          {/* Active Navigation */}
-          {selectedStand && navigation && (
-            <div className="bg-blue-600 p-4">
-              <div className="flex items-center gap-2 mb-3">
-                <Navigation className="h-5 w-5 text-white" />
-                <span className="font-bold text-white">Navigation till {selectedStand.name}</span>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4 mb-4">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-white">
-                    {navigation.distance > 1000 
-                      ? `${(navigation.distance / 1000).toFixed(1)} km`
-                      : `${Math.round(navigation.distance)} m`
-                    }
+        {/* Stand Selection */}
+        <div className="p-4 bg-gray-800">
+          <p className="text-white font-medium mb-3">Välj ditt pass:</p>
+          <div className="grid grid-cols-2 gap-2">
+            {huntingStands.map((stand) => (
+              <button
+                key={stand.id}
+                onClick={() => handleStandSelection(stand)}
+                className={`p-3 rounded-lg border-2 text-left transition-all ${
+                  selectedStand?.id === stand.id
+                    ? 'border-orange-500 bg-orange-500/20 text-white'
+                    : 'border-gray-600 bg-gray-700 text-gray-300 hover:border-gray-500'
+                }`}
+              >
+                <div className="font-medium text-sm">{stand.name}</div>
+                <div className="text-xs opacity-75">{stand.standType}</div>
+                {currentPosition && (
+                  <div className="text-xs text-orange-400 mt-1">
+                    {Math.round(calculateDistance(
+                      currentPosition.lat, currentPosition.lng,
+                      stand.latitude, stand.longitude
+                    ) * 1000)}m bort
                   </div>
-                  <div className="text-blue-200 text-xs">Avstånd</div>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Active Navigation */}
+        {selectedStand && navigation && (
+          <div className="bg-blue-600 p-4">
+            <div className="flex items-center gap-2 mb-3">
+              <Navigation className="h-5 w-5 text-white" />
+              <span className="font-bold text-white">Navigation till {selectedStand.name}</span>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-white">
+                  {navigation.distance > 1000 
+                    ? `${(navigation.distance / 1000).toFixed(1)} km`
+                    : `${Math.round(navigation.distance)} m`
+                  }
                 </div>
-                
-                <div className="text-center">
-                  <div className="flex items-center justify-center gap-1 text-white">
-                    <Compass className="h-5 w-5" />
-                    <span className="text-2xl font-bold">{getCompassDirection(navigation.bearing)}</span>
-                  </div>
-                  <div className="text-blue-200 text-xs">Riktning</div>
-                </div>
+                <div className="text-blue-200 text-xs">Avstånd</div>
               </div>
               
-              <div className="bg-white/10 rounded-lg p-3 mb-4 text-center">
-                <p className="text-sm font-medium text-white">{navigation.instructions}</p>
-              </div>
-              
-              <div className="flex gap-2">
-                <button
-                  onClick={startNavigation}
-                  className="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-medium flex items-center justify-center gap-2"
-                >
-                  <Route className="h-4 w-4" />
-                  Starta navigation
-                </button>
-                <button
-                  onClick={stopNavigation}
-                  className="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg font-medium"
-                >
-                  Avsluta
-                </button>
+              <div className="text-center">
+                <div className="flex items-center justify-center gap-1 text-white">
+                  <Compass className="h-5 w-5" />
+                  <span className="text-2xl font-bold">{getCompassDirection(navigation.bearing)}</span>
+                </div>
+                <div className="text-blue-200 text-xs">Riktning</div>
               </div>
             </div>
-          )}
-        </div>
+            
+            <div className="bg-white/10 rounded-lg p-3 mb-4 text-center">
+              <p className="text-sm font-medium text-white">{navigation.instructions}</p>
+            </div>
+            
+            <div className="flex gap-2">
+              <button
+                onClick={startNavigation}
+                className="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-medium flex items-center justify-center gap-2"
+              >
+                <Route className="h-4 w-4" />
+                Starta navigation
+              </button>
+              <button
+                onClick={stopNavigation}
+                className="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg font-medium"
+              >
+                Avsluta
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Quick Actions */}
         <div className="p-4 bg-gray-800">
