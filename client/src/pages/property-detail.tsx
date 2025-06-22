@@ -680,6 +680,20 @@ export default function PropertyDetailPage() {
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
               Jaktmark – {property?.name || 'Laddar...'}
             </h1>
+            <div className="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mt-2">
+              <div className="flex items-center gap-1">
+                <Users className="h-4 w-4" />
+                <span>{property?.memberCount || 0} medlemmar</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Calendar className="h-4 w-4" />
+                <span>Skapad {new Date(property?.createdAt || Date.now()).toLocaleDateString('sv-SE')}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Clock className="h-4 w-4" />
+                <span>Ändrad {new Date(property?.updatedAt || Date.now()).toLocaleDateString('sv-SE')}</span>
+              </div>
+            </div>
           </div>
         </div>
 
