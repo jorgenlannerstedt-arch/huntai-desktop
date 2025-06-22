@@ -33,10 +33,46 @@ export default function HuntStart() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [checkedAnimals, setCheckedAnimals] = useState<Set<string>>(new Set());
+  const [locationError, setLocationError] = useState<string | null>(null);
+  const [isLocationEnabled, setIsLocationEnabled] = useState(false);
+  
+  const { shotSessions, createShotSession, addPositionToSession } = useHuntingMode();
 
   const isAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const isMobile = window.innerWidth < 768;
   const shouldShowPage = isMobile || isAdmin;
+
+  // Check location permissions on mount
+  useEffect(() => {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          setIsLocationEnabled(true);
+          setLocationError(null);
+        },
+        (error) => {
+          setIsLocationEnabled(false);
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              setLocationError("Platåtkomst nekad. Aktivera platsdelning för att använda GPS-funktioner.");
+              break;
+            case error.POSITION_UNAVAILABLE:
+              setLocationError("GPS-position ej tillgänglig.");
+              break;
+            case error.TIMEOUT:
+              setLocationError("GPS-begäran timeout.");
+              break;
+            default:
+              setLocationError("Okänt GPS-fel.");
+              break;
+          }
+        },
+        { timeout: 10000 }
+      );
+    } else {
+      setLocationError("GPS stöds inte av denna enhet.");
+    }
+  }, []);
 
   // Fetch active hunt data
   const { data: activeHunt, isLoading } = useQuery({
