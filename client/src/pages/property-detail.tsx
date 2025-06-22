@@ -683,28 +683,7 @@ export default function PropertyDetailPage() {
           </div>
         </div>
 
-        {/* Information bar above map */}
-        <div className="mb-4">
-          <Card className="bg-white/90 backdrop-blur-sm">
-            <CardContent className="p-4">
-              <h2 className="text-xl font-bold mb-3">{property?.name || 'Jaktmark'}</h2>
-              <div className="flex items-center gap-6 text-sm">
-                <div className="flex items-center gap-2">
-                  <Users className="h-4 w-4 text-blue-500" />
-                  <span>Medlemmar: {property.memberCount || 0}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-green-500" />
-                  <span>Skapad: {new Date(property.createdAt).toLocaleDateString('sv-SE')}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-amber-500" />
-                  <span>Senast ändrad: {new Date(property.updatedAt).toLocaleDateString('sv-SE')}</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+
 
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0 flex flex-col">
