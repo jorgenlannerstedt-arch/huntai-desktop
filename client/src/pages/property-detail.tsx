@@ -1795,6 +1795,7 @@ export default function PropertyDetailPage() {
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     if (file) {
+                      console.log("Selected stands file:", file.name, file.size);
                       setStandsFile(file);
                     }
                   }}

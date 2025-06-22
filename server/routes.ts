@@ -1665,8 +1665,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Parse GPX content specifically for hunting stands
       const gpxContent = req.file.buffer.toString('utf8');
       console.log("Parsing GPX for hunting stands...");
+      console.log("GPX content preview:", gpxContent.substring(0, 200));
       const gpxData = await parseGPXContent(gpxContent);
-      console.log("GPX data:", { tracks: gpxData.tracks.length, waypoints: gpxData.waypoints.length });
+      console.log("GPX data:", { 
+        name: gpxData.name,
+        tracks: gpxData.tracks.length, 
+        waypoints: gpxData.waypoints.length,
+        waypointSample: gpxData.waypoints.slice(0, 2)
+      });
       
       // Extract and create hunting stands from waypoints
       const huntingStands = extractHuntingStands(gpxData);
