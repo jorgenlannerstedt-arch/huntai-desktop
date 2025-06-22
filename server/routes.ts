@@ -2016,6 +2016,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Dog tracker routes
+  app.post('/api/dog-trackers', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { dogName, breed, trackerId, trackerModel } = req.body;
+      
+      const tracker = await storage.createDogTracker(userId, {
+        dogName,
+        breed,
+        trackerId,
+        trackerModel,
+        batteryLevel: 100,
+        isActive: true,
+      });
+      
+      res.json(tracker);
+    } catch (error) {
+      console.error("Error creating dog tracker:", error);
+      res.status(500).json({ message: "Misslyckades att skapa hundsändare" });
+    }
+  });
+
+  app.get('/api/dog-trackers', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const trackers = await storage.getDogTrackersByUser(userId);
+      res.json(trackers);
+    } catch (error) {
+      console.error("Error fetching dog trackers:", error);
+      res.status(500).json({ message: "Misslyckades att hämta hundsändare" });
+    }
+  });
+
+  app.get('/api/dog-trackers/:id/positions', isAuthenticated, async (req: any, res) => {
+    try {
+      const trackerId = parseInt(req.params.id);
+      const hours = parseInt(req.query.hours as string) || 1;
+      const positions = await storage.getDogPositionHistory(trackerId, hours);
+      res.json(positions);
+    } catch (error) {
+      console.error("Error fetching dog positions:", error);
+      res.status(500).json({ message: "Misslyckades att hämta hundpositioner" });
+    }
+  });
+
+  app.get('/api/dog-trackers/:id/events', isAuthenticated, async (req: any, res) => {
+    try {
+      const trackerId = parseInt(req.params.id);
+      const hours = parseInt(req.query.hours as string) || 24;
+      const events = await storage.getDogActivityEvents(trackerId, hours);
+      res.json(events);
+    } catch (error) {
+      console.error("Error fetching dog events:", error);
+      res.status(500).json({ message: "Misslyckades att hämta hundhändelser" });
+    }
+  });
+
+  // Test endpoint to simulate GPS data
+  app.post('/api/dog-trackers/:id/simulate', isAuthenticated, async (req: any, res) => {
+    try {
+      const trackerId = req.params.id;
+      gpsTrackerService.startSimulation(trackerId);
+      res.json({ message: "GPS simulering startad", trackerId });
+    } catch (error) {
+      console.error("Error starting GPS simulation:", error);
+      res.status(500).json({ message: "Misslyckades att starta GPS simulering" });
+    }
+  });
+
+  app.delete('/api/dog-trackers/:id/simulate', isAuthenticated, async (req: any, res) => {
+    try {
+      const trackerId = req.params.id;
+      gpsTrackerService.stopSimulation(trackerId);
+      res.json({ message: "GPS simulering stoppad", trackerId });
+    } catch (error) {
+      console.error("Error stopping GPS simulation:", error);
+      res.status(500).json({ message: "Misslyckades att stoppa GPS simulering" });
+    }
+  });
+
+  // GPS data ingestion endpoint (for real GPS devices)
+  app.post('/api/gps/position', async (req: any, res) => {
+    try {
+      const { trackerId, latitude, longitude, altitude, speed, heading, accuracy, batteryLevel, temperature, activity } = req.body;
+      
+      await gpsTrackerService.processGPSReading({
+        trackerId,
+        latitude,
+        longitude,
+        altitude,
+        speed,
+        heading,
+        accuracy,
+        batteryLevel,
+        temperature,
+        activity,
+        timestamp: new Date(),
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error processing GPS position:", error);
+      res.status(500).json({ message: "Misslyckades att behandla GPS-position" });
+    }
+  });
+
   // Email preview endpoint for manual sharing
   app.get('/api/email-preview/:qrCode', async (req: any, res) => {
     try {
