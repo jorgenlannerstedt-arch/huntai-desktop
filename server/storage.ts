@@ -568,7 +568,7 @@ export class DatabaseStorage implements IStorage {
           and(
             eq(huntInvitations.creatorId, userId),
             or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "active")),
-            gte(huntInvitations.huntDate, new Date().toISOString().split('T')[0])
+            sql`${huntInvitations.huntDate} >= CURRENT_DATE`
           )
         )
         .orderBy(desc(huntInvitations.createdAt))
