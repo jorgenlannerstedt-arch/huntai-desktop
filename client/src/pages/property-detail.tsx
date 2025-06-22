@@ -521,6 +521,37 @@ export default function PropertyDetailPage() {
     },
   });
 
+  const importStandsMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const formData = new FormData();
+      formData.append('standsFile', file);
+      
+      return fetch(`/api/properties/${params?.id}/stands`, {
+        method: 'POST',
+        body: formData,
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte importera jaktpass');
+        return res.json();
+      });
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Jaktpass importerade",
+        description: `${data.huntingStands?.length || 0} jaktpass importerade framgångsrikt.`,
+      });
+      setStandsFile(null);
+      setShowStandsImportDialog(false);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Import misslyckades",
+        description: error?.message || "Kunde inte importera jaktpass.",
+        variant: "destructive",
+      });
+    },
+  });
+
   // Guest hunter invitation queries and mutations
   const { data: guestInvitations } = useQuery({
     queryKey: ['/api/properties', params?.id, 'guest-invitations'],
@@ -1549,6 +1580,28 @@ export default function PropertyDetailPage() {
                           </Popup>
                         </Marker>
                       ))}
+
+                    {/* Hunting stands markers */}
+                    {showHuntingStands && huntingStands && huntingStands.length > 0 && huntingStands.map((stand: any) => (
+                      <Marker
+                        key={`stand-${stand.id}`}
+                        position={[stand.latitude, stand.longitude]}
+                        icon={L.divIcon({
+                          className: 'custom-stand-marker',
+                          html: `<div class="w-6 h-6 rounded-full bg-blue-600 border-2 border-white shadow-lg flex items-center justify-center text-white text-xs font-bold" title="Jaktpass: ${stand.name}">🗼</div>`,
+                          iconSize: [24, 24],
+                          iconAnchor: [12, 12]
+                        })}
+                      >
+                        <Popup>
+                          <div className="text-sm">
+                            <strong>{stand.name}</strong><br />
+                            <span>Typ: {stand.standType === 'tower' ? 'Torn' : stand.standType === 'ground' ? 'Marknivå' : stand.standType === 'elevated' ? 'Upphöjd' : 'Stege'}</span><br />
+                            {stand.description && <span>{stand.description}</span>}
+                          </div>
+                        </Popup>
+                      </Marker>
+                    ))}
                   </MapContainer>
                 </div>
               </div>
@@ -1713,6 +1766,56 @@ export default function PropertyDetailPage() {
                   onClick={() => {
                     setShowGPXImportDialog(false);
                     setGpxFile(null);
+                  }}
+                >
+                  Avbryt
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Hunting Stands Import Dialog */}
+        <Dialog open={showStandsImportDialog} onOpenChange={setShowStandsImportDialog}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Importera Jaktpass</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <p className="text-sm text-gray-600">
+                Ladda upp en GPX-fil med waypoints för att importera jaktpass och jakttorn.
+              </p>
+              <div>
+                <Label htmlFor="stands-file">Välj GPX-fil med jaktpass</Label>
+                <Input
+                  id="stands-file"
+                  type="file"
+                  accept=".gpx"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      setStandsFile(file);
+                    }
+                  }}
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  onClick={() => {
+                    if (standsFile) {
+                      importStandsMutation.mutate(standsFile);
+                    }
+                  }}
+                  disabled={!standsFile || importStandsMutation.isPending}
+                  className="flex-1"
+                >
+                  {importStandsMutation.isPending ? 'Importerar...' : 'Importera Jaktpass'}
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setShowStandsImportDialog(false);
+                    setStandsFile(null);
                   }}
                 >
                   Avbryt
