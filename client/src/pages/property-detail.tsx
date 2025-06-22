@@ -163,6 +163,7 @@ export default function PropertyDetailPage() {
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
   const [showHeatmap, setShowHeatmap] = useState(false);
+  const [showHuntingStands, setShowHuntingStands] = useState(false);
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
@@ -185,7 +186,9 @@ export default function PropertyDetailPage() {
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [showGPXImportDialog, setShowGPXImportDialog] = useState(false);
+  const [showStandsImportDialog, setShowStandsImportDialog] = useState(false);
   const [gpxFile, setGpxFile] = useState<File | null>(null);
+  const [standsFile, setStandsFile] = useState<File | null>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -260,6 +263,15 @@ export default function PropertyDetailPage() {
     queryKey: ['/api/properties', params?.id, 'areas'],
     queryFn: () => fetch(`/api/properties/${params?.id}/areas`).then(res => {
       if (!res.ok) throw new Error('Failed to fetch areas');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
+  const { data: huntingStands = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'stands'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/stands`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch hunting stands');
       return res.json();
     }),
     enabled: !!params?.id,

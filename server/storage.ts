@@ -1304,6 +1304,53 @@ export class DatabaseStorage implements IStorage {
     return area;
   }
 
+  // Hunting stands operations
+  async createHuntingStand(propertyId: number, stand: InsertHuntingStand): Promise<HuntingStand> {
+    const [newStand] = await db
+      .insert(huntingStands)
+      .values({
+        ...stand,
+        propertyId,
+      })
+      .returning();
+    return newStand;
+  }
+
+  async getPropertyStands(propertyId: number): Promise<HuntingStand[]> {
+    return await db
+      .select()
+      .from(huntingStands)
+      .where(and(
+        eq(huntingStands.propertyId, propertyId),
+        eq(huntingStands.isActive, true)
+      ))
+      .orderBy(huntingStands.name);
+  }
+
+  async getHuntingStand(id: number): Promise<HuntingStand | undefined> {
+    const [stand] = await db
+      .select()
+      .from(huntingStands)
+      .where(eq(huntingStands.id, id));
+    return stand;
+  }
+
+  async updateHuntingStand(id: number, updates: Partial<HuntingStand>): Promise<HuntingStand> {
+    const [stand] = await db
+      .update(huntingStands)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(huntingStands.id, id))
+      .returning();
+    return stand;
+  }
+
+  async deleteHuntingStand(id: number): Promise<void> {
+    await db
+      .update(huntingStands)
+      .set({ isActive: false, updatedAt: new Date() })
+      .where(eq(huntingStands.id, id));
+  }
+
   async deleteArea(id: number): Promise<void> {
     await db
       .update(huntingAreas)

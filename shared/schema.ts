@@ -193,6 +193,20 @@ export const huntingAreas = pgTable("hunting_areas", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+// Hunting stands/passes table (jaktpass)
+export const huntingStands = pgTable("hunting_stands", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
+  name: varchar("name", { length: 255 }).notNull(),
+  description: text("description"),
+  latitude: real("latitude").notNull(),
+  longitude: real("longitude").notNull(),
+  standType: varchar("stand_type", { length: 100 }).default("tower"), // tower, ground, elevated, etc.
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 // Property invitations table
 export const propertyInvitations = pgTable("property_invitations", {
   id: serial("id").primaryKey(),
@@ -352,6 +366,7 @@ export const huntingPropertiesRelations = relations(huntingProperties, ({ one, m
   }),
   hunts: many(hunts),
   areas: many(huntingAreas),
+  stands: many(huntingStands),
   invitations: many(propertyInvitations),
   members: many(propertyMembers),
   guestInvitations: many(guestHunterInvitations),
@@ -363,6 +378,13 @@ export const huntingAreasRelations = relations(huntingAreas, ({ one, many }) => 
     references: [huntingProperties.id],
   }),
   hunts: many(hunts),
+}));
+
+export const huntingStandsRelations = relations(huntingStands, ({ one }) => ({
+  property: one(huntingProperties, {
+    fields: [huntingStands.propertyId],
+    references: [huntingProperties.id],
+  }),
 }));
 
 export const propertyInvitationsRelations = relations(propertyInvitations, ({ one }) => ({
@@ -457,6 +479,13 @@ export const insertHuntingAreaSchema = createInsertSchema(huntingAreas).omit({
   propertyId: true,
 });
 
+export const insertHuntingStandSchema = createInsertSchema(huntingStands).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  propertyId: true,
+});
+
 export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitations).omit({
   id: true,
   createdAt: true,
@@ -508,6 +537,8 @@ export type InsertHuntingProperty = z.infer<typeof insertHuntingPropertySchema>;
 export type HuntingProperty = typeof huntingProperties.$inferSelect;
 export type InsertHuntingArea = z.infer<typeof insertHuntingAreaSchema>;
 export type HuntingArea = typeof huntingAreas.$inferSelect;
+export type InsertHuntingStand = z.infer<typeof insertHuntingStandSchema>;
+export type HuntingStand = typeof huntingStands.$inferSelect;
 export type InsertPropertyInvitation = z.infer<typeof insertPropertyInvitationSchema>;
 export type PropertyInvitation = typeof propertyInvitations.$inferSelect;
 export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;
