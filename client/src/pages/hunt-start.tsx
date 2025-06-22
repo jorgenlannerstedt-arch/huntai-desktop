@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Target, CheckCircle, AlertCircle, Users, Clock } from "lucide-react";
+import { Target, CheckCircle, AlertCircle, Users, Clock, MapPin, Crosshair } from "lucide-react";
 
 interface AllowedAnimal {
   species: string;
@@ -239,6 +239,72 @@ export default function HuntStart() {
                 <CheckCircle className="h-3 w-3 mr-1" />
                 Aktiv jakt
               </Badge>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* GPS Location Actions */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="h-5 w-5 text-orange-500" />
+              GPS-positioner
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {locationError && (
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
+                <p className="text-sm text-amber-800 flex items-center gap-2">
+                  <AlertCircle className="h-4 w-4" />
+                  {locationError}
+                </p>
+              </div>
+            )}
+            
+            <div className="grid grid-cols-2 gap-3">
+              <Button
+                onClick={handleMarkShotPosition}
+                disabled={!isLocationEnabled}
+                className="bg-red-500 hover:bg-red-600 text-white flex items-center gap-2"
+              >
+                <Crosshair className="h-4 w-4" />
+                Skottplats
+              </Button>
+              
+              <Button
+                onClick={handleMarkGamePosition}
+                disabled={!isLocationEnabled}
+                className="bg-green-500 hover:bg-green-600 text-white flex items-center gap-2"
+              >
+                <Target className="h-4 w-4" />
+                Viltplats
+              </Button>
+            </div>
+            
+            {shotSessions.length > 0 && (
+              <div className="mt-4">
+                <p className="text-sm font-medium mb-2">Sparade positioner:</p>
+                <div className="space-y-2">
+                  {shotSessions.map((session) => (
+                    <div key={session.id} className="text-xs bg-gray-50 p-2 rounded border">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium">Session {session.sessionNumber}</span>
+                        <span className="text-gray-500">
+                          {new Date(session.timestamp).toLocaleTimeString('sv-SE')}
+                        </span>
+                      </div>
+                      <div className="flex gap-4 mt-1">
+                        {session.shotPosition && (
+                          <span className="text-red-600">✓ Skott</span>
+                        )}
+                        {session.gamePosition && (
+                          <span className="text-green-600">✓ Vilt</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
           </CardContent>
         </Card>
