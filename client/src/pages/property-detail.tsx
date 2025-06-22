@@ -537,7 +537,7 @@ export default function PropertyDetailPage() {
     onSuccess: (data) => {
       toast({
         title: "Jaktpass importerade",
-        description: `${data.huntingStands?.length || 0} jaktpass importerade framgångsrikt.`,
+        description: `${data.huntingStands?.length || 0} av ${data.totalWaypoints || 0} jaktpass importerade framgångsrikt.`,
       });
       setStandsFile(null);
       setShowStandsImportDialog(false);

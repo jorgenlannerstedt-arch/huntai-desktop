@@ -1698,7 +1698,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json({ 
         message: `${createdStands.length} jaktpass importerade framgångsrikt`,
-        huntingStands: createdStands
+        huntingStands: createdStands,
+        totalWaypoints: huntingStands.length
       });
     } catch (error) {
       console.error("Hunting stands import error:", error);
