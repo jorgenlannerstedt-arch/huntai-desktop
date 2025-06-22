@@ -1676,11 +1676,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       for (const stand of huntingStands) {
         try {
           const standData = {
-            name: stand.name || `Pass ${createdStands.length + 1}`,
-            description: stand.description || "",
-            latitude: stand.latitude,
-            longitude: stand.longitude,
-            standType: stand.standType || "tower"
+            name: String(stand.name || `Pass ${createdStands.length + 1}`),
+            description: String(stand.description || ""),
+            latitude: Number(stand.latitude),
+            longitude: Number(stand.longitude),
+            standType: String(stand.standType || "tower")
           };
           console.log("Creating hunting stand:", standData);
           const newStand = await storage.createHuntingStand(propertyId, standData);
