@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Test" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Test Jaktpass</name>
+    <desc>Test file for hunting stands import</desc>
+  </metadata>
+  <wpt lat="59.3293" lon="18.0686">
+    <name>S1</name>
+    <desc>Jakttorn vid sjön</desc>
+  </wpt>
+  <wpt lat="59.3300" lon="18.0700">
+    <name>S2</name>
+    <desc>Upphöjd plattform</desc>
+  </wpt>
+  <wpt lat="59.3280" lon="18.0650">
+    <name>Pass A</name>
+    <desc>Markpass vid stigen</desc>
+  </wpt>
+</gpx>

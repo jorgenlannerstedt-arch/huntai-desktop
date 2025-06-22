@@ -1306,12 +1306,19 @@ export class DatabaseStorage implements IStorage {
 
   // Hunting stands operations
   async createHuntingStand(propertyId: number, stand: InsertHuntingStand): Promise<HuntingStand> {
+    const standData = {
+      propertyId,
+      name: stand.name,
+      description: stand.description || "",
+      latitude: stand.latitude,
+      longitude: stand.longitude,
+      standType: stand.standType || "tower",
+      isActive: true,
+    };
+    
     const [newStand] = await db
       .insert(huntingStands)
-      .values({
-        ...stand,
-        propertyId,
-      })
+      .values(standData)
       .returning();
     return newStand;
   }

@@ -1641,6 +1641,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hunting stands endpoints
+  app.get('/api/properties/:id/stands', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const stands = await storage.getPropertyStands(propertyId);
+      res.json(stands);
+    } catch (error) {
+      console.error("Error fetching hunting stands:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktpass" });
+    }
+  });
+
+  app.post('/api/properties/:id/stands', isAuthenticated, upload.single('standsFile'), async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen GPX-fil bifogad" });
+      }
+
+      // Parse GPX content specifically for hunting stands
+      const gpxContent = req.file.buffer.toString('utf8');
+      console.log("Parsing GPX for hunting stands...");
+      const gpxData = await parseGPXContent(gpxContent);
+      console.log("GPX data:", { tracks: gpxData.tracks.length, waypoints: gpxData.waypoints.length });
+      
+      // Extract and create hunting stands from waypoints
+      const huntingStands = extractHuntingStands(gpxData);
+      console.log("Extracted hunting stands:", huntingStands);
+      const createdStands = [];
+      
+      for (const stand of huntingStands) {
+        try {
+          const standData = {
+            name: stand.name || `Pass ${createdStands.length + 1}`,
+            description: stand.description || "",
+            latitude: stand.latitude,
+            longitude: stand.longitude,
+            standType: stand.standType || "tower"
+          };
+          console.log("Creating hunting stand:", standData);
+          const newStand = await storage.createHuntingStand(propertyId, standData);
+          createdStands.push(newStand);
+        } catch (error) {
+          console.error(`Failed to create hunting stand ${stand.name}:`, error);
+        }
+      }
+      
+      res.json({ 
+        message: `${createdStands.length} jaktpass importerade framgångsrikt`,
+        huntingStands: createdStands
+      });
+    } catch (error) {
+      console.error("Hunting stands import error:", error);
+      res.status(500).json({ message: "Misslyckades att importera jaktpass" });
+    }
+  });
+
   // GPX import endpoint for hunting areas from WeHunt
   app.post('/api/properties/:id/import-gpx', isAuthenticated, upload.single('gpxFile'), async (req: any, res) => {
     try {

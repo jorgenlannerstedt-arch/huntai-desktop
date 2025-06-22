@@ -542,6 +542,7 @@ export default function PropertyDetailPage() {
       setStandsFile(null);
       setShowStandsImportDialog(false);
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
     },
     onError: (error: any) => {
       toast({

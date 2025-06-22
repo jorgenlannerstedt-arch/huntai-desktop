@@ -198,10 +198,10 @@ export const huntingStands = pgTable("hunting_stands", {
   id: serial("id").primaryKey(),
   propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
   name: varchar("name", { length: 255 }).notNull(),
-  description: text("description"),
+  description: text("description").default(""),
   latitude: real("latitude").notNull(),
   longitude: real("longitude").notNull(),
-  standType: varchar("stand_type", { length: 100 }).default("tower"), // tower, ground, elevated, etc.
+  standType: varchar("stand_type", { length: 100 }).default("tower").notNull(), // tower, ground, elevated, etc.
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
