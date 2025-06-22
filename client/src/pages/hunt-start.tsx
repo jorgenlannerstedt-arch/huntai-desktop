@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Target, CheckCircle, AlertCircle, Users, Clock, MapPin, Crosshair } from "lucide-react";
+import { Target, CheckCircle, AlertCircle, Users, Clock, MapPin, Crosshair, Navigation, Map as MapIcon, Compass, Route } from "lucide-react";
 
 interface AllowedAnimal {
   species: string;
@@ -36,6 +36,11 @@ export default function HuntStart() {
   const [locationError, setLocationError] = useState<string | null>(null);
   const [isLocationEnabled, setIsLocationEnabled] = useState(false);
   const [shotSessions, setShotSessions] = useState<any[]>([]);
+  const [showMap, setShowMap] = useState(false);
+  const [selectedStand, setSelectedStand] = useState<any>(null);
+  const [huntingStands, setHuntingStands] = useState<any[]>([]);
+  const [currentPosition, setCurrentPosition] = useState<{lat: number, lng: number} | null>(null);
+  const [navigation, setNavigation] = useState<{distance: number, bearing: number, instructions: string} | null>(null);
 
   const isAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const isMobile = window.innerWidth < 768;
@@ -225,6 +230,109 @@ export default function HuntStart() {
     }
   };
 
+  // Calculate distance between two GPS coordinates
+  const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+    const R = 6371; // Earth's radius in km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  };
+
+  // Calculate bearing between two GPS coordinates
+  const calculateBearing = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const y = Math.sin(dLng) * Math.cos(lat2 * Math.PI / 180);
+    const x = Math.cos(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180) -
+              Math.sin(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.cos(dLng);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  };
+
+  // Get compass direction from bearing
+  const getCompassDirection = (bearing: number): string => {
+    const directions = ['N', 'NNÖ', 'NÖ', 'ÖNÖ', 'Ö', 'ÖSÖ', 'SÖ', 'SSÖ', 'S', 'SSV', 'SV', 'VSV', 'V', 'VNV', 'NV', 'NNV'];
+    return directions[Math.round(bearing / 22.5) % 16];
+  };
+
+  // Handle stand selection and navigation
+  const handleStandSelection = async (stand: any) => {
+    setSelectedStand(stand);
+    
+    if (currentPosition) {
+      const distance = calculateDistance(
+        currentPosition.lat, currentPosition.lng,
+        stand.latitude, stand.longitude
+      );
+      const bearing = calculateBearing(
+        currentPosition.lat, currentPosition.lng,
+        stand.latitude, stand.longitude
+      );
+      const direction = getCompassDirection(bearing);
+      
+      setNavigation({
+        distance: distance * 1000, // Convert to meters
+        bearing,
+        instructions: `Gå ${direction} (${Math.round(bearing)}°) i ${distance > 1 ? `${distance.toFixed(1)} km` : `${Math.round(distance * 1000)} m`}`
+      });
+    }
+
+    toast({
+      title: "Pass valt",
+      description: `Du har valt ${stand.name}. Navigation aktiverad.`,
+    });
+  };
+
+  // Start navigation to selected stand
+  const startNavigation = () => {
+    if (!selectedStand || !currentPosition) return;
+    
+    // Update current position continuously for navigation
+    const watchId = navigator.geolocation.watchPosition(
+      (position) => {
+        const newPos = {
+          lat: position.coords.latitude,
+          lng: position.coords.longitude
+        };
+        setCurrentPosition(newPos);
+        
+        // Recalculate navigation
+        const distance = calculateDistance(
+          newPos.lat, newPos.lng,
+          selectedStand.latitude, selectedStand.longitude
+        );
+        const bearing = calculateBearing(
+          newPos.lat, newPos.lng,
+          selectedStand.latitude, selectedStand.longitude
+        );
+        const direction = getCompassDirection(bearing);
+        
+        setNavigation({
+          distance: distance * 1000,
+          bearing,
+          instructions: `Gå ${direction} (${Math.round(bearing)}°) i ${distance > 1 ? `${distance.toFixed(1)} km` : `${Math.round(distance * 1000)} m`}`
+        });
+      },
+      (error) => console.error('Navigation error:', error),
+      { enableHighAccuracy: true, timeout: 5000, maximumAge: 1000 }
+    );
+
+    // Store watch ID for cleanup
+    (window as any).navigationWatchId = watchId;
+  };
+
+  // Stop navigation
+  const stopNavigation = () => {
+    if ((window as any).navigationWatchId) {
+      navigator.geolocation.clearWatch((window as any).navigationWatchId);
+      delete (window as any).navigationWatchId;
+    }
+    setNavigation(null);
+    setSelectedStand(null);
+  };
+
   const handleAnimalCheck = (species: string, isChecked: boolean) => {
     const newChecked = new Set(checkedAnimals);
     if (isChecked) {
@@ -364,15 +472,15 @@ export default function HuntStart() {
           </CardContent>
         </Card>
 
-        {/* GPS Location Actions */}
+        {/* Hunting Area Map & Navigation */}
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-orange-500" />
-              GPS-positioner
+              <MapIcon className="h-5 w-5 text-orange-500" />
+              Jaktområde & Navigation
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-4">
             {locationError && (
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
                 <p className="text-sm text-amber-800 flex items-center gap-2">
@@ -381,7 +489,128 @@ export default function HuntStart() {
                 </p>
               </div>
             )}
-            
+
+            {/* Map Toggle and Stand Selection */}
+            <div className="space-y-3">
+              <Button
+                onClick={() => setShowMap(!showMap)}
+                className="w-full bg-orange-500 hover:bg-orange-600 text-white flex items-center gap-2"
+                disabled={!isLocationEnabled}
+              >
+                <MapIcon className="h-4 w-4" />
+                {showMap ? 'Dölj karta' : 'Visa karta & välj pass'}
+              </Button>
+
+              {showMap && (
+                <div className="space-y-3">
+                  <div className="bg-gray-100 border rounded-lg p-4 min-h-[200px] flex items-center justify-center">
+                    <div className="text-center text-gray-600">
+                      <MapIcon className="h-12 w-12 mx-auto mb-2 text-gray-400" />
+                      <p className="font-medium mb-2">Interaktiv karta</p>
+                      <p className="text-sm">Visar jaktområdet med tillgängliga pass</p>
+                      {currentPosition && (
+                        <p className="text-xs mt-2 text-green-600">
+                          Din position: {currentPosition.lat.toFixed(6)}, {currentPosition.lng.toFixed(6)}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Hunting Stands Selection */}
+                  {huntingStands.length > 0 && (
+                    <div>
+                      <p className="text-sm font-medium mb-2">Välj ditt pass:</p>
+                      <div className="grid grid-cols-2 gap-2">
+                        {huntingStands.map((stand) => (
+                          <Button
+                            key={stand.id}
+                            variant={selectedStand?.id === stand.id ? "default" : "outline"}
+                            onClick={() => handleStandSelection(stand)}
+                            className="h-auto p-3 flex flex-col items-start"
+                          >
+                            <div className="font-medium text-sm">{stand.name}</div>
+                            <div className="text-xs text-gray-500">{stand.standType}</div>
+                            {currentPosition && (
+                              <div className="text-xs text-blue-600">
+                                {Math.round(calculateDistance(
+                                  currentPosition.lat, currentPosition.lng,
+                                  stand.latitude, stand.longitude
+                                ) * 1000)}m bort
+                              </div>
+                            )}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Active Navigation */}
+            {selectedStand && navigation && (
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <Navigation className="h-5 w-5 text-blue-600" />
+                  <span className="font-medium text-blue-800">Navigation till {selectedStand.name}</span>
+                </div>
+                
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Avstånd:</span>
+                    <span className="font-mono text-sm">
+                      {navigation.distance > 1000 
+                        ? `${(navigation.distance / 1000).toFixed(1)} km`
+                        : `${Math.round(navigation.distance)} m`
+                      }
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Riktning:</span>
+                    <div className="flex items-center gap-2">
+                      <Compass className="h-4 w-4" />
+                      <span className="font-mono text-sm">{getCompassDirection(navigation.bearing)}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-white rounded p-2 text-center">
+                    <p className="text-sm font-medium text-blue-700">{navigation.instructions}</p>
+                  </div>
+                  
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={startNavigation}
+                      size="sm"
+                      className="flex-1 bg-green-500 hover:bg-green-600"
+                    >
+                      <Route className="h-4 w-4 mr-1" />
+                      Starta navigation
+                    </Button>
+                    <Button
+                      onClick={stopNavigation}
+                      size="sm"
+                      variant="outline"
+                      className="flex-1"
+                    >
+                      Avsluta
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* GPS Position Marking */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MapPin className="h-5 w-5 text-orange-500" />
+              Markera positioner
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <Button
                 onClick={handleMarkShotPosition}
@@ -430,10 +659,43 @@ export default function HuntStart() {
           </CardContent>
         </Card>
 
+        {/* Hunt Rules & Safety */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <AlertCircle className="h-5 w-5 text-orange-500" />
+              Jaktregler & Säkerhet
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+              <p className="text-sm text-red-800 font-medium">Säkerhetsregler:</p>
+              <ul className="text-xs text-red-700 mt-1 space-y-1">
+                <li>• Identifiera alltid målet och vad som finns bakom</li>
+                <li>• Använd reflexväst i gemensamhetsjakt</li>
+                <li>• Håll kontakt via radio eller telefon</li>
+                <li>• Meddela skott direkt till jaktledaren</li>
+              </ul>
+            </div>
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
+              <p className="text-sm text-amber-800 font-medium">Jaktregler:</p>
+              <ul className="text-xs text-amber-700 mt-1 space-y-1">
+                <li>• Respektera andras jaktpass</li>
+                <li>• Följ kvoterna för varje djurart</li>
+                <li>• Rapportera alla skott och fynd</li>
+                <li>• Håll dig inom anvisade områden</li>
+              </ul>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Allowed Animals */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-lg">Tillåtna djur</CardTitle>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <Target className="h-5 w-5 text-orange-500" />
+              Tillåtna djur & Kvoter
+            </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {activeHunt.allowedAnimals?.length > 0 ? (
