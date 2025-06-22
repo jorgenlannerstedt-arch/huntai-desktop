@@ -207,6 +207,54 @@ export const huntingStands = pgTable("hunting_stands", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
+// GPS Dog Trackers table
+export const dogTrackers = pgTable("dog_trackers", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  dogName: varchar("dog_name", { length: 255 }).notNull(),
+  breed: varchar("breed", { length: 100 }),
+  trackerId: varchar("tracker_id", { length: 100 }).notNull().unique(), // GPS device ID
+  trackerModel: varchar("tracker_model", { length: 100 }), // Garmin Alpha, SportDOG, etc.
+  batteryLevel: integer("battery_level").default(100), // 0-100%
+  isActive: boolean("is_active").default(true).notNull(),
+  lastSeen: timestamp("last_seen"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// GPS Dog Positions table (real-time tracking data)
+export const dogPositions = pgTable("dog_positions", {
+  id: serial("id").primaryKey(),
+  trackerId: integer("tracker_id").notNull().references(() => dogTrackers.id, { onDelete: "cascade" }),
+  huntId: integer("hunt_id").references(() => hunts.id, { onDelete: "cascade" }), // Optional: link to specific hunt
+  latitude: real("latitude").notNull(),
+  longitude: real("longitude").notNull(),
+  altitude: real("altitude"), // meters above sea level
+  speed: real("speed"), // km/h
+  heading: real("heading"), // degrees 0-360
+  accuracy: real("accuracy"), // GPS accuracy in meters
+  batteryLevel: integer("battery_level"), // 0-100%
+  temperature: real("temperature"), // collar temperature sensor
+  activity: varchar("activity", { length: 50 }).default("unknown"), // running, pointing, resting, barking
+  timestamp: timestamp("timestamp").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Dog Activity Events table (special events like pointing, barking)
+export const dogActivityEvents = pgTable("dog_activity_events", {
+  id: serial("id").primaryKey(),
+  trackerId: integer("tracker_id").notNull().references(() => dogTrackers.id, { onDelete: "cascade" }),
+  huntId: integer("hunt_id").references(() => hunts.id, { onDelete: "cascade" }),
+  eventType: varchar("event_type", { length: 50 }).notNull(), // pointing, barking, fast_movement, low_battery
+  latitude: real("latitude").notNull(),
+  longitude: real("longitude").notNull(),
+  duration: integer("duration"), // seconds for events with duration
+  intensity: integer("intensity"), // 1-10 scale for barking intensity, movement speed, etc.
+  description: text("description"),
+  timestamp: timestamp("timestamp").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // Property invitations table
 export const propertyInvitations = pgTable("property_invitations", {
   id: serial("id").primaryKey(),
@@ -387,6 +435,37 @@ export const huntingStandsRelations = relations(huntingStands, ({ one }) => ({
   }),
 }));
 
+export const dogTrackersRelations = relations(dogTrackers, ({ one, many }) => ({
+  user: one(users, {
+    fields: [dogTrackers.userId],
+    references: [users.id],
+  }),
+  positions: many(dogPositions),
+  activityEvents: many(dogActivityEvents),
+}));
+
+export const dogPositionsRelations = relations(dogPositions, ({ one }) => ({
+  tracker: one(dogTrackers, {
+    fields: [dogPositions.trackerId],
+    references: [dogTrackers.id],
+  }),
+  hunt: one(hunts, {
+    fields: [dogPositions.huntId],
+    references: [hunts.id],
+  }),
+}));
+
+export const dogActivityEventsRelations = relations(dogActivityEvents, ({ one }) => ({
+  tracker: one(dogTrackers, {
+    fields: [dogActivityEvents.trackerId],
+    references: [dogTrackers.id],
+  }),
+  hunt: one(hunts, {
+    fields: [dogActivityEvents.huntId],
+    references: [hunts.id],
+  }),
+}));
+
 export const propertyInvitationsRelations = relations(propertyInvitations, ({ one }) => ({
   property: one(huntingProperties, {
     fields: [propertyInvitations.propertyId],
@@ -539,6 +618,31 @@ export type InsertHuntingArea = z.infer<typeof insertHuntingAreaSchema>;
 export type HuntingArea = typeof huntingAreas.$inferSelect;
 export type InsertHuntingStand = z.infer<typeof insertHuntingStandSchema>;
 export type HuntingStand = typeof huntingStands.$inferSelect;
+
+// Dog tracking types
+export const insertDogTrackerSchema = createInsertSchema(dogTrackers).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  lastSeen: true,
+});
+
+export const insertDogPositionSchema = createInsertSchema(dogPositions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertDogActivityEventSchema = createInsertSchema(dogActivityEvents).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertDogTracker = z.infer<typeof insertDogTrackerSchema>;
+export type DogTracker = typeof dogTrackers.$inferSelect;
+export type InsertDogPosition = z.infer<typeof insertDogPositionSchema>;
+export type DogPosition = typeof dogPositions.$inferSelect;
+export type InsertDogActivityEvent = z.infer<typeof insertDogActivityEventSchema>;
+export type DogActivityEvent = typeof dogActivityEvents.$inferSelect;
 export type InsertPropertyInvitation = z.infer<typeof insertPropertyInvitationSchema>;
 export type PropertyInvitation = typeof propertyInvitations.$inferSelect;
 export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;

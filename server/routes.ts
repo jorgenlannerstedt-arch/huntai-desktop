@@ -15,6 +15,8 @@ import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands } from "./gpx-parser";
+import { gpsTrackerService } from "./gps-tracker-service";
+import { WebSocketServer } from 'ws';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads

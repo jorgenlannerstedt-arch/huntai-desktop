@@ -12,6 +12,9 @@ import {
   huntingProperties,
   huntingAreas,
   huntingStands,
+  dogTrackers,
+  dogPositions,
+  dogActivityEvents,
   propertyInvitations,
   propertyMembers,
   guestHunterInvitations,
@@ -44,6 +47,12 @@ import {
   type InsertHuntingArea,
   type HuntingStand,
   type InsertHuntingStand,
+  type DogTracker,
+  type InsertDogTracker,
+  type DogPosition,
+  type InsertDogPosition,
+  type DogActivityEvent,
+  type InsertDogActivityEvent,
   type PropertyInvitation,
   type InsertPropertyInvitation,
   type PropertyMember,
@@ -1339,6 +1348,97 @@ export class DatabaseStorage implements IStorage {
         eq(huntingStands.isActive, true)
       ))
       .orderBy(huntingStands.name);
+  }
+
+  // Dog tracker operations
+  async createDogTracker(userId: string, tracker: InsertDogTracker): Promise<DogTracker> {
+    const [newTracker] = await db
+      .insert(dogTrackers)
+      .values({
+        ...tracker,
+        userId,
+      })
+      .returning();
+    return newTracker;
+  }
+
+  async getDogTrackersByUser(userId: string): Promise<DogTracker[]> {
+    return await db
+      .select()
+      .from(dogTrackers)
+      .where(and(
+        eq(dogTrackers.userId, userId),
+        eq(dogTrackers.isActive, true)
+      ))
+      .orderBy(dogTrackers.dogName);
+  }
+
+  async getDogTrackerByDeviceId(trackerId: string): Promise<DogTracker | undefined> {
+    const [tracker] = await db
+      .select()
+      .from(dogTrackers)
+      .where(eq(dogTrackers.trackerId, trackerId));
+    return tracker;
+  }
+
+  async updateDogTracker(id: number, updates: Partial<DogTracker>): Promise<DogTracker> {
+    const [updatedTracker] = await db
+      .update(dogTrackers)
+      .set({
+        ...updates,
+        updatedAt: new Date(),
+      })
+      .where(eq(dogTrackers.id, id))
+      .returning();
+    return updatedTracker;
+  }
+
+  async createDogPosition(position: InsertDogPosition): Promise<DogPosition> {
+    const [newPosition] = await db
+      .insert(dogPositions)
+      .values(position)
+      .returning();
+    return newPosition;
+  }
+
+  async getLatestDogPositions(trackerIds: number[]): Promise<DogPosition[]> {
+    if (trackerIds.length === 0) return [];
+    
+    return await db
+      .select()
+      .from(dogPositions)
+      .where(sql`${dogPositions.trackerId} IN (${trackerIds.join(',')}) AND ${dogPositions.timestamp} >= NOW() - INTERVAL '1 hour'`)
+      .orderBy(desc(dogPositions.timestamp));
+  }
+
+  async getDogPositionHistory(trackerId: number, hours: number = 24): Promise<DogPosition[]> {
+    return await db
+      .select()
+      .from(dogPositions)
+      .where(and(
+        eq(dogPositions.trackerId, trackerId),
+        sql`${dogPositions.timestamp} >= NOW() - INTERVAL '${hours} hours'`
+      ))
+      .orderBy(desc(dogPositions.timestamp));
+  }
+
+  async createDogActivityEvent(event: InsertDogActivityEvent): Promise<DogActivityEvent> {
+    const [newEvent] = await db
+      .insert(dogActivityEvents)
+      .values(event)
+      .returning();
+    return newEvent;
+  }
+
+  async getDogActivityEvents(trackerId: number, hours: number = 24): Promise<DogActivityEvent[]> {
+    return await db
+      .select()
+      .from(dogActivityEvents)
+      .where(and(
+        eq(dogActivityEvents.trackerId, trackerId),
+        sql`${dogActivityEvents.timestamp} >= NOW() - INTERVAL '${hours} hours'`
+      ))
+      .orderBy(desc(dogActivityEvents.timestamp));
   }
 
   async getHuntingStand(id: number): Promise<HuntingStand | undefined> {
