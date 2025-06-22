@@ -817,7 +817,7 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
-              <div className="border-t pt-4">
+              <div className="border-t pt-4 pb-6">
                 <h4 className="font-medium text-sm mb-3">Jaktlag</h4>
                 <div className="space-y-2">
                   <Button
