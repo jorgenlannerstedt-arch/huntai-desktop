@@ -677,10 +677,9 @@ export default function PropertyDetailPage() {
             <BackButton text="Tillbaka" onClick={() => window.location.href = "/properties"} className="text-gray-900 hover:text-gray-700 flex items-center" />
           </div>
           <div className="text-left">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Jaktmark</h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Markinformation och aktivitetsöversikt
-            </p>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+              Jaktmark – {property?.name || 'Laddar...'}
+            </h1>
           </div>
         </div>
 
