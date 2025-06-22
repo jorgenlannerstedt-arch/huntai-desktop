@@ -2742,35 +2742,5 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Active hunt routes
-  app.get('/api/active-hunt', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const activeHunt = await storage.getActiveHunt(userId);
-      
-      if (!activeHunt) {
-        return res.status(200).json(null);
-      }
-      
-      res.json(activeHunt);
-    } catch (error) {
-      console.error("Error fetching active hunt:", error);
-      res.status(500).json({ message: "Misslyckades att hämta aktiv jakt" });
-    }
-  });
-
-  app.put('/api/active-hunt/animal-status', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { species, taken } = req.body;
-      
-      await storage.updateAnimalHuntStatus(userId, species, taken);
-      res.json({ success: true });
-    } catch (error) {
-      console.error("Error updating animal status:", error);
-      res.status(500).json({ message: "Misslyckades att uppdatera djurstatus" });
-    }
-  });
-
   return httpServer;
 }

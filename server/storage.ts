@@ -65,7 +65,7 @@ import {
   type InsertHuntInvitationRecipient,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count, ne, isNull, gte } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne, isNull } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -567,8 +567,8 @@ export class DatabaseStorage implements IStorage {
         .where(
           and(
             eq(huntInvitations.creatorId, userId),
-            or(eq(huntInvitations.status, "sent"), eq(huntInvitations.status, "active")),
-            sql`${huntInvitations.huntDate} >= CURRENT_DATE`
+            eq(huntInvitations.status, "sent"),
+            gte(huntInvitations.huntDate, new Date().toISOString().split('T')[0])
           )
         )
         .orderBy(desc(huntInvitations.createdAt))
