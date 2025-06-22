@@ -35,8 +35,7 @@ export default function HuntStart() {
   const [checkedAnimals, setCheckedAnimals] = useState<Set<string>>(new Set());
   const [locationError, setLocationError] = useState<string | null>(null);
   const [isLocationEnabled, setIsLocationEnabled] = useState(false);
-  
-  const { shotSessions, createShotSession, addPositionToSession } = useHuntingMode();
+  const [shotSessions, setShotSessions] = useState<any[]>([]);
 
   const isAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const isMobile = window.innerWidth < 768;
