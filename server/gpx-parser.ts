@@ -155,15 +155,23 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
   return areas;
 }
 
-export function extractHuntingStands(gpxData: GPXData): Array<{name: string, lat: number, lon: number, description?: string}> {
-  return gpxData.waypoints.filter(waypoint => {
-    // Filter waypoints that look like hunting stands
-    const name = waypoint.name.toLowerCase();
-    return name.includes('pass') || 
-           name.includes('jakt') || 
-           name.includes('stand') || 
-           name.includes('torn') ||
-           /^[a-z]\d+$/i.test(name) || // Pattern like "S1", "A5"
-           /^pass/i.test(name);
-  });
+export function extractHuntingStands(gpxData: GPXData): Array<{name: string, latitude: number, longitude: number, description?: string, standType?: string}> {
+  return gpxData.waypoints.map(waypoint => ({
+    name: waypoint.name,
+    latitude: waypoint.lat,
+    longitude: waypoint.lon,
+    description: waypoint.description,
+    standType: determineStandType(waypoint.name, waypoint.description)
+  }));
+}
+
+function determineStandType(name: string, description?: string): string {
+  const text = `${name} ${description || ''}`.toLowerCase();
+  
+  if (text.includes('torn') || text.includes('tower')) return 'tower';
+  if (text.includes('mark') || text.includes('ground')) return 'ground';
+  if (text.includes('upphöjd') || text.includes('elevated')) return 'elevated';
+  if (text.includes('stege') || text.includes('ladder')) return 'ladder';
+  
+  return 'tower'; // Default to tower
 }
