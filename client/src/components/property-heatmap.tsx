@@ -285,6 +285,34 @@ export default function PropertyHeatmap({ propertyId, className = "" }: Property
     });
   };
 
+  const getHuntingStandIcon = (standType: string): L.DivIcon => {
+    const iconMap: { [key: string]: string } = {
+      "tower": "🗼",
+      "ground": "🎯",
+      "elevated": "📡",
+      "ladder": "🪜",
+    };
+
+    const emoji = iconMap[standType] || "🗼";
+    
+    return L.divIcon({
+      className: 'custom-stand-marker',
+      html: `<div style="font-size: 20px; text-align: center; background: rgba(59, 130, 246, 0.8); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 2px solid white;">${emoji}</div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+    });
+  };
+
+  const getStandTypeDisplay = (standType: string): string => {
+    const typeMap: { [key: string]: string } = {
+      "tower": "Torn",
+      "ground": "Marknivå",
+      "elevated": "Upphöjd",
+      "ladder": "Stege",
+    };
+    return typeMap[standType] || "Torn";
+  };
+
   if (!property) {
     return (
       <div className={`${className} animate-pulse`}>

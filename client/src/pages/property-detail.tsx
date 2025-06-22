@@ -804,6 +804,16 @@ export default function PropertyDetailPage() {
                       }}
                     />
                   </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Target className="h-4 w-4 text-blue-500" />
+                      <span className="text-sm">Jaktpass</span>
+                    </div>
+                    <Switch
+                      checked={showHuntingStands}
+                      onCheckedChange={setShowHuntingStands}
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -825,6 +835,14 @@ export default function PropertyDetailPage() {
                   >
                     <Upload className="h-4 w-4 mr-2" />
                     Importera från WeHunt
+                  </Button>
+                  <Button
+                    onClick={() => setShowStandsImportDialog(true)}
+                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
+                    variant="outline"
+                  >
+                    <Target className="h-4 w-4 mr-2" />
+                    Importera Jaktpass
                   </Button>
                 </div>
               </div>
