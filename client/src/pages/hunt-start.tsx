@@ -36,7 +36,7 @@ export default function HuntStart() {
   const [locationError, setLocationError] = useState<string | null>(null);
   const [isLocationEnabled, setIsLocationEnabled] = useState(false);
   const [shotSessions, setShotSessions] = useState<any[]>([]);
-  const [showMap, setShowMap] = useState(false);
+  const [showMap, setShowMap] = useState(true);
   const [selectedStand, setSelectedStand] = useState<any>(null);
   const [huntingStands, setHuntingStands] = useState<any[]>([]);
   const [currentPosition, setCurrentPosition] = useState<{lat: number, lng: number} | null>(null);
@@ -442,264 +442,199 @@ export default function HuntStart() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-md mx-auto space-y-4">
-        {/* Hunt Header */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Target className="h-5 w-5 text-orange-500" />
-              {activeHunt.title}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Clock className="h-4 w-4" />
-              {activeHunt.huntDate} {activeHunt.huntTime}
-              {activeHunt.endTime && ` - ${activeHunt.endTime}`}
+    <div className="min-h-screen bg-gray-900 text-white">
+      <div className="max-w-md mx-auto">
+        {/* App Header */}
+        <div className="bg-orange-500 p-4 text-center">
+          <h1 className="text-xl font-bold text-white flex items-center justify-center gap-2">
+            <Target className="h-6 w-6" />
+            {activeHunt.title}
+          </h1>
+          <p className="text-orange-100 text-sm mt-1">{activeHunt.propertyName}</p>
+          {activeHunt.isActive && (
+            <div className="inline-flex items-center gap-1 bg-green-500 text-white px-2 py-1 rounded-full text-xs mt-2">
+              <CheckCircle className="h-3 w-3" />
+              Aktiv jakt
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Users className="h-4 w-4" />
-              {activeHunt.participants} deltagare
+          )}
+        </div>
+
+        {/* Interactive Hunting Map */}
+        <div className="bg-gray-800 relative">
+          {locationError && (
+            <div className="absolute top-4 left-4 right-4 z-10 p-3 bg-red-500 rounded-lg">
+              <p className="text-sm text-white flex items-center gap-2">
+                <AlertCircle className="h-4 w-4" />
+                {locationError}
+              </p>
             </div>
-            <p className="text-sm font-medium">{activeHunt.propertyName}</p>
-            {activeHunt.isActive && (
-              <Badge className="bg-green-100 text-green-800 border-green-200">
-                <CheckCircle className="h-3 w-3 mr-1" />
-                Aktiv jakt
-              </Badge>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* Hunting Area Map & Navigation */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MapIcon className="h-5 w-5 text-orange-500" />
-              Jaktområde & Navigation
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {locationError && (
-              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
-                <p className="text-sm text-amber-800 flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4" />
-                  {locationError}
-                </p>
-              </div>
-            )}
-
-            {/* Map Toggle and Stand Selection */}
-            <div className="space-y-3">
-              <Button
-                onClick={() => setShowMap(!showMap)}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white flex items-center gap-2"
-                disabled={!isLocationEnabled}
-              >
-                <MapIcon className="h-4 w-4" />
-                {showMap ? 'Dölj karta' : 'Visa karta & välj pass'}
-              </Button>
-
-              {showMap && (
-                <div className="space-y-3">
-                  <div className="bg-gray-100 border rounded-lg p-4 min-h-[200px] flex items-center justify-center">
-                    <div className="text-center text-gray-600">
-                      <MapIcon className="h-12 w-12 mx-auto mb-2 text-gray-400" />
-                      <p className="font-medium mb-2">Interaktiv karta</p>
-                      <p className="text-sm">Visar jaktområdet med tillgängliga pass</p>
-                      {currentPosition && (
-                        <p className="text-xs mt-2 text-green-600">
-                          Din position: {currentPosition.lat.toFixed(6)}, {currentPosition.lng.toFixed(6)}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Hunting Stands Selection */}
-                  {huntingStands.length > 0 && (
-                    <div>
-                      <p className="text-sm font-medium mb-2">Välj ditt pass:</p>
-                      <div className="grid grid-cols-2 gap-2">
-                        {huntingStands.map((stand) => (
-                          <Button
-                            key={stand.id}
-                            variant={selectedStand?.id === stand.id ? "default" : "outline"}
-                            onClick={() => handleStandSelection(stand)}
-                            className="h-auto p-3 flex flex-col items-start"
-                          >
-                            <div className="font-medium text-sm">{stand.name}</div>
-                            <div className="text-xs text-gray-500">{stand.standType}</div>
-                            {currentPosition && (
-                              <div className="text-xs text-blue-600">
-                                {Math.round(calculateDistance(
-                                  currentPosition.lat, currentPosition.lng,
-                                  stand.latitude, stand.longitude
-                                ) * 1000)}m bort
-                              </div>
-                            )}
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+          )}
+          
+          <div className="bg-gradient-to-br from-green-800 to-green-900 min-h-[300px] flex items-center justify-center relative">
+            <div className="text-center text-white">
+              <MapIcon className="h-16 w-16 mx-auto mb-4 text-green-300" />
+              <p className="font-bold text-lg mb-2">Jaktområde</p>
+              <p className="text-sm text-green-200">Interaktiv karta med pass & navigation</p>
+              {currentPosition && (
+                <div className="mt-4 bg-black/30 rounded-lg p-2">
+                  <p className="text-xs text-green-200">
+                    Din position: {currentPosition.lat.toFixed(4)}, {currentPosition.lng.toFixed(4)}
+                  </p>
                 </div>
               )}
             </div>
+            
+            {/* Position indicator */}
+            {currentPosition && (
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div className="w-4 h-4 bg-blue-500 rounded-full border-2 border-white animate-pulse"></div>
+              </div>
+            )}
+          </div>
 
-            {/* Active Navigation */}
-            {selectedStand && navigation && (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <Navigation className="h-5 w-5 text-blue-600" />
-                  <span className="font-medium text-blue-800">Navigation till {selectedStand.name}</span>
+          {/* Hunting Stands Selection */}
+          {huntingStands.length > 0 && (
+            <div className="p-4 bg-gray-800">
+              <p className="text-white font-medium mb-3">Välj ditt pass:</p>
+              <div className="grid grid-cols-2 gap-2">
+                {huntingStands.map((stand) => (
+                  <button
+                    key={stand.id}
+                    onClick={() => handleStandSelection(stand)}
+                    className={`p-3 rounded-lg border-2 text-left transition-all ${
+                      selectedStand?.id === stand.id
+                        ? 'border-orange-500 bg-orange-500/20 text-white'
+                        : 'border-gray-600 bg-gray-700 text-gray-300 hover:border-gray-500'
+                    }`}
+                  >
+                    <div className="font-medium text-sm">{stand.name}</div>
+                    <div className="text-xs opacity-75">{stand.standType}</div>
+                    {currentPosition && (
+                      <div className="text-xs text-orange-400 mt-1">
+                        {Math.round(calculateDistance(
+                          currentPosition.lat, currentPosition.lng,
+                          stand.latitude, stand.longitude
+                        ) * 1000)}m bort
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Active Navigation */}
+          {selectedStand && navigation && (
+            <div className="bg-blue-600 p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <Navigation className="h-5 w-5 text-white" />
+                <span className="font-bold text-white">Navigation till {selectedStand.name}</span>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4 mb-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-white">
+                    {navigation.distance > 1000 
+                      ? `${(navigation.distance / 1000).toFixed(1)} km`
+                      : `${Math.round(navigation.distance)} m`
+                    }
+                  </div>
+                  <div className="text-blue-200 text-xs">Avstånd</div>
                 </div>
                 
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm">Avstånd:</span>
-                    <span className="font-mono text-sm">
-                      {navigation.distance > 1000 
-                        ? `${(navigation.distance / 1000).toFixed(1)} km`
-                        : `${Math.round(navigation.distance)} m`
-                      }
-                    </span>
+                <div className="text-center">
+                  <div className="flex items-center justify-center gap-1 text-white">
+                    <Compass className="h-5 w-5" />
+                    <span className="text-2xl font-bold">{getCompassDirection(navigation.bearing)}</span>
                   </div>
-                  
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm">Riktning:</span>
-                    <div className="flex items-center gap-2">
-                      <Compass className="h-4 w-4" />
-                      <span className="font-mono text-sm">{getCompassDirection(navigation.bearing)}</span>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-white rounded p-2 text-center">
-                    <p className="text-sm font-medium text-blue-700">{navigation.instructions}</p>
-                  </div>
-                  
-                  <div className="flex gap-2">
-                    <Button
-                      onClick={startNavigation}
-                      size="sm"
-                      className="flex-1 bg-green-500 hover:bg-green-600"
-                    >
-                      <Route className="h-4 w-4 mr-1" />
-                      Starta navigation
-                    </Button>
-                    <Button
-                      onClick={stopNavigation}
-                      size="sm"
-                      variant="outline"
-                      className="flex-1"
-                    >
-                      Avsluta
-                    </Button>
-                  </div>
+                  <div className="text-blue-200 text-xs">Riktning</div>
                 </div>
               </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {/* GPS Position Marking */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MapPin className="h-5 w-5 text-orange-500" />
-              Markera positioner
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <Button
-                onClick={handleMarkShotPosition}
-                disabled={!isLocationEnabled}
-                className="bg-red-500 hover:bg-red-600 text-white flex items-center gap-2"
-              >
-                <Crosshair className="h-4 w-4" />
-                Skottplats
-              </Button>
               
-              <Button
-                onClick={handleMarkGamePosition}
-                disabled={!isLocationEnabled}
-                className="bg-green-500 hover:bg-green-600 text-white flex items-center gap-2"
-              >
-                <Target className="h-4 w-4" />
-                Viltplats
-              </Button>
-            </div>
-            
-            {shotSessions.length > 0 && (
-              <div className="mt-4">
-                <p className="text-sm font-medium mb-2">Sparade positioner:</p>
-                <div className="space-y-2">
-                  {shotSessions.map((session) => (
-                    <div key={session.id} className="text-xs bg-gray-50 p-2 rounded border">
-                      <div className="flex justify-between items-center">
-                        <span className="font-medium">Session {session.sessionNumber}</span>
-                        <span className="text-gray-500">
-                          {new Date(session.timestamp).toLocaleTimeString('sv-SE')}
-                        </span>
-                      </div>
-                      <div className="flex gap-4 mt-1">
-                        {session.shotPosition && (
-                          <span className="text-red-600">✓ Skott</span>
-                        )}
-                        {session.gamePosition && (
-                          <span className="text-green-600">✓ Vilt</span>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="bg-white/10 rounded-lg p-3 mb-4 text-center">
+                <p className="text-sm font-medium text-white">{navigation.instructions}</p>
               </div>
-            )}
-          </CardContent>
-        </Card>
+              
+              <div className="flex gap-2">
+                <button
+                  onClick={startNavigation}
+                  className="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-medium flex items-center justify-center gap-2"
+                >
+                  <Route className="h-4 w-4" />
+                  Starta navigation
+                </button>
+                <button
+                  onClick={stopNavigation}
+                  className="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg font-medium"
+                >
+                  Avsluta
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
 
-        {/* Hunt Rules & Safety */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <AlertCircle className="h-5 w-5 text-orange-500" />
-              Jaktregler & Säkerhet
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
-              <p className="text-sm text-red-800 font-medium">Säkerhetsregler:</p>
-              <ul className="text-xs text-red-700 mt-1 space-y-1">
-                <li>• Identifiera alltid målet och vad som finns bakom</li>
-                <li>• Använd reflexväst i gemensamhetsjakt</li>
-                <li>• Håll kontakt via radio eller telefon</li>
-                <li>• Meddela skott direkt till jaktledaren</li>
-              </ul>
+        {/* Quick Actions */}
+        <div className="p-4 bg-gray-800">
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              onClick={handleMarkShotPosition}
+              disabled={!isLocationEnabled}
+              className="bg-red-500 hover:bg-red-600 disabled:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center gap-2"
+            >
+              <Crosshair className="h-5 w-5" />
+              Skottplats
+            </button>
+            
+            <button
+              onClick={handleMarkGamePosition}
+              disabled={!isLocationEnabled}
+              className="bg-green-500 hover:bg-green-600 disabled:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center gap-2"
+            >
+              <Target className="h-5 w-5" />
+              Viltplats
+            </button>
+          </div>
+          
+          {shotSessions.length > 0 && (
+            <div className="mt-4">
+              <p className="text-white font-medium mb-2">Sparade positioner:</p>
+              <div className="space-y-2">
+                {shotSessions.map((session) => (
+                  <div key={session.id} className="bg-gray-700 p-2 rounded border border-gray-600">
+                    <div className="flex justify-between items-center">
+                      <span className="text-white font-medium text-sm">Session {session.sessionNumber}</span>
+                      <span className="text-gray-400 text-xs">
+                        {new Date(session.timestamp).toLocaleTimeString('sv-SE')}
+                      </span>
+                    </div>
+                    <div className="flex gap-4 mt-1">
+                      {session.shotPosition && (
+                        <span className="text-red-400 text-xs">✓ Skott</span>
+                      )}
+                      {session.gamePosition && (
+                        <span className="text-green-400 text-xs">✓ Vilt</span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
-              <p className="text-sm text-amber-800 font-medium">Jaktregler:</p>
-              <ul className="text-xs text-amber-700 mt-1 space-y-1">
-                <li>• Respektera andras jaktpass</li>
-                <li>• Följ kvoterna för varje djurart</li>
-                <li>• Rapportera alla skott och fynd</li>
-                <li>• Håll dig inom anvisade områden</li>
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
+          )}
+        </div>
+
+
 
         {/* Allowed Animals */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Target className="h-5 w-5 text-orange-500" />
-              Tillåtna djur & Kvoter
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {activeHunt.allowedAnimals?.length > 0 ? (
-              activeHunt.allowedAnimals.map((animal: AllowedAnimal) => {
+        <div className="p-4 bg-gray-800">
+          <h3 className="text-white font-bold mb-3 flex items-center gap-2">
+            <Target className="h-5 w-5 text-orange-500" />
+            Tillåtna djur
+          </h3>
+          
+          {activeHunt.allowedAnimals?.length > 0 ? (
+            <div className="space-y-2">
+              {activeHunt.allowedAnimals.map((animal: AllowedAnimal) => {
                 const isChecked = checkedAnimals.has(animal.species);
                 const isQuotaFull = animal.taken >= animal.quota;
                 
@@ -708,52 +643,49 @@ export default function HuntStart() {
                     key={animal.species}
                     className={`flex items-center justify-between p-3 rounded-lg border ${
                       isChecked || isQuotaFull 
-                        ? 'bg-gray-50 border-gray-200' 
-                        : 'bg-white border-gray-200'
+                        ? 'bg-gray-600 border-gray-500' 
+                        : 'bg-gray-700 border-gray-600'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Checkbox
+                      <input
+                        type="checkbox"
                         checked={isChecked || isQuotaFull}
-                        onCheckedChange={(checked) => 
-                          handleAnimalCheck(animal.species, checked as boolean)
-                        }
+                        onChange={(e) => handleAnimalCheck(animal.species, e.target.checked)}
                         disabled={updateAnimalStatusMutation.isPending}
+                        className="w-4 h-4 text-orange-500 bg-gray-100 border-gray-300 rounded focus:ring-orange-500"
                       />
                       <div>
-                        <p className={`font-medium ${
-                          isChecked || isQuotaFull ? 'line-through text-gray-500' : ''
+                        <p className={`font-medium text-white ${
+                          isChecked || isQuotaFull ? 'line-through opacity-50' : ''
                         }`}>
                           {getAnimalDisplayName(animal.species)}
                         </p>
                         {animal.details && (
-                          <p className={`text-xs ${
-                            isChecked || isQuotaFull ? 'text-gray-400' : 'text-gray-600'
+                          <p className={`text-xs text-gray-300 ${
+                            isChecked || isQuotaFull ? 'opacity-50' : ''
                           }`}>
                             {animal.details}
                           </p>
                         )}
                       </div>
                     </div>
-                    <div className="text-right">
-                      <Badge 
-                        variant={isQuotaFull ? "secondary" : "outline"}
-                        className={isQuotaFull ? "bg-red-100 text-red-800" : ""}
-                      >
-                        {animal.taken}/{animal.quota}
-                      </Badge>
+                    <div className={`px-2 py-1 rounded text-xs font-medium ${
+                      isQuotaFull ? 'bg-red-500 text-white' : 'bg-gray-600 text-gray-300'
+                    }`}>
+                      {animal.taken}/{animal.quota}
                     </div>
                   </div>
                 );
-              })
-            ) : (
-              <div className="text-center py-6 text-gray-500">
-                <AlertCircle className="h-8 w-8 mx-auto mb-2" />
-                <p>Inga djur specificerade för denna jakt</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-6 text-gray-400">
+              <AlertCircle className="h-8 w-8 mx-auto mb-2" />
+              <p>Inga djur specificerade för denna jakt</p>
+            </div>
+          )}
+        </div>
 
         {isAdmin && (
           <Card className="border-amber-200 bg-amber-50">
