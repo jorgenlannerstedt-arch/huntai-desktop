@@ -1805,37 +1805,26 @@ export default function PropertyDetailPage() {
                         icon={L.divIcon({
                           className: 'custom-stand-marker',
                           html: `<div style="
-                            position: relative;
-                            width: 24px;
-                            height: 30px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 28px;
+                            height: 28px;
+                            background: #dc2626;
+                            border: 2px solid white;
+                            border-radius: 50%;
+                            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
                           " title="Jaktpass: ${stand.name}">
-                            <div style="
-                              position: absolute;
-                              bottom: 0;
-                              left: 50%;
-                              transform: translateX(-50%);
-                              width: 24px;
-                              height: 24px;
-                              background: #dc2626;
-                              border: 2px solid white;
-                              border-radius: 50% 50% 50% 0;
-                              transform: translateX(-50%) rotate(-45deg);
-                              box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                            "></div>
-                            <div style="
-                              position: absolute;
-                              bottom: 10px;
-                              left: 50%;
-                              transform: translateX(-50%);
-                              width: 8px;
-                              height: 8px;
-                              background: white;
-                              border-radius: 50%;
-                              z-index: 1;
-                            "></div>
+                            <span style="
+                              font-family: 'Material Symbols Outlined';
+                              font-size: 16px;
+                              color: white;
+                              font-weight: 400;
+                              line-height: 1;
+                            ">swipe_down_alt</span>
                           </div>`,
-                          iconSize: [24, 30],
-                          iconAnchor: [12, 30]
+                          iconSize: [28, 28],
+                          iconAnchor: [14, 14]
                         })}
                       >
                         <Popup>
