@@ -174,7 +174,9 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
                lowerName.includes('stig') || lowerName.includes('led') ||
                lowerName.includes('körväg') || lowerName.includes('path') ||
                lowerName.includes('trail') || lowerName.includes('road') ||
-               lowerName.includes('drev') || lowerName.includes('tippen')) {
+               lowerName.includes('drev') || lowerName.includes('tippen') ||
+               lowerName.includes('korridor') || lowerName.match(/^[a-z]\d+$/i) ||
+               lowerName.match(/^v\d+$/i) || lowerName.match(/^s\d+$/i)) {
       weHuntCategory = 'passes';
     } else if (lowerName.includes('såt') || lowerName.includes('jaktområde') || 
                lowerName.includes('jakt') || lowerName.includes('hunt') ||
