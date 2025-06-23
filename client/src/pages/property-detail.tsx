@@ -1776,9 +1776,44 @@ export default function PropertyDetailPage() {
                         position={[stand.latitude, stand.longitude]}
                         icon={L.divIcon({
                           className: 'custom-stand-marker',
-                          html: `<div class="w-6 h-6 rounded-full bg-blue-600 border-2 border-white shadow-lg flex items-center justify-center text-white text-xs font-bold" title="Jaktpass: ${stand.name}">🗼</div>`,
-                          iconSize: [24, 24],
-                          iconAnchor: [12, 12]
+                          html: `<div style="
+                            position: relative;
+                            width: 24px;
+                            height: 30px;
+                          " title="Jaktpass: ${stand.name}">
+                            <div style="
+                              position: absolute;
+                              bottom: 0;
+                              left: 50%;
+                              transform: translateX(-50%);
+                              width: 24px;
+                              height: 24px;
+                              background: #2563eb;
+                              border: 2px solid white;
+                              border-radius: 50% 50% 50% 0;
+                              transform: translateX(-50%) rotate(-45deg);
+                              box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            "></div>
+                            <div style="
+                              position: absolute;
+                              bottom: 6px;
+                              left: 50%;
+                              transform: translateX(-50%);
+                              width: 12px;
+                              height: 12px;
+                              background: white;
+                              border-radius: 50%;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              font-size: 8px;
+                              font-weight: bold;
+                              color: #2563eb;
+                              z-index: 1;
+                            ">📍</div>
+                          </div>`,
+                          iconSize: [24, 30],
+                          iconAnchor: [12, 30]
                         })}
                       >
                         <Popup>
