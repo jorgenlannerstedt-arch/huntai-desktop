@@ -280,268 +280,79 @@ export default function PropertyEditPage() {
     );
   }
 
-  // Create fullscreen overlay
+  // Modify navbar z-index when fullscreen
   useEffect(() => {
     if (isFullscreen) {
-      // Create overlay element that covers everything
-      const overlay = document.createElement('div');
-      overlay.id = 'fullscreen-overlay';
-      overlay.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: white;
-        z-index: 999999;
-        overflow: auto;
-      `;
-      document.body.appendChild(overlay);
+      // Lower navbar z-index and hide it
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        (navbar as HTMLElement).style.zIndex = '1';
+        (navbar as HTMLElement).style.visibility = 'hidden';
+      }
       document.body.style.overflow = 'hidden';
     } else {
-      // Remove overlay
-      const overlay = document.getElementById('fullscreen-overlay');
-      if (overlay) {
-        overlay.remove();
+      // Restore navbar
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        (navbar as HTMLElement).style.zIndex = '50';
+        (navbar as HTMLElement).style.visibility = 'visible';
       }
       document.body.style.overflow = '';
     }
     
     // Cleanup on unmount
     return () => {
-      const overlay = document.getElementById('fullscreen-overlay');
-      if (overlay) {
-        overlay.remove();
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        (navbar as HTMLElement).style.zIndex = '50';
+        (navbar as HTMLElement).style.visibility = 'visible';
       }
       document.body.style.overflow = '';
     };
   }, [isFullscreen]);
 
-  // Render fullscreen content in portal when fullscreen
-  const fullscreenContent = isFullscreen ? (
-    <div className="p-4">
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setIsFullscreen(false)}
-          >
-            <Minimize className="h-4 w-4 mr-2" />
-            Minimera
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => window.location.href = `/property/${params?.id}`}
-          >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Avsluta
-          </Button>
-        </div>
-      </div>
-      
-      <div className={isFullscreen ? 'col-span-1' : 'lg:col-span-2'}>
-        <Card>
-          <CardContent className="p-6">
-            {property && (
-              <div className={`w-full ${isFullscreen ? 'h-[calc(100vh-200px)]' : 'h-[600px]'}`}>
-                <PropertyBoundaryDrawer
-                  key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
-                  initialBoundary={property.boundaryCoordinates || []}
-                  initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
-                  onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
-                    setBoundaryCoordinates(coordinates);
-                    if (property) {
-                      const updateData = {
-                        boundaryCoordinates: coordinates,
-                        centerLatitude: center.lat,
-                        centerLongitude: center.lng,
-                      };
-                      
-                      fetch(`/api/properties/${property.id}`, {
-                        method: "PATCH",
-                        headers: {
-                          "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(updateData),
-                      }).then(() => {
-                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
-                      }).catch((error) => {
-                        console.error('Error updating property:', error);
-                      });
-                    }
-                  }}
-                  editMode={true}
-                  showAddAreaButton={true}
-                  onAddHuntingArea={() => setShowAreaDialog(true)}
-                  existingAreas={areas}
-                  onAreaUpdate={(areaId, newBoundary) => {
-                    updateAreaMutation.mutate({ areaId, boundaryCoordinates: newBoundary });
-                  }}
-                  huntingStands={huntingStands}
-                  onStandUpdate={(standId, newPosition) => {
-                    console.log('Updating hunting stand position:', standId, newPosition);
-                    const updateData = {
-                      latitude: newPosition.lat,
-                      longitude: newPosition.lng
-                    };
-                    apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
-                      .then(() => {
-                        console.log('Successfully updated hunting stand position');
-                        queryClient.setQueryData(['/api/properties', params?.id, 'stands'], (oldData: any) => {
-                          if (!oldData) return oldData;
-                          const updatedStands = oldData.map((stand: any) => 
-                            stand.id === standId 
-                              ? { ...stand, latitude: newPosition.lat, longitude: newPosition.lng }
-                              : stand
-                          );
-                          console.log('Updated stands cache:', updatedStands.find((s: any) => s.id === standId));
-                          return updatedStands;
-                        });
-                        
-                        toast({
-                          title: "Pass flyttat",
-                          description: "Pass position uppdaterad framgångsrikt.",
-                        });
-                      })
-                      .catch((error) => {
-                        console.error('Error updating hunting stand position:', error);
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte flytta pass.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  onStandDelete={(standId) => {
-                    console.log('Deleting hunting stand:', standId);
-                    apiRequest(`/api/hunting-stands/${standId}`, 'DELETE')
-                      .then(() => {
-                        console.log('Successfully deleted hunting stand');
-                        refetchStands();
-                        toast({
-                          title: "Pass borttaget",
-                          description: "Pass har tagits bort framgångsrikt.",
-                        });
-                      })
-                      .catch((error) => {
-                        console.error('Error deleting hunting stand:', error);
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte ta bort pass.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  onStandAdd={(position) => {
-                    console.log('Creating new hunting stand at:', position);
-                    
-                    const standName = window.prompt(
-                      "Vad vill du döpa det nya passet?", 
-                      `Pass ${(huntingStands?.length || 0) + 1}`
-                    );
-                    
-                    if (!standName || standName.trim() === "") {
-                      toast({
-                        title: "Avbrutet",
-                        description: "Inget pass skapades.",
-                      });
-                      return;
-                    }
-                    
-                    const standData = {
-                      name: standName.trim(),
-                      description: "",
-                      latitude: position.lat,
-                      longitude: position.lng,
-                      standType: "pass"
-                    };
-                    
-                    apiRequest(`/api/properties/${params?.id}/stands/manual`, 'POST', standData)
-                      .then(() => {
-                        console.log('Successfully created hunting stand');
-                        refetchStands();
-                        toast({
-                          title: "Pass tillagt",
-                          description: `${standName.trim()} har lagts till framgångsrikt.`,
-                        });
-                      })
-                      .catch((error) => {
-                        console.error('Error creating hunting stand:', error);
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte lägga till pass.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  huntingStandSearch={huntingStandSearch}
-                  onHuntingStandSearchChange={setHuntingStandSearch}
-                  showStandNames={showStandNames}
-                  onShowStandNamesChange={setShowStandNames}
-                  className="h-full w-full"
-                />
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-  ) : null;
 
-  // Use portal to render fullscreen content
-  useEffect(() => {
-    if (isFullscreen && fullscreenContent) {
-      const overlay = document.getElementById('fullscreen-overlay');
-      if (overlay) {
-        const root = createRoot(overlay);
-        root.render(fullscreenContent);
-        return () => root.unmount();
-      }
-    }
-  }, [isFullscreen, fullscreenContent, property, huntingStands, areas]);
 
   return (
     <>
       <Navigation />
       <div className="container mx-auto p-6">
-        {!isFullscreen && (
-          <div className="flex items-center gap-4 mb-6">
-            <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
-              <p className="text-gray-600 dark:text-gray-400">
-                Uppdatera information och gränser för jaktmarken
-              </p>
+        <div className={`${isFullscreen ? 'fixed inset-0 z-[100] bg-white p-4 overflow-auto' : ''}`}>
+          {!isFullscreen && (
+            <div className="flex items-center gap-4 mb-6">
+              <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Uppdatera information och gränser för jaktmarken
+                </p>
+              </div>
             </div>
-          </div>
-        )}
-        
-        {isFullscreen && (
-          <div className="flex items-center justify-between mb-4">
-            <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setIsFullscreen(false)}
-              >
-                <Minimize className="h-4 w-4 mr-2" />
-                Minimera
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => window.location.href = `/property/${params?.id}`}
-              >
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Avsluta
-              </Button>
+          )}
+          
+          {isFullscreen && (
+            <div className="flex items-center justify-between mb-4">
+              <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsFullscreen(false)}
+                >
+                  <Minimize className="h-4 w-4 mr-2" />
+                  Minimera
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => window.location.href = `/property/${params?.id}`}
+                >
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Avsluta
+                </Button>
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
@@ -746,6 +557,7 @@ export default function PropertyEditPage() {
               </CardContent>
             </Card>
           </div>
+        </div>
         </div>
 
         {/* Dialog för att skapa jaktområde */}
