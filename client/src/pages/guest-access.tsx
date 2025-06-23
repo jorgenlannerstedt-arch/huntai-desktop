@@ -74,7 +74,7 @@ export default function GuestAccess() {
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 pt-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">🦌 Huntbook</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">🦌 Huntbase</h1>
           <p className="text-gray-600">Gästjägare tillgång</p>
         </div>
 
@@ -162,7 +162,7 @@ export default function GuestAccess() {
 
         {/* Footer */}
         <div className="text-center text-gray-500 text-sm">
-          <p>Powered by Huntbook - Digital jaktverktyg</p>
+          <p>Powered by Huntbase - Digital jaktverktyg</p>
           <p className="mt-1">Genererad: {new Date().toLocaleString('sv-SE')}</p>
         </div>
       </div>

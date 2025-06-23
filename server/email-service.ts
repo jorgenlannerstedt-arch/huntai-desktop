@@ -32,7 +32,7 @@ export async function sendGuestInvitationEmail(
     </head>
     <body>
       <div class="header">
-        <h1>🦌 Välkommen till Huntbook</h1>
+        <h1>🦌 Välkommen till Huntbase</h1>
         <h2>Inbjudan till Jaktmark</h2>
       </div>
       
@@ -69,7 +69,7 @@ export async function sendGuestInvitationEmail(
         
         <div class="footer">
           <p>Lycka till med jakten!</p>
-          <p><small>Detta meddelande skickades från Huntbook - ditt digitala jaktverktyg</small></p>
+          <p><small>Detta meddelande skickades från Huntbase - ditt digitala jaktverktyg</small></p>
         </div>
       </div>
     </body>
@@ -77,7 +77,7 @@ export async function sendGuestInvitationEmail(
   `;
 
   const textContent = `
-    Välkommen till Huntbook - Inbjudan till Jaktmark
+    Välkommen till Huntbase - Inbjudan till Jaktmark
     
     Hej ${guestName}!
     
@@ -95,7 +95,7 @@ export async function sendGuestInvitationEmail(
     
     Lycka till med jakten!
     
-    Huntbook - ditt digitala jaktverktyg
+    Huntbase - ditt digitala jaktverktyg
   `;
 
   console.log(`📧 Sending guest invitation email:

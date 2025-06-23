@@ -45,7 +45,7 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
   // Load initial state from localStorage
   const [shotSessions, setShotSessions] = useState<ShotSession[]>(() => {
     try {
-      const saved = localStorage.getItem('huntbook-shot-sessions');
+      const saved = localStorage.getItem('huntbase-shot-sessions');
       return saved ? JSON.parse(saved).map((session: any) => ({
         ...session,
         timestamp: new Date(session.timestamp),
@@ -68,7 +68,7 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
   
   const [sessionCounter, setSessionCounter] = useState(() => {
     try {
-      const saved = localStorage.getItem('huntbook-session-counter');
+      const saved = localStorage.getItem('huntbase-session-counter');
       return saved ? parseInt(saved, 10) : 1;
     } catch {
       return 1;
@@ -77,12 +77,12 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
 
   // Save to localStorage whenever shotSessions change
   useEffect(() => {
-    localStorage.setItem('huntbook-shot-sessions', JSON.stringify(shotSessions));
+    localStorage.setItem('huntbase-shot-sessions', JSON.stringify(shotSessions));
   }, [shotSessions]);
 
   // Save to localStorage whenever sessionCounter changes
   useEffect(() => {
-    localStorage.setItem('huntbook-session-counter', sessionCounter.toString());
+    localStorage.setItem('huntbase-session-counter', sessionCounter.toString());
   }, [sessionCounter]);
 
   // Check geolocation availability on mount
@@ -185,8 +185,8 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
   const clearAllSessions = () => {
     setShotSessions([]);
     setSessionCounter(1);
-    localStorage.removeItem('huntbook-shot-sessions');
-    localStorage.removeItem('huntbook-session-counter');
+    localStorage.removeItem('huntbase-shot-sessions');
+    localStorage.removeItem('huntbase-session-counter');
   };
 
   const removeSession = (sessionId: string) => {

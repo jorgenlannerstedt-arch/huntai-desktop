@@ -34,7 +34,7 @@ export async function generateGuestAccessPage(invitation: GuestInvitation, fullU
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Huntbook - Gästjägare Tillgång</title>
+      <title>Huntbase - Gästjägare Tillgång</title>
       <style>
         * {
           margin: 0;
@@ -291,7 +291,7 @@ export async function generateGuestAccessPage(invitation: GuestInvitation, fullU
 
         <!-- Footer -->
         <div class="footer">
-          <p>Powered by Huntbook - Digital jaktverktyg</p>
+          <p>Powered by Huntbase - Digital jaktverktyg</p>
           <p>Genererad: ${new Date().toLocaleString('sv-SE')}</p>
         </div>
       </div>
@@ -307,7 +307,7 @@ export function generateErrorPage(title: string, message: string): string {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Huntbook - ${title}</title>
+      <title>Huntbase - ${title}</title>
       <style>
         * {
           margin: 0;

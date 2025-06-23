@@ -83,7 +83,7 @@ export default function Admin() {
               <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
               <div className="bg-white p-6 rounded-xl shadow-lg">
                 <p className="text-sm text-gray-600 mb-4">
-                  Här kan du hantera globala inställningar för Huntbook-appen.
+                  Här kan du hantera globala inställningar för Huntbase-appen.
                 </p>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">

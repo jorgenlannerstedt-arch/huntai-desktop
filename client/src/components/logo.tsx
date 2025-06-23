@@ -35,7 +35,7 @@ export default function Logo({ size = 'medium', className = '', type = 'horizont
     return (
       <img 
         src={logoData.logoUrl} 
-        alt="Huntbook" 
+        alt="Huntbase" 
         className={`${sizeClasses[size]} w-auto object-contain ${className}`}
       />
     );

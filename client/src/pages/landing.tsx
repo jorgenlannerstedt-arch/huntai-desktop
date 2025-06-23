@@ -64,7 +64,7 @@ export default function Landing() {
           
           <div className="mt-6 pt-4 border-t border-gray-200">
             <p className="text-xs text-gray-400 text-center">
-              Copyright Huntbook 2025 – Alla rättigheter förbehålles
+              Copyright Huntbase 2025 – Alla rättigheter förbehålles
             </p>
           </div>
         </CardContent>

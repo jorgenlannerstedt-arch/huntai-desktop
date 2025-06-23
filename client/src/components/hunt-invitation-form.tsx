@@ -1673,7 +1673,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <div className="space-y-1 leading-none">
                         <FormLabel>Anslut jägare automatiskt</FormLabel>
                         <FormDescription>
-                          Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbook
+                          Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbase
                         </FormDescription>
                       </div>
                     </FormItem>
