@@ -281,8 +281,8 @@ export default function PropertyEditPage() {
 
   return (
     <>
-      <Navigation />
-      <div className={`${isFullscreen ? 'pt-[100px] min-h-screen bg-white p-4' : 'container mx-auto p-6'}`}>
+      {!isFullscreen && <Navigation />}
+      <div className={`${isFullscreen ? 'fixed inset-0 z-[60] bg-white p-4 overflow-auto' : 'container mx-auto p-6'}`}>
         {!isFullscreen && (
           <div className="flex items-center gap-4 mb-6">
             <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
