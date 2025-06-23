@@ -166,7 +166,7 @@ export default function PropertyDetailPage() {
   const [showHuntingStands, setShowHuntingStands] = useState(true);
   const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
   const [showWeHuntStands, setShowWeHuntStands] = useState(true);
-  const [showWeHuntPasses, setShowWeHuntPasses] = useState(true);
+
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
@@ -938,16 +938,7 @@ export default function PropertyDetailPage() {
                       />
                     </div>
                     
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-                        <span className="text-sm">Pass</span>
-                      </div>
-                      <Switch
-                        checked={showWeHuntPasses}
-                        onCheckedChange={setShowWeHuntPasses}
-                      />
-                    </div>
+
                   </div>
                 </div>
               </div>
@@ -1698,8 +1689,8 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     ))}
 
-                    {/* WeHunt Såtar (Hunting Areas) */}
-                    {showWeHuntStands && areas && areas.filter((area: any) => area.weHuntCategory === 'stands').map((area: any) => (
+                    {/* WeHunt Såtar (Hunting Areas) - combines both 'stands' and 'passes' categories */}
+                    {showWeHuntStands && areas && areas.filter((area: any) => area.weHuntCategory === 'stands' || area.weHuntCategory === 'passes').map((area: any) => (
                       <Polygon
                         key={`wehunt-area-${area.id}`}
                         positions={area.boundaryCoordinates as [number, number][]}
@@ -1714,7 +1705,7 @@ export default function PropertyDetailPage() {
                       >
                         <Popup>
                           <div className="p-2">
-                            <h3 className="font-semibold">WeHunt Såt: {area.name}</h3>
+                            <h3 className="font-semibold">WeHunt Område: {area.name}</h3>
                             {area.description && (
                               <p className="text-sm text-gray-600">{area.description}</p>
                             )}
@@ -1723,30 +1714,7 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     ))}
 
-                    {/* WeHunt Passes */}
-                    {showWeHuntPasses && areas && areas.filter((area: any) => area.weHuntCategory === 'passes').map((area: any) => (
-                      <Polygon
-                        key={`wehunt-pass-${area.id}`}
-                        positions={area.boundaryCoordinates as [number, number][]}
-                        pathOptions={{
-                          color: '#7c3aed',
-                          weight: 2,
-                          opacity: 0.8,
-                          fillColor: '#7c3aed',
-                          fillOpacity: 0.1,
-                          dashArray: '8, 4'
-                        }}
-                      >
-                        <Popup>
-                          <div className="p-2">
-                            <h3 className="font-semibold">WeHunt Pass: {area.name}</h3>
-                            {area.description && (
-                              <p className="text-sm text-gray-600">{area.description}</p>
-                            )}
-                          </div>
-                        </Popup>
-                      </Polygon>
-                    ))}
+
 
                     {/* Heatmap layer - color gradient based on hunt density */}
                     {showHeatmap && hunts && (
