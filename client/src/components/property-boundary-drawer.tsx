@@ -49,17 +49,18 @@ function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => v
 
 function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, number]; zoom: number; shouldUpdate?: boolean }) {
   const map = useMap();
+  const [hasInitialized, setHasInitialized] = useState(false);
   
   useEffect(() => {
-    if (shouldUpdate !== false) {
-
-      // Force map update with a slight delay to ensure map is ready
+    if (shouldUpdate !== false && !hasInitialized) {
+      // Only update on initial load, not on every change
       setTimeout(() => {
         map.setView(center, zoom);
         map.invalidateSize();
+        setHasInitialized(true);
       }, 100);
     }
-  }, [map, center, zoom, shouldUpdate]);
+  }, [map, center, zoom, shouldUpdate, hasInitialized]);
   
   return null;
 }
@@ -179,7 +180,7 @@ export default function PropertyBoundaryDrawer({
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
-  const [mapZoom, setMapZoom] = useState(13);
+  const [mapZoom, setMapZoom] = useState(15);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
@@ -485,7 +486,7 @@ export default function PropertyBoundaryDrawer({
           <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={true} />
           
           {/* Show property boundary as reference if provided */}
-          {showPropertyBoundary && propertyBoundary.length >= 3 && (
+          {propertyBoundary.length >= 3 && showPropertyBoundary && (
             <Polygon
               positions={propertyBoundary as [number, number][]}
               pathOptions={{
