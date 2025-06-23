@@ -649,11 +649,7 @@ export default function PropertyBoundaryDrawer({
             Klicka på kartan för att lägga till ett pass
           </div>
         )}
-        {editMode && huntingStands.length > 0 && (
-          <div className="absolute top-2 right-2 bg-gray-800 text-white px-3 py-1 rounded text-sm z-10">
-            Dra pass för att flytta • Dubbelklicka för att ta bort
-          </div>
-        )}
+
       </div>
       
       <div className="mt-3 text-xs text-gray-500">
