@@ -486,7 +486,7 @@ export default function PropertyBoundaryDrawer({
           <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={true} />
           
           {/* Show property boundary as reference if provided */}
-          {propertyBoundary.length >= 3 && showPropertyBoundary && (
+          {showPropertyBoundary && propertyBoundary && propertyBoundary.length >= 3 && (
             <Polygon
               positions={propertyBoundary as [number, number][]}
               pathOptions={{
