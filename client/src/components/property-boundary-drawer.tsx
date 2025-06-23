@@ -185,8 +185,8 @@ export default function PropertyBoundaryDrawer({
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
   const [isAddingStand, setIsAddingStand] = useState(false);
   const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
-  const [showAreas, setShowAreas] = useState(true);
-  const [showStands, setShowStands] = useState(true);
+  const [showAreas, setShowAreas] = useState(false);
+  const [showStands, setShowStands] = useState(false);
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
@@ -438,25 +438,28 @@ export default function PropertyBoundaryDrawer({
               <div className="flex gap-1 ml-2">
                 <Button
                   type="button"
-                  variant={showPropertyBoundary ? "default" : "outline"}
+                  variant="outline"
                   size="sm"
                   onClick={() => setShowPropertyBoundary(!showPropertyBoundary)}
+                  className={showPropertyBoundary ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
                 >
                   Gränser
                 </Button>
                 <Button
                   type="button"
-                  variant={showAreas ? "default" : "outline"}
+                  variant="outline"
                   size="sm"
                   onClick={() => setShowAreas(!showAreas)}
+                  className={showAreas ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
                 >
-                  Områden
+                  Såtar
                 </Button>
                 <Button
                   type="button"
-                  variant={showStands ? "default" : "outline"}
+                  variant="outline"
                   size="sm"
                   onClick={() => setShowStands(!showStands)}
+                  className={showStands ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
                 >
                   Pass
                 </Button>
@@ -509,7 +512,7 @@ export default function PropertyBoundaryDrawer({
                 }}
               />
               {/* Show draggable points for existing areas in edit mode */}
-              {editMode && area.boundaryCoordinates.map((coord, pointIndex) => (
+              {editMode && showAreas && area.boundaryCoordinates.map((coord, pointIndex) => (
                 <DraggableBoundaryPoint
                   key={`area-${area.id}-point-${pointIndex}`}
                   position={coord as [number, number]}
@@ -533,6 +536,23 @@ export default function PropertyBoundaryDrawer({
                   }}
                 />
               ))}
+              
+              {/* Show midpoint markers for existing areas in edit mode */}
+              {editMode && showAreas && area.boundaryCoordinates.length >= 3 && 
+                getMidpoints(area.boundaryCoordinates).map((midpoint, midIndex) => (
+                  <MidpointMarker
+                    key={`area-${area.id}-midpoint-${midIndex}`}
+                    position={midpoint.position}
+                    onInsert={() => {
+                      const newBoundary = [...area.boundaryCoordinates];
+                      newBoundary.splice(midpoint.afterIndex + 1, 0, midpoint.position);
+                      if (onAreaUpdate) {
+                        onAreaUpdate(area.id, newBoundary);
+                      }
+                    }}
+                  />
+                ))
+              }
             </div>
           ))}
 
@@ -664,8 +684,11 @@ export default function PropertyBoundaryDrawer({
             <div className="mb-1">
               <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
             </div>
-            <div>
+            <div className="mb-1">
               <strong>Pass:</strong> Dra för att flytta. Dubbelklicka för att ta bort.
+            </div>
+            <div>
+              <strong>Såtar:</strong> Dra orange punkter för att ändra gränser. Dubbelklicka för att ta bort punkter.
             </div>
           </>
         ) : (
