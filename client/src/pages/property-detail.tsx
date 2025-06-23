@@ -178,8 +178,6 @@ export default function PropertyDetailPage() {
   const [showGuestInviteDialog, setShowGuestInviteDialog] = useState(false);
   const [showRenameDialog, setShowRenameDialog] = useState(false);
   const [newPropertyName, setNewPropertyName] = useState("");
-  const [showRenameDialog, setShowRenameDialog] = useState(false);
-  const [newPropertyName, setNewPropertyName] = useState("");
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
@@ -1647,9 +1645,7 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     )}
 
-                    {/* Debug log for areas filtering */}
-                    {console.log('Areas data:', areas?.map(a => ({ id: a.id, name: a.name, weHuntCategory: a.weHuntCategory })))}
-                    {console.log('Filter states:', { showWeHuntBoundaries, showWeHuntStands, showWeHuntPasses })}
+
 
                     {/* Regular hunting areas (non-WeHunt) */}
                     {areas && areas.filter((area: any) => !area.weHuntCategory).map((area: any) => (
