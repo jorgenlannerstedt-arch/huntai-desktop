@@ -335,6 +335,46 @@ export default function PropertyEditPage() {
                       onAreaUpdate={(areaId, newBoundary) => {
                         updateAreaMutation.mutate({ areaId, boundaryCoordinates: newBoundary });
                       }}
+                      huntingStands={huntingStands}
+                      onStandUpdate={(standId, newPosition) => {
+                        // Update hunting stand position
+                        const updateData = {
+                          latitude: newPosition.lat,
+                          longitude: newPosition.lng
+                        };
+                        fetch(`/api/hunting-stands/${standId}`, {
+                          method: 'PATCH',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify(updateData)
+                        }).then(() => {
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        }).catch(console.error);
+                      }}
+                      onStandDelete={(standId) => {
+                        // Delete hunting stand
+                        fetch(`/api/hunting-stands/${standId}`, {
+                          method: 'DELETE'
+                        }).then(() => {
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        }).catch(console.error);
+                      }}
+                      onStandAdd={(position) => {
+                        // Add new hunting stand
+                        const standData = {
+                          name: `Pass ${huntingStands.length + 1}`,
+                          description: "",
+                          latitude: position.lat,
+                          longitude: position.lng,
+                          standType: "pass"
+                        };
+                        fetch(`/api/properties/${params?.id}/stands`, {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify(standData)
+                        }).then(() => {
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        }).catch(console.error);
+                      }}
                       className="h-full w-full"
                     />
                   </div>

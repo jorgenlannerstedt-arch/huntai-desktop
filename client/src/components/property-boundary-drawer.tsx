@@ -169,7 +169,11 @@ export default function PropertyBoundaryDrawer({
   propertyBoundary = [],
   initialCenter,
   existingAreas = [],
-  onAreaUpdate
+  onAreaUpdate,
+  huntingStands = [],
+  onStandUpdate,
+  onStandDelete,
+  onStandAdd
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default

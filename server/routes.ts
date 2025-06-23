@@ -1782,7 +1782,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             const standData = {
               name: waypoint.name,
-              description: waypoint.description || `Pass importerat från WeHunt GPX`,
+              description: waypoint.description || ``,
               latitude: waypoint.lat,
               longitude: waypoint.lon,
               standType: "pass"
@@ -1899,7 +1899,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           try {
             const standData = {
               name: waypoint.name,
-              description: waypoint.description || `Pass importerat från WeHunt GPX`,
+              description: waypoint.description || ``,
               latitude: waypoint.lat,
               longitude: waypoint.lon,
               standType: "pass"
