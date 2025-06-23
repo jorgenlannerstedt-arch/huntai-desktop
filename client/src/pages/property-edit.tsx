@@ -59,13 +59,14 @@ export default function PropertyEditPage() {
     enabled: !!params?.id,
   });
 
-  const { data: huntingStands = [] } = useQuery({
+  const { data: huntingStands = [], refetch: refetchStands } = useQuery({
     queryKey: ['/api/properties', params?.id, 'stands'],
     queryFn: () => fetch(`/api/properties/${params?.id}/stands`).then(res => {
       if (!res.ok) throw new Error('Failed to fetch hunting stands');
       return res.json();
     }),
     enabled: !!params?.id,
+    refetchOnWindowFocus: false,
   });
 
   useEffect(() => {
@@ -356,17 +357,8 @@ export default function PropertyEditPage() {
                         apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
                           .then(() => {
                             console.log('Successfully updated hunting stand position');
-                            // Update the local state immediately to prevent reverting
-                            queryClient.setQueryData(['/api/properties', params?.id, 'stands'], (oldData: any) => {
-                              if (!oldData) return oldData;
-                              return oldData.map((stand: any) => 
-                                stand.id === standId 
-                                  ? { ...stand, latitude: newPosition.lat, longitude: newPosition.lng }
-                                  : stand
-                              );
-                            });
-                            // Still invalidate to ensure server sync
-                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            // Force immediate refetch to update positions
+                            refetchStands();
                             toast({
                               title: "Pass flyttat",
                               description: "Pass position uppdaterad framgångsrikt.",
@@ -387,7 +379,7 @@ export default function PropertyEditPage() {
                         apiRequest(`/api/hunting-stands/${standId}`, 'DELETE')
                           .then(() => {
                             console.log('Successfully deleted hunting stand');
-                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            refetchStands();
                             toast({
                               title: "Pass borttaget",
                               description: "Pass har tagits bort framgångsrikt.",
@@ -416,7 +408,7 @@ export default function PropertyEditPage() {
                         apiRequest(`/api/properties/${params?.id}/stands/manual`, 'POST', standData)
                           .then(() => {
                             console.log('Successfully created hunting stand');
-                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            refetchStands();
                             toast({
                               title: "Pass tillagt",
                               description: "Nytt pass har lagts till framgångsrikt.",
