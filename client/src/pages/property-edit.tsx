@@ -484,6 +484,10 @@ export default function PropertyEditPage() {
                             });
                           });
                       }}
+                      huntingStandSearch={huntingStandSearch}
+                      onHuntingStandSearchChange={setHuntingStandSearch}
+                      showStandNames={showStandNames}
+                      onShowStandNamesChange={setShowStandNames}
                       className="h-full w-full"
                     />
                   </div>
