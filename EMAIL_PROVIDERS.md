@@ -1,4 +1,4 @@
-# E-postleverantörer för Huntbook
+# E-postleverantörer för Huntbase
 
 ## Tillgängliga alternativ till SendGrid
 

@@ -67,16 +67,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const success = await sendEmail({
         to: testEmail,
-        from: 'huntbook@resend.dev',
-        subject: 'Test från Huntbook - Kontrollera e-postleverans',
+        from: 'huntbase@resend.dev',
+        subject: 'Test från Huntbase - Kontrollera e-postleverans',
         html: `
           <h2>Test av e-postfunktion</h2>
           <p>Hej ${testName}!</p>
           <p>Om du får detta meddelande fungerar e-postleveransen korrekt.</p>
           <p><strong>Tid:</strong> ${new Date().toLocaleString('sv-SE')}</p>
-          <p>Vänliga hälsningar,<br>Huntbook System</p>
+          <p>Vänliga hälsningar,<br>Huntbase System</p>
         `,
-        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntbook System`
+        text: `Test av e-postfunktion\n\nHej ${testName}!\n\nOm du får detta meddelande fungerar e-postleveransen korrekt.\n\nTid: ${new Date().toLocaleString('sv-SE')}\n\nVänliga hälsningar,\nHuntbase System`
       });
 
       res.json({ 
@@ -2649,7 +2649,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             </head>
             <body>
               <div class="header">
-                <h1>🦌 Huntbook</h1>
+                <h1>🦌 Huntbase</h1>
                 <h2>${invitation.title}</h2>
               </div>
               
@@ -2688,8 +2688,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 </div>
                 
                 <div class="footer">
-                  <p>Skickat från Huntbook - Din digitala jaktplattform</p>
-                  <p style="font-size: 12px; color: #999;">Svara på denna inbjudan via Huntbook-appen</p>
+                  <p>Skickat från Huntbase - Din digitala jaktplattform</p>
+                  <p style="font-size: 12px; color: #999;">Svara på denna inbjudan via Huntbase-appen</p>
                 </div>
               </div>
             </body>

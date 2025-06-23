@@ -1,4 +1,4 @@
-# Huntbook System Status - QR & E-post
+# Huntbase System Status - QR & E-post
 
 ## Funktionalitet ✅ Färdig
 
@@ -23,7 +23,7 @@
 | SMTP | 🔧 Ej implementerad | SMTP_* variabler |
 
 ### E-post Innehåll
-- **HTML-design**: Responsiv layout med Huntbook-branding
+- **HTML-design**: Responsiv layout med Huntbase-branding
 - **QR-kod integration**: Visuell QR-kod inbäddad i e-post
 - **Instruktioner**: Tydliga steg för gästjägare
 - **Säkerhetsinformation**: Jaktperiod och tillgångsregler
