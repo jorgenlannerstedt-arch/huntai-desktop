@@ -184,6 +184,7 @@ export default function PropertyBoundaryDrawer({
   onStandUpdate,
   onStandDelete,
   onStandAdd,
+  onStandClick,
   huntingStandSearch = "",
   onHuntingStandSearchChange,
   showStandNames = false,
@@ -654,6 +655,11 @@ export default function PropertyBoundaryDrawer({
                     // Prevent click from bubbling to map
                     e.originalEvent?.stopPropagation();
                     L.DomEvent.stopPropagation(e);
+                    
+                    // Only trigger stand click if not in drag mode and onStandClick is provided
+                    if (!editMode && onStandClick) {
+                      onStandClick(stand);
+                    }
                   },
                   mousedown: (e) => {
                     // Prevent mousedown from bubbling to map
