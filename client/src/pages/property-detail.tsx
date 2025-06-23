@@ -1613,8 +1613,8 @@ export default function PropertyDetailPage() {
                       />
                     )}
                     
-                    {/* Property boundary */}
-                    {property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (
+                    {/* Property boundary - controlled by WeHunt boundaries toggle */}
+                    {showWeHuntBoundaries && property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (
                       <Polygon
                         positions={property.boundaryCoordinates as [number, number][]}
                         pathOptions={{
