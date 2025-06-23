@@ -15,6 +15,7 @@ import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
 import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface PropertyData {
   id: number;
@@ -525,7 +526,19 @@ export default function PropertyEditPage() {
   return (
     <>
       <Navigation />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div 
+        className="min-h-screen relative"
+        style={{
+          backgroundImage: `url(${forestBackground})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        {/* Overlay for better readability */}
+        <div className="absolute inset-0 bg-sage/90"></div>
+        <div className="relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="mb-6">
           <div className="flex justify-start mb-4">
             <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
@@ -863,6 +876,8 @@ export default function PropertyEditPage() {
             </div>
           </DialogContent>
         </Dialog>
+        </div>
+        </div>
       </div>
     </>
   );
