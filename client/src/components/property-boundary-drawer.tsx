@@ -185,26 +185,10 @@ export default function PropertyBoundaryDrawer({
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
   const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
-  const [markerRefs, setMarkerRefs] = useState<Map<number, any>>(new Map());
   const [isAddingStand, setIsAddingStand] = useState(false);
   const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
-
-  // Force enable dragging for all hunting stands when editMode changes
-  useEffect(() => {
-    if (editMode && huntingStands) {
-      const timer = setTimeout(() => {
-        markerRefs.forEach((marker, standId) => {
-          if (marker && marker.dragging) {
-            marker.dragging.enable();
-            marker.options.draggable = true;
-          }
-        });
-      }, 100);
-      return () => clearTimeout(timer);
-    }
-  }, [editMode, huntingStands, markerRefs]);
 
   // Set initial map center and zoom - run only once on mount
   useEffect(() => {
@@ -625,28 +609,6 @@ export default function PropertyBoundaryDrawer({
                 })}
                 draggable={editMode}
                 eventHandlers={{
-                  add: (e) => {
-                    const marker = e.target;
-                    // Store marker reference
-                    setMarkerRefs(prev => new Map(prev).set(stand.id, marker));
-                    
-                    // Ensure dragging is enabled immediately when marker is added
-                    if (editMode) {
-                      // Force enable dragging and set up proper handlers
-                      setTimeout(() => {
-                        marker.dragging.enable();
-                        marker.options.draggable = true;
-                      }, 0);
-                    }
-                  },
-                  remove: (e) => {
-                    // Clean up marker reference
-                    setMarkerRefs(prev => {
-                      const next = new Map(prev);
-                      next.delete(stand.id);
-                      return next;
-                    });
-                  },
                   click: (e) => {
                     // Prevent click from bubbling to map
                     e.originalEvent?.stopPropagation();
