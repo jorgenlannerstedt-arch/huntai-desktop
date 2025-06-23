@@ -279,16 +279,16 @@ export default function PropertyBoundaryDrawer({
   };
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
-    if (isAddingStand) {
-      // Add new hunting stand
-      if (onStandAdd) {
-        onStandAdd({ lat, lng });
-      }
+    console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'editMode:', editMode);
+    
+    if (isAddingStand && onStandAdd) {
+      console.log('Adding hunting stand at:', lat, lng);
+      onStandAdd({ lat, lng });
       setIsAddingStand(false);
       return;
     }
     
-    if (editMode) {
+    if (editMode && !isAddingStand) {
       const newCoordinates = [...coordinates, [lat, lng]];
       setCoordinates(newCoordinates);
       

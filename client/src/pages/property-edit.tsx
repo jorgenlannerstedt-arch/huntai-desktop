@@ -369,6 +369,7 @@ export default function PropertyEditPage() {
                         }).catch(console.error);
                       }}
                       onStandAdd={(position) => {
+                        console.log('Creating new hunting stand at:', position);
                         // Add new hunting stand
                         const standData = {
                           name: `Pass ${huntingStands.length + 1}`,
@@ -377,13 +378,24 @@ export default function PropertyEditPage() {
                           longitude: position.lng,
                           standType: "pass"
                         };
-                        fetch(`/api/properties/${params?.id}/stands`, {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify(standData)
-                        }).then(() => {
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                        }).catch(console.error);
+                        
+                        apiRequest(`/api/properties/${params?.id}/stands`, 'POST', standData)
+                          .then(() => {
+                            console.log('Successfully created hunting stand');
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            toast({
+                              title: "Pass tillagt",
+                              description: "Nytt pass har lagts till framgångsrikt.",
+                            });
+                          })
+                          .catch((error) => {
+                            console.error('Error creating hunting stand:', error);
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte lägga till pass.",
+                              variant: "destructive",
+                            });
+                          });
                       }}
                       className="h-full w-full"
                     />
