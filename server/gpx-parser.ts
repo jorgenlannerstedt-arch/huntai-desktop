@@ -167,27 +167,31 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
     
     // More comprehensive WeHunt categorization
     if (lowerName.includes('gräns') || lowerName.includes('boundary') || 
-        lowerName.includes('markgräns') || lowerName.includes('område') ||
-        lowerName.includes('border') || lowerName.includes('perimeter')) {
+        lowerName.includes('markgräns') || lowerName.includes('border') || 
+        lowerName.includes('perimeter') || lowerName.includes('avgräns')) {
       weHuntCategory = 'boundaries';
-    } else if (lowerName.includes('såt') || lowerName.includes('jaktområde') || 
-               lowerName.includes('jakt') || lowerName.includes('hunt') ||
-               lowerName.includes('område') || lowerName.includes('area') ||
-               lowerName.includes('zon') || lowerName.includes('zone')) {
-      weHuntCategory = 'stands';
     } else if (lowerName.includes('pass') || lowerName.includes('väg') || 
                lowerName.includes('stig') || lowerName.includes('led') ||
                lowerName.includes('körväg') || lowerName.includes('path') ||
-               lowerName.includes('trail') || lowerName.includes('road')) {
+               lowerName.includes('trail') || lowerName.includes('road') ||
+               lowerName.includes('drev') || lowerName.includes('tippen')) {
       weHuntCategory = 'passes';
+    } else if (lowerName.includes('såt') || lowerName.includes('jaktområde') || 
+               lowerName.includes('jakt') || lowerName.includes('hunt') ||
+               lowerName.includes('område') || lowerName.includes('area') ||
+               lowerName.includes('zon') || lowerName.includes('zone') ||
+               lowerName.includes('dalen') || lowerName.includes('kärret') ||
+               lowerName.includes('berget') || lowerName.includes('hage') ||
+               lowerName.includes('udde') || lowerName.includes('ängen')) {
+      weHuntCategory = 'stands';
     } else {
       // Default categorization based on track characteristics
-      if (track.points.length > 50) {
-        weHuntCategory = 'boundaries'; // Long tracks are likely boundaries
-      } else if (track.points.length > 10) {
-        weHuntCategory = 'stands'; // Medium tracks are likely hunting areas
+      if (track.points.length > 40) {
+        weHuntCategory = 'boundaries'; // Very long tracks are likely boundaries
+      } else if (track.points.length > 15) {
+        weHuntCategory = 'stands'; // Medium-long tracks are likely hunting areas/såtar
       } else {
-        weHuntCategory = 'passes'; // Short tracks are likely paths
+        weHuntCategory = 'passes'; // Short tracks are likely paths/passes
       }
     }
 
