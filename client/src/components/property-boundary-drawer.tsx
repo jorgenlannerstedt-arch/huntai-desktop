@@ -413,11 +413,6 @@ export default function PropertyBoundaryDrawer({
     <div className={className} style={{ position: 'relative', zIndex: 1, minHeight: '400px' }}>
       <div className="mb-3 flex justify-between items-center">
         <div className="flex items-center gap-2 text-sm text-gray-600">
-          <MapPin className="h-4 w-4" />
-          <span>Punkter: {coordinates.length}</span>
-          {coordinates.length >= 3 && (
-            <span className="text-green-600 font-medium">✓ Gräns klar</span>
-          )}
         </div>
         <div className="flex gap-2">
           <Button
