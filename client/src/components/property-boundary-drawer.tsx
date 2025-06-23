@@ -591,7 +591,7 @@ export default function PropertyBoundaryDrawer({
                     position: relative;
                     width: 24px;
                     height: 24px;
-                    border: 3px solid #dc2626;
+                    border: 3px solid #374151;
                     background: transparent;
                     cursor: ${editMode ? 'move' : 'pointer'};
                     user-select: none;
@@ -605,7 +605,7 @@ export default function PropertyBoundaryDrawer({
                       transform: translate(-50%, -50%);
                       width: 6px;
                       height: 6px;
-                      background: #dc2626;
+                      background: #374151;
                       border-radius: 50%;
                     "></div>
                   </div>`,

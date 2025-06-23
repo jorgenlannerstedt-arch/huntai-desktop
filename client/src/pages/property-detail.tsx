@@ -1808,7 +1808,7 @@ export default function PropertyDetailPage() {
                             position: relative;
                             width: 24px;
                             height: 24px;
-                            border: 3px solid #dc2626;
+                            border: 3px solid #374151;
                             background: transparent;
                             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
                           " title="Jaktpass: ${stand.name}">
@@ -1819,7 +1819,7 @@ export default function PropertyDetailPage() {
                               transform: translate(-50%, -50%);
                               width: 6px;
                               height: 6px;
-                              background: #dc2626;
+                              background: #374151;
                               border-radius: 50%;
                             "></div>
                           </div>`,
