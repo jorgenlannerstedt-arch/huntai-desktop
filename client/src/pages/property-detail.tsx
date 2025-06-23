@@ -163,7 +163,10 @@ export default function PropertyDetailPage() {
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
   const [showHeatmap, setShowHeatmap] = useState(false);
-  const [showHuntingStands, setShowHuntingStands] = useState(false);
+  const [showHuntingStands, setShowHuntingStands] = useState(true);
+  const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
+  const [showWeHuntStands, setShowWeHuntStands] = useState(true);
+  const [showWeHuntPasses, setShowWeHuntPasses] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
@@ -274,6 +277,17 @@ export default function PropertyDetailPage() {
       if (!res.ok) throw new Error('Failed to fetch hunting stands');
       return res.json();
     }),
+    enabled: !!params?.id,
+  });
+
+  // Query for WeHunt imported data with categorization
+  const { data: weHuntData } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'wehunt-data'],
+    queryFn: async () => {
+      const response = await fetch(`/api/properties/${params?.id}/wehunt-data`);
+      if (!response.ok) return null;
+      return response.json();
+    },
     enabled: !!params?.id,
   });
 
@@ -858,6 +872,44 @@ export default function PropertyDetailPage() {
                       checked={showHuntingStands}
                       onCheckedChange={setShowHuntingStands}
                     />
+                  </div>
+
+                  {/* WeHunt Data Filters */}
+                  <div className="border-t pt-3 mt-3">
+                    <h5 className="text-xs font-medium text-gray-500 mb-2">WeHunt Data</h5>
+                    
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 border-2 border-green-600 rounded"></div>
+                        <span className="text-sm">Jaktgränser</span>
+                      </div>
+                      <Switch
+                        checked={showWeHuntBoundaries}
+                        onCheckedChange={setShowWeHuntBoundaries}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+                        <span className="text-sm">Såtar</span>
+                      </div>
+                      <Switch
+                        checked={showWeHuntStands}
+                        onCheckedChange={setShowWeHuntStands}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
+                        <span className="text-sm">Pass</span>
+                      </div>
+                      <Switch
+                        checked={showWeHuntPasses}
+                        onCheckedChange={setShowWeHuntPasses}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1615,6 +1667,72 @@ export default function PropertyDetailPage() {
                           </div>
                         </Popup>
                       </Marker>
+                    ))}
+
+                    {/* WeHunt Stands (Såtar) */}
+                    {showWeHuntStands && weHuntData?.stands && weHuntData.stands.map((stand: any, index: number) => (
+                      <Marker
+                        key={`wehunt-stand-${index}`}
+                        position={[stand.latitude, stand.longitude]}
+                        icon={L.divIcon({
+                          className: 'custom-wehunt-stand-marker',
+                          html: `<div class="w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow-lg" title="WeHunt Såt: ${stand.name}"></div>`,
+                          iconSize: [20, 20],
+                          iconAnchor: [10, 10]
+                        })}
+                      >
+                        <Popup>
+                          <div className="text-sm">
+                            <strong>WeHunt Såt: {stand.name}</strong><br />
+                            {stand.description && <span>{stand.description}</span>}
+                          </div>
+                        </Popup>
+                      </Marker>
+                    ))}
+
+                    {/* WeHunt Passes */}
+                    {showWeHuntPasses && weHuntData?.passes && weHuntData.passes.map((pass: any, index: number) => (
+                      <Marker
+                        key={`wehunt-pass-${index}`}
+                        position={[pass.latitude, pass.longitude]}
+                        icon={L.divIcon({
+                          className: 'custom-wehunt-pass-marker',
+                          html: `<div class="w-5 h-5 rounded-full bg-purple-600 border-2 border-white shadow-lg" title="WeHunt Pass: ${pass.name}"></div>`,
+                          iconSize: [20, 20],
+                          iconAnchor: [10, 10]
+                        })}
+                      >
+                        <Popup>
+                          <div className="text-sm">
+                            <strong>WeHunt Pass: {pass.name}</strong><br />
+                            {pass.description && <span>{pass.description}</span>}
+                          </div>
+                        </Popup>
+                      </Marker>
+                    ))}
+
+                    {/* WeHunt Boundaries */}
+                    {showWeHuntBoundaries && weHuntData?.boundaries && weHuntData.boundaries.map((boundary: any, index: number) => (
+                      boundary.points && boundary.points.length > 2 && (
+                        <Polygon
+                          key={`wehunt-boundary-${index}`}
+                          positions={boundary.points.map((point: any) => [point.lat, point.lon]) as [number, number][]}
+                          pathOptions={{
+                            color: '#16a34a',
+                            weight: 2,
+                            opacity: 0.8,
+                            fillColor: '#16a34a',
+                            fillOpacity: 0.1,
+                            dashArray: '5, 10'
+                          }}
+                        >
+                          <Popup>
+                            <div className="text-sm">
+                              <strong>WeHunt Gräns: {boundary.name}</strong>
+                            </div>
+                          </Popup>
+                        </Polygon>
+                      )
                     ))}
                   </MapContainer>
                 </div>
