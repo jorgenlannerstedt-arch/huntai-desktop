@@ -440,9 +440,24 @@ export default function PropertyEditPage() {
                       }}
                       onStandAdd={(position) => {
                         console.log('Creating new hunting stand at:', position);
+                        
+                        // Prompt user for stand name
+                        const standName = window.prompt(
+                          "Vad vill du döpa det nya passet?", 
+                          `Pass ${(huntingStands?.length || 0) + 1}`
+                        );
+                        
+                        if (!standName || standName.trim() === "") {
+                          toast({
+                            title: "Avbrutet",
+                            description: "Inget pass skapades.",
+                          });
+                          return;
+                        }
+                        
                         // Add new hunting stand
                         const standData = {
-                          name: `Pass ${huntingStands.length + 1}`,
+                          name: standName.trim(),
                           description: "",
                           latitude: position.lat,
                           longitude: position.lng,
@@ -455,7 +470,7 @@ export default function PropertyEditPage() {
                             refetchStands();
                             toast({
                               title: "Pass tillagt",
-                              description: "Nytt pass har lagts till framgångsrikt.",
+                              description: `${standName.trim()} har lagts till framgångsrikt.`,
                             });
                           })
                           .catch((error) => {
