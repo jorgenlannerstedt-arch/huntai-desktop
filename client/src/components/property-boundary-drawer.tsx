@@ -196,6 +196,7 @@ export default function PropertyBoundaryDrawer({
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
   const [mapZoom, setMapZoom] = useState(12);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
 
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
   const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
@@ -262,10 +263,10 @@ export default function PropertyBoundaryDrawer({
       hasSetLocation = true;
     }
     
-    // Priority 4: Use Stockholm as default for new properties (only if no other location was set)
-    if (!hasSetLocation) {
-      console.log('No boundary or center found, using Stockholm default');
-      setMapCenter([59.3293, 18.0686]);
+    // Priority 4: Get user location for new properties (only if no other location was set)
+    if (!hasSetLocation && !editMode) {
+      console.log('No boundary or center found, getting user location for new property');
+      getCurrentLocation();
     }
   }, []);
 
@@ -281,6 +282,7 @@ export default function PropertyBoundaryDrawer({
           
           setUserLocation(newCenter);
           setMapCenter(newCenter);
+          setMapZoom(15); // Zoom in closer for new properties
           setIsLoadingLocation(false);
         },
         (error) => {
@@ -295,9 +297,12 @@ export default function PropertyBoundaryDrawer({
         }
       );
     } else {
+      console.warn("Geolocation not supported");
       setIsLoadingLocation(false);
     }
   };
+
+
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
     console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'editMode:', editMode);
@@ -429,6 +434,18 @@ export default function PropertyBoundaryDrawer({
         <div className="flex items-center gap-2 text-sm text-gray-600">
         </div>
         <div className="flex gap-2">
+          {!editMode && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={getCurrentLocation}
+              disabled={isLoadingLocation}
+            >
+              <Navigation className="h-4 w-4 mr-1" />
+              {isLoadingLocation ? "Söker..." : "Hitta min plats"}
+            </Button>
+          )}
 
           {editMode && (
             <Button
