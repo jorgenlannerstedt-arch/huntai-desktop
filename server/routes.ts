@@ -1762,10 +1762,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Convert GPX tracks to hunting areas
       const huntingAreas = convertGPXToHuntingArea(gpxData, propertyId);
       
-      if (huntingAreas.length === 0) {
-        return res.status(400).json({ message: "Kunde inte skapa giltiga jaktområden från GPX-data" });
-      }
-
       // Create hunting areas in database
       const createdAreas = [];
       for (const areaData of huntingAreas) {
@@ -1779,13 +1775,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
+      // Import waypoints as hunting stands (passes)
+      const createdStands = [];
+      if (gpxData.waypoints && gpxData.waypoints.length > 0) {
+        for (const waypoint of gpxData.waypoints) {
+          try {
+            const standData = {
+              name: waypoint.name,
+              description: waypoint.description || `Pass importerat från WeHunt GPX`,
+              latitude: waypoint.lat,
+              longitude: waypoint.lon,
+              standType: "pass"
+            };
+            console.log(`Creating hunting stand (pass): ${standData.name}`);
+            const newStand = await storage.createHuntingStand(propertyId, standData);
+            createdStands.push(newStand);
+          } catch (error) {
+            console.error(`Failed to create hunting stand ${waypoint.name}:`, error);
+          }
+        }
+      }
+
       // Extract WeHunt categorized data
       const weHuntData = extractWeHuntData(gpxData);
       
       res.json({
         success: true,
-        message: `${createdAreas.length} jaktområden importerade från WeHunt`,
+        message: `${createdAreas.length} jaktområden och ${createdStands.length} pass importerade från WeHunt`,
         areas: createdAreas,
+        stands: createdStands,
         weHuntData: weHuntData,
         metadata: {
           originalName: gpxData.name,
@@ -1874,14 +1892,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
+      // Import waypoints as hunting stands (passes)
+      const createdStands = [];
+      if (gpxData.waypoints && gpxData.waypoints.length > 0) {
+        for (const waypoint of gpxData.waypoints) {
+          try {
+            const standData = {
+              name: waypoint.name,
+              description: waypoint.description || `Pass importerat från WeHunt GPX`,
+              latitude: waypoint.lat,
+              longitude: waypoint.lon,
+              standType: "pass"
+            };
+            console.log(`Creating hunting stand (pass): ${standData.name}`);
+            const newStand = await storage.createHuntingStand(property.id, standData);
+            createdStands.push(newStand);
+          } catch (error) {
+            console.error(`Failed to create hunting stand ${waypoint.name}:`, error);
+          }
+        }
+      }
+
       // Extract WeHunt categorized data
       const weHuntData = extractWeHuntData(gpxData);
       
       res.json({
         success: true,
-        message: `Jaktmark "${property.name}" skapad med ${createdAreas.length} jaktområden`,
+        message: `Jaktmark "${property.name}" skapad med ${createdAreas.length} jaktområden och ${createdStands.length} pass`,
         property,
         areas: createdAreas,
+        stands: createdStands,
         weHuntData: weHuntData,
         metadata: {
           originalName: gpxData.name,
