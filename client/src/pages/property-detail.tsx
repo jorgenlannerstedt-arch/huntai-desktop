@@ -400,7 +400,7 @@ export default function PropertyDetailPage() {
         description: "Inbjudan har skickats till jägaren.",
       });
       setShowInviteDialog(false);
-      setInviteList([{name: "", email: "", phone: ""}]);
+      setInviteList([{name: "", email: "", phone: "", role: "contributor"}]);
       queryClient.invalidateQueries({ queryKey: ['/api/properties', parseInt(params!.id), 'members'] });
     },
     onError: (error) => {

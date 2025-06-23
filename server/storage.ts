@@ -1263,7 +1263,7 @@ export class DatabaseStorage implements IStorage {
     const [member] = await db.insert(propertyMembers).values({
       propertyId: invitation.propertyId,
       userId,
-      role: "contributor",
+      role: invitation.role || "contributor",
       permissions: invitation.permissions,
     }).returning();
 
