@@ -314,46 +314,191 @@ export default function PropertyEditPage() {
 
 
 
+  if (isFullscreen) {
+    return (
+      <div className="fixed inset-0 z-[99999] bg-white p-4 overflow-auto">
+        <div className="flex items-center justify-between mb-4">
+          <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsFullscreen(false)}
+            >
+              <Minimize className="h-4 w-4 mr-2" />
+              Minimera
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => window.location.href = `/property/${params?.id}`}
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Avsluta
+            </Button>
+          </div>
+        </div>
+        
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle>Karta</CardTitle>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsFullscreen(!isFullscreen)}
+            >
+              <Maximize className="h-4 w-4 mr-2" />
+              Helskärm
+            </Button>
+          </CardHeader>
+          <CardContent className="p-6">
+            {property && (
+              <div className="w-full h-[calc(100vh-200px)]">
+                <PropertyBoundaryDrawer
+                  key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
+                  initialBoundary={property.boundaryCoordinates || []}
+                  initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
+                  onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
+                    setBoundaryCoordinates(coordinates);
+                    if (property) {
+                      const updateData = {
+                        boundaryCoordinates: coordinates,
+                        centerLatitude: center.lat,
+                        centerLongitude: center.lng,
+                      };
+                      
+                      fetch(`/api/properties/${property.id}`, {
+                        method: "PATCH",
+                        headers: {
+                          "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify(updateData),
+                      }).then(() => {
+                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
+                      }).catch((error) => {
+                        console.error('Error updating property:', error);
+                      });
+                    }
+                  }}
+                  editMode={true}
+                  showAddAreaButton={true}
+                  onAddHuntingArea={() => setShowAreaDialog(true)}
+                  existingAreas={areas}
+                  onAreaUpdate={(areaId, newBoundary) => {
+                    updateAreaMutation.mutate({ areaId, boundaryCoordinates: newBoundary });
+                  }}
+                  huntingStands={huntingStands}
+                  onStandUpdate={(standId, newPosition) => {
+                    const updateData = {
+                      latitude: newPosition.lat,
+                      longitude: newPosition.lng
+                    };
+                    apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
+                      .then(() => {
+                        queryClient.setQueryData(['/api/properties', params?.id, 'stands'], (oldData: any) => {
+                          if (!oldData) return oldData;
+                          return oldData.map((stand: any) => 
+                            stand.id === standId 
+                              ? { ...stand, latitude: newPosition.lat, longitude: newPosition.lng }
+                              : stand
+                          );
+                        });
+                        
+                        toast({
+                          title: "Pass flyttat",
+                          description: "Pass position uppdaterad framgångsrikt.",
+                        });
+                      })
+                      .catch((error) => {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte flytta pass.",
+                          variant: "destructive",
+                        });
+                      });
+                  }}
+                  onStandDelete={(standId) => {
+                    apiRequest(`/api/hunting-stands/${standId}`, 'DELETE')
+                      .then(() => {
+                        refetchStands();
+                        toast({
+                          title: "Pass borttaget",
+                          description: "Pass har tagits bort framgångsrikt.",
+                        });
+                      })
+                      .catch((error) => {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte ta bort pass.",
+                          variant: "destructive",
+                        });
+                      });
+                  }}
+                  onStandAdd={(position) => {
+                    const standName = window.prompt(
+                      "Vad vill du döpa det nya passet?", 
+                      `Pass ${(huntingStands?.length || 0) + 1}`
+                    );
+                    
+                    if (!standName || standName.trim() === "") {
+                      toast({
+                        title: "Avbrutet",
+                        description: "Inget pass skapades.",
+                      });
+                      return;
+                    }
+                    
+                    const standData = {
+                      name: standName.trim(),
+                      description: "",
+                      latitude: position.lat,
+                      longitude: position.lng,
+                      standType: "pass"
+                    };
+                    
+                    apiRequest(`/api/properties/${params?.id}/stands/manual`, 'POST', standData)
+                      .then(() => {
+                        refetchStands();
+                        toast({
+                          title: "Pass tillagt",
+                          description: `${standName.trim()} har lagts till framgångsrikt.`,
+                        });
+                      })
+                      .catch((error) => {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte lägga till pass.",
+                          variant: "destructive",
+                        });
+                      });
+                  }}
+                  huntingStandSearch={huntingStandSearch}
+                  onHuntingStandSearchChange={setHuntingStandSearch}
+                  showStandNames={showStandNames}
+                  onShowStandNamesChange={setShowStandNames}
+                  className="h-full w-full"
+                />
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <>
       <Navigation />
       <div className="container mx-auto p-6">
-        <div className={`${isFullscreen ? 'fixed inset-0 z-[9999] bg-white p-4 overflow-auto' : ''}`}>
-          {!isFullscreen && (
-            <div className="flex items-center gap-4 mb-6">
-              <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Uppdatera information och gränser för jaktmarken
-                </p>
-              </div>
-            </div>
-          )}
-          
-          {isFullscreen && (
-            <div className="flex items-center justify-between mb-4">
-              <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsFullscreen(false)}
-                >
-                  <Minimize className="h-4 w-4 mr-2" />
-                  Minimera
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.location.href = `/property/${params?.id}`}
-                >
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Avsluta
-                </Button>
-              </div>
-            </div>
-          )}
+        <div className="flex items-center gap-4 mb-6">
+          <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
+            <p className="text-gray-600 dark:text-gray-400">
+              Uppdatera information och gränser för jaktmarken
+            </p>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
@@ -558,7 +703,6 @@ export default function PropertyEditPage() {
               </CardContent>
             </Card>
           </div>
-        </div>
         </div>
 
         {/* Dialog för att skapa jaktområde */}
