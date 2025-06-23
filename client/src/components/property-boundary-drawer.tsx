@@ -568,7 +568,7 @@ export default function PropertyBoundaryDrawer({
           ))}
 
           {/* Render hunting stands */}
-          {showStands && huntingStands.map(stand => (
+          {showStands && huntingStands && huntingStands.map(stand => (
             <Marker
               key={`stand-${stand.id}`}
               position={[stand.latitude, stand.longitude]}
@@ -578,6 +578,7 @@ export default function PropertyBoundaryDrawer({
                   width: 20px;
                   height: 20px;
                   background: ${editMode ? '#dc2626' : '#16a34a'};
+                  border: 2px solid ${editMode ? '#fbbf24' : 'white'};
                   border: 2px solid white;
                   border-radius: 50%;
                   display: flex;
@@ -586,7 +587,7 @@ export default function PropertyBoundaryDrawer({
                   font-size: 10px;
                   font-weight: bold;
                   color: white;
-                  cursor: pointer;
+                  cursor: ${editMode ? 'move' : 'pointer'};
                   box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                 ">${stand.name}</div>`,
                 iconSize: [24, 24],
@@ -594,16 +595,31 @@ export default function PropertyBoundaryDrawer({
               })}
               draggable={editMode}
               eventHandlers={{
+                dragstart: (e) => {
+                  console.log('Started dragging stand:', stand.id);
+                },
+                drag: (e) => {
+                  console.log('Dragging stand:', stand.id);
+                },
                 dragend: (e) => {
+                  console.log('Finished dragging stand:', stand.id);
                   const marker = e.target;
                   const position = marker.getLatLng();
+                  console.log('New position:', position.lat, position.lng);
                   if (onStandUpdate) {
+                    console.log('Calling onStandUpdate with:', stand.id, { lat: position.lat, lng: position.lng });
                     onStandUpdate(stand.id, { lat: position.lat, lng: position.lng });
+                  } else {
+                    console.error('onStandUpdate is not defined');
                   }
                 },
                 dblclick: () => {
+                  console.log('Double clicked stand:', stand.id, 'editMode:', editMode);
                   if (editMode && onStandDelete) {
+                    console.log('Calling onStandDelete with:', stand.id);
                     onStandDelete(stand.id);
+                  } else {
+                    console.error('onStandDelete is not defined or not in edit mode');
                   }
                 }
               }}
