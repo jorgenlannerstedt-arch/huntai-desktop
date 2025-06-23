@@ -504,9 +504,22 @@ export default function PropertyDetailPage() {
       });
     },
     onSuccess: (data) => {
+      const weHuntData = data.weHuntData;
+      const summaryParts = [];
+      
+      if (data.areas?.length > 0) {
+        summaryParts.push(`${data.areas.length} jaktområden`);
+      }
+      if (weHuntData?.stands?.length > 0) {
+        summaryParts.push(`${weHuntData.stands.length} såtar`);
+      }
+      if (weHuntData?.passes?.length > 0) {
+        summaryParts.push(`${weHuntData.passes.length} pass`);
+      }
+      
       toast({
-        title: "GPX importerad",
-        description: `${data.areas?.length || 0} jaktområden importerade från WeHunt. ${data.huntingStands?.length > 0 ? `${data.huntingStands.length} jaktpass hittades.` : ''}`,
+        title: "WeHunt GPX importerad",
+        description: `Importerade: ${summaryParts.join(', ')} från WeHunt.`,
       });
       setGpxFile(null);
       setShowGPXImportDialog(false);

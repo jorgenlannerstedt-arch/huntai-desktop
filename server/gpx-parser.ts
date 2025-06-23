@@ -15,6 +15,14 @@ interface GPXWaypoint {
   lat: number;
   lon: number;
   description?: string;
+  type?: 'hunting_stand' | 'pass' | 'boundary_marker' | 'other';
+}
+
+interface WeHuntData {
+  boundaries: GPXTrack[];
+  stands: GPXWaypoint[];
+  passes: GPXWaypoint[];
+  other: GPXWaypoint[];
 }
 
 interface GPXData {
@@ -22,6 +30,7 @@ interface GPXData {
   waypoints: GPXWaypoint[];
   name?: string;
   description?: string;
+  weHuntData?: WeHuntData;
 }
 
 export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
@@ -76,21 +85,30 @@ export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
             const lon = parseFloat(waypoint.$.lon);
             
             if (!isNaN(lat) && !isNaN(lon)) {
+              const name = waypoint.name?.[0] || 'Pass';
+              const description = waypoint.desc?.[0] || waypoint.cmt?.[0];
+              const type = categorizeWaypoint(name, description);
+
               waypoints.push({
-                name: waypoint.name?.[0] || 'Pass',
+                name,
                 lat,
                 lon,
-                description: waypoint.desc?.[0] || waypoint.cmt?.[0]
+                description,
+                type
               });
             }
           }
         }
 
+        // Categorize WeHunt data
+        const weHuntData = categorizeWeHuntData(tracks, waypoints);
+
         resolve({
           tracks,
           waypoints,
           name,
-          description
+          description,
+          weHuntData
         });
       } catch (parseError) {
         reject(new Error(`Failed to parse GPX structure: ${parseError}`));
@@ -155,14 +173,129 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
   return areas;
 }
 
+function categorizeWaypoint(name: string, description?: string): 'hunting_stand' | 'pass' | 'boundary_marker' | 'other' {
+  const lowerName = name.toLowerCase();
+  const lowerDesc = description?.toLowerCase() || '';
+  
+  // WeHunt specific patterns for hunting stands
+  if (lowerName.includes('såt') || lowerName.includes('torn') || lowerName.includes('skytte') || 
+      lowerName.includes('vänta') || lowerName.includes('post') || lowerName.includes('stand') ||
+      lowerDesc.includes('såt') || lowerDesc.includes('torn') || lowerDesc.includes('skytte')) {
+    return 'hunting_stand';
+  }
+  
+  // WeHunt specific patterns for passes
+  if (lowerName.includes('pass') || lowerName.includes('väg') || lowerName.includes('led') ||
+      lowerName.includes('stig') || lowerName.includes('spår') || lowerName.includes('körväg') ||
+      lowerDesc.includes('pass') || lowerDesc.includes('väg') || lowerDesc.includes('led')) {
+    return 'pass';
+  }
+  
+  // Boundary markers
+  if (lowerName.includes('gräns') || lowerName.includes('markering') || lowerName.includes('hörn') ||
+      lowerDesc.includes('gräns') || lowerDesc.includes('markering') || lowerDesc.includes('hörn')) {
+    return 'boundary_marker';
+  }
+  
+  return 'other';
+}
+
+function categorizeWeHuntData(tracks: GPXTrack[], waypoints: GPXWaypoint[]): WeHuntData {
+  const boundaries: GPXTrack[] = [];
+  const stands: GPXWaypoint[] = [];
+  const passes: GPXWaypoint[] = [];
+  const other: GPXWaypoint[] = [];
+  
+  // Categorize tracks as boundaries (WeHunt typically exports area boundaries as tracks)
+  for (const track of tracks) {
+    const lowerName = track.name.toLowerCase();
+    if (lowerName.includes('område') || lowerName.includes('gräns') || lowerName.includes('boundary') ||
+        lowerName.includes('area') || track.points.length > 10) { // Assume tracks with many points are boundaries
+      boundaries.push(track);
+    }
+  }
+  
+  // Categorize waypoints
+  for (const waypoint of waypoints) {
+    switch (waypoint.type) {
+      case 'hunting_stand':
+        stands.push(waypoint);
+        break;
+      case 'pass':
+        passes.push(waypoint);
+        break;
+      case 'boundary_marker':
+      case 'other':
+      default:
+        other.push(waypoint);
+        break;
+    }
+  }
+  
+  return {
+    boundaries,
+    stands,
+    passes,
+    other
+  };
+}
+
 export function extractHuntingStands(gpxData: GPXData): Array<{name: string, latitude: number, longitude: number, description?: string, standType?: string}> {
-  return gpxData.waypoints.map(waypoint => ({
-    name: waypoint.name,
-    latitude: waypoint.lat,
-    longitude: waypoint.lon,
-    description: waypoint.description,
-    standType: determineStandType(waypoint.name, waypoint.description)
-  }));
+  const stands = [];
+  
+  for (const waypoint of gpxData.waypoints) {
+    if (waypoint.type === 'hunting_stand') {
+      stands.push({
+        name: waypoint.name,
+        latitude: waypoint.lat,
+        longitude: waypoint.lon,
+        description: waypoint.description,
+        standType: determineStandType(waypoint.name, waypoint.description)
+      });
+    }
+  }
+  
+  return stands;
+}
+
+export function extractWeHuntData(gpxData: GPXData) {
+  if (!gpxData.weHuntData) {
+    return {
+      boundaries: [],
+      stands: [],
+      passes: [],
+      other: []
+    };
+  }
+  
+  return {
+    boundaries: gpxData.weHuntData.boundaries.map(track => ({
+      name: track.name,
+      points: track.points,
+      type: 'boundary'
+    })),
+    stands: gpxData.weHuntData.stands.map(waypoint => ({
+      name: waypoint.name,
+      latitude: waypoint.lat,
+      longitude: waypoint.lon,
+      description: waypoint.description,
+      type: 'hunting_stand'
+    })),
+    passes: gpxData.weHuntData.passes.map(waypoint => ({
+      name: waypoint.name,
+      latitude: waypoint.lat,
+      longitude: waypoint.lon,
+      description: waypoint.description,
+      type: 'pass'
+    })),
+    other: gpxData.weHuntData.other.map(waypoint => ({
+      name: waypoint.name,
+      latitude: waypoint.lat,
+      longitude: waypoint.lon,
+      description: waypoint.description,
+      type: 'other'
+    }))
+  };
 }
 
 function determineStandType(name: string, description?: string): string {

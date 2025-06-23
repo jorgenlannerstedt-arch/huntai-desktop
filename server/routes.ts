@@ -14,7 +14,7 @@ import { getWeatherData } from "./weather";
 import { classifyAnimalType } from "./openai-service";
 import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
-import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands } from "./gpx-parser";
+import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
 import { gpsTrackerService } from "./gps-tracker-service";
 import { WebSocketServer } from 'ws';
 
@@ -1753,19 +1753,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
-      // Extract hunting stands if any
-      const huntingStands = extractHuntingStands(gpxData);
+      // Extract WeHunt categorized data
+      const weHuntData = extractWeHuntData(gpxData);
       
       res.json({
         success: true,
         message: `${createdAreas.length} jaktområden importerade från WeHunt`,
         areas: createdAreas,
-        huntingStands: huntingStands.length > 0 ? huntingStands : undefined,
+        weHuntData: weHuntData,
         metadata: {
           originalName: gpxData.name,
           description: gpxData.description,
           totalTracks: gpxData.tracks.length,
-          totalWaypoints: gpxData.waypoints.length
+          totalWaypoints: gpxData.waypoints.length,
+          categorized: {
+            boundaries: weHuntData.boundaries.length,
+            stands: weHuntData.stands.length,
+            passes: weHuntData.passes.length,
+            other: weHuntData.other.length
+          }
         }
       });
     } catch (error) {
@@ -1842,20 +1848,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
-      // Extract hunting stands if any
-      const huntingStands = extractHuntingStands(gpxData);
+      // Extract WeHunt categorized data
+      const weHuntData = extractWeHuntData(gpxData);
       
       res.json({
         success: true,
         message: `Jaktmark "${property.name}" skapad med ${createdAreas.length} jaktområden`,
         property,
         areas: createdAreas,
-        huntingStands: huntingStands.length > 0 ? huntingStands : undefined,
+        weHuntData: weHuntData,
         metadata: {
           originalName: gpxData.name,
           description: gpxData.description,
           totalTracks: gpxData.tracks.length,
-          totalWaypoints: gpxData.waypoints.length
+          totalWaypoints: gpxData.waypoints.length,
+          categorized: {
+            boundaries: weHuntData.boundaries.length,
+            stands: weHuntData.stands.length,
+            passes: weHuntData.passes.length,
+            other: weHuntData.other.length
+          }
         }
       });
     } catch (error) {
