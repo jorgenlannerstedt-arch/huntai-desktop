@@ -195,9 +195,7 @@ export default function PropertyDetailPage() {
   const [areaDescription, setAreaDescription] = useState("");
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [showGPXImportDialog, setShowGPXImportDialog] = useState(false);
-  const [showStandsImportDialog, setShowStandsImportDialog] = useState(false);
   const [gpxFile, setGpxFile] = useState<File | null>(null);
-  const [standsFile, setStandsFile] = useState<File | null>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -575,37 +573,7 @@ export default function PropertyDetailPage() {
     },
   });
 
-  const importStandsMutation = useMutation({
-    mutationFn: async (file: File) => {
-      const formData = new FormData();
-      formData.append('standsFile', file);
-      
-      return fetch(`/api/properties/${params?.id}/stands`, {
-        method: 'POST',
-        body: formData,
-      }).then(res => {
-        if (!res.ok) throw new Error('Kunde inte importera jaktpass');
-        return res.json();
-      });
-    },
-    onSuccess: (data) => {
-      toast({
-        title: "Jaktpass importerade",
-        description: `${data.huntingStands?.length || 0} av ${data.totalWaypoints || 0} jaktpass importerade framgångsrikt.`,
-      });
-      setStandsFile(null);
-      setShowStandsImportDialog(false);
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Import misslyckades",
-        description: error?.message || "Kunde inte importera jaktpass.",
-        variant: "destructive",
-      });
-    },
-  });
+
 
   // Guest hunter invitation queries and mutations
   const { data: guestInvitations } = useQuery({
@@ -987,14 +955,6 @@ export default function PropertyDetailPage() {
                   >
                     <Upload className="h-4 w-4 mr-2" />
                     Importera från WeHunt
-                  </Button>
-                  <Button
-                    onClick={() => setShowStandsImportDialog(true)}
-                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
-                    variant="outline"
-                  >
-                    <Target className="h-4 w-4 mr-2" />
-                    Importera Jaktpass
                   </Button>
                 </div>
               </div>
@@ -2062,56 +2022,7 @@ export default function PropertyDetailPage() {
           </DialogContent>
         </Dialog>
 
-        {/* Hunting Stands Import Dialog */}
-        <Dialog open={showStandsImportDialog} onOpenChange={setShowStandsImportDialog}>
-          <DialogContent className="max-w-md">
-            <DialogHeader>
-              <DialogTitle>Importera Jaktpass</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <p className="text-sm text-gray-600">
-                Ladda upp en GPX-fil med waypoints för att importera jaktpass och jakttorn.
-              </p>
-              <div>
-                <Label htmlFor="stands-file">Välj GPX-fil med jaktpass</Label>
-                <Input
-                  id="stands-file"
-                  type="file"
-                  accept=".gpx"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      console.log("Selected stands file:", file.name, file.size);
-                      setStandsFile(file);
-                    }
-                  }}
-                />
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => {
-                    if (standsFile) {
-                      importStandsMutation.mutate(standsFile);
-                    }
-                  }}
-                  disabled={!standsFile || importStandsMutation.isPending}
-                  className="flex-1"
-                >
-                  {importStandsMutation.isPending ? 'Importerar...' : 'Importera Jaktpass'}
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setShowStandsImportDialog(false);
-                    setStandsFile(null);
-                  }}
-                >
-                  Avbryt
-                </Button>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+
 
         {/* Edit Hunting Stand Dialog */}
         <Dialog open={!!editingStand} onOpenChange={() => setEditingStand(null)}>
