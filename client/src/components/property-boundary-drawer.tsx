@@ -36,6 +36,7 @@ interface PropertyBoundaryDrawerProps {
   onStandUpdate?: (standId: number, newPosition: { lat: number; lng: number }) => void;
   onStandDelete?: (standId: number) => void;
   onStandAdd?: (position: { lat: number; lng: number }) => void;
+  onStandClick?: (stand: any) => void;
   huntingStandSearch?: string;
   onHuntingStandSearchChange?: (search: string) => void;
   showStandNames?: boolean;

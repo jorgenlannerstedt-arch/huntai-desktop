@@ -44,6 +44,8 @@ export default function PropertyEditPage() {
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [editingStand, setEditingStand] = useState<any>(null);
+  const [standEditName, setStandEditName] = useState<string>("");
 
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],
@@ -682,6 +684,10 @@ export default function PropertyEditPage() {
                             });
                           });
                       }}
+                      onStandClick={(stand) => {
+                        setEditingStand(stand);
+                        setStandEditName(stand.name);
+                      }}
                       onStandAdd={(position) => {
                         console.log('Creating new hunting stand at:', position);
                         
@@ -787,6 +793,68 @@ export default function PropertyEditPage() {
                     className="h-full"
                   />
                 </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Edit Hunting Stand Dialog */}
+        <Dialog open={!!editingStand} onOpenChange={() => setEditingStand(null)}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Redigera Pass</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="stand-name">Passnamn</Label>
+                <Input
+                  id="stand-name"
+                  value={standEditName}
+                  onChange={(e) => setStandEditName(e.target.value)}
+                  placeholder="Ange passnamn..."
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  onClick={() => {
+                    if (!standEditName.trim()) return;
+                    
+                    fetch(`/api/hunting-stands/${editingStand.id}`, {
+                      method: 'PATCH',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ name: standEditName.trim() })
+                    })
+                      .then(() => {
+                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        toast({
+                          title: "Pass uppdaterat",
+                          description: `Passet har döpts om till "${standEditName.trim()}".`,
+                        });
+                        setEditingStand(null);
+                        setStandEditName("");
+                      })
+                      .catch(() => {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte uppdatera passet.",
+                          variant: "destructive",
+                        });
+                      });
+                  }}
+                  disabled={!standEditName.trim()}
+                  className="flex-1"
+                >
+                  Spara
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setEditingStand(null);
+                    setStandEditName("");
+                  }}
+                >
+                  Avbryt
+                </Button>
               </div>
             </div>
           </DialogContent>
