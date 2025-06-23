@@ -581,9 +581,9 @@ export default function PropertyBoundaryDrawer({
           {/* Render hunting stands */}
           {showStands && huntingStands && huntingStands.map(stand => {
             console.log(`Rendering stand ${stand.id} at position:`, stand.latitude, stand.longitude);
-            return (
+            const marker = (
               <Marker
-                key={`stand-${stand.id}`}
+                key={`stand-${stand.id}-${editMode ? 'edit' : 'view'}`}
                 position={[stand.latitude, stand.longitude]}
                 icon={L.divIcon({
                   className: 'hunting-stand-marker',
@@ -601,6 +601,7 @@ export default function PropertyBoundaryDrawer({
                     color: white;
                     cursor: ${editMode ? 'move' : 'pointer'};
                     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                    user-select: none;
                   ">${stand.name}</div>`,
                   iconSize: [24, 24],
                   iconAnchor: [12, 12],
@@ -646,6 +647,7 @@ export default function PropertyBoundaryDrawer({
                 }}
               />
             );
+            return marker;
           })}
           
           {/* Show polygon if we have at least 3 points */}
