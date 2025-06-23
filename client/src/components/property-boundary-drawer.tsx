@@ -656,8 +656,8 @@ export default function PropertyBoundaryDrawer({
                     e.originalEvent?.stopPropagation();
                     L.DomEvent.stopPropagation(e);
                     
-                    // Only trigger stand click if not in drag mode and onStandClick is provided
-                    if (!editMode && onStandClick) {
+                    // Trigger stand click if onStandClick is provided
+                    if (onStandClick) {
                       onStandClick(stand);
                     }
                   },
