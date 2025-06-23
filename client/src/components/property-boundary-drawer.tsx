@@ -55,12 +55,12 @@ function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => v
   return null;
 }
 
-function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, number]; zoom: number; shouldUpdate?: boolean }) {
+function MapCenterController({ center, zoom, shouldUpdate = true }: { center: [number, number]; zoom: number; shouldUpdate?: boolean }) {
   const map = useMap();
   const [hasInitialized, setHasInitialized] = useState(false);
   
   useEffect(() => {
-    if (shouldUpdate !== false && !hasInitialized) {
+    if (shouldUpdate && !hasInitialized) {
       // Only update on initial load, not on every change
       setTimeout(() => {
         map.setView(center, zoom);
@@ -192,7 +192,8 @@ export default function PropertyBoundaryDrawer({
   showStandNames = false,
   onShowStandNamesChange
 }: PropertyBoundaryDrawerProps) {
-  const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
+  // All hooks must be called in the same order every render
+  const [coordinates, setCoordinates] = useState<number[][]>([]);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
   const [mapZoom, setMapZoom] = useState(12);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
@@ -203,6 +204,11 @@ export default function PropertyBoundaryDrawer({
   const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
+
+  // Set coordinates from props in useEffect to avoid hooks order issues
+  useEffect(() => {
+    setCoordinates(initialBoundary || []);
+  }, [initialBoundary]);
 
   // Set initial map center and zoom - run only once on mount
   useEffect(() => {
