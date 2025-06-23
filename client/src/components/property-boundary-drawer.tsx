@@ -588,6 +588,7 @@ export default function PropertyBoundaryDrawer({
                 icon={L.divIcon({
                   className: 'hunting-stand-marker',
                   html: `<div style="
+                    position: relative;
                     width: 24px;
                     height: 24px;
                     border: 3px solid #dc2626;
@@ -596,7 +597,18 @@ export default function PropertyBoundaryDrawer({
                     user-select: none;
                     -webkit-user-drag: ${editMode ? 'auto' : 'none'};
                     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-                  "></div>`,
+                  ">
+                    <div style="
+                      position: absolute;
+                      top: 50%;
+                      left: 50%;
+                      transform: translate(-50%, -50%);
+                      width: 6px;
+                      height: 6px;
+                      background: #dc2626;
+                      border-radius: 50%;
+                    "></div>
+                  </div>`,
                   iconSize: [24, 24],
                   iconAnchor: [12, 12],
                 })}
