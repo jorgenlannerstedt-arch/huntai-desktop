@@ -357,8 +357,18 @@ export default function PropertyEditPage() {
                         apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
                           .then(() => {
                             console.log('Successfully updated hunting stand position');
-                            // Force immediate refetch to update positions
-                            refetchStands();
+                            // Update the cache immediately with optimistic update
+                            queryClient.setQueryData(['/api/properties', params?.id, 'stands'], (oldData: any) => {
+                              if (!oldData) return oldData;
+                              const updatedStands = oldData.map((stand: any) => 
+                                stand.id === standId 
+                                  ? { ...stand, latitude: newPosition.lat, longitude: newPosition.lng }
+                                  : stand
+                              );
+                              console.log('Updated stands cache:', updatedStands.find((s: any) => s.id === standId));
+                              return updatedStands;
+                            });
+                            
                             toast({
                               title: "Pass flyttat",
                               description: "Pass position uppdaterad framgångsrikt.",
