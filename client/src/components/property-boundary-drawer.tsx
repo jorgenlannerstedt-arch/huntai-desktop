@@ -39,6 +39,8 @@ interface PropertyBoundaryDrawerProps {
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
   useMapEvents({
     click: (e) => {
+      e.originalEvent.preventDefault();
+      e.originalEvent.stopPropagation();
       onMapClick(e.latlng.lat, e.latlng.lng);
     },
   });
@@ -182,6 +184,9 @@ export default function PropertyBoundaryDrawer({
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
   const [isAddingStand, setIsAddingStand] = useState(false);
+  const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
+  const [showAreas, setShowAreas] = useState(true);
+  const [showStands, setShowStands] = useState(true);
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
@@ -447,15 +452,43 @@ export default function PropertyBoundaryDrawer({
             </AlertDialog>
           )}
           {editMode && (
-            <Button
-              type="button"
-              variant={isAddingStand ? "default" : "outline"}
-              size="sm"
-              onClick={() => setIsAddingStand(!isAddingStand)}
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
-            </Button>
+            <>
+              <Button
+                type="button"
+                variant={isAddingStand ? "default" : "outline"}
+                size="sm"
+                onClick={() => setIsAddingStand(!isAddingStand)}
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
+              </Button>
+              <div className="flex gap-1 ml-2">
+                <Button
+                  type="button"
+                  variant={showPropertyBoundary ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setShowPropertyBoundary(!showPropertyBoundary)}
+                >
+                  Gränser
+                </Button>
+                <Button
+                  type="button"
+                  variant={showAreas ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setShowAreas(!showAreas)}
+                >
+                  Områden
+                </Button>
+                <Button
+                  type="button"
+                  variant={showStands ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setShowStands(!showStands)}
+                >
+                  Pass
+                </Button>
+              </div>
+            </>
           )}
         </div>
       </div>
@@ -476,7 +509,7 @@ export default function PropertyBoundaryDrawer({
           <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={true} />
           
           {/* Show property boundary as reference if provided */}
-          {propertyBoundary.length >= 3 && (
+          {showPropertyBoundary && propertyBoundary.length >= 3 && (
             <Polygon
               positions={propertyBoundary as [number, number][]}
               pathOptions={{
@@ -490,7 +523,7 @@ export default function PropertyBoundaryDrawer({
           )}
           
           {/* Show existing hunting areas */}
-          {existingAreas.map((area, index) => (
+          {showAreas && existingAreas.map((area, index) => (
             <div key={`area-${area.id}`}>
               <Polygon
                 positions={area.boundaryCoordinates as [number, number][]}
@@ -531,7 +564,7 @@ export default function PropertyBoundaryDrawer({
           ))}
 
           {/* Render hunting stands */}
-          {huntingStands.map(stand => (
+          {showStands && huntingStands.map(stand => (
             <Marker
               key={`stand-${stand.id}`}
               position={[stand.latitude, stand.longitude]}
