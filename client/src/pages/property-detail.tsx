@@ -163,9 +163,9 @@ export default function PropertyDetailPage() {
   const [showHunters, setShowHunters] = useState(true);
   const [showWildlife, setShowWildlife] = useState(true);
   const [showHeatmap, setShowHeatmap] = useState(false);
-  const [showHuntingStands, setShowHuntingStands] = useState(true);
+  const [showHuntingStands, setShowHuntingStands] = useState(false);
   const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
-  const [showWeHuntStands, setShowWeHuntStands] = useState(true);
+  const [showWeHuntStands, setShowWeHuntStands] = useState(false);
 
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [mapZoom, setMapZoom] = useState(15);
