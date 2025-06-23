@@ -176,6 +176,10 @@ export default function PropertyDetailPage() {
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
   const [showGuestInviteDialog, setShowGuestInviteDialog] = useState(false);
+  const [showRenameDialog, setShowRenameDialog] = useState(false);
+  const [newPropertyName, setNewPropertyName] = useState("");
+  const [showRenameDialog, setShowRenameDialog] = useState(false);
+  const [newPropertyName, setNewPropertyName] = useState("");
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
@@ -280,16 +284,7 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
-  // Query for WeHunt imported data with categorization
-  const { data: weHuntData } = useQuery({
-    queryKey: ['/api/properties', params?.id, 'wehunt-data'],
-    queryFn: async () => {
-      const response = await fetch(`/api/properties/${params?.id}/wehunt-data`);
-      if (!response.ok) return null;
-      return response.json();
-    },
-    enabled: !!params?.id,
-  });
+  // Remove the separate WeHunt data query since we're now getting categorized data from areas
 
   const { data: propertyBackground } = useQuery({
     queryKey: ['/api/property-background'],
@@ -350,6 +345,36 @@ export default function PropertyDetailPage() {
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte radera jaktmarken.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const renamePropertyMutation = useMutation({
+    mutationFn: async (data: { propertyId: number; name: string }) => {
+      return fetch(`/api/properties/${data.propertyId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name: data.name }),
+      }).then(res => {
+        if (!res.ok) throw new Error('Kunde inte byta namn på jaktmarken');
+        return res.json();
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Namn ändrat",
+        description: "Jaktmarkens namn har ändrats framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+      setShowRenameDialog(false);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte byta namn på jaktmarken.",
         variant: "destructive",
       });
     },
@@ -748,9 +773,24 @@ export default function PropertyDetailPage() {
             <BackButton text="Tillbaka" onClick={() => window.location.href = "/properties"} className="text-gray-900 hover:text-gray-700 flex items-center" />
           </div>
           <div className="text-left">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-              Jaktmark – {property?.name || 'Laddar...'}
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+                Jaktmark – {property?.name || 'Laddar...'}
+              </h1>
+              {property?.name?.includes("Importerad") && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setNewPropertyName(property.name);
+                    setShowRenameDialog(true);
+                  }}
+                  className="p-1 h-auto text-gray-600 hover:text-gray-900"
+                >
+                  <Edit className="h-4 w-4" />
+                </Button>
+              )}
+            </div>
             <div className="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mt-2">
               <div className="flex items-center gap-1">
                 <Users className="h-4 w-4" />
@@ -1445,6 +1485,44 @@ export default function PropertyDetailPage() {
           </Dialog>
 
           {/* QR Code Display Dialog */}
+          {/* Rename Property Dialog */}
+          <Dialog open={showRenameDialog} onOpenChange={setShowRenameDialog}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>Byt namn på jaktmark</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="propertyName">Namn</Label>
+                  <Input
+                    id="propertyName"
+                    value={newPropertyName}
+                    onChange={(e) => setNewPropertyName(e.target.value)}
+                    placeholder="Ange nytt namn"
+                  />
+                </div>
+                <div className="flex justify-end gap-2">
+                  <Button variant="outline" onClick={() => setShowRenameDialog(false)}>
+                    Avbryt
+                  </Button>
+                  <Button
+                    onClick={() => {
+                      if (property && newPropertyName.trim()) {
+                        renamePropertyMutation.mutate({
+                          propertyId: property.id,
+                          name: newPropertyName.trim()
+                        });
+                      }
+                    }}
+                    disabled={!newPropertyName.trim() || renamePropertyMutation.isPending}
+                  >
+                    {renamePropertyMutation.isPending ? "Sparar..." : "Spara"}
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
           <Dialog open={showQRDialog} onOpenChange={setShowQRDialog}>
             <DialogContent className="max-w-md" data-dialog="qr-code">
               <DialogHeader>
@@ -1568,6 +1646,10 @@ export default function PropertyDetailPage() {
                         </Popup>
                       </Polygon>
                     )}
+
+                    {/* Debug log for areas filtering */}
+                    {console.log('Areas data:', areas?.map(a => ({ id: a.id, name: a.name, weHuntCategory: a.weHuntCategory })))}
+                    {console.log('Filter states:', { showWeHuntBoundaries, showWeHuntStands, showWeHuntPasses })}
 
                     {/* Regular hunting areas (non-WeHunt) */}
                     {areas && areas.filter((area: any) => !area.weHuntCategory).map((area: any) => (
