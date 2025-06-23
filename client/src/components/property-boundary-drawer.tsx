@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { MapPin, Trash2, RotateCcw, Navigation, Plus, Edit, Target } from "lucide-react";
+import { MapPin, Trash2, RotateCcw, Navigation, Plus, Edit } from "lucide-react";
 
 interface PropertyBoundaryDrawerProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -55,19 +55,20 @@ function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => v
   return null;
 }
 
-function MapCenterController({ center, zoom }: { center: [number, number]; zoom: number }) {
+function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, number]; zoom: number; shouldUpdate?: boolean }) {
   const map = useMap();
   const [hasInitialized, setHasInitialized] = useState(false);
   
   useEffect(() => {
-    if (!hasInitialized) {
+    if (shouldUpdate !== false && !hasInitialized) {
+      // Only update on initial load, not on every change
       setTimeout(() => {
         map.setView(center, zoom);
         map.invalidateSize();
         setHasInitialized(true);
       }, 100);
     }
-  }, [map, center, zoom, hasInitialized]);
+  }, [map, center, zoom, shouldUpdate, hasInitialized]);
   
   return null;
 }
@@ -169,55 +170,57 @@ function MidpointMarker({
   );
 }
 
-export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProps) {
-  const {
-    onBoundaryComplete,
-    className = "",
-    initialBoundary = [],
-    editMode = false,
-    onAddHuntingArea,
-    showAddAreaButton = false,
-    propertyBoundary = [],
-    initialCenter,
-    existingAreas = [],
-    onAreaUpdate,
-    huntingStands = [],
-    onStandUpdate,
-    onStandDelete,
-    onStandAdd,
-    onStandClick,
-    onStandEdit,
-    huntingStandSearch = "",
-    onHuntingStandSearchChange,
-    showStandNames = false,
-    onShowStandNamesChange
-  } = props;
-
-  // All hooks in consistent order
-  const [coordinates, setCoordinates] = useState<number[][]>([]);
-  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
+export default function PropertyBoundaryDrawer({ 
+  onBoundaryComplete, 
+  className = "",
+  initialBoundary = [],
+  editMode = false,
+  onAddHuntingArea,
+  showAddAreaButton = false,
+  propertyBoundary = [],
+  initialCenter,
+  existingAreas = [],
+  onAreaUpdate,
+  huntingStands = [],
+  onStandUpdate,
+  onStandDelete,
+  onStandAdd,
+  onStandClick,
+  onStandEdit,
+  huntingStandSearch = "",
+  onHuntingStandSearchChange,
+  showStandNames = false,
+  onShowStandNamesChange
+}: PropertyBoundaryDrawerProps) {
+  const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
   const [mapZoom, setMapZoom] = useState(12);
+  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
+  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+  const [editingStandId, setEditingStandId] = useState<number | null>(null);
+  const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
   const [isAddingStand, setIsAddingStand] = useState(false);
   const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
 
-  // Initialize coordinates from props
+  // Set initial map center and zoom - run only once on mount
   useEffect(() => {
-    setCoordinates(initialBoundary || []);
-  }, [initialBoundary]);
-
-  // Set initial map center and zoom
-  useEffect(() => {
-    if (propertyBoundary && propertyBoundary.length > 0) {
+    let hasSetLocation = false;
+    
+    // Priority 1: Use property boundary if available
+    if (propertyBoundary && Array.isArray(propertyBoundary) && propertyBoundary.length > 0) {
       const latSum = propertyBoundary.reduce((sum, coord) => sum + coord[0], 0);
       const lngSum = propertyBoundary.reduce((sum, coord) => sum + coord[1], 0);
       const center: [number, number] = [
         latSum / propertyBoundary.length,
         lngSum / propertyBoundary.length
       ];
+      
+      console.log('Using property boundary center:', center);
       setMapCenter(center);
       
+      // Calculate appropriate zoom level based on boundary size
       const lats = propertyBoundary.map(coord => coord[0]);
       const lngs = propertyBoundary.map(coord => coord[1]);
       const latDiff = Math.max(...lats) - Math.min(...lats);
@@ -229,25 +232,78 @@ export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProp
       else if (maxDiff > 0.05) zoom = 9;
       else if (maxDiff > 0.02) zoom = 10;
       else if (maxDiff > 0.01) zoom = 11;
+      else zoom = 12;
       
+      console.log('Setting zoom level based on property boundary:', zoom);
       setMapZoom(zoom);
-    } else if (initialBoundary && initialBoundary.length > 0) {
+      hasSetLocation = true;
+    }
+    // Priority 2: Use initial boundary coordinates if editing
+    else if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
+      setCoordinates(initialBoundary);
+      
       const latSum = initialBoundary.reduce((sum, coord) => sum + coord[0], 0);
       const lngSum = initialBoundary.reduce((sum, coord) => sum + coord[1], 0);
       const center: [number, number] = [
         latSum / initialBoundary.length,
         lngSum / initialBoundary.length
       ];
+      
+      console.log('Using initial boundary center:', center);
       setMapCenter(center);
       setMapZoom(12);
-    } else if (initialCenter) {
+      hasSetLocation = true;
+    }
+    // Priority 3: Use provided initial center
+    else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
+      console.log('Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(12);
+      hasSetLocation = true;
     }
-  }, [propertyBoundary, initialBoundary, initialCenter]);
+    
+    // Priority 4: Get user location for new properties (only if no other location was set)
+    if (!hasSetLocation) {
+      console.log('No boundary or center found, getting user location');
+      getCurrentLocation();
+    }
+  }, []);
+
+  const getCurrentLocation = () => {
+    setIsLoadingLocation(true);
+    
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const newCenter: [number, number] = [lat, lng];
+          
+          setUserLocation(newCenter);
+          setMapCenter(newCenter);
+          setIsLoadingLocation(false);
+        },
+        (error) => {
+          console.warn("Geolocation error:", error);
+          setIsLoadingLocation(false);
+          // Keep default Stockholm location
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 300000 // 5 minutes
+        }
+      );
+    } else {
+      setIsLoadingLocation(false);
+    }
+  };
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
+    console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'editMode:', editMode);
+    
     if (isAddingStand && onStandAdd) {
+      console.log('Adding hunting stand at:', lat, lng);
       onStandAdd({ lat, lng });
       setIsAddingStand(false);
       return;
@@ -258,16 +314,23 @@ export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProp
       setCoordinates(newCoordinates);
       
       if (newCoordinates.length >= 3) {
+        // Calculate center of polygon
         const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
         const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
         const center = {
           lat: latSum / newCoordinates.length,
           lng: lngSum / newCoordinates.length
         };
+        
         onBoundaryComplete(newCoordinates, center);
       }
     }
   }, [coordinates, onBoundaryComplete, isAddingStand, editMode, onStandAdd]);
+
+  const clearCoordinates = () => {
+    setCoordinates([]);
+    onBoundaryComplete([], { lat: 0, lng: 0 });
+  };
 
   const removeLastPoint = () => {
     const newCoordinates = coordinates.slice(0, -1);
@@ -298,12 +361,13 @@ export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProp
         lat: latSum / newCoordinates.length,
         lng: lngSum / newCoordinates.length
       };
+      
       onBoundaryComplete(newCoordinates, center);
     }
   };
 
   const handlePointDoubleClick = (index: number) => {
-    if (coordinates.length <= 3) return;
+    if (coordinates.length <= 3) return; // Don't allow deletion if we have minimum points
     
     const newCoordinates = coordinates.filter((_, i) => i !== index);
     setCoordinates(newCoordinates);
@@ -315,18 +379,37 @@ export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProp
         lat: latSum / newCoordinates.length,
         lng: lngSum / newCoordinates.length
       };
+      
       onBoundaryComplete(newCoordinates, center);
     }
   };
 
-  const getMidpoints = (coords: number[][]) => {
-    if (coords.length < 2) return [];
+  const handleInsertPoint = (afterIndex: number, newPoint: [number, number]) => {
+    const newCoordinates = [...coordinates];
+    newCoordinates.splice(afterIndex + 1, 0, newPoint);
+    setCoordinates(newCoordinates);
+    
+    if (newCoordinates.length >= 3) {
+      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const center = {
+        lat: latSum / newCoordinates.length,
+        lng: lngSum / newCoordinates.length
+      };
+      
+      onBoundaryComplete(newCoordinates, center);
+    }
+  };
+
+  // Calculate midpoints between consecutive boundary points
+  const getMidpoints = () => {
+    if (coordinates.length < 2) return [];
     
     const midpoints: Array<{ position: [number, number]; afterIndex: number }> = [];
     
-    for (let i = 0; i < coords.length; i++) {
-      const current = coords[i];
-      const next = coords[(i + 1) % coords.length];
+    for (let i = 0; i < coordinates.length; i++) {
+      const current = coordinates[i];
+      const next = coordinates[(i + 1) % coordinates.length]; // Loop back to first point
       
       const midLat = (current[0] + next[0]) / 2;
       const midLng = (current[1] + next[1]) / 2;
@@ -340,99 +423,98 @@ export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProp
     return midpoints;
   };
 
-  const filteredStands = huntingStands.filter((stand: any) => 
-    huntingStandSearch === "" || 
-    stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
-    (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
-  );
-
   return (
     <div className={className} style={{ position: 'relative', zIndex: 1, minHeight: '400px' }}>
-      <div className="mb-3">
-        <div className="flex justify-between items-center w-full">
-          {/* Left side buttons */}
-          <div className="flex gap-2">
-            {editMode && (
-              <Button
-                type="button"
-                variant={isAddingStand ? "default" : "outline"}
-                size="sm"
-                onClick={() => setIsAddingStand(!isAddingStand)}
-              >
-                <Plus className="h-4 w-4 mr-1" />
-                {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
-              </Button>
-            )}
-            {coordinates.length > 0 && (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={removeLastPoint}
-              >
-                <RotateCcw className="h-4 w-4 mr-1" />
-                Ångra
-              </Button>
-            )}
-          </div>
-
-          {/* Right side layer control buttons */}
+      <div className="mb-3 flex justify-between items-center">
+        <div className="flex items-center gap-2 text-sm text-gray-600">
+        </div>
+        <div className="flex gap-2">
           {editMode && (
-            <div className="flex gap-1">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setShowPropertyBoundary(!showPropertyBoundary)}
-                className={showPropertyBoundary ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
-              >
-                Gränser
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setShowAreas(!showAreas)}
-                className={showAreas ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
-              >
-                Såtar
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setShowStands(!showStands)}
-                className={showStands ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
-              >
-                Pass
-              </Button>
-            </div>
+            <Button
+              type="button"
+              variant={isAddingStand ? "default" : "outline"}
+              size="sm"
+              onClick={() => setIsAddingStand(!isAddingStand)}
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
+            </Button>
+          )}
+          {coordinates.length > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={removeLastPoint}
+            >
+              <RotateCcw className="h-4 w-4 mr-1" />
+              Ångra
+            </Button>
+          )}
+
+          {editMode && (
+            <>
+              {/* Divider */}
+              <div className="border-l border-gray-300 h-6 mx-3"></div>
+              
+              <div className="flex gap-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowPropertyBoundary(!showPropertyBoundary)}
+                  className={showPropertyBoundary ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
+                >
+                  Gränser
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAreas(!showAreas)}
+                  className={showAreas ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
+                >
+                  Såtar
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowStands(!showStands)}
+                  className={showStands ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
+                >
+                  Pass
+                </Button>
+              </div>
+              {showStands && (
+                <div className="ml-6 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs">Visa namn</span>
+                    <Switch
+                      checked={showStandNames}
+                      onCheckedChange={onShowStandNamesChange}
+                    />
+                  </div>
+                  <Input
+                    placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
+                    value={huntingStandSearch}
+                    onChange={(e) => onHuntingStandSearchChange?.(e.target.value)}
+                    className="h-8 text-xs"
+                    disabled={!huntingStands || huntingStands.length === 0}
+                  />
+                  {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
+                    <div className="text-xs text-gray-500 mt-1">
+                      {huntingStands.filter((stand: any) => 
+                        stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+                        (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+                      ).length} av {huntingStands.length} pass
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
           )}
         </div>
-        
-        {editMode && showStands && (
-          <div className="ml-6 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs">Visa namn</span>
-              <Switch
-                checked={showStandNames}
-                onCheckedChange={onShowStandNamesChange}
-              />
-            </div>
-            <Input
-              placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
-              value={huntingStandSearch}
-              onChange={(e) => onHuntingStandSearchChange?.(e.target.value)}
-              className="h-8 text-xs"
-              disabled={!huntingStands || huntingStands.length === 0}
-            />
-            {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
-              <div className="text-xs text-gray-500 mt-1">
-                {filteredStands.length} av {huntingStands.length} pass
-              </div>
-            )}
-          </div>
-        )}
       </div>
       
       <div className="relative w-full property-boundary-map" style={{ height: '350px', zIndex: 1 }}>
@@ -443,153 +525,325 @@ export default function PropertyBoundaryDrawer(props: PropertyBoundaryDrawerProp
           className="rounded-lg border leaflet-container"
         >
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
           
-          <MapCenterController center={mapCenter} zoom={mapZoom} />
           <MapEvents onMapClick={handleMapClick} />
-
-          {/* Show property boundary */}
+          <MapCenterController center={mapCenter} zoom={mapZoom} shouldUpdate={true} />
+          
+          {/* Show property boundary as reference if provided */}
           {showPropertyBoundary && propertyBoundary && propertyBoundary.length >= 3 && (
             <Polygon
-              positions={propertyBoundary as any}
-              color="orange"
-              weight={3}
-              opacity={0.8}
-              fillColor="orange"
-              fillOpacity={0.1}
+              positions={propertyBoundary as [number, number][]}
+              pathOptions={{
+                color: '#f97316',
+                weight: 2,
+                opacity: 0.7,
+                fillColor: '#f97316',
+                fillOpacity: 0.1
+              }}
             />
           )}
+          
+          {/* Show existing hunting areas */}
+          {showAreas && existingAreas.map((area, index) => (
+            <div key={`area-${area.id}`}>
+              <Polygon
+                positions={area.boundaryCoordinates as [number, number][]}
+                pathOptions={{
+                  color: '#f97316',
+                  weight: 2,
+                  opacity: 0.6,
+                  fillColor: '#f97316',
+                  fillOpacity: 0.15
+                }}
+              />
+              {/* Show draggable points for existing areas in edit mode */}
+              {editMode && showAreas && area.boundaryCoordinates.map((coord, pointIndex) => (
+                <DraggableBoundaryPoint
+                  key={`area-${area.id}-point-${pointIndex}`}
+                  position={coord as [number, number]}
+                  index={pointIndex}
+                  onDragEnd={(pointIdx, newPosition) => {
+                    // Update area boundary coordinates
+                    const newBoundary = [...area.boundaryCoordinates];
+                    newBoundary[pointIdx] = newPosition;
+                    if (onAreaUpdate) {
+                      onAreaUpdate(area.id, newBoundary);
+                    }
+                  }}
+                  onDoubleClick={(pointIdx) => {
+                    // Remove point from area boundary (minimum 3 points required)
+                    if (area.boundaryCoordinates.length > 3) {
+                      const newBoundary = area.boundaryCoordinates.filter((_, i) => i !== pointIdx);
+                      if (onAreaUpdate) {
+                        onAreaUpdate(area.id, newBoundary);
+                      }
+                    }
+                  }}
+                />
+              ))}
+              
+              {/* Show midpoint markers for existing areas in edit mode */}
+              {editMode && showAreas && area.boundaryCoordinates.length >= 3 && 
+                getMidpoints(area.boundaryCoordinates).map((midpoint, midIndex) => (
+                  <MidpointMarker
+                    key={`area-${area.id}-midpoint-${midIndex}`}
+                    position={midpoint.position}
+                    onInsert={() => {
+                      const newBoundary = [...area.boundaryCoordinates];
+                      newBoundary.splice(midpoint.afterIndex + 1, 0, midpoint.position);
+                      if (onAreaUpdate) {
+                        onAreaUpdate(area.id, newBoundary);
+                      }
+                    }}
+                  />
+                ))
+              }
+            </div>
+          ))}
 
-          {/* Show current drawing boundary */}
-          {coordinates.length >= 3 && (
+          {/* Render hunting stands */}
+          {showStands && huntingStands && huntingStands
+            .filter((stand: any) => 
+              huntingStandSearch === "" || 
+              stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+              (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+            )
+            .map(stand => {
+            console.log(`Rendering stand ${stand.id} at position:`, stand.latitude, stand.longitude);
+            return (
+              <Marker
+                key={`stand-${stand.id}`}
+                position={[stand.latitude, stand.longitude]}
+                icon={L.divIcon({
+                  className: 'hunting-stand-marker',
+                  html: `<div style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 28px;
+                    height: 28px;
+                    background: #15803d;
+                    border: 2px solid white;
+                    border-radius: 50%;
+                    cursor: ${editMode ? 'move' : 'pointer'};
+                    user-select: none;
+                    -webkit-user-drag: ${editMode ? 'auto' : 'none'};
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                  " title="${stand.name}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <circle cx="12" cy="12" r="6"/>
+                      <circle cx="12" cy="12" r="2"/>
+                    </svg>
+                  </div>`,
+                  iconSize: [28, 28],
+                  iconAnchor: [14, 14],
+                })}
+                draggable={true}
+                eventHandlers={{
+                  click: (e) => {
+                    // Prevent click from bubbling to map
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                  },
+                  mousedown: (e) => {
+                    // Prevent mousedown from bubbling to map
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                  },
+                  dragstart: editMode ? (e) => {
+                    console.log('Started dragging stand:', stand.id);
+                    setDraggingStandId(stand.id);
+                    const marker = e.target;
+                    marker.setZIndexOffset(1000);
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                  } : undefined,
+                  drag: editMode ? (e) => {
+                    console.log('Dragging stand:', stand.id);
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                  } : undefined,
+                  dragend: editMode ? (e) => {
+                    console.log('Finished dragging stand:', stand.id);
+                    setDraggingStandId(null);
+                    const marker = e.target;
+                    const position = marker.getLatLng();
+                    console.log('New position:', position.lat, position.lng);
+                    
+                    marker.setZIndexOffset(0);
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                    
+                    if (onStandUpdate) {
+                      console.log('Calling onStandUpdate with:', stand.id, { lat: position.lat, lng: position.lng });
+                      onStandUpdate(stand.id, { lat: position.lat, lng: position.lng });
+                    } else {
+                      console.error('onStandUpdate is not defined');
+                    }
+                  } : undefined,
+                  dblclick: editMode ? (e) => {
+                    console.log('Double clicked stand:', stand.id, 'editMode:', editMode);
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                    
+                    if (editMode && onStandDelete) {
+                      console.log('Calling onStandDelete with:', stand.id);
+                      onStandDelete(stand.id);
+                    } else {
+                      console.error('onStandDelete is not defined or not in edit mode');
+                    }
+                  } : undefined
+                }}
+              >
+                <Popup>
+                  <div className="text-sm">
+                    <div className="space-y-2">
+                      <div className="font-semibold">{stand.name}</div>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            if (onStandEdit) {
+                              onStandEdit(stand);
+                            } else if (onStandClick) {
+                              onStandClick(stand);
+                            }
+                          }}
+                          className="text-xs px-2 py-1 h-6"
+                        >
+                          <Edit className="h-3 w-3 mr-1" />
+                          Redigera
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => {
+                            if (window.confirm(`Är du säker på att du vill radera passet "${stand.name}"?`)) {
+                              if (onStandDelete) {
+                                onStandDelete(stand.id);
+                              }
+                            }
+                          }}
+                          className="text-xs px-2 py-1 h-6"
+                        >
+                          <Trash2 className="h-3 w-3 mr-1" />
+                          Radera
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </Popup>
+                {showStandNames && (
+                  <LeafletTooltip permanent direction="top" offset={[0, -15]} className="stand-name-tooltip">
+                    <div className="text-xs font-medium bg-white px-1 py-0.5 rounded shadow-lg border">
+                      {stand.name}
+                    </div>
+                  </LeafletTooltip>
+                )}
+              </Marker>
+            );
+          })}
+          
+          {/* Show polygon if we have at least 3 points */}
+          {showPropertyBoundary && coordinates.length >= 3 && (
             <Polygon
-              positions={coordinates as any}
-              color="#f97316"
-              weight={2}
-              opacity={0.7}
-              fillColor="#f97316"
-              fillOpacity={0.2}
+              positions={coordinates as [number, number][]}
+              pathOptions={{
+                color: '#f97316',
+                weight: 3,
+                opacity: 0.8,
+                fillColor: '#f97316',
+                fillOpacity: 0.2
+              }}
             />
           )}
-
-          {/* Show boundary points for editing */}
-          {editMode && coordinates.map((coord, index) => (
+          
+          {/* Show draggable points for editing existing boundaries */}
+          {editMode && showPropertyBoundary && coordinates.map((coord, index) => (
             <DraggableBoundaryPoint
-              key={`boundary-point-${index}`}
+              key={`point-${index}`}
               position={coord as [number, number]}
               index={index}
               onDragEnd={handlePointDrag}
               onDoubleClick={handlePointDoubleClick}
             />
           ))}
-
-          {/* Show midpoint markers for adding points */}
-          {editMode && coordinates.length >= 3 && 
-            getMidpoints(coordinates).map((midpoint, midIndex) => (
-              <MidpointMarker
-                key={`midpoint-${midIndex}`}
-                position={midpoint.position}
-                onInsert={() => {
-                  const newCoordinates = [...coordinates];
-                  newCoordinates.splice(midpoint.afterIndex + 1, 0, midpoint.position);
-                  setCoordinates(newCoordinates);
-                  
-                  if (newCoordinates.length >= 3) {
-                    const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-                    const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-                    const center = {
-                      lat: latSum / newCoordinates.length,
-                      lng: lngSum / newCoordinates.length
-                    };
-                    onBoundaryComplete(newCoordinates, center);
-                  }
-                }}
-              />
-            ))
-          }
-
-          {/* Render existing areas */}
-          {showAreas && existingAreas.map(area => (
-            <div key={`area-${area.id}`}>
-              {area.boundaryCoordinates && area.boundaryCoordinates.length >= 3 && (
-                <Polygon
-                  positions={area.boundaryCoordinates as any}
-                  color="#16a34a"
-                  weight={2}
-                  opacity={0.7}
-                  fillColor="#16a34a"
-                  fillOpacity={0.1}
-                >
-                  <LeafletTooltip permanent>
-                    <span className="font-medium">{area.name}</span>
-                  </LeafletTooltip>
-                </Polygon>
-              )}
-            </div>
-          ))}
-
-          {/* Render hunting stands */}
-          {showStands && filteredStands.map(stand => (
-            <Marker
-              key={`stand-${stand.id}`}
-              position={[stand.latitude, stand.longitude]}
-              icon={L.divIcon({
-                className: 'hunting-stand-marker',
-                html: `<div style="color: #166534; font-size: 20px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m9 9 5 12 1.774-5.226L21 14 9 9z" fill="currentColor"/></svg></div>`,
-                iconSize: [20, 20],
-                iconAnchor: [10, 10],
-              })}
-              eventHandlers={{
-                click: () => onStandClick?.(stand),
-              }}
-            >
-              {showStandNames && (
-                <LeafletTooltip permanent direction="top" offset={[0, -10]}>
-                  <span className="font-medium text-xs">{stand.name}</span>
-                </LeafletTooltip>
-              )}
-              <Popup>
-                <div className="space-y-2">
-                  <div className="font-medium">{stand.name}</div>
-                  <div className="text-sm text-gray-600">{stand.standType}</div>
-                  {stand.description && (
-                    <div className="text-sm">{stand.description}</div>
-                  )}
-                  <div className="flex gap-2">
-                    <Button size="sm" variant="outline" onClick={() => onStandEdit?.(stand)}>
-                      <Edit className="h-3 w-3 mr-1" />
-                      Redigera
-                    </Button>
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button size="sm" variant="destructive">
-                          <Trash2 className="h-3 w-3 mr-1" />
-                          Ta bort
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Ta bort jaktpass</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Är du säker på att du vill ta bort "{stand.name}"? Detta kan inte ångras.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Avbryt</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => onStandDelete?.(stand.id)}>
-                            Ta bort
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </div>
-                </div>
-              </Popup>
-            </Marker>
+          
+          {/* Show midpoint markers for adding points between existing ones */}
+          {editMode && showPropertyBoundary && coordinates.length >= 3 && getMidpoints().map((midpoint, index) => (
+            <MidpointMarker
+              key={`midpoint-${index}`}
+              position={midpoint.position}
+              onInsert={() => handleInsertPoint(midpoint.afterIndex, midpoint.position)}
+            />
           ))}
         </MapContainer>
+      </div>
+      
+      <div className="mt-3 flex justify-between items-end">
+        <div className="text-xs text-gray-500">
+          {editMode ? (
+            <>
+              <div className="mb-1">
+                <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
+              </div>
+              <div className="mb-1">
+                <strong>Genomskinliga punkter:</strong> Klicka för att lägga till ny punkt mellan befintliga punkter.
+              </div>
+              <div>
+                <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
+              </div>
+            </>
+          ) : (
+            "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
+          )}
+        </div>
+        {showAddAreaButton && editMode && onAddHuntingArea && (
+          <Button
+            type="button"
+            size="sm"
+            onClick={onAddHuntingArea}
+            className="bg-orange-600 text-white hover:bg-orange-700"
+          >
+            <Plus className="h-4 w-4 mr-1" />
+            Lägg till Jaktområde
+          </Button>
+        )}
+        {isAddingStand && (
+          <div className="absolute top-2 left-2 bg-blue-500 text-white px-3 py-1 rounded text-sm z-10">
+            Klicka på kartan för att lägga till ett pass
+          </div>
+        )}
+
+      </div>
+      
+      <div className="mt-3 text-xs text-gray-500">
+        {editMode ? (
+          <>
+            <div className="mb-1">
+              <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
+            </div>
+            <div className="mb-1">
+              <strong>Genomskinliga punkter:</strong> Klicka för att lägga till ny punkt mellan befintliga punkter.
+            </div>
+            <div className="mb-1">
+              <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
+            </div>
+            <div className="mb-1">
+              <strong>Pass:</strong> Dra för att flytta. Dubbelklicka för att ta bort.
+            </div>
+            <div>
+              <strong>Såtar:</strong> Dra orange punkter för att ändra gränser. Dubbelklicka för att ta bort punkter.
+            </div>
+          </>
+        ) : (
+          "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
+        )}
       </div>
     </div>
   );

@@ -592,7 +592,7 @@ export default function PropertyEditPage() {
                 {property && (
                   <div className="h-[600px] w-full">
                     <PropertyBoundaryDrawer
-                      key="property-boundary-drawer"
+                      key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
                       initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
                       onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
