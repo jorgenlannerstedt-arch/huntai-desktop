@@ -262,6 +262,14 @@ export default function PropertiesPage() {
                     <PropertyBoundaryDrawer 
                       onBoundaryComplete={handleBoundaryComplete}
                       className="h-96 w-full rounded-lg border"
+                      onAreaAdd={(areaData) => {
+                        console.log('New area added:', areaData);
+                        // This would typically save to backend when we have area management
+                      }}
+                      onPassAdd={(passData) => {
+                        console.log('New pass added:', passData);
+                        // This would typically save to backend when we have pass management
+                      }}
                     />
                   </div>
 

@@ -624,6 +624,50 @@ export default function PropertyBoundaryDrawer({
         </div>
       </div>
       
+      {/* Input fields for adding new areas and passes */}
+      {(isAddingArea || isAddingPass) && (
+        <div className="mb-4 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border">
+          {isAddingArea && (
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Namn på såt:</label>
+              <Input
+                type="text"
+                placeholder="Ange namn på såten..."
+                value={newAreaName}
+                onChange={(e) => setNewAreaName(e.target.value)}
+                className="h-8"
+              />
+              <p className="text-xs text-gray-600">
+                Klicka på kartan för att rita gränser. Minst 3 punkter krävs. ({newAreaCoordinates.length} punkter)
+              </p>
+            </div>
+          )}
+          {isAddingPass && (
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Namn på pass:</label>
+              <Input
+                type="text"
+                placeholder="Ange namn på passet..."
+                value={newPassName}
+                onChange={(e) => setNewPassName(e.target.value)}
+                className="h-8"
+              />
+              <label className="text-sm font-medium">Beskrivning (valfritt):</label>
+              <Input
+                type="text"
+                placeholder="Beskrivning av passet..."
+                value={newPassDescription}
+                onChange={(e) => setNewPassDescription(e.target.value)}
+                className="h-8"
+              />
+              <p className="text-xs text-gray-600">
+                Klicka på kartan för att placera passet.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+      
       <div className="relative w-full property-boundary-map" style={{ height: '350px', zIndex: 1 }}>
         <MapContainer
           center={mapCenter}
@@ -709,6 +753,30 @@ export default function PropertyBoundaryDrawer({
                 ))
               }
             </div>
+          ))}
+
+          {/* Show new area being created */}
+          {isAddingArea && newAreaCoordinates.length >= 3 && (
+            <Polygon
+              positions={newAreaCoordinates}
+              pathOptions={{
+                color: '#f97316',
+                weight: 2,
+                opacity: 0.8,
+                fillColor: '#f97316',
+                fillOpacity: 0.2,
+                dashArray: '5, 5'
+              }}
+            />
+          )}
+          
+          {/* Show points for new area being created */}
+          {isAddingArea && newAreaCoordinates.map((coord, index) => (
+            <Marker
+              key={`new-area-point-${index}`}
+              position={coord}
+              icon={createDraggableIcon()}
+            />
           ))}
 
           {/* Render hunting stands */}
