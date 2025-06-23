@@ -180,6 +180,8 @@ export default function PropertyBoundaryDrawer({
   const [mapZoom, setMapZoom] = useState(13);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+  const [editingStandId, setEditingStandId] = useState<number | null>(null);
+  const [isAddingStand, setIsAddingStand] = useState(false);
 
   // Set map center and zoom based on initial boundary, initial center, or get user location
   useEffect(() => {
