@@ -280,34 +280,35 @@ export default function PropertyEditPage() {
     );
   }
 
-  // Modify navbar z-index when fullscreen
+  // Add CSS class to body when fullscreen
   useEffect(() => {
     if (isFullscreen) {
-      // Lower navbar z-index and hide it
-      const navbar = document.querySelector('nav');
-      if (navbar) {
-        (navbar as HTMLElement).style.zIndex = '1';
-        (navbar as HTMLElement).style.visibility = 'hidden';
-      }
-      document.body.style.overflow = 'hidden';
+      // Add CSS that completely removes navbar from flow
+      const style = document.createElement('style');
+      style.id = 'fullscreen-override';
+      style.textContent = `
+        nav {
+          display: none !important;
+        }
+        body {
+          overflow: hidden !important;
+        }
+      `;
+      document.head.appendChild(style);
     } else {
-      // Restore navbar
-      const navbar = document.querySelector('nav');
-      if (navbar) {
-        (navbar as HTMLElement).style.zIndex = '50';
-        (navbar as HTMLElement).style.visibility = 'visible';
+      // Remove the override style
+      const style = document.getElementById('fullscreen-override');
+      if (style) {
+        style.remove();
       }
-      document.body.style.overflow = '';
     }
     
     // Cleanup on unmount
     return () => {
-      const navbar = document.querySelector('nav');
-      if (navbar) {
-        (navbar as HTMLElement).style.zIndex = '50';
-        (navbar as HTMLElement).style.visibility = 'visible';
+      const style = document.getElementById('fullscreen-override');
+      if (style) {
+        style.remove();
       }
-      document.body.style.overflow = '';
     };
   }, [isFullscreen]);
 
@@ -317,7 +318,7 @@ export default function PropertyEditPage() {
     <>
       <Navigation />
       <div className="container mx-auto p-6">
-        <div className={`${isFullscreen ? 'fixed inset-0 z-[100] bg-white p-4 overflow-auto' : ''}`}>
+        <div className={`${isFullscreen ? 'fixed inset-0 z-[9999] bg-white p-4 overflow-auto' : ''}`}>
           {!isFullscreen && (
             <div className="flex items-center gap-4 mb-6">
               <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
