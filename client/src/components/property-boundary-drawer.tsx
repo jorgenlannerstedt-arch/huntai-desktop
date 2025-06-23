@@ -262,10 +262,10 @@ export default function PropertyBoundaryDrawer({
       hasSetLocation = true;
     }
     
-    // Priority 4: Get user location for new properties (only if no other location was set)
+    // Priority 4: Use Stockholm as default for new properties (only if no other location was set)
     if (!hasSetLocation) {
-      console.log('No boundary or center found, getting user location');
-      getCurrentLocation();
+      console.log('No boundary or center found, using Stockholm default');
+      setMapCenter([59.3293, 18.0686]);
     }
   }, []);
 
