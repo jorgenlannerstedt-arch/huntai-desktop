@@ -1805,26 +1805,14 @@ export default function PropertyDetailPage() {
                         icon={L.divIcon({
                           className: 'custom-stand-marker',
                           html: `<div style="
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            width: 28px;
-                            height: 28px;
-                            background: #dc2626;
-                            border: 2px solid white;
-                            border-radius: 50%;
+                            width: 24px;
+                            height: 24px;
+                            border: 3px solid #dc2626;
+                            background: transparent;
                             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-                          " title="Jaktpass: ${stand.name}">
-                            <span style="
-                              font-family: 'Material Symbols Outlined';
-                              font-size: 16px;
-                              color: white;
-                              font-weight: 400;
-                              line-height: 1;
-                            ">swipe_down_alt</span>
-                          </div>`,
-                          iconSize: [28, 28],
-                          iconAnchor: [14, 14]
+                          " title="Jaktpass: ${stand.name}"></div>`,
+                          iconSize: [24, 24],
+                          iconAnchor: [12, 12]
                         })}
                       >
                         <Popup>
