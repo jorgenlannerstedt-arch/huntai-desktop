@@ -282,16 +282,18 @@ export default function PropertyEditPage() {
   return (
     <>
       <Navigation />
-      <div className={`container mx-auto p-6 ${isFullscreen ? 'pt-20' : ''}`}>
-        <div className="flex items-center gap-4 mb-6">
-          <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Uppdatera information och gränser för jaktmarken
-            </p>
+      <div className={`${isFullscreen ? 'fixed inset-0 top-16 z-50 bg-white p-4' : 'container mx-auto p-6'}`}>
+        {!isFullscreen && (
+          <div className="flex items-center gap-4 mb-6">
+            <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
+              <p className="text-gray-600 dark:text-gray-400">
+                Uppdatera information och gränser för jaktmarken
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
