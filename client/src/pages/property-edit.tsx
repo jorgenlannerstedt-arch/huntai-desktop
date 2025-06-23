@@ -280,35 +280,31 @@ export default function PropertyEditPage() {
     );
   }
 
-  // Add CSS class to body when fullscreen
+  // Hide navbar when fullscreen
   useEffect(() => {
     if (isFullscreen) {
-      // Add CSS that completely removes navbar from flow
-      const style = document.createElement('style');
-      style.id = 'fullscreen-override';
-      style.textContent = `
-        nav {
-          display: none !important;
-        }
-        body {
-          overflow: hidden !important;
-        }
-      `;
-      document.head.appendChild(style);
-    } else {
-      // Remove the override style
-      const style = document.getElementById('fullscreen-override');
-      if (style) {
-        style.remove();
+      // Hide the navbar completely
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        (navbar as HTMLElement).style.display = 'none';
       }
+      document.body.style.overflow = 'hidden';
+    } else {
+      // Restore navbar
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        (navbar as HTMLElement).style.display = '';
+      }
+      document.body.style.overflow = '';
     }
     
     // Cleanup on unmount
     return () => {
-      const style = document.getElementById('fullscreen-override');
-      if (style) {
-        style.remove();
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        (navbar as HTMLElement).style.display = '';
       }
+      document.body.style.overflow = '';
     };
   }, [isFullscreen]);
 
