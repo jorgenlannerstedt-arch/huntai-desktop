@@ -846,7 +846,7 @@ export default function PropertyDetailPage() {
 
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 border-2 border-green-600 rounded"></div>
+                      <div className="w-3 h-3 border-2 border-orange-600 rounded"></div>
                       <span className="text-sm">Jaktgränser</span>
                     </div>
                     <Switch
@@ -1690,10 +1690,10 @@ export default function PropertyDetailPage() {
                         key={`wehunt-boundary-${area.id}`}
                         positions={area.boundaryCoordinates as [number, number][]}
                         pathOptions={{
-                          color: '#16a34a',
+                          color: '#ea580c',
                           weight: 2,
                           opacity: 0.8,
-                          fillColor: '#16a34a',
+                          fillColor: '#ea580c',
                           fillOpacity: 0.1,
                           dashArray: '5, 10'
                         }}
