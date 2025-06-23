@@ -954,7 +954,7 @@ export default function PropertyDetailPage() {
                     variant="outline"
                   >
                     <Upload className="h-4 w-4 mr-2" />
-                    Importera från WeHunt
+                    Importera GPX-fil
                   </Button>
                 </div>
               </div>
@@ -1976,11 +1976,11 @@ export default function PropertyDetailPage() {
         <Dialog open={showGPXImportDialog} onOpenChange={setShowGPXImportDialog}>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Importera från WeHunt</DialogTitle>
+              <DialogTitle>Importera GPX-fil</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
               <p className="text-sm text-gray-600">
-                Välj en GPX-fil exporterad från WeHunt-appen för att importera jaktområden och jaktpass.
+                Välj en GPX-fil för att importera jaktområden och jaktpass.
               </p>
               <div>
                 <Label htmlFor="gpx-file">GPX-fil</Label>
