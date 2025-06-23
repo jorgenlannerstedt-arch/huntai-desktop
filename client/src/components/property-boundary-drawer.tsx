@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polyline } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polyline, Tooltip as LeafletTooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -491,6 +491,32 @@ export default function PropertyBoundaryDrawer({
                   Pass
                 </Button>
               </div>
+              {showStands && (
+                <div className="ml-6 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs">Visa namn</span>
+                    <Switch
+                      checked={showStandNames}
+                      onCheckedChange={onShowStandNamesChange}
+                    />
+                  </div>
+                  <Input
+                    placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
+                    value={huntingStandSearch}
+                    onChange={(e) => onHuntingStandSearchChange?.(e.target.value)}
+                    className="h-8 text-xs"
+                    disabled={!huntingStands || huntingStands.length === 0}
+                  />
+                  {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
+                    <div className="text-xs text-gray-500 mt-1">
+                      {huntingStands.filter((stand: any) => 
+                        stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+                        (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+                      ).length} av {huntingStands.length} pass
+                    </div>
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>
@@ -584,7 +610,13 @@ export default function PropertyBoundaryDrawer({
           ))}
 
           {/* Render hunting stands */}
-          {showStands && huntingStands && huntingStands.map(stand => {
+          {showStands && huntingStands && huntingStands
+            .filter((stand: any) => 
+              huntingStandSearch === "" || 
+              stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+              (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+            )
+            .map(stand => {
             console.log(`Rendering stand ${stand.id} at position:`, stand.latitude, stand.longitude);
             return (
               <Marker
@@ -671,7 +703,15 @@ export default function PropertyBoundaryDrawer({
                     }
                   } : undefined
                 }}
-              />
+              >
+                {showStandNames && (
+                  <LeafletTooltip permanent direction="top" offset={[0, -15]} className="stand-name-tooltip">
+                    <div className="text-xs font-medium bg-white px-1 py-0.5 rounded shadow-lg border">
+                      {stand.name}
+                    </div>
+                  </LeafletTooltip>
+                )}
+              </Marker>
             );
           })}
           
