@@ -189,8 +189,10 @@ export default function PropertyBoundaryDrawer({
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
 
-  // Set map center and zoom based on property boundary or hunting areas
+  // Set initial map center and zoom - run only once on mount
   useEffect(() => {
+    let hasSetLocation = false;
+    
     // Priority 1: Use property boundary if available
     if (propertyBoundary && Array.isArray(propertyBoundary) && propertyBoundary.length > 0) {
       const latSum = propertyBoundary.reduce((sum, coord) => sum + coord[0], 0);
@@ -219,6 +221,7 @@ export default function PropertyBoundaryDrawer({
       
       console.log('Setting zoom level based on property boundary:', zoom);
       setMapZoom(zoom);
+      hasSetLocation = true;
     }
     // Priority 2: Use initial boundary coordinates if editing
     else if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
@@ -234,19 +237,22 @@ export default function PropertyBoundaryDrawer({
       console.log('Using initial boundary center:', center);
       setMapCenter(center);
       setMapZoom(12);
+      hasSetLocation = true;
     }
     // Priority 3: Use provided initial center
     else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       console.log('Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
       setMapZoom(12);
+      hasSetLocation = true;
     }
-    // Priority 4: Get user location for new properties
-    else {
+    
+    // Priority 4: Get user location for new properties (only if no other location was set)
+    if (!hasSetLocation) {
       console.log('No boundary or center found, getting user location');
       getCurrentLocation();
     }
-  }, [propertyBoundary, initialBoundary, initialCenter]);
+  }, []);
 
   const getCurrentLocation = () => {
     setIsLoadingLocation(true);
@@ -579,7 +585,6 @@ export default function PropertyBoundaryDrawer({
                   height: 20px;
                   background: ${editMode ? '#dc2626' : '#16a34a'};
                   border: 2px solid ${editMode ? '#fbbf24' : 'white'};
-                  border: 2px solid white;
                   border-radius: 50%;
                   display: flex;
                   align-items: center;
