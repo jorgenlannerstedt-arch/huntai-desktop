@@ -425,96 +425,94 @@ export default function PropertyBoundaryDrawer({
 
   return (
     <div className={className} style={{ position: 'relative', zIndex: 1, minHeight: '400px' }}>
-      <div className="mb-3 flex justify-between items-center">
-        <div className="flex items-center gap-2 text-sm text-gray-600">
-        </div>
-        <div className="flex gap-2">
-          {editMode && (
-            <Button
-              type="button"
-              variant={isAddingStand ? "default" : "outline"}
-              size="sm"
-              onClick={() => setIsAddingStand(!isAddingStand)}
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
-            </Button>
-          )}
-          {coordinates.length > 0 && (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={removeLastPoint}
-            >
-              <RotateCcw className="h-4 w-4 mr-1" />
-              Ångra
-            </Button>
-          )}
+      <div className="mb-3">
+        <div className="flex justify-between items-center w-full">
+          {/* Left side buttons */}
+          <div className="flex gap-2">
+            {editMode && (
+              <Button
+                type="button"
+                variant={isAddingStand ? "default" : "outline"}
+                size="sm"
+                onClick={() => setIsAddingStand(!isAddingStand)}
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
+              </Button>
+            )}
+            {coordinates.length > 0 && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={removeLastPoint}
+              >
+                <RotateCcw className="h-4 w-4 mr-1" />
+                Ångra
+              </Button>
+            )}
+          </div>
 
+          {/* Right side layer control buttons */}
           {editMode && (
-            <>
-              {/* Divider */}
-              <div className="border-l border-gray-300 h-6 mx-3"></div>
-              
-              <div className="flex gap-1">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowPropertyBoundary(!showPropertyBoundary)}
-                  className={showPropertyBoundary ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
-                >
-                  Gränser
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowAreas(!showAreas)}
-                  className={showAreas ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
-                >
-                  Såtar
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowStands(!showStands)}
-                  className={showStands ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
-                >
-                  Pass
-                </Button>
-              </div>
-              {showStands && (
-                <div className="ml-6 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs">Visa namn</span>
-                    <Switch
-                      checked={showStandNames}
-                      onCheckedChange={onShowStandNamesChange}
-                    />
-                  </div>
-                  <Input
-                    placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
-                    value={huntingStandSearch}
-                    onChange={(e) => onHuntingStandSearchChange?.(e.target.value)}
-                    className="h-8 text-xs"
-                    disabled={!huntingStands || huntingStands.length === 0}
-                  />
-                  {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
-                    <div className="text-xs text-gray-500 mt-1">
-                      {huntingStands.filter((stand: any) => 
-                        stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
-                        (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
-                      ).length} av {huntingStands.length} pass
-                    </div>
-                  )}
-                </div>
-              )}
-            </>
+            <div className="flex gap-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowPropertyBoundary(!showPropertyBoundary)}
+                className={showPropertyBoundary ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
+              >
+                Gränser
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAreas(!showAreas)}
+                className={showAreas ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
+              >
+                Såtar
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowStands(!showStands)}
+                className={showStands ? "bg-orange-600 text-white hover:bg-orange-700 border-orange-600" : "border-orange-600 text-orange-600 hover:bg-orange-50"}
+              >
+                Pass
+              </Button>
+            </div>
           )}
         </div>
+        
+        {editMode && showStands && (
+          <div className="ml-6 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs">Visa namn</span>
+              <Switch
+                checked={showStandNames}
+                onCheckedChange={onShowStandNamesChange}
+              />
+            </div>
+            <Input
+              placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
+              value={huntingStandSearch}
+              onChange={(e) => onHuntingStandSearchChange?.(e.target.value)}
+              className="h-8 text-xs"
+              disabled={!huntingStands || huntingStands.length === 0}
+            />
+            {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
+              <div className="text-xs text-gray-500 mt-1">
+                {huntingStands.filter((stand: any) => 
+                  stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+                  (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+                ).length} av {huntingStands.length} pass
+              </div>
+            )}
+          </div>
+        )}
       </div>
       
       <div className="relative w-full property-boundary-map" style={{ height: '350px', zIndex: 1 }}>
