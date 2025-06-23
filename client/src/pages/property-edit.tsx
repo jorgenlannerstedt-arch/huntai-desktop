@@ -280,31 +280,69 @@ export default function PropertyEditPage() {
     );
   }
 
-  // Hide navbar when fullscreen
+  // Hide navbar and apply fullscreen styles
   useEffect(() => {
     if (isFullscreen) {
-      // Hide the navbar completely
+      // Create a style element to override all possible navbar styles
+      const style = document.createElement('style');
+      style.id = 'fullscreen-navbar-hide';
+      style.innerHTML = `
+        nav, header, .navbar, [role="navigation"] {
+          display: none !important;
+          visibility: hidden !important;
+          opacity: 0 !important;
+          z-index: -1 !important;
+        }
+        body {
+          overflow: hidden !important;
+        }
+        #root {
+          height: 100vh !important;
+          overflow: hidden !important;
+        }
+      `;
+      document.head.appendChild(style);
+      
+      // Also directly manipulate the navbar element
       const navbar = document.querySelector('nav');
       if (navbar) {
-        (navbar as HTMLElement).style.display = 'none';
+        (navbar as HTMLElement).style.cssText = 'display: none !important; visibility: hidden !important; opacity: 0 !important; z-index: -1 !important;';
       }
-      document.body.style.overflow = 'hidden';
     } else {
+      // Remove the style override
+      const style = document.getElementById('fullscreen-navbar-hide');
+      if (style) {
+        style.remove();
+      }
+      
       // Restore navbar
       const navbar = document.querySelector('nav');
       if (navbar) {
-        (navbar as HTMLElement).style.display = '';
+        (navbar as HTMLElement).style.cssText = '';
       }
+      
       document.body.style.overflow = '';
+      const root = document.getElementById('root');
+      if (root) {
+        root.style.cssText = '';
+      }
     }
     
     // Cleanup on unmount
     return () => {
+      const style = document.getElementById('fullscreen-navbar-hide');
+      if (style) {
+        style.remove();
+      }
       const navbar = document.querySelector('nav');
       if (navbar) {
-        (navbar as HTMLElement).style.display = '';
+        (navbar as HTMLElement).style.cssText = '';
       }
       document.body.style.overflow = '';
+      const root = document.getElementById('root');
+      if (root) {
+        root.style.cssText = '';
+      }
     };
   }, [isFullscreen]);
 
@@ -312,7 +350,7 @@ export default function PropertyEditPage() {
 
   if (isFullscreen) {
     return (
-      <div className="fixed inset-0 z-[99999] bg-white p-4 overflow-auto">
+      <div className="fixed inset-0 z-[99999] bg-white p-4 overflow-auto" style={{ zIndex: 99999 }}>
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
           <div className="flex gap-2">
