@@ -601,7 +601,7 @@ export default function PropertyBoundaryDrawer({
           ))}
           
           {/* Show polygon if we have at least 3 points */}
-          {coordinates.length >= 3 && (
+          {showPropertyBoundary && coordinates.length >= 3 && (
             <Polygon
               positions={coordinates as [number, number][]}
               pathOptions={{
@@ -615,7 +615,7 @@ export default function PropertyBoundaryDrawer({
           )}
           
           {/* Show draggable points for editing existing boundaries */}
-          {editMode && coordinates.map((coord, index) => (
+          {editMode && showPropertyBoundary && coordinates.map((coord, index) => (
             <DraggableBoundaryPoint
               key={`point-${index}`}
               position={coord as [number, number]}
@@ -626,7 +626,7 @@ export default function PropertyBoundaryDrawer({
           ))}
           
           {/* Show midpoint markers for adding points between existing ones */}
-          {editMode && coordinates.length >= 3 && getMidpoints().map((midpoint, index) => (
+          {editMode && showPropertyBoundary && coordinates.length >= 3 && getMidpoints().map((midpoint, index) => (
             <MidpointMarker
               key={`midpoint-${index}`}
               position={midpoint.position}
