@@ -423,34 +423,7 @@ export default function PropertyBoundaryDrawer({
               Ångra
             </Button>
           )}
-          {coordinates.length > 0 && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                >
-                  <Trash2 className="h-4 w-4 mr-1" />
-                  Rensa
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Bekräfta rensning</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Är du säker på att du vill rensa alla markgränser? Detta kommer att ta bort hela jaktmarken och kan inte ångras.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Avbryt</AlertDialogCancel>
-                  <AlertDialogAction onClick={clearCoordinates} className="bg-red-600 hover:bg-red-700">
-                    Rensa
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          )}
+
           {editMode && (
             <>
               <Button
@@ -680,6 +653,27 @@ export default function PropertyBoundaryDrawer({
           <div className="absolute top-2 right-2 bg-gray-800 text-white px-3 py-1 rounded text-sm z-10">
             Dra pass för att flytta • Dubbelklicka för att ta bort
           </div>
+        )}
+      </div>
+      
+      <div className="mt-3 text-xs text-gray-500">
+        {editMode ? (
+          <>
+            <div className="mb-1">
+              <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
+            </div>
+            <div className="mb-1">
+              <strong>Genomskinliga punkter:</strong> Klicka för att lägga till ny punkt mellan befintliga punkter.
+            </div>
+            <div className="mb-1">
+              <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
+            </div>
+            <div>
+              <strong>Pass:</strong> Dra för att flytta. Dubbelklicka för att ta bort.
+            </div>
+          </>
+        ) : (
+          "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
         )}
       </div>
     </div>
