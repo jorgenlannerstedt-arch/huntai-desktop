@@ -333,7 +333,8 @@ export default function PropertyEditPage() {
                             },
                             body: JSON.stringify(updateData),
                           }).then(() => {
-                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                            // Only invalidate property data, not stands to preserve positions
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
                           }).catch((error) => {
                             console.error('Error updating property:', error);
                           });
