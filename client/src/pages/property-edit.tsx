@@ -541,28 +541,30 @@ export default function PropertyEditPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
             <Card>
-              <CardHeader>
-                <CardTitle>Information</CardTitle>
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg">Information</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-3">
                 <div>
-                  <Label htmlFor="name">Namn</Label>
+                  <Label htmlFor="name" className="text-sm">Namn</Label>
                   <Input
                     id="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ange namn på jaktmarken"
+                    className="mt-1"
                   />
                 </div>
                 
                 <div>
-                  <Label htmlFor="description">Beskrivning</Label>
+                  <Label htmlFor="description" className="text-sm">Beskrivning</Label>
                   <Textarea
                     id="description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Ange beskrivning (valfritt)"
-                    rows={3}
+                    rows={2}
+                    className="mt-1"
                   />
                 </div>
 
@@ -592,7 +594,7 @@ export default function PropertyEditPage() {
             <Card>
               <CardContent className="p-6">
                 {property && (
-                  <div className="h-[600px] w-full">
+                  <div className="h-[700px] w-full">
                     <PropertyBoundaryDrawer
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
