@@ -591,7 +591,7 @@ export default function PropertyBoundaryDrawer({
                     width: 20px;
                     height: 20px;
                     background: ${editMode ? '#dc2626' : '#16a34a'};
-                    border: 2px solid ${draggingStandId === stand.id ? '#fbbf24' : 'white'};
+                    border: 2px solid white;
                     border-radius: 50%;
                     display: flex;
                     align-items: center;

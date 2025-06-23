@@ -227,8 +227,11 @@ export default function PropertyEditPage() {
         title: "Jaktmark uppdaterad",
         description: "Jaktmarken har uppdaterats framgångsrikt.",
       });
-      // Only invalidate property data, not hunting stands
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
+      // Invalidate all property-related queries to ensure fresh data on main view
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+      // Also invalidate stands cache to ensure fresh data
+      queryClient.removeQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
     })
     .catch(error => {
       toast({
