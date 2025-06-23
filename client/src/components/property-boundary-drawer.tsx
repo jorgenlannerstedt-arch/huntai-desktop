@@ -597,7 +597,7 @@ export default function PropertyBoundaryDrawer({
                     user-select: none;
                     -webkit-user-drag: ${editMode ? 'auto' : 'none'};
                     box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-                  ">
+                  " title="${stand.name}">
                     <div style="
                       position: absolute;
                       top: 50%;

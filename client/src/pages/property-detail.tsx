@@ -1811,7 +1811,7 @@ export default function PropertyDetailPage() {
                             border: 3px solid #374151;
                             background: transparent;
                             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-                          " title="Jaktpass: ${stand.name}">
+                          " title="${stand.name}">
                             <div style="
                               position: absolute;
                               top: 50%;
