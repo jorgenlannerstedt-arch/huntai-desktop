@@ -1443,7 +1443,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const propertyId = parseInt(req.params.id);
-      const { email, phone } = req.body;
+      const { email, phone, role } = req.body;
       
       // Generate unique invite code
       const inviteCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
@@ -1457,6 +1457,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         invitedBy: userId,
         invitedEmail: email || null,
         invitedPhone: phone || null,
+        role: role || "contributor",
         permissions: ["contribute_hunts"],
         inviteCode,
         expiresAt,

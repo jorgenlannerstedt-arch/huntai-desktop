@@ -265,6 +265,7 @@ export const propertyInvitations = pgTable("property_invitations", {
   invitedPhone: varchar("invited_phone", { length: 50 }), // nullable - either email or phone required
   invitedUserId: varchar("invited_user_id", { length: 255 }), // null until user accepts
   status: varchar("status", { length: 50 }).default("pending").notNull(), // pending, accepted, declined
+  role: varchar("role", { length: 50 }).default("contributor").notNull(), // owner, contributor
   permissions: jsonb("permissions").default(["contribute_hunts"]).notNull(), // ["contribute_hunts", "view_analytics"]
   inviteCode: varchar("invite_code", { length: 100 }).notNull().unique(),
   expiresAt: timestamp("expires_at").notNull(),

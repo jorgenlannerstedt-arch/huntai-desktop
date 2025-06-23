@@ -381,7 +381,7 @@ export default function PropertyDetailPage() {
   });
 
   const inviteHunterMutation = useMutation({
-    mutationFn: async (inviteData: { email?: string; phone?: string }) => {
+    mutationFn: async (inviteData: { email?: string; phone?: string; role?: string }) => {
       const response = await fetch(`/api/properties/${params?.id}/invite`, {
         method: 'POST',
         headers: {
@@ -1078,6 +1078,39 @@ export default function PropertyDetailPage() {
                               }}
                             />
                           </div>
+                        </div>
+                        
+                        <div>
+                          <Label htmlFor={`role-${index}`}>Roll</Label>
+                          <Select
+                            value={invite.role}
+                            onValueChange={(value) => {
+                              const newList = [...inviteList];
+                              newList[index].role = value;
+                              setInviteList(newList);
+                            }}
+                          >
+                            <SelectTrigger>
+                              <SelectValue placeholder="Välj roll" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="contributor">
+                                <div className="flex items-center gap-2">
+                                  <Shield className="h-4 w-4 text-blue-500" />
+                                  <span>Bidragsgivare</span>
+                                </div>
+                              </SelectItem>
+                              <SelectItem value="owner">
+                                <div className="flex items-center gap-2">
+                                  <Crown className="h-4 w-4 text-yellow-500" />
+                                  <span>Ägare</span>
+                                </div>
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <p className="text-xs text-gray-500 mt-1">
+                            {invite.role === 'owner' ? 'Ägare kan hantera medlemmar och redigera egenskaper' : 'Bidragsgivare kan lägga till jakter och se statistik'}
+                          </p>
                         </div>
                       </div>
                     </div>
