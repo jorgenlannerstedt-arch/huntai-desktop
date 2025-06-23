@@ -40,6 +40,8 @@ export default function PropertyEditPage() {
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [areaName, setAreaName] = useState("");
+  const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
+  const [showStandNames, setShowStandNames] = useState<boolean>(false);
 
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],

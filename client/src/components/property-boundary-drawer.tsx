@@ -3,6 +3,8 @@ import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polylin
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { MapPin, Trash2, RotateCcw, Navigation, Plus } from "lucide-react";
 
@@ -34,6 +36,10 @@ interface PropertyBoundaryDrawerProps {
   onStandUpdate?: (standId: number, newPosition: { lat: number; lng: number }) => void;
   onStandDelete?: (standId: number) => void;
   onStandAdd?: (position: { lat: number; lng: number }) => void;
+  huntingStandSearch?: string;
+  onHuntingStandSearchChange?: (search: string) => void;
+  showStandNames?: boolean;
+  onShowStandNamesChange?: (show: boolean) => void;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -176,7 +182,11 @@ export default function PropertyBoundaryDrawer({
   huntingStands = [],
   onStandUpdate,
   onStandDelete,
-  onStandAdd
+  onStandAdd,
+  huntingStandSearch = "",
+  onHuntingStandSearchChange,
+  showStandNames = false,
+  onShowStandNamesChange
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
