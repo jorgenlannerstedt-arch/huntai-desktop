@@ -280,9 +280,9 @@ export default function PropertyEditPage() {
   }
 
   return (
-    <>
+    <div className={isFullscreen ? 'fixed inset-0 z-[9999] bg-white overflow-hidden' : ''}>
       {!isFullscreen && <Navigation />}
-      <div className={`${isFullscreen ? 'fixed inset-0 z-[60] bg-white p-4 overflow-auto' : 'container mx-auto p-6'}`}>
+      <div className={`${isFullscreen ? 'h-full w-full p-4 overflow-auto' : 'container mx-auto p-6'}`}>
         {!isFullscreen && (
           <div className="flex items-center gap-4 mb-6">
             <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
@@ -553,6 +553,6 @@ export default function PropertyEditPage() {
           </DialogContent>
         </Dialog>
       </div>
-    </>
+    </div>
   );
 }
