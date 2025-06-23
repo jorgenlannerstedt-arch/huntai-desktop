@@ -875,31 +875,26 @@ export default function PropertyDetailPage() {
                 <h4 className="font-medium text-sm mb-3">Kartlager</h4>
                 <div className="space-y-3">
 
-                  {/* WeHunt Data Filters */}
-                  <div className="mb-3">
-                    <h5 className="text-xs font-medium text-gray-500 mb-2">WeHunt Data</h5>
-                    
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 border-2 border-green-600 rounded"></div>
-                        <span className="text-sm">Jaktgränser</span>
-                      </div>
-                      <Switch
-                        checked={showWeHuntBoundaries}
-                        onCheckedChange={setShowWeHuntBoundaries}
-                      />
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 border-2 border-green-600 rounded"></div>
+                      <span className="text-sm">Jaktgränser</span>
                     </div>
-                    
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-                        <span className="text-sm">Såtar</span>
-                      </div>
-                      <Switch
-                        checked={showWeHuntStands}
-                        onCheckedChange={setShowWeHuntStands}
-                      />
+                    <Switch
+                      checked={showWeHuntBoundaries}
+                      onCheckedChange={setShowWeHuntBoundaries}
+                    />
+                  </div>
+                  
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+                      <span className="text-sm">Såtar</span>
                     </div>
+                    <Switch
+                      checked={showWeHuntStands}
+                      onCheckedChange={setShowWeHuntStands}
+                    />
                   </div>
 
                   <div className="space-y-2">
@@ -1711,7 +1706,7 @@ export default function PropertyDetailPage() {
                       >
                         <Popup>
                           <div className="p-2">
-                            <h3 className="font-semibold">WeHunt Gräns: {area.name}</h3>
+                            <h3 className="font-semibold">Gräns: {area.name}</h3>
                             {area.description && (
                               <p className="text-sm text-gray-600">{area.description}</p>
                             )}
@@ -1736,7 +1731,7 @@ export default function PropertyDetailPage() {
                       >
                         <Popup>
                           <div className="p-2">
-                            <h3 className="font-semibold">WeHunt Område: {area.name}</h3>
+                            <h3 className="font-semibold">Område: {area.name}</h3>
                             {area.description && (
                               <p className="text-sm text-gray-600">{area.description}</p>
                             )}
