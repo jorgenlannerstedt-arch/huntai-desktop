@@ -1870,7 +1870,7 @@ export default function PropertyDetailPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <BarChart3 className="h-5 w-5 text-orange-600" />
-                  <CardTitle>Passstatistik</CardTitle>
+                  <CardTitle>Statistik</CardTitle>
                 </div>
                 <Select value={statisticsSpeciesFilter} onValueChange={setStatisticsSpeciesFilter}>
                   <SelectTrigger className="w-48">
