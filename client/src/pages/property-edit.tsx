@@ -279,10 +279,40 @@ export default function PropertyEditPage() {
     );
   }
 
+  // Add CSS to hide navbar when fullscreen
+  useEffect(() => {
+    if (isFullscreen) {
+      // Hide navbar by setting its display to none
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        navbar.style.display = 'none';
+      }
+      // Prevent body scroll
+      document.body.style.overflow = 'hidden';
+    } else {
+      // Restore navbar
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        navbar.style.display = '';
+      }
+      // Restore body scroll
+      document.body.style.overflow = '';
+    }
+    
+    // Cleanup on unmount
+    return () => {
+      const navbar = document.querySelector('nav');
+      if (navbar) {
+        navbar.style.display = '';
+      }
+      document.body.style.overflow = '';
+    };
+  }, [isFullscreen]);
+
   return (
-    <div className={isFullscreen ? 'fixed inset-0 z-[9999] bg-white overflow-hidden' : ''}>
-      {!isFullscreen && <Navigation />}
-      <div className={`${isFullscreen ? 'h-full w-full p-4 overflow-auto' : 'container mx-auto p-6'}`}>
+    <>
+      <Navigation />
+      <div className={`${isFullscreen ? 'fixed inset-0 z-[9999] bg-white p-4 overflow-auto' : 'container mx-auto p-6'}`}>
         {!isFullscreen && (
           <div className="flex items-center gap-4 mb-6">
             <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
@@ -291,6 +321,30 @@ export default function PropertyEditPage() {
               <p className="text-gray-600 dark:text-gray-400">
                 Uppdatera information och gränser för jaktmarken
               </p>
+            </div>
+          </div>
+        )}
+        
+        {isFullscreen && (
+          <div className="flex items-center justify-between mb-4">
+            <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setIsFullscreen(false)}
+              >
+                <Minimize className="h-4 w-4 mr-2" />
+                Minimera
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.location.href = `/property/${params?.id}`}
+              >
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Avsluta
+              </Button>
             </div>
           </div>
         )}
@@ -553,6 +607,6 @@ export default function PropertyEditPage() {
           </DialogContent>
         </Dialog>
       </div>
-    </div>
+    </>
   );
 }
