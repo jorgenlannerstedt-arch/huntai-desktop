@@ -314,7 +314,8 @@ export default function PropertyBoundaryDrawer({
       return;
     }
     
-    if (editMode && !isAddingStand) {
+    // Allow boundary drawing in both edit mode and new property creation mode
+    if (!isAddingStand) {
       const newCoordinates = [...coordinates, [lat, lng]];
       setCoordinates(newCoordinates);
       
