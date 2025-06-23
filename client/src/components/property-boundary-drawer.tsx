@@ -1,12 +1,12 @@
 import { useState, useCallback, useEffect, useRef } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polyline, Tooltip as LeafletTooltip } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polyline, Tooltip as LeafletTooltip, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { MapPin, Trash2, RotateCcw, Navigation, Plus } from "lucide-react";
+import { MapPin, Trash2, RotateCcw, Navigation, Plus, Edit } from "lucide-react";
 
 interface PropertyBoundaryDrawerProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -37,6 +37,7 @@ interface PropertyBoundaryDrawerProps {
   onStandDelete?: (standId: number) => void;
   onStandAdd?: (position: { lat: number; lng: number }) => void;
   onStandClick?: (stand: any) => void;
+  onStandEdit?: (stand: any) => void;
   huntingStandSearch?: string;
   onHuntingStandSearchChange?: (search: string) => void;
   showStandNames?: boolean;
@@ -185,6 +186,7 @@ export default function PropertyBoundaryDrawer({
   onStandDelete,
   onStandAdd,
   onStandClick,
+  onStandEdit,
   huntingStandSearch = "",
   onHuntingStandSearchChange,
   showStandNames = false,
@@ -655,11 +657,6 @@ export default function PropertyBoundaryDrawer({
                     // Prevent click from bubbling to map
                     e.originalEvent?.stopPropagation();
                     L.DomEvent.stopPropagation(e);
-                    
-                    // Trigger stand click if onStandClick is provided
-                    if (onStandClick) {
-                      onStandClick(stand);
-                    }
                   },
                   mousedown: (e) => {
                     // Prevent mousedown from bubbling to map
@@ -711,6 +708,45 @@ export default function PropertyBoundaryDrawer({
                   } : undefined
                 }}
               >
+                <Popup>
+                  <div className="text-sm">
+                    <div className="space-y-2">
+                      <div className="font-semibold">{stand.name}</div>
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => {
+                            if (onStandEdit) {
+                              onStandEdit(stand);
+                            } else if (onStandClick) {
+                              onStandClick(stand);
+                            }
+                          }}
+                          className="text-xs px-2 py-1 h-6"
+                        >
+                          <Edit className="h-3 w-3 mr-1" />
+                          Redigera
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => {
+                            if (window.confirm(`Är du säker på att du vill radera passet "${stand.name}"?`)) {
+                              if (onStandDelete) {
+                                onStandDelete(stand.id);
+                              }
+                            }
+                          }}
+                          className="text-xs px-2 py-1 h-6"
+                        >
+                          <Trash2 className="h-3 w-3 mr-1" />
+                          Radera
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </Popup>
                 {showStandNames && (
                   <LeafletTooltip permanent direction="top" offset={[0, -15]} className="stand-name-tooltip">
                     <div className="text-xs font-medium bg-white px-1 py-0.5 rounded shadow-lg border">

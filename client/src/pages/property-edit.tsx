@@ -684,7 +684,7 @@ export default function PropertyEditPage() {
                             });
                           });
                       }}
-                      onStandClick={(stand) => {
+                      onStandEdit={(stand) => {
                         setEditingStand(stand);
                         setStandEditName(stand.name);
                       }}
