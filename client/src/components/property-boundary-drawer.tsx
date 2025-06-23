@@ -180,7 +180,7 @@ export default function PropertyBoundaryDrawer({
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
-  const [mapZoom, setMapZoom] = useState(15);
+  const [mapZoom, setMapZoom] = useState(13);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
@@ -210,12 +210,12 @@ export default function PropertyBoundaryDrawer({
       const lngDiff = Math.max(...lngs) - Math.min(...lngs);
       const maxDiff = Math.max(latDiff, lngDiff);
       
-      let zoom = 15;
-      if (maxDiff > 0.1) zoom = 11;
-      else if (maxDiff > 0.05) zoom = 12;
-      else if (maxDiff > 0.02) zoom = 13;
-      else if (maxDiff > 0.01) zoom = 14;
-      else zoom = 15;
+      let zoom = 13;
+      if (maxDiff > 0.1) zoom = 9;
+      else if (maxDiff > 0.05) zoom = 10;
+      else if (maxDiff > 0.02) zoom = 11;
+      else if (maxDiff > 0.01) zoom = 12;
+      else zoom = 13;
       
       console.log('Setting zoom level based on property boundary:', zoom);
       setMapZoom(zoom);
@@ -233,13 +233,13 @@ export default function PropertyBoundaryDrawer({
       
       console.log('Using initial boundary center:', center);
       setMapCenter(center);
-      setMapZoom(15);
+      setMapZoom(13);
     }
     // Priority 3: Use provided initial center
     else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       console.log('Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
-      setMapZoom(15);
+      setMapZoom(13);
     }
     // Priority 4: Get user location for new properties
     else {
