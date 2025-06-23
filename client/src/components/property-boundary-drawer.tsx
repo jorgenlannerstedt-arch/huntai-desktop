@@ -453,7 +453,11 @@ export default function PropertyBoundaryDrawer({
                 <Plus className="h-4 w-4 mr-1" />
                 {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
               </Button>
-              <div className="flex gap-1 ml-2">
+              
+              {/* Divider */}
+              <div className="border-l border-gray-300 h-6 mx-3"></div>
+              
+              <div className="flex gap-1">
                 <Button
                   type="button"
                   variant="outline"
