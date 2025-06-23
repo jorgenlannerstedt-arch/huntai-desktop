@@ -910,14 +910,23 @@ export default function PropertyDetailPage() {
                         onCheckedChange={setShowHuntingStands}
                       />
                     </div>
-                    {showHuntingStands && huntingStands && huntingStands.length > 0 && (
+                    {showHuntingStands && (
                       <div className="ml-6">
                         <Input
-                          placeholder="Sök jaktpass..."
+                          placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
                           value={huntingStandSearch}
                           onChange={(e) => setHuntingStandSearch(e.target.value)}
                           className="h-8 text-xs"
+                          disabled={!huntingStands || huntingStands.length === 0}
                         />
+                        {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
+                          <div className="text-xs text-gray-500 mt-1">
+                            {huntingStands.filter((stand: any) => 
+                              stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+                              (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+                            ).length} av {huntingStands.length} pass
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
