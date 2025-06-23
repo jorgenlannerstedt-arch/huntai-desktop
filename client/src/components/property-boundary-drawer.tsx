@@ -862,9 +862,7 @@ export default function PropertyBoundaryDrawer({
               <strong>Såtar:</strong> Dra orange punkter för att ändra gränser. Dubbelklicka för att ta bort punkter.
             </div>
           </>
-        ) : (
-          "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
-        )}
+        ) : null}
       </div>
     </div>
   );

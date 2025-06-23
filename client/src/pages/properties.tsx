@@ -265,25 +265,25 @@ export default function PropertiesPage() {
                     />
                   </div>
 
-                  <div className="flex justify-end gap-3">
+                  <div className="flex justify-end gap-3 relative z-10">
                     <Button 
                       type="button" 
                       variant="outline" 
-                      onClick={() => setIsCreateDialogOpen(false)}
-                      className="cursor-pointer"
-                      style={{ pointerEvents: 'auto' }}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setIsCreateDialogOpen(false);
+                      }}
+                      className="relative z-10"
                     >
-                      <span className="pointer-events-none">Avbryt</span>
+                      Avbryt
                     </Button>
                     <Button 
                       type="submit" 
                       disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                      className="bg-orange-600 hover:bg-orange-700 cursor-pointer"
-                      style={{ pointerEvents: 'auto' }}
+                      className="bg-orange-600 hover:bg-orange-700 relative z-10"
                     >
-                      <span className="pointer-events-none">
-                        {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
-                      </span>
+                      {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
                     </Button>
                   </div>
                 </form>
@@ -316,7 +316,7 @@ export default function PropertiesPage() {
                   Skapa din första jaktmark
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+              <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto z-50">
                 <DialogHeader>
                   <DialogTitle>Skapa ny jaktmark</DialogTitle>
                   <DialogDescription>
@@ -372,25 +372,25 @@ export default function PropertiesPage() {
                       />
                     </div>
 
-                    <div className="flex justify-end gap-3">
+                    <div className="flex justify-end gap-3 relative z-10">
                       <Button 
                         type="button" 
                         variant="outline" 
-                        onClick={() => setIsCreateDialogOpen(false)}
-                        className="cursor-pointer"
-                        style={{ pointerEvents: 'auto' }}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setIsCreateDialogOpen(false);
+                        }}
+                        className="relative z-10"
                       >
-                        <span className="pointer-events-none">Avbryt</span>
+                        Avbryt
                       </Button>
                       <Button 
                         type="submit" 
                         disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                        className="bg-orange-600 hover:bg-orange-700 cursor-pointer"
-                        style={{ pointerEvents: 'auto' }}
+                        className="bg-orange-600 hover:bg-orange-700 relative z-10"
                       >
-                        <span className="pointer-events-none">
-                          {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
-                        </span>
+                        {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
                       </Button>
                     </div>
                   </form>
