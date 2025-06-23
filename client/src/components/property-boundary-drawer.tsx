@@ -189,17 +189,41 @@ export default function PropertyBoundaryDrawer({
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
 
-  // Set map center and zoom based on initial boundary, initial center, or get user location
+  // Set map center and zoom based on property boundary or hunting areas
   useEffect(() => {
-
-
-    // Priority 1: Use boundary coordinates to calculate center
-    if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
-
-      // Update coordinates state when initialBoundary changes
+    // Priority 1: Use property boundary if available
+    if (propertyBoundary && Array.isArray(propertyBoundary) && propertyBoundary.length > 0) {
+      const latSum = propertyBoundary.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = propertyBoundary.reduce((sum, coord) => sum + coord[1], 0);
+      const center: [number, number] = [
+        latSum / propertyBoundary.length,
+        lngSum / propertyBoundary.length
+      ];
+      
+      console.log('Using property boundary center:', center);
+      setMapCenter(center);
+      
+      // Calculate appropriate zoom level based on boundary size
+      const lats = propertyBoundary.map(coord => coord[0]);
+      const lngs = propertyBoundary.map(coord => coord[1]);
+      const latDiff = Math.max(...lats) - Math.min(...lats);
+      const lngDiff = Math.max(...lngs) - Math.min(...lngs);
+      const maxDiff = Math.max(latDiff, lngDiff);
+      
+      let zoom = 15;
+      if (maxDiff > 0.1) zoom = 11;
+      else if (maxDiff > 0.05) zoom = 12;
+      else if (maxDiff > 0.02) zoom = 13;
+      else if (maxDiff > 0.01) zoom = 14;
+      else zoom = 15;
+      
+      console.log('Setting zoom level based on property boundary:', zoom);
+      setMapZoom(zoom);
+    }
+    // Priority 2: Use initial boundary coordinates if editing
+    else if (initialBoundary && Array.isArray(initialBoundary) && initialBoundary.length > 0) {
       setCoordinates(initialBoundary);
       
-      // Calculate center from existing boundary
       const latSum = initialBoundary.reduce((sum, coord) => sum + coord[0], 0);
       const lngSum = initialBoundary.reduce((sum, coord) => sum + coord[1], 0);
       const center: [number, number] = [
@@ -207,36 +231,22 @@ export default function PropertyBoundaryDrawer({
         lngSum / initialBoundary.length
       ];
       
-      console.log('Calculated center:', center);
+      console.log('Using initial boundary center:', center);
       setMapCenter(center);
-      
-      // Calculate appropriate zoom level based on boundary size
-      const lats = initialBoundary.map(coord => coord[0]);
-      const lngs = initialBoundary.map(coord => coord[1]);
-      const latDiff = Math.max(...lats) - Math.min(...lats);
-      const lngDiff = Math.max(...lngs) - Math.min(...lngs);
-      const maxDiff = Math.max(latDiff, lngDiff);
-      
-      let zoom = 13;
-      if (maxDiff > 0.1) zoom = 10;
-      else if (maxDiff > 0.05) zoom = 11;
-      else if (maxDiff > 0.02) zoom = 12;
-      else if (maxDiff > 0.01) zoom = 13;
-      else zoom = 14;
-      
-      console.log('Setting zoom level:', zoom);
-      setMapZoom(zoom);
-    } else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
-      // Priority 2: Use provided initial center (for area creation within property)
+      setMapZoom(15);
+    }
+    // Priority 3: Use provided initial center
+    else if (initialCenter && initialCenter[0] !== 59.3293 && initialCenter[1] !== 18.0686) {
       console.log('Using provided initial center:', initialCenter);
       setMapCenter(initialCenter);
-      setMapZoom(14);
-    } else {
-      // Priority 3: Get user location for new properties
+      setMapZoom(15);
+    }
+    // Priority 4: Get user location for new properties
+    else {
       console.log('No boundary or center found, getting user location');
       getCurrentLocation();
     }
-  }, [initialBoundary, initialCenter]);
+  }, [propertyBoundary, initialBoundary, initialCenter]);
 
   const getCurrentLocation = () => {
     setIsLoadingLocation(true);
