@@ -356,6 +356,16 @@ export default function PropertyEditPage() {
                         apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
                           .then(() => {
                             console.log('Successfully updated hunting stand position');
+                            // Update the local state immediately to prevent reverting
+                            queryClient.setQueryData(['/api/properties', params?.id, 'stands'], (oldData: any) => {
+                              if (!oldData) return oldData;
+                              return oldData.map((stand: any) => 
+                                stand.id === standId 
+                                  ? { ...stand, latitude: newPosition.lat, longitude: newPosition.lng }
+                                  : stand
+                              );
+                            });
+                            // Still invalidate to ensure server sync
                             queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
                             toast({
                               title: "Pass flyttat",

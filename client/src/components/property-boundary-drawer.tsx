@@ -184,6 +184,7 @@ export default function PropertyBoundaryDrawer({
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const [isLoadingLocation, setIsLoadingLocation] = useState(false);
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
+  const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
   const [isAddingStand, setIsAddingStand] = useState(false);
   const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
@@ -584,7 +585,7 @@ export default function PropertyBoundaryDrawer({
                   width: 20px;
                   height: 20px;
                   background: ${editMode ? '#dc2626' : '#16a34a'};
-                  border: 2px solid ${editMode ? '#fbbf24' : 'white'};
+                  border: 2px solid ${draggingStandId === stand.id ? '#fbbf24' : 'white'};
                   border-radius: 50%;
                   display: flex;
                   align-items: center;
@@ -602,12 +603,14 @@ export default function PropertyBoundaryDrawer({
               eventHandlers={{
                 dragstart: (e) => {
                   console.log('Started dragging stand:', stand.id);
+                  setDraggingStandId(stand.id);
                 },
                 drag: (e) => {
                   console.log('Dragging stand:', stand.id);
                 },
                 dragend: (e) => {
                   console.log('Finished dragging stand:', stand.id);
+                  setDraggingStandId(null);
                   const marker = e.target;
                   const position = marker.getLatLng();
                   console.log('New position:', position.lat, position.lng);
