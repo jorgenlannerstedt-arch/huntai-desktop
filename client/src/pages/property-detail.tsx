@@ -1813,26 +1813,24 @@ export default function PropertyDetailPage() {
                         icon={L.divIcon({
                           className: 'custom-stand-marker',
                           html: `<div style="
-                            position: relative;
-                            width: 24px;
-                            height: 24px;
-                            border: 3px solid #374151;
-                            background: transparent;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 28px;
+                            height: 28px;
+                            background: #2563eb;
+                            border: 2px solid white;
+                            border-radius: 50%;
                             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
                           " title="${stand.name}">
-                            <div style="
-                              position: absolute;
-                              top: 50%;
-                              left: 50%;
-                              transform: translate(-50%, -50%);
-                              width: 6px;
-                              height: 6px;
-                              background: #374151;
-                              border-radius: 50%;
-                            "></div>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <circle cx="12" cy="12" r="10"/>
+                              <circle cx="12" cy="12" r="6"/>
+                              <circle cx="12" cy="12" r="2"/>
+                            </svg>
                           </div>`,
-                          iconSize: [24, 24],
-                          iconAnchor: [12, 12]
+                          iconSize: [28, 28],
+                          iconAnchor: [14, 14]
                         })}
                       >
                         <Popup>
