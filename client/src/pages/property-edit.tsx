@@ -59,6 +59,15 @@ export default function PropertyEditPage() {
     enabled: !!params?.id,
   });
 
+  const { data: huntingStands = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'stands'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/stands`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch hunting stands');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
   useEffect(() => {
     if (property) {
 

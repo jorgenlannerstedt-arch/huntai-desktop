@@ -23,6 +23,17 @@ interface PropertyBoundaryDrawerProps {
     centerLongitude: number;
   }>;
   onAreaUpdate?: (areaId: number, newBoundary: number[][]) => void;
+  huntingStands?: Array<{
+    id: number;
+    name: string;
+    latitude: number;
+    longitude: number;
+    standType: string;
+    description?: string;
+  }>;
+  onStandUpdate?: (standId: number, newPosition: { lat: number; lng: number }) => void;
+  onStandDelete?: (standId: number) => void;
+  onStandAdd?: (position: { lat: number; lng: number }) => void;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
