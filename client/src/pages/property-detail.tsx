@@ -1885,7 +1885,7 @@ export default function PropertyDetailPage() {
                         </Popup>
                         {showStandNames && (
                           <LeafletTooltip permanent direction="top" offset={[0, -15]} className="stand-name-tooltip">
-                            <div className="text-xs font-medium bg-white px-2 py-1 rounded shadow-lg border">
+                            <div className="text-xs font-medium bg-white px-1 py-0.5 rounded shadow-lg border">
                               {stand.name}
                             </div>
                           </LeafletTooltip>
