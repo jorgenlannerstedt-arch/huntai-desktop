@@ -284,14 +284,24 @@ export default function PropertyEditPage() {
                   />
                 </div>
 
-                <Button
-                  onClick={handleSave}
-                  disabled={updatePropertyMutation.isPending}
-                  className="w-full"
-                >
-                  <Save className="h-4 w-4 mr-2" />
-                  {updatePropertyMutation.isPending ? 'Sparar...' : 'Spara ändringar'}
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={handleSave}
+                    disabled={updatePropertyMutation.isPending}
+                    className="flex-1 bg-orange-600 hover:bg-orange-700 text-white"
+                  >
+                    <Save className="h-4 w-4 mr-2" />
+                    {updatePropertyMutation.isPending ? 'Sparar...' : 'Spara ändringar'}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setLocation(`/property/${params?.id}`)}
+                    className="border-gray-300 text-gray-700 hover:bg-gray-50"
+                  >
+                    Avbryt
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>
