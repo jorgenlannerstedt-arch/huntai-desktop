@@ -160,12 +160,25 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
     const centerLatitude = (Math.max(...lats) + Math.min(...lats)) / 2;
     const centerLongitude = (Math.max(...lngs) + Math.min(...lngs)) / 2;
 
+    // Determine WeHunt category based on track name and data
+    let weHuntCategory = null;
+    const lowerName = track.name.toLowerCase();
+    
+    if (lowerName.includes('gräns') || lowerName.includes('boundary') || lowerName.includes('område')) {
+      weHuntCategory = 'boundaries';
+    } else if (lowerName.includes('såt') || lowerName.includes('jakt') || lowerName.includes('hunt')) {
+      weHuntCategory = 'stands';
+    } else if (lowerName.includes('pass') || lowerName.includes('väg') || lowerName.includes('stig')) {
+      weHuntCategory = 'passes';
+    }
+
     areas.push({
       name: track.name,
       description: `Importerat från WeHunt GPX - ${gpxData.name || ''}`.trim(),
       boundaryCoordinates: boundary,
       centerLatitude,
       centerLongitude,
+      weHuntCategory,
       isActive: true
     });
   }
