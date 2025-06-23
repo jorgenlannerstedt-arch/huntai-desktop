@@ -97,9 +97,9 @@ export default function PropertyEditPage() {
         title: "Jaktmark uppdaterad",
         description: "Jaktmarken har uppdaterats framgångsrikt.",
       });
+      // Don't navigate away or invalidate stand queries to preserve positions
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-      setLocation(`/property/${params?.id}`);
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
     },
     onError: (error: any) => {
       toast({
@@ -202,10 +202,40 @@ export default function PropertyEditPage() {
       return;
     }
 
-    updatePropertyMutation.mutate({
+    // Update property without navigating away to preserve stand positions
+    const updateData = {
       name: name.trim(),
       description: description.trim(),
       boundaryCoordinates,
+    };
+
+    fetch(`/api/properties/${params?.id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(updateData),
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Failed to update property');
+      }
+      return response.json();
+    })
+    .then(() => {
+      toast({
+        title: "Jaktmark uppdaterad",
+        description: "Jaktmarken har uppdaterats framgångsrikt.",
+      });
+      // Only invalidate property data, not hunting stands
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
+    })
+    .catch(error => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte uppdatera jaktmarken.",
+        variant: "destructive",
+      });
     });
   };
 
