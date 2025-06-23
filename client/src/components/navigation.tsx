@@ -29,7 +29,7 @@ export default function Navigation() {
     enabled: !!user,
   });
 
-  const isHuntbookAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
+  const isHuntbaseAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
 
   const handleShotFired = async () => {
@@ -140,7 +140,7 @@ export default function Navigation() {
                 </a>
                 
                 {/* Shot Fired Button - Show for admin in all modes, others only when hunt is active */}
-                {(hasActiveHunt || isHuntbookAdmin) && (
+                {(hasActiveHunt || isHuntbaseAdmin) && (
                   <Button
                     onClick={handleShotFired}
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
@@ -193,7 +193,7 @@ export default function Navigation() {
                         <Settings className="w-4 h-4 mr-3" />
                         Inställningar
                       </a>
-                      {isHuntbookAdmin && (
+                      {isHuntbaseAdmin && (
                         <a 
                           href="/admin"
                           className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
@@ -354,7 +354,7 @@ export default function Navigation() {
                     Inställningar
                   </a>
                   
-                  {isHuntbookAdmin && (
+                  {isHuntbaseAdmin && (
                     <a 
                       href="/admin"
                       className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${

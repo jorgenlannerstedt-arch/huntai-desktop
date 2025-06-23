@@ -198,7 +198,7 @@ export async function generateGuestAccessPage(invitation: GuestInvitation, fullU
       <div class="container">
         <!-- Header -->
         <div class="header">
-          <h1>🦌 Huntbook</h1>
+          <h1>🦌 Huntbase</h1>
           <p>Gästjägare tillgång</p>
         </div>
 
