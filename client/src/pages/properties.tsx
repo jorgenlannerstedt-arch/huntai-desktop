@@ -270,21 +270,20 @@ export default function PropertiesPage() {
                       type="button" 
                       variant="outline" 
                       onClick={() => setIsCreateDialogOpen(false)}
+                      className="cursor-pointer"
+                      style={{ pointerEvents: 'auto' }}
                     >
-                      Avbryt
+                      <span className="pointer-events-none">Avbryt</span>
                     </Button>
                     <Button 
                       type="submit" 
                       disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                      className="bg-orange-600 hover:bg-orange-700"
-                      onClick={() => {
-                        console.log('Save button clicked');
-                        console.log('Form values:', form.getValues());
-                        console.log('Form errors:', form.formState.errors);
-                        console.log('Boundary coordinates:', form.watch("boundaryCoordinates"));
-                      }}
+                      className="bg-orange-600 hover:bg-orange-700 cursor-pointer"
+                      style={{ pointerEvents: 'auto' }}
                     >
-                      {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
+                      <span className="pointer-events-none">
+                        {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
+                      </span>
                     </Button>
                   </div>
                 </form>
@@ -378,15 +377,20 @@ export default function PropertiesPage() {
                         type="button" 
                         variant="outline" 
                         onClick={() => setIsCreateDialogOpen(false)}
+                        className="cursor-pointer"
+                        style={{ pointerEvents: 'auto' }}
                       >
-                        Avbryt
+                        <span className="pointer-events-none">Avbryt</span>
                       </Button>
                       <Button 
                         type="submit" 
                         disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                        className="bg-orange-600 hover:bg-orange-700"
+                        className="bg-orange-600 hover:bg-orange-700 cursor-pointer"
+                        style={{ pointerEvents: 'auto' }}
                       >
-                        {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
+                        <span className="pointer-events-none">
+                          {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
+                        </span>
                       </Button>
                     </div>
                   </form>

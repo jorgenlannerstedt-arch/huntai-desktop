@@ -1,0 +1,141 @@
+# Huntbase - Hunting Management System
+
+## Overview
+
+Huntbase is a full-stack hunting management application built with React (frontend) and Express.js (backend), using PostgreSQL for data persistence. The system provides comprehensive hunting property management, guest hunter invitations via QR codes, hunt tracking, social features, and real-time communication capabilities.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite with ESM modules
+- **UI Library**: Shadcn/ui components with Radix UI primitives
+- **Styling**: Tailwind CSS with custom design tokens
+- **Maps**: Leaflet.js for interactive mapping and GPS tracking
+- **State Management**: TanStack Query for server state management
+- **Routing**: Wouter for client-side routing
+- **Form Handling**: React Hook Form with Zod validation
+
+### Backend Architecture
+- **Framework**: Express.js with TypeScript
+- **Database ORM**: Drizzle ORM with PostgreSQL
+- **Authentication**: Replit Auth with session management
+- **File Storage**: Multer for handling image uploads
+- **Email Service**: Multi-provider email system (Resend, SendGrid, Mailgun)
+- **QR Code Generation**: QRCode library for guest access codes
+- **GPS Integration**: Support for dog tracker integration and hunting position tracking
+
+### Database Schema
+- **Core Tables**: users, hunts, hunt_images, hunting_properties, hunting_areas
+- **Social Features**: friendships, chat_messages, hunt_likes, hunt_comments
+- **Property Management**: property_invitations, property_members, guest_hunter_invitations
+- **GPS Tracking**: dog_trackers, dog_positions, dog_activity_events
+- **System**: sessions (required for Replit Auth), app_settings, notifications
+
+## Key Components
+
+### Authentication System
+- Replit Auth integration for secure user authentication
+- Session-based authentication with PostgreSQL session storage
+- User profile management with country and username support
+- Admin role detection for advanced features
+
+### Property Management
+- Interactive property boundary drawing with Leaflet maps
+- GPX file import for hunting area boundaries
+- Hunting stand management with GPS coordinates
+- Multi-member property access with role-based permissions
+- Property statistics and hunt analytics
+
+### Guest Hunter System
+- QR code generation for guest invitations
+- Email delivery system with multiple provider support
+- Guest access pages with hunting information
+- Time-based access control for hunting periods
+- Mobile-optimized guest experience
+
+### Hunt Tracking
+- GPS-based hunt recording with position tracking
+- Species classification with AI assistance (OpenAI integration)
+- Photo uploads with hunt documentation
+- Weather data integration for hunt conditions
+- Social sharing and interaction features
+
+### Communication Features
+- Real-time chat system between hunters
+- Push notifications for new messages
+- Friend system with invitation management
+- Hunt comments and likes functionality
+
+## Data Flow
+
+### Hunt Creation Flow
+1. User creates hunt record with GPS coordinates
+2. Optional photo upload and processing
+3. Species classification (AI-assisted or manual)
+4. Weather data fetched for hunt conditions
+5. Hunt saved to database with full metadata
+6. Social notifications sent to friends
+
+### Guest Invitation Flow
+1. Property owner creates guest invitation
+2. QR code generated with unique access token
+3. Email sent via configured provider (Resend preferred)
+4. Guest accesses via QR code or email link
+5. Access validation against hunting periods
+6. Guest information displayed with property details
+
+### Property Management Flow
+1. Property creation with boundary drawing
+2. GPS coordinates stored as polygon data
+3. Hunting areas and stands mapped within boundaries
+4. Member invitations sent and managed
+5. Hunt statistics aggregated by property
+6. Analytics dashboard for property performance
+
+## External Dependencies
+
+### Required Services
+- **PostgreSQL Database**: Primary data storage (configured via DATABASE_URL)
+- **Email Providers**: At least one of Resend, SendGrid, or Mailgun
+- **Google Maps API**: For mapping services (VITE_GOOGLE_API_KEY)
+- **OpenAI API**: For species classification (optional, OPENAI_API_KEY)
+- **OpenWeather API**: For weather data (optional, OPENWEATHER_API_KEY)
+
+### Optional Integrations
+- **GPS Dog Trackers**: Support for various GPS collar manufacturers
+- **GPX Import**: For importing hunting boundaries from external sources
+
+## Deployment Strategy
+
+### Production Environment
+- **Platform**: Replit deployment with autoscale
+- **Build Process**: Vite build for frontend, ESBuild for backend
+- **Static Assets**: Served from dist/public directory
+- **Database**: PostgreSQL with Drizzle migrations
+- **File Storage**: Local filesystem for uploaded images
+
+### Environment Configuration
+```
+DATABASE_URL=postgresql://...
+VITE_GOOGLE_API_KEY=...
+RESEND_API_KEY=... (recommended)
+SENDGRID_API_KEY=... (alternative)
+MAILGUN_API_KEY=... (alternative)
+OPENAI_API_KEY=... (optional)
+OPENWEATHER_API_KEY=... (optional)
+SESSION_SECRET=...
+```
+
+### Development Setup
+- Node.js 20+ with npm package management
+- PostgreSQL 16 for local development
+- Hot reload via Vite dev server
+- TypeScript compilation checking
+
+## Changelog
+- June 23, 2025. Initial setup
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
