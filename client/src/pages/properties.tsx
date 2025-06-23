@@ -125,7 +125,7 @@ export default function PropertiesPage() {
   });
 
   const form = useForm<CreatePropertyData>({
-    resolver: zodResolver(insertHuntingPropertySchema),
+    resolver: zodResolver(createPropertySchema),
     defaultValues: {
       name: "",
       description: "",
