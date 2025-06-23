@@ -170,6 +170,8 @@ export default function PropertyDetailPage() {
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
+  const [editingStand, setEditingStand] = useState<any>(null);
+  const [standEditName, setStandEditName] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string}>>([
@@ -1835,9 +1837,50 @@ export default function PropertyDetailPage() {
                       >
                         <Popup>
                           <div className="text-sm">
-                            <strong>{stand.name}</strong><br />
-                            <span>Typ: {stand.standType === 'tower' ? 'Torn' : stand.standType === 'ground' ? 'Marknivå' : stand.standType === 'elevated' ? 'Upphöjd' : 'Pass'}</span><br />
-                            {stand.description && <span>{stand.description}</span>}
+                            <div className="space-y-2">
+                              <div className="font-semibold">{stand.name}</div>
+                              <div className="flex gap-2">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => {
+                                    setEditingStand(stand);
+                                    setStandEditName(stand.name);
+                                  }}
+                                  className="text-xs px-2 py-1 h-6"
+                                >
+                                  <Edit className="h-3 w-3 mr-1" />
+                                  Redigera
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="destructive"
+                                  onClick={() => {
+                                    if (window.confirm(`Är du säker på att du vill radera passet "${stand.name}"?`)) {
+                                      fetch(`/api/hunting-stands/${stand.id}`, { method: 'DELETE' })
+                                        .then(() => {
+                                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                                          toast({
+                                            title: "Pass raderat",
+                                            description: `${stand.name} har raderats.`,
+                                          });
+                                        })
+                                        .catch(() => {
+                                          toast({
+                                            title: "Fel",
+                                            description: "Kunde inte radera passet.",
+                                            variant: "destructive",
+                                          });
+                                        });
+                                    }
+                                  }}
+                                  className="text-xs px-2 py-1 h-6"
+                                >
+                                  <Trash2 className="h-3 w-3 mr-1" />
+                                  Radera
+                                </Button>
+                              </div>
+                            </div>
                           </div>
                         </Popup>
                         {showStandNames && (
@@ -2066,6 +2109,68 @@ export default function PropertyDetailPage() {
                   onClick={() => {
                     setShowStandsImportDialog(false);
                     setStandsFile(null);
+                  }}
+                >
+                  Avbryt
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Edit Hunting Stand Dialog */}
+        <Dialog open={!!editingStand} onOpenChange={() => setEditingStand(null)}>
+          <DialogContent className="max-w-md">
+            <DialogHeader>
+              <DialogTitle>Redigera Pass</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="stand-name">Passnamn</Label>
+                <Input
+                  id="stand-name"
+                  value={standEditName}
+                  onChange={(e) => setStandEditName(e.target.value)}
+                  placeholder="Ange passnamn..."
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  onClick={() => {
+                    if (!standEditName.trim()) return;
+                    
+                    fetch(`/api/hunting-stands/${editingStand.id}`, {
+                      method: 'PATCH',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ name: standEditName.trim() })
+                    })
+                      .then(() => {
+                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        toast({
+                          title: "Pass uppdaterat",
+                          description: `Passet har döpts om till "${standEditName.trim()}".`,
+                        });
+                        setEditingStand(null);
+                        setStandEditName("");
+                      })
+                      .catch(() => {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte uppdatera passet.",
+                          variant: "destructive",
+                        });
+                      });
+                  }}
+                  disabled={!standEditName.trim()}
+                  className="flex-1"
+                >
+                  Spara
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setEditingStand(null);
+                    setStandEditName("");
                   }}
                 >
                   Avbryt
