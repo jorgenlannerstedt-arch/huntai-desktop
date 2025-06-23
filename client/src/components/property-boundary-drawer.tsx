@@ -430,6 +430,18 @@ export default function PropertyBoundaryDrawer({
         </div>
         <div className="flex gap-2">
 
+          {editMode && (
+            <Button
+              type="button"
+              variant={isAddingStand ? "default" : "outline"}
+              size="sm"
+              onClick={() => setIsAddingStand(!isAddingStand)}
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
+            </Button>
+          )}
+
           {coordinates.length > 0 && (
             <Button
               type="button"
@@ -444,15 +456,6 @@ export default function PropertyBoundaryDrawer({
 
           {editMode && (
             <>
-              <Button
-                type="button"
-                variant={isAddingStand ? "default" : "outline"}
-                size="sm"
-                onClick={() => setIsAddingStand(!isAddingStand)}
-              >
-                <Plus className="h-4 w-4 mr-1" />
-                {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
-              </Button>
               
               {/* Divider */}
               <div className="border-l border-gray-300 h-6 mx-3"></div>
