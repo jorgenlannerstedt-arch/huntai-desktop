@@ -775,7 +775,7 @@ export default function PropertyDetailPage() {
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
                 Jaktmark – {property?.name || 'Laddar...'}
               </h1>
-              {property?.name?.includes("Importerad") && (
+              {(property?.name?.includes("Importerad") || property?.name?.includes("Import")) && (
                 <Button
                   variant="ghost"
                   size="sm"
@@ -871,6 +871,44 @@ export default function PropertyDetailPage() {
                 <h4 className="font-medium text-sm mb-3">Kartlager</h4>
                 <div className="space-y-3">
 
+                  {/* WeHunt Data Filters */}
+                  <div className="mb-3">
+                    <h5 className="text-xs font-medium text-gray-500 mb-2">WeHunt Data</h5>
+                    
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 border-2 border-green-600 rounded"></div>
+                        <span className="text-sm">Jaktgränser</span>
+                      </div>
+                      <Switch
+                        checked={showWeHuntBoundaries}
+                        onCheckedChange={setShowWeHuntBoundaries}
+                      />
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+                        <span className="text-sm">Såtar</span>
+                      </div>
+                      <Switch
+                        checked={showWeHuntStands}
+                        onCheckedChange={setShowWeHuntStands}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Target className="h-4 w-4 text-blue-500" />
+                      <span className="text-sm">Jaktpass</span>
+                    </div>
+                    <Switch
+                      checked={showHuntingStands}
+                      onCheckedChange={setShowHuntingStands}
+                    />
+                  </div>
+
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Target className="h-4 w-4 text-red-500" />
@@ -900,45 +938,6 @@ export default function PropertyDetailPage() {
                         }
                       }}
                     />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-blue-500" />
-                      <span className="text-sm">Jaktpass</span>
-                    </div>
-                    <Switch
-                      checked={showHuntingStands}
-                      onCheckedChange={setShowHuntingStands}
-                    />
-                  </div>
-
-                  {/* WeHunt Data Filters */}
-                  <div className="border-t pt-3 mt-3">
-                    <h5 className="text-xs font-medium text-gray-500 mb-2">WeHunt Data</h5>
-                    
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 border-2 border-green-600 rounded"></div>
-                        <span className="text-sm">Jaktgränser</span>
-                      </div>
-                      <Switch
-                        checked={showWeHuntBoundaries}
-                        onCheckedChange={setShowWeHuntBoundaries}
-                      />
-                    </div>
-                    
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-                        <span className="text-sm">Såtar</span>
-                      </div>
-                      <Switch
-                        checked={showWeHuntStands}
-                        onCheckedChange={setShowWeHuntStands}
-                      />
-                    </div>
-                    
-
                   </div>
                 </div>
               </div>
