@@ -196,7 +196,7 @@ export default function PropertyBoundaryDrawer({
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
   const [mapZoom, setMapZoom] = useState(12);
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
-  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
   const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
   const [isAddingStand, setIsAddingStand] = useState(false);
@@ -429,16 +429,7 @@ export default function PropertyBoundaryDrawer({
         <div className="flex items-center gap-2 text-sm text-gray-600">
         </div>
         <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={getCurrentLocation}
-            disabled={isLoadingLocation}
-          >
-            <Navigation className="h-4 w-4 mr-1" />
-            {isLoadingLocation ? "Söker..." : "Hitta min plats"}
-          </Button>
+
           {coordinates.length > 0 && (
             <Button
               type="button"
