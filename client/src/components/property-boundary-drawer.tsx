@@ -608,7 +608,17 @@ export default function PropertyBoundaryDrawer({
                       transform: translateX(-50%) rotate(-45deg);
                       box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                     "></div>
-
+                    <div style="
+                      position: absolute;
+                      bottom: 6px;
+                      left: 50%;
+                      transform: translateX(-50%);
+                      width: 8px;
+                      height: 8px;
+                      background: white;
+                      border-radius: 50%;
+                      z-index: 1;
+                    "></div>
                   </div>`,
                   iconSize: [24, 30],
                   iconAnchor: [12, 30],

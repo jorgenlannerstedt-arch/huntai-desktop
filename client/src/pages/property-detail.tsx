@@ -168,6 +168,7 @@ export default function PropertyDetailPage() {
   const [showWeHuntStands, setShowWeHuntStands] = useState(false);
 
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
+  const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string}>>([
@@ -898,15 +899,27 @@ export default function PropertyDetailPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-blue-500" />
-                      <span className="text-sm">Jaktpass</span>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Target className="h-4 w-4 text-blue-500" />
+                        <span className="text-sm">Jaktpass</span>
+                      </div>
+                      <Switch
+                        checked={showHuntingStands}
+                        onCheckedChange={setShowHuntingStands}
+                      />
                     </div>
-                    <Switch
-                      checked={showHuntingStands}
-                      onCheckedChange={setShowHuntingStands}
-                    />
+                    {showHuntingStands && huntingStands && huntingStands.length > 0 && (
+                      <div className="ml-6">
+                        <Input
+                          placeholder="Sök jaktpass..."
+                          value={huntingStandSearch}
+                          onChange={(e) => setHuntingStandSearch(e.target.value)}
+                          className="h-8 text-xs"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -1770,7 +1783,13 @@ export default function PropertyDetailPage() {
                       ))}
 
                     {/* Hunting stands markers */}
-                    {showHuntingStands && huntingStands && huntingStands.length > 0 && huntingStands.map((stand: any) => (
+                    {showHuntingStands && huntingStands && huntingStands.length > 0 && huntingStands
+                      .filter((stand: any) => 
+                        huntingStandSearch === "" || 
+                        stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
+                        (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
+                      )
+                      .map((stand: any) => (
                       <Marker
                         key={`stand-${stand.id}`}
                         position={[stand.latitude, stand.longitude]}
@@ -1794,7 +1813,17 @@ export default function PropertyDetailPage() {
                               transform: translateX(-50%) rotate(-45deg);
                               box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                             "></div>
-
+                            <div style="
+                              position: absolute;
+                              bottom: 6px;
+                              left: 50%;
+                              transform: translateX(-50%);
+                              width: 8px;
+                              height: 8px;
+                              background: white;
+                              border-radius: 50%;
+                              z-index: 1;
+                            "></div>
                           </div>`,
                           iconSize: [24, 30],
                           iconAnchor: [12, 30]
