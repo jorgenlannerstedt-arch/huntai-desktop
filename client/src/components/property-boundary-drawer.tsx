@@ -42,6 +42,8 @@ interface PropertyBoundaryDrawerProps {
   onHuntingStandSearchChange?: (search: string) => void;
   showStandNames?: boolean;
   onShowStandNamesChange?: (show: boolean) => void;
+  onAreaAdd?: (areaData: { name: string; coordinates: number[][]; center: { lat: number; lng: number } }) => void;
+  onPassAdd?: (passData: { name: string; latitude: number; longitude: number; description?: string }) => void;
 }
 
 function MapEvents({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -201,6 +203,12 @@ export default function PropertyBoundaryDrawer({
   const [editingStandId, setEditingStandId] = useState<number | null>(null);
   const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
   const [isAddingStand, setIsAddingStand] = useState(false);
+  const [isAddingArea, setIsAddingArea] = useState(false);
+  const [isAddingPass, setIsAddingPass] = useState(false);
+  const [newAreaCoordinates, setNewAreaCoordinates] = useState<[number, number][]>([]);
+  const [newAreaName, setNewAreaName] = useState("");
+  const [newPassName, setNewPassName] = useState("");
+  const [newPassDescription, setNewPassDescription] = useState("");
   const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
@@ -305,7 +313,7 @@ export default function PropertyBoundaryDrawer({
 
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
-    console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'editMode:', editMode);
+    console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'isAddingArea:', isAddingArea, 'isAddingPass:', isAddingPass);
     
     if (isAddingStand && onStandAdd) {
       console.log('Adding hunting stand at:', lat, lng);
@@ -314,8 +322,30 @@ export default function PropertyBoundaryDrawer({
       return;
     }
     
+    if (isAddingArea) {
+      console.log('Adding point to area at:', lat, lng);
+      setNewAreaCoordinates(prev => [...prev, [lat, lng]]);
+      return;
+    }
+    
+    if (isAddingPass) {
+      console.log('Adding pass at:', lat, lng);
+      if (newPassName.trim() && onPassAdd) {
+        onPassAdd({
+          name: newPassName,
+          latitude: lat,
+          longitude: lng,
+          description: newPassDescription
+        });
+        setIsAddingPass(false);
+        setNewPassName("");
+        setNewPassDescription("");
+      }
+      return;
+    }
+    
     // Allow boundary drawing in both edit mode and new property creation mode
-    if (!isAddingStand) {
+    if (!isAddingStand && !isAddingArea && !isAddingPass) {
       const newCoordinates = [...coordinates, [lat, lng]];
       setCoordinates(newCoordinates);
       
@@ -331,7 +361,7 @@ export default function PropertyBoundaryDrawer({
         onBoundaryComplete(newCoordinates, center);
       }
     }
-  }, [coordinates, onBoundaryComplete, isAddingStand, editMode, onStandAdd]);
+  }, [coordinates, onBoundaryComplete, isAddingStand, isAddingArea, isAddingPass, newPassName, newPassDescription, editMode, onStandAdd, onPassAdd]);
 
   const clearCoordinates = () => {
     setCoordinates([]);
@@ -449,15 +479,71 @@ export default function PropertyBoundaryDrawer({
           )}
 
           {editMode && (
-            <Button
-              type="button"
-              variant={isAddingStand ? "default" : "outline"}
-              size="sm"
-              onClick={() => setIsAddingStand(!isAddingStand)}
-            >
-              <Plus className="h-4 w-4 mr-1" />
-              {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
-            </Button>
+            <>
+              <Button
+                type="button"
+                variant={isAddingArea ? "default" : "outline"}
+                size="sm"
+                onClick={() => {
+                  if (isAddingArea) {
+                    // Save the area if we have enough points
+                    if (newAreaCoordinates.length >= 3 && newAreaName.trim() && onAreaAdd) {
+                      const latSum = newAreaCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                      const lngSum = newAreaCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                      const center = {
+                        lat: latSum / newAreaCoordinates.length,
+                        lng: lngSum / newAreaCoordinates.length
+                      };
+                      onAreaAdd({
+                        name: newAreaName,
+                        coordinates: newAreaCoordinates,
+                        center
+                      });
+                      setNewAreaCoordinates([]);
+                      setNewAreaName("");
+                    }
+                    setIsAddingArea(false);
+                  } else {
+                    setIsAddingArea(true);
+                    setIsAddingStand(false);
+                    setIsAddingPass(false);
+                  }
+                }}
+                disabled={isAddingArea && (newAreaCoordinates.length < 3 || !newAreaName.trim())}
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                {isAddingArea ? 
+                  (newAreaCoordinates.length >= 3 && newAreaName.trim() ? "Spara såt" : "Rita såt") : 
+                  "Lägg till såt"}
+              </Button>
+              <Button
+                type="button"
+                variant={isAddingPass ? "default" : "outline"}
+                size="sm"
+                onClick={() => {
+                  setIsAddingPass(!isAddingPass);
+                  setIsAddingArea(false);
+                  setIsAddingStand(false);
+                }}
+                disabled={isAddingPass && !newPassName.trim()}
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                {isAddingPass ? "Klicka för att placera pass" : "Lägg till pass"}
+              </Button>
+              <Button
+                type="button"
+                variant={isAddingStand ? "default" : "outline"}
+                size="sm"
+                onClick={() => {
+                  setIsAddingStand(!isAddingStand);
+                  setIsAddingArea(false);
+                  setIsAddingPass(false);
+                }}
+              >
+                <Plus className="h-4 w-4 mr-1" />
+                {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till jaktpass"}
+              </Button>
+            </>
           )}
 
           {coordinates.length > 0 && (
@@ -820,9 +906,7 @@ export default function PropertyBoundaryDrawer({
                 <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
               </div>
             </>
-          ) : (
-            "Klicka på kartan för att lägga till punkter. Minst 3 punkter krävs för att skapa en gräns."
-          )}
+          ) : null}
         </div>
         {showAddAreaButton && editMode && onAddHuntingArea && (
           <Button
