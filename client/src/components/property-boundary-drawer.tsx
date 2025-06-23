@@ -634,7 +634,7 @@ export default function PropertyBoundaryDrawer({
                     justify-content: center;
                     width: 28px;
                     height: 28px;
-                    background: #2563eb;
+                    background: #15803d;
                     border: 2px solid white;
                     border-radius: 50%;
                     cursor: ${editMode ? 'move' : 'pointer'};

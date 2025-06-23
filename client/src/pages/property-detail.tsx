@@ -869,7 +869,7 @@ export default function PropertyDetailPage() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <Target className="h-4 w-4 text-blue-500" />
+                        <Target className="h-4 w-4 text-green-700" />
                         <span className="text-sm">Jaktpass</span>
                       </div>
                       <Switch
@@ -1809,7 +1809,7 @@ export default function PropertyDetailPage() {
                             justify-content: center;
                             width: 28px;
                             height: 28px;
-                            background: #2563eb;
+                            background: #15803d;
                             border: 2px solid white;
                             border-radius: 50%;
                             box-shadow: 0 2px 6px rgba(0,0,0,0.3);
