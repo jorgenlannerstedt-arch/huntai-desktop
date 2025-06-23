@@ -169,6 +169,7 @@ export default function PropertyDetailPage() {
 
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
+  const [showStandNames, setShowStandNames] = useState<boolean>(false);
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string}>>([
@@ -911,7 +912,14 @@ export default function PropertyDetailPage() {
                       />
                     </div>
                     {showHuntingStands && (
-                      <div className="ml-6">
+                      <div className="ml-6 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs">Visa namn</span>
+                          <Switch
+                            checked={showStandNames}
+                            onCheckedChange={setShowStandNames}
+                          />
+                        </div>
                         <Input
                           placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
                           value={huntingStandSearch}
@@ -1830,10 +1838,17 @@ export default function PropertyDetailPage() {
                         <Popup>
                           <div className="text-sm">
                             <strong>{stand.name}</strong><br />
-                            <span>Typ: {stand.standType === 'tower' ? 'Torn' : stand.standType === 'ground' ? 'Marknivå' : stand.standType === 'elevated' ? 'Upphöjd' : 'Stege'}</span><br />
+                            <span>Typ: {stand.standType === 'tower' ? 'Torn' : stand.standType === 'ground' ? 'Marknivå' : stand.standType === 'elevated' ? 'Upphöjd' : 'Pass'}</span><br />
                             {stand.description && <span>{stand.description}</span>}
                           </div>
                         </Popup>
+                        {showStandNames && (
+                          <LeafletTooltip permanent direction="top" offset={[0, -15]} className="stand-name-tooltip">
+                            <div className="text-xs font-medium bg-white px-2 py-1 rounded shadow-lg border">
+                              {stand.name}
+                            </div>
+                          </LeafletTooltip>
+                        )}
                       </Marker>
                     ))}
 
