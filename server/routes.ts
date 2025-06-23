@@ -1663,6 +1663,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get WeHunt categorized data for a property
+  app.get('/api/properties/:id/wehunt-data', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const areas = await storage.getPropertyAreas(propertyId);
+      
+      // Filter areas that were imported from WeHunt (have weHuntCategory)
+      const weHuntAreas = areas.filter((area: any) => area.weHuntCategory);
+      
+      // Categorize WeHunt areas
+      const categorizedData = {
+        boundaries: weHuntAreas.filter((area: any) => area.weHuntCategory === 'boundaries'),
+        stands: weHuntAreas.filter((area: any) => area.weHuntCategory === 'stands'), // Såtar - hunting areas
+        passes: weHuntAreas.filter((area: any) => area.weHuntCategory === 'passes'),
+        other: weHuntAreas.filter((area: any) => area.weHuntCategory === 'other')
+      };
+      
+      res.json(categorizedData);
+    } catch (error) {
+      console.error("Error fetching WeHunt data:", error);
+      res.status(500).json({ message: "Misslyckades att hämta WeHunt data" });
+    }
+  });
+
   app.post('/api/properties/:id/stands', isAuthenticated, upload.single('standsFile'), async (req: any, res) => {
     try {
       const propertyId = parseInt(req.params.id);

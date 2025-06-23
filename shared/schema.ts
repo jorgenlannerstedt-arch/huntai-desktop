@@ -188,6 +188,7 @@ export const huntingAreas = pgTable("hunting_areas", {
   boundaryCoordinates: jsonb("boundary_coordinates").notNull(), // [[lat, lng], [lat, lng], ...]
   centerLatitude: real("center_latitude").notNull(),
   centerLongitude: real("center_longitude").notNull(),
+  weHuntCategory: varchar("wehunt_category", { length: 50 }), // boundaries, stands, passes, other for WeHunt imported data
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),

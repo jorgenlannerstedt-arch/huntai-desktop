@@ -1569,8 +1569,8 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     )}
 
-                    {/* Hunting areas */}
-                    {areas && areas.map((area: any) => (
+                    {/* Regular hunting areas (non-WeHunt) */}
+                    {areas && areas.filter((area: any) => !area.weHuntCategory).map((area: any) => (
                       <Polygon
                         key={`area-${area.id}`}
                         positions={area.boundaryCoordinates as [number, number][]}
@@ -1579,12 +1579,87 @@ export default function PropertyDetailPage() {
                           weight: 2,
                           opacity: 0.8,
                           fillColor: '#ff7800',
-                          fillOpacity: showHeatmap ? 0 : 0.15 // Lighter fill in normal mode, no fill in heatmap mode
+                          fillOpacity: showHeatmap ? 0 : 0.15
                         }}
                       >
                         <Popup>
                           <div className="p-2">
                             <h3 className="font-semibold">{area.name}</h3>
+                            {area.description && (
+                              <p className="text-sm text-gray-600">{area.description}</p>
+                            )}
+                          </div>
+                        </Popup>
+                      </Polygon>
+                    ))}
+
+                    {/* WeHunt Boundaries */}
+                    {showWeHuntBoundaries && areas && areas.filter((area: any) => area.weHuntCategory === 'boundaries').map((area: any) => (
+                      <Polygon
+                        key={`wehunt-boundary-${area.id}`}
+                        positions={area.boundaryCoordinates as [number, number][]}
+                        pathOptions={{
+                          color: '#16a34a',
+                          weight: 2,
+                          opacity: 0.8,
+                          fillColor: '#16a34a',
+                          fillOpacity: 0.1,
+                          dashArray: '5, 10'
+                        }}
+                      >
+                        <Popup>
+                          <div className="p-2">
+                            <h3 className="font-semibold">WeHunt Gräns: {area.name}</h3>
+                            {area.description && (
+                              <p className="text-sm text-gray-600">{area.description}</p>
+                            )}
+                          </div>
+                        </Popup>
+                      </Polygon>
+                    ))}
+
+                    {/* WeHunt Såtar (Hunting Areas) */}
+                    {showWeHuntStands && areas && areas.filter((area: any) => area.weHuntCategory === 'stands').map((area: any) => (
+                      <Polygon
+                        key={`wehunt-area-${area.id}`}
+                        positions={area.boundaryCoordinates as [number, number][]}
+                        pathOptions={{
+                          color: '#2563eb',
+                          weight: 2,
+                          opacity: 0.8,
+                          fillColor: '#2563eb',
+                          fillOpacity: 0.15,
+                          dashArray: '3, 6'
+                        }}
+                      >
+                        <Popup>
+                          <div className="p-2">
+                            <h3 className="font-semibold">WeHunt Såt: {area.name}</h3>
+                            {area.description && (
+                              <p className="text-sm text-gray-600">{area.description}</p>
+                            )}
+                          </div>
+                        </Popup>
+                      </Polygon>
+                    ))}
+
+                    {/* WeHunt Passes */}
+                    {showWeHuntPasses && areas && areas.filter((area: any) => area.weHuntCategory === 'passes').map((area: any) => (
+                      <Polygon
+                        key={`wehunt-pass-${area.id}`}
+                        positions={area.boundaryCoordinates as [number, number][]}
+                        pathOptions={{
+                          color: '#7c3aed',
+                          weight: 2,
+                          opacity: 0.8,
+                          fillColor: '#7c3aed',
+                          fillOpacity: 0.1,
+                          dashArray: '8, 4'
+                        }}
+                      >
+                        <Popup>
+                          <div className="p-2">
+                            <h3 className="font-semibold">WeHunt Pass: {area.name}</h3>
                             {area.description && (
                               <p className="text-sm text-gray-600">{area.description}</p>
                             )}
@@ -1669,25 +1744,47 @@ export default function PropertyDetailPage() {
                       </Marker>
                     ))}
 
-                    {/* WeHunt Stands (Såtar) */}
-                    {showWeHuntStands && weHuntData?.stands && weHuntData.stands.map((stand: any, index: number) => (
-                      <Marker
-                        key={`wehunt-stand-${index}`}
-                        position={[stand.latitude, stand.longitude]}
-                        icon={L.divIcon({
-                          className: 'custom-wehunt-stand-marker',
-                          html: `<div class="w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow-lg" title="WeHunt Såt: ${stand.name}"></div>`,
-                          iconSize: [20, 20],
-                          iconAnchor: [10, 10]
-                        })}
-                      >
-                        <Popup>
-                          <div className="text-sm">
-                            <strong>WeHunt Såt: {stand.name}</strong><br />
-                            {stand.description && <span>{stand.description}</span>}
-                          </div>
-                        </Popup>
-                      </Marker>
+                    {/* WeHunt Såtar (Hunting Areas) */}
+                    {showWeHuntStands && weHuntData?.stands && weHuntData.stands.map((area: any, index: number) => (
+                      area.points && area.points.length > 2 ? (
+                        <Polygon
+                          key={`wehunt-area-${index}`}
+                          positions={area.points.map((point: any) => [point.lat, point.lon]) as [number, number][]}
+                          pathOptions={{
+                            color: '#2563eb',
+                            weight: 2,
+                            opacity: 0.8,
+                            fillColor: '#2563eb',
+                            fillOpacity: 0.15,
+                            dashArray: '3, 6'
+                          }}
+                        >
+                          <Popup>
+                            <div className="text-sm">
+                              <strong>WeHunt Såt: {area.name}</strong><br />
+                              {area.description && <span>{area.description}</span>}
+                            </div>
+                          </Popup>
+                        </Polygon>
+                      ) : area.latitude && area.longitude ? (
+                        <Marker
+                          key={`wehunt-area-point-${index}`}
+                          position={[area.latitude, area.longitude]}
+                          icon={L.divIcon({
+                            className: 'custom-wehunt-area-marker',
+                            html: `<div class="w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow-lg" title="WeHunt Såt: ${area.name}"></div>`,
+                            iconSize: [20, 20],
+                            iconAnchor: [10, 10]
+                          })}
+                        >
+                          <Popup>
+                            <div className="text-sm">
+                              <strong>WeHunt Såt: {area.name}</strong><br />
+                              {area.description && <span>{area.description}</span>}
+                            </div>
+                          </Popup>
+                        </Marker>
+                      ) : null
                     ))}
 
                     {/* WeHunt Passes */}
