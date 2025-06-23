@@ -125,7 +125,7 @@ export default function PropertiesPage() {
   });
 
   const form = useForm<CreatePropertyData>({
-    resolver: zodResolver(createPropertySchema),
+    resolver: zodResolver(insertHuntingPropertySchema),
     defaultValues: {
       name: "",
       description: "",
@@ -136,13 +136,18 @@ export default function PropertiesPage() {
   });
 
   const onSubmit = (data: CreatePropertyData) => {
+    console.log('Form submitted with data:', data);
+    console.log('Boundary coordinates count:', data.boundaryCoordinates?.length);
     createPropertyMutation.mutate(data);
   };
 
   const handleBoundaryComplete = (coordinates: number[][], center: { lat: number; lng: number }) => {
+    console.log('Boundary complete:', coordinates.length, 'points');
     form.setValue("boundaryCoordinates", coordinates);
     form.setValue("centerLatitude", center.lat);
     form.setValue("centerLongitude", center.lng);
+    // Trigger form validation
+    form.trigger("boundaryCoordinates");
   };
 
   if (isLoading) {
@@ -272,6 +277,12 @@ export default function PropertiesPage() {
                       type="submit" 
                       disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
                       className="bg-orange-600 hover:bg-orange-700"
+                      onClick={() => {
+                        console.log('Save button clicked');
+                        console.log('Form values:', form.getValues());
+                        console.log('Form errors:', form.formState.errors);
+                        console.log('Boundary coordinates:', form.watch("boundaryCoordinates"));
+                      }}
                     >
                       {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
                     </Button>
