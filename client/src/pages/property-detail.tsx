@@ -1671,6 +1671,10 @@ export default function PropertyDetailPage() {
                       </Polygon>
                     ))}
 
+                    {/* Debug WeHunt filtering */}
+                    {areas && console.log('Areas with WeHunt categories:', areas.filter(a => a.weHuntCategory).map(a => ({ name: a.name, category: a.weHuntCategory })))}
+                    {console.log('Toggle states:', { showWeHuntBoundaries, showWeHuntStands, showWeHuntPasses })}
+
                     {/* WeHunt Boundaries */}
                     {showWeHuntBoundaries && areas && areas.filter((area: any) => area.weHuntCategory === 'boundaries').map((area: any) => (
                       <Polygon

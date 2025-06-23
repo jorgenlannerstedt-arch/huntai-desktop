@@ -1770,7 +1770,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const createdAreas = [];
       for (const areaData of huntingAreas) {
         try {
+          console.log(`Creating area in DB: ${areaData.name} with category: ${areaData.weHuntCategory}`);
           const area = await storage.createHuntingArea(propertyId, areaData);
+          console.log(`Created area with ID ${area.id} and category: ${area.weHuntCategory}`);
           createdAreas.push(area);
         } catch (error) {
           console.error(`Failed to create hunting area ${areaData.name}:`, error);

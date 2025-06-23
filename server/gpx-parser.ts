@@ -163,15 +163,36 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
     // Determine WeHunt category based on track name and data
     let weHuntCategory = null;
     const lowerName = track.name.toLowerCase();
+    const lowerDesc = (gpxData.description || '').toLowerCase();
     
-    if (lowerName.includes('gräns') || lowerName.includes('boundary') || lowerName.includes('område')) {
+    // More comprehensive WeHunt categorization
+    if (lowerName.includes('gräns') || lowerName.includes('boundary') || 
+        lowerName.includes('markgräns') || lowerName.includes('område') ||
+        lowerName.includes('border') || lowerName.includes('perimeter')) {
       weHuntCategory = 'boundaries';
-    } else if (lowerName.includes('såt') || lowerName.includes('jakt') || lowerName.includes('hunt')) {
+    } else if (lowerName.includes('såt') || lowerName.includes('jaktområde') || 
+               lowerName.includes('jakt') || lowerName.includes('hunt') ||
+               lowerName.includes('område') || lowerName.includes('area') ||
+               lowerName.includes('zon') || lowerName.includes('zone')) {
       weHuntCategory = 'stands';
-    } else if (lowerName.includes('pass') || lowerName.includes('väg') || lowerName.includes('stig')) {
+    } else if (lowerName.includes('pass') || lowerName.includes('väg') || 
+               lowerName.includes('stig') || lowerName.includes('led') ||
+               lowerName.includes('körväg') || lowerName.includes('path') ||
+               lowerName.includes('trail') || lowerName.includes('road')) {
       weHuntCategory = 'passes';
+    } else {
+      // Default categorization based on track characteristics
+      if (track.points.length > 50) {
+        weHuntCategory = 'boundaries'; // Long tracks are likely boundaries
+      } else if (track.points.length > 10) {
+        weHuntCategory = 'stands'; // Medium tracks are likely hunting areas
+      } else {
+        weHuntCategory = 'passes'; // Short tracks are likely paths
+      }
     }
 
+    console.log(`Creating hunting area: ${track.name} with WeHunt category: ${weHuntCategory} (points: ${track.points.length})`);
+    
     areas.push({
       name: track.name,
       description: `Importerat från WeHunt GPX - ${gpxData.name || ''}`.trim(),
