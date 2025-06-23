@@ -969,6 +969,65 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteProperty(id: number): Promise<void> {
+    // Check if property has hunts
+    const propertyHunts = await db.select({ id: hunts.id })
+      .from(hunts)
+      .where(eq(hunts.propertyId, id))
+      .limit(1);
+    
+    if (propertyHunts.length > 0) {
+      throw new Error('Cannot delete property with existing hunts. Please delete all hunts first.');
+    }
+    
+    // Check if property has hunting areas
+    const propertyAreas = await db.select({ id: huntingAreas.id })
+      .from(huntingAreas)
+      .where(eq(huntingAreas.propertyId, id))
+      .limit(1);
+    
+    if (propertyAreas.length > 0) {
+      // Delete hunting areas first
+      await db.delete(huntingAreas)
+        .where(eq(huntingAreas.propertyId, id));
+    }
+    
+    // Check if property has members
+    const propMembers = await db.select({ id: propertyMembers.id })
+      .from(propertyMembers)
+      .where(eq(propertyMembers.propertyId, id))
+      .limit(1);
+    
+    if (propMembers.length > 0) {
+      // Delete property members first
+      await db.delete(propertyMembers)
+        .where(eq(propertyMembers.propertyId, id));
+    }
+    
+    // Check if property has guest invitations
+    const guestInvites = await db.select({ id: guestHunterInvitations.id })
+      .from(guestHunterInvitations)
+      .where(eq(guestHunterInvitations.propertyId, id))
+      .limit(1);
+    
+    if (guestInvites.length > 0) {
+      // Delete guest invitations first
+      await db.delete(guestHunterInvitations)
+        .where(eq(guestHunterInvitations.propertyId, id));
+    }
+    
+    // Check if property has hunting stands
+    const propertyStands = await db.select({ id: huntingStands.id })
+      .from(huntingStands)
+      .where(eq(huntingStands.propertyId, id))
+      .limit(1);
+    
+    if (propertyStands.length > 0) {
+      // Delete hunting stands first
+      await db.delete(huntingStands)
+        .where(eq(huntingStands.propertyId, id));
+    }
+    
+    // Finally delete the property
     await db.delete(huntingProperties)
       .where(eq(huntingProperties.id, id));
   }

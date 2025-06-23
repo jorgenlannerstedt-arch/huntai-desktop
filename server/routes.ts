@@ -1390,7 +1390,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error) {
       console.error("Error deleting property:", error);
-      res.status(500).json({ message: "Misslyckades att ta bort fastighet" });
+      if (error.message?.includes('Cannot delete property with existing hunts')) {
+        res.status(400).json({ message: "Kan inte radera fastighet med befintliga jakter. Ta bort alla jakter först." });
+      } else {
+        res.status(500).json({ message: "Misslyckades att ta bort fastighet" });
+      }
     }
   });
 
