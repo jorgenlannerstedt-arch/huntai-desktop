@@ -1788,29 +1788,13 @@ export default function PropertyDetailPage() {
                               transform: translateX(-50%);
                               width: 24px;
                               height: 24px;
-                              background: #2563eb;
+                              background: #dc2626;
                               border: 2px solid white;
                               border-radius: 50% 50% 50% 0;
                               transform: translateX(-50%) rotate(-45deg);
                               box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                             "></div>
-                            <div style="
-                              position: absolute;
-                              bottom: 6px;
-                              left: 50%;
-                              transform: translateX(-50%);
-                              width: 12px;
-                              height: 12px;
-                              background: white;
-                              border-radius: 50%;
-                              display: flex;
-                              align-items: center;
-                              justify-content: center;
-                              font-size: 8px;
-                              font-weight: bold;
-                              color: #2563eb;
-                              z-index: 1;
-                            ">📍</div>
+
                           </div>`,
                           iconSize: [24, 30],
                           iconAnchor: [12, 30]
