@@ -1721,6 +1721,66 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Update hunting stand position
+  app.patch('/api/hunting-stands/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const standId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      const { latitude, longitude } = req.body;
+      
+      // Get the hunting stand and verify ownership through property
+      const stand = await storage.getHuntingStand(standId);
+      if (!stand) {
+        return res.status(404).json({ message: "Hunting stand not found" });
+      }
+      
+      const property = await storage.getProperty(stand.propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      if (latitude === undefined || longitude === undefined) {
+        return res.status(400).json({ message: "Latitude and longitude are required" });
+      }
+      
+      const updateData = {
+        latitude: Number(latitude),
+        longitude: Number(longitude)
+      };
+      
+      const updatedStand = await storage.updateHuntingStand(standId, updateData);
+      res.json(updatedStand);
+    } catch (error) {
+      console.error("Error updating hunting stand:", error);
+      res.status(500).json({ message: "Failed to update hunting stand" });
+    }
+  });
+
+  // Delete hunting stand
+  app.delete('/api/hunting-stands/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const standId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Get the hunting stand and verify ownership through property
+      const stand = await storage.getHuntingStand(standId);
+      if (!stand) {
+        return res.status(404).json({ message: "Hunting stand not found" });
+      }
+      
+      const property = await storage.getProperty(stand.propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      await storage.deleteHuntingStand(standId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting hunting stand:", error);
+      res.status(500).json({ message: "Failed to delete hunting stand" });
+    }
+  });
+
   app.post('/api/properties/:id/stands', isAuthenticated, upload.single('standsFile'), async (req: any, res) => {
     try {
       const propertyId = parseInt(req.params.id);
