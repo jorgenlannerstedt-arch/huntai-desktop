@@ -969,15 +969,29 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteProperty(id: number): Promise<void> {
-    // Check if property has hunts
+    // Delete all hunts and their related data first
     const propertyHunts = await db.select({ id: hunts.id })
       .from(hunts)
-      .where(eq(hunts.propertyId, id))
-      .limit(1);
+      .where(eq(hunts.propertyId, id));
     
-    if (propertyHunts.length > 0) {
-      throw new Error('Cannot delete property with existing hunts. Please delete all hunts first.');
+    // Delete hunt-related data for each hunt
+    for (const hunt of propertyHunts) {
+      // Delete hunt images
+      await db.delete(huntImages)
+        .where(eq(huntImages.huntId, hunt.id));
+      
+      // Delete hunt likes
+      await db.delete(huntLikes)
+        .where(eq(huntLikes.huntId, hunt.id));
+      
+      // Delete hunt comments
+      await db.delete(huntComments)
+        .where(eq(huntComments.huntId, hunt.id));
     }
+    
+    // Delete all hunts for this property
+    await db.delete(hunts)
+      .where(eq(hunts.propertyId, id));
     
     // Check if property has hunting areas
     const propertyAreas = await db.select({ id: huntingAreas.id })

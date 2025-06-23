@@ -1386,15 +1386,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete('/api/properties/:id', isAuthenticated, async (req: any, res) => {
     try {
       const propertyId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Check if user owns this property
+      const property = await storage.getProperty(propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Endast ägaren kan radera fastigheten" });
+      }
+      
       await storage.deleteProperty(propertyId);
-      res.json({ success: true });
+      res.json({ success: true, message: "Fastighet raderad tillsammans med alla relaterade jakter och data" });
     } catch (error) {
       console.error("Error deleting property:", error);
-      if (error.message?.includes('Cannot delete property with existing hunts')) {
-        res.status(400).json({ message: "Kan inte radera fastighet med befintliga jakter. Ta bort alla jakter först." });
-      } else {
-        res.status(500).json({ message: "Misslyckades att ta bort fastighet" });
-      }
+      res.status(500).json({ message: "Misslyckades att ta bort fastighet" });
     }
   });
 
