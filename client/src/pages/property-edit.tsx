@@ -525,10 +525,12 @@ export default function PropertyEditPage() {
   return (
     <>
       <Navigation />
-      <div className="container mx-auto p-6">
-        <div className="flex items-center gap-4 mb-6">
-          <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
-          <div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="mb-6">
+          <div className="flex justify-start mb-4">
+            <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
+          </div>
+          <div className="text-left">
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
             <p className="text-gray-600 dark:text-gray-400">
               Uppdatera information och gränser för jaktmarken
