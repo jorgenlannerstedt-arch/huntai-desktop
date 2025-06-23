@@ -976,6 +976,10 @@ export class DatabaseStorage implements IStorage {
     
     // Delete hunt-related data for each hunt
     for (const hunt of propertyHunts) {
+      // Delete notifications related to this hunt
+      await db.delete(notifications)
+        .where(eq(notifications.huntId, hunt.id));
+      
       // Delete hunt images
       await db.delete(huntImages)
         .where(eq(huntImages.huntId, hunt.id));
