@@ -174,8 +174,8 @@ export default function PropertyDetailPage() {
   const [standEditName, setStandEditName] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(15);
   const [showInviteDialog, setShowInviteDialog] = useState(false);
-  const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string}>>([
-    {name: "", email: "", phone: ""}
+  const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string, role: string}>>([
+    {name: "", email: "", phone: "", role: "contributor"}
   ]);
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
@@ -450,13 +450,14 @@ export default function PropertyDetailPage() {
   const handleInviteMultipleHunters = () => {
     for (const invite of inviteList) {
       if (invite.name.trim() && (invite.email.trim() || invite.phone.trim())) {
-        const inviteData: { email?: string; phone?: string } = {};
+        const inviteData: { email?: string; phone?: string; role?: string } = {};
         if (invite.email.trim()) {
           inviteData.email = invite.email.trim();
         }
         if (invite.phone.trim()) {
           inviteData.phone = invite.phone.trim();
         }
+        inviteData.role = invite.role;
         inviteHunterMutation.mutate(inviteData);
       }
     }
@@ -1009,7 +1010,7 @@ export default function PropertyDetailPage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setInviteList([...inviteList, {name: "", email: "", phone: ""}])}
+                      onClick={() => setInviteList([...inviteList, {name: "", email: "", phone: "", role: "contributor"}])}
                     >
                       <Plus className="h-4 w-4 mr-1" />
                       Lägg till
@@ -1101,7 +1102,7 @@ export default function PropertyDetailPage() {
                     variant="outline"
                     onClick={() => {
                       setShowInviteDialog(false);
-                      setInviteList([{name: "", email: "", phone: ""}]);
+                      setInviteList([{name: "", email: "", phone: "", role: "contributor"}]);
                     }}
                   >
                     Avbryt
