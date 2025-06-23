@@ -347,26 +347,50 @@ export default function PropertyEditPage() {
                       }}
                       huntingStands={huntingStands}
                       onStandUpdate={(standId, newPosition) => {
+                        console.log('Updating hunting stand position:', standId, newPosition);
                         // Update hunting stand position
                         const updateData = {
                           latitude: newPosition.lat,
                           longitude: newPosition.lng
                         };
-                        fetch(`/api/hunting-stands/${standId}`, {
-                          method: 'PATCH',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify(updateData)
-                        }).then(() => {
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                        }).catch(console.error);
+                        apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
+                          .then(() => {
+                            console.log('Successfully updated hunting stand position');
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            toast({
+                              title: "Pass flyttat",
+                              description: "Pass position uppdaterad framgångsrikt.",
+                            });
+                          })
+                          .catch((error) => {
+                            console.error('Error updating hunting stand position:', error);
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte flytta pass.",
+                              variant: "destructive",
+                            });
+                          });
                       }}
                       onStandDelete={(standId) => {
+                        console.log('Deleting hunting stand:', standId);
                         // Delete hunting stand
-                        fetch(`/api/hunting-stands/${standId}`, {
-                          method: 'DELETE'
-                        }).then(() => {
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                        }).catch(console.error);
+                        apiRequest(`/api/hunting-stands/${standId}`, 'DELETE')
+                          .then(() => {
+                            console.log('Successfully deleted hunting stand');
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            toast({
+                              title: "Pass borttaget",
+                              description: "Pass har tagits bort framgångsrikt.",
+                            });
+                          })
+                          .catch((error) => {
+                            console.error('Error deleting hunting stand:', error);
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte ta bort pass.",
+                              variant: "destructive",
+                            });
+                          });
                       }}
                       onStandAdd={(position) => {
                         console.log('Creating new hunting stand at:', position);
