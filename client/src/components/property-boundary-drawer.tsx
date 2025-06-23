@@ -263,21 +263,32 @@ export default function PropertyBoundaryDrawer({
   };
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
-    const newCoordinates = [...coordinates, [lat, lng]];
-    setCoordinates(newCoordinates);
-    
-    if (newCoordinates.length >= 3) {
-      // Calculate center of polygon
-      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-      const center = {
-        lat: latSum / newCoordinates.length,
-        lng: lngSum / newCoordinates.length
-      };
-      
-      onBoundaryComplete(newCoordinates, center);
+    if (isAddingStand) {
+      // Add new hunting stand
+      if (onStandAdd) {
+        onStandAdd({ lat, lng });
+      }
+      setIsAddingStand(false);
+      return;
     }
-  }, [coordinates, onBoundaryComplete]);
+    
+    if (editMode) {
+      const newCoordinates = [...coordinates, [lat, lng]];
+      setCoordinates(newCoordinates);
+      
+      if (newCoordinates.length >= 3) {
+        // Calculate center of polygon
+        const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const center = {
+          lat: latSum / newCoordinates.length,
+          lng: lngSum / newCoordinates.length
+        };
+        
+        onBoundaryComplete(newCoordinates, center);
+      }
+    }
+  }, [coordinates, onBoundaryComplete, isAddingStand, editMode, onStandAdd]);
 
   const clearCoordinates = () => {
     setCoordinates([]);
@@ -435,6 +446,17 @@ export default function PropertyBoundaryDrawer({
               </AlertDialogContent>
             </AlertDialog>
           )}
+          {editMode && (
+            <Button
+              type="button"
+              variant={isAddingStand ? "default" : "outline"}
+              size="sm"
+              onClick={() => setIsAddingStand(!isAddingStand)}
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              {isAddingStand ? "Klicka för att lägga till pass" : "Lägg till pass"}
+            </Button>
+          )}
         </div>
       </div>
       
@@ -507,6 +529,49 @@ export default function PropertyBoundaryDrawer({
               ))}
             </div>
           ))}
+
+          {/* Render hunting stands */}
+          {huntingStands.map(stand => (
+            <Marker
+              key={`stand-${stand.id}`}
+              position={[stand.latitude, stand.longitude]}
+              icon={L.divIcon({
+                className: 'hunting-stand-marker',
+                html: `<div style="
+                  width: 20px;
+                  height: 20px;
+                  background: ${editMode ? '#dc2626' : '#16a34a'};
+                  border: 2px solid white;
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 10px;
+                  font-weight: bold;
+                  color: white;
+                  cursor: pointer;
+                  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                ">${stand.name}</div>`,
+                iconSize: [24, 24],
+                iconAnchor: [12, 12],
+              })}
+              draggable={editMode}
+              eventHandlers={{
+                dragend: (e) => {
+                  const marker = e.target;
+                  const position = marker.getLatLng();
+                  if (onStandUpdate) {
+                    onStandUpdate(stand.id, { lat: position.lat, lng: position.lng });
+                  }
+                },
+                dblclick: () => {
+                  if (editMode && onStandDelete) {
+                    onStandDelete(stand.id);
+                  }
+                }
+              }}
+            />
+          ))}
           
           {/* Show polygon if we have at least 3 points */}
           {coordinates.length >= 3 && (
@@ -572,6 +637,16 @@ export default function PropertyBoundaryDrawer({
             <Plus className="h-4 w-4 mr-1" />
             Lägg till Jaktområde
           </Button>
+        )}
+        {isAddingStand && (
+          <div className="absolute top-2 left-2 bg-blue-500 text-white px-3 py-1 rounded text-sm z-10">
+            Klicka på kartan för att lägga till ett pass
+          </div>
+        )}
+        {editMode && huntingStands.length > 0 && (
+          <div className="absolute top-2 right-2 bg-gray-800 text-white px-3 py-1 rounded text-sm z-10">
+            Dra pass för att flytta • Dubbelklicka för att ta bort
+          </div>
         )}
       </div>
     </div>
