@@ -1687,6 +1687,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create individual hunting stand (manual creation)
+  app.post('/api/properties/:id/stands/manual', isAuthenticated, async (req: any, res) => {
+    try {
+      const propertyId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Verify property ownership
+      const property = await storage.getProperty(propertyId);
+      if (!property || property.ownerId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      const { name, description, latitude, longitude, standType } = req.body;
+      
+      if (!name || !latitude || !longitude) {
+        return res.status(400).json({ message: "Name, latitude and longitude are required" });
+      }
+      
+      const standData = {
+        name: String(name),
+        description: String(description || ""),
+        latitude: Number(latitude),
+        longitude: Number(longitude),
+        standType: String(standType || "pass")
+      };
+      
+      const newStand = await storage.createHuntingStand(propertyId, standData);
+      res.json(newStand);
+    } catch (error) {
+      console.error("Error creating hunting stand:", error);
+      res.status(500).json({ message: "Failed to create hunting stand" });
+    }
+  });
+
   app.post('/api/properties/:id/stands', isAuthenticated, upload.single('standsFile'), async (req: any, res) => {
     try {
       const propertyId = parseInt(req.params.id);

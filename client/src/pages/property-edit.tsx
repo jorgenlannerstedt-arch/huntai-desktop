@@ -379,7 +379,7 @@ export default function PropertyEditPage() {
                           standType: "pass"
                         };
                         
-                        apiRequest(`/api/properties/${params?.id}/stands`, 'POST', standData)
+                        apiRequest(`/api/properties/${params?.id}/stands/manual`, 'POST', standData)
                           .then(() => {
                             console.log('Successfully created hunting stand');
                             queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
