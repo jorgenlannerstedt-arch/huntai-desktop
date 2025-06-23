@@ -616,15 +616,31 @@ export default function PropertyBoundaryDrawer({
                       marker.dragging.enable();
                     }
                   },
+                  click: (e) => {
+                    // Prevent click from bubbling to map
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                  },
+                  mousedown: (e) => {
+                    // Prevent mousedown from bubbling to map
+                    e.originalEvent?.stopPropagation();
+                    L.DomEvent.stopPropagation(e);
+                  },
                   ...(editMode && {
                     dragstart: (e) => {
                       console.log('Started dragging stand:', stand.id);
                       setDraggingStandId(stand.id);
                       const marker = e.target;
                       marker.setZIndexOffset(1000);
+                      // Prevent event bubbling
+                      e.originalEvent?.stopPropagation();
+                      L.DomEvent.stopPropagation(e);
                     },
                     drag: (e) => {
                       console.log('Dragging stand:', stand.id);
+                      // Prevent event bubbling
+                      e.originalEvent?.stopPropagation();
+                      L.DomEvent.stopPropagation(e);
                     },
                     dragend: (e) => {
                       console.log('Finished dragging stand:', stand.id);
@@ -635,6 +651,10 @@ export default function PropertyBoundaryDrawer({
                       
                       marker.setZIndexOffset(0);
                       
+                      // Prevent event bubbling
+                      e.originalEvent?.stopPropagation();
+                      L.DomEvent.stopPropagation(e);
+                      
                       if (onStandUpdate) {
                         console.log('Calling onStandUpdate with:', stand.id, { lat: position.lat, lng: position.lng });
                         onStandUpdate(stand.id, { lat: position.lat, lng: position.lng });
@@ -642,8 +662,12 @@ export default function PropertyBoundaryDrawer({
                         console.error('onStandUpdate is not defined');
                       }
                     },
-                    dblclick: () => {
+                    dblclick: (e) => {
                       console.log('Double clicked stand:', stand.id, 'editMode:', editMode);
+                      // Prevent event bubbling
+                      e.originalEvent?.stopPropagation();
+                      L.DomEvent.stopPropagation(e);
+                      
                       if (editMode && onStandDelete) {
                         console.log('Calling onStandDelete with:', stand.id);
                         onStandDelete(stand.id);
