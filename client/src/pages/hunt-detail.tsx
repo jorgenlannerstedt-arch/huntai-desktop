@@ -479,15 +479,15 @@ export default function HuntDetail() {
                       </div>
                     </div>
 
-                    {/* Rad 2: Jaktmark, Plats och Pass */}
+                    {/* Rad 2: Plats, Jaktmark och Pass */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                      <div>
-                        <p className="text-sm text-gray-500 font-medium">Jaktmark</p>
-                        <p className="text-charcoal">{hunt.property?.name || 'Ej registrerat'}</p>
-                      </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Plats</p>
                         <p className="text-charcoal">{formatLocation(hunt.location)}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Jaktmark</p>
+                        <p className="text-charcoal">{hunt.property?.name || 'Ej registrerat'}</p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Pass</p>
