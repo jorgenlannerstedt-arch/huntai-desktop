@@ -260,8 +260,24 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getHunt(id: number): Promise<Hunt | undefined> {
-    const [hunt] = await db.select().from(hunts).where(eq(hunts.id, id));
-    return hunt;
+    const result = await db
+      .select({
+        hunt: hunts,
+        property: huntingProperties,
+      })
+      .from(hunts)
+      .leftJoin(huntingProperties, eq(hunts.propertyId, huntingProperties.id))
+      .where(eq(hunts.id, id));
+    
+    if (result.length === 0) {
+      return undefined;
+    }
+    
+    const { hunt, property } = result[0];
+    return {
+      ...hunt,
+      property: property || undefined,
+    } as Hunt & { property?: HuntingProperty };
   }
 
   async updateHunt(id: number, updates: Partial<Hunt>): Promise<Hunt> {

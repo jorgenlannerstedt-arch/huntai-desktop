@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Fixed hunt detail property name display by adding database relationship
+- June 24, 2025: ✓ Added property selection dropdown to hunt detail edit form
 - June 24, 2025: ✓ Enhanced hunt detail view with animal type, property name, and satellite map view
 - June 24, 2025: ✓ Added djurtyp (tjur, kalv etc) display in hunt information
 - June 24, 2025: ✓ Added jaktmark (hunting property name) to hunt details
