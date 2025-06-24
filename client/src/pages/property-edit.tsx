@@ -115,13 +115,10 @@ export default function PropertyEdit() {
 
   const updateStandMutation = useMutation({
     mutationFn: async (stand: any) => {
-      return apiRequest(`/api/properties/${params?.id}/stands/${stand.id}`, {
-        method: 'PATCH',
-        body: {
-          name: stand.name,
-          latitude: stand.latitude,
-          longitude: stand.longitude,
-        },
+      return apiRequest(`/api/properties/${params?.id}/stands/${stand.id}`, 'PATCH', {
+        name: stand.name,
+        latitude: stand.latitude,
+        longitude: stand.longitude,
       });
     },
     onSuccess: () => {
@@ -142,9 +139,7 @@ export default function PropertyEdit() {
 
   const deleteStandMutation = useMutation({
     mutationFn: async (standId: number) => {
-      return apiRequest(`/api/properties/${params?.id}/stands/${standId}`, {
-        method: 'DELETE',
-      });
+      return apiRequest(`/api/properties/${params?.id}/stands/${standId}`, 'DELETE');
     },
     onSuccess: () => {
       toast({
