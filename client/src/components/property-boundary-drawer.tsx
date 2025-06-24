@@ -183,22 +183,22 @@ export default function PropertyBoundaryDrawer({
   className = "",
   initialBoundary = [],
   editMode = false,
-  onAddHuntingArea,
+  onAddHuntingArea = () => {},
   showAddAreaButton = false,
   propertyBoundary = [],
   initialCenter,
   existingAreas = [],
-  onAreaUpdate,
+  onAreaUpdate = () => {},
   huntingStands = [],
-  onStandUpdate,
-  onStandDelete,
-  onStandAdd,
-  onStandClick,
-  onStandEdit,
+  onStandUpdate = () => {},
+  onStandDelete = () => {},
+  onStandAdd = () => {},
+  onStandClick = () => {},
+  onStandEdit = () => {},
   huntingStandSearch = "",
-  onHuntingStandSearchChange,
+  onHuntingStandSearchChange = () => {},
   showStandNames = false,
-  onShowStandNamesChange,
+  onShowStandNamesChange = () => {},
   onAreaAdd = () => {},
   onPassAdd = () => {}
 }: PropertyBoundaryDrawerProps) {
@@ -323,7 +323,7 @@ export default function PropertyBoundaryDrawer({
   const handleMapClick = useCallback((lat: number, lng: number) => {
     console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'isAddingArea:', isAddingArea, 'isAddingPass:', isAddingPass);
     
-    if (isAddingStand && onStandAdd) {
+    if (isAddingStand) {
       console.log('Adding hunting stand at:', lat, lng);
       onStandAdd({ lat, lng });
       setIsAddingStand(false);
@@ -970,7 +970,7 @@ export default function PropertyBoundaryDrawer({
       
       <div className="mt-3 flex justify-between items-end">
         <div className="text-xs text-gray-500">
-          {editMode ? (
+          {editMode && (
             <>
               <div className="mb-1">
                 <strong>Orange punkter:</strong> Dra för att flytta gränser. Dubbelklicka för att ta bort (minst 3 punkter krävs).
@@ -982,7 +982,7 @@ export default function PropertyBoundaryDrawer({
                 <strong>Tom kartyta:</strong> Klicka för att lägga till nya punkter.
               </div>
             </>
-          ) : null}
+          )}
         </div>
         {showAddAreaButton && editMode && onAddHuntingArea && (
           <Button
