@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Fixed hunt form background scaling to match Älg page implementation
+- June 24, 2025: ✓ Resolved double navigation issue by moving layout to AddHunt page
 - June 24, 2025: ✓ Fixed hunt form background image to match trophy pages (like Älg)
 - June 24, 2025: ✓ Changed pass field from dropdown to text input for free-form entry
 - June 24, 2025: ✓ Resolved Leaflet map initialization error when selecting hunting properties
