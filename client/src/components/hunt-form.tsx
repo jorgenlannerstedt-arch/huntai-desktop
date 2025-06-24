@@ -1126,7 +1126,6 @@ export default function HuntForm() {
               </Button>
             </div>
           </form>
-          </form>
         </Form>
           </CardContent>
         </Card>
