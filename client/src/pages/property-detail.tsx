@@ -615,6 +615,7 @@ export default function PropertyDetailPage() {
       setHuntStartDate("");
       setHuntEndDate("");
       setAssignedStands([{standName: "", description: "Såt 1"}]);
+      setAssignedStands([{standName: "", description: "Såt 1"}]);
       setShowGuestInviteDialog(false);
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
     },
@@ -1167,7 +1168,7 @@ export default function PropertyDetailPage() {
 
           {/* Guest Hunter Invitation Dialog */}
           <Dialog open={showGuestInviteDialog} onOpenChange={setShowGuestInviteDialog}>
-            <DialogContent className="max-w-md">
+            <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>Bjud in Gästjägare</DialogTitle>
               </DialogHeader>
@@ -1289,7 +1290,15 @@ export default function PropertyDetailPage() {
                   </Button>
                   <Button
                     variant="outline"
-                    onClick={() => setShowGuestInviteDialog(false)}
+                    onClick={() => {
+                      setShowGuestInviteDialog(false);
+                      setGuestName("");
+                      setGuestPhone("");
+                      setGuestEmail("");
+                      setHuntStartDate("");
+                      setHuntEndDate("");
+                      setAssignedStands([{standName: "", description: "Såt 1"}]);
+                    }}
                     className="flex-1"
                   >
                     Avbryt
