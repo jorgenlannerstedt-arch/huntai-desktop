@@ -359,6 +359,15 @@ export default function FullscreenMapEditor({
                     <RotateCcw className="h-4 w-4 mr-2" />
                     Rensa ritning
                   </Button>
+                  <Button
+                    onClick={handleSave}
+                    disabled={coordinates.length < 3}
+                    size="sm"
+                    className="w-full"
+                  >
+                    <Save className="h-4 w-4 mr-2" />
+                    Spara
+                  </Button>
                   {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                     <Button
                       variant="outline"
@@ -376,6 +385,11 @@ export default function FullscreenMapEditor({
                       <Trash2 className="h-4 w-4 mr-2" />
                       Radera ritad gräns
                     </Button>
+                  )}
+                  {coordinates.length > 0 && coordinates.length < 3 && (
+                    <p className="text-xs text-orange-600 mt-2">
+                      Minst 3 punkter krävs för att spara gränser
+                    </p>
                   )}
                 </div>
               </CardContent>
@@ -418,28 +432,14 @@ export default function FullscreenMapEditor({
           <div className="p-4 border-t border-gray-200 bg-white">
             <div className="flex gap-2">
               <Button
-                onClick={handleSave}
-                disabled={coordinates.length < 3}
-                className="flex-1"
-              >
-                <Save className="h-4 w-4 mr-2" />
-                {coordinates.length > 0 
-                  ? `Spara gränser (${coordinates.length} punkter)` 
-                  : 'Spara gränser'
-                }
-              </Button>
-              <Button
                 variant="outline"
                 onClick={onClose}
+                className="flex-1"
               >
-                Avbryt
+                <X className="h-4 w-4 mr-2" />
+                Stäng kartan
               </Button>
             </div>
-            {coordinates.length > 0 && coordinates.length < 3 && (
-              <p className="text-xs text-orange-600 mt-2">
-                Minst 3 punkter krävs för att spara gränser
-              </p>
-            )}
             {coordinates.length === 0 && (
               <p className="text-xs text-gray-500 mt-2">
                 Jaktpass som flyttas sparas automatiskt. Klicka på kartan för att rita nya gränser.
