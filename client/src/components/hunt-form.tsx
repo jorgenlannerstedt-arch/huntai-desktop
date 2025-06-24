@@ -639,6 +639,8 @@ export default function HuntForm() {
                           setSelectedPropertyId(propertyId || null);
                           // Reset hunting stand selection when property changes
                           form.setValue("pass", "");
+                          // Force map re-render to prevent Leaflet errors
+                          setMapKey(prev => prev + 1);
                         }} value={field.value?.toString() || "none"}>
                           <FormControl>
                             <SelectTrigger className="focus:ring-forest">
@@ -660,7 +662,7 @@ export default function HuntForm() {
                   />
 
                   {/* Hunting Stand Selection - shown when property is selected */}
-                  {selectedPropertyId && (
+                  {selectedPropertyId && huntingStands && (
                     <FormField
                       control={form.control}
                       name="pass"
@@ -675,7 +677,7 @@ export default function HuntForm() {
                             </FormControl>
                             <SelectContent>
                               <SelectItem value="">Inget pass</SelectItem>
-                              {huntingStands.map((stand) => (
+                              {huntingStands.map((stand: any) => (
                                 <SelectItem key={stand.id} value={stand.name}>
                                   {stand.name}
                                 </SelectItem>
