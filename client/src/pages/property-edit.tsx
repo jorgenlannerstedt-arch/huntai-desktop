@@ -378,14 +378,6 @@ export default function PropertyEditPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle>Karta</CardTitle>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsFullscreen(!isFullscreen)}
-            >
-              <Maximize className="h-4 w-4 mr-2" />
-              Helskärm
-            </Button>
           </CardHeader>
           <CardContent className="p-6">
             {property && (
