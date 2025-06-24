@@ -963,14 +963,6 @@ export default function PropertyDetailPage() {
                 <h4 className="font-medium text-sm mb-3">Jaktområden</h4>
                 <div className="space-y-2">
                   <Button
-                    onClick={() => setShowAreaDialog(true)}
-                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
-                    variant="outline"
-                  >
-                    <Plus className="h-4 w-4 mr-2" />
-                    Lägg till område
-                  </Button>
-                  <Button
                     onClick={() => setShowGPXImportDialog(true)}
                     className="w-full bg-white text-black border border-black hover:bg-gray-50"
                     variant="outline"
