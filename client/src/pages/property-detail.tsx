@@ -972,14 +972,7 @@ export default function PropertyDetailPage() {
                     <Users className="h-4 w-4 mr-2" />
                     Visa medlemmar ({members.length})
                   </Button>
-                  <Button
-                    onClick={() => setShowGuestInviteDialog(true)}
-                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
-                    variant="outline"
-                  >
-                    <UserPlus className="h-4 w-4 mr-2" />
-                    Bjud in Gästjägare
-                  </Button>
+
                 </div>
               </div>
 
