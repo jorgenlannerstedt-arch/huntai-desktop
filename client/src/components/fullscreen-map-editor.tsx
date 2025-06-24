@@ -256,6 +256,15 @@ export default function FullscreenMapEditor({
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
+                  <Calculator className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">
+                    {property.boundaryCoordinates && property.boundaryCoordinates.length > 2 
+                      ? `${calculatePropertyArea(property.boundaryCoordinates).toFixed(1)} ha`
+                      : 'Ej definierad'
+                    }
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
                   <Navigation className="h-4 w-4 text-gray-400" />
                   <span className="text-sm">{existingAreas.length} områden</span>
                 </div>
