@@ -353,9 +353,9 @@ export default function FullscreenMapEditor({
         {/* Sidebar */}
         <div className="w-full md:w-80 bg-gray-50 border-l border-gray-200 flex flex-col">
           {/* Header */}
-          <div className="p-4 border-b border-gray-200 bg-white">
+          <div className="p-2 sm:p-4 border-b border-gray-200 bg-white">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Kartredigerare</h2>
+              <h2 className="text-base sm:text-lg font-semibold">Kartredigerare</h2>
               <Button
                 variant="ghost"
                 size="sm"
@@ -364,11 +364,11 @@ export default function FullscreenMapEditor({
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            <p className="text-sm text-gray-600 mt-1">{property.name}</p>
+            <p className="text-xs sm:text-sm text-gray-600 mt-1">{property.name}</p>
           </div>
 
           {/* Content */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="flex-1 overflow-y-auto p-2 sm:p-4 space-y-3 sm:space-y-4">
             {/* Layer Controls */}
             <Card>
               <CardHeader>

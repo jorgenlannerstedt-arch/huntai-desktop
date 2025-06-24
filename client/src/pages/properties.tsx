@@ -285,7 +285,6 @@ export default function PropertiesPage() {
               </Form>
               </DialogContent>
             </Dialog>
-          </div>
         </div>
         
         <div className="mb-6">
