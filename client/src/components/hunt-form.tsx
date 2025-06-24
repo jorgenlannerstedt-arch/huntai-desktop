@@ -105,14 +105,16 @@ export default function HuntForm() {
   });
 
   // Fetch hunt list background image
-  useQuery({
+  const { data: backgroundData } = useQuery({
     queryKey: ["/api/hunt-list-background"],
-    onSuccess: (data: any) => {
-      if (data?.imageUrl) {
-        setBackgroundImage(data.imageUrl);
-      }
-    },
   });
+
+  // Set background image when data is available
+  useEffect(() => {
+    if (backgroundData?.imageUrl) {
+      setBackgroundImage(backgroundData.imageUrl);
+    }
+  }, [backgroundData]);
 
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
