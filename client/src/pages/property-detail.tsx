@@ -976,7 +976,7 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
-              <div className="pt-4 space-y-3">
+              <div className="border-t pt-2 space-y-3">
                 <Button
                   onClick={handleDeleteProperty}
                   disabled={deletePropertyMutation.isPending}
