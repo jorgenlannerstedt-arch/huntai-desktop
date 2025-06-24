@@ -45,6 +45,7 @@ export default function PropertyEditPage() {
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [isMapFullscreen, setIsMapFullscreen] = useState<boolean>(false);
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState<string>("");
 
