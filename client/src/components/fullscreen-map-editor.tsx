@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents, Marker } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, Tooltip } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3, Trash2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3, Trash2, Edit2 } from "lucide-react";
 
 interface FullscreenMapEditorProps {
   isOpen: boolean;
@@ -21,6 +24,8 @@ interface FullscreenMapEditorProps {
   existingAreas?: any[];
   huntingStands?: any[];
   onSave: (coordinates: number[][], center: { lat: number; lng: number }) => void;
+  onStandUpdate?: (stand: any) => void;
+  onStandDelete?: (standId: number) => void;
 }
 
 function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -46,13 +51,18 @@ export default function FullscreenMapEditor({
   property,
   existingAreas = [],
   huntingStands = [],
-  onSave
+  onSave,
+  onStandUpdate,
+  onStandDelete
 }: FullscreenMapEditorProps) {
   // Fixed hooks - always called
   const [coordinates, setCoordinates] = useState<number[][]>([]);
   const [showBoundary, setShowBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
+  const [editingStand, setEditingStand] = useState<any>(null);
+  const [editStandName, setEditStandName] = useState("");
+  const [draggedStand, setDraggedStand] = useState<any>(null);
   
   // Calculate area in hectares using the Shoelace formula
   const calculatePropertyArea = (coordinates: number[][]) => {
@@ -184,7 +194,34 @@ export default function FullscreenMapEditor({
               <Marker
                 key={stand.id}
                 position={[stand.latitude, stand.longitude]}
-              />
+                draggable={true}
+                eventHandlers={{
+                  dragend: (e) => {
+                    const newPos = e.target.getLatLng();
+                    const updatedStand = {
+                      ...stand,
+                      latitude: newPos.lat,
+                      longitude: newPos.lng
+                    };
+                    if (onStandUpdate) {
+                      onStandUpdate(updatedStand);
+                    }
+                  },
+                  click: () => {
+                    setEditingStand(stand);
+                    setEditStandName(stand.name);
+                  }
+                }}
+              >
+                <Tooltip permanent direction="top" offset={[0, -10]}>
+                  <div className="text-center">
+                    <div className="font-medium">{stand.name}</div>
+                    <div className="text-xs text-gray-600">
+                      Klicka för att redigera
+                    </div>
+                  </div>
+                </Tooltip>
+              </Marker>
             ))}
           </MapContainer>
         </div>
@@ -351,6 +388,56 @@ export default function FullscreenMapEditor({
           </div>
         </div>
       </div>
+
+      {/* Stand Edit Dialog */}
+      <Dialog open={!!editingStand} onOpenChange={() => setEditingStand(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Redigera jaktpass</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="stand-name">Namn</Label>
+              <Input
+                id="stand-name"
+                value={editStandName}
+                onChange={(e) => setEditStandName(e.target.value)}
+                placeholder="Ange passnamn"
+              />
+            </div>
+            <div className="flex gap-2">
+              <Button
+                onClick={() => {
+                  if (editingStand && onStandUpdate) {
+                    onStandUpdate({
+                      ...editingStand,
+                      name: editStandName
+                    });
+                  }
+                  setEditingStand(null);
+                }}
+                className="flex-1"
+              >
+                <Save className="h-4 w-4 mr-2" />
+                Spara
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  if (editingStand && onStandDelete && window.confirm(`Är du säker på att du vill radera ${editingStand.name}?`)) {
+                    onStandDelete(editingStand.id);
+                  }
+                  setEditingStand(null);
+                }}
+                className="text-red-600 hover:text-red-700"
+              >
+                <Trash2 className="h-4 w-4 mr-2" />
+                Radera
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
