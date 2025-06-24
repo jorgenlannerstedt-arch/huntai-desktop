@@ -46,7 +46,7 @@ export default function AddHunt() {
       style={{
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: '100vw auto',
-        backgroundPosition: 'center',
+        backgroundPosition: 'top',
         backgroundRepeat: 'no-repeat'
       }}
     >
