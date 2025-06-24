@@ -1882,14 +1882,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 </div>
               )}
 
-              {radioType === "pilotton" && (
-                <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-md">
-                  <p className="text-sm text-yellow-800">
-                    <strong>Pilotton:</strong> Ställ in samma pilottonfrekvens på alla radioapparater. 
-                    Detta förhindrar störningar från andra radiogrupper på samma kanal.
-                  </p>
-                </div>
-              )}
+
             </CardContent>
           </Card>
 
