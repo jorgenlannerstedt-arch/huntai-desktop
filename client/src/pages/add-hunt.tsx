@@ -47,7 +47,8 @@ export default function AddHunt() {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: '100vw auto',
         backgroundPosition: 'top',
-        backgroundRepeat: 'no-repeat'
+        backgroundRepeat: 'no-repeat',
+        backgroundColor: '#8B9A8B'
       }}
     >
       {/* Overlay for better readability */}
