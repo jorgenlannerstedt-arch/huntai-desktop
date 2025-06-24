@@ -62,15 +62,17 @@ export default function PropertyEdit() {
     enabled: !!params?.id,
   });
 
-  const { data: huntingStands = [], refetch: refetchStands } = useQuery({
+  const standsQuery = useQuery({
     queryKey: ['/api/properties', params?.id, 'stands'],
     queryFn: () => fetch(`/api/properties/${params?.id}/stands`).then(res => {
       if (!res.ok) throw new Error('Failed to fetch hunting stands');
       return res.json();
     }),
     enabled: !!params?.id,
-    refetchOnWindowFocus: false,
   });
+  const huntingStands = standsQuery.data || [];
+
+
 
   useEffect(() => {
     if (property) {
@@ -106,6 +108,55 @@ export default function PropertyEdit() {
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte uppdatera jaktmarken.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const updateStandMutation = useMutation({
+    mutationFn: async (stand: any) => {
+      return apiRequest(`/api/properties/${params?.id}/stands/${stand.id}`, {
+        method: 'PATCH',
+        body: {
+          name: stand.name,
+          latitude: stand.latitude,
+          longitude: stand.longitude,
+        },
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktpass uppdaterat",
+        description: "Jaktpasset har sparats framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte uppdatera jaktpass.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteStandMutation = useMutation({
+    mutationFn: async (standId: number) => {
+      return apiRequest(`/api/properties/${params?.id}/stands/${standId}`, {
+        method: 'DELETE',
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktpass raderat",
+        description: "Jaktpasset har tagits bort framgångsrikt.",
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: error?.message || "Kunde inte radera jaktpass.",
         variant: "destructive",
       });
     },
@@ -425,6 +476,8 @@ export default function PropertyEdit() {
             property={property}
             existingAreas={areas}
             huntingStands={huntingStands}
+            onStandUpdate={(stand) => updateStandMutation.mutate(stand)}
+            onStandDelete={(standId) => deleteStandMutation.mutate(standId)}
             onSave={(coordinates: number[][], center: { lat: number; lng: number }) => {
               const updateData = {
                 boundaryCoordinates: coordinates,
