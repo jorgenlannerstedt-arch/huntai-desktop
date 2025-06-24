@@ -34,17 +34,21 @@ export default function LandingBackgroundUpload() {
       return response.json();
     },
     onSuccess: () => {
+      // Invalidate all background-related queries
       queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
       queryClient.invalidateQueries({ queryKey: ["/api/landing-background"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-list-background"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      
+      // Remove from cache completely
+      queryClient.removeQueries({ queryKey: ["/api/landing-background"] });
+      
       toast({
         title: "Framgång",
         description: "Loginbild uppladdad!",
       });
       setSelectedFile(null);
       setPreviewUrl(null);
-      
-      // Force page reload to clear cached images
-      setTimeout(() => window.location.reload(), 1000);
     },
     onError: (error: Error) => {
       toast({

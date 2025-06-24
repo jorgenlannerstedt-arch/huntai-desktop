@@ -106,15 +106,14 @@ export default function HuntForm() {
   });
 
   // Get custom background for hunt list (same as hunt list page)
-  const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
+  const { data: backgroundData, isLoading: isBackgroundLoading } = useQuery<{ imageUrl?: string }>({
     queryKey: ['/api/hunt-list-background'],
+    staleTime: 0, // Always refetch to avoid cache issues
+    refetchOnMount: true,
   });
 
   // Use ONLY the custom background if available, no fallback to avoid conflicts
-  // Add cache busting parameter to force reload
-  const backgroundImage = backgroundData?.imageUrl ? 
-    `${backgroundData.imageUrl}?v=${Date.now()}` : 
-    undefined;
+  const backgroundImage = backgroundData?.imageUrl;
 
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {

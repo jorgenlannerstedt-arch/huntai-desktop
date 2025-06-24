@@ -35,11 +35,14 @@ export default function HuntListBackgroundUpload() {
       return response.json();
     },
     onSuccess: () => {
+      // Invalidate and remove from cache completely
+      queryClient.invalidateQueries({ queryKey: ['/api/hunt-list-background'] });
+      queryClient.removeQueries({ queryKey: ['/api/hunt-list-background'] });
+      
       toast({
         title: "Bakgrundsbild uppladdad",
         description: "Jaktlista bakgrunden har uppdaterats framgångsrikt.",
       });
-      queryClient.invalidateQueries({ queryKey: ['/api/hunt-list-background'] });
     },
     onError: (error: Error) => {
       toast({

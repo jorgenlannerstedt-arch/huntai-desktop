@@ -7,6 +7,8 @@ import huntingBackground from "@/assets/hunting-background.jpg";
 export default function Landing() {
   const { data: landingBackground, isLoading } = useQuery({
     queryKey: ["/api/landing-background"],
+    staleTime: 0, // Always refetch to avoid cache issues
+    refetchOnMount: true,
   });
   
   const backgroundUrl = landingBackground?.imageUrl || huntingBackground;

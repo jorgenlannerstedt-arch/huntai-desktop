@@ -40,6 +40,8 @@ export default function HuntList() {
   // Get custom background for hunt list
   const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
     queryKey: ['/api/hunt-list-background'],
+    staleTime: 0, // Always refetch to avoid cache issues
+    refetchOnMount: true,
   });
 
   if (isLoading || !isAuthenticated) {
@@ -50,10 +52,7 @@ export default function HuntList() {
     species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
 
   // Use custom background if available, otherwise fallback to default
-  // Add cache busting parameter to force reload
-  const backgroundImage = backgroundData?.imageUrl ? 
-    `${backgroundData.imageUrl}?v=${Date.now()}` : 
-    forestBackground;
+  const backgroundImage = backgroundData?.imageUrl || forestBackground;
 
   return (
     <div 
