@@ -296,6 +296,7 @@ export const guestHunterInvitations = pgTable("guest_hunter_invitations", {
   qrCode: varchar("qr_code", { length: 100 }).notNull().unique(),
   huntStartDate: timestamp("hunt_start_date").notNull(),
   huntEndDate: timestamp("hunt_end_date").notNull(),
+  assignedStands: jsonb("assigned_stands").default("[]").notNull(), // Array of stand assignments like [{"standName": "Torn24", "description": "Såt 1"}]
   isActive: boolean("is_active").default(true).notNull(),
   usedAt: timestamp("used_at"), // When guest first accessed
   createdAt: timestamp("created_at").defaultNow().notNull(),

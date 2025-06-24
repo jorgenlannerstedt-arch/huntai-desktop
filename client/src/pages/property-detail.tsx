@@ -187,6 +187,7 @@ export default function PropertyDetailPage() {
   const [guestEmail, setGuestEmail] = useState("");
   const [huntStartDate, setHuntStartDate] = useState("");
   const [huntEndDate, setHuntEndDate] = useState("");
+  const [assignedStands, setAssignedStands] = useState<Array<{standName: string, description: string}>>([{standName: "", description: "Såt 1"}]);
   const [showQRDialog, setShowQRDialog] = useState(false);
   const [currentQRCode, setCurrentQRCode] = useState<string>("");
   const [currentGuestName, setCurrentGuestName] = useState<string>("");
@@ -588,7 +589,7 @@ export default function PropertyDetailPage() {
   });
 
   const createGuestInvitationMutation = useMutation({
-    mutationFn: async (invitationData: { guestName: string; guestPhone?: string; guestEmail?: string; huntStartDate: string; huntEndDate: string }) => {
+    mutationFn: async (invitationData: { guestName: string; guestPhone?: string; guestEmail?: string; huntStartDate: string; huntEndDate: string; assignedStands?: Array<{standName: string, description: string}> }) => {
       return fetch(`/api/properties/${params?.id}/guest-invitations`, {
         method: 'POST',
         headers: {
@@ -613,6 +614,7 @@ export default function PropertyDetailPage() {
       setGuestEmail("");
       setHuntStartDate("");
       setHuntEndDate("");
+      setAssignedStands([{standName: "", description: "Såt 1"}]);
       setShowGuestInviteDialog(false);
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'guest-invitations'] });
     },
