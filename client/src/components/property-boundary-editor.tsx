@@ -86,6 +86,10 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
             onBoundaryComplete={handleBoundaryUpdate}
             editMode={true}
             className="h-full w-full"
+            onPassAdd={(passData) => {
+              console.log('Adding new pass:', passData);
+              // Handle pass addition if needed
+            }}
           />
         </div>
         <div className="p-6 pt-0 flex justify-between items-center">
