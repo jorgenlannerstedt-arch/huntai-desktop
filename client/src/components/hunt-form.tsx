@@ -88,12 +88,19 @@ export default function HuntForm() {
   const [huntImage, setHuntImage] = useState<string | null>(null);
   const [animalTypeClassification, setAnimalTypeClassification] = useState<{ animalType: string; confidence: number; explanation: string } | null>(null);
   const [isClassifying, setIsClassifying] = useState(false);
+  const [selectedPropertyId, setSelectedPropertyId] = useState<number | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch user's hunting properties
   const { data: properties = [] } = useQuery<Array<{ id: number; name: string }>>({
     queryKey: ["/api/properties"],
+  });
+
+  // Query hunting stands for the selected property
+  const { data: huntingStands = [] } = useQuery({
+    queryKey: [`/api/properties/${selectedPropertyId}/stands`],
+    enabled: !!selectedPropertyId,
   });
 
   // Function to get relevant animal types based on selected species
