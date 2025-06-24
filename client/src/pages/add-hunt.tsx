@@ -45,8 +45,8 @@ export default function AddHunt() {
       className="min-h-screen relative"
       style={{
         backgroundImage: `url(${backgroundImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
+        backgroundPosition: 'right bottom 20px',
         backgroundRepeat: 'no-repeat'
       }}
     >
