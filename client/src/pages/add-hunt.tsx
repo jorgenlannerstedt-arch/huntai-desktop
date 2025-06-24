@@ -48,7 +48,7 @@ export default function AddHunt() {
         backgroundSize: '100vw auto',
         backgroundPosition: 'top',
         backgroundRepeat: 'no-repeat',
-        backgroundColor: '#8B9A8B'
+        backgroundColor: '#e0ddd5'
       }}
     >
       {/* Overlay for better readability */}
