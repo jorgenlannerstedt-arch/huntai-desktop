@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation } from "lucide-react";
+import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3 } from "lucide-react";
 
 interface FullscreenMapEditorProps {
   isOpen: boolean;
@@ -53,6 +53,35 @@ export default function FullscreenMapEditor({
   const [showBoundary, setShowBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
+  
+  // Calculate area in hectares using the Shoelace formula
+  const calculatePropertyArea = (coordinates: number[][]) => {
+    if (!coordinates || coordinates.length < 3) return 0;
+    
+    let area = 0;
+    const n = coordinates.length;
+    
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      // Convert lat/lng to meters approximately (using Web Mercator projection approximation)
+      const lat1 = coordinates[i][0] * Math.PI / 180;
+      const lng1 = coordinates[i][1] * Math.PI / 180;
+      const lat2 = coordinates[j][0] * Math.PI / 180;
+      const lng2 = coordinates[j][1] * Math.PI / 180;
+      
+      // Approximate conversion to meters (works reasonably well for small areas in Sweden)
+      const R = 6371000; // Earth's radius in meters
+      const x1 = lng1 * R * Math.cos((lat1 + lat2) / 2);
+      const y1 = lat1 * R;
+      const x2 = lng2 * R * Math.cos((lat1 + lat2) / 2);
+      const y2 = lat2 * R;
+      
+      area += x1 * y2 - x2 * y1;
+    }
+    
+    area = Math.abs(area) / 2;
+    return area / 10000; // Convert square meters to hectares
+  };
 
   useEffect(() => {
     if (isOpen) {
