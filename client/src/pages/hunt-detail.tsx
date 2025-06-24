@@ -324,7 +324,10 @@ export default function HuntDetail() {
   }
 
   // Use custom background if available, otherwise fallback to default
-  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+  // Add cache busting parameter to force reload
+  const backgroundImage = backgroundData?.imageUrl ? 
+    `${backgroundData.imageUrl}?v=${Date.now()}` : 
+    forestBackground;
 
   return (
     <div 

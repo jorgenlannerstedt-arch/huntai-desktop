@@ -50,7 +50,10 @@ export default function HuntList() {
     species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
 
   // Use custom background if available, otherwise fallback to default
-  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+  // Add cache busting parameter to force reload
+  const backgroundImage = backgroundData?.imageUrl ? 
+    `${backgroundData.imageUrl}?v=${Date.now()}` : 
+    forestBackground;
 
   return (
     <div 

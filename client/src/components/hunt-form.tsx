@@ -111,7 +111,10 @@ export default function HuntForm() {
   });
 
   // Use ONLY the custom background if available, no fallback to avoid conflicts
-  const backgroundImage = backgroundData?.imageUrl;
+  // Add cache busting parameter to force reload
+  const backgroundImage = backgroundData?.imageUrl ? 
+    `${backgroundData.imageUrl}?v=${Date.now()}` : 
+    undefined;
 
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
