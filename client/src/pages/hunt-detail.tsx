@@ -743,7 +743,7 @@ export default function HuntDetail() {
                       )}
                     </div>
                     
-                    {/* Likes and Comments Section */}
+                    {/* Comments Section */}
                     {!isEditing && (
                       <div className="mt-8">
                         <HuntInteractions huntId={hunt.id} />

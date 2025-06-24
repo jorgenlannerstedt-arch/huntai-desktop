@@ -5,7 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Heart, MessageCircle, Trash2 } from "lucide-react";
+import { MessageCircle, Trash2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { isUnauthorizedError } from "@/lib/authUtils";
 
@@ -13,19 +13,7 @@ interface HuntInteractionsProps {
   huntId: number;
 }
 
-interface HuntLike {
-  id: number;
-  huntId: number;
-  userId: string;
-  createdAt: string;
-  user: {
-    id: string;
-    username: string;
-    firstName?: string;
-    lastName?: string;
-    profileImageUrl?: string;
-  };
-}
+
 
 interface HuntComment {
   id: number;
@@ -66,45 +54,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
     enabled: !!huntId,
   });
 
-  // Like/unlike mutation
-  const likeMutation = useMutation({
-    mutationFn: async () => {
-      const endpoint = `/api/hunts/${huntId}/like`;
-      if (likedData?.isLiked) {
-        return await fetch(endpoint, {
-          method: "DELETE",
-          credentials: "include",
-        });
-      } else {
-        return await fetch(endpoint, {
-          method: "POST",
-          credentials: "include",
-        });
-      }
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [`/api/hunts/${huntId}/liked`] });
-      queryClient.invalidateQueries({ queryKey: [`/api/hunts/${huntId}/likes`] });
-    },
-    onError: (error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Obehörig",
-          description: "Du är utloggad. Loggar in igen...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-        return;
-      }
-      toast({
-        title: "Fel",
-        description: "Misslyckades att uppdatera gillning",
-        variant: "destructive",
-      });
-    },
-  });
+
 
   // Add comment mutation
   const addCommentMutation = useMutation({
@@ -179,9 +129,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
     },
   });
 
-  const handleLike = () => {
-    likeMutation.mutate();
-  };
+
 
   const handleAddComment = () => {
     if (newComment.trim()) {
