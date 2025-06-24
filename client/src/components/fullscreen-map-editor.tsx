@@ -40,21 +40,28 @@ function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number
 // Fix for Leaflet default markers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 
-// Create green circular hunting stand icon
-const huntingStandIcon = L.divIcon({
-  className: 'hunting-stand-marker',
-  html: `
-    <div style="
-      width: 20px;
-      height: 20px;
-      background-color: #22c55e;
-      border: 2px solid white;
-      border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    "></div>
-  `,
-  iconSize: [20, 20],
-  iconAnchor: [10, 10],
+// Create hunting stand icon exactly matching property-detail.tsx
+const createHuntingStandIcon = (standName: string) => L.divIcon({
+  className: 'custom-stand-marker',
+  html: `<div style="
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #15803d;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  " title="${standName}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="6"/>
+      <circle cx="12" cy="12" r="2"/>
+    </svg>
+  </div>`,
+  iconSize: [28, 28],
+  iconAnchor: [14, 14]
 });
 
 L.Icon.Default.mergeOptions({
@@ -220,7 +227,7 @@ export default function FullscreenMapEditor({
                 key={stand.id}
                 position={[stand.latitude, stand.longitude]}
                 draggable={true}
-                icon={huntingStandIcon}
+                icon={createHuntingStandIcon(stand.name)}
                 eventHandlers={{
                   dragend: (e) => {
                     const newPos = e.target.getLatLng();
