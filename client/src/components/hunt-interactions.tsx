@@ -161,56 +161,6 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
 
   return (
     <div className="space-y-6">
-      {/* Likes Section */}
-      <Card>
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-semibold text-lg">Likes</h3>
-            <Button
-              onClick={handleLike}
-              disabled={likeMutation.isPending}
-              variant={likedData?.isLiked ? "default" : "outline"}
-              size="sm"
-              className="flex items-center gap-2"
-            >
-              <Heart
-                className={`w-4 h-4 ${
-                  likedData?.isLiked ? "fill-current text-red-500" : ""
-                }`}
-              />
-              {likedData?.isLiked ? "Ogilla" : "Gilla"}
-            </Button>
-          </div>
-
-          {likes.length > 0 ? (
-            <div className="space-y-2">
-              <p className="text-sm text-gray-600">
-                {likes.length} person{likes.length !== 1 ? "er" : ""} gillar detta
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {likes.map((like) => (
-                  <div
-                    key={like.id}
-                    className="flex items-center gap-2 text-sm bg-gray-50 rounded-lg p-2"
-                  >
-                    {like.user.profileImageUrl && (
-                      <img
-                        src={like.user.profileImageUrl}
-                        alt="Profilbild"
-                        className="w-6 h-6 rounded-full object-cover"
-                      />
-                    )}
-                    <span>{getUserDisplayName(like.user)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <p className="text-gray-500 text-sm">Inga likes än</p>
-          )}
-        </CardContent>
-      </Card>
-
       {/* Comments Section */}
       <Card>
         <CardContent className="p-4">
