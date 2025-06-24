@@ -225,9 +225,9 @@ export default function FullscreenMapEditor({
 
   return (
     <div className="fixed inset-0 z-50 bg-white">
-      <div className="flex h-full">
+      <div className="flex flex-col md:flex-row h-full">
         {/* Map Area */}
-        <div className="flex-1 relative">
+        <div className="flex-1 relative h-1/2 md:h-full">
           <MapContainer
             center={getOptimalMapView().center}
             zoom={getOptimalMapView().zoom}
@@ -328,13 +328,13 @@ export default function FullscreenMapEditor({
           </MapContainer>
           
           {/* Map Type Toggle */}
-          <div className="absolute top-4 right-4 z-[1000]">
-            <div className="bg-white rounded-lg shadow-md p-2 flex gap-1">
+          <div className="absolute top-2 right-2 md:top-4 md:right-4 z-[1000]">
+            <div className="bg-white rounded-lg shadow-md p-1 md:p-2 flex gap-1">
               <Button
                 variant={mapType === 'street' ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setMapType('street')}
-                className="text-xs"
+                className="text-xs px-2 py-1 md:px-3"
               >
                 Karta
               </Button>
@@ -342,7 +342,7 @@ export default function FullscreenMapEditor({
                 variant={mapType === 'satellite' ? 'default' : 'outline'}
                 size="sm"
                 onClick={() => setMapType('satellite')}
-                className="text-xs"
+                className="text-xs px-2 py-1 md:px-3"
               >
                 Satellit
               </Button>
@@ -351,7 +351,7 @@ export default function FullscreenMapEditor({
         </div>
 
         {/* Sidebar */}
-        <div className="w-80 bg-gray-50 border-l border-gray-200 flex flex-col">
+        <div className="w-full md:w-80 bg-gray-50 border-l border-gray-200 flex flex-col">
           {/* Header */}
           <div className="p-4 border-b border-gray-200 bg-white">
             <div className="flex items-center justify-between">

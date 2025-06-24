@@ -1741,18 +1741,20 @@ export default function PropertyDetailPage() {
             {property ? (
               <div className="w-full h-full flex flex-col">
                 {/* Edit and Fullscreen buttons */}
-                <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
-                  <div className="flex items-center justify-between">
+                <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-2 sm:p-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setLocation(`/properties/${params?.id}/edit`)}
+                      className="w-full sm:w-auto"
                     >
                       <Edit className="h-4 w-4 mr-2" />
-                      Redigera kartan
+                      <span className="hidden sm:inline">Redigera kartan</span>
+                      <span className="sm:hidden">Redigera</span>
                     </Button>
                     
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
                       {/* Map Type Toggle */}
                       <div className="flex gap-1 bg-gray-100 rounded-md p-1">
                         <Button
@@ -1774,12 +1776,13 @@ export default function PropertyDetailPage() {
                       </div>
                       
                       {/* Separator */}
-                      <div className="w-px h-6 bg-gray-300"></div>
+                      <div className="hidden sm:block w-px h-6 bg-gray-300"></div>
                       
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => setIsFullscreen(!isFullscreen)}
+                        className="p-2"
                       >
                         {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                       </Button>
@@ -1792,7 +1795,7 @@ export default function PropertyDetailPage() {
                     center={getMapCenter()}
                     zoom={mapZoom}
                     className="w-full h-full"
-                    style={{ minHeight: '400px' }}
+                    style={{ minHeight: '300px', height: 'clamp(300px, 50vh, 600px)' }}
                   >
                     {showHeatmap ? (
                       // CartoDB grayscale map for heatmap mode
