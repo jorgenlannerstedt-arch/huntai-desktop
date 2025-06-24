@@ -110,8 +110,8 @@ export default function HuntForm() {
     queryKey: ['/api/hunt-list-background'],
   });
 
-  // Use custom background if available, otherwise fallback to default
-  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+  // Use ONLY the custom background if available, no fallback to avoid conflicts
+  const backgroundImage = backgroundData?.imageUrl;
 
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
@@ -402,16 +402,16 @@ export default function HuntForm() {
   return (
     <div 
       className="min-h-screen relative"
-      style={{
+      style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
-      }}
+      } : {}}
     >
-      {/* Overlay for better readability */}
-      <div className="absolute inset-0 bg-sage/90"></div>
-      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
+      {/* Overlay for better readability - only if background image exists */}
+      {backgroundImage && <div className="absolute inset-0 bg-sage/90"></div>}
+      <div className={`relative ${backgroundImage ? 'z-10' : ''} min-h-screen flex items-center justify-center p-4`}>
         <Card className="w-full max-w-4xl mx-auto">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
