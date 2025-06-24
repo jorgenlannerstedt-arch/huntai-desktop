@@ -19,7 +19,6 @@ interface PropertyBoundaryEditorProps {
 
 export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEditorProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [coordinates, setCoordinates] = useState<number[][]>(property.boundaryCoordinates || []);
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -98,7 +97,7 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
             )}
           </Button>
         </DialogHeader>
-        <div className={isFullscreen ? "h-[calc(100vh-120px)] w-full" : "h-[70vh] w-full"}>
+        <div className="h-[70vh] w-full">
           <StableMap
             initialBoundary={property.boundaryCoordinates || []}
             initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
