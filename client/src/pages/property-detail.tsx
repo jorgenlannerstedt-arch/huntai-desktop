@@ -1227,9 +1227,9 @@ export default function PropertyDetailPage() {
                 </div>
                 
                 {/* Assigned Stands Section */}
-                <div className="space-y-3">
+                <div className="space-y-3 border border-blue-200 p-3 rounded-lg bg-blue-50">
                   <div className="flex items-center justify-between">
-                    <Label className="text-sm font-medium">Tilldelade jaktpass</Label>
+                    <Label className="text-sm font-medium text-blue-800">Tilldelade jaktpass (Debug: {assignedStands.length} stands)</Label>
                     <Button
                       type="button"
                       variant="outline"
