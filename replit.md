@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Changed map edit button text from "Redigera karta" to "Redigera kartan" 
+- June 24, 2025: ✓ Removed "Inställningar" header from statistics panel
 - June 24, 2025: ✓ Changed "Jaktlag" section title to "Hantera jaktlag för denna mark"
 - June 24, 2025: ✓ Changed statistics dropdown from "Alla djur" to "Alla arter"
 - June 24, 2025: ✓ Removed "Bjud in Gästjägare" section from property detail page

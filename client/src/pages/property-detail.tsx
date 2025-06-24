@@ -1659,7 +1659,7 @@ export default function PropertyDetailPage() {
                       onClick={() => setLocation(`/properties/${params?.id}/edit`)}
                     >
                       <Edit className="h-4 w-4 mr-2" />
-                      Redigera karta
+                      Redigera kartan
                     </Button>
                     <Button
                       variant="outline"
