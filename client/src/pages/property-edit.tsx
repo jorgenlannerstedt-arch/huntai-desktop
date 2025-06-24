@@ -42,7 +42,7 @@ export default function PropertyEdit() {
   const [areaName, setAreaName] = useState("");
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState("");
-  const [showMapEditor, setShowMapEditor] = useState(false);
+  const [showMapEditor, setShowMapEditor] = useState(true);
 
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],
@@ -270,19 +270,14 @@ export default function PropertyEdit() {
                 </CardHeader>
                 <CardContent className="p-6">
                   {property && (
-                    <div className="h-[700px] w-full relative">
+                    <div className="h-[500px] w-full relative">
                       <div className="absolute inset-0 flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg">
                         <div className="text-center">
-                          <Button
-                            onClick={() => setShowMapEditor(true)}
-                            size="lg"
-                            className="mb-2"
-                          >
-                            <Edit3 className="h-5 w-5 mr-2" />
-                            Redigera karta
-                          </Button>
+                          <div className="text-lg font-semibold text-gray-700 mb-2">
+                            Kartredigeraren öppnas automatiskt
+                          </div>
                           <p className="text-sm text-gray-600">
-                            Öppna fullskärms-kartredigeraren för att redigera markgränser
+                            Fullskärms-kartredigeraren laddas för att redigera markgränser
                           </p>
                         </div>
                       </div>
@@ -423,7 +418,10 @@ export default function PropertyEdit() {
         {property && (
           <FullscreenMapEditor
             isOpen={showMapEditor}
-            onClose={() => setShowMapEditor(false)}
+            onClose={() => {
+              setShowMapEditor(false);
+              setLocation(`/property/${params?.id}`);
+            }}
             property={property}
             existingAreas={areas}
             huntingStands={huntingStands}
@@ -446,11 +444,12 @@ export default function PropertyEdit() {
                   title: "Markgränser uppdaterade",
                   description: "Nya gränser har sparats framgångsrikt.",
                 });
+                setLocation(`/property/${params?.id}`);
               }).catch((error) => {
                 console.error('Error updating property:', error);
                 toast({
                   title: "Fel",
-                  description: "Kunde inte uppdatera markgränser.",
+                  description: "Kunne inte uppdatera markgränser.",
                   variant: "destructive",
                 });
               });

@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Implemented direct navigation to fullscreen map editor on property edit page
+- June 24, 2025: ✓ Fixed all React hook rendering errors with clean property-edit.tsx implementation
 - June 24, 2025: ✓ Created FullscreenMapEditor component inspired by WeHunt design
 - June 24, 2025: ✓ Implemented dedicated fullscreen overlay with sidebar for map editing
 - June 24, 2025: ✓ Replaced inline map editing with dedicated fullscreen editor
