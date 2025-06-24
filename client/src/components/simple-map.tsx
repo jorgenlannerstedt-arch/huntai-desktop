@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import "./simple-map.css";
 import { Button } from "@/components/ui/button";
 import { Eye, RotateCcw, Maximize2, Minimize2 } from "lucide-react";
 
@@ -61,7 +62,6 @@ export default function SimpleMap({
   const [showBoundary, setShowBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Initialize map center
   useEffect(() => {
@@ -97,11 +97,27 @@ export default function SimpleMap({
   }, [onBoundaryComplete]);
 
   const toggleFullscreen = useCallback(() => {
-    setIsFullscreen(!isFullscreen);
-  }, [isFullscreen]);
+    const mapContainer = document.getElementById('simple-map-container');
+    if (!mapContainer) return;
+    
+    if (mapContainer.classList.contains('fullscreen-active')) {
+      // Exit fullscreen
+      mapContainer.classList.remove('fullscreen-active');
+      document.body.style.overflow = '';
+    } else {
+      // Enter fullscreen
+      mapContainer.classList.add('fullscreen-active');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    // Trigger map resize after transition
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 300);
+  }, []);
 
   return (
-    <div className={`w-full h-full ${className} ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
+    <div id="simple-map-container" className={`w-full h-full ${className}`}>
       {/* Simple controls */}
       <div className="mb-3 flex gap-2 justify-between">
         <div className="flex gap-2">
@@ -151,23 +167,17 @@ export default function SimpleMap({
             size="sm"
             onClick={toggleFullscreen}
           >
-            {isFullscreen ? (
-              <>
-                <Minimize2 className="h-4 w-4 mr-1" />
-                Stäng fullskärm
-              </>
-            ) : (
-              <>
-                <Maximize2 className="h-4 w-4 mr-1" />
-                Fullskärm
-              </>
-            )}
+            <>
+              <Maximize2 className="h-4 w-4 mr-1" />
+              <Minimize2 className="h-4 w-4 mr-1" />
+              <span className="fullscreen-toggle-text">Fullskärm</span>
+            </>
           </Button>
         )}
       </div>
 
       {/* Map */}
-      <div className={`relative w-full border rounded-lg overflow-hidden ${isFullscreen ? 'h-[calc(100vh-120px)]' : 'h-full'}`}>
+      <div className="map-wrapper relative w-full h-full border rounded-lg overflow-hidden">
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
@@ -223,6 +233,8 @@ export default function SimpleMap({
           ))}
         </MapContainer>
       </div>
+      
+
     </div>
   );
 }

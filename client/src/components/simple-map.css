@@ -1,0 +1,31 @@
+/* Fullscreen functionality for SimpleMap */
+#simple-map-container.fullscreen-active {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: white;
+  padding: 1rem;
+}
+
+#simple-map-container.fullscreen-active .map-wrapper {
+  height: calc(100vh - 120px) !important;
+}
+
+#simple-map-container.fullscreen-active .fullscreen-toggle-text::before {
+  content: "Stäng ";
+}
+
+#simple-map-container.fullscreen-active .lucide-maximize2 {
+  display: none;
+}
+
+#simple-map-container.fullscreen-active .lucide-minimize2 {
+  display: inline-block;
+}
+
+.lucide-minimize2 {
+  display: none;
+}
