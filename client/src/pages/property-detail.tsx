@@ -378,16 +378,17 @@ export default function PropertyDetailPage() {
     const centerLat = (minLat + maxLat) / 2;
     const centerLng = (minLng + maxLng) / 2;
     
-    // Calculate zoom based on area size
+    // Calculate zoom based on area size - zoom out 2 steps as requested
     const latDiff = maxLat - minLat;
     const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    let zoom = 15;
-    if (maxDiff > 0.01) zoom = 13;      // Large area
-    else if (maxDiff > 0.005) zoom = 14; // Medium area
-    else if (maxDiff > 0.002) zoom = 15; // Small area
-    else zoom = 16;                      // Very small area
+    let zoom = 13; // Start 2 levels lower than previous default
+    if (maxDiff > 0.02) zoom = 11;      // Very large area  
+    else if (maxDiff > 0.01) zoom = 12; // Large area
+    else if (maxDiff > 0.005) zoom = 13; // Medium area
+    else if (maxDiff > 0.002) zoom = 14; // Small area
+    else zoom = 15;                      // Very small area
     
     return {
       center: [centerLat, centerLng] as [number, number],
