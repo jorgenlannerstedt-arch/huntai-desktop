@@ -207,7 +207,7 @@ export default function PropertiesPage() {
             variant="outline"
           >
             <Upload className="h-4 w-4 mr-2" />
-            Importera från WeHunt
+            Importera GPX-fil
           </Button>
             <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
               <DialogHeader>
@@ -301,7 +301,7 @@ export default function PropertiesPage() {
         </div>
         
         <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Jaktmark</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
           <p className="text-gray-600 mb-6">
             Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
           </p>
@@ -472,9 +472,9 @@ export default function PropertiesPage() {
       <Dialog open={showGPXImportDialog} onOpenChange={setShowGPXImportDialog}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Importera från WeHunt</DialogTitle>
+            <DialogTitle>Importera GPX-fil</DialogTitle>
             <DialogDescription>
-              Välj en GPX-fil exporterad från WeHunt-appen för att skapa en ny jaktmark med jaktområden automatiskt.
+              Välj en GPX-fil för att skapa en ny jaktmark med jaktområden automatiskt.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
