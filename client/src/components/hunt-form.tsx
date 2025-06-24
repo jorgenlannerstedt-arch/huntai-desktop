@@ -15,7 +15,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import LeafletLocationPicker from "@/components/leaflet-location-picker";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+import forestBackground from "@assets/bkd_1749123871675.jpg";
 
 
 import { Camera, X } from "lucide-react";
