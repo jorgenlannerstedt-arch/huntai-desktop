@@ -142,6 +142,10 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Enhanced hunt detail view with animal type, property name, and satellite map view
+- June 24, 2025: ✓ Added djurtyp (tjur, kalv etc) display in hunt information
+- June 24, 2025: ✓ Added jaktmark (hunting property name) to hunt details
+- June 24, 2025: ✓ Implemented satellite/terrain map toggle with button controls
 - June 24, 2025: ✓ Fixed white content box alignment to perfectly match navigation header
 - June 24, 2025: ✓ Fixed hunt form background scaling to match Älg page implementation  
 - June 24, 2025: ✓ Resolved double navigation issue by moving layout to AddHunt page

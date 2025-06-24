@@ -60,6 +60,12 @@ export default function HuntDetail() {
     queryKey: ['/api/hunt-list-background'],
   });
 
+  // Fetch user's hunting properties for edit form
+  const { data: properties = [] } = useQuery<Array<{ id: number; name: string }>>({
+    queryKey: ["/api/properties"],
+    enabled: isAuthenticated,
+  });
+
   const updateHuntMutation = useMutation({
     mutationFn: async (data: Partial<Hunt> & { huntImage?: File }) => {
       const formData = new FormData();
@@ -813,6 +819,23 @@ export default function HuntDetail() {
                           {SPECIES_OPTIONS.map(option => (
                             <option key={option} value={option}>
                               {option.charAt(0).toUpperCase() + option.slice(1)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      {/* Jaktmark */}
+                      <div>
+                        <label className="text-sm text-gray-500 font-medium block mb-1">Jaktmark</label>
+                        <select
+                          value={editData.propertyId?.toString() || hunt.propertyId?.toString() || ""}
+                          onChange={(e) => setEditData({...editData, propertyId: e.target.value ? parseInt(e.target.value) : null})}
+                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                        >
+                          <option value="">Ingen jaktmark</option>
+                          {properties.map(property => (
+                            <option key={property.id} value={property.id}>
+                              {property.name}
                             </option>
                           ))}
                         </select>
