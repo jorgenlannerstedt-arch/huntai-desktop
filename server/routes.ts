@@ -1743,14 +1743,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Hunting stand not found" });
       }
       
-      if (latitude === undefined || longitude === undefined) {
-        return res.status(400).json({ message: "Latitude and longitude are required" });
-      }
-      
-      const updateData = {
-        latitude: Number(latitude),
-        longitude: Number(longitude)
-      };
+      // Build update data - only update provided fields
+      const updateData: any = {};
+      if (latitude !== undefined) updateData.latitude = Number(latitude);
+      if (longitude !== undefined) updateData.longitude = Number(longitude);
+      if (name !== undefined) updateData.name = name;
       
       const updatedStand = await storage.updateHuntingStand(standId, updateData);
       res.json(updatedStand);
