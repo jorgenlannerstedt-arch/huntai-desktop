@@ -189,7 +189,7 @@ export default function PropertiesPage() {
           backgroundAttachment: 'fixed'
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4 lg:py-8">
         
         {/* Back button and add property button */}
         <div className="mb-4 lg:mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
@@ -284,11 +284,21 @@ export default function PropertiesPage() {
               </Form>
             </DialogContent>
           </Dialog>
+            <Button
+              onClick={() => setShowGPXImportDialog(true)}
+              className="bg-white text-black border border-black hover:bg-gray-50 w-full sm:w-auto"
+              variant="outline"
+            >
+              <Upload className="h-4 w-4 mr-2" />
+              <span className="hidden sm:inline">Importera GPX-fil</span>
+              <span className="sm:hidden">Importera GPX</span>
+            </Button>
+          </div>
         </div>
         
-        <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
-          <p className="text-gray-600 mb-6">
+        <div className="mb-4 lg:mb-6">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
+          <p className="text-sm sm:text-base text-gray-600 mb-4 lg:mb-6">
             Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
           </p>
         </div>
