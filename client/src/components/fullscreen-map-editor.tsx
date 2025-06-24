@@ -170,12 +170,13 @@ export default function FullscreenMapEditor({
     const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    let zoom = 15; // Fixed higher zoom for editor - not used in MapContainer anymore
-    if (maxDiff > 0.05) zoom = 13;      
-    else if (maxDiff > 0.03) zoom = 14; 
-    else if (maxDiff > 0.02) zoom = 15; 
-    else if (maxDiff > 0.01) zoom = 16; 
-    else zoom = 17;
+    // Smart zoom calculation for editor - higher detail needed for precise editing
+    let zoom = 16; 
+    if (maxDiff > 0.02) zoom = 14;      // Large area - still detailed enough for editing
+    else if (maxDiff > 0.01) zoom = 15; // Medium area  
+    else if (maxDiff > 0.005) zoom = 16; // Small area - high detail
+    else if (maxDiff > 0.002) zoom = 17; // Very small area - maximum detail
+    else zoom = 18;                     // Tiny area - ultra detail
     
     return {
       center: [centerLat, centerLng] as [number, number],
@@ -228,7 +229,7 @@ export default function FullscreenMapEditor({
         <div className="flex-1 relative">
           <MapContainer
             center={getOptimalMapView().center}
-            zoom={15}
+            zoom={getOptimalMapView().zoom}
             style={{ height: "100%", width: "100%" }}
             zoomControl={true}
           >
