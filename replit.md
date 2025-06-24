@@ -142,6 +142,9 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Fixed React hook rendering errors in PropertyBoundaryDrawer component
+- June 24, 2025: ✓ Added fullscreen functionality for map editing with toggle buttons
+- June 24, 2025: ✓ Enhanced property boundary editor with responsive fullscreen mode
 - June 24, 2025: ✓ Added duplicate stand assignment warning system for hunt invitations
 - June 24, 2025: ✓ Implemented hunting stand assignment feature for hunt invitations
 - June 24, 2025: ✓ Fixed recipients saving functionality in draft mode  

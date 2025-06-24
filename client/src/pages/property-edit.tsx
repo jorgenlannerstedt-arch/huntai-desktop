@@ -347,7 +347,7 @@ export default function PropertyEditPage() {
         root.style.cssText = '';
       }
     };
-  }, [isFullscreen]);
+  }, [isFullscreen, isMapFullscreen]);
 
 
 
