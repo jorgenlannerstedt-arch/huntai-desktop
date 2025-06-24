@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { MapContainer, TileLayer, Polygon, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, useMapEvents, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import L from "leaflet";
 import { Button } from "@/components/ui/button";
-import { RotateCcw, Maximize2 } from "lucide-react";
+import { RotateCcw, Maximize2, Eye, EyeOff, Plus } from "lucide-react";
 
 interface MinimalMapProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -11,6 +12,8 @@ interface MinimalMapProps {
   propertyBoundary?: number[][];
   initialCenter?: [number, number];
   editMode?: boolean;
+  showAddAreaButton?: boolean;
+  onAddHuntingArea?: () => void;
   existingAreas?: any[];
   huntingStands?: any[];
   enableFullscreen?: boolean;
@@ -25,6 +28,14 @@ function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number
   return null;
 }
 
+// Fix for Leaflet default markers
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
+
 export default function MinimalMap({
   onBoundaryComplete,
   className = "",
@@ -32,14 +43,19 @@ export default function MinimalMap({
   propertyBoundary = [],
   initialCenter,
   editMode = false,
+  showAddAreaButton = false,
+  onAddHuntingArea = () => {},
   existingAreas = [],
   huntingStands = [],
   enableFullscreen = true,
 }: MinimalMapProps) {
-  // Always exactly 3 hooks - never changes
+  // Always exactly 6 hooks - never changes
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter] = useState<[number, number]>(initialCenter || [59.3293, 18.0686]);
   const [mapZoom] = useState(12);
+  const [showBoundary, setShowBoundary] = useState(true);
+  const [showAreas, setShowAreas] = useState(false);
+  const [showStands, setShowStands] = useState(false);
 
   const handleMapClick = (lat: number, lng: number) => {
     if (!editMode) return;
@@ -83,7 +99,49 @@ export default function MinimalMap({
   return (
     <div id="minimal-map-container" className={`w-full h-full ${className}`}>
       <div className="mb-3 flex gap-2 justify-between">
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
+          <Button
+            type="button"
+            variant={showBoundary ? "default" : "outline"}
+            size="sm"
+            onClick={() => setShowBoundary(!showBoundary)}
+          >
+            {showBoundary ? <Eye className="h-4 w-4 mr-1" /> : <EyeOff className="h-4 w-4 mr-1" />}
+            Gränser
+          </Button>
+          
+          <Button
+            type="button"
+            variant={showAreas ? "default" : "outline"}
+            size="sm"
+            onClick={() => setShowAreas(!showAreas)}
+          >
+            {showAreas ? <Eye className="h-4 w-4 mr-1" /> : <EyeOff className="h-4 w-4 mr-1" />}
+            Områden
+          </Button>
+          
+          <Button
+            type="button"
+            variant={showStands ? "default" : "outline"}
+            size="sm"
+            onClick={() => setShowStands(!showStands)}
+          >
+            {showStands ? <Eye className="h-4 w-4 mr-1" /> : <EyeOff className="h-4 w-4 mr-1" />}
+            Pass
+          </Button>
+          
+          {showAddAreaButton && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onAddHuntingArea}
+            >
+              <Plus className="h-4 w-4 mr-1" />
+              Område
+            </Button>
+          )}
+          
           <Button
             type="button"
             variant="outline"
@@ -120,7 +178,8 @@ export default function MinimalMap({
           
           <MapClickHandler onMapClick={handleMapClick} />
           
-          {propertyBoundary && propertyBoundary.length > 0 && (
+          {/* Property boundary */}
+          {showBoundary && propertyBoundary && propertyBoundary.length > 0 && (
             <Polygon
               positions={propertyBoundary as [number, number][]}
               pathOptions={{
@@ -132,6 +191,7 @@ export default function MinimalMap({
             />
           )}
           
+          {/* Current drawing */}
           {coordinates.length > 0 && (
             <Polygon
               positions={coordinates as [number, number][]}
@@ -143,6 +203,28 @@ export default function MinimalMap({
               }}
             />
           )}
+          
+          {/* Existing areas */}
+          {showAreas && existingAreas.map((area: any) => (
+            <Polygon
+              key={area.id}
+              positions={area.boundaryCoordinates as [number, number][]}
+              pathOptions={{
+                color: "#3b82f6",
+                fillColor: "#3b82f6",
+                fillOpacity: 0.1,
+                weight: 2
+              }}
+            />
+          ))}
+          
+          {/* Hunting stands */}
+          {showStands && huntingStands.map((stand: any) => (
+            <Marker
+              key={stand.id}
+              position={[stand.latitude, stand.longitude]}
+            />
+          ))}
         </MapContainer>
       </div>
       
