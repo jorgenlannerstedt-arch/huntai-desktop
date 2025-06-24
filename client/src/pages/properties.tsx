@@ -503,6 +503,6 @@ export default function PropertiesPage() {
           </div>
         </DialogContent>
       </Dialog>
-    </>
-  );
-}
+      </>
+    );
+  }
