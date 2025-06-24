@@ -310,6 +310,87 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
+  // Calculate optimal map view to show all content
+  const getOptimalMapView = () => {
+    const allPoints: [number, number][] = [];
+    
+    // Add property boundary points
+    if (property?.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+      property.boundaryCoordinates.forEach(coord => {
+        allPoints.push([coord[0], coord[1]]);
+      });
+    }
+    
+    // Add hunting stands
+    if (huntingStands && huntingStands.length > 0) {
+      huntingStands.forEach((stand: any) => {
+        allPoints.push([stand.latitude, stand.longitude]);
+      });
+    }
+    
+    // Add existing areas
+    if (areas && areas.length > 0) {
+      areas.forEach((area: any) => {
+        if (area.boundaryCoordinates && area.boundaryCoordinates.length > 0) {
+          area.boundaryCoordinates.forEach((coord: number[]) => {
+            allPoints.push([coord[0], coord[1]]);
+          });
+        }
+      });
+    }
+    
+    // Add hunt locations
+    if (hunts && hunts.length > 0) {
+      hunts.forEach((hunt: any) => {
+        if (hunt.latitude && hunt.longitude) {
+          allPoints.push([hunt.latitude, hunt.longitude]);
+        }
+      });
+    }
+    
+    // If no points, use property center or fallback
+    if (allPoints.length === 0) {
+      if (property?.centerLatitude && property?.centerLongitude) {
+        return {
+          center: [property.centerLatitude, property.centerLongitude] as [number, number],
+          zoom: 15
+        };
+      }
+      return {
+        center: [59.3293, 18.0686] as [number, number], // Stockholm fallback
+        zoom: 15
+      };
+    }
+    
+    // Calculate bounds
+    const lats = allPoints.map(p => p[0]);
+    const lngs = allPoints.map(p => p[1]);
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs);
+    const maxLng = Math.max(...lngs);
+    
+    // Calculate center
+    const centerLat = (minLat + maxLat) / 2;
+    const centerLng = (minLng + maxLng) / 2;
+    
+    // Calculate zoom based on area size
+    const latDiff = maxLat - minLat;
+    const lngDiff = maxLng - minLng;
+    const maxDiff = Math.max(latDiff, lngDiff);
+    
+    let zoom = 15;
+    if (maxDiff > 0.01) zoom = 13;      // Large area
+    else if (maxDiff > 0.005) zoom = 14; // Medium area
+    else if (maxDiff > 0.002) zoom = 15; // Small area
+    else zoom = 16;                      // Very small area
+    
+    return {
+      center: [centerLat, centerLng] as [number, number],
+      zoom
+    };
+  };
+
   // Update zoom when property data or areas change to fit everything perfectly
   useEffect(() => {
     if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
