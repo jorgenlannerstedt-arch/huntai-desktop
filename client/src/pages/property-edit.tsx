@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
-import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
+import SimpleMap from "@/components/simple-map";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface PropertyData {
@@ -418,7 +418,7 @@ export default function PropertyEditPage() {
                     </Button>
                   </div>
                 )}
-                <PropertyBoundaryDrawer
+                <SimpleMap
                   key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                   initialBoundary={property.boundaryCoordinates || []}
                   initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
