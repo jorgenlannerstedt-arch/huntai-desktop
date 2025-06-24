@@ -260,15 +260,32 @@ export default function FullscreenMapEditor({
                   <span className="text-sm">Punkter ritade:</span>
                   <Badge variant="secondary">{coordinates.length}</Badge>
                 </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={clearCoordinates}
-                  className="w-full"
-                >
-                  <RotateCcw className="h-4 w-4 mr-2" />
-                  Rensa ritning
-                </Button>
+                <div className="space-y-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={clearCoordinates}
+                    className="w-full"
+                  >
+                    <RotateCcw className="h-4 w-4 mr-2" />
+                    Rensa ritning
+                  </Button>
+                  {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (window.confirm('Är du säker på att du vill radera den sparade markgränsen permanent?')) {
+                          onSave([], { lat: property.centerLatitude, lng: property.centerLongitude });
+                        }
+                      }}
+                      className="w-full text-red-600 hover:text-red-700 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4 mr-2" />
+                      Radera sparad gräns
+                    </Button>
+                  )}
+                </div>
               </CardContent>
             </Card>
 
