@@ -1028,7 +1028,7 @@ export default function PropertyDetailPage() {
                       
                       <div className="grid gap-3">
                         <div>
-                          <Label htmlFor={`name-${index}`}>Namn</Label>
+                          <Label htmlFor={`name-${index}`}>Namn *</Label>
                           <Input
                             id={`name-${index}`}
                             placeholder="Förnamn Efternamn"
@@ -1038,6 +1038,7 @@ export default function PropertyDetailPage() {
                               newList[index].name = e.target.value;
                               setInviteList(newList);
                             }}
+                            required
                           />
                         </div>
                         
@@ -1116,7 +1117,8 @@ export default function PropertyDetailPage() {
                     disabled={
                       inviteList.some(invite => 
                         !invite.name.trim() || 
-                        (!invite.email.trim() && !invite.phone.trim())
+                        !invite.email.trim() || 
+                        !invite.phone.trim()
                       ) || inviteHunterMutation.isPending
                     }
                     className="flex-1"
