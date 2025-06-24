@@ -225,9 +225,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       return invitation;
     },
-    onSuccess: async (invitation: any) => {
-      console.log("Draft mutation onSuccess, invitation:", invitation);
+    onSuccess: async (invitationResponse: any) => {
+      console.log("Draft mutation onSuccess, invitationResponse:", invitationResponse);
       console.log("Recipients in onSuccess:", recipients);
+      
+      // Extract invitation data from response
+      const invitation = await invitationResponse.json();
+      console.log("Extracted invitation data:", invitation);
       
       // Update recipients - ALWAYS try to save, even if empty to clear old ones
       if (invitation?.id) {
@@ -239,6 +243,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         } catch (error) {
           console.error("Error saving recipients for draft:", error);
         }
+      } else {
+        console.log("No invitation.id found, invitation object:", invitation);
       }
       
       toast({
