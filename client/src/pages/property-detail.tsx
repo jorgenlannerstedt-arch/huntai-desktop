@@ -19,7 +19,7 @@ import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
-import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
+import SimpleMap from "@/components/simple-map";
 import { Textarea } from "@/components/ui/textarea";
 import QRCodeComponent from "@/components/qr-code";
 import forestBackground from "@assets/forest_1749141956319.jpg";
