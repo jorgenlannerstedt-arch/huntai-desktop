@@ -268,43 +268,6 @@ export default function PropertyBoundaryDrawer({
       hasSetLocation = true;
     }
     
-    // Priority 4: Get user location for new properties (only if no other location was set)
-    if (!hasSetLocation && !editMode) {
-      console.log('No boundary or center found, getting user location for new property');
-      getCurrentLocation();
-    }
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const getCurrentLocation = useCallback(() => {
-    setIsLoadingLocation(true);
-    
-    if ("geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const lat = position.coords.latitude;
-          const lng = position.coords.longitude;
-          const newCenter: [number, number] = [lat, lng];
-          
-          setUserLocation(newCenter);
-          setMapCenter(newCenter);
-          setMapZoom(15); // Zoom in closer for new properties
-          setIsLoadingLocation(false);
-        },
-        (error) => {
-          console.warn("Geolocation error:", error);
-          setIsLoadingLocation(false);
-          // Keep default Stockholm location
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 300000 // 5 minutes
-        }
-      );
-    } else {
-      console.warn("Geolocation not supported");
-      setIsLoadingLocation(false);
-    }
   }, []);
 
 
@@ -949,11 +912,6 @@ export default function PropertyBoundaryDrawer({
             <Plus className="h-4 w-4 mr-1" />
             Lägg till Jaktområde
           </Button>
-        )}
-        {isAddingStand && (
-          <div className="absolute top-2 left-2 bg-blue-500 text-white px-3 py-1 rounded text-sm z-10">
-            Klicka på kartan för att lägga till ett pass
-          </div>
         )}
 
       </div>
