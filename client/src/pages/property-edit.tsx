@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { createRoot } from "react-dom/client";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -8,11 +7,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Save, Plus, Maximize, Minimize, Edit3 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Save, Plus, Edit3 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
-import { Link } from "wouter";
 import BackButton from "@/components/back-button";
 import StableMap from "@/components/stable-map";
 import FullscreenMapEditor from "@/components/fullscreen-map-editor";
@@ -25,13 +23,12 @@ interface PropertyData {
   boundaryCoordinates: number[][];
   centerLatitude: number;
   centerLongitude: number;
-  isActive: boolean;
-  createdAt: Date;
-  updatedAt: Date;
   ownerId: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export default function PropertyEditPage() {
+export default function PropertyEdit() {
   const [, params] = useRoute("/properties/:id/edit");
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -44,7 +41,7 @@ export default function PropertyEditPage() {
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [areaName, setAreaName] = useState("");
   const [editingStand, setEditingStand] = useState<any>(null);
-  const [standEditName, setStandEditName] = useState<string>("");
+  const [standEditName, setStandEditName] = useState("");
   const [showMapEditor, setShowMapEditor] = useState(false);
 
   const { data: property, isLoading } = useQuery<PropertyData>({
@@ -77,7 +74,6 @@ export default function PropertyEditPage() {
 
   useEffect(() => {
     if (property) {
-
       setName(property.name);
       setDescription(property.description || "");
       setBoundaryCoordinates(property.boundaryCoordinates || []);
@@ -103,7 +99,6 @@ export default function PropertyEditPage() {
         title: "Jaktmark uppdaterad",
         description: "Jaktmarken har uppdaterats framgångsrikt.",
       });
-      // Don't navigate away or invalidate stand queries to preserve positions
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
     },
@@ -117,13 +112,13 @@ export default function PropertyEditPage() {
   });
 
   const createAreaMutation = useMutation({
-    mutationFn: async (areaData: { name: string; boundaryCoordinates: number[][]; centerLatitude: number; centerLongitude: number }) => {
-      return apiRequest(`/api/properties/${params?.id}/areas`, "POST", areaData);
+    mutationFn: async (data: { name: string; boundaryCoordinates: number[][]; centerLatitude: number; centerLongitude: number }) => {
+      return apiRequest(`/api/properties/${params?.id}/areas`, "POST", data);
     },
     onSuccess: () => {
       toast({
-        title: "Framgång",
-        description: "Jaktområdet har skapats",
+        title: "Jaktområde skapat",
+        description: "Nytt jaktområde har skapats framgångsrikt.",
       });
       setShowAreaDialog(false);
       setAreaName("");
@@ -139,31 +134,13 @@ export default function PropertyEditPage() {
     },
   });
 
-  const updateAreaMutation = useMutation({
-    mutationFn: async ({ areaId, boundaryCoordinates }: { areaId: number; boundaryCoordinates: number[][] }) => {
-      // Calculate new center coordinates
-      const latSum = boundaryCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-      const lngSum = boundaryCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-      const centerLat = latSum / boundaryCoordinates.length;
-      const centerLng = lngSum / boundaryCoordinates.length;
-
-      return apiRequest(`/api/areas/${areaId}`, "PATCH", {
-        boundaryCoordinates,
-        centerLatitude: centerLat,
-        centerLongitude: centerLng,
-      });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
-    },
-    onError: (error: Error) => {
-      toast({
-        title: "Fel",
-        description: "Kunde inte uppdatera jaktområdet",
-        variant: "destructive",
-      });
-    },
-  });
+  const handleSave = () => {
+    updatePropertyMutation.mutate({
+      name,
+      description,
+      boundaryCoordinates
+    });
+  };
 
   const handleCreateArea = () => {
     if (!areaName.trim()) {
@@ -184,7 +161,6 @@ export default function PropertyEditPage() {
       return;
     }
 
-    // Calculate center from boundary coordinates
     const latSum = areaBoundary.reduce((sum, coord) => sum + coord[0], 0);
     const lngSum = areaBoundary.reduce((sum, coord) => sum + coord[1], 0);
     const centerLat = latSum / areaBoundary.length;
@@ -198,64 +174,13 @@ export default function PropertyEditPage() {
     });
   };
 
-  const handleSave = () => {
-    if (!name.trim()) {
-      toast({
-        title: "Fel",
-        description: "Namn krävs för jaktmarken.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    // Update property without navigating away to preserve stand positions
-    const updateData = {
-      name: name.trim(),
-      description: description.trim(),
-      boundaryCoordinates,
-    };
-
-    fetch(`/api/properties/${params?.id}`, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(updateData),
-    })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Failed to update property');
-      }
-      return response.json();
-    })
-    .then(() => {
-      toast({
-        title: "Jaktmark uppdaterad",
-        description: "Jaktmarken har uppdaterats framgångsrikt.",
-      });
-      // Invalidate all property-related queries to ensure fresh data on main view
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
-      // Also invalidate stands cache to ensure fresh data
-      queryClient.removeQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-    })
-    .catch(error => {
-      toast({
-        title: "Fel",
-        description: error?.message || "Kunde inte uppdatera jaktmarken.",
-        variant: "destructive",
-      });
-    });
-  };
-
   if (isLoading) {
     return (
       <>
         <Navigation />
-        <div className="container mx-auto p-6">
-          <div className="text-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Laddar jaktmarksinformation...</p>
+        <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+          <div className="container mx-auto px-4 py-8">
+            <div>Laddar...</div>
           </div>
         </div>
       </>
@@ -266,277 +191,12 @@ export default function PropertyEditPage() {
     return (
       <>
         <Navigation />
-        <div className="container mx-auto p-6">
-          <div className="text-center py-12">
-            <h2 className="text-xl font-semibold text-gray-600 mb-2">Jaktmark hittades inte</h2>
-            <p className="text-gray-500 mb-6">Den begärda jaktmarken kunde inte hittas.</p>
-            <Link href="/properties">
-              <Button>
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Tillbaka till jaktmarker
-              </Button>
-            </Link>
+        <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+          <div className="container mx-auto px-4 py-8">
+            <div>Jaktmark hittades inte</div>
           </div>
         </div>
       </>
-    );
-  }
-
-  // Hide navbar and apply fullscreen styles
-  useEffect(() => {
-    if (isFullscreen) {
-      // Create a style element to override all possible navbar styles
-      const style = document.createElement('style');
-      style.id = 'fullscreen-navbar-hide';
-      style.innerHTML = `
-        nav, header, .navbar, [role="navigation"] {
-          display: none !important;
-          visibility: hidden !important;
-          opacity: 0 !important;
-          z-index: -1 !important;
-        }
-        body {
-          overflow: hidden !important;
-        }
-        #root {
-          height: 100vh !important;
-          overflow: hidden !important;
-        }
-      `;
-      document.head.appendChild(style);
-      
-      // Also directly manipulate the navbar element
-      const navbar = document.querySelector('nav');
-      if (navbar) {
-        (navbar as HTMLElement).style.cssText = 'display: none !important; visibility: hidden !important; opacity: 0 !important; z-index: -1 !important;';
-      }
-    } else {
-      // Remove the style override
-      const style = document.getElementById('fullscreen-navbar-hide');
-      if (style) {
-        style.remove();
-      }
-      
-      // Restore navbar
-      const navbar = document.querySelector('nav');
-      if (navbar) {
-        (navbar as HTMLElement).style.cssText = '';
-      }
-      
-      document.body.style.overflow = '';
-      const root = document.getElementById('root');
-      if (root) {
-        root.style.cssText = '';
-      }
-    }
-    
-    // Cleanup on unmount
-    return () => {
-      const style = document.getElementById('fullscreen-navbar-hide');
-      if (style) {
-        style.remove();
-      }
-      const navbar = document.querySelector('nav');
-      if (navbar) {
-        (navbar as HTMLElement).style.cssText = '';
-      }
-      document.body.style.overflow = '';
-      const root = document.getElementById('root');
-      if (root) {
-        root.style.cssText = '';
-      }
-    };
-  }, [isFullscreen, isMapFullscreen]);
-
-
-
-  if (isFullscreen) {
-    return (
-      <div className="fixed inset-0 z-[99999] bg-white p-4 overflow-auto" style={{ zIndex: 99999 }}>
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-xl font-bold text-gray-900">Redigera jaktmark - Helskärm</h1>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setIsFullscreen(false)}
-            >
-              <Minimize className="h-4 w-4 mr-2" />
-              Minimera
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => window.location.href = `/property/${params?.id}`}
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Avsluta
-            </Button>
-          </div>
-        </div>
-        
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle>Karta</CardTitle>
-          </CardHeader>
-          <CardContent className="p-6">
-            {property && (
-              <div className={isMapFullscreen ? "fixed inset-0 z-50 bg-white" : "w-full h-[calc(100vh-200px)] relative"}>
-                {isMapFullscreen && (
-                  <div className="absolute top-4 right-4 z-[1000] flex gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setIsMapFullscreen(false)}
-                      className="bg-white/90 backdrop-blur-sm"
-                    >
-                      <Minimize className="h-4 w-4 mr-2" />
-                      Stäng fullskärm
-                    </Button>
-                  </div>
-                )}
-                {!isMapFullscreen && (
-                  <div className="absolute top-4 right-4 z-[1000]">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setIsMapFullscreen(true)}
-                      className="bg-white/90 backdrop-blur-sm"
-                    >
-                      <Maximize className="h-4 w-4 mr-2" />
-                      Fullskärm
-                    </Button>
-                  </div>
-                )}
-                <SimpleMap
-                  key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
-                  initialBoundary={property.boundaryCoordinates || []}
-                  initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
-                  onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
-                    setBoundaryCoordinates(coordinates);
-                    if (property) {
-                      const updateData = {
-                        boundaryCoordinates: coordinates,
-                        centerLatitude: center.lat,
-                        centerLongitude: center.lng,
-                      };
-                      
-                      fetch(`/api/properties/${property.id}`, {
-                        method: "PATCH",
-                        headers: {
-                          "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(updateData),
-                      }).then(() => {
-                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
-                      }).catch((error) => {
-                        console.error('Error updating property:', error);
-                      });
-                    }
-                  }}
-                  editMode={true}
-                  showAddAreaButton={true}
-                  onAddHuntingArea={() => setShowAreaDialog(true)}
-                  existingAreas={areas}
-                  onAreaUpdate={(areaId, newBoundary) => {
-                    updateAreaMutation.mutate({ areaId, boundaryCoordinates: newBoundary });
-                  }}
-                  huntingStands={huntingStands}
-                  onStandUpdate={(standId, newPosition) => {
-                    const updateData = {
-                      latitude: newPosition.lat,
-                      longitude: newPosition.lng
-                    };
-                    apiRequest(`/api/hunting-stands/${standId}`, 'PATCH', updateData)
-                      .then(() => {
-                        queryClient.setQueryData(['/api/properties', params?.id, 'stands'], (oldData: any) => {
-                          if (!oldData) return oldData;
-                          return oldData.map((stand: any) => 
-                            stand.id === standId 
-                              ? { ...stand, latitude: newPosition.lat, longitude: newPosition.lng }
-                              : stand
-                          );
-                        });
-                        
-                        toast({
-                          title: "Pass flyttat",
-                          description: "Pass position uppdaterad framgångsrikt.",
-                        });
-                      })
-                      .catch((error) => {
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte flytta pass.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  onStandDelete={(standId) => {
-                    apiRequest(`/api/hunting-stands/${standId}`, 'DELETE')
-                      .then(() => {
-                        refetchStands();
-                        toast({
-                          title: "Pass borttaget",
-                          description: "Pass har tagits bort framgångsrikt.",
-                        });
-                      })
-                      .catch((error) => {
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte ta bort pass.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  onStandAdd={(position) => {
-                    const standName = window.prompt(
-                      "Vad vill du döpa det nya passet?", 
-                      `Pass ${(huntingStands?.length || 0) + 1}`
-                    );
-                    
-                    if (!standName || standName.trim() === "") {
-                      toast({
-                        title: "Avbrutet",
-                        description: "Inget pass skapades.",
-                      });
-                      return;
-                    }
-                    
-                    const standData = {
-                      name: standName.trim(),
-                      description: "",
-                      latitude: position.lat,
-                      longitude: position.lng,
-                      standType: "pass"
-                    };
-                    
-                    apiRequest(`/api/properties/${params?.id}/stands/manual`, 'POST', standData)
-                      .then(() => {
-                        refetchStands();
-                        toast({
-                          title: "Pass tillagt",
-                          description: `${standName.trim()} har lagts till framgångsrikt.`,
-                        });
-                      })
-                      .catch((error) => {
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte lägga till pass.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  huntingStandSearch={huntingStandSearch}
-                  onHuntingStandSearchChange={setHuntingStandSearch}
-                  showStandNames={showStandNames}
-                  onShowStandNamesChange={setShowStandNames}
-                  className="h-full w-full"
-                />
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
     );
   }
 
@@ -544,116 +204,103 @@ export default function PropertyEditPage() {
     <>
       <Navigation />
       <div 
-        className="min-h-screen relative"
-        style={{
-          backgroundImage: `url(${forestBackground})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
+        className="min-h-screen bg-cover bg-center bg-no-repeat relative"
+        style={{ backgroundImage: `url(${forestBackground})` }}
       >
-        {/* Overlay for better readability */}
-        <div className="absolute inset-0 bg-sage/90"></div>
-        <div className="relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="mb-6">
-          <div className="flex justify-start mb-4">
-            <BackButton text="Tillbaka" onClick={() => window.location.href = `/property/${params?.id}`} className="text-gray-900 hover:text-gray-700 flex items-center" />
-          </div>
-          <div className="text-left">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Redigera jaktmark</h1>
-            <p className="text-gray-600 dark:text-gray-400">
-              Uppdatera information och gränser för jaktmarken
-            </p>
-          </div>
-        </div>
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="relative z-10 container mx-auto px-4 py-8">
+          <BackButton href={`/property/${params?.id}`} />
+          
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-1">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Redigera jaktmark</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <Label htmlFor="name" className="text-sm">Namn</Label>
+                    <Input
+                      id="name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Ange namn på jaktmarken"
+                      className="mt-1"
+                    />
+                  </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-1">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Information</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div>
-                  <Label htmlFor="name" className="text-sm">Namn</Label>
-                  <Input
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Ange namn på jaktmarken"
-                    className="mt-1"
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="description" className="text-sm">Beskrivning</Label>
-                  <Textarea
-                    id="description"
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Ange beskrivning (valfritt)"
-                    rows={2}
-                    className="mt-1"
-                  />
-                </div>
+                  <div>
+                    <Label htmlFor="description" className="text-sm">Beskrivning</Label>
+                    <Textarea
+                      id="description"
+                      value={description}
+                      onChange={(e) => setDescription(e.target.value)}
+                      placeholder="Ange beskrivning (valfritt)"
+                      rows={2}
+                      className="mt-1"
+                    />
+                  </div>
 
-                <div className="flex gap-2">
-                  <Button
-                    onClick={handleSave}
-                    disabled={updatePropertyMutation.isPending}
-                    className="flex-1 bg-orange-600 hover:bg-orange-700 text-white"
-                  >
-                    <Save className="h-4 w-4 mr-2" />
-                    {updatePropertyMutation.isPending ? 'Sparar...' : 'Spara ändringar'}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => setLocation(`/property/${params?.id}`)}
-                    className="border-gray-300 text-gray-700 hover:bg-gray-50"
-                  >
-                    Avbryt
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  <div className="flex gap-2">
+                    <Button
+                      onClick={handleSave}
+                      disabled={updatePropertyMutation.isPending}
+                      className="flex-1 bg-orange-600 hover:bg-orange-700 text-white"
+                    >
+                      <Save className="h-4 w-4 mr-2" />
+                      {updatePropertyMutation.isPending ? 'Sparar...' : 'Spara ändringar'}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setLocation(`/property/${params?.id}`)}
+                      className="border-gray-300 text-gray-700 hover:bg-gray-50"
+                    >
+                      Avbryt
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
-          <div className="lg:col-span-2">
-            <Card>
-              <CardContent className="p-6">
-                {property && (
-                  <div className="h-[700px] w-full relative">
-                    <div className="absolute inset-0 flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg">
-                      <div className="text-center">
-                        <Button
-                          onClick={() => setShowMapEditor(true)}
-                          size="lg"
-                          className="mb-2"
-                        >
-                          <Edit3 className="h-5 w-5 mr-2" />
-                          Redigera karta
-                        </Button>
-                        <p className="text-sm text-gray-600">
-                          Öppna fullskärms-kartredigeraren för att redigera markgränser
-                        </p>
-                      </div>
-                    </div>
-                    
-                    {/* Preview of current boundary */}
-                    {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
-                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
-                        <div className="text-sm font-medium text-gray-900">Nuvarande gränser</div>
-                        <div className="text-xs text-gray-600 mt-1">
-                          {property.boundaryCoordinates.length} punkter definierade
+            <div className="lg:col-span-2">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Karta</CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  {property && (
+                    <div className="h-[700px] w-full relative">
+                      <div className="absolute inset-0 flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg">
+                        <div className="text-center">
+                          <Button
+                            onClick={() => setShowMapEditor(true)}
+                            size="lg"
+                            className="mb-2"
+                          >
+                            <Edit3 className="h-5 w-5 mr-2" />
+                            Redigera karta
+                          </Button>
+                          <p className="text-sm text-gray-600">
+                            Öppna fullskärms-kartredigeraren för att redigera markgränser
+                          </p>
                         </div>
                       </div>
-                    )}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                      
+                      {/* Preview of current boundary */}
+                      {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                        <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
+                          <div className="text-sm font-medium text-gray-900">Nuvarande gränser</div>
+                          <div className="text-xs text-gray-600 mt-1">
+                            {property.boundaryCoordinates.length} punkter definierade
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
 
@@ -723,7 +370,7 @@ export default function PropertyEditPage() {
                   id="stand-name"
                   value={standEditName}
                   onChange={(e) => setStandEditName(e.target.value)}
-                  placeholder="Ange passnamn..."
+                  placeholder="Ange passnamn"
                 />
               </div>
               <div className="flex gap-2">
@@ -810,8 +457,6 @@ export default function PropertyEditPage() {
             }}
           />
         )}
-        </div>
-        </div>
       </div>
     </>
   );
