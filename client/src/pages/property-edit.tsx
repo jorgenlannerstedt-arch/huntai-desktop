@@ -390,7 +390,33 @@ export default function PropertyEditPage() {
           </CardHeader>
           <CardContent className="p-6">
             {property && (
-              <div className="w-full h-[calc(100vh-200px)]">
+              <div className={isMapFullscreen ? "fixed inset-0 z-50 bg-white" : "w-full h-[calc(100vh-200px)] relative"}>
+                {isMapFullscreen && (
+                  <div className="absolute top-4 right-4 z-[1000] flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsMapFullscreen(false)}
+                      className="bg-white/90 backdrop-blur-sm"
+                    >
+                      <Minimize className="h-4 w-4 mr-2" />
+                      Stäng fullskärm
+                    </Button>
+                  </div>
+                )}
+                {!isMapFullscreen && (
+                  <div className="absolute top-4 right-4 z-[1000]">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsMapFullscreen(true)}
+                      className="bg-white/90 backdrop-blur-sm"
+                    >
+                      <Maximize className="h-4 w-4 mr-2" />
+                      Fullskärm
+                    </Button>
+                  </div>
+                )}
                 <PropertyBoundaryDrawer
                   key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                   initialBoundary={property.boundaryCoordinates || []}
