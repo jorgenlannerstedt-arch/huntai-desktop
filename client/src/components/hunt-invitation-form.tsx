@@ -71,7 +71,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
-  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
+  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
   const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string; subtypes?: Record<string, { count: number; details: string }> }>>(() => {
@@ -111,7 +111,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     if (initialData?.recipients && Array.isArray(initialData.recipients)) {
       const formattedRecipients = initialData.recipients.map((r: any) => ({
         email: r.recipientEmail,
-        name: r.recipientName || undefined
+        name: r.recipientName || undefined,
+        assignedStands: r.assignedStands || []
       }));
       setRecipients(formattedRecipients);
     }
@@ -375,7 +376,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const addRecipient = () => {
     if (currentEmail && !recipients.find(r => r.email === currentEmail)) {
-      setRecipients([...recipients, { email: currentEmail, name: currentName || undefined }]);
+      setRecipients([...recipients, { email: currentEmail, name: currentName || undefined, assignedStands: [] }]);
       setCurrentEmail("");
       setCurrentName("");
     }
@@ -383,6 +384,35 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const removeRecipient = (email: string) => {
     setRecipients(recipients.filter(r => r.email !== email));
+  };
+
+  const addStandToRecipient = (recipientIndex: number) => {
+    const updated = [...recipients];
+    const currentStands = updated[recipientIndex].assignedStands || [];
+    const nextNumber = currentStands.length + 1;
+    updated[recipientIndex].assignedStands = [
+      ...currentStands,
+      { standName: "", description: `Såt ${nextNumber}` }
+    ];
+    setRecipients(updated);
+  };
+
+  const removeStandFromRecipient = (recipientIndex: number, standIndex: number) => {
+    const updated = [...recipients];
+    updated[recipientIndex].assignedStands = updated[recipientIndex].assignedStands?.filter((_, i) => i !== standIndex) || [];
+    setRecipients(updated);
+  };
+
+  const updateRecipientStand = (recipientIndex: number, standIndex: number, field: 'standName' | 'description', value: string) => {
+    const updated = [...recipients];
+    if (!updated[recipientIndex].assignedStands) {
+      updated[recipientIndex].assignedStands = [];
+    }
+    updated[recipientIndex].assignedStands![standIndex] = {
+      ...updated[recipientIndex].assignedStands![standIndex],
+      [field]: value
+    };
+    setRecipients(updated);
   };
 
   const parseCSV = (csvText: string): Array<{ email: string; name?: string }> => {
@@ -424,7 +454,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         const existingEmails = new Set(recipients.map(r => r.email));
         const uniqueNewContacts = newContacts.filter(contact => !existingEmails.has(contact.email));
         
-        setRecipients([...recipients, ...uniqueNewContacts]);
+        const formattedContacts = uniqueNewContacts.map(contact => ({
+          ...contact,
+          assignedStands: []
+        }));
+        setRecipients([...recipients, ...formattedContacts]);
         
         toast({
           title: "Kontakter importerade",
@@ -1791,18 +1825,73 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     </Button>
                   </div>
                   
-                  <div className="flex flex-wrap gap-2 max-h-32 overflow-y-auto">
+                  <div className="space-y-3 max-h-96 overflow-y-auto">
                     {recipients.map((recipient, index) => (
-                      <Badge key={index} variant="secondary" className="flex items-center gap-1">
-                        {recipient.name || recipient.email}
-                        <button
-                          type="button"
-                          onClick={() => removeRecipient(recipient.email)}
-                          className="ml-1 hover:text-destructive"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
-                      </Badge>
+                      <div key={index} className="border rounded-lg p-4 bg-gray-50">
+                        <div className="flex items-center justify-between mb-3">
+                          <div>
+                            <div className="font-medium">{recipient.name || recipient.email}</div>
+                            {recipient.name && (
+                              <div className="text-sm text-gray-600">{recipient.email}</div>
+                            )}
+                          </div>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeRecipient(recipient.email)}
+                            className="text-red-600 hover:text-red-700"
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                        
+                        {/* Stand Assignment Section */}
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between">
+                            <Label className="text-sm font-medium">Tilldelade jaktpass</Label>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => addStandToRecipient(index)}
+                              disabled={(recipient.assignedStands?.length || 0) >= 4}
+                            >
+                              <Plus className="h-3 w-3 mr-1" />
+                              Lägg till pass
+                            </Button>
+                          </div>
+                          
+                          {recipient.assignedStands && recipient.assignedStands.length > 0 ? (
+                            <div className="space-y-2">
+                              {recipient.assignedStands.map((stand, standIndex) => (
+                                <div key={standIndex} className="flex gap-2 items-center p-2 bg-white rounded border">
+                                  <div className="flex-1">
+                                    <div className="text-xs text-gray-600">{stand.description}</div>
+                                    <Input
+                                      placeholder="T.ex. Torn24, Högstorp..."
+                                      value={stand.standName}
+                                      onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
+                                      className="h-7 text-sm"
+                                    />
+                                  </div>
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => removeStandFromRecipient(index, standIndex)}
+                                    className="text-red-600 hover:text-red-700"
+                                  >
+                                    <X className="h-3 w-3" />
+                                  </Button>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <div className="text-xs text-gray-500 italic">Inga jaktpass tilldelade</div>
+                          )}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
