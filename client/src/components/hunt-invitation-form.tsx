@@ -420,16 +420,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     setRecipients(recipients.filter(r => r.email !== email));
   };
 
-  const addStandToRecipient = (recipientIndex: number) => {
-    const updated = [...recipients];
-    const currentStands = updated[recipientIndex].assignedStands || [];
-    const nextNumber = currentStands.length + 1;
-    updated[recipientIndex].assignedStands = [
-      ...currentStands,
-      { standName: "", description: `Såt ${nextNumber}` }
-    ];
-    setRecipients(updated);
-  };
+
 
   const removeStandFromRecipient = (recipientIndex: number, standIndex: number) => {
     const updated = [...recipients];
@@ -509,6 +500,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const duplicateWarnings = getDuplicateStandWarnings();
+
+  const addStandToRecipient = (recipientIndex: number, day: number = 1) => {
+    const updated = [...recipients];
+    if (!updated[recipientIndex].assignedStands) {
+      updated[recipientIndex].assignedStands = [];
+    }
+    
+    const existingStands = updated[recipientIndex].assignedStands!;
+    const dayStands = existingStands.filter(s => s.day === day || (!s.day && day === 1));
+    const nextNumber = dayStands.length + 1;
+    
+    const standDescription = isMultiDay ? `Dag ${day}, Såt ${nextNumber}` : `Såt ${nextNumber}`;
+    
+    updated[recipientIndex].assignedStands = [
+      ...existingStands,
+      { standName: "", description: standDescription, day: day }
+    ];
+    setRecipients(updated);
+  };
 
   const updateRecipientStand = (recipientIndex: number, standIndex: number, field: 'standName' | 'description' | 'day', value: string | number) => {
     const updated = [...recipients];
@@ -1920,17 +1930,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             )}
                           </div>
                           <div className="flex items-center gap-2">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() => addStandToRecipient(index)}
-                              disabled={(recipient.assignedStands?.length || 0) >= 4}
-                              className="h-7 px-2 text-xs"
-                            >
-                              <Plus className="h-3 w-3 mr-1" />
-                              Pass
-                            </Button>
+                            {!isMultiDay && (
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => addStandToRecipient(index)}
+                                disabled={(recipient.assignedStands?.length || 0) >= 4}
+                                className="h-7 px-2 text-xs"
+                              >
+                                <Plus className="h-3 w-3 mr-1" />
+                                Pass
+                              </Button>
+                            )}
                             <Button
                               type="button"
                               variant="ghost"
@@ -1943,31 +1955,88 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                           </div>
                         </div>
                         
-                        {/* Compact Stand Assignment */}
-                        {recipient.assignedStands && recipient.assignedStands.length > 0 && (
-                          <div className="flex flex-wrap gap-1">
-                            {recipient.assignedStands.map((stand, standIndex) => (
-                              <div key={standIndex} className="flex items-center gap-1 bg-white border rounded px-2 py-1">
-                                <span className="text-xs text-gray-600">{stand.description}:</span>
-                                <Input
-                                  placeholder="Torn24..."
-                                  value={stand.standName || ""}
-                                  onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
-                                  className="h-6 text-xs w-20 px-1"
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => removeStandFromRecipient(index, standIndex)}
-                                  className="text-red-600 hover:text-red-700 h-6 w-6 p-0"
-                                >
-                                  <X className="h-2 w-2" />
-                                </Button>
+                        {/* Multi-day or single-day stand assignment view */}
+                        <div className="mt-2 space-y-2">
+                          {isMultiDay ? (
+                            // Multi-day view - group by day
+                            Array.from({length: huntDays}, (_, dayIndex) => {
+                              const day = dayIndex + 1;
+                              const dayStands = recipient.assignedStands?.filter(s => s.day === day || (!s.day && day === 1)) || [];
+                              
+                              return (
+                                <div key={day} className="border rounded p-2 bg-gray-50">
+                                  <div className="flex items-center justify-between mb-1">
+                                    <span className="text-xs font-medium text-gray-700">Dag {day}</span>
+                                    <Button
+                                      type="button"
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => addStandToRecipient(index, day)}
+                                      className="h-5 w-5 p-0 text-blue-600"
+                                    >
+                                      <Plus className="h-3 w-3" />
+                                    </Button>
+                                  </div>
+                                  {dayStands.length === 0 ? (
+                                    <span className="text-xs text-gray-500 italic">Inga pass tilldelade ännu</span>
+                                  ) : (
+                                    <div className="space-y-1">
+                                      {dayStands.map((stand, standLocalIndex) => {
+                                        const globalIndex = recipient.assignedStands?.findIndex(s => s === stand) || 0;
+                                        return (
+                                          <div key={globalIndex} className="flex items-center gap-1 bg-white border rounded px-2 py-1">
+                                            <span className="text-xs text-gray-600">{stand.description}:</span>
+                                            <Input
+                                              placeholder="Torn24..."
+                                              value={stand.standName || ""}
+                                              onChange={(e) => updateRecipientStand(index, globalIndex, 'standName', e.target.value)}
+                                              className="h-6 text-xs w-20 px-1"
+                                            />
+                                            <Button
+                                              type="button"
+                                              variant="ghost"
+                                              size="sm"
+                                              onClick={() => removeStandFromRecipient(index, globalIndex)}
+                                              className="text-red-600 hover:text-red-700 h-6 w-6 p-0"
+                                            >
+                                              <X className="h-2 w-2" />
+                                            </Button>
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })
+                          ) : (
+                            // Single day view (existing)
+                            recipient.assignedStands && recipient.assignedStands.length > 0 && (
+                              <div className="flex flex-wrap gap-1">
+                                {recipient.assignedStands.map((stand, standIndex) => (
+                                  <div key={standIndex} className="flex items-center gap-1 bg-white border rounded px-2 py-1">
+                                    <span className="text-xs text-gray-600">{stand.description}:</span>
+                                    <Input
+                                      placeholder="Torn24..."
+                                      value={stand.standName || ""}
+                                      onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
+                                      className="h-6 text-xs w-20 px-1"
+                                    />
+                                    <Button
+                                      type="button"
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => removeStandFromRecipient(index, standIndex)}
+                                      className="text-red-600 hover:text-red-700 h-6 w-6 p-0"
+                                    >
+                                      <X className="h-2 w-2" />
+                                    </Button>
+                                  </div>
+                                ))}
                               </div>
-                            ))}
-                          </div>
-                        )}
+                            )
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
