@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Save, Plus, Maximize, Minimize } from "lucide-react";
+import { ArrowLeft, Save, Plus, Maximize, Minimize, Edit3 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
@@ -782,6 +782,45 @@ export default function PropertyEditPage() {
             </div>
           </DialogContent>
         </Dialog>
+
+        {/* Fullscreen Map Editor */}
+        {property && (
+          <FullscreenMapEditor
+            isOpen={showMapEditor}
+            onClose={() => setShowMapEditor(false)}
+            property={property}
+            existingAreas={areas}
+            huntingStands={huntingStands}
+            onSave={(coordinates: number[][], center: { lat: number; lng: number }) => {
+              const updateData = {
+                boundaryCoordinates: coordinates,
+                centerLatitude: center.lat,
+                centerLongitude: center.lng,
+              };
+              
+              fetch(`/api/properties/${property.id}`, {
+                method: "PATCH",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(updateData),
+              }).then(() => {
+                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
+                toast({
+                  title: "Markgränser uppdaterade",
+                  description: "Nya gränser har sparats framgångsrikt.",
+                });
+              }).catch((error) => {
+                console.error('Error updating property:', error);
+                toast({
+                  title: "Fel",
+                  description: "Kunde inte uppdatera markgränser.",
+                  variant: "destructive",
+                });
+              });
+            }}
+          />
+        )}
         </div>
         </div>
       </div>
