@@ -2764,6 +2764,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const { recipients } = req.body;
       
+      console.log(`Updating recipients for invitation ${invitationId}:`, recipients);
+      
       // First check if the user owns this invitation
       const existing = await storage.getHuntInvitation(invitationId);
       if (!existing || existing.creatorId !== userId) {
@@ -2774,10 +2776,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await db.delete(huntInvitationRecipients).where(eq(huntInvitationRecipients.invitationId, invitationId));
       
       // Add new recipients
-      if (recipients.length > 0) {
-        const addedRecipients = await storage.addHuntInvitationRecipients(invitationId, recipients);
+      if (recipients && recipients.length > 0) {
+        // Map recipients to database format
+        const recipientsToInsert = recipients.map((r: any) => ({
+          invitationId,
+          recipientEmail: r.email,
+          recipientName: r.name || null,
+          assignedStands: r.assignedStands ? JSON.stringify(r.assignedStands) : null,
+          status: 'pending'
+        }));
+        
+        console.log("Inserting recipients:", recipientsToInsert);
+        
+        const addedRecipients = await storage.addHuntInvitationRecipients(invitationId, recipientsToInsert);
+        console.log("Successfully added recipients:", addedRecipients);
         res.json(addedRecipients);
       } else {
+        console.log("No recipients to add");
         res.json([]);
       }
     } catch (error) {

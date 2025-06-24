@@ -260,9 +260,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       console.log("Created invitation:", invitation);
       
       // Update recipients - ensure they are saved
-      if (invitation?.id && recipients.length > 0) {
+      if (invitation?.id) {
         try {
+          console.log("Saving recipients in send mutation:", recipients);
           await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+          console.log("Recipients saved successfully in send mutation");
         } catch (error) {
           console.error("Failed to save recipients:", error);
         }
@@ -303,9 +305,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     },
     onSuccess: async (invitation: any) => {
       // Update recipients - this ensures they are saved even when saving draft
-      if (invitation?.id && recipients.length > 0) {
+      if (invitation?.id) {
         try {
+          console.log("Saving recipients:", recipients);
           await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+          console.log("Recipients saved successfully");
         } catch (error) {
           console.error("Failed to save recipients:", error);
         }
