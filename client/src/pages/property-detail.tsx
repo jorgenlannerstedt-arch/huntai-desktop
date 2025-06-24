@@ -232,8 +232,12 @@ export default function PropertyDetailPage() {
     return 14;
   };
 
-  // Calculate center coordinates from boundary if missing
+  // Calculate center coordinates using optimal map view
   const getMapCenter = (): [number, number] => {
+    if (property && (huntingStands || areas || hunts)) {
+      return getOptimalMapView().center;
+    }
+    
     if (property?.centerLatitude && property?.centerLongitude) {
       return [property.centerLatitude, property.centerLongitude];
     }
@@ -391,15 +395,13 @@ export default function PropertyDetailPage() {
     };
   };
 
-  // Update zoom when property data or areas change to fit everything perfectly
+  // Update zoom when property data changes to use optimal view
   useEffect(() => {
-    if (property?.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0) {
-      const optimalZoom = calculateOptimalZoom(property.boundaryCoordinates, areas);
-      setMapZoom(optimalZoom);
-    } else {
-      setMapZoom(13); // Default closer zoom for properties without boundaries
+    if (property && (huntingStands || areas || hunts)) {
+      const optimalView = getOptimalMapView();
+      setMapZoom(optimalView.zoom);
     }
-  }, [property, areas]);
+  }, [property, huntingStands, areas, hunts]);
 
 
 
@@ -1759,7 +1761,7 @@ export default function PropertyDetailPage() {
                 <div className="flex-1">
                   <MapContainer
                     center={getMapCenter()}
-                    zoom={property ? getOptimalMapView().zoom : 15}
+                    zoom={mapZoom}
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
                   >
