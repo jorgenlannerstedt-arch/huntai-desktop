@@ -192,7 +192,9 @@ export default function PropertyBoundaryDrawer({
   huntingStandSearch = "",
   onHuntingStandSearchChange,
   showStandNames = false,
-  onShowStandNamesChange
+  onShowStandNamesChange,
+  onAreaAdd = () => {},
+  onPassAdd = () => {}
 }: PropertyBoundaryDrawerProps) {
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
   const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
@@ -330,7 +332,7 @@ export default function PropertyBoundaryDrawer({
     
     if (isAddingPass) {
       console.log('Adding pass at:', lat, lng);
-      if (newPassName.trim() && onPassAdd) {
+      if (newPassName.trim()) {
         onPassAdd({
           name: newPassName,
           latitude: lat,
