@@ -437,35 +437,80 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     setRecipients(updated);
   };
 
-  // Check for duplicate stand assignments
+  // Calculate number of hunt days
+  const getHuntDays = () => {
+    const huntDate = form.watch("huntDate");
+    const huntEndDate = form.watch("huntEndDate");
+    
+    if (!huntDate || !huntEndDate) return 1;
+    
+    const start = new Date(huntDate);
+    const end = new Date(huntEndDate);
+    const diffTime = Math.abs(end.getTime() - start.getTime());
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+    
+    return diffDays;
+  };
+
+  const huntDays = getHuntDays();
+  const isMultiDay = huntDays > 1;
+
+  // Check for duplicate stand assignments per day
   const getDuplicateStandWarnings = () => {
-    const standAssignments: { [key: string]: string[] } = {};
     const warnings: string[] = [];
 
-    recipients.forEach((recipient, index) => {
-      recipient.assignedStands?.forEach((stand) => {
-        if (stand.standName) {
-          const standKey = stand.standName.toLowerCase().trim();
-          if (!standAssignments[standKey]) {
-            standAssignments[standKey] = [];
+    if (!isMultiDay) {
+      // Single day logic (existing)
+      const standAssignments: { [key: string]: string[] } = {};
+      
+      recipients.forEach((recipient) => {
+        recipient.assignedStands?.forEach((stand) => {
+          if (stand.standName) {
+            const standKey = stand.standName.toLowerCase().trim();
+            if (!standAssignments[standKey]) {
+              standAssignments[standKey] = [];
+            }
+            standAssignments[standKey].push(recipient.name || recipient.email);
           }
-          standAssignments[standKey].push(recipient.name || recipient.email);
+        });
+      });
+
+      Object.entries(standAssignments).forEach(([standName, assignedTo]) => {
+        if (assignedTo.length > 1) {
+          warnings.push(`Pass "${standName}" är tilldelat till: ${assignedTo.join(', ')}`);
         }
       });
-    });
+    } else {
+      // Multi-day logic - check duplicates per day
+      for (let day = 1; day <= huntDays; day++) {
+        const dayStandAssignments: { [key: string]: string[] } = {};
+        
+        recipients.forEach((recipient) => {
+          recipient.assignedStands?.forEach((stand) => {
+            if (stand.standName && stand.day === day) {
+              const standKey = stand.standName.toLowerCase().trim();
+              if (!dayStandAssignments[standKey]) {
+                dayStandAssignments[standKey] = [];
+              }
+              dayStandAssignments[standKey].push(recipient.name || recipient.email);
+            }
+          });
+        });
 
-    Object.entries(standAssignments).forEach(([standName, assignedTo]) => {
-      if (assignedTo.length > 1) {
-        warnings.push(`Pass "${standName}" är tilldelat till: ${assignedTo.join(', ')}`);
+        Object.entries(dayStandAssignments).forEach(([standName, assignedTo]) => {
+          if (assignedTo.length > 1) {
+            warnings.push(`Dag ${day} - Pass "${standName}" är tilldelat till: ${assignedTo.join(', ')}`);
+          }
+        });
       }
-    });
+    }
 
     return warnings;
   };
 
   const duplicateWarnings = getDuplicateStandWarnings();
 
-  const updateRecipientStand = (recipientIndex: number, standIndex: number, field: 'standName' | 'description', value: string) => {
+  const updateRecipientStand = (recipientIndex: number, standIndex: number, field: 'standName' | 'description' | 'day', value: string | number) => {
     const updated = [...recipients];
     if (!updated[recipientIndex].assignedStands) {
       updated[recipientIndex].assignedStands = [];
