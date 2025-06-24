@@ -74,6 +74,8 @@ export default function FullscreenMapEditor({
   const [editingStand, setEditingStand] = useState<any>(null);
   const [editStandName, setEditStandName] = useState("");
   const [draggedStand, setDraggedStand] = useState<any>(null);
+  const [showStandNames, setShowStandNames] = useState(true);
+  const [standSearchQuery, setStandSearchQuery] = useState("");
   
   // Calculate area in hectares using the Shoelace formula
   const calculatePropertyArea = (coordinates: number[][]) => {
@@ -201,7 +203,12 @@ export default function FullscreenMapEditor({
             ))}
             
             {/* Hunting stands */}
-            {showStands && huntingStands.map((stand: any) => (
+            {showStands && huntingStands
+              .filter((stand: any) => 
+                standSearchQuery === "" || 
+                stand.name.toLowerCase().includes(standSearchQuery.toLowerCase())
+              )
+              .map((stand: any) => (
               <Marker
                 key={stand.id}
                 position={[stand.latitude, stand.longitude]}
@@ -225,9 +232,11 @@ export default function FullscreenMapEditor({
                   }
                 }}
               >
-                <Tooltip permanent direction="top" offset={[0, -10]} className="!text-xs !p-1">
-                  <div className="font-medium text-xs">{stand.name}</div>
-                </Tooltip>
+                {showStandNames && (
+                  <Tooltip permanent direction="top" offset={[0, -10]} className="!text-xs !p-1">
+                    <div className="font-medium text-xs">{stand.name}</div>
+                  </Tooltip>
+                )}
               </Marker>
             ))}
           </MapContainer>
@@ -288,6 +297,28 @@ export default function FullscreenMapEditor({
                     {showStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                   </Button>
                 </div>
+                {showStands && (
+                  <div className="space-y-2 mt-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Visa namn</span>
+                      <Button
+                        variant={showStandNames ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setShowStandNames(!showStandNames)}
+                      >
+                        {showStandNames ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
+                      </Button>
+                    </div>
+                    <div>
+                      <Input
+                        placeholder="Sök pass..."
+                        value={standSearchQuery}
+                        onChange={(e) => setStandSearchQuery(e.target.value)}
+                        className="text-xs h-8"
+                      />
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
 

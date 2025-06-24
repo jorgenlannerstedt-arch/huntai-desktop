@@ -142,6 +142,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Added "Visa namn" toggle and search functionality for hunting stands in map editor
 - June 24, 2025: ✓ Modified map editor to stay open after deleting boundary instead of closing
 - June 24, 2025: ✓ Added "Radera ritad gräns" button to fullscreen map editor  
 - June 24, 2025: ✓ Changed map edit button text from "Redigera karta" to "Redigera kartan" 
