@@ -1,0 +1,286 @@
+[Error] Warning: A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://reactjs.org/link/controlled-components
+input
+_c@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/input.tsx:20:9
+Slot.SlotClone@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js:79:11
+Slot.Slot@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js:56:11
+FormControl@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/form.tsx:130:4
+div
+FormItem@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/form.tsx:72:4
+Controller@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4BFJKWC4.js:298:34
+FormField@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/form.tsx:32:20
+div
+div
+_c9@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/card.tsx:114:10
+div
+_c@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/card.tsx:20:9
+form
+FormProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-4BFJKWC4.js:102:9
+div
+HuntInvitationForm@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/hunt-invitation-form.tsx:71:55
+div
+Primitive.div@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BOL2CCOG.js:42:11
+DismissableLayer@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-FO7K3TKB.js:61:34
+Primitive.div.SlotClone@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js:79:11
+Primitive.div.Slot@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js:56:11
+Primitive.div@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BOL2CCOG.js:42:11
+FocusScope@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HPKT35ZE.js:29:9
+@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HZQEDPWH.js:233:11
+@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HZQEDPWH.js:156:57
+Presence@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HSXLETPZ.js:25:31
+DialogContent@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HZQEDPWH.js:147:63
+Primitive.div.SlotClone@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js:79:11
+Primitive.div.Slot@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-EVLBUYTV.js:56:11
+Primitive.div@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BOL2CCOG.js:42:11
+Portal@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-FO7K3TKB.js:260:9
+Presence@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HSXLETPZ.js:25:31
+DialogPortalProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:13
+DialogPortal@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HZQEDPWH.js:109:36
+_c3@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/ui/dialog.tsx:52:10
+DialogProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:13
+Dialog@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HZQEDPWH.js:57:27
+div
+div
+commitMutationEffectsOnFiber@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-RPCDYKBN.js:17699:49
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:14
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:380:27
+Router@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/App.tsx:44:49
+div
+HuntingModeProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/contexts/HuntingModeContext.tsx:30:6
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:13
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:62:43
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+	printWarning (chunk-RPCDYKBN.js:521)
+	error (chunk-RPCDYKBN.js:505)
+	updateWrapper (chunk-RPCDYKBN.js:1968)
+	updateProperties (chunk-RPCDYKBN.js:7762)
+	commitUpdate (chunk-RPCDYKBN.js:8419)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17763)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17813)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17737)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17896)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17699)
+	recursivelyTraverseMutationEffects (chunk-RPCDYKBN.js:17685)
+	commitMutationEffectsOnFiber (chunk-RPCDYKBN.js:17794)
+	commitMutationEffects (chunk-RPCDYKBN.js:17663)
+	commitRootImpl (chunk-RPCDYKBN.js:19347)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18895)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	flushSync (chunk-RPCDYKBN.js:18959)
+	finishEventHandler (chunk-RPCDYKBN.js:3569)
+	batchedUpdates (chunk-RPCDYKBN.js:3582)
+	dispatchEventForPluginEventSystem (chunk-RPCDYKBN.js:7173)
+	dispatchEventWithEnableCapturePhaseSelectiveHydrationWithoutDiscreteEventReplay (chunk-RPCDYKBN.js:5478)
+	dispatchEvent (chunk-RPCDYKBN.js:5472:93)
+	dispatchDiscreteEvent (chunk-RPCDYKBN.js:5449)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] HandleSaveDraft called, recipients: – Array (0) (hunt-invitation-form.tsx, line 588)
+Array (0)
+[Log] Calling saveDraftMutation with formData: – Object (hunt-invitation-form.tsx, line 594)
+Object
+[Log] Draft data: – Object (hunt-invitation-form.tsx, line 187)
+Object
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] Saved draft invitation: – Response (hunt-invitation-form.tsx, line 194)
+Response
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (chunk-HZQEDPWH.js, line 337)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] HandleSaveDraft called, recipients: – Array (1) (hunt-invitation-form.tsx, line 588)
+Array (1)
+[Log] Calling saveDraftMutation with formData: – Object (hunt-invitation-form.tsx, line 594)
+Object
+[Log] Draft data: – Object (hunt-invitation-form.tsx, line 187)
+Object
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)
+[Log] Saved draft invitation: – Response (hunt-invitation-form.tsx, line 194)
+Response
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-27T00:00:00.000Z" – "->" – "2025-06-27" (hunt-invitation-form.tsx, line 118)
+[Log] ISO format, extracted date: – "2025-06-26T00:00:00.000Z" – "->" – "2025-06-26" (hunt-invitation-form.tsx, line 118)

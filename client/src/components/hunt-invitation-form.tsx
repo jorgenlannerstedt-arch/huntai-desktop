@@ -222,11 +222,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("Saved draft invitation:", invitation);
       
-      // Update recipients
-      if (invitation?.id && recipients.length > 0) {
+      // Update recipients - ALWAYS try to save, even if empty to clear old ones
+      if (invitation?.id) {
         console.log("Saving recipients for draft:", recipients);
-        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
-        console.log("Recipients saved successfully for draft");
+        console.log("Recipients length:", recipients.length);
+        try {
+          const result = await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+          console.log("Recipients saved successfully for draft, result:", result);
+        } catch (error) {
+          console.error("Error saving recipients for draft:", error);
+        }
       }
       
       return invitation;
@@ -1862,7 +1867,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                                 <span className="text-xs text-gray-600">{stand.description}:</span>
                                 <Input
                                   placeholder="Torn24..."
-                                  value={stand.standName}
+                                  value={stand.standName || ""}
                                   onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
                                   className="h-6 text-xs w-20 px-1"
                                 />
