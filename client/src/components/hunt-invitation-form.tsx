@@ -212,6 +212,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       const draftData = { ...data, status: "utkast" };
       
       console.log("Draft data:", draftData);
+      console.log("Recipients to save with draft:", recipients);
       
       let invitation: any;
       if (initialData?.id) {
@@ -222,10 +223,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("Saved draft invitation:", invitation);
       
+      return invitation;
+    },
+    onSuccess: async (invitation: any) => {
+      console.log("Draft mutation onSuccess, invitation:", invitation);
+      console.log("Recipients in onSuccess:", recipients);
+      
       // Update recipients - ALWAYS try to save, even if empty to clear old ones
       if (invitation?.id) {
-        console.log("Saving recipients for draft:", recipients);
-        console.log("Recipients length:", recipients.length);
+        console.log("About to save recipients for draft ID:", invitation.id);
+        console.log("Recipients to save:", recipients);
         try {
           const result = await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
           console.log("Recipients saved successfully for draft, result:", result);
@@ -234,17 +241,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         }
       }
       
-      return invitation;
-    },
-    onSuccess: async (invitation: any) => {
       toast({
         title: "Utkast sparat",
-        description: "Din jaktinbjudan har sparats som utkast. Du kan skicka den senare.",
+        description: "Ditt utkast har sparats framgångsrikt!",
       });
       
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
       onSuccess?.();
     },
+
     onError: (error) => {
       toast({
         title: "Fel",
