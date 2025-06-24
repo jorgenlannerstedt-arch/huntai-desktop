@@ -1723,22 +1723,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Update hunting stand position
-  app.patch('/api/hunting-stands/:id', isAuthenticated, async (req: any, res) => {
+  // Update hunting stand position or name (property-scoped route)
+  app.patch('/api/properties/:propertyId/stands/:standId', isAuthenticated, async (req: any, res) => {
     try {
-      const standId = parseInt(req.params.id);
+      const standId = parseInt(req.params.standId);
+      const propertyId = parseInt(req.params.propertyId);
       const userId = req.user.claims.sub;
-      const { latitude, longitude } = req.body;
+      const { latitude, longitude, name } = req.body;
       
-      // Get the hunting stand and verify ownership through property
-      const stand = await storage.getHuntingStand(standId);
-      if (!stand) {
-        return res.status(404).json({ message: "Hunting stand not found" });
-      }
-      
-      const property = await storage.getProperty(stand.propertyId);
+      // Verify property ownership
+      const property = await storage.getProperty(propertyId);
       if (!property || property.ownerId !== userId) {
         return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Get the hunting stand and verify it belongs to this property
+      const stand = await storage.getHuntingStand(standId);
+      if (!stand || stand.propertyId !== propertyId) {
+        return res.status(404).json({ message: "Hunting stand not found" });
       }
       
       if (latitude === undefined || longitude === undefined) {
