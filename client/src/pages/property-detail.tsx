@@ -1479,6 +1479,17 @@ export default function PropertyDetailPage() {
                                 <p className="text-sm text-gray-500">
                                   {startDate.toLocaleDateString('sv-SE')} - {endDate.toLocaleDateString('sv-SE')}
                                 </p>
+                                {invitation.assignedStands && invitation.assignedStands.length > 0 && (
+                                  <div className="text-xs text-blue-600 mt-1">
+                                    <span className="font-medium">Tilldelade pass: </span>
+                                    {invitation.assignedStands.map((stand: any, index: number) => (
+                                      <span key={index}>
+                                        {stand.description}: {stand.standName}
+                                        {index < invitation.assignedStands.length - 1 ? ', ' : ''}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
                                 {invitation.guestPhone && (
                                   <p className="text-xs text-gray-400">{invitation.guestPhone}</p>
                                 )}

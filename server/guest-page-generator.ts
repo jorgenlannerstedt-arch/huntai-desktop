@@ -7,6 +7,7 @@ interface GuestInvitation {
   huntEndDate: string;
   isActive: boolean;
   qrCode: string;
+  assignedStands?: Array<{standName: string, description: string}>;
 }
 
 export async function generateGuestAccessPage(invitation: GuestInvitation, fullUrl: string): Promise<string> {

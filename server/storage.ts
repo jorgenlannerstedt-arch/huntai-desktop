@@ -1598,6 +1598,7 @@ export class DatabaseStorage implements IStorage {
         qrCode: guestHunterInvitations.qrCode,
         huntStartDate: guestHunterInvitations.huntStartDate,
         huntEndDate: guestHunterInvitations.huntEndDate,
+        assignedStands: guestHunterInvitations.assignedStands,
         isActive: guestHunterInvitations.isActive,
         usedAt: guestHunterInvitations.usedAt,
         createdAt: guestHunterInvitations.createdAt,
