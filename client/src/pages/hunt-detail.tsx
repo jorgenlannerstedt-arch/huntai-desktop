@@ -26,10 +26,8 @@ function formatLocation(location: string): string {
   // Split by comma and clean up each part
   const parts = location.split(',').map(part => part.trim());
   
-  // Remove unwanted parts but keep the place name
+  // Remove only län, postnummer, and country - keep place name and kommun
   const cleanedParts = parts.filter(part => {
-    // Remove if it contains "kommun" (but not the word itself)
-    if (part.toLowerCase().includes('kommun')) return false;
     // Remove if it contains "län"
     if (part.toLowerCase().includes('län')) return false;
     // Remove if it's a postal code (numbers with spaces)

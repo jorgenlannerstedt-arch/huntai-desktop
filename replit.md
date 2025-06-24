@@ -142,7 +142,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- June 24, 2025: ✓ Cleaned up location display by removing kommun, län, postnummer, and land
+- June 24, 2025: ✓ Cleaned up location display by removing län, postnummer, and land (keeping kommun)
 - June 24, 2025: ✓ Fixed hunt detail property name display by adding database relationship  
 - June 24, 2025: ✓ Added property selection dropdown to hunt detail edit form
 - June 24, 2025: ✓ Enhanced hunt detail view with animal type, property name, and satellite map view
