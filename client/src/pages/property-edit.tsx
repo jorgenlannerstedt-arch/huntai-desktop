@@ -666,8 +666,8 @@ export default function PropertyEditPage() {
                       editMode={true}
                       showAddAreaButton={true}
                       existingAreas={areas}
-
                       huntingStands={huntingStands}
+                      enableFullscreen={true}
                       className="h-full w-full"
                     />
                   </div>

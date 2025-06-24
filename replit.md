@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Implemented stable fullscreen functionality for SimpleMap component
+- June 24, 2025: ✓ Replaced problematic PropertyBoundaryDrawer with simplified SimpleMap  
 - June 24, 2025: ✓ Fixed React hook rendering errors by ensuring consistent prop values
 - June 24, 2025: ✓ Added fullscreen functionality for property-edit map with toggle buttons
 - June 24, 2025: ✓ Enhanced property boundary editor with responsive fullscreen mode

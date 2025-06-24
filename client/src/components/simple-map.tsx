@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { Button } from "@/components/ui/button";
-import { Eye, RotateCcw } from "lucide-react";
+import { Eye, RotateCcw, Maximize2, Minimize2 } from "lucide-react";
 
 interface SimpleMapProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -15,6 +15,7 @@ interface SimpleMapProps {
   onAddHuntingArea?: () => void;
   existingAreas?: any[];
   huntingStands?: any[];
+  enableFullscreen?: boolean;
   [key: string]: any;
 }
 
@@ -50,6 +51,7 @@ export default function SimpleMap({
   onAddHuntingArea = () => {},
   existingAreas = [],
   huntingStands = [],
+  enableFullscreen = true,
   ...props
 }: SimpleMapProps) {
   // Fixed number of hooks - always the same
@@ -59,6 +61,7 @@ export default function SimpleMap({
   const [showBoundary, setShowBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(false);
   const [showStands, setShowStands] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Initialize map center
   useEffect(() => {
@@ -93,10 +96,15 @@ export default function SimpleMap({
     onBoundaryComplete([], { lat: 0, lng: 0 });
   }, [onBoundaryComplete]);
 
+  const toggleFullscreen = useCallback(() => {
+    setIsFullscreen(!isFullscreen);
+  }, [isFullscreen]);
+
   return (
-    <div className={`w-full h-full ${className}`}>
+    <div className={`w-full h-full ${className} ${isFullscreen ? 'fixed inset-0 z-50 bg-white' : ''}`}>
       {/* Simple controls */}
-      <div className="mb-3 flex gap-2">
+      <div className="mb-3 flex gap-2 justify-between">
+        <div className="flex gap-2">
         <Button
           type="button"
           variant="outline"
@@ -124,19 +132,42 @@ export default function SimpleMap({
           <Eye className="h-4 w-4 mr-1" />
           Pass
         </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={clearCoordinates}
-        >
-          <RotateCcw className="h-4 w-4 mr-1" />
-          Rensa
-        </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={clearCoordinates}
+          >
+            <RotateCcw className="h-4 w-4 mr-1" />
+            Rensa
+          </Button>
+        </div>
+        
+        {/* Fullscreen toggle */}
+        {enableFullscreen && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={toggleFullscreen}
+          >
+            {isFullscreen ? (
+              <>
+                <Minimize2 className="h-4 w-4 mr-1" />
+                Stäng fullskärm
+              </>
+            ) : (
+              <>
+                <Maximize2 className="h-4 w-4 mr-1" />
+                Fullskärm
+              </>
+            )}
+          </Button>
+        )}
       </div>
 
       {/* Map */}
-      <div className="relative w-full h-full border rounded-lg overflow-hidden">
+      <div className={`relative w-full border rounded-lg overflow-hidden ${isFullscreen ? 'h-[calc(100vh-120px)]' : 'h-full'}`}>
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
