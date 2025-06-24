@@ -1800,21 +1800,6 @@ export default function PropertyDetailPage() {
                       />
                     )}
                     <MapResizer isFullscreen={isFullscreen} />
-                    {showHeatmap ? (
-                      // CartoDB grayscale map for heatmap mode
-                      <TileLayer
-                        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                        subdomains="abcd"
-                        maxZoom={20}
-                      />
-                    ) : (
-                      // Normal colored map
-                      <TileLayer
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                      />
-                    )}
                     
                     {/* Property boundary - controlled by WeHunt boundaries toggle */}
                     {showWeHuntBoundaries && property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (

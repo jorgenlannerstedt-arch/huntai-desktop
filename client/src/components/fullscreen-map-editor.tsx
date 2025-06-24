@@ -326,6 +326,28 @@ export default function FullscreenMapEditor({
               </Marker>
             ))}
           </MapContainer>
+          
+          {/* Map Type Toggle */}
+          <div className="absolute top-4 left-4 z-[1000]">
+            <div className="bg-white rounded-lg shadow-md p-2 flex gap-1">
+              <Button
+                variant={mapType === 'street' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setMapType('street')}
+                className="text-xs"
+              >
+                Karta
+              </Button>
+              <Button
+                variant={mapType === 'satellite' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setMapType('satellite')}
+                className="text-xs"
+              >
+                Satellit
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Sidebar */}
