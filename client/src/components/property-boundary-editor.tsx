@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Button } from "@/components/ui/button";
 import { Edit3, Maximize, Minimize } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
-import MinimalMap from "./minimal-map";
+import StableMap from "./stable-map";
 import { useToast } from "@/hooks/use-toast";
 
 interface PropertyBoundaryEditorProps {
@@ -99,7 +99,7 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
           </Button>
         </DialogHeader>
         <div className={isFullscreen ? "h-[calc(100vh-120px)] w-full" : "h-[70vh] w-full"}>
-          <MinimalMap
+          <StableMap
             initialBoundary={property.boundaryCoordinates || []}
             initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
             onBoundaryComplete={handleBoundaryUpdate}

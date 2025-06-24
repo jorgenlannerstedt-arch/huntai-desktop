@@ -14,7 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import MinimalMap from "@/components/minimal-map";
+import StableMap from "@/components/stable-map";
 import PropertyBoundaryEditor from "@/components/property-boundary-editor";
 import PropertyMinimap from "@/components/property-minimap";
 import { Link } from "wouter";
@@ -259,7 +259,7 @@ export default function PropertiesPage() {
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
                     </p>
-                    <MinimalMap 
+                    <StableMap 
                       onBoundaryComplete={handleBoundaryComplete}
                       className="h-96 w-full rounded-lg border"
                     />
@@ -366,7 +366,7 @@ export default function PropertiesPage() {
                       <p className="text-sm text-gray-600 dark:text-gray-400">
                         Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
                       </p>
-                      <MinimalMap 
+                      <StableMap 
                         onBoundaryComplete={handleBoundaryComplete}
                         className="h-96 w-full rounded-lg border"
                       />
