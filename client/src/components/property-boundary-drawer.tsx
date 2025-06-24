@@ -361,7 +361,7 @@ export default function PropertyBoundaryDrawer({
         onBoundaryComplete(newCoordinates, center);
       }
     }
-  }, [coordinates, onBoundaryComplete, isAddingStand, isAddingArea, isAddingPass, newPassName, newPassDescription, editMode, onStandAdd, onPassAdd]);
+  }, [coordinates, onBoundaryComplete, isAddingStand, isAddingArea, isAddingPass, newPassName, newPassDescription, editMode, onStandAdd]);
 
   const clearCoordinates = () => {
     setCoordinates([]);
