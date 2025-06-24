@@ -403,7 +403,7 @@ export default function HuntForm() {
 
   return (
     <div 
-      className="min-h-screen w-full fixed inset-0"
+      className="min-h-screen w-full"
       style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
@@ -413,13 +413,13 @@ export default function HuntForm() {
     >
       {/* Overlay for better readability */}
       {backgroundImage && <div className="absolute inset-0 bg-sage/90"></div>}
-      <div className={`relative ${backgroundImage ? 'z-10' : ''} min-h-screen w-full overflow-y-auto pt-20 pb-8`}>
+      <div className={`relative ${backgroundImage ? 'z-10' : ''} min-h-screen w-full pt-20 pb-8`}>
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             {/* Header */}
             <div className="mb-6">
-              <h1 className="text-3xl font-bold text-white mb-2">Nytt vilt</h1>
-              <p className="text-white/80">Registrera din nya jakt</p>
+              <h1 className="text-3xl font-bold text-charcoal mb-2">Nytt vilt</h1>
+              <p className="text-gray-600">Grattis! Registrera din senaste jakt här</p>
             </div>
             
             <Card className="w-full">
