@@ -64,11 +64,13 @@ function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, 
   useEffect(() => {
     if (shouldUpdate !== false && !hasInitialized) {
       // Only update on initial load, not on every change
-      setTimeout(() => {
+      const timeoutId = setTimeout(() => {
         map.setView(center, zoom);
         map.invalidateSize();
         setHasInitialized(true);
       }, 100);
+      
+      return () => clearTimeout(timeoutId);
     }
   }, [map, center, zoom, shouldUpdate, hasInitialized]);
   
@@ -278,9 +280,9 @@ export default function PropertyBoundaryDrawer({
       console.log('No boundary or center found, getting user location for new property');
       getCurrentLocation();
     }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const getCurrentLocation = () => {
+  const getCurrentLocation = useCallback(() => {
     setIsLoadingLocation(true);
     
     if ("geolocation" in navigator) {
@@ -310,7 +312,7 @@ export default function PropertyBoundaryDrawer({
       console.warn("Geolocation not supported");
       setIsLoadingLocation(false);
     }
-  };
+  }, []);
 
 
 
@@ -363,7 +365,7 @@ export default function PropertyBoundaryDrawer({
         onBoundaryComplete(newCoordinates, center);
       }
     }
-  }, [coordinates, onBoundaryComplete, isAddingStand, isAddingArea, isAddingPass, newPassName, newPassDescription, editMode, onStandAdd]);
+  }, [coordinates, onBoundaryComplete, isAddingStand, isAddingArea, isAddingPass, newPassName, newPassDescription, editMode, onStandAdd, onPassAdd]);
 
   const clearCoordinates = () => {
     setCoordinates([]);
