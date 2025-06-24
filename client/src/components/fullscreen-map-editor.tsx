@@ -442,7 +442,7 @@ export default function FullscreenMapEditor({
             )}
             {coordinates.length === 0 && (
               <p className="text-xs text-gray-500 mt-2">
-                Jaktpass sparas automatiskt när du flyttar dem. Klicka på kartan för att rita nya gränser.
+                Jaktpass som flyttas sparas automatiskt. Klicka på kartan för att rita nya gränser.
               </p>
             )}
           </div>
@@ -450,7 +450,10 @@ export default function FullscreenMapEditor({
       </div>
 
       {/* Stand Edit Dialog */}
-      <Dialog open={!!editingStand} onOpenChange={() => setEditingStand(null)}>
+      <Dialog open={!!editingStand} onOpenChange={() => {
+        setEditingStand(null);
+        setEditStandName("");
+      }}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Redigera jaktpass</DialogTitle>
@@ -475,6 +478,7 @@ export default function FullscreenMapEditor({
                     });
                   }
                   setEditingStand(null);
+                  setEditStandName("");
                 }}
                 className="flex-1"
               >
