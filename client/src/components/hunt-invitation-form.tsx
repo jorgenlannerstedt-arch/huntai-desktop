@@ -260,9 +260,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("Created invitation:", invitation);
       
-      // Update recipients
-      if (invitation?.id) {
-        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+      // Update recipients - ensure they are saved
+      if (invitation?.id && recipients.length > 0) {
+        try {
+          await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+        } catch (error) {
+          console.error("Failed to save recipients:", error);
+        }
       }
       
       // Send the invitation immediately
@@ -1113,25 +1117,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Radio className="h-5 w-5" />
+                <Shield className="h-5 w-5" />
                 Jaktdetaljer
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <FormField
-                control={form.control}
-                name="radioFrequency"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Radiokanal</FormLabel>
-                    <FormControl>
-                      <Input placeholder="T.ex. Kanal 1 öppen" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
               <FormField
                 control={form.control}
                 name="allowedAnimals"
