@@ -408,7 +408,8 @@ export default function HuntForm() {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed'
       } : { backgroundColor: '#f8fafc' }}
     >
       {/* Overlay for better readability */}
