@@ -259,17 +259,9 @@ export default function PropertiesPage() {
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
                     </p>
-                    <PropertyBoundaryDrawer 
+                    <SimpleMap 
                       onBoundaryComplete={handleBoundaryComplete}
                       className="h-96 w-full rounded-lg border"
-                      onAreaAdd={(areaData) => {
-                        console.log('New area added:', areaData);
-                        // This would typically save to backend when we have area management
-                      }}
-                      onPassAdd={(passData) => {
-                        console.log('New pass added:', passData);
-                        // This would typically save to backend when we have pass management
-                      }}
                     />
                   </div>
 

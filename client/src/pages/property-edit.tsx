@@ -666,9 +666,7 @@ export default function PropertyEditPage() {
                       editMode={true}
                       showAddAreaButton={true}
                       existingAreas={areas}
-                      onAreaUpdate={(areaId, newBoundary) => {
-                        updateAreaMutation.mutate({ areaId, boundaryCoordinates: newBoundary });
-                      }}
+
                       huntingStands={huntingStands}
                       className="h-full w-full"
                     />

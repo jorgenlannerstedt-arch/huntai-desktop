@@ -1354,7 +1354,7 @@ export default function PropertyDetailPage() {
                 </div>
                 <div className="lg:col-span-2">
                   <div className="h-[500px] w-full">
-                    <PropertyBoundaryDrawer
+                    <SimpleMap
                       onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                         setAreaBoundary(coordinates);
                       }}
