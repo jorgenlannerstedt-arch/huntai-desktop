@@ -142,6 +142,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Removed "Lägg till område" button from hunting areas section on property detail page
 - June 24, 2025: ✓ Added delete boundary functionality to fullscreen map editor with clear and permanent delete options
 - June 24, 2025: ✓ Added area calculation in hectares to Markinfo sections using Shoelace formula
 - June 24, 2025: ✓ Implemented direct navigation to fullscreen map editor on property edit page
