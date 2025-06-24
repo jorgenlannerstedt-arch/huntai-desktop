@@ -15,6 +15,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import LeafletLocationPicker from "@/components/leaflet-location-picker";
+import forestBackground from "@assets/forest_1749141956319.jpg";
 
 
 import { Camera, X } from "lucide-react";
@@ -109,8 +110,8 @@ export default function HuntForm() {
     queryKey: ['/api/hunt-list-background'],
   });
 
-  // Use custom background if available
-  const backgroundImage = backgroundData?.imageUrl;
+  // Use custom background if available, otherwise fallback to default
+  const backgroundImage = backgroundData?.imageUrl || forestBackground;
 
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
@@ -399,14 +400,19 @@ export default function HuntForm() {
 
 
   return (
-    <div
-      className="min-h-screen bg-cover bg-center bg-no-repeat"
+    <div 
+      className="min-h-screen relative"
       style={{
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
       }}
     >
-      <div className="min-h-screen bg-black/20 backdrop-blur-[1px] flex items-center justify-center p-4">
-        <Card className="w-full max-w-4xl mx-auto bg-white/95 backdrop-blur-sm">
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <Card className="w-full max-w-4xl mx-auto">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
