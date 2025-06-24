@@ -103,6 +103,11 @@ export default function HuntForm() {
     enabled: !!selectedPropertyId,
   });
 
+  // Query hunt list background image
+  const { data: backgroundData } = useQuery({
+    queryKey: ["/api/hunt-list-background"],
+  });
+
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
     const lowerSpecies = species.toLowerCase();
@@ -390,8 +395,20 @@ export default function HuntForm() {
 
 
   return (
-    <Card>
-      <CardContent className="p-4 sm:p-6 lg:p-8">
+    <div 
+      className="min-h-screen bg-cover bg-center bg-no-repeat relative"
+      style={{
+        backgroundImage: backgroundData?.imageUrl ? `url(${backgroundData.imageUrl})` : 'none'
+      }}
+    >
+      {/* Background overlay for better readability */}
+      {backgroundData?.imageUrl && (
+        <div className="absolute inset-0 bg-black bg-opacity-40 z-0"></div>
+      )}
+      
+      <div className="relative z-10 p-4 sm:p-6">
+        <Card className="w-full max-w-4xl mx-auto bg-white/95 backdrop-blur-sm">
+          <CardContent className="p-6 sm:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
             {/* Shot Session Import */}
@@ -1110,5 +1127,7 @@ export default function HuntForm() {
         </Form>
       </CardContent>
     </Card>
+      </div>
+    </div>
   );
 }
