@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -1504,8 +1504,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Hunt Leader Contact */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <User className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <User className="h-5 w-5 mt-0.5" />
                 Jaktledare kontaktinfo
               </CardTitle>
             </CardHeader>
@@ -1638,8 +1638,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Safety and Rules */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Shield className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <Shield className="h-5 w-5 mt-0.5" />
                 Säkerhet och regler
               </CardTitle>
             </CardHeader>
@@ -1703,8 +1703,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Radio */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Car className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <Radio className="h-5 w-5 mt-0.5" />
                 Radio
               </CardTitle>
             </CardHeader>
@@ -2021,8 +2021,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Recipients */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Send className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <Send className="h-5 w-5 mt-0.5" />
                 Mottagare
               </CardTitle>
             </CardHeader>
