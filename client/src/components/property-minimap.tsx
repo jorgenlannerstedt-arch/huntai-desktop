@@ -30,26 +30,37 @@ export default function PropertyMinimap({
     [coord[0], coord[1]] as [number, number]
   ) || [];
 
-  // Calculate appropriate zoom level based on boundary size - zoomed out 2 steps for better overview
-  let zoomLevel = 11; // Start lower for better overview in minimap
+  // Calculate optimal center and zoom based on all boundary data
+  let optimalCenter = [center.lat, center.lng] as [number, number];
+  let zoomLevel = 12;
+  
   if (boundaryPositions.length > 0) {
     const lats = boundaryPositions.map(pos => pos[0]);
     const lngs = boundaryPositions.map(pos => pos[1]);
-    const latDiff = Math.max(...lats) - Math.min(...lats);
-    const lngDiff = Math.max(...lngs) - Math.min(...lngs);
+    
+    // Calculate actual center of the boundary
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs);
+    const maxLng = Math.max(...lngs);
+    
+    optimalCenter = [(minLat + maxLat) / 2, (minLng + maxLng) / 2];
+    
+    // Calculate zoom based on area size - balanced for minimap
+    const latDiff = maxLat - minLat;
+    const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    if (maxDiff > 0.1) zoomLevel = 8;   // Very large area - much wider view
-    else if (maxDiff > 0.05) zoomLevel = 9;  // Large area  
-    else if (maxDiff > 0.02) zoomLevel = 10; // Medium area
-    else if (maxDiff > 0.01) zoomLevel = 11; // Small area
-    else zoomLevel = 12;  // Very small area
+    if (maxDiff > 0.02) zoomLevel = 10;      // Large area
+    else if (maxDiff > 0.01) zoomLevel = 11; // Medium area  
+    else if (maxDiff > 0.005) zoomLevel = 12; // Small area
+    else zoomLevel = 13;                     // Very small area
   }
 
   return (
     <div className={`${className} rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700`}>
       <MapContainer
-        center={[center.lat, center.lng]}
+        center={optimalCenter}
         zoom={zoomLevel}
         className="w-full h-full pointer-events-none"
         style={{ minHeight: '128px' }}
