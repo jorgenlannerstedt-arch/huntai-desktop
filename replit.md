@@ -142,6 +142,10 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Fixed hunt form background image to match trophy pages (like Älg)
+- June 24, 2025: ✓ Changed pass field from dropdown to text input for free-form entry
+- June 24, 2025: ✓ Resolved Leaflet map initialization error when selecting hunting properties
+- June 24, 2025: ✓ Implemented full-screen background coverage with proper CSS styling
 - June 24, 2025: ✓ Added hunting stand selection when choosing existing hunting property in hunt form
 - June 24, 2025: ✓ Implemented dynamic pass dropdown that appears when property is selected
 - June 24, 2025: ✓ Added backend API endpoint for fetching property hunting stands

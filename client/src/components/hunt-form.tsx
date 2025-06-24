@@ -401,7 +401,7 @@ export default function HuntForm() {
 
   return (
     <div 
-      className="min-h-screen w-full fixed inset-0"
+      className="min-h-screen w-full"
       style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
@@ -411,8 +411,9 @@ export default function HuntForm() {
     >
       {/* Overlay for better readability */}
       {backgroundImage && <div className="absolute inset-0 bg-sage/90"></div>}
-      <div className={`relative ${backgroundImage ? 'z-10' : ''} min-h-screen w-full overflow-y-auto flex items-center justify-center p-4`}>
-        <Card className="w-full max-w-4xl mx-auto my-8">
+      <div className={`relative ${backgroundImage ? 'z-10' : ''} min-h-screen w-full overflow-y-auto pt-20 pb-8`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="w-full">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
@@ -1132,6 +1133,7 @@ export default function HuntForm() {
         </Form>
           </CardContent>
         </Card>
+        </div>
       </div>
     </div>
   );
