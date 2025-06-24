@@ -90,6 +90,7 @@ export default function FullscreenMapEditor({
   const [draggedStand, setDraggedStand] = useState<any>(null);
   const [showStandNames, setShowStandNames] = useState(true);
   const [standSearchQuery, setStandSearchQuery] = useState("");
+  const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
   
   // Calculate area in hectares using the Shoelace formula
   const calculatePropertyArea = (coordinates: number[][]) => {
@@ -233,10 +234,17 @@ export default function FullscreenMapEditor({
             style={{ height: "100%", width: "100%" }}
             zoomControl={true}
           >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+            {mapType === 'street' ? (
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+            ) : (
+              <TileLayer
+                attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+              />
+            )}
             
             <MapClickHandler onMapClick={handleMapClick} />
             
@@ -421,16 +429,7 @@ export default function FullscreenMapEditor({
                     className="w-full"
                   >
                     <RotateCcw className="h-4 w-4 mr-2" />
-                    Rensa ritning
-                  </Button>
-                  <Button
-                    onClick={handleSave}
-                    disabled={coordinates.length < 3}
-                    size="sm"
-                    className="w-full"
-                  >
-                    <Save className="h-4 w-4 mr-2" />
-                    Spara
+                    Ångra
                   </Button>
                   {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                     <Button
@@ -450,6 +449,15 @@ export default function FullscreenMapEditor({
                       Radera ritad gräns
                     </Button>
                   )}
+                  <Button
+                    onClick={handleSave}
+                    disabled={coordinates.length < 3}
+                    size="sm"
+                    className="w-full"
+                  >
+                    <Save className="h-4 w-4 mr-2" />
+                    Spara
+                  </Button>
                   {coordinates.length > 0 && coordinates.length < 3 && (
                     <p className="text-xs text-orange-600 mt-2">
                       Minst 3 punkter krävs för att spara gränser

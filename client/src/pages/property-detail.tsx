@@ -170,6 +170,7 @@ export default function PropertyDetailPage() {
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
+  const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(12); // Start with medium zoom, will be updated by useEffect
@@ -1757,6 +1758,26 @@ export default function PropertyDetailPage() {
                     >
                       {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                     </Button>
+                    
+                    {/* Map Type Toggle */}
+                    <div className="flex gap-1 bg-gray-100 rounded-md p-1">
+                      <Button
+                        variant={mapType === 'street' ? 'default' : 'ghost'}
+                        size="sm"
+                        onClick={() => setMapType('street')}
+                        className="text-xs px-2 py-1 h-auto"
+                      >
+                        Karta
+                      </Button>
+                      <Button
+                        variant={mapType === 'satellite' ? 'default' : 'ghost'}
+                        size="sm"
+                        onClick={() => setMapType('satellite')}
+                        className="text-xs px-2 py-1 h-auto"
+                      >
+                        Satellit
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -1767,6 +1788,17 @@ export default function PropertyDetailPage() {
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
                   >
+                    {mapType === 'street' ? (
+                      <TileLayer
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                      />
+                    ) : (
+                      <TileLayer
+                        attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+                        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                      />
+                    )}
                     <MapResizer isFullscreen={isFullscreen} />
                     {showHeatmap ? (
                       // CartoDB grayscale map for heatmap mode
