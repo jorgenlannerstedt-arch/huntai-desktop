@@ -404,14 +404,7 @@ export default function HuntForm() {
 
 
   return (
-    <div className="w-full">
-      {/* Content */}
-      <div className="w-full pb-8">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="w-full">
-
-            
-            <Card className="w-full max-w-7xl mx-auto">
+    <Card className="w-full">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
@@ -1131,9 +1124,5 @@ export default function HuntForm() {
         </Form>
           </CardContent>
             </Card>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
