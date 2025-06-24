@@ -1924,7 +1924,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <div key={index} className="border rounded-lg p-3 bg-gray-50">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
-                            <div className="font-medium text-sm">{recipient.name || recipient.email}</div>
+                            <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
                             {recipient.name && (
                               <div className="text-xs text-gray-600">{recipient.email}</div>
                             )}
