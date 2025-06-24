@@ -40,7 +40,22 @@ function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number
 // Fix for Leaflet default markers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 
-
+// Create green circular hunting stand icon
+const huntingStandIcon = L.divIcon({
+  className: 'hunting-stand-marker',
+  html: `
+    <div style="
+      width: 20px;
+      height: 20px;
+      background-color: #22c55e;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    "></div>
+  `,
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+});
 
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -205,6 +220,7 @@ export default function FullscreenMapEditor({
                 key={stand.id}
                 position={[stand.latitude, stand.longitude]}
                 draggable={true}
+                icon={huntingStandIcon}
                 eventHandlers={{
                   dragend: (e) => {
                     const newPos = e.target.getLatLng();
