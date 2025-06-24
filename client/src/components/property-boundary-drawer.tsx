@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents, useMap, Marker, Polyline, Tooltip as LeafletTooltip, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
@@ -202,24 +202,46 @@ export default function PropertyBoundaryDrawer({
   onAreaAdd = () => {},
   onPassAdd = () => {}
 }: PropertyBoundaryDrawerProps) {
-  const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
-  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]); // Stockholm default
-  const [mapZoom, setMapZoom] = useState(12);
-  const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
-  const [isLoadingLocation, setIsLoadingLocation] = useState(false);
+  // All state hooks declared at the same time to ensure consistent order
+  const stateHooks = useMemo(() => {
+    return {
+      coordinates: useState<number[][]>(initialBoundary),
+      mapCenter: useState<[number, number]>([59.3293, 18.0686]),
+      mapZoom: useState(12),
+      userLocation: useState<[number, number] | null>(null),
+      isLoadingLocation: useState(false),
+      editingStandId: useState<number | null>(null),
+      draggingStandId: useState<number | null>(null),
+      isAddingStand: useState(false),
+      isAddingArea: useState(false),
+      isAddingPass: useState(false),
+      newAreaCoordinates: useState<[number, number][]>([]),
+      newAreaName: useState(""),
+      newPassName: useState(""),
+      newPassDescription: useState(""),
+      showPropertyBoundary: useState(true),
+      showAreas: useState(false),
+      showStands: useState(false)
+    };
+  }, []);
 
-  const [editingStandId, setEditingStandId] = useState<number | null>(null);
-  const [draggingStandId, setDraggingStandId] = useState<number | null>(null);
-  const [isAddingStand, setIsAddingStand] = useState(false);
-  const [isAddingArea, setIsAddingArea] = useState(false);
-  const [isAddingPass, setIsAddingPass] = useState(false);
-  const [newAreaCoordinates, setNewAreaCoordinates] = useState<[number, number][]>([]);
-  const [newAreaName, setNewAreaName] = useState("");
-  const [newPassName, setNewPassName] = useState("");
-  const [newPassDescription, setNewPassDescription] = useState("");
-  const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
-  const [showAreas, setShowAreas] = useState(false);
-  const [showStands, setShowStands] = useState(false);
+  const [coordinates, setCoordinates] = stateHooks.coordinates;
+  const [mapCenter, setMapCenter] = stateHooks.mapCenter;
+  const [mapZoom, setMapZoom] = stateHooks.mapZoom;
+  const [userLocation, setUserLocation] = stateHooks.userLocation;
+  const [isLoadingLocation, setIsLoadingLocation] = stateHooks.isLoadingLocation;
+  const [editingStandId, setEditingStandId] = stateHooks.editingStandId;
+  const [draggingStandId, setDraggingStandId] = stateHooks.draggingStandId;
+  const [isAddingStand, setIsAddingStand] = stateHooks.isAddingStand;
+  const [isAddingArea, setIsAddingArea] = stateHooks.isAddingArea;
+  const [isAddingPass, setIsAddingPass] = stateHooks.isAddingPass;
+  const [newAreaCoordinates, setNewAreaCoordinates] = stateHooks.newAreaCoordinates;
+  const [newAreaName, setNewAreaName] = stateHooks.newAreaName;
+  const [newPassName, setNewPassName] = stateHooks.newPassName;
+  const [newPassDescription, setNewPassDescription] = stateHooks.newPassDescription;
+  const [showPropertyBoundary, setShowPropertyBoundary] = stateHooks.showPropertyBoundary;
+  const [showAreas, setShowAreas] = stateHooks.showAreas;
+  const [showStands, setShowStands] = stateHooks.showStands;
 
   // Set initial map center and zoom - run only once on mount
   useEffect(() => {

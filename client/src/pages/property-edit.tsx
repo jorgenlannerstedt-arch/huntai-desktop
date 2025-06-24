@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
-import PropertyBoundaryDrawerStable from "@/components/property-boundary-drawer-stable";
+import PropertyBoundaryDrawer from "@/components/property-boundary-drawer";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface PropertyData {
