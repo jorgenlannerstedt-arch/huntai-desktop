@@ -657,13 +657,31 @@ export default function PropertyDetailPage() {
   const handleCreateGuestInvitation = () => {
     if (!guestName.trim() || !huntStartDate || !huntEndDate) return;
     
+    const validStands = assignedStands.filter(stand => stand.standName.trim());
+    
     createGuestInvitationMutation.mutate({
       guestName: guestName.trim(),
       guestPhone: guestPhone.trim() || undefined,
       guestEmail: guestEmail.trim() || undefined,
       huntStartDate,
       huntEndDate,
+      assignedStands: validStands.length > 0 ? validStands : undefined,
     });
+  };
+
+  const addStandAssignment = () => {
+    const nextNumber = assignedStands.length + 1;
+    setAssignedStands([...assignedStands, {standName: "", description: `Såt ${nextNumber}`}]);
+  };
+
+  const removeStandAssignment = (index: number) => {
+    setAssignedStands(assignedStands.filter((_, i) => i !== index));
+  };
+
+  const updateStandAssignment = (index: number, field: 'standName' | 'description', value: string) => {
+    const updated = [...assignedStands];
+    updated[index][field] = value;
+    setAssignedStands(updated);
   };
 
   const handleDeleteGuestInvitation = (invitationId: number, guestName: string) => {
@@ -1207,6 +1225,55 @@ export default function PropertyDetailPage() {
                   </div>
                 </div>
                 
+                {/* Assigned Stands Section */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <Label className="text-sm font-medium">Tilldelade jaktpass</Label>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={addStandAssignment}
+                      disabled={assignedStands.length >= 4}
+                    >
+                      <Plus className="h-4 w-4 mr-1" />
+                      Lägg till pass
+                    </Button>
+                  </div>
+                  
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    {assignedStands.map((stand, index) => (
+                      <div key={index} className="flex gap-2 items-start p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                        <div className="flex-1 space-y-2">
+                          <div>
+                            <Label className="text-xs text-gray-600">{stand.description}</Label>
+                            <Input
+                              placeholder="T.ex. Torn24, Högstorp, Stenslätten..."
+                              value={stand.standName}
+                              onChange={(e) => updateStandAssignment(index, 'standName', e.target.value)}
+                              className="h-8"
+                            />
+                          </div>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeStandAssignment(index)}
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50 mt-5"
+                          disabled={assignedStands.length === 1}
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <p className="text-xs text-gray-500">
+                    Maximalt 4 jaktpass kan tilldelas per gästjägare. Lämna tomt för ingen tilldelning.
+                  </p>
+                </div>
+                
                 <div className="flex gap-2">
                   <Button
                     onClick={handleCreateGuestInvitation}
@@ -1223,6 +1290,7 @@ export default function PropertyDetailPage() {
                   <Button
                     variant="outline"
                     onClick={() => setShowGuestInviteDialog(false)}
+                    className="flex-1"
                   >
                     Avbryt
                   </Button>

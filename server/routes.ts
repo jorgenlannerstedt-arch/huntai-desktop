@@ -1587,7 +1587,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const propertyId = parseInt(req.params.id);
-      const { guestName, guestPhone, guestEmail, huntStartDate, huntEndDate } = req.body;
+      const { guestName, guestPhone, guestEmail, huntStartDate, huntEndDate, assignedStands } = req.body;
       
       // Generate unique QR code
       const qrCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
@@ -1605,6 +1605,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         qrCode,
         huntStartDate: new Date(huntStartDate),
         huntEndDate: new Date(huntEndDate),
+        assignedStands: assignedStands || [],
         expiresAt,
         isActive: true,
       });
