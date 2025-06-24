@@ -204,7 +204,6 @@ export default function PropertiesPage() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
-            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
               <DialogHeader>
                 <DialogTitle>Skapa ny jaktmark</DialogTitle>
                 <DialogDescription>
@@ -283,8 +282,8 @@ export default function PropertiesPage() {
                   </div>
                 </form>
               </Form>
-              </DialogContent>
-            </Dialog>
+            </DialogContent>
+          </Dialog>
         </div>
         
         <div className="mb-6">
