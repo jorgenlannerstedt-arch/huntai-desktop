@@ -402,19 +402,24 @@ export default function HuntForm() {
 
 
   return (
-    <div 
-      className="min-h-screen w-full"
-      style={backgroundImage ? {
-        backgroundImage: `url(${backgroundImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed'
-      } : { backgroundColor: '#f8fafc' }}
-    >
-      {/* Overlay for better readability */}
-      {backgroundImage && <div className="absolute inset-0 bg-sage/90"></div>}
-      <div className={`relative ${backgroundImage ? 'z-10' : ''} min-h-screen w-full pt-20 pb-8`}>
+    <>
+      {/* Full screen background */}
+      {backgroundImage && (
+        <div 
+          className="fixed inset-0 w-full h-full z-0"
+          style={{
+            backgroundImage: `url(${backgroundImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <div className="absolute inset-0 bg-sage/90"></div>
+        </div>
+      )}
+      
+      {/* Content */}
+      <div className="relative z-10 min-h-screen w-full pt-20 pb-8" style={!backgroundImage ? { backgroundColor: '#f8fafc' } : {}}>
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             {/* Header */}
@@ -1146,6 +1151,6 @@ export default function HuntForm() {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
