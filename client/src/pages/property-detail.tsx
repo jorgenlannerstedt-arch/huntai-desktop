@@ -1090,19 +1090,19 @@ export default function PropertyDetailPage() {
                               <SelectItem value="contributor">
                                 <div className="flex items-center gap-2">
                                   <Shield className="h-4 w-4 text-blue-500" />
-                                  <span>Bidragsgivare</span>
+                                  <span>Medlem</span>
                                 </div>
                               </SelectItem>
                               <SelectItem value="owner">
                                 <div className="flex items-center gap-2">
                                   <Crown className="h-4 w-4 text-yellow-500" />
-                                  <span>Ägare</span>
+                                  <span>Markägare</span>
                                 </div>
                               </SelectItem>
                             </SelectContent>
                           </Select>
                           <p className="text-xs text-gray-500 mt-1">
-                            {invite.role === 'owner' ? 'Ägare kan hantera medlemmar och redigera egenskaper' : 'Bidragsgivare kan lägga till jakter och se statistik'}
+                            {invite.role === 'owner' ? 'Markägare kan hantera medlemmar och redigera egenskaper' : 'Medlem kan lägga till jakter och se statistik'}
                           </p>
                         </div>
                       </div>
