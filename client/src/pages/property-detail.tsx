@@ -805,7 +805,6 @@ export default function PropertyDetailPage() {
         <div className={`flex gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-6' : 'h-[600px]'}`}>
           <Card className="w-80 flex-shrink-0 flex flex-col">
             <CardHeader className="pb-4 flex-shrink-0">
-              <CardTitle className="text-lg">Inställningar</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6 flex-1 overflow-y-auto">
 
