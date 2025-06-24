@@ -1065,45 +1065,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Hunt form background routes
-  app.post("/api/admin/hunt-form-background", isAuthenticated, upload.single('background'), async (req: any, res) => {
-    try {
-      if (!req.file) {
-        return res.status(400).json({ message: "Ingen bild uppladdad" });
-      }
-
-      // Convert image to base64
-      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
-      
-      // Save as app setting
-      const setting = await storage.setAppSetting("hunt_form_background", base64Image);
-      res.json({ imageUrl: setting.value });
-    } catch (error) {
-      console.error("Error uploading hunt form background:", error);
-      res.status(500).json({ message: "Misslyckades att ladda upp Nytt Vilt bakgrund" });
-    }
-  });
-
-  app.get("/api/admin/hunt-form-background", isAuthenticated, async (req: any, res) => {
-    try {
-      const imageSetting = await storage.getAppSetting("hunt_form_background");
-      res.json({ imageUrl: imageSetting?.value || null });
-    } catch (error) {
-      console.error("Error fetching hunt form background:", error);
-      res.status(500).json({ message: "Misslyckades att hämta Nytt Vilt bakgrund" });
-    }
-  });
-
-  app.delete("/api/admin/hunt-form-background", isAuthenticated, async (req: any, res) => {
-    try {
-      await storage.setAppSetting("hunt_form_background", "");
-      res.json({ success: true });
-    } catch (error) {
-      console.error("Error removing hunt form background:", error);
-      res.status(500).json({ message: "Misslyckades att ta bort Nytt Vilt bakgrund" });
-    }
-  });
-
   // Public endpoint for property background
   app.get("/api/property-background", async (req: any, res) => {
     try {
