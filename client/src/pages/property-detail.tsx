@@ -961,16 +961,6 @@ export default function PropertyDetailPage() {
 
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-3">Jaktområden</h4>
-                <div className="space-y-2">
-                  <Button
-                    onClick={() => setShowGPXImportDialog(true)}
-                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
-                    variant="outline"
-                  >
-                    <Upload className="h-4 w-4 mr-2" />
-                    Importera GPX-fil
-                  </Button>
-                </div>
               </div>
 
               <div className="border-t pt-4 pb-6">
