@@ -841,8 +841,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       {/* Header Image Section */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Camera className="h-5 w-5" />
+          <CardTitle className="flex items-center gap-3">
+            <Camera className="h-5 w-5 -mt-0.5" />
             Rubrikbild
           </CardTitle>
         </CardHeader>
@@ -902,8 +902,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Basic Information */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <FileText className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <FileText className="h-5 w-5 -mt-0.5" />
                 Grundläggande information
               </CardTitle>
             </CardHeader>
@@ -946,8 +946,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Hunt Hosts */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <Users className="h-5 w-5 -mt-0.5" />
                 Jaktvärd
               </CardTitle>
             </CardHeader>
@@ -1025,8 +1025,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Property Selection */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MapPin className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <MapPin className="h-5 w-5 -mt-0.5" />
                 Jaktmark
               </CardTitle>
             </CardHeader>
@@ -1061,8 +1061,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Date and Time */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <Calendar className="h-5 w-5 -mt-0.5" />
                 Datum och tid
               </CardTitle>
             </CardHeader>
@@ -1152,8 +1152,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Location and Meeting */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MapPin className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <MapPin className="h-5 w-5 -mt-0.5" />
                 Plats och samlingsplats
               </CardTitle>
             </CardHeader>
@@ -1229,8 +1229,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Hunt Details */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Shield className="h-5 w-5" />
+              <CardTitle className="flex items-center gap-3">
+                <Shield className="h-5 w-5 -mt-0.5" />
                 Jaktdetaljer
               </CardTitle>
             </CardHeader>
@@ -1505,7 +1505,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                <User className="h-5 w-5 mt-0.5" />
+                <User className="h-5 w-5 -mt-0.5" />
                 Jaktledare kontaktinfo
               </CardTitle>
             </CardHeader>
@@ -1639,7 +1639,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                <Shield className="h-5 w-5 mt-0.5" />
+                <Shield className="h-5 w-5 -mt-0.5" />
                 Säkerhet och regler
               </CardTitle>
             </CardHeader>
@@ -1704,7 +1704,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                <Radio className="h-5 w-5 mt-0.5" />
+                <Radio className="h-5 w-5 -mt-0.5" />
                 Radio
               </CardTitle>
             </CardHeader>
@@ -2022,7 +2022,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                <Send className="h-5 w-5 mt-0.5" />
+                <Send className="h-5 w-5 -mt-0.5" />
                 Mottagare
               </CardTitle>
             </CardHeader>
