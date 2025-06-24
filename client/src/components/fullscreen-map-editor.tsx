@@ -256,7 +256,7 @@ export default function FullscreenMapEditor({
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Calculator className="h-4 w-4 text-gray-400" />
+                  <BarChart3 className="h-4 w-4 text-gray-400" />
                   <span className="text-sm">
                     {property.boundaryCoordinates && property.boundaryCoordinates.length > 2 
                       ? `${calculatePropertyArea(property.boundaryCoordinates).toFixed(1)} ha`

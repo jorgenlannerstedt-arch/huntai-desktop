@@ -179,6 +179,15 @@ export default function PropertyMapViewer({
               <div className="border-t pt-4">
                 <h4 className="font-medium text-sm mb-2">Markgränser</h4>
                 <div className="text-xs text-gray-600 dark:text-gray-400 space-y-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <BarChart3 className="h-3 w-3" />
+                    <span className="font-medium">
+                      Area: {property.boundaryCoordinates && property.boundaryCoordinates.length > 2 
+                        ? `${calculatePropertyArea(property.boundaryCoordinates).toFixed(1)} ha`
+                        : 'Ej definierad'
+                      }
+                    </span>
+                  </div>
                   <div>Gränspunkter: {property.boundaryCoordinates?.length || 0}</div>
                   {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                     <div>
