@@ -202,46 +202,13 @@ export default function PropertyBoundaryDrawer({
   onAreaAdd = () => {},
   onPassAdd = () => {}
 }: PropertyBoundaryDrawerProps) {
-  // All state hooks declared at the same time to ensure consistent order
-  const stateHooks = useMemo(() => {
-    return {
-      coordinates: useState<number[][]>(initialBoundary),
-      mapCenter: useState<[number, number]>([59.3293, 18.0686]),
-      mapZoom: useState(12),
-      userLocation: useState<[number, number] | null>(null),
-      isLoadingLocation: useState(false),
-      editingStandId: useState<number | null>(null),
-      draggingStandId: useState<number | null>(null),
-      isAddingStand: useState(false),
-      isAddingArea: useState(false),
-      isAddingPass: useState(false),
-      newAreaCoordinates: useState<[number, number][]>([]),
-      newAreaName: useState(""),
-      newPassName: useState(""),
-      newPassDescription: useState(""),
-      showPropertyBoundary: useState(true),
-      showAreas: useState(false),
-      showStands: useState(false)
-    };
-  }, []);
-
-  const [coordinates, setCoordinates] = stateHooks.coordinates;
-  const [mapCenter, setMapCenter] = stateHooks.mapCenter;
-  const [mapZoom, setMapZoom] = stateHooks.mapZoom;
-  const [userLocation, setUserLocation] = stateHooks.userLocation;
-  const [isLoadingLocation, setIsLoadingLocation] = stateHooks.isLoadingLocation;
-  const [editingStandId, setEditingStandId] = stateHooks.editingStandId;
-  const [draggingStandId, setDraggingStandId] = stateHooks.draggingStandId;
-  const [isAddingStand, setIsAddingStand] = stateHooks.isAddingStand;
-  const [isAddingArea, setIsAddingArea] = stateHooks.isAddingArea;
-  const [isAddingPass, setIsAddingPass] = stateHooks.isAddingPass;
-  const [newAreaCoordinates, setNewAreaCoordinates] = stateHooks.newAreaCoordinates;
-  const [newAreaName, setNewAreaName] = stateHooks.newAreaName;
-  const [newPassName, setNewPassName] = stateHooks.newPassName;
-  const [newPassDescription, setNewPassDescription] = stateHooks.newPassDescription;
-  const [showPropertyBoundary, setShowPropertyBoundary] = stateHooks.showPropertyBoundary;
-  const [showAreas, setShowAreas] = stateHooks.showAreas;
-  const [showStands, setShowStands] = stateHooks.showStands;
+  // Fixed state hooks - always same number in same order
+  const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([59.3293, 18.0686]);
+  const [mapZoom, setMapZoom] = useState(12);
+  const [showPropertyBoundary, setShowPropertyBoundary] = useState(true);
+  const [showAreas, setShowAreas] = useState(false);
+  const [showStands, setShowStands] = useState(false);
 
   // Set initial map center and zoom - run only once on mount
   useEffect(() => {
@@ -343,55 +310,21 @@ export default function PropertyBoundaryDrawer({
 
 
   const handleMapClick = useCallback((lat: number, lng: number) => {
-    console.log('Map clicked at:', lat, lng, 'isAddingStand:', isAddingStand, 'isAddingArea:', isAddingArea, 'isAddingPass:', isAddingPass);
+    console.log('Map clicked at:', lat, lng);
     
-    if (isAddingStand) {
-      console.log('Adding hunting stand at:', lat, lng);
-      onStandAdd({ lat, lng });
-      setIsAddingStand(false);
-      return;
-    }
+    const newCoordinates = [...coordinates, [lat, lng]];
+    setCoordinates(newCoordinates);
     
-    if (isAddingArea) {
-      console.log('Adding point to area at:', lat, lng);
-      setNewAreaCoordinates(prev => [...prev, [lat, lng]]);
-      return;
+    if (newCoordinates.length >= 3) {
+      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const center = {
+        lat: latSum / newCoordinates.length,
+        lng: lngSum / newCoordinates.length
+      };
+      onBoundaryComplete(newCoordinates, center);
     }
-    
-    if (isAddingPass) {
-      console.log('Adding pass at:', lat, lng);
-      if (newPassName.trim()) {
-        onPassAdd({
-          name: newPassName,
-          latitude: lat,
-          longitude: lng,
-          description: newPassDescription
-        });
-        setIsAddingPass(false);
-        setNewPassName("");
-        setNewPassDescription("");
-      }
-      return;
-    }
-    
-    // Allow boundary drawing in both edit mode and new property creation mode
-    if (!isAddingStand && !isAddingArea && !isAddingPass) {
-      const newCoordinates = [...coordinates, [lat, lng]];
-      setCoordinates(newCoordinates);
-      
-      if (newCoordinates.length >= 3) {
-        // Calculate center of polygon
-        const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-        const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-        const center = {
-          lat: latSum / newCoordinates.length,
-          lng: lngSum / newCoordinates.length
-        };
-        
-        onBoundaryComplete(newCoordinates, center);
-      }
-    }
-  }, [coordinates, onBoundaryComplete, isAddingStand, isAddingArea, isAddingPass, newPassName, newPassDescription, editMode, onStandAdd, onPassAdd]);
+  }, [coordinates, onBoundaryComplete]);
 
   const clearCoordinates = () => {
     setCoordinates([]);
