@@ -223,8 +223,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       console.log("Saved draft invitation:", invitation);
       
       // Update recipients
-      if (invitation?.id) {
+      if (invitation?.id && recipients.length > 0) {
+        console.log("Saving recipients for draft:", recipients);
         await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+        console.log("Recipients saved successfully for draft");
       }
       
       return invitation;
@@ -695,6 +697,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
+    console.log("HandleSaveDraft called, recipients:", recipients);
     const data = form.getValues();
 
     
@@ -703,6 +706,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       status: "utkast"
     };
     
+    console.log("Calling saveDraftMutation with formData:", formData);
     saveDraftMutation.mutate(formData as any);
   };
 
