@@ -39,6 +39,17 @@ function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number
 
 // Fix for Leaflet default markers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
+
+// Create a green marker icon
+const greenIcon = new L.Icon({
+  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.3.1/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+});
+
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
   iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
@@ -195,6 +206,7 @@ export default function FullscreenMapEditor({
                 key={stand.id}
                 position={[stand.latitude, stand.longitude]}
                 draggable={true}
+                icon={greenIcon}
                 eventHandlers={{
                   dragend: (e) => {
                     const newPos = e.target.getLatLng();
@@ -213,13 +225,8 @@ export default function FullscreenMapEditor({
                   }
                 }}
               >
-                <Tooltip permanent direction="top" offset={[0, -10]}>
-                  <div className="text-center">
-                    <div className="font-medium">{stand.name}</div>
-                    <div className="text-xs text-gray-600">
-                      Klicka för att redigera
-                    </div>
-                  </div>
+                <Tooltip permanent direction="top" offset={[0, -10]} className="!text-xs !p-1">
+                  <div className="font-medium text-xs">{stand.name}</div>
                 </Tooltip>
               </Marker>
             ))}
