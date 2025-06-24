@@ -111,9 +111,7 @@ export default function HuntForm() {
 
   // Set background image when data is available
   useEffect(() => {
-    console.log('Background data received:', backgroundData);
     if (backgroundData?.imageUrl) {
-      console.log('Setting background image:', backgroundData.imageUrl);
       setBackgroundImage(backgroundData.imageUrl);
     }
   }, [backgroundData]);
@@ -404,18 +402,16 @@ export default function HuntForm() {
 
 
 
-  console.log('Current background image state:', backgroundImage);
-  
   return (
     <div 
-      className="min-h-screen bg-cover bg-center bg-no-repeat"
+      className="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed"
       style={{
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none',
-        backgroundColor: backgroundImage ? 'transparent' : '#f8fafc'
+        backgroundImage: backgroundImage ? `url("${backgroundImage}")` : 'none',
+        backgroundColor: !backgroundImage ? '#f8fafc' : 'transparent'
       }}
     >
-      <div className="min-h-screen bg-black/20 backdrop-blur-[1px] flex items-center justify-center p-4">
-        <Card className="w-full max-w-4xl mx-auto bg-white/95 backdrop-blur-sm">
+      <div className="min-h-screen bg-black/30 backdrop-blur-[0.5px] flex items-center justify-center p-4">
+        <Card className="w-full max-w-4xl mx-auto bg-white/90 backdrop-blur-sm shadow-2xl">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
