@@ -2779,10 +2779,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (recipients && recipients.length > 0) {
         // Map recipients to database format
         const recipientsToInsert = recipients.map((r: any) => ({
-          invitationId,
           recipientEmail: r.email,
           recipientName: r.name || null,
-          assignedStands: r.assignedStands ? JSON.stringify(r.assignedStands) : null,
+          assignedStands: r.assignedStands || null,
           status: 'pending'
         }));
         
