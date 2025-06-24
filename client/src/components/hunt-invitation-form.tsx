@@ -1763,26 +1763,114 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               )}
 
               {radioType === "pilotton" && (
-                <FormField
-                  control={form.control}
-                  name="radioInstructions"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Pilottoninstruktioner</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Instruktioner för att ställa in pilotton på radioapparaterna..."
-                          className="min-h-[80px]"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormDescription>
-                        Beskriv hur jägarna ska ställa in sina radioapparater för pilotton.
-                      </FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-sm font-medium mb-3">Pilottoninstruktioner för vanliga radioapparater</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {/* Motorola TLKR Series */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm">Motorola TLKR T80/T92</span>
+                          <a 
+                            href="https://www.motorolasolutions.com/content/dam/msi/docs/products/two_way_radios/consumer_radios/tlkr_series/tlkr_t80_extreme/static_files/tlkr_t80_extreme_user_guide_swedish.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 text-xs"
+                          >
+                            Instruktioner →
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600">Populär i Sverige. Meny → CTCSS för pilotton</p>
+                      </div>
+
+                      {/* Baofeng UV-5R */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm">Baofeng UV-5R</span>
+                          <a 
+                            href="https://www.miklor.com/uv5r/pdf/UV-5R_Manual.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 text-xs"
+                          >
+                            Instruktioner →
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600">Meny 13 (R-CTCS) och Meny 14 (T-CTCS)</p>
+                      </div>
+
+                      {/* Midland G7 Pro */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm">Midland G7 Pro</span>
+                          <a 
+                            href="https://www.midlandeurope.com/download/g7-pro-manual/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 text-xs"
+                          >
+                            Instruktioner →
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600">Godkänd för Sverige. Pilotton via menyknapp</p>
+                      </div>
+
+                      {/* Kenwood TH-D75A */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm">Kenwood TH-D75A</span>
+                          <a 
+                            href="https://www.kenwood.com/i/products/info/amateur/th-d75/pdf/th-d75_instruction_manual_e.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 text-xs"
+                          >
+                            Instruktioner →
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600">Professionell radio populär bland jägare</p>
+                      </div>
+
+                      {/* Yaesu FT-4XE */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm">Yaesu FT-4XE</span>
+                          <a 
+                            href="https://www.yaesu.com/downloadFile.cfm?FileID=16129&FileCatID=158"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 text-xs"
+                          >
+                            Instruktioner →
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600">Licensfri 446 MHz med CTCSS-stöd</p>
+                      </div>
+
+                      {/* Icom IC-F29DR */}
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-medium text-sm">Icom IC-F29DR</span>
+                          <a 
+                            href="https://www.icom.co.jp/world/support/download/manual/pdf/IC-F29DR_F29DT_E_1.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 hover:text-blue-800 text-xs"
+                          >
+                            Instruktioner →
+                          </a>
+                        </div>
+                        <p className="text-xs text-gray-600">Digital radio med CTCSS/DCS-stöd</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                    <h5 className="text-sm font-medium text-blue-900 mb-2">Vanliga pilottonfrekvenser i Sverige</h5>
+                    <p className="text-sm text-blue-800">67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 88.5, 94.8, 100.0, 103.5 Hz</p>
+                    <p className="text-xs text-blue-600 mt-1">Välj samma frekvens för alla deltagare i jakten</p>
+                  </div>
+                </div>
               )}
 
               {radioType === "öppen_kanal" && (
