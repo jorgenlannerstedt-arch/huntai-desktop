@@ -432,11 +432,15 @@ export default function HuntDetail() {
                 </div>
 {!isEditing ? (
                   <>
-                    {/* Rad 1: Art, Ålder, Vikt */}
-                    <div className="grid grid-cols-3 gap-4 mb-4">
+                    {/* Rad 1: Art, Djurtyp, Ålder, Vikt */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Art</p>
                         <p className="text-charcoal">{hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Djurtyp</p>
+                        <p className="text-charcoal">{hunt.animalType ? hunt.animalType.charAt(0).toUpperCase() + hunt.animalType.slice(1) : 'Ej registrerat'}</p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Ålder</p>
@@ -448,8 +452,12 @@ export default function HuntDetail() {
                       </div>
                     </div>
 
-                    {/* Rad 2: Plats och Pass */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    {/* Rad 2: Jaktmark, Plats och Pass */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                      <div>
+                        <p className="text-sm text-gray-500 font-medium">Jaktmark</p>
+                        <p className="text-charcoal">{hunt.property?.name || 'Ej registrerat'}</p>
+                      </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Plats</p>
                         <p className="text-charcoal">{hunt.location}</p>

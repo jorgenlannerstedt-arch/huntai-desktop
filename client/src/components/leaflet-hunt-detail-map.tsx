@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline } from 'react-leaflet';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -90,7 +92,27 @@ export default function LeafletHuntDetailMap({
   return (
     <Card className={className}>
       <CardHeader>
-        <CardTitle className="text-lg font-semibold text-charcoal">Karta med skottplats och viltplats</CardTitle>
+        <div className="flex justify-between items-center">
+          <CardTitle className="text-lg font-semibold text-charcoal">Karta med skottplats och viltplats</CardTitle>
+          <div className="flex gap-2">
+            <Button
+              variant={mapType === 'terrain' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setMapType('terrain')}
+              className="text-xs"
+            >
+              Terräng
+            </Button>
+            <Button
+              variant={mapType === 'satellite' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setMapType('satellite')}
+              className="text-xs"
+            >
+              Satellit
+            </Button>
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
         <div className="w-full h-80 rounded-lg overflow-hidden border mb-4">
@@ -107,8 +129,14 @@ export default function LeafletHuntDetailMap({
             keyboard={true}
           >
             <TileLayer
-              url="https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
-              attribution="© OpenStreetMap contributors, © OpenTopoMap"
+              url={mapType === 'satellite' 
+                ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                : "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
+              }
+              attribution={mapType === 'satellite'
+                ? "© Esri, Maxar, Earthstar Geographics"
+                : "© OpenStreetMap contributors, © OpenTopoMap"
+              }
               maxZoom={18}
             />
             
