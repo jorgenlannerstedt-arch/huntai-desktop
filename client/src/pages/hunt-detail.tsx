@@ -19,6 +19,29 @@ import HuntInteractions from "@/components/hunt-interactions";
 import BackButton from "@/components/back-button";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
+// Function to clean up location address format
+function formatLocation(location: string): string {
+  if (!location) return 'Ej registrerat';
+  
+  // Split by comma and clean up each part
+  const parts = location.split(',').map(part => part.trim());
+  
+  // Remove unwanted parts: kommun, län, postnummer, country
+  const cleanedParts = parts.filter(part => {
+    // Remove if it contains "kommun" 
+    if (part.toLowerCase().includes('kommun')) return false;
+    // Remove if it contains "län"
+    if (part.toLowerCase().includes('län')) return false;
+    // Remove if it's a postal code (numbers with spaces)
+    if (/^\d+\s*\d*$/.test(part)) return false;
+    // Remove if it's "Sverige" or other countries
+    if (part.toLowerCase() === 'sverige' || part.toLowerCase() === 'sweden') return false;
+    return true;
+  });
+  
+  return cleanedParts.join(', ') || 'Ej registrerat';
+}
+
 export default function HuntDetail() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
@@ -466,7 +489,7 @@ export default function HuntDetail() {
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Plats</p>
-                        <p className="text-charcoal">{hunt.location}</p>
+                        <p className="text-charcoal">{formatLocation(hunt.location)}</p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Pass</p>
