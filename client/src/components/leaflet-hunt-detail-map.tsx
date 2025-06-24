@@ -55,6 +55,8 @@ export default function LeafletHuntDetailMap({
   shotLocation,
   className 
 }: LeafletHuntDetailMapProps) {
+  const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
+  
   // Calculate distance between two points
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
     const R = 6371; // Earth's radius in km
