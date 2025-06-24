@@ -12,7 +12,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-
 import { Label } from "@/components/ui/label";
 import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User } from "lucide-react";
 import { z } from "zod";
@@ -1449,20 +1448,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     <FormItem>
                       <FormLabel>Radiokommunikation</FormLabel>
                       <FormControl>
-                        <RadioGroup
-                          onValueChange={field.onChange}
-                          value={field.value}
-                          className="flex flex-col space-y-2"
-                        >
-                          <div className="flex items-center space-x-2">
-                            <RadioGroupItem value="open" id="open" />
-                            <Label htmlFor="open">Öppen kanal</Label>
-                          </div>
-                          <div className="flex items-center space-x-2">
-                            <RadioGroupItem value="pilotton" id="pilotton" />
-                            <Label htmlFor="pilotton">Pilotton</Label>
-                          </div>
-                        </RadioGroup>
+                        <div className="text-sm text-gray-600">
+                          Radiokommunikation hanteras separat för varje jakt.
+                        </div>
                       </FormControl>
                       <FormDescription>
                         Välj typ av radiokommunikation för jakten.
