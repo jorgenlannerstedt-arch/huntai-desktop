@@ -142,6 +142,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Fixed map zoom functionality to show entire hunting area by default
 - June 24, 2025: ✓ Fixed hunting stand saving functionality in map editor with backend API routes
 - June 24, 2025: ✓ Restored full hunting stand functionality in map editor with correct icons
 - June 24, 2025: ✓ Added "Visa namn" toggle and search functionality for hunting stands in map editor
