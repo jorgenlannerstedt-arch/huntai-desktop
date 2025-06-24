@@ -423,7 +423,10 @@ export default function FullscreenMapEditor({
                 className="flex-1"
               >
                 <Save className="h-4 w-4 mr-2" />
-                Spara {coordinates.length > 0 ? `(${coordinates.length} punkter)` : ''}
+                {coordinates.length > 0 
+                  ? `Spara gränser (${coordinates.length} punkter)` 
+                  : 'Spara gränser'
+                }
               </Button>
               <Button
                 variant="outline"
@@ -435,6 +438,11 @@ export default function FullscreenMapEditor({
             {coordinates.length > 0 && coordinates.length < 3 && (
               <p className="text-xs text-orange-600 mt-2">
                 Minst 3 punkter krävs för att spara gränser
+              </p>
+            )}
+            {coordinates.length === 0 && (
+              <p className="text-xs text-gray-500 mt-2">
+                Jaktpass sparas automatiskt när du flyttar dem. Klicka på kartan för att rita nya gränser.
               </p>
             )}
           </div>
