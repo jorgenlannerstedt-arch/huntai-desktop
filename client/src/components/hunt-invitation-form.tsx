@@ -1700,6 +1700,111 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
+          {/* Radio */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Car className="h-5 w-5" />
+                Radio
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <FormField
+                control={form.control}
+                name="radioType"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Typ av radiokommunikation</FormLabel>
+                    <FormControl>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Välj radiotyp" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="öppen_kanal">Öppen kanal</SelectItem>
+                          <SelectItem value="pilotton">Pilotton</SelectItem>
+                          <SelectItem value="ingen">Ingen radio</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormControl>
+                    <FormDescription>
+                      Välj typ av radiokommunikation för jakten.
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              {(radioType === "öppen_kanal" || radioType === "pilotton") && (
+                <FormField
+                  control={form.control}
+                  name="radioFrequency"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        {radioType === "pilotton" ? "Pilottonkanal och frekvens" : "Radiokanal"}
+                      </FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder={radioType === "pilotton" ? "Kanal 2, 155.500 MHz" : "Kanal 1"}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        {radioType === "pilotton" 
+                          ? "Ange både kanal och frekvens för pilotton"
+                          : "Ange vilken kanal som ska användas för jakten"
+                        }
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
+              {radioType === "pilotton" && (
+                <FormField
+                  control={form.control}
+                  name="radioInstructions"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Pilottoninstruktioner</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Instruktioner för att ställa in pilotton på radioapparaterna..."
+                          className="min-h-[80px]"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormDescription>
+                        Beskriv hur jägarna ska ställa in sina radioapparater för pilotton.
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
+
+              {radioType === "öppen_kanal" && (
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                  <p className="text-sm text-blue-800">
+                    <strong>Öppen kanal:</strong> All kommunikation sker på samma kanal. 
+                    Håll kommunikationen kort och tydlig. Vänta på paus innan du sänder.
+                  </p>
+                </div>
+              )}
+
+              {radioType === "pilotton" && (
+                <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+                  <p className="text-sm text-yellow-800">
+                    <strong>Pilotton:</strong> Ställ in samma pilottonfrekvens på alla radioapparater. 
+                    Detta förhindrar störningar från andra radiogrupper på samma kanal.
+                  </p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           {/* Additional Settings */}
           <Card>
             <CardHeader>
