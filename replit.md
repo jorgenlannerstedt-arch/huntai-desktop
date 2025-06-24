@@ -142,6 +142,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Changed statistics dropdown from "Alla djur" to "Alla arter"
 - June 24, 2025: ✓ Removed "Bjud in Gästjägare" section from property detail page
 - June 24, 2025: ✓ Removed entire empty Jaktområden section from property detail page
 - June 24, 2025: ✓ Added delete boundary functionality to fullscreen map editor with clear and permanent delete options

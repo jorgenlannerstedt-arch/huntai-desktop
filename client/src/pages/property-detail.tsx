@@ -1981,7 +1981,7 @@ export default function PropertyDetailPage() {
                     <SelectValue placeholder="Filtrera på art" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Alla djur</SelectItem>
+                    <SelectItem value="all">Alla arter</SelectItem>
                     
                     {/* Klövvilt section */}
                     <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800">
