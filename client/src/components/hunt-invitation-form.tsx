@@ -12,9 +12,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
 import { Label } from "@/components/ui/label";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Radio, Shield, Car, FileText, Upload, Download, User } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -34,8 +34,7 @@ const huntInvitationSchema = z.object({
   endTime: z.string().optional(),
   meetingPoint: z.string().optional(),
   googleMapsAddress: z.string().optional(),
-  radioType: z.enum(["open", "pilotton"]).default("open"),
-  radioFrequency: z.string().optional(),
+
   allowedAnimals: z.array(z.string()).optional(),
   animalQuotas: z.record(z.object({
     count: z.number().min(0),
@@ -173,8 +172,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       endTime: initialData?.endTime || "",
       meetingPoint: initialData?.meetingPoint || "",
       googleMapsAddress: initialData?.googleMapsAddress || "",
-      radioType: (initialData?.radioType as "open" | "pilotton") || "open",
-      radioFrequency: initialData?.radioFrequency || "",
+
       allowedAnimals: initialData?.allowedAnimals || [],
       animalQuotas: initialData?.animalQuotas || {},
       securityDetails: initialData?.securityDetails || "",
@@ -301,9 +299,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       }
     },
     onSuccess: async (invitation: any) => {
-      // Update recipients
-      if (invitation?.id) {
-        await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+      // Update recipients - this ensures they are saved even when saving draft
+      if (invitation?.id && recipients.length > 0) {
+        try {
+          await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+        } catch (error) {
+          console.error("Failed to save recipients:", error);
+        }
       }
       
       toast({
@@ -1825,72 +1827,65 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     </Button>
                   </div>
                   
-                  <div className="space-y-3 max-h-96 overflow-y-auto">
+                  <div className="space-y-2 max-h-64 overflow-y-auto">
                     {recipients.map((recipient, index) => (
-                      <div key={index} className="border rounded-lg p-4 bg-gray-50">
-                        <div className="flex items-center justify-between mb-3">
-                          <div>
-                            <div className="font-medium">{recipient.name || recipient.email}</div>
+                      <div key={index} className="border rounded-lg p-3 bg-gray-50">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex-1">
+                            <div className="font-medium text-sm">{recipient.name || recipient.email}</div>
                             {recipient.name && (
-                              <div className="text-sm text-gray-600">{recipient.email}</div>
+                              <div className="text-xs text-gray-600">{recipient.email}</div>
                             )}
                           </div>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => removeRecipient(recipient.email)}
-                            className="text-red-600 hover:text-red-700"
-                          >
-                            <X className="h-4 w-4" />
-                          </Button>
-                        </div>
-                        
-                        {/* Stand Assignment Section */}
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between">
-                            <Label className="text-sm font-medium">Tilldelade jaktpass</Label>
+                          <div className="flex items-center gap-2">
                             <Button
                               type="button"
                               variant="outline"
                               size="sm"
                               onClick={() => addStandToRecipient(index)}
                               disabled={(recipient.assignedStands?.length || 0) >= 4}
+                              className="h-7 px-2 text-xs"
                             >
                               <Plus className="h-3 w-3 mr-1" />
-                              Lägg till pass
+                              Pass
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeRecipient(recipient.email)}
+                              className="text-red-600 hover:text-red-700 h-7 px-2"
+                            >
+                              <X className="h-3 w-3" />
                             </Button>
                           </div>
-                          
-                          {recipient.assignedStands && recipient.assignedStands.length > 0 ? (
-                            <div className="space-y-2">
-                              {recipient.assignedStands.map((stand, standIndex) => (
-                                <div key={standIndex} className="flex gap-2 items-center p-2 bg-white rounded border">
-                                  <div className="flex-1">
-                                    <div className="text-xs text-gray-600">{stand.description}</div>
-                                    <Input
-                                      placeholder="T.ex. Torn24, Högstorp..."
-                                      value={stand.standName}
-                                      onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
-                                      className="h-7 text-sm"
-                                    />
-                                  </div>
-                                  <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={() => removeStandFromRecipient(index, standIndex)}
-                                    className="text-red-600 hover:text-red-700"
-                                  >
-                                    <X className="h-3 w-3" />
-                                  </Button>
-                                </div>
-                              ))}
-                            </div>
-                          ) : (
-                            <div className="text-xs text-gray-500 italic">Inga jaktpass tilldelade</div>
-                          )}
                         </div>
+                        
+                        {/* Compact Stand Assignment */}
+                        {recipient.assignedStands && recipient.assignedStands.length > 0 && (
+                          <div className="flex flex-wrap gap-1">
+                            {recipient.assignedStands.map((stand, standIndex) => (
+                              <div key={standIndex} className="flex items-center gap-1 bg-white border rounded px-2 py-1">
+                                <span className="text-xs text-gray-600">{stand.description}:</span>
+                                <Input
+                                  placeholder="Torn24..."
+                                  value={stand.standName}
+                                  onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
+                                  className="h-6 text-xs w-20 px-1"
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => removeStandFromRecipient(index, standIndex)}
+                                  className="text-red-600 hover:text-red-700 h-6 w-6 p-0"
+                                >
+                                  <X className="h-2 w-2" />
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
