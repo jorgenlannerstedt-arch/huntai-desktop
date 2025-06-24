@@ -635,7 +635,7 @@ export default function PropertyEditPage() {
               <CardContent className="p-6">
                 {property && (
                   <div className="h-[700px] w-full">
-                    <PropertyBoundaryDrawer
+                    <SimpleMap
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
                       initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
@@ -827,7 +827,7 @@ export default function PropertyEditPage() {
               </div>
               <div className="lg:col-span-2">
                 <div className="h-[500px] w-full">
-                  <PropertyBoundaryDrawer
+                  <SimpleMap
                     onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                       setAreaBoundary(coordinates);
                     }}
