@@ -40,6 +40,7 @@ export default function HuntForm() {
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0); // Force map re-render when positions change
+  const [backgroundImage, setBackgroundImage] = useState<string>("");
 
   // Debug: Log shot sessions
   console.log('HuntForm shotSessions:', shotSessions);
@@ -101,6 +102,16 @@ export default function HuntForm() {
   const { data: huntingStands = [] } = useQuery({
     queryKey: [`/api/properties/${selectedPropertyId}/stands`],
     enabled: !!selectedPropertyId,
+  });
+
+  // Fetch hunt list background image
+  useQuery({
+    queryKey: ["/api/hunt-list-background"],
+    onSuccess: (data: any) => {
+      if (data?.imageUrl) {
+        setBackgroundImage(data.imageUrl);
+      }
+    },
   });
 
   // Function to get relevant animal types based on selected species
@@ -390,8 +401,16 @@ export default function HuntForm() {
 
 
   return (
-    <Card>
-      <CardContent className="p-4 sm:p-6 lg:p-8">
+    <div 
+      className="min-h-screen bg-cover bg-center bg-no-repeat"
+      style={{
+        backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none',
+        backgroundColor: backgroundImage ? 'transparent' : '#f8fafc'
+      }}
+    >
+      <div className="min-h-screen bg-black/20 backdrop-blur-[1px] flex items-center justify-center p-4">
+        <Card className="w-full max-w-4xl mx-auto bg-white/95 backdrop-blur-sm">
+          <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
             {/* Shot Session Import */}
@@ -1107,8 +1126,11 @@ export default function HuntForm() {
               </Button>
             </div>
           </form>
+          </form>
         </Form>
-      </CardContent>
-    </Card>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
   );
 }
