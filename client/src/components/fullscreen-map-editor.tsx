@@ -328,7 +328,7 @@ export default function FullscreenMapEditor({
           </MapContainer>
           
           {/* Map Type Toggle */}
-          <div className="absolute top-4 left-4 z-[1000]">
+          <div className="absolute top-4 right-4 z-[1000]">
             <div className="bg-white rounded-lg shadow-md p-2 flex gap-1">
               <Button
                 variant={mapType === 'street' ? 'default' : 'outline'}

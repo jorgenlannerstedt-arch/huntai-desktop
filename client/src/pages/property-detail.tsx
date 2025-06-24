@@ -1742,7 +1742,7 @@ export default function PropertyDetailPage() {
               <div className="w-full h-full flex flex-col">
                 {/* Edit and Fullscreen buttons */}
                 <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-4">
-                  <div className="flex justify-between items-center">
+                  <div className="flex items-center justify-between">
                     <Button
                       variant="outline"
                       size="sm"
@@ -1751,31 +1751,37 @@ export default function PropertyDetailPage() {
                       <Edit className="h-4 w-4 mr-2" />
                       Redigera kartan
                     </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setIsFullscreen(!isFullscreen)}
-                    >
-                      {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-                    </Button>
                     
-                    {/* Map Type Toggle */}
-                    <div className="flex gap-1 bg-gray-100 rounded-md p-1">
+                    <div className="flex items-center gap-2">
+                      {/* Map Type Toggle */}
+                      <div className="flex gap-1 bg-gray-100 rounded-md p-1">
+                        <Button
+                          variant={mapType === 'street' ? 'default' : 'ghost'}
+                          size="sm"
+                          onClick={() => setMapType('street')}
+                          className="text-xs px-2 py-1 h-auto"
+                        >
+                          Karta
+                        </Button>
+                        <Button
+                          variant={mapType === 'satellite' ? 'default' : 'ghost'}
+                          size="sm"
+                          onClick={() => setMapType('satellite')}
+                          className="text-xs px-2 py-1 h-auto"
+                        >
+                          Satellit
+                        </Button>
+                      </div>
+                      
+                      {/* Separator */}
+                      <div className="w-px h-6 bg-gray-300"></div>
+                      
                       <Button
-                        variant={mapType === 'street' ? 'default' : 'ghost'}
+                        variant="outline"
                         size="sm"
-                        onClick={() => setMapType('street')}
-                        className="text-xs px-2 py-1 h-auto"
+                        onClick={() => setIsFullscreen(!isFullscreen)}
                       >
-                        Karta
-                      </Button>
-                      <Button
-                        variant={mapType === 'satellite' ? 'default' : 'ghost'}
-                        size="sm"
-                        onClick={() => setMapType('satellite')}
-                        className="text-xs px-2 py-1 h-auto"
-                      >
-                        Satellit
+                        {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                       </Button>
                     </div>
                   </div>
@@ -1788,7 +1794,15 @@ export default function PropertyDetailPage() {
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
                   >
-                    {mapType === 'street' ? (
+                    {showHeatmap ? (
+                      // CartoDB grayscale map for heatmap mode
+                      <TileLayer
+                        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                        subdomains="abcd"
+                        maxZoom={20}
+                      />
+                    ) : mapType === 'street' ? (
                       <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
