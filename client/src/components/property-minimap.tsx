@@ -32,7 +32,7 @@ export default function PropertyMinimap({
 
   // Calculate optimal center and zoom based on all boundary data
   let optimalCenter = [center.lat, center.lng] as [number, number];
-  let zoomLevel = 12;
+  let zoomLevel = 13;
   
   if (boundaryPositions.length > 0) {
     const lats = boundaryPositions.map(pos => pos[0]);
@@ -46,15 +46,15 @@ export default function PropertyMinimap({
     
     optimalCenter = [(minLat + maxLat) / 2, (minLng + maxLng) / 2];
     
-    // Calculate zoom based on area size - balanced for minimap
+    // Calculate zoom based on area size - zoomed in one level more
     const latDiff = maxLat - minLat;
     const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    if (maxDiff > 0.02) zoomLevel = 10;      // Large area
-    else if (maxDiff > 0.01) zoomLevel = 11; // Medium area  
-    else if (maxDiff > 0.005) zoomLevel = 12; // Small area
-    else zoomLevel = 13;                     // Very small area
+    if (maxDiff > 0.02) zoomLevel = 11;      // Large area
+    else if (maxDiff > 0.01) zoomLevel = 12; // Medium area  
+    else if (maxDiff > 0.005) zoomLevel = 13; // Small area
+    else zoomLevel = 14;                     // Very small area
   }
 
   return (

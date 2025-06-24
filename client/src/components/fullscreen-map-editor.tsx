@@ -165,17 +165,17 @@ export default function FullscreenMapEditor({
     const centerLat = (minLat + maxLat) / 2;
     const centerLng = (minLng + maxLng) / 2;
     
-    // Calculate zoom based on area size - zoom out 2 steps as requested
+    // Calculate zoom based on area size - zoom out 2 more steps for better overview
     const latDiff = maxLat - minLat;
     const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    let zoom = 13; // Start 2 levels lower than previous default
-    if (maxDiff > 0.02) zoom = 11;      // Very large area  
-    else if (maxDiff > 0.01) zoom = 12; // Large area
-    else if (maxDiff > 0.005) zoom = 13; // Medium area
-    else if (maxDiff > 0.002) zoom = 14; // Small area
-    else zoom = 15;                      // Very small area
+    let zoom = 11; // Start 2 levels lower than minimap for wider view
+    if (maxDiff > 0.03) zoom = 9;       // Very large area  
+    else if (maxDiff > 0.02) zoom = 10; // Large area
+    else if (maxDiff > 0.01) zoom = 11; // Medium area
+    else if (maxDiff > 0.005) zoom = 12; // Small area
+    else zoom = 13;                     // Very small area
     
     return {
       center: [centerLat, centerLng] as [number, number],
