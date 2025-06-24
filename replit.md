@@ -142,6 +142,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Removed "Bjud in Gästjägare" section from property detail page
 - June 24, 2025: ✓ Removed entire empty Jaktområden section from property detail page
 - June 24, 2025: ✓ Added delete boundary functionality to fullscreen map editor with clear and permanent delete options
 - June 24, 2025: ✓ Added area calculation in hectares to Markinfo sections using Shoelace formula
