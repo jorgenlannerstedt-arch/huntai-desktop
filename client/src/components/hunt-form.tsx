@@ -40,7 +40,7 @@ export default function HuntForm() {
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0); // Force map re-render when positions change
-  const [backgroundImage, setBackgroundImage] = useState<string>("");
+
 
   // Debug: Log shot sessions
   console.log('HuntForm shotSessions:', shotSessions);
@@ -104,17 +104,13 @@ export default function HuntForm() {
     enabled: !!selectedPropertyId,
   });
 
-  // Fetch hunt list background image
-  const { data: backgroundData } = useQuery({
-    queryKey: ["/api/hunt-list-background"],
+  // Get custom background for hunt list (same as hunt list page)
+  const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/hunt-list-background'],
   });
 
-  // Set background image when data is available
-  useEffect(() => {
-    if (backgroundData?.imageUrl) {
-      setBackgroundImage(backgroundData.imageUrl);
-    }
-  }, [backgroundData]);
+  // Use custom background if available
+  const backgroundImage = backgroundData?.imageUrl;
 
   // Function to get relevant animal types based on selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
@@ -403,15 +399,14 @@ export default function HuntForm() {
 
 
   return (
-    <div 
-      className="min-h-screen bg-cover bg-center bg-no-repeat bg-fixed"
+    <div
+      className="min-h-screen bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: backgroundImage ? `url("${backgroundImage}")` : 'none',
-        backgroundColor: !backgroundImage ? '#f8fafc' : 'transparent'
+        backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
       }}
     >
-      <div className="min-h-screen bg-black/30 backdrop-blur-[0.5px] flex items-center justify-center p-4">
-        <Card className="w-full max-w-4xl mx-auto bg-white/90 backdrop-blur-sm shadow-2xl">
+      <div className="min-h-screen bg-black/20 backdrop-blur-[1px] flex items-center justify-center p-4">
+        <Card className="w-full max-w-4xl mx-auto bg-white/95 backdrop-blur-sm">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
