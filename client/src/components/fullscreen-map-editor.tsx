@@ -170,12 +170,12 @@ export default function FullscreenMapEditor({
     const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    let zoom = 9; // Much lower base zoom for wider view
-    if (maxDiff > 0.05) zoom = 7;       // Very large area  
-    else if (maxDiff > 0.03) zoom = 8;  // Large area
-    else if (maxDiff > 0.02) zoom = 9;  // Medium area
-    else if (maxDiff > 0.01) zoom = 10; // Small area
-    else zoom = 11;                     // Very small area
+    let zoom = 12; // Higher base zoom for detail view
+    if (maxDiff > 0.05) zoom = 10;      // Very large area  
+    else if (maxDiff > 0.03) zoom = 11; // Large area
+    else if (maxDiff > 0.02) zoom = 12; // Medium area
+    else if (maxDiff > 0.01) zoom = 13; // Small area
+    else zoom = 14;                     // Very small area
     
     return {
       center: [centerLat, centerLng] as [number, number],

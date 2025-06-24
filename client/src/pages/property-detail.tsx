@@ -172,7 +172,7 @@ export default function PropertyDetailPage() {
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState<string>("");
-  const [mapZoom, setMapZoom] = useState(9); // Start with lower zoom, will be updated by useEffect
+  const [mapZoom, setMapZoom] = useState(12); // Start with medium zoom, will be updated by useEffect
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string, role: string}>>([
     {name: "", email: "", phone: "", role: "contributor"}
@@ -383,12 +383,12 @@ export default function PropertyDetailPage() {
     const lngDiff = maxLng - minLng;
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    let zoom = 9; // Much lower base zoom for wider view
-    if (maxDiff > 0.05) zoom = 7;       // Very large area  
-    else if (maxDiff > 0.03) zoom = 8;  // Large area
-    else if (maxDiff > 0.02) zoom = 9;  // Medium area
-    else if (maxDiff > 0.01) zoom = 10; // Small area
-    else zoom = 11;                     // Very small area
+    let zoom = 12; // Higher base zoom for detail view
+    if (maxDiff > 0.05) zoom = 10;      // Very large area  
+    else if (maxDiff > 0.03) zoom = 11; // Large area
+    else if (maxDiff > 0.02) zoom = 12; // Medium area
+    else if (maxDiff > 0.01) zoom = 13; // Small area
+    else zoom = 14;                     // Very small area
     
     return {
       center: [centerLat, centerLng] as [number, number],
