@@ -420,17 +420,17 @@ export default function HuntForm() {
       )}
       
       {/* Content */}
-      <div className="relative z-10 min-h-screen w-full pt-6 pb-8" style={!backgroundImage ? { backgroundColor: '#f8fafc' } : {}}>
+      <div className="relative z-10 min-h-screen w-full pt-20 pb-8" style={!backgroundImage ? { backgroundColor: '#f8fafc' } : {}}>
         <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="max-w-7xl mx-auto">
+          <div className="w-full">
             {/* Header */}
-            <div className="mb-6">
+            <div className="mb-6 max-w-7xl mx-auto">
               <BackButton text="Tillbaka" />
               <h1 className="text-3xl font-bold text-charcoal mb-2">Nytt vilt</h1>
               <p className="text-gray-600">Grattis! Registrera din senaste jakt här</p>
             </div>
             
-            <Card className="w-full">
+            <Card className="w-full max-w-7xl mx-auto">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
