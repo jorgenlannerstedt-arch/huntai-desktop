@@ -43,12 +43,9 @@ export default function PropertyEditPage() {
   const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
   const [areaName, setAreaName] = useState("");
-  const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
-  const [showStandNames, setShowStandNames] = useState<boolean>(false);
-  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const [isMapFullscreen, setIsMapFullscreen] = useState<boolean>(false);
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState<string>("");
+  const [showMapEditor, setShowMapEditor] = useState(false);
 
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],
