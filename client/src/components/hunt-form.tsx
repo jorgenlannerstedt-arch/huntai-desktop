@@ -16,6 +16,7 @@ import { Slider } from "@/components/ui/slider";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import LeafletLocationPicker from "@/components/leaflet-location-picker";
 import forestBackground from "@assets/bkd_1749123871675.jpg";
+import BackButton from "@/components/back-button";
 
 
 import { Camera, X } from "lucide-react";
@@ -419,11 +420,12 @@ export default function HuntForm() {
       )}
       
       {/* Content */}
-      <div className="relative z-10 min-h-screen w-full pt-20 pb-8" style={!backgroundImage ? { backgroundColor: '#f8fafc' } : {}}>
+      <div className="relative z-10 min-h-screen w-full pt-6 pb-8" style={!backgroundImage ? { backgroundColor: '#f8fafc' } : {}}>
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             {/* Header */}
             <div className="mb-6">
+              <BackButton text="Tillbaka" />
               <h1 className="text-3xl font-bold text-charcoal mb-2">Nytt vilt</h1>
               <p className="text-gray-600">Grattis! Registrera din senaste jakt här</p>
             </div>
