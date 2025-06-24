@@ -111,7 +111,9 @@ export default function HuntForm() {
 
   // Set background image when data is available
   useEffect(() => {
+    console.log('Background data received:', backgroundData);
     if (backgroundData?.imageUrl) {
+      console.log('Setting background image:', backgroundData.imageUrl);
       setBackgroundImage(backgroundData.imageUrl);
     }
   }, [backgroundData]);
@@ -402,6 +404,8 @@ export default function HuntForm() {
 
 
 
+  console.log('Current background image state:', backgroundImage);
+  
   return (
     <div 
       className="min-h-screen bg-cover bg-center bg-no-repeat"
