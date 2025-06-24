@@ -63,7 +63,7 @@ export default function PropertyMinimap({
         center={optimalCenter}
         zoom={zoomLevel}
         className="w-full h-full pointer-events-none"
-        style={{ minHeight: '128px' }}
+        style={{ minHeight: 'clamp(120px, 20vh, 200px)' }}
         zoomControl={false}
         dragging={false}
         touchZoom={false}
