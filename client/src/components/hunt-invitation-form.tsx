@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -436,6 +436,34 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     updated[recipientIndex].assignedStands = updated[recipientIndex].assignedStands?.filter((_, i) => i !== standIndex) || [];
     setRecipients(updated);
   };
+
+  // Check for duplicate stand assignments
+  const getDuplicateStandWarnings = () => {
+    const standAssignments: { [key: string]: string[] } = {};
+    const warnings: string[] = [];
+
+    recipients.forEach((recipient, index) => {
+      recipient.assignedStands?.forEach((stand) => {
+        if (stand.standName) {
+          const standKey = stand.standName.toLowerCase().trim();
+          if (!standAssignments[standKey]) {
+            standAssignments[standKey] = [];
+          }
+          standAssignments[standKey].push(recipient.name || recipient.email);
+        }
+      });
+    });
+
+    Object.entries(standAssignments).forEach(([standName, assignedTo]) => {
+      if (assignedTo.length > 1) {
+        warnings.push(`Pass "${standName}" är tilldelat till: ${assignedTo.join(', ')}`);
+      }
+    });
+
+    return warnings;
+  };
+
+  const duplicateWarnings = getDuplicateStandWarnings();
 
   const updateRecipientStand = (recipientIndex: number, standIndex: number, field: 'standName' | 'description', value: string) => {
     const updated = [...recipients];
