@@ -172,7 +172,13 @@ export default function PropertyDetailPage() {
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState<string>("");
-  const [mapZoom, setMapZoom] = useState(15);
+  const [mapZoom, setMapZoom] = useState(() => {
+    // Initialize with optimal zoom when component mounts
+    if (property) {
+      return getOptimalMapView().zoom;
+    }
+    return 15;
+  });
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string, role: string}>>([
     {name: "", email: "", phone: "", role: "contributor"}
@@ -1678,7 +1684,7 @@ export default function PropertyDetailPage() {
                 <div className="flex-1">
                   <MapContainer
                     center={getMapCenter()}
-                    zoom={mapZoom}
+                    zoom={getOptimalMapView().zoom}
                     className="w-full h-full"
                     style={{ minHeight: '400px' }}
                   >
