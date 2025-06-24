@@ -1623,6 +1623,7 @@ export class DatabaseStorage implements IStorage {
       qrCode: row.qrCode,
       huntStartDate: row.huntStartDate,
       huntEndDate: row.huntEndDate,
+      assignedStands: row.assignedStands,
       isActive: row.isActive,
       usedAt: row.usedAt,
       createdAt: row.createdAt,
