@@ -1901,6 +1901,27 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 </div>
               )}
 
+              {duplicateWarnings.length > 0 && (
+                <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+                  <div className="flex items-start">
+                    <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
+                    <div>
+                      <h4 className="text-sm font-medium text-yellow-800 mb-1">
+                        Varning: Flera jägare har samma pass
+                      </h4>
+                      <ul className="text-sm text-yellow-700 space-y-1">
+                        {duplicateWarnings.map((warning, index) => (
+                          <li key={index}>{warning}</li>
+                        ))}
+                      </ul>
+                      <p className="text-xs text-yellow-600 mt-2">
+                        Detta kan vara avsiktligt om jägare delar pass, men kontrollera att det är korrekt.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <p className="text-sm text-gray-600">
                 Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare.
               </p>

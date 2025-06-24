@@ -61,6 +61,13 @@ Huntbase is a full-stack hunting management application built with React (fronte
 - Weather data integration for hunt conditions
 - Social sharing and interaction features
 
+### Hunt Invitation System
+- Comprehensive hunt invitation creation with recipient management
+- Individual hunting stand/area assignment per recipient (up to 4 stands each)
+- Draft saving functionality with full recipients preservation
+- Email delivery system for hunt invitations
+- RSVP tracking and guest management
+
 ### Communication Features
 - Real-time chat system between hunters
 - Push notifications for new messages
@@ -134,7 +141,11 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- June 23, 2025. Initial setup
+- June 24, 2025: ✓ Implemented hunting stand assignment feature for hunt invitations
+- June 24, 2025: ✓ Fixed recipients saving functionality in draft mode  
+- June 24, 2025: ✓ Added assignedStands JSONB field to hunt_invitation_recipients table
+- June 24, 2025: ✓ Completed hunt invitation form with stand assignment per recipient
+- June 23, 2025: Initial setup
 
 ## User Preferences
 
