@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3 } from "lucide-react";
+import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3, Trash2 } from "lucide-react";
 
 interface FullscreenMapEditorProps {
   isOpen: boolean;
@@ -314,7 +314,7 @@ export default function FullscreenMapEditor({
                 className="flex-1"
               >
                 <Save className="h-4 w-4 mr-2" />
-                Spara
+                Spara {coordinates.length > 0 ? `(${coordinates.length} punkter)` : ''}
               </Button>
               <Button
                 variant="outline"
@@ -323,6 +323,11 @@ export default function FullscreenMapEditor({
                 Avbryt
               </Button>
             </div>
+            {coordinates.length > 0 && coordinates.length < 3 && (
+              <p className="text-xs text-orange-600 mt-2">
+                Minst 3 punkter krävs för att spara gränser
+              </p>
+            )}
           </div>
         </div>
       </div>
