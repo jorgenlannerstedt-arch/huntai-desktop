@@ -30,8 +30,8 @@ export default function PropertyMinimap({
     [coord[0], coord[1]] as [number, number]
   ) || [];
 
-  // Calculate appropriate zoom level based on boundary size
-  let zoomLevel = 13;
+  // Calculate appropriate zoom level based on boundary size - zoomed out 2 steps for better overview
+  let zoomLevel = 11; // Start lower for better overview in minimap
   if (boundaryPositions.length > 0) {
     const lats = boundaryPositions.map(pos => pos[0]);
     const lngs = boundaryPositions.map(pos => pos[1]);
@@ -39,11 +39,11 @@ export default function PropertyMinimap({
     const lngDiff = Math.max(...lngs) - Math.min(...lngs);
     const maxDiff = Math.max(latDiff, lngDiff);
     
-    if (maxDiff > 0.1) zoomLevel = 10;
-    else if (maxDiff > 0.05) zoomLevel = 11;
-    else if (maxDiff > 0.02) zoomLevel = 12;
-    else if (maxDiff > 0.01) zoomLevel = 13;
-    else zoomLevel = 14;
+    if (maxDiff > 0.1) zoomLevel = 8;   // Very large area - much wider view
+    else if (maxDiff > 0.05) zoomLevel = 9;  // Large area  
+    else if (maxDiff > 0.02) zoomLevel = 10; // Medium area
+    else if (maxDiff > 0.01) zoomLevel = 11; // Small area
+    else zoomLevel = 12;  // Very small area
   }
 
   return (
