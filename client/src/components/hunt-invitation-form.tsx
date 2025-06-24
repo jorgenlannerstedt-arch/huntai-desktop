@@ -304,15 +304,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       }
     },
     onSuccess: async (invitation: any) => {
+      console.log("Hunt invitation saved, invitation object:", invitation);
+      console.log("Current recipients state:", recipients);
+      
       // Update recipients - this ensures they are saved even when saving draft
       if (invitation?.id) {
         try {
-          console.log("Saving recipients:", recipients);
-          await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
-          console.log("Recipients saved successfully");
+          console.log("About to save recipients to invitation ID:", invitation.id);
+          console.log("Recipients to save:", recipients);
+          const result = await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+          console.log("Recipients saved successfully, result:", result);
         } catch (error) {
-          console.error("Failed to save recipients:", error);
+          console.error("Failed to save recipients, error:", error);
+          console.error("Error details:", error.message);
         }
+      } else {
+        console.log("No invitation ID found, cannot save recipients");
       }
       
       toast({
