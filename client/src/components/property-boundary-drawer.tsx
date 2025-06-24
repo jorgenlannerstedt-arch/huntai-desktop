@@ -62,12 +62,16 @@ function MapCenterController({ center, zoom, shouldUpdate }: { center: [number, 
   const [hasInitialized, setHasInitialized] = useState(false);
   
   useEffect(() => {
-    if (shouldUpdate !== false && !hasInitialized) {
+    if (shouldUpdate !== false && !hasInitialized && map) {
       // Only update on initial load, not on every change
       const timeoutId = setTimeout(() => {
-        map.setView(center, zoom);
-        map.invalidateSize();
-        setHasInitialized(true);
+        try {
+          map.setView(center, zoom);
+          map.invalidateSize();
+          setHasInitialized(true);
+        } catch (error) {
+          console.warn('Error setting map view:', error);
+        }
       }, 100);
       
       return () => clearTimeout(timeoutId);
