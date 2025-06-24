@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Edit3 } from "lucide-react";
+import { Edit3, Maximize, Minimize } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import PropertyBoundaryDrawer from "./property-boundary-drawer";
 import { useToast } from "@/hooks/use-toast";
@@ -19,6 +19,7 @@ interface PropertyBoundaryEditorProps {
 
 export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEditorProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [coordinates, setCoordinates] = useState<number[][]>(property.boundaryCoordinates || []);
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -75,11 +76,29 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
           Redigera gränser
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[90vh] p-0">
-        <DialogHeader className="p-6 pb-0">
+      <DialogContent className={isFullscreen ? "w-screen h-screen max-w-none max-h-none p-0 m-0" : "max-w-4xl max-h-[90vh] p-0"}>
+        <DialogHeader className="p-6 pb-0 flex flex-row items-center justify-between">
           <DialogTitle>Redigera markgränser - {property.name}</DialogTitle>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setIsFullscreen(!isFullscreen)}
+            className="flex items-center gap-2"
+          >
+            {isFullscreen ? (
+              <>
+                <Minimize className="h-4 w-4" />
+                Fönster
+              </>
+            ) : (
+              <>
+                <Maximize className="h-4 w-4" />
+                Fullskärm
+              </>
+            )}
+          </Button>
         </DialogHeader>
-        <div className="h-[70vh] w-full">
+        <div className={isFullscreen ? "h-[calc(100vh-120px)] w-full" : "h-[70vh] w-full"}>
           <PropertyBoundaryDrawer
             initialBoundary={property.boundaryCoordinates || []}
             initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
@@ -96,9 +115,28 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
           <p className="text-sm text-gray-600">
             Ändringar sparas automatiskt när du modifierar gränserna.
           </p>
-          <Button onClick={() => setIsOpen(false)}>
-            Stäng
-          </Button>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setIsFullscreen(!isFullscreen)}
+              className="flex items-center gap-2"
+            >
+              {isFullscreen ? (
+                <>
+                  <Minimize className="h-4 w-4" />
+                  Fönster
+                </>
+              ) : (
+                <>
+                  <Maximize className="h-4 w-4" />
+                  Fullskärm
+                </>
+              )}
+            </Button>
+            <Button onClick={() => setIsOpen(false)}>
+              Stäng
+            </Button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
