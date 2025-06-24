@@ -142,6 +142,11 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Added hunting stand selection when choosing existing hunting property in hunt form
+- June 24, 2025: ✓ Implemented dynamic pass dropdown that appears when property is selected
+- June 24, 2025: ✓ Added backend API endpoint for fetching property hunting stands
+- June 24, 2025: ✓ Enhanced hunt creation with property-specific hunting stands integration
+- June 24, 2025: ✓ Removed Likes section from hunt information page per user request
 - June 24, 2025: ✓ Implemented intelligent responsive design for mobile and desktop platforms
 - June 24, 2025: ✓ Optimized button layouts with adaptive text sizing for different screen sizes
 - June 24, 2025: ✓ Enhanced map components with flexible heights and responsive controls

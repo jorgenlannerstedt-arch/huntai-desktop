@@ -626,7 +626,13 @@ export default function HuntForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark (Valfritt)</FormLabel>
-                        <Select onValueChange={(value) => field.onChange(value === "none" ? undefined : parseInt(value))} value={field.value?.toString() || "none"}>
+                        <Select onValueChange={(value) => {
+                          const propertyId = value === "none" ? undefined : parseInt(value);
+                          field.onChange(propertyId);
+                          setSelectedPropertyId(propertyId || null);
+                          // Reset hunting stand selection when property changes
+                          form.setValue("pass", "");
+                        }} value={field.value?.toString() || "none"}>
                           <FormControl>
                             <SelectTrigger className="focus:ring-forest">
                               <SelectValue placeholder="Välj jaktmark eller lämna tom" />
@@ -645,6 +651,35 @@ export default function HuntForm() {
                       </FormItem>
                     )}
                   />
+
+                  {/* Hunting Stand Selection - shown when property is selected */}
+                  {selectedPropertyId && (
+                    <FormField
+                      control={form.control}
+                      name="pass"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-charcoal font-medium">Pass (Valfritt)</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value || ""}>
+                            <FormControl>
+                              <SelectTrigger className="focus:ring-forest">
+                                <SelectValue placeholder="Välj pass eller lämna tom" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="">Inget pass</SelectItem>
+                              {huntingStands.map((stand) => (
+                                <SelectItem key={stand.id} value={stand.name}>
+                                  {stand.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
                 </>
               )}
             </div>
