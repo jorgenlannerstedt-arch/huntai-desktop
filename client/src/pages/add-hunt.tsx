@@ -1,14 +1,25 @@
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
-import HuntForm from "@/components/hunt-form";
 import BackButton from "@/components/back-button";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+import HuntForm from "@/components/hunt-form";
+import forestBackground from "@assets/bkd_1749123871675.jpg";
 
 export default function AddHunt() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
+
+  // Get custom background for hunt list (same as hunt list page)
+  const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/hunt-list-background'],
+    staleTime: 0,
+    refetchOnMount: true,
+  });
+
+  // Use custom background if available, otherwise fallback to default
+  const backgroundImage = backgroundData?.imageUrl || forestBackground;
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -33,7 +44,7 @@ export default function AddHunt() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
+        backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
@@ -45,15 +56,13 @@ export default function AddHunt() {
         <Navigation />
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="mb-8">
-            <BackButton text="Tillbaka" onClick={() => window.location.href = "/"} className="text-orange-600 hover:text-orange-700 flex items-center mb-4" />
-            <h1 className="text-3xl font-bold text-charcoal mb-2">Lägg till nytt Vilt</h1>
-            <p className="text-gray-600">Registrera din senaste jaktprestation</p>
+          <div className="mb-6">
+            <BackButton text="Tillbaka till Jaktminnen" />
+            <h1 className="text-3xl font-bold text-charcoal mb-2">Nytt vilt</h1>
+            <p className="text-gray-600">Grattis! Registrera din senaste jakt här</p>
           </div>
           
-          <div className="max-w-4xl">
-            <HuntForm />
-          </div>
+          <HuntForm />
         </main>
       </div>
     </div>

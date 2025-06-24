@@ -17,7 +17,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import LeafletLocationPicker from "@/components/leaflet-location-picker";
 import forestBackground from "@assets/bkd_1749123871675.jpg";
 import BackButton from "@/components/back-button";
-import Navigation from "@/components/navigation";
+
 
 
 import { Camera, X } from "lucide-react";
@@ -404,34 +404,12 @@ export default function HuntForm() {
 
 
   return (
-    <div 
-      className="min-h-screen w-full relative"
-      style={backgroundImage ? {
-        backgroundImage: `url(${backgroundImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed'
-      } : { backgroundColor: '#f8fafc' }}
-    >
-      {/* Overlay for better readability */}
-      {backgroundImage && <div className="absolute inset-0 bg-sage/90"></div>}
-      
-      {/* Navigation */}
-      <div className="relative z-10">
-        <Navigation />
-      </div>
-      
+    <div className="w-full">
       {/* Content */}
-      <div className="relative z-10 w-full pt-8 pb-8">
+      <div className="w-full pb-8">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="w-full">
-            {/* Header */}
-            <div className="mb-6 max-w-7xl mx-auto">
-              <BackButton text="Tillbaka till Jaktminnen" />
-              <h1 className="text-3xl font-bold text-charcoal mb-2">Nytt vilt</h1>
-              <p className="text-gray-600">Grattis! Registrera din senaste jakt här</p>
-            </div>
+
             
             <Card className="w-full max-w-7xl mx-auto">
           <CardContent className="p-4 sm:p-6 lg:p-8">
