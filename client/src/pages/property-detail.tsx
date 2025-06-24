@@ -1044,7 +1044,7 @@ export default function PropertyDetailPage() {
                         
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label htmlFor={`email-${index}`}>E-postadress (valfritt)</Label>
+                            <Label htmlFor={`email-${index}`}>E-postadress *</Label>
                             <Input
                               id={`email-${index}`}
                               type="email"
@@ -1055,11 +1055,12 @@ export default function PropertyDetailPage() {
                                 newList[index].email = e.target.value;
                                 setInviteList(newList);
                               }}
+                              required
                             />
                           </div>
                           
                           <div>
-                            <Label htmlFor={`phone-${index}`}>Telefonnummer (valfritt)</Label>
+                            <Label htmlFor={`phone-${index}`}>Telefonnummer *</Label>
                             <Input
                               id={`phone-${index}`}
                               type="tel"
@@ -1070,6 +1071,7 @@ export default function PropertyDetailPage() {
                                 newList[index].phone = e.target.value;
                                 setInviteList(newList);
                               }}
+                              required
                             />
                           </div>
                         </div>
