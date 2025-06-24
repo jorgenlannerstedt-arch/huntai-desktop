@@ -259,7 +259,7 @@ export default function PropertiesPage() {
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
                     </p>
-                    <SimpleMap 
+                    <MinimalMap 
                       onBoundaryComplete={handleBoundaryComplete}
                       className="h-96 w-full rounded-lg border"
                     />
