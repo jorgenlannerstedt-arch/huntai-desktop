@@ -14,7 +14,7 @@ import { apiRequest } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
-import SimpleMap from "@/components/simple-map";
+import MinimalMap from "@/components/minimal-map";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface PropertyData {
@@ -635,7 +635,7 @@ export default function PropertyEditPage() {
               <CardContent className="p-6">
                 {property && (
                   <div className="h-[700px] w-full">
-                    <SimpleMap
+                    <MinimalMap
                       key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
                       initialBoundary={property.boundaryCoordinates || []}
                       initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
@@ -715,7 +715,7 @@ export default function PropertyEditPage() {
               </div>
               <div className="lg:col-span-2">
                 <div className="h-[500px] w-full">
-                  <SimpleMap
+                  <MinimalMap
                     onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                       setAreaBoundary(coordinates);
                     }}

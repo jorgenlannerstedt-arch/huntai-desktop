@@ -19,7 +19,7 @@ import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
-import SimpleMap from "@/components/simple-map";
+import MinimalMap from "@/components/minimal-map";
 import { Textarea } from "@/components/ui/textarea";
 import QRCodeComponent from "@/components/qr-code";
 import forestBackground from "@assets/forest_1749141956319.jpg";
@@ -1354,7 +1354,7 @@ export default function PropertyDetailPage() {
                 </div>
                 <div className="lg:col-span-2">
                   <div className="h-[500px] w-full">
-                    <SimpleMap
+                    <MinimalMap
                       onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
                         setAreaBoundary(coordinates);
                       }}
