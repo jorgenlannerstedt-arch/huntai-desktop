@@ -276,6 +276,9 @@ export default function FullscreenMapEditor({
                       size="sm"
                       onClick={() => {
                         if (window.confirm('Är du säker på att du vill radera den sparade markgränsen permanent?')) {
+                          // Update property object to reflect the deletion
+                          property.boundaryCoordinates = [];
+                          // Save the empty coordinates without closing the editor
                           onSave([], { lat: property.centerLatitude, lng: property.centerLongitude });
                         }
                       }}

@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Modified map editor to stay open after deleting boundary instead of closing
+- June 24, 2025: ✓ Added "Radera ritad gräns" button to fullscreen map editor  
 - June 24, 2025: ✓ Changed map edit button text from "Redigera karta" to "Redigera kartan" 
 - June 24, 2025: ✓ Removed "Inställningar" header from statistics panel
 - June 24, 2025: ✓ Changed "Jaktlag" section title to "Hantera jaktlag för denna mark"
