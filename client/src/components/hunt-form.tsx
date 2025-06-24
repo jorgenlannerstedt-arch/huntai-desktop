@@ -103,9 +103,9 @@ export default function HuntForm() {
     enabled: !!selectedPropertyId,
   });
 
-  // Query hunt list background image
+  // Query admin background image instead of hunt list background
   const { data: backgroundData } = useQuery({
-    queryKey: ["/api/hunt-list-background"],
+    queryKey: ["/api/admin/background-image"],
   });
 
   // Function to get relevant animal types based on selected species
