@@ -15,6 +15,7 @@ import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
 import StableMap from "@/components/stable-map";
+import FullscreenMapEditor from "@/components/fullscreen-map-editor";
 import forestBackground from "@assets/forest_1749141956319.jpg";
 
 interface PropertyData {
@@ -634,42 +635,32 @@ export default function PropertyEditPage() {
             <Card>
               <CardContent className="p-6">
                 {property && (
-                  <div className="h-[700px] w-full">
-                    <StableMap
-                      key={`property-${property.id}-${property.boundaryCoordinates?.length || 0}`}
-                      initialBoundary={property.boundaryCoordinates || []}
-                      initialCenter={property.centerLatitude && property.centerLongitude ? [property.centerLatitude, property.centerLongitude] : undefined}
-                      onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
-                        setBoundaryCoordinates(coordinates);
-                        // Auto-update property center when boundary changes
-                        if (property) {
-                          const updateData = {
-                            boundaryCoordinates: coordinates,
-                            centerLatitude: center.lat,
-                            centerLongitude: center.lng,
-                          };
-                          
-                          fetch(`/api/properties/${property.id}`, {
-                            method: "PATCH",
-                            headers: {
-                              "Content-Type": "application/json",
-                            },
-                            body: JSON.stringify(updateData),
-                          }).then(() => {
-                            // Only invalidate property data, not stands to preserve positions
-                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id], exact: true });
-                          }).catch((error) => {
-                            console.error('Error updating property:', error);
-                          });
-                        }
-                      }}
-                      editMode={true}
-                      showAddAreaButton={true}
-                      existingAreas={areas}
-                      huntingStands={huntingStands}
-                      enableFullscreen={true}
-                      className="h-full w-full"
-                    />
+                  <div className="h-[700px] w-full relative">
+                    <div className="absolute inset-0 flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg">
+                      <div className="text-center">
+                        <Button
+                          onClick={() => setShowMapEditor(true)}
+                          size="lg"
+                          className="mb-2"
+                        >
+                          <Edit3 className="h-5 w-5 mr-2" />
+                          Redigera karta
+                        </Button>
+                        <p className="text-sm text-gray-600">
+                          Öppna fullskärms-kartredigeraren för att redigera markgränser
+                        </p>
+                      </div>
+                    </div>
+                    
+                    {/* Preview of current boundary */}
+                    {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                      <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
+                        <div className="text-sm font-medium text-gray-900">Nuvarande gränser</div>
+                        <div className="text-xs text-gray-600 mt-1">
+                          {property.boundaryCoordinates.length} punkter definierade
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </CardContent>

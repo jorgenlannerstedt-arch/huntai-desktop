@@ -1,0 +1,293 @@
+import { useState, useEffect } from "react";
+import { MapContainer, TileLayer, Polygon, useMapEvents, Marker } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation } from "lucide-react";
+
+interface FullscreenMapEditorProps {
+  isOpen: boolean;
+  onClose: () => void;
+  property: {
+    id: number;
+    name: string;
+    boundaryCoordinates: number[][];
+    centerLatitude: number;
+    centerLongitude: number;
+  };
+  existingAreas?: any[];
+  huntingStands?: any[];
+  onSave: (coordinates: number[][], center: { lat: number; lng: number }) => void;
+}
+
+function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
+  useMapEvents({
+    click: (e) => {
+      onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+  });
+  return null;
+}
+
+// Fix for Leaflet default markers
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
+
+export default function FullscreenMapEditor({
+  isOpen,
+  onClose,
+  property,
+  existingAreas = [],
+  huntingStands = [],
+  onSave
+}: FullscreenMapEditorProps) {
+  // Fixed hooks - always called
+  const [coordinates, setCoordinates] = useState<number[][]>([]);
+  const [showBoundary, setShowBoundary] = useState(true);
+  const [showAreas, setShowAreas] = useState(true);
+  const [showStands, setShowStands] = useState(true);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
+
+  const handleMapClick = (lat: number, lng: number) => {
+    const newCoordinates = [...coordinates, [lat, lng]];
+    setCoordinates(newCoordinates);
+  };
+
+  const clearCoordinates = () => {
+    setCoordinates([]);
+  };
+
+  const handleSave = () => {
+    if (coordinates.length >= 3) {
+      const latSum = coordinates.reduce((sum, coord) => sum + coord[0], 0);
+      const lngSum = coordinates.reduce((sum, coord) => sum + coord[1], 0);
+      const center = {
+        lat: latSum / coordinates.length,
+        lng: lngSum / coordinates.length
+      };
+      onSave(coordinates, center);
+    }
+    onClose();
+  };
+
+  if (!isOpen) {
+    return null;
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 bg-white">
+      <div className="flex h-full">
+        {/* Map Area */}
+        <div className="flex-1 relative">
+          <MapContainer
+            center={[property.centerLatitude, property.centerLongitude]}
+            zoom={15}
+            style={{ height: "100%", width: "100%" }}
+            zoomControl={true}
+          >
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+            
+            <MapClickHandler onMapClick={handleMapClick} />
+            
+            {/* Property boundary */}
+            {showBoundary && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+              <Polygon
+                positions={property.boundaryCoordinates as [number, number][]}
+                pathOptions={{
+                  color: "#22c55e",
+                  fillColor: "#22c55e",
+                  fillOpacity: 0.1,
+                  weight: 2
+                }}
+              />
+            )}
+            
+            {/* Current drawing */}
+            {coordinates.length > 0 && (
+              <Polygon
+                positions={coordinates as [number, number][]}
+                pathOptions={{
+                  color: "#f97316",
+                  fillColor: "#f97316",
+                  fillOpacity: 0.2,
+                  weight: 3
+                }}
+              />
+            )}
+            
+            {/* Existing areas */}
+            {showAreas && existingAreas.map((area: any) => (
+              <Polygon
+                key={area.id}
+                positions={area.boundaryCoordinates as [number, number][]}
+                pathOptions={{
+                  color: "#3b82f6",
+                  fillColor: "#3b82f6",
+                  fillOpacity: 0.1,
+                  weight: 2
+                }}
+              />
+            ))}
+            
+            {/* Hunting stands */}
+            {showStands && huntingStands.map((stand: any) => (
+              <Marker
+                key={stand.id}
+                position={[stand.latitude, stand.longitude]}
+              />
+            ))}
+          </MapContainer>
+        </div>
+
+        {/* Sidebar */}
+        <div className="w-80 bg-gray-50 border-l border-gray-200 flex flex-col">
+          {/* Header */}
+          <div className="p-4 border-b border-gray-200 bg-white">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-semibold">Kartredigerare</h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onClose}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+            <p className="text-sm text-gray-600 mt-1">{property.name}</p>
+          </div>
+
+          {/* Content */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            {/* Layer Controls */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Lager</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Markgränser</span>
+                  <Button
+                    variant={showBoundary ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowBoundary(!showBoundary)}
+                  >
+                    {showBoundary ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Jaktområden</span>
+                  <Button
+                    variant={showAreas ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowAreas(!showAreas)}
+                  >
+                    {showAreas ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Jaktpass</span>
+                  <Button
+                    variant={showStands ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowStands(!showStands)}
+                  >
+                    {showStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Drawing Controls */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Ritverktyg</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-sm text-gray-600">
+                  Klicka på kartan för att rita nya gränser
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Punkter ritade:</span>
+                  <Badge variant="secondary">{coordinates.length}</Badge>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={clearCoordinates}
+                  className="w-full"
+                >
+                  <RotateCcw className="h-4 w-4 mr-2" />
+                  Rensa ritning
+                </Button>
+              </CardContent>
+            </Card>
+
+            {/* Property Info */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Markinfo</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">
+                    {property.centerLatitude.toFixed(4)}, {property.centerLongitude.toFixed(4)}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Navigation className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">{existingAreas.length} områden</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">{huntingStands.length} pass</span>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Footer */}
+          <div className="p-4 border-t border-gray-200 bg-white">
+            <div className="flex gap-2">
+              <Button
+                onClick={handleSave}
+                disabled={coordinates.length < 3}
+                className="flex-1"
+              >
+                <Save className="h-4 w-4 mr-2" />
+                Spara
+              </Button>
+              <Button
+                variant="outline"
+                onClick={onClose}
+              >
+                Avbryt
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
