@@ -131,15 +131,15 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite map using Google Maps */}
+                          {/* Satellite-style map using Esri World Imagery */}
                           <div 
-                            className="w-full h-full bg-cover bg-center"
+                            className="w-full h-full bg-cover bg-center relative"
                             style={{
-                              backgroundImage: `url(https://maps.googleapis.com/maps/api/staticmap?center=${hunt.latitude},${hunt.longitude}&zoom=15&size=400x200&maptype=satellite&markers=color:red%7C${hunt.latitude},${hunt.longitude}&key=${import.meta.env.VITE_GOOGLE_API_KEY})`
+                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/${Math.floor((1 - Math.log(Math.tan(hunt.latitude * Math.PI / 180) + 1 / Math.cos(hunt.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, 15))}/${Math.floor((hunt.longitude + 180) / 360 * Math.pow(2, 15))})`
                             }}
                           >
-                            {/* Dark overlay for better marker visibility */}
-                            <div className="absolute inset-0 bg-black/20"></div>
+                            {/* Subtle overlay for better visibility */}
+                            <div className="absolute inset-0 bg-black/10"></div>
                             {/* Location marker */}
                             <div className="absolute inset-0 flex items-center justify-center">
                               <div className="relative">
