@@ -52,7 +52,7 @@ export default function HuntList() {
     species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
 
   // Use only uploaded background, no fallback
-  const backgroundImage = backgroundData?.imageUrl;
+  const backgroundImage = backgroundData?.imageUrl || undefined;
 
   return (
     <div 
@@ -112,7 +112,7 @@ export default function HuntList() {
                   {hunt.primaryImageUrl || hunt.huntImageUrl ? (
                     <div className="relative h-32 bg-gradient-to-br from-sage to-forest">
                       <img 
-                        src={hunt.primaryImageUrl || hunt.huntImageUrl} 
+                        src={(hunt.primaryImageUrl || hunt.huntImageUrl) ?? ''} 
                         alt="Jaktbild" 
                         className="w-full h-full object-cover"
                       />

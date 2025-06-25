@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- June 25, 2025: ✓ Fixed miniature map cache refresh issue - now properly invalidates species-specific hunt queries after coordinate updates
+- June 25, 2025: ✓ Fixed miniature map cache refresh issue - added cache-busting to tile URLs to force fresh satellite imagery updates
 - June 25, 2025: ✓ Implemented automatic distance calculation when dragging Skottplats and Viltplats markers - updates Avstånd field
 - June 25, 2025: ✓ Added Djurtyp (Animal Type) field to hunt edit form for editing animal classification
 - June 25, 2025: ✓ Fixed edit mode styling consistency - converted all form elements to use shadcn/ui components with proper labels and focus states
