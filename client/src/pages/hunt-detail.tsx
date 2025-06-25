@@ -123,11 +123,20 @@ export default function HuntDetail() {
       queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}`] });
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       queryClient.invalidateQueries({ queryKey: ['/api/trophy-summary'] });
+      
+      // Invalidate species-specific hunt queries for miniature map updates
+      if (hunt?.species) {
+        queryClient.invalidateQueries({ queryKey: [`/api/hunts/species/${hunt.species}`] });
+      }
+      
       // Force immediate refetch of all hunt-related queries to update miniature maps
       queryClient.refetchQueries({ 
         predicate: (query) => {
           const key = query.queryKey[0];
-          return typeof key === 'string' && key.includes('/api/hunts');
+          return typeof key === 'string' && (
+            key.includes('/api/hunts') || 
+            key.includes('/api/trophy')
+          );
         }
       });
       setIsEditing(false);
