@@ -140,20 +140,20 @@ export default function HuntList() {
                             const lat = hunt.latitude;
                             const lng = hunt.longitude;
                             
-                            // Calculate tile coordinates with correct Web Mercator projection
+                            // Standard Web Mercator projection (EPSG:3857) used by most tile servers
                             const latRad = lat * Math.PI / 180;
                             const n = Math.pow(2, zoom);
                             
-                            // Correct formulas for Web Mercator projection
-                            const worldX = (lng + 180) / 360;
-                            const worldY = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2;
+                            // Standard tile coordinate calculation
+                            const tileX = Math.floor((lng + 180) / 360 * n);
+                            const tileY = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
                             
-                            const tileX = Math.floor(worldX * n);
-                            const tileY = Math.floor(worldY * n);
+                            // Calculate exact position within tile (fractional part)
+                            const exactX = (lng + 180) / 360 * n;
+                            const exactY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
                             
-                            // Position within the tile (0-1)
-                            const tileOffsetX = (worldX * n) - tileX;
-                            const tileOffsetY = (worldY * n) - tileY;
+                            const tileOffsetX = exactX - tileX;
+                            const tileOffsetY = exactY - tileY;
                             
                             // Calculate background position to center the coordinate
                             const bgPosX = 50 - (tileOffsetX * 100);
