@@ -1235,6 +1235,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin hunt list background routes
+  app.post("/api/admin/hunt-list-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen bild uppladdad" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      // Save as app setting
+      const setting = await storage.setAppSetting("hunt_list_background", base64Image);
+      res.json({ imageUrl: setting.value });
+    } catch (error) {
+      console.error("Error uploading hunt list background:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp jaktlista bakgrund" });
+    }
+  });
+
+  app.get("/api/admin/hunt-list-background", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("hunt_list_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching hunt list background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktlista bakgrund" });
+    }
+  });
+
+  app.delete("/api/admin/hunt-list-background", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("hunt_list_background", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing hunt list background:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort jaktlista bakgrund" });
+    }
+  });
+
   // Clear all background images at once
   app.delete("/api/admin/clear-all-backgrounds", isAuthenticated, async (req: any, res) => {
     try {

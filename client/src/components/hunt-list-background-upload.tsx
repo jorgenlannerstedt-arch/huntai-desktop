@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Upload, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { Upload, X, ImageIcon } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
 
 export default function HuntListBackgroundUpload() {
   const [isDragging, setIsDragging] = useState(false);
@@ -13,8 +11,10 @@ export default function HuntListBackgroundUpload() {
   const queryClient = useQueryClient();
 
   // Get current hunt list background
-  const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
-    queryKey: ['/api/hunt-list-background'],
+  const { data: backgroundData, isLoading } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/admin/hunt-list-background'],
+    staleTime: 0,
+    refetchOnMount: true,
   });
 
   const uploadMutation = useMutation({
@@ -22,61 +22,61 @@ export default function HuntListBackgroundUpload() {
       const formData = new FormData();
       formData.append('image', file);
       
-      const response = await fetch('/api/hunt-list-background', {
+      // Use fetch directly for file upload to ensure proper FormData handling
+      const response = await fetch('/api/admin/hunt-list-background', {
         method: 'POST',
         body: formData,
+        credentials: 'include', // Include session cookies
       });
       
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || 'Upload failed');
+        throw new Error(`${response.status}: ${JSON.stringify(errorData)}`);
       }
       
-      return response.json();
+      return await response.json();
     },
-    onSuccess: () => {
-      // Invalidate and remove from cache completely
-      queryClient.invalidateQueries({ queryKey: ['/api/hunt-list-background'] });
-      queryClient.removeQueries({ queryKey: ['/api/hunt-list-background'] });
-      
+    onSuccess: (data) => {
       toast({
-        title: "Bakgrundsbild uppladdad",
-        description: "Jaktlista bakgrunden har uppdaterats framgångsrikt.",
+        title: "Jaktlista bakgrundsbild uppladdad",
+        description: "Din bakgrundsbild för Jaktlista-sidan har sparats framgångsrikt.",
       });
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/hunt-list-background'] });
     },
-    onError: (error: Error) => {
+    onError: (error: any) => {
       toast({
         title: "Uppladdning misslyckades",
-        description: error.message || "Ett oväntat fel uppstod vid uppladdning av bakgrundsbilden.",
+        description: error.message || "Kunde inte ladda upp bilden. Försök igen.",
         variant: "destructive",
       });
     },
   });
 
-  const removeMutation = useMutation({
+  const deleteMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch('/api/hunt-list-background', {
+      const response = await fetch('/api/admin/hunt-list-background', {
         method: 'DELETE',
+        credentials: 'include',
       });
       
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || 'Remove failed');
+        throw new Error(`${response.status}: ${JSON.stringify(errorData)}`);
       }
       
-      return response.json();
+      return await response.json();
     },
     onSuccess: () => {
       toast({
-        title: "Bakgrundsbild borttagen",
-        description: "Jaktlista bakgrunden har återställts till standard.",
+        title: "Jaktlista bakgrundsbild borttagen",
+        description: "Bakgrundsbilden för Jaktlista-sidan har tagits bort.",
       });
-      queryClient.invalidateQueries({ queryKey: ['/api/hunt-list-background'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/hunt-list-background'] });
     },
-    onError: (error: Error) => {
+    onError: (error: any) => {
       toast({
         title: "Borttagning misslyckades",
-        description: error.message || "Ett oväntat fel uppstod vid borttagning av bakgrundsbilden.",
+        description: error.message || "Kunde inte ta bort bilden. Försök igen.",
         variant: "destructive",
       });
     },
@@ -92,10 +92,10 @@ export default function HuntListBackgroundUpload() {
       return;
     }
 
-    if (file.size > 10 * 1024 * 1024) {
+    if (file.size > 5 * 1024 * 1024) { // 5MB limit to match other components
       toast({
         title: "Fil för stor",
-        description: "Bilden får inte vara större än 10MB.",
+        description: "Bilden får inte vara större än 5MB.",
         variant: "destructive",
       });
       return;
@@ -114,89 +114,110 @@ export default function HuntListBackgroundUpload() {
     }
   };
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      handleFileUpload(file);
-    }
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(true);
   };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  if (isLoading) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">Jaktlista Bakgrundsbild</CardTitle>
+          <p className="text-sm text-gray-600">Ladda upp en bakgrundsbild för Jaktlista-sidan</p>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="animate-pulse">
+            <div className="w-full h-32 bg-gray-200 rounded border"></div>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card>
-      <CardContent className="p-6">
+      <CardHeader>
+        <CardTitle className="text-lg">Jaktlista Bakgrundsbild</CardTitle>
+        <p className="text-sm text-gray-600">Ladda upp en bakgrundsbild för Jaktlista-sidan</p>
+      </CardHeader>
+      <CardContent className="space-y-4">
         {backgroundData?.imageUrl ? (
           <div className="space-y-4">
             <div className="relative">
               <img 
                 src={backgroundData.imageUrl} 
-                alt="Nuvarande jaktlista bakgrund" 
-                className="w-full h-32 object-cover rounded-lg border-2 border-gray-200"
+                alt="Jaktlista bakgrund" 
+                className="w-full h-32 object-cover rounded border"
               />
+            </div>
+            <div className="flex gap-2">
               <Button
+                onClick={() => deleteMutation.mutate()}
+                disabled={deleteMutation.isPending}
                 variant="destructive"
                 size="sm"
-                onClick={() => removeMutation.mutate()}
-                disabled={removeMutation.isPending}
-                className="absolute top-2 right-2"
               >
-                <X className="w-4 h-4" />
+                <Trash2 className="h-4 w-4 mr-2" />
+                {deleteMutation.isPending ? "Tar bort..." : "Ta bort"}
               </Button>
             </div>
-            <p className="text-sm text-gray-600">
-              Nuvarande bakgrundsbild för jaktlistan. Klicka på X för att ta bort.
-            </p>
           </div>
         ) : (
           <div
-            className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
+            className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
               isDragging 
-                ? 'border-forest bg-sage/20' 
-                : 'border-gray-300 hover:border-forest'
+                ? 'border-orange-500 bg-orange-50' 
+                : 'border-gray-300 hover:border-gray-400'
             }`}
             onDrop={handleDrop}
-            onDragOver={(e) => {
-              e.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
           >
-            <ImageIcon className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">
-              Ladda upp jaktlista bakgrund
-            </h3>
-            <p className="text-gray-600 mb-4">
-              Dra och släpp en bild här eller klicka för att välja en fil
-            </p>
+            <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
             <div className="space-y-2">
-              <Input
-                type="file"
-                accept="image/*"
-                onChange={handleFileSelect}
-                className="hidden"
-                id="hunt-list-background-upload"
-                disabled={uploadMutation.isPending}
-              />
-              <Button
-                variant="outline"
-                onClick={() => document.getElementById('hunt-list-background-upload')?.click()}
-                disabled={uploadMutation.isPending}
-                className="mx-auto"
-              >
-                {uploadMutation.isPending ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
-                    Laddar upp...
-                  </>
-                ) : (
-                  <>
-                    <Upload className="w-4 h-4 mr-2" />
-                    Välj fil
-                  </>
-                )}
-              </Button>
+              <h3 className="text-lg font-medium text-gray-900">
+                Dra och släpp eller klicka för att ladda upp
+              </h3>
+              <p className="text-gray-600">
+                Välj en bakgrundsbild för Jaktlista-sidan
+              </p>
             </div>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) handleFileUpload(file);
+              }}
+              className="hidden"
+              id="hunt-list-background-file-input"
+            />
+            <Button
+              onClick={() => document.getElementById('hunt-list-background-file-input')?.click()}
+              disabled={uploadMutation.isPending}
+              className="mt-4"
+              variant="outline"
+            >
+              {uploadMutation.isPending ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2" />
+                  Laddar upp...
+                </>
+              ) : (
+                <>
+                  <Upload className="h-4 w-4 mr-2" />
+                  Välj fil
+                </>
+              )}
+            </Button>
             <p className="text-xs text-gray-500 mt-2">
-              PNG, JPG, JPEG upp till 10MB
+              PNG, JPG, JPEG eller WEBP. Max 5MB.
             </p>
           </div>
         )}
