@@ -133,11 +133,11 @@ export default function LeafletHuntDetailMap({
             <TileLayer
               url={mapType === 'satellite' 
                 ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                : "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"
+                : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
               }
               attribution={mapType === 'satellite'
                 ? "© Esri, Maxar, Earthstar Geographics"
-                : "© OpenStreetMap contributors, © OpenTopoMap"
+                : "© Esri"
               }
               maxZoom={18}
             />
