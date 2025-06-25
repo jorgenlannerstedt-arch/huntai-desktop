@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Fixed edit mode styling consistency - converted all form elements to use shadcn/ui components with proper labels and focus states
 - June 25, 2025: ✓ Made map title conditional - shows "Redigera skottplats och viltplats" in edit mode, "Karta med skottplats och viltplats" in view mode
 - June 25, 2025: ✓ Moved blue info box "Redigera platser interaktivt" inside map card under Skjutavstånd display
 - June 25, 2025: ✓ Fixed miniature map precision issue by increasing zoom level from 15 to 17 for unique tiles

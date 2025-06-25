@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiRequest } from "@/lib/queryClient";
@@ -860,14 +861,14 @@ export default function HuntDetail() {
                       <div className="space-y-2">
                         <Label htmlFor="hunt-property" className="text-charcoal font-medium">Jaktmark</Label>
                         <Select
-                          value={editData.propertyId?.toString() || hunt.propertyId?.toString() || ""}
-                          onValueChange={(value) => setEditData({...editData, propertyId: value ? parseInt(value) : null})}
+                          value={editData.propertyId?.toString() || hunt.propertyId?.toString() || "none"}
+                          onValueChange={(value) => setEditData({...editData, propertyId: value === "none" ? null : parseInt(value)})}
                         >
                           <SelectTrigger id="hunt-property" className="focus:ring-forest">
                             <SelectValue placeholder="Ingen jaktmark" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="">Ingen jaktmark</SelectItem>
+                            <SelectItem value="none">Ingen jaktmark</SelectItem>
                             {properties.map(property => (
                               <SelectItem key={property.id} value={property.id.toString()}>
                                 {property.name}
@@ -930,40 +931,43 @@ export default function HuntDetail() {
                       </div>
 
                       {/* Antal träff i vital del */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Antal träff i vital del</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-hits" className="text-charcoal font-medium">Antal träff i vital del</Label>
+                        <Input
+                          id="hunt-hits"
                           type="number"
                           min="0"
                           max="10"
                           value={editData.hitLocation ?? hunt.hitLocation ?? ''}
                           onChange={(e) => setEditData({...editData, hitLocation: e.target.value ? parseInt(e.target.value) : null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                           placeholder="Antal träffar"
                         />
                       </div>
 
                       {/* Vapen */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Vapen</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-weapon" className="text-charcoal font-medium">Vapen</Label>
+                        <Input
+                          id="hunt-weapon"
                           type="text"
                           value={editData.weapon || hunt.weapon || ''}
                           onChange={(e) => setEditData({...editData, weapon: e.target.value || null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                           placeholder="Vapen som användes"
                         />
                       </div>
                     </div>
 
                     {/* Anteckningar */}
-                    <div>
-                      <label className="text-sm text-gray-500 font-medium block mb-1">Anteckningar</label>
-                      <textarea
+                    <div className="space-y-2">
+                      <Label htmlFor="hunt-notes" className="text-charcoal font-medium">Anteckningar</Label>
+                      <Textarea
+                        id="hunt-notes"
                         rows={3}
                         value={editData.notes || hunt.notes || ''}
                         onChange={(e) => setEditData({...editData, notes: e.target.value || null})}
-                        className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                        className="focus:ring-forest resize-none"
                         placeholder="Lägg till anteckningar..."
                       />
                     </div>
