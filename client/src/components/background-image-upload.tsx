@@ -37,17 +37,15 @@ export default function BackgroundImageUpload() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
+      queryClient.removeQueries({ queryKey: ["/api/admin/background-image"] });
+      
       toast({
         title: "Framgång",
-        description: "Bakgrundsbild uppladdad!",
+        description: "Bakgrundsbild för Jaktminnen uppladdad!",
       });
       setSelectedFile(null);
       setPreviewUrl(null);
       
-      // Force cache invalidation and reload to clear old images
-      import('@/lib/queryClient').then(({ queryClient }) => {
-        queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
-      });
       setTimeout(() => window.location.reload(), 1000);
     },
     onError: (error: Error) => {
@@ -91,7 +89,7 @@ export default function BackgroundImageUpload() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Image className="w-5 h-5" />
-          Ladda upp bakgrundsbild för jaktminnen
+          Ladda upp bakgrundsbild för Jaktminnen
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">

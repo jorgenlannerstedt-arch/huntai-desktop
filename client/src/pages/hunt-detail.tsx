@@ -350,20 +350,19 @@ export default function HuntDetail() {
     return null;
   }
 
-  // Use custom background if available, otherwise fallback to default
-  // Add cache busting parameter to force reload
-  const backgroundImage = backgroundData?.imageUrl ? 
-    `${backgroundData.imageUrl}?v=${Date.now()}` : 
-    forestBackground;
+  // Use only uploaded background, no fallback
+  const backgroundImage = backgroundData?.imageUrl;
 
   return (
     <div 
       className="min-h-screen relative"
-      style={{
+      style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
+      } : {
+        backgroundColor: '#f8fafc'
       }}
     >
       {/* Overlay for better readability */}

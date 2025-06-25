@@ -51,17 +51,19 @@ export default function HuntList() {
   const speciesDisplayName = species ? 
     species.charAt(0).toUpperCase() + species.slice(1).replace(/([A-Z])/g, ' $1') : '';
 
-  // Use custom background if available, otherwise fallback to default
-  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+  // Use only uploaded background, no fallback
+  const backgroundImage = backgroundData?.imageUrl;
 
   return (
     <div 
       className="min-h-screen relative"
-      style={{
+      style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
+      } : {
+        backgroundColor: '#f8fafc'
       }}
     >
       {/* Overlay for better readability */}
