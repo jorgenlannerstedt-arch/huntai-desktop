@@ -1065,6 +1065,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Clear all background images at once
+  app.delete("/api/admin/clear-all-backgrounds", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("landing_background", "");
+      await storage.setAppSetting("hunt_list_background", "");
+      await storage.setAppSetting("background_image", "");
+      await storage.setAppSetting("property_background", "");
+      res.json({ success: true, message: "Alla bakgrundsbilder har rensats" });
+    } catch (error) {
+      console.error("Error clearing all backgrounds:", error);
+      res.status(500).json({ message: "Misslyckades att rensa bakgrundsbilder" });
+    }
+  });
+
   // Public endpoint for property background
   app.get("/api/property-background", async (req: any, res) => {
     try {

@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Removed persistent photograph backgrounds from database
+- June 25, 2025: ✓ Added admin utility to clear all photo backgrounds at once
 - June 24, 2025: ✓ Migrated from Google Maps to OpenStreetMap throughout project
 - June 24, 2025: ✓ Updated hunt list cards to show OpenStreetMap tiles when no photo available
 - June 24, 2025: ✓ Reordered hunt detail layout: Plats before Jaktmark
