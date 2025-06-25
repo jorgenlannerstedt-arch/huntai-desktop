@@ -137,7 +137,22 @@ export default function HuntList() {
                           <div 
                             className="w-full h-full bg-cover bg-center relative"
                             style={{
-                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/${Math.floor((1 - Math.log(Math.tan(hunt.latitude * Math.PI / 180) + 1 / Math.cos(hunt.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, 16))}/${Math.floor((hunt.longitude + 180) / 360 * Math.pow(2, 16))})`
+                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/${(() => {
+                                const zoom = 15;
+                                const lat = hunt.latitude;
+                                const lng = hunt.longitude;
+                                const latRad = lat * Math.PI / 180;
+                                const n = Math.pow(2, zoom);
+                                const y = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
+                                const x = Math.floor((lng + 180) / 360 * n);
+                                return y;
+                              })()}/${(() => {
+                                const zoom = 15;
+                                const lng = hunt.longitude;
+                                const n = Math.pow(2, zoom);
+                                const x = Math.floor((lng + 180) / 360 * n);
+                                return x;
+                              })()})`
                             }}
                           >
                             {/* Subtle overlay for better visibility */}
