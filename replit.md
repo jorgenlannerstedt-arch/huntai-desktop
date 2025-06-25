@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Fixed miniature map precision issue by increasing zoom level from 15 to 17 for unique tiles
 - June 25, 2025: ✓ Enhanced cache refresh with refetchQueries to force immediate miniature map updates
 - June 25, 2025: ✓ Fixed Skottplats saving issue by adding shotLatitude and shotLongitude to server update endpoint
 - June 25, 2025: ✓ Implemented interactive location editing with draggable markers for Skottplats and Viltplats

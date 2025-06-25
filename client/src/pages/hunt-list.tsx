@@ -137,19 +137,17 @@ export default function HuntList() {
                           <div 
                             className="w-full h-full bg-cover bg-center relative"
                             style={{
-                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/${(() => {
-                                const zoom = 15;
+                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/${(() => {
+                                const zoom = 17; // Increased zoom for better precision
                                 const lat = hunt.latitude;
                                 const lng = hunt.longitude;
-                                console.log(`Hunt ${hunt.id}: lat=${lat}, lng=${lng}`); // Debug log
                                 const latRad = lat * Math.PI / 180;
                                 const n = Math.pow(2, zoom);
                                 const y = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
                                 const x = Math.floor((lng + 180) / 360 * n);
-                                console.log(`Hunt ${hunt.id}: x=${x}, y=${y}`); // Debug log
                                 return y;
                               })()}/${(() => {
-                                const zoom = 15;
+                                const zoom = 17; // Increased zoom for better precision
                                 const lng = hunt.longitude;
                                 const n = Math.pow(2, zoom);
                                 const x = Math.floor((lng + 180) / 360 * n);
