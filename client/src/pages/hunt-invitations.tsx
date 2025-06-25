@@ -118,36 +118,8 @@ export default function HuntInvitations() {
 
   if (isLoading) {
     return (
-      <>
-        <Navigation />
-        <div 
-          className="min-h-screen p-4"
-          style={{
-            backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
-            backgroundColor: '#f0eddf',
-            backgroundSize: '100vw auto',
-            backgroundPosition: 'center top',
-            backgroundRepeat: 'no-repeat',
-            backgroundAttachment: 'fixed'
-          }}
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="animate-pulse space-y-4">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="bg-white rounded-lg h-32"></div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </>
-    );
-  }
-
-  return (
-    <>
-      <Navigation />
       <div 
-        className="min-h-screen p-4"
+        className="min-h-screen relative"
         style={{
           backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
           backgroundColor: '#f0eddf',
@@ -157,7 +129,40 @@ export default function HuntInvitations() {
           backgroundAttachment: 'fixed'
         }}
       >
-        <div className="max-w-6xl mx-auto space-y-6">
+        {/* Overlay for better readability */}
+        <div className="absolute inset-0 bg-sage/90"></div>
+        <div className="relative z-10">
+          <Navigation />
+          <div className="max-w-6xl mx-auto p-4">
+            <div className="animate-pulse space-y-4">
+              {[1, 2, 3].map(i => (
+                <div key={i} className="bg-white rounded-lg h-32"></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
+        backgroundColor: '#f0eddf',
+        backgroundSize: '100vw auto',
+        backgroundPosition: 'center top',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      {/* Overlay for better readability */}
+      <div className="absolute inset-0 bg-sage/90"></div>
+      <div className="relative z-10">
+        <Navigation />
+        <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="space-y-6">
           {/* Header */}
           <div className="flex justify-between items-center">
             <div>
@@ -344,8 +349,9 @@ export default function HuntInvitations() {
               })}
             </div>
           )}
-        </div>
+          </div>
+        </main>
       </div>
-    </>
+    </div>
   );
 }
