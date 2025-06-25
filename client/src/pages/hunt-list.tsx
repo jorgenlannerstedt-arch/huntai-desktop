@@ -150,9 +150,9 @@ export default function HuntList() {
                               <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
                                 <div className="w-2 h-2 bg-white rounded-full"></div>
                               </div>
-                              {/* Coordinates tooltip */}
+                              {/* Animal type tooltip */}
                               <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
+                                {hunt.animalType || hunt.species || 'Okänd'}
                               </div>
                             </div>
                           </div>

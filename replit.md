@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Fixed miniature map positioning and accuracy - implemented ArcGIS export service with coordinate-based bounding box for guaranteed accuracy and perfect centering
 - June 25, 2025: ✓ Fixed miniature map cache refresh issue - added cache-busting to tile URLs to force fresh satellite imagery updates
 - June 25, 2025: ✓ Implemented automatic distance calculation when dragging Skottplats and Viltplats markers - updates Avstånd field
 - June 25, 2025: ✓ Added Djurtyp (Animal Type) field to hunt edit form for editing animal classification
