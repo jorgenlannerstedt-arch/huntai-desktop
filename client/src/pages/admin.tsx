@@ -95,8 +95,27 @@ export default function Admin() {
             <HuntInvitationsBackgroundUpload />
           </div>
 
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktminnen Bakgrundsbild</h2>
+            <BackgroundImageUpload />
+          </div>
+          
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Loginssida Bakgrundsbild</h2>
+            <LandingBackgroundUpload />
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktlista Bakgrundsbild</h2>
+            <HuntListBackgroundUpload />
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktmarks Bakgrundsbild</h2>
+            <PropertyBackgroundUpload />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
             <div>
               <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
               <div className="bg-white p-6 rounded-xl shadow-lg">
@@ -114,28 +133,6 @@ export default function Admin() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktminnen bakgrund</h2>
-              <BackgroundImageUpload />
-            </div>
-            
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Loginssida bakgrund</h2>
-              <LandingBackgroundUpload />
-            </div>
-
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktlista bakgrund</h2>
-              <HuntListBackgroundUpload />
-            </div>
-
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktmarks bakgrund</h2>
-              <PropertyBackgroundUpload />
             </div>
           </div>
 

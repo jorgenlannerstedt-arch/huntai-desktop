@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Restructured admin panel background uploads to follow consistent Jaktinbjudningar pattern
 - June 25, 2025: ✓ Updated Jaktvänner page background color to #f0eddf for seamless integration
 - June 25, 2025: ✓ Updated Jaktinbjudningar page background color to #f0eddf for seamless integration
 - June 25, 2025: ✓ Applied uploaded backgrounds to Jaktvänner and Jaktinbjudningar pages
