@@ -99,7 +99,9 @@ export default function LeafletHuntDetailMap({
     <Card className={className}>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle className="text-lg font-semibold text-charcoal">Redigera skottplats och viltplats</CardTitle>
+          <CardTitle className="text-lg font-semibold text-charcoal">
+            {isEditing ? "Redigera skottplats och viltplats" : "Karta med skottplats och viltplats"}
+          </CardTitle>
           <div className="flex gap-2">
             <Button
               variant={mapType === 'terrain' ? 'default' : 'outline'}

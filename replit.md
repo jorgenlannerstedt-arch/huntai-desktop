@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- June 25, 2025: ✓ Changed map title from "Karta med skottplats och viltplats" to "Redigera skottplats och viltplats"
+- June 25, 2025: ✓ Made map title conditional - shows "Redigera skottplats och viltplats" in edit mode, "Karta med skottplats och viltplats" in view mode
 - June 25, 2025: ✓ Moved blue info box "Redigera platser interaktivt" inside map card under Skjutavstånd display
 - June 25, 2025: ✓ Fixed miniature map precision issue by increasing zoom level from 15 to 17 for unique tiles
 - June 25, 2025: ✓ Enhanced cache refresh with refetchQueries to force immediate miniature map updates
