@@ -124,7 +124,7 @@ export default function HuntInvitations() {
           className="min-h-screen p-4"
           style={{
             backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
-            backgroundColor: '#f9fafb',
+            backgroundColor: '#f0eddf',
             backgroundSize: '100vw auto',
             backgroundPosition: 'center top',
             backgroundRepeat: 'no-repeat',
@@ -150,7 +150,7 @@ export default function HuntInvitations() {
         className="min-h-screen p-4"
         style={{
           backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
-          backgroundColor: '#f9fafb',
+          backgroundColor: '#f0eddf',
           backgroundSize: '100vw auto',
           backgroundPosition: 'center top',
           backgroundRepeat: 'no-repeat',
