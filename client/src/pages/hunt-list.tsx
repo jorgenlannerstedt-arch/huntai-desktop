@@ -108,29 +108,8 @@ export default function HuntList() {
                   className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all duration-200 overflow-hidden"
                   onClick={() => window.location.href = `/hunt/${hunt.id}`}
                 >
-                  {/* Image Section */}
-                  {hunt.primaryImageUrl || hunt.huntImageUrl ? (
-                    <div className="relative h-32 bg-gradient-to-br from-sage to-forest">
-                      <img 
-                        src={(hunt.primaryImageUrl || hunt.huntImageUrl) ?? ''} 
-                        alt="Jaktbild" 
-                        className="w-full h-full object-cover"
-                      />
-                      {/* Date overlay */}
-                      <div className="absolute top-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium">
-                        {(() => {
-                          const date = new Date(hunt.huntDate);
-                          const months = [
-                            'jan', 'feb', 'mar', 'apr', 'maj', 'jun',
-                            'jul', 'aug', 'sep', 'okt', 'nov', 'dec'
-                          ];
-                          return `${date.getDate()} ${months[date.getMonth()]}`;
-                        })()}
-                      </div>
-                    </div>
-                  ) : (
-                    /* No image - show satellite map with hunting location */
-                    <div className="relative h-32 bg-gray-100">
+                  {/* Always show satellite map with hunting location */}
+                  <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
                           {/* Simple centered satellite view */}
@@ -176,9 +155,7 @@ export default function HuntList() {
                           return `${date.getDate()} ${months[date.getMonth()]}`;
                         })()}
                       </div>
-                    </div>
-                  )}
-                  
+                  </div>
                   {/* Content */}
                   <CardContent className="p-3">
                     <div className="mb-2">
