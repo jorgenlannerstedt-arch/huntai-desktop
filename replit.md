@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Set body background color to #d9d6c4 for seamless property background integration
 - June 25, 2025: ✓ Updated hunting grounds overview background to use 100vw width styling
 - June 25, 2025: ✓ Fixed General Background upload FormData handling issue
 - June 25, 2025: ✓ Fixed miniature cards in Ålg section to show correct prey position with satellite imagery

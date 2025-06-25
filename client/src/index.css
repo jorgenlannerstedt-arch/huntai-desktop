@@ -109,6 +109,11 @@
   }
 }
 
+/* Global body styling */
+body {
+  background-color: #d9d6c4;
+}
+
 /* Mobile optimizations */
 @media (max-width: 768px) {
   /* Better background image handling on mobile */
@@ -116,6 +121,7 @@
     background-attachment: scroll !important;
     background-size: cover !important;
     background-position: center center !important;
+    background-color: #d9d6c4 !important;
   }
   
   /* Improve mobile navigation visibility */
