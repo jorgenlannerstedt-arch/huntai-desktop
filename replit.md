@@ -205,3 +205,4 @@ SESSION_SECRET=...
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Background preferences: No SVG illustrations or fallbacks - use custom uploaded images only for backgrounds.

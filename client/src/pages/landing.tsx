@@ -10,41 +10,19 @@ export default function Landing() {
     refetchOnMount: true,
   });
   
-  // Improved hunting illustration fallback
-  const defaultIllustration = `data:image/svg+xml;base64,${btoa(`
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
-      <defs>
-        <linearGradient id="bg1" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
-          <stop offset="100%" style="stop-color:#7ED321;stop-opacity:1" />
-        </linearGradient>
-        <linearGradient id="bg2" x1="0%" y1="30%" x2="0%" y2="100%">
-          <stop offset="0%" style="stop-color:#2E7D32;stop-opacity:1" />
-          <stop offset="100%" style="stop-color:#1B5E20;stop-opacity:1" />
-        </linearGradient>
-      </defs>
-      <rect width="1920" height="600" fill="url(#bg1)"/>
-      <path d="M0,400 Q300,200 600,350 T1200,280 Q1500,180 1920,320 L1920,600 L0,600 Z" fill="#66BB6A" opacity="0.8"/>
-      <rect x="0" y="450" width="1920" height="630" fill="url(#bg2)"/>
-      <circle cx="400" cy="300" r="80" fill="#4CAF50" opacity="0.6"/>
-      <circle cx="800" cy="350" r="60" fill="#4CAF50" opacity="0.4"/>
-      <circle cx="1200" cy="280" r="100" fill="#4CAF50" opacity="0.5"/>
-      <circle cx="1600" cy="320" r="70" fill="#4CAF50" opacity="0.3"/>
-      <text x="960" y="540" text-anchor="middle" fill="white" font-family="Arial" font-size="48" font-weight="bold" opacity="0.8">HUNTBASE</text>
-    </svg>
-  `)}`;
-  
-  const backgroundUrl = landingBackground?.imageUrl || defaultIllustration;
+  const backgroundUrl = landingBackground?.imageUrl;
   
   return (
     <div 
       className="min-h-screen flex items-center justify-center px-4 relative"
-      style={{
+      style={backgroundUrl ? {
         backgroundImage: `url(${backgroundUrl})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
         transition: 'background-image 0.3s ease-in-out'
+      } : {
+        backgroundColor: '#f8fafc'
       }}
     >
       {/* Overlay for better readability */}

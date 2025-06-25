@@ -185,7 +185,7 @@ export default function LandingBackgroundUpload() {
           </div>
         )}
 
-        {/* Upload Button */}
+        {/* Action Buttons */}
         <div className="flex gap-3">
           <Button
             onClick={handleUpload}
@@ -193,8 +193,19 @@ export default function LandingBackgroundUpload() {
             className="flex items-center gap-2"
           >
             <Upload className="w-4 h-4" />
-            {uploadMutation.isPending ? "Laddar upp..." : "Ladda upp loginbild"}
+            {uploadMutation.isPending ? "Laddar upp..." : "Ladda upp bakgrundsbild"}
           </Button>
+          
+          {currentImage?.imageUrl && (
+            <Button
+              onClick={() => removeMutation.mutate()}
+              disabled={removeMutation.isPending}
+              variant="destructive"
+              className="flex items-center gap-2"
+            >
+              {removeMutation.isPending ? "Tar bort..." : "Ta bort bakgrundsbild"}
+            </Button>
+          )}
           
           {selectedFile && (
             <Button
