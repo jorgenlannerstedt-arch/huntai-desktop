@@ -844,7 +844,7 @@ export default function PropertyDetailPage() {
         className="min-h-screen relative"
         style={{
           backgroundImage: generalBackground?.imageUrl ? `url(${generalBackground.imageUrl})` : 'none',
-          backgroundColor: '#f8fafc',
+          backgroundColor: '#f0eddf',
           backgroundSize: '100vw auto',
           backgroundPosition: 'center top',
           backgroundRepeat: 'no-repeat',

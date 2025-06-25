@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Set property detail pages background color to #f0eddf for seamless integration
 - June 25, 2025: ✓ Applied General Background to property detail pages (Jaktmark – Bergvik Grande etc.)
 - June 25, 2025: ✓ Updated Nytt vilt page background color to #f0eddf for seamless integration
 - June 25, 2025: ✓ Set body background color to #d9d6c4 for seamless property background integration
