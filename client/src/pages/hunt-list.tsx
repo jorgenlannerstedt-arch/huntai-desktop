@@ -133,21 +133,24 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite-style map using OpenStreetMap */}
+                          {/* Satellite map using Esri World Imagery with correct tile calculation */}
                           <div 
                             className="w-full h-full bg-cover bg-center relative"
                             style={{
-                              backgroundImage: `url(https://tile.openstreetmap.org/15/${Math.floor((hunt.longitude + 180) / 360 * Math.pow(2, 15))}/${Math.floor((1 - Math.log(Math.tan(hunt.latitude * Math.PI / 180) + 1 / Math.cos(hunt.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, 15))}.png)`
+                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/${Math.floor((1 - Math.log(Math.tan(hunt.latitude * Math.PI / 180) + 1 / Math.cos(hunt.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, 16))}/${Math.floor((hunt.longitude + 180) / 360 * Math.pow(2, 16))})`
                             }}
                           >
                             {/* Subtle overlay for better visibility */}
                             <div className="absolute inset-0 bg-black/10"></div>
-                            {/* Location marker */}
+                            {/* Location marker positioned at center - marking prey position */}
                             <div className="absolute inset-0 flex items-center justify-center">
                               <div className="relative">
-                                <MapPin className="w-8 h-8 text-red-500 drop-shadow-lg" fill="#ef4444" />
-                                <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                  {hunt.latitude.toFixed(3)}, {hunt.longitude.toFixed(3)}
+                                <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
+                                  <div className="w-2 h-2 bg-white rounded-full"></div>
+                                </div>
+                                {/* Coordinates tooltip */}
+                                <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
+                                  {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
                                 </div>
                               </div>
                             </div>
