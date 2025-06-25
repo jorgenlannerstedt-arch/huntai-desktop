@@ -16,6 +16,7 @@ interface LeafletHuntDetailMapProps {
   className?: string;
   isEditing?: boolean;
   onLocationChange?: (type: 'hunt' | 'shot', lat: number, lng: number) => void;
+  onDistanceChange?: (distance: number) => void;
 }
 
 // Create simple colored marker icons
@@ -57,7 +58,8 @@ export default function LeafletHuntDetailMap({
   shotLocation,
   className,
   isEditing = false,
-  onLocationChange 
+  onLocationChange,
+  onDistanceChange
 }: LeafletHuntDetailMapProps) {
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
   

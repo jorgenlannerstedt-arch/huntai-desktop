@@ -494,7 +494,7 @@ export default function HuntDetail() {
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Jaktmark</p>
-                        <p className="text-charcoal">{hunt.property?.name || 'Ej registrerat'}</p>
+                        <p className="text-charcoal">{properties.find(p => p.id === hunt.propertyId)?.name || 'Ej registrerat'}</p>
                       </div>
                       <div>
                         <p className="text-sm text-gray-500 font-medium">Pass</p>
@@ -855,6 +855,19 @@ export default function HuntDetail() {
                             ))}
                           </SelectContent>
                         </Select>
+                      </div>
+
+                      {/* Djurtyp */}
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-animal-type" className="text-charcoal font-medium">Djurtyp</Label>
+                        <Input
+                          id="hunt-animal-type"
+                          type="text"
+                          value={editData.animalType || hunt.animalType || ''}
+                          onChange={(e) => setEditData({...editData, animalType: e.target.value || null})}
+                          className="focus:ring-forest"
+                          placeholder="t.ex. tjur, ko, kalv"
+                        />
                       </div>
 
                       {/* Jaktmark */}
