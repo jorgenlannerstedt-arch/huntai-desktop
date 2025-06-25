@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Confirmed hunt location editing functionality - Skottplats and Viltplats coordinates are editable in hunt detail page
 - June 25, 2025: ✓ Fixed miniature map positioning in hunt cards with proper tile calculation formula
 - June 25, 2025: ✓ Fixed terrain map showing grey by updating to use Esri World Topo Map tiles
 - June 25, 2025: ✓ Applied General Background to Nytt vilt (Add Hunt) page instead of hunt list background
