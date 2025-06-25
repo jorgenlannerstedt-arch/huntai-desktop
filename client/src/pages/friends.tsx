@@ -105,7 +105,7 @@ export default function Friends() {
       className="min-h-screen relative"
       style={{
         backgroundImage: friendsBackground?.imageUrl ? `url(${friendsBackground.imageUrl})` : 'none',
-        backgroundColor: '#f8fafc',
+        backgroundColor: '#f0eddf',
         backgroundSize: '100vw auto',
         backgroundPosition: 'center top',
         backgroundRepeat: 'no-repeat',
