@@ -142,6 +142,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 24, 2025: ✓ Updated hunt list cards to show satellite maps when no photo available
+- June 24, 2025: ✓ Reordered hunt detail layout: Plats before Jaktmark
 - June 24, 2025: ✓ Cleaned up location display by removing län, postnummer, and land (keeping kommun)
 - June 24, 2025: ✓ Fixed hunt detail property name display by adding database relationship  
 - June 24, 2025: ✓ Added property selection dropdown to hunt detail edit form

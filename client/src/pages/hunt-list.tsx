@@ -127,26 +127,24 @@ export default function HuntList() {
                       </div>
                     </div>
                   ) : (
-                    /* No image - show map with hunting location */
+                    /* No image - show satellite map with hunting location */
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
-                        <div className="w-full h-full relative overflow-hidden bg-green-50">
-                          {/* Simple visual map representation */}
-                          <div className="w-full h-full bg-gradient-to-br from-green-100 to-green-200 relative">
-                            {/* Grid pattern to simulate map */}
-                            <div className="absolute inset-0 opacity-30" style={{
-                              backgroundImage: `
-                                linear-gradient(rgba(34, 197, 94, 0.1) 1px, transparent 1px),
-                                linear-gradient(90deg, rgba(34, 197, 94, 0.1) 1px, transparent 1px)
-                              `,
-                              backgroundSize: '20px 20px'
-                            }}>
-                            </div>
+                        <div className="w-full h-full relative overflow-hidden">
+                          {/* Satellite map using Google Maps */}
+                          <div 
+                            className="w-full h-full bg-cover bg-center"
+                            style={{
+                              backgroundImage: `url(https://maps.googleapis.com/maps/api/staticmap?center=${hunt.latitude},${hunt.longitude}&zoom=15&size=400x200&maptype=satellite&markers=color:red%7C${hunt.latitude},${hunt.longitude}&key=${import.meta.env.VITE_GOOGLE_API_KEY})`
+                            }}
+                          >
+                            {/* Dark overlay for better marker visibility */}
+                            <div className="absolute inset-0 bg-black/20"></div>
                             {/* Location marker */}
                             <div className="absolute inset-0 flex items-center justify-center">
                               <div className="relative">
-                                <MapPin className="w-8 h-8 text-orange-600 drop-shadow-lg" fill="#ea580c" />
-                                <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
+                                <MapPin className="w-8 h-8 text-red-500 drop-shadow-lg" fill="#ef4444" />
+                                <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
                                   {hunt.latitude.toFixed(3)}, {hunt.longitude.toFixed(3)}
                                 </div>
                               </div>
