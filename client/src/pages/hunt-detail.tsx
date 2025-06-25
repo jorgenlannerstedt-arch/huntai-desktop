@@ -27,20 +27,26 @@ function formatLocation(location: string): string {
   // Split by comma and clean up each part
   const parts = location.split(',').map(part => part.trim());
   
-  // Remove län, postnummer, kommun, and country - keep only place name
+  // Remove only specific administrative terms, keep city names
   const cleanedParts = parts.filter(part => {
-    // Remove if it contains "län"
-    if (part.toLowerCase().includes('län')) return false;
-    // Remove if it contains "kommun"
-    if (part.toLowerCase().includes('kommun')) return false;
+    const lowerPart = part.toLowerCase();
+    
     // Remove if it's a postal code (numbers with spaces)
     if (/^\d+\s*\d*$/.test(part)) return false;
+    
     // Remove if it's "Sverige" or other countries
-    if (part.toLowerCase() === 'sverige' || part.toLowerCase() === 'sweden') return false;
+    if (lowerPart === 'sverige' || lowerPart === 'sweden') return false;
+    
+    // Remove if it ends with " län" (but keep city names)
+    if (lowerPart.endsWith(' län')) return false;
+    
+    // Remove if it ends with " kommun" (but keep city names)
+    if (lowerPart.endsWith(' kommun')) return false;
+    
     return true;
   });
   
-  return cleanedParts.join(', ') || 'Ej registrerat';
+  return cleanedParts.join(', ') || 'Ej registrerat';;
 }
 
 export default function HuntDetail() {
