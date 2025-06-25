@@ -152,7 +152,7 @@ export default function HuntList() {
                               </div>
                               {/* Animal type tooltip */}
                               <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                {hunt.animalType || hunt.species || 'Okänd'}
+                                {(hunt.animalType || hunt.species || 'Okänd').charAt(0).toUpperCase() + (hunt.animalType || hunt.species || 'Okänd').slice(1)}
                               </div>
                             </div>
                           </div>
