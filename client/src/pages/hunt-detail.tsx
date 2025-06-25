@@ -948,54 +948,67 @@ export default function HuntDetail() {
                       />
                     </div>
 
-                    {/* Platskorrigering */}
+                    {/* Interactive Location Editing */}
                     <div className="space-y-4">
-                      <label className="text-sm text-gray-500 font-medium block">Korrigera platser</label>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <label className="text-xs text-gray-400 block mb-1">Viltplats (latitude)</label>
-                          <input
-                            type="number"
-                            step="0.000001"
-                            value={editData.latitude ?? hunt.latitude ?? ''}
-                            onChange={(e) => setEditData({...editData, latitude: e.target.value ? parseFloat(e.target.value) : null})}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                            placeholder="59.273567"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-xs text-gray-400 block mb-1">Viltplats (longitude)</label>
-                          <input
-                            type="number"
-                            step="0.000001"
-                            value={editData.longitude ?? hunt.longitude ?? ''}
-                            onChange={(e) => setEditData({...editData, longitude: e.target.value ? parseFloat(e.target.value) : null})}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                            placeholder="18.395437"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-xs text-gray-400 block mb-1">Skottplats (latitude)</label>
-                          <input
-                            type="number"
-                            step="0.000001"
-                            value={editData.shotLatitude ?? hunt.shotLatitude ?? ''}
-                            onChange={(e) => setEditData({...editData, shotLatitude: e.target.value ? parseFloat(e.target.value) : null})}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                            placeholder="59.273000"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-xs text-gray-400 block mb-1">Skottplats (longitude)</label>
-                          <input
-                            type="number"
-                            step="0.000001"
-                            value={editData.shotLongitude ?? hunt.shotLongitude ?? ''}
-                            onChange={(e) => setEditData({...editData, shotLongitude: e.target.value ? parseFloat(e.target.value) : null})}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
-                            placeholder="18.395000"
-                          />
-                        </div>
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h4 className="text-sm font-medium text-blue-800 mb-2">Redigera platser interaktivt</h4>
+                        <p className="text-sm text-blue-700 mb-3">
+                          Dra markerarna på kartan för att justera Skottplats (röd) och Viltplats (grön). 
+                          Du kan också ange exakta koordinater nedan.
+                        </p>
+                        
+                        {/* Coordinate inputs as backup */}
+                        <details className="text-sm">
+                          <summary className="cursor-pointer text-blue-600 hover:text-blue-800 font-medium">
+                            Ange exakta koordinater
+                          </summary>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                            <div>
+                              <label className="text-xs text-gray-500 block mb-1">Viltplats (latitude)</label>
+                              <input
+                                type="number"
+                                step="0.000001"
+                                value={editData.latitude ?? hunt.latitude ?? ''}
+                                onChange={(e) => setEditData({...editData, latitude: e.target.value ? parseFloat(e.target.value) : null})}
+                                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                                placeholder="59.273567"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-xs text-gray-500 block mb-1">Viltplats (longitude)</label>
+                              <input
+                                type="number"
+                                step="0.000001"
+                                value={editData.longitude ?? hunt.longitude ?? ''}
+                                onChange={(e) => setEditData({...editData, longitude: e.target.value ? parseFloat(e.target.value) : null})}
+                                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                                placeholder="18.395437"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-xs text-gray-500 block mb-1">Skottplats (latitude)</label>
+                              <input
+                                type="number"
+                                step="0.000001"
+                                value={editData.shotLatitude ?? hunt.shotLatitude ?? ''}
+                                onChange={(e) => setEditData({...editData, shotLatitude: e.target.value ? parseFloat(e.target.value) : null})}
+                                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                                placeholder="59.273000"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-xs text-gray-500 block mb-1">Skottplats (longitude)</label>
+                              <input
+                                type="number"
+                                step="0.000001"
+                                value={editData.shotLongitude ?? hunt.shotLongitude ?? ''}
+                                onChange={(e) => setEditData({...editData, shotLongitude: e.target.value ? parseFloat(e.target.value) : null})}
+                                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                                placeholder="18.395000"
+                              />
+                            </div>
+                          </div>
+                        </details>
                       </div>
                     </div>
 
@@ -1034,6 +1047,14 @@ export default function HuntDetail() {
                 shootingDistance={hunt.shootingDistance || undefined}
                 location={hunt.location}
                 className="w-full"
+                isEditing={isEditing}
+                onLocationChange={(type, lat, lng) => {
+                  if (type === 'hunt') {
+                    setEditData({...editData, latitude: lat, longitude: lng});
+                  } else if (type === 'shot') {
+                    setEditData({...editData, shotLatitude: lat, shotLongitude: lng});
+                  }
+                }}
               />
             ) : (
               <Card>

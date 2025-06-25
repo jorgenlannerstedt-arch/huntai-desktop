@@ -14,6 +14,8 @@ interface LeafletHuntDetailMapProps {
   location: string;
   shotLocation?: string;
   className?: string;
+  isEditing?: boolean;
+  onLocationChange?: (type: 'hunt' | 'shot', lat: number, lng: number) => void;
 }
 
 // Create simple colored marker icons
@@ -53,7 +55,9 @@ export default function LeafletHuntDetailMap({
   shootingDistance,
   location,
   shotLocation,
-  className 
+  className,
+  isEditing = false,
+  onLocationChange 
 }: LeafletHuntDetailMapProps) {
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
   
@@ -147,6 +151,14 @@ export default function LeafletHuntDetailMap({
               position={[huntLatitude, huntLongitude]} 
               icon={huntIcon}
               zIndexOffset={1000}
+              draggable={isEditing}
+              eventHandlers={isEditing ? {
+                dragend: (e) => {
+                  const marker = e.target;
+                  const position = marker.getLatLng();
+                  onLocationChange?.('hunt', position.lat, position.lng);
+                }
+              } : undefined}
             />
             
             {/* Shooting position marker (target icon) - Where the hunter shot from */}
@@ -156,6 +168,14 @@ export default function LeafletHuntDetailMap({
                   position={[estimatedShotLat, estimatedShotLng]} 
                   icon={shotIcon}
                   zIndexOffset={900}
+                  draggable={isEditing}
+                  eventHandlers={isEditing ? {
+                    dragend: (e) => {
+                      const marker = e.target;
+                      const position = marker.getLatLng();
+                      onLocationChange?.('shot', position.lat, position.lng);
+                    }
+                  } : undefined}
                 />
                 <Polyline
                   positions={[
@@ -178,12 +198,12 @@ export default function LeafletHuntDetailMap({
         <div className="space-y-2">
           <div className="flex items-center gap-6">
             <p className="text-sm text-gray-600 flex items-center">
-              <div className="w-3 h-3 rounded-full bg-blue-600 border border-white shadow-sm mr-2"></div>
-              Skottplats
+              <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm mr-2"></div>
+              Skottplats {isEditing && <span className="text-xs text-blue-600 ml-1">(dra för att flytta)</span>}
             </p>
             <p className="text-sm text-gray-600 flex items-center">
-              <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm mr-2"></div>
-              Viltplats
+              <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm mr-2"></div>
+              Viltplats {isEditing && <span className="text-xs text-blue-600 ml-1">(dra för att flytta)</span>}
             </p>
           </div>
           
