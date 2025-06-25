@@ -23,7 +23,20 @@ export default function GeneralBackgroundUpload() {
     mutationFn: async (file: File) => {
       const formData = new FormData();
       formData.append('image', file);
-      return await apiRequest('/api/admin/general-background', 'POST', formData);
+      
+      // Use fetch directly for file upload to ensure proper FormData handling
+      const response = await fetch('/api/admin/general-background', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include', // Include session cookies
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(`${response.status}: ${JSON.stringify(errorData)}`);
+      }
+      
+      return await response.json();
     },
     onSuccess: (data) => {
       toast({
@@ -43,7 +56,17 @@ export default function GeneralBackgroundUpload() {
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest('/api/admin/general-background', 'DELETE');
+      const response = await fetch('/api/admin/general-background', {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(`${response.status}: ${JSON.stringify(errorData)}`);
+      }
+      
+      return await response.json();
     },
     onSuccess: () => {
       toast({
