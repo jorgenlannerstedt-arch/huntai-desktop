@@ -133,17 +133,15 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite map with precise coordinate positioning */}
+                          {/* Satellite map with centered coordinate display */}
                           {(() => {
-                            const zoom = 16; // Higher zoom for better precision
+                            const zoom = 15; // Good balance for miniature view
                             const lat = hunt.latitude;
                             const lng = hunt.longitude;
                             
-                            // Standard Web Mercator projection formulas
+                            // Calculate Web Mercator tile coordinates
                             const latRad = lat * Math.PI / 180;
                             const n = Math.pow(2, zoom);
-                            
-                            // Calculate tile coordinates using correct Web Mercator formulas
                             const x = (lng + 180) / 360 * n;
                             const y = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
                             
@@ -151,38 +149,34 @@ export default function HuntList() {
                             const tileX = Math.floor(x);
                             const tileY = Math.floor(y);
                             
-                            // Calculate pixel position within the tile (0-256)
+                            // Calculate exact position within tile
                             const pixelX = (x - tileX) * 256;
                             const pixelY = (y - tileY) * 256;
                             
-                            // Convert to percentage within the container
-                            const percentX = (pixelX / 256) * 100;
-                            const percentY = (pixelY / 256) * 100;
+                            // To center the coordinate, we need to offset the background
+                            // so that the coordinate appears at 50% of the container
+                            const bgOffsetX = 50 - (pixelX / 256) * 100;
+                            const bgOffsetY = 50 - (pixelY / 256) * 100;
                             
-                            // Cache key for fresh imagery
-                            const cacheKey = `hunt_${hunt.id}_${hunt.latitude.toFixed(6)}_${hunt.longitude.toFixed(6)}`;
+                            // Cache key for updates
+                            const cacheKey = `${hunt.id}_${hunt.latitude.toFixed(6)}_${hunt.longitude.toFixed(6)}_${Date.now()}`;
                             
                             return (
                               <div 
                                 className="w-full h-full relative overflow-hidden"
                                 style={{
                                   backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?v=${cacheKey})`,
-                                  backgroundSize: 'cover',
-                                  backgroundPosition: 'center',
+                                  backgroundSize: '300%', // Zoom in for detail
+                                  backgroundPosition: `${bgOffsetX}% ${bgOffsetY}%`, // Position to center coordinate
                                   backgroundRepeat: 'no-repeat'
                                 }}
                               >
                                 {/* Subtle overlay for better visibility */}
                                 <div className="absolute inset-0 bg-black/10"></div>
-                                {/* Location marker positioned at exact coordinate within tile */}
+                                {/* Location marker always at center */}
                                 <div 
-                                  className="absolute"
-                                  style={{
-                                    left: `${percentX}%`,
-                                    top: `${percentY}%`,
-                                    transform: 'translate(-50%, -50%)',
-                                    zIndex: 10
-                                  }}
+                                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                                  style={{ zIndex: 10 }}
                                 >
                                   <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
                                     <div className="w-2 h-2 bg-white rounded-full"></div>
