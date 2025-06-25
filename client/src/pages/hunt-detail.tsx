@@ -681,41 +681,92 @@ export default function HuntDetail() {
 
                       {/* Image Upload Section */}
                       {showImageUpload && (
-                        <div className="mb-4 p-4 bg-gray-50 rounded-lg border">
-                          <input
-                            type="file"
-                            accept="image/*"
-                            multiple
-                            onChange={handleMultipleImageChange}
-                            className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent mb-2"
-                          />
-                          {newImages.length > 0 && (
-                            <div className="flex items-center justify-between">
-                              <span className="text-sm text-gray-600">
-                                {newImages.length} bild(er) valda
-                              </span>
-                              <div className="space-x-2">
-                                <Button
-                                  onClick={handleUploadImages}
-                                  disabled={uploadImageMutation.isPending}
-                                  size="sm"
-                                  className="bg-forest hover:bg-orange-500"
-                                >
-                                  {uploadImageMutation.isPending ? "Laddar upp..." : "Ladda upp"}
-                                </Button>
+                        <div className="mb-6 p-6 border-2 border-dashed border-gray-300 rounded-lg bg-gray-50">
+                          <div className="space-y-4">
+                            <div className="text-center">
+                              <input
+                                type="file"
+                                multiple
+                                accept="image/*"
+                                onChange={handleMultipleImageChange}
+                                className="hidden"
+                                id="image-upload"
+                              />
+                              <label
+                                htmlFor="image-upload"
+                                className="cursor-pointer flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-400 rounded-lg hover:border-forest transition-colors"
+                              >
+                                <Plus className="w-12 h-12 text-gray-400 mb-4" />
+                                <p className="text-gray-600 font-medium mb-2">
+                                  Klicka för att välja bilder
+                                </p>
+                                <p className="text-sm text-gray-500">
+                                  Du kan välja flera bilder samtidigt
+                                </p>
+                              </label>
+                            </div>
+                            
+                            {newImages.length > 0 && (
+                              <div className="space-y-4">
+                                <h4 className="text-sm font-medium text-gray-700">
+                                  Valda bilder ({newImages.length})
+                                </h4>
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                  {newImages.map((file, index) => (
+                                    <div key={index} className="relative group">
+                                      <img
+                                        src={URL.createObjectURL(file)}
+                                        alt={`Förhandsvisning ${index + 1}`}
+                                        className="w-full aspect-square object-cover rounded-lg shadow-sm"
+                                      />
+                                      <Button
+                                        onClick={() => {
+                                          setNewImages(newImages.filter((_, i) => i !== index));
+                                        }}
+                                        className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity bg-red-500 hover:bg-red-600 text-white"
+                                        variant="outline"
+                                        size="sm"
+                                      >
+                                        <X className="w-3 h-3" />
+                                      </Button>
+                                      <div className="absolute bottom-1 left-1 right-1 bg-black/60 text-white text-xs p-1 rounded text-center">
+                                        {file.name.length > 20 ? `${file.name.substring(0, 17)}...` : file.name}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                            
+                            <div className="flex justify-between items-center pt-4 border-t border-gray-200">
+                              <div className="text-sm text-gray-500">
+                                {newImages.length > 0 ? `${newImages.length} ${newImages.length === 1 ? 'bild vald' : 'bilder valda'}` : 'Inga bilder valda'}
+                              </div>
+                              <div className="flex space-x-2">
                                 <Button
                                   onClick={() => {
-                                    setNewImages([]);
                                     setShowImageUpload(false);
+                                    setNewImages([]);
                                   }}
                                   variant="outline"
                                   size="sm"
                                 >
-                                  <X className="w-4 h-4" />
+                                  Avbryt
+                                </Button>
+                                <Button
+                                  onClick={handleUploadImages}
+                                  disabled={uploadImageMutation.isPending || newImages.length === 0}
+                                  className="bg-forest hover:bg-hunter text-white"
+                                  size="sm"
+                                >
+                                  {uploadImageMutation.isPending 
+                                    ? "Laddar upp..." 
+                                    : `Ladda upp ${newImages.length > 0 ? newImages.length : ''} ${newImages.length === 1 ? 'bild' : 'bilder'}`
+                                  }
                                 </Button>
                               </div>
                             </div>
-                          )}
+                          </div>
                         </div>
                       )}
 
