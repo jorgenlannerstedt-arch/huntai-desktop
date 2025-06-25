@@ -80,19 +80,28 @@ export default function Admin() {
             <DualLogoUpload />
           </div>
           
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Allmän Bakgrundsbild</h2>
-            <GeneralBackgroundUpload />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Allmän Bakgrundsbild</h2>
+              <GeneralBackgroundUpload />
+            </div>
+            
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktvänner Bakgrundsbild</h2>
+              <FriendsBackgroundUpload />
+            </div>
           </div>
 
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktvänner Bakgrundsbild</h2>
-            <FriendsBackgroundUpload />
-          </div>
-
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktinbjudningar Bakgrundsbild</h2>
-            <HuntInvitationsBackgroundUpload />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktinbjudningar Bakgrundsbild</h2>
+              <HuntInvitationsBackgroundUpload />
+            </div>
+            
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktlista Bakgrundsbild</h2>
+              <HuntListBackgroundUpload />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -107,14 +116,15 @@ export default function Admin() {
             </div>
           </div>
 
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktlista Bakgrundsbild</h2>
-            <HuntListBackgroundUpload />
-          </div>
-
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktmarks Bakgrundsbild</h2>
-            <PropertyBackgroundUpload />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktmarks Bakgrundsbild</h2>
+              <PropertyBackgroundUpload />
+            </div>
+            
+            <div>
+              {/* Empty space for visual balance */}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
