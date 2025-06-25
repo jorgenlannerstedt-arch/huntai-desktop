@@ -62,8 +62,10 @@ export default function LeafletHuntDetailMap({
   onDistanceChange
 }: LeafletHuntDetailMapProps) {
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
+  const [isDragging, setIsDragging] = useState(false);
   
   console.log('LeafletHuntDetailMap - isEditing:', isEditing);
+  console.log('Coordinates - hunt:', huntLatitude, huntLongitude, 'shot:', shotLatitude, shotLongitude);
   
   // Calculate distance between two points
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -154,25 +156,36 @@ export default function LeafletHuntDetailMap({
             
             {/* Wildlife location marker (deer icon) - Where the animal was */}
             <Marker 
+              key={`hunt-${huntLatitude}-${huntLongitude}`}
               position={[huntLatitude, huntLongitude]} 
               icon={huntIcon}
               zIndexOffset={1000}
               draggable={isEditing}
               eventHandlers={{
+                dragstart: (e) => {
+                  console.log('Hunt marker drag started');
+                  setIsDragging(true);
+                },
                 dragend: (e) => {
                   if (!isEditing) return;
                   const marker = e.target;
                   const position = marker.getLatLng();
-                  onLocationChange?.('hunt', position.lat, position.lng);
+                  console.log('Hunt marker drag ended at:', position.lat, position.lng);
+                  setIsDragging(false);
                   
-                  // Calculate and update distance if shot position exists
-                  if (estimatedShotLat && estimatedShotLng) {
-                    const newDistance = Math.round(calculateDistance(
-                      position.lat, position.lng, 
-                      estimatedShotLat, estimatedShotLng
-                    ));
-                    onDistanceChange?.(newDistance);
-                  }
+                  // Use setTimeout to ensure state update happens after drag completes
+                  setTimeout(() => {
+                    onLocationChange?.('hunt', position.lat, position.lng);
+                    
+                    // Calculate and update distance if shot position exists
+                    if (estimatedShotLat && estimatedShotLng) {
+                      const newDistance = Math.round(calculateDistance(
+                        position.lat, position.lng, 
+                        estimatedShotLat, estimatedShotLng
+                      ));
+                      onDistanceChange?.(newDistance);
+                    }
+                  }, 0);
                 }
               }}
             />
@@ -181,23 +194,34 @@ export default function LeafletHuntDetailMap({
             {estimatedShotLat && estimatedShotLng ? (
               <>
                 <Marker 
+                  key={`shot-${estimatedShotLat}-${estimatedShotLng}`}
                   position={[estimatedShotLat, estimatedShotLng]} 
                   icon={shotIcon}
                   zIndexOffset={900}
                   draggable={isEditing}
                   eventHandlers={{
+                    dragstart: (e) => {
+                      console.log('Shot marker drag started');
+                      setIsDragging(true);
+                    },
                     dragend: (e) => {
                       if (!isEditing) return;
                       const marker = e.target;
                       const position = marker.getLatLng();
-                      onLocationChange?.('shot', position.lat, position.lng);
+                      console.log('Shot marker drag ended at:', position.lat, position.lng);
+                      setIsDragging(false);
                       
-                      // Calculate and update distance
-                      const newDistance = Math.round(calculateDistance(
-                        huntLatitude, huntLongitude, 
-                        position.lat, position.lng
-                      ));
-                      onDistanceChange?.(newDistance);
+                      // Use setTimeout to ensure state update happens after drag completes
+                      setTimeout(() => {
+                        onLocationChange?.('shot', position.lat, position.lng);
+                        
+                        // Calculate and update distance
+                        const newDistance = Math.round(calculateDistance(
+                          huntLatitude, huntLongitude, 
+                          position.lat, position.lng
+                        ));
+                        onDistanceChange?.(newDistance);
+                      }, 0);
                     }
                   }}
                 />

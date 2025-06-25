@@ -1024,14 +1024,16 @@ export default function HuntDetail() {
                 className="w-full"
                 isEditing={isEditing}
                 onLocationChange={(type, lat, lng) => {
+                  console.log('Hunt detail onLocationChange:', type, lat, lng);
                   if (type === 'hunt') {
-                    setEditData({...editData, latitude: lat, longitude: lng});
+                    setEditData(prev => ({...prev, latitude: lat, longitude: lng}));
                   } else if (type === 'shot') {
-                    setEditData({...editData, shotLatitude: lat, shotLongitude: lng});
+                    setEditData(prev => ({...prev, shotLatitude: lat, shotLongitude: lng}));
                   }
                 }}
                 onDistanceChange={(distance) => {
-                  setEditData({...editData, shootingDistance: distance});
+                  console.log('Hunt detail onDistanceChange:', distance);
+                  setEditData(prev => ({...prev, shootingDistance: distance}));
                 }}
               />
             ) : (
