@@ -356,7 +356,7 @@ export default function HuntForm() {
       const huntData = {
         ...data,
         huntDate: data.huntDate, // Keep huntDate as expected by backend
-        huntImageUrl: huntImages.length > 0 ? 'multiple_images' : null,
+        huntImageUrl: null, // We'll handle images separately
         // Convert numeric fields from strings to numbers
         shootingDistance: data.shootingDistance ? Number(data.shootingDistance) : undefined,
         shotsFired: data.shotsFired ? Number(data.shotsFired) : undefined,
@@ -374,8 +374,29 @@ export default function HuntForm() {
         weatherWindSpeed: data.weatherWindSpeed ? Number(data.weatherWindSpeed) : undefined,
         weatherPressure: data.weatherPressure ? Number(data.weatherPressure) : undefined,
       };
+      
+      // First create the hunt
       const response = await apiRequest("/api/hunts", "POST", huntData);
-      return response.json();
+      const hunt = await response.json();
+      
+      // Then upload images if any
+      if (huntImages.length > 0) {
+        for (const file of huntImages) {
+          const formData = new FormData();
+          formData.append('image', file);
+          
+          const imageResponse = await fetch(`/api/hunts/${hunt.id}/images`, {
+            method: 'POST',
+            body: formData,
+          });
+          
+          if (!imageResponse.ok) {
+            console.warn('Failed to upload image:', file.name);
+          }
+        }
+      }
+      
+      return hunt;
     },
     onSuccess: () => {
       toast({
