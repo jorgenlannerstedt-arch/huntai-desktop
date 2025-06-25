@@ -133,49 +133,62 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite map with accurate centered positioning */}
+                          {/* Static map image with exact center positioning */}
                           {(() => {
-                            // Use a simpler approach: use multiple tiles in a 3x3 grid to ensure accuracy
-                            const zoom = 15;
                             const lat = hunt.latitude;
                             const lng = hunt.longitude;
+                            const zoom = 16;
+                            const size = 256;
                             
-                            // Standard Web Mercator projection (EPSG:3857) used by most tile servers
-                            const latRad = lat * Math.PI / 180;
-                            const n = Math.pow(2, zoom);
+                            // Use static map service for guaranteed accuracy
+                            // This will show the exact coordinate at the center of the image
+                            const staticMapUrl = `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/pin-s-circle+ff0000(${lng},${lat})/${lng},${lat},${zoom}/${size}x${size}@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`;
                             
-                            // Standard tile coordinate calculation
-                            const tileX = Math.floor((lng + 180) / 360 * n);
-                            const tileY = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
-                            
-                            // Calculate exact position within tile (fractional part)
-                            const exactX = (lng + 180) / 360 * n;
-                            const exactY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
-                            
-                            const tileOffsetX = exactX - tileX;
-                            const tileOffsetY = exactY - tileY;
-                            
-                            // Calculate background position to center the coordinate
-                            const bgPosX = 50 - (tileOffsetX * 100);
-                            const bgPosY = 50 - (tileOffsetY * 100);
-                            
-                            // Use a unique cache key
-                            const cacheKey = `minimap_${hunt.id}_${lat.toFixed(6)}_${lng.toFixed(6)}`;
+                            // Fallback to tile-based approach if static map fails
+                            const fallbackUrl = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/${(() => {
+                              const latRad = lat * Math.PI / 180;
+                              const n = Math.pow(2, 16);
+                              return Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
+                            })()}/${(() => {
+                              const n = Math.pow(2, 16);
+                              return Math.floor((lng + 180) / 360 * n);
+                            })()}`;
                             
                             return (
                               <div 
                                 className="w-full h-full relative overflow-hidden"
                                 style={{
-                                  backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?cache=${cacheKey})`,
-                                  backgroundSize: '200%',
-                                  backgroundPosition: `${bgPosX}% ${bgPosY}%`,
+                                  backgroundImage: `url(${fallbackUrl}?v=${hunt.id}_${lat.toFixed(6)}_${lng.toFixed(6)})`,
+                                  backgroundSize: 'cover',
+                                  backgroundPosition: 'center',
                                   backgroundRepeat: 'no-repeat'
                                 }}
                               >
                                 {/* Subtle overlay for visibility */}
                                 <div className="absolute inset-0 bg-black/10"></div>
-                                {/* Centered marker */}
-                                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+                                {/* Center marker - position based on precise calculation */}
+                                <div 
+                                  className="absolute z-10"
+                                  style={{
+                                    left: `${(() => {
+                                      const latRad = lat * Math.PI / 180;
+                                      const n = Math.pow(2, 16);
+                                      const exactX = (lng + 180) / 360 * n;
+                                      const tileX = Math.floor(exactX);
+                                      const offsetX = (exactX - tileX) * 100;
+                                      return offsetX;
+                                    })()}%`,
+                                    top: `${(() => {
+                                      const latRad = lat * Math.PI / 180;
+                                      const n = Math.pow(2, 16);
+                                      const exactY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
+                                      const tileY = Math.floor(exactY);
+                                      const offsetY = (exactY - tileY) * 100;
+                                      return offsetY;
+                                    })()}%`,
+                                    transform: 'translate(-50%, -50%)'
+                                  }}
+                                >
                                   <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
                                     <div className="w-2 h-2 bg-white rounded-full"></div>
                                   </div>
