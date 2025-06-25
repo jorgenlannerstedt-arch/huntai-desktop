@@ -99,7 +99,7 @@ export default function LeafletHuntDetailMap({
     <Card className={className}>
       <CardHeader>
         <div className="flex justify-between items-center">
-          <CardTitle className="text-lg font-semibold text-charcoal">Karta med skottplats och viltplats</CardTitle>
+          <CardTitle className="text-lg font-semibold text-charcoal">Redigera skottplats och viltplats</CardTitle>
           <div className="flex gap-2">
             <Button
               variant={mapType === 'terrain' ? 'default' : 'outline'}
@@ -221,6 +221,90 @@ export default function LeafletHuntDetailMap({
               </svg>
               Skjutavstånd: {Math.round(displayDistance)}m
             </p>
+          )}
+          
+          {/* Interactive Location Editing - Inside map card */}
+          {isEditing && (
+            <div className="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <h4 className="text-sm font-medium text-blue-800 mb-2">Redigera platser interaktivt</h4>
+              <p className="text-sm text-blue-700 mb-3">
+                Dra markerarna på kartan för att justera Skottplats (röd) och Viltplats (grön). 
+                Du kan också ange exakta koordinater nedan.
+              </p>
+              
+              {/* Coordinate inputs as backup */}
+              <details className="text-sm">
+                <summary className="cursor-pointer text-blue-600 hover:text-blue-800 font-medium">
+                  Ange exakta koordinater
+                </summary>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                  <div>
+                    <label className="text-xs text-gray-500 block mb-1">Viltplats (latitude)</label>
+                    <input
+                      type="number"
+                      step="0.000001"
+                      value={huntLatitude}
+                      onChange={(e) => {
+                        const newLat = parseFloat(e.target.value);
+                        if (!isNaN(newLat)) {
+                          onLocationChange?.('hunt', newLat, huntLongitude);
+                        }
+                      }}
+                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                      placeholder="59.273567"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-500 block mb-1">Viltplats (longitude)</label>
+                    <input
+                      type="number"
+                      step="0.000001"
+                      value={huntLongitude}
+                      onChange={(e) => {
+                        const newLng = parseFloat(e.target.value);
+                        if (!isNaN(newLng)) {
+                          onLocationChange?.('hunt', huntLatitude, newLng);
+                        }
+                      }}
+                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                      placeholder="18.395437"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-500 block mb-1">Skottplats (latitude)</label>
+                    <input
+                      type="number"
+                      step="0.000001"
+                      value={shotLatitude || ''}
+                      onChange={(e) => {
+                        const newLat = parseFloat(e.target.value);
+                        if (!isNaN(newLat) && shotLongitude) {
+                          onLocationChange?.('shot', newLat, shotLongitude);
+                        }
+                      }}
+                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                      placeholder="59.273000"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs text-gray-500 block mb-1">Skottplats (longitude)</label>
+                    <input
+                      type="number"
+                      step="0.000001"
+                      value={shotLongitude || ''}
+                      onChange={(e) => {
+                        const newLng = parseFloat(e.target.value);
+                        if (!isNaN(newLng) && shotLatitude) {
+                          onLocationChange?.('shot', shotLatitude, newLng);
+                        }
+                      }}
+                      className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent text-sm"
+                      placeholder="18.395000"
+                    />
+                  </div>
+                </div>
+              </details>
+            </div>
           )}
         </div>
       </CardContent>
