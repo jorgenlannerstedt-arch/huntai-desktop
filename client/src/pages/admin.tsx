@@ -13,6 +13,7 @@ import MinimalTrophyTest from "@/components/minimal-trophy-test";
 import WorkingTrophyUpload from "@/components/working-trophy-upload";
 import TrophyCardsDisplay from "@/components/trophy-cards-display";
 import BackButton from "@/components/back-button";
+import GeneralBackgroundUpload from "@/components/general-background-upload";
 
 
 export default function Admin() {
@@ -77,6 +78,11 @@ export default function Admin() {
             <DualLogoUpload />
           </div>
           
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Allmän Bakgrundsbild</h2>
+            <GeneralBackgroundUpload />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             <div>

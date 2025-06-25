@@ -1087,6 +1087,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // General background routes
+  app.get('/api/admin/general-background', isAuthenticated, async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("general_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching general background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta allmän bakgrund" });
+    }
+  });
+
+  app.post('/api/admin/general-background', isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: 'Ingen bild uppladdad' });
+      }
+
+      const imageBase64 = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      const setting = await storage.setAppSetting("general_background", imageBase64);
+      res.json({ imageUrl: setting.value });
+    } catch (error) {
+      console.error("Error uploading general background:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp allmän bakgrund" });
+    }
+  });
+
+  app.delete('/api/admin/general-background', isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("general_background", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting general background:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort allmän bakgrund" });
+    }
+  });
+
+  // Public endpoint for general background
+  app.get("/api/general-background", async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("general_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching general background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta allmän bakgrund" });
+    }
+  });
+
   // Clear all background images at once
   app.delete("/api/admin/clear-all-backgrounds", isAuthenticated, async (req: any, res) => {
     try {
@@ -1094,6 +1142,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await storage.setAppSetting("hunt_list_background", "");
       await storage.setAppSetting("background_image", "");
       await storage.setAppSetting("property_background", "");
+      await storage.setAppSetting("general_background", "");
       res.json({ success: true, message: "Alla bakgrundsbilder har rensats" });
     } catch (error) {
       console.error("Error clearing all backgrounds:", error);

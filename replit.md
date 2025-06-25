@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Added General Background upload feature in Admin panel for default images across screens
 - June 25, 2025: ✓ Removed all photo backgrounds from Jaktminnen pages per user request
 - June 25, 2025: ✓ Cleaned up system to use only uploaded illustrations - no photo fallbacks
 - June 25, 2025: ✓ Fixed login background upload system - now saves and displays custom images properly
