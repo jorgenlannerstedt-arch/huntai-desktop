@@ -183,8 +183,8 @@ export default function PropertiesPage() {
         className="min-h-screen"
         style={{
           backgroundImage: propertyBackground?.imageUrl ? `url(${propertyBackground.imageUrl})` : 'none',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          backgroundSize: '100vw auto',
+          backgroundPosition: 'center top',
           backgroundRepeat: 'no-repeat',
           backgroundAttachment: 'fixed'
         }}

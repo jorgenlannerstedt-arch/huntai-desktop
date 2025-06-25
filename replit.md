@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Updated hunting grounds overview background to use 100vw width styling
+- June 25, 2025: ✓ Fixed General Background upload FormData handling issue
 - June 25, 2025: ✓ Fixed miniature cards in Ålg section to show correct prey position with satellite imagery
 - June 25, 2025: ✓ Updated hunt list cards to use Esri World Imagery for accurate satellite view
 - June 25, 2025: ✓ Added General Background upload feature in Admin panel for default images across screens
