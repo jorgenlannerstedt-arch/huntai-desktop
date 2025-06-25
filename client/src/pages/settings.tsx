@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Check, X } from "lucide-react";
 import { COUNTRIES } from "@shared/schema";
 import BackButton from "@/components/back-button";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 export default function Settings() {
   const { toast } = useToast();

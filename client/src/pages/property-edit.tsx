@@ -14,7 +14,7 @@ import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import StableMap from "@/components/stable-map";
 import FullscreenMapEditor from "@/components/fullscreen-map-editor";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 interface PropertyData {
   id: number;

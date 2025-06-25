@@ -96,7 +96,7 @@ export default function FriendTrophies() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${backgroundImage?.imageUrl || forestBackground})`,
+        backgroundImage: backgroundImage?.imageUrl ? `url(${backgroundImage.imageUrl})` : 'none',
         backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
         backgroundPosition: 'right bottom 20px',
         backgroundRepeat: 'no-repeat'

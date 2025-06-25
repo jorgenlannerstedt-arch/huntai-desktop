@@ -13,7 +13,7 @@ import MinimalTrophyTest from "@/components/minimal-trophy-test";
 import WorkingTrophyUpload from "@/components/working-trophy-upload";
 import TrophyCardsDisplay from "@/components/trophy-cards-display";
 import BackButton from "@/components/back-button";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 export default function Admin() {
   const { toast } = useToast();
@@ -53,7 +53,7 @@ export default function Admin() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
+        backgroundColor: '#f8fafc',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

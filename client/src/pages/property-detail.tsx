@@ -22,7 +22,7 @@ import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import StableMap from "@/components/stable-map";
 import { Textarea } from "@/components/ui/textarea";
 import QRCodeComponent from "@/components/qr-code";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 interface PropertyDetailData {
   id: number;

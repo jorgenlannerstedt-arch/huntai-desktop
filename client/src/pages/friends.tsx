@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MessageCircle, Users } from "lucide-react";
 import type { User, Notification } from "@shared/schema";
 import { COUNTRIES } from "@shared/schema";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 export default function Friends() {
   const { toast } = useToast();
@@ -97,7 +97,7 @@ export default function Friends() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
+        backgroundColor: '#f8fafc',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import HuntForm from "@/components/hunt-form";
-import forestBackground from "@assets/bkd_1749123871675.jpg";
+
 
 export default function AddHunt() {
   const { toast } = useToast();
@@ -18,8 +18,8 @@ export default function AddHunt() {
     refetchOnMount: true,
   });
 
-  // Use custom background if available, otherwise fallback to default
-  const backgroundImage = backgroundData?.imageUrl || forestBackground;
+  // Use only uploaded background, no fallback
+  const backgroundImage = backgroundData?.imageUrl;
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -43,12 +43,14 @@ export default function AddHunt() {
   return (
     <div 
       className="min-h-screen relative"
-      style={{
+      style={backgroundImage ? {
         backgroundImage: `url(${backgroundImage})`,
         backgroundSize: '100vw auto',
         backgroundPosition: 'top',
         backgroundRepeat: 'no-repeat',
         backgroundColor: '#e0ddd5'
+      } : {
+        backgroundColor: '#f8fafc'
       }}
     >
       {/* Overlay for better readability */}
