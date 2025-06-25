@@ -297,6 +297,13 @@ export default function PropertyDetailPage() {
     queryFn: () => fetch('/api/property-background').then(res => res.json()),
   });
 
+  // Get general background
+  const { data: generalBackground } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/admin/general-background'],
+    staleTime: 0,
+    refetchOnMount: true,
+  });
+
   const { data: members = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'members'],
     queryFn: () => fetch(`/api/properties/${params?.id}/members`).then(res => {
@@ -836,10 +843,12 @@ export default function PropertyDetailPage() {
       <div 
         className="min-h-screen relative"
         style={{
+          backgroundImage: generalBackground?.imageUrl ? `url(${generalBackground.imageUrl})` : 'none',
           backgroundColor: '#f8fafc',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
+          backgroundSize: '100vw auto',
+          backgroundPosition: 'center top',
+          backgroundRepeat: 'no-repeat',
+          backgroundAttachment: 'fixed'
         }}
       >
         {/* Overlay for better readability */}
