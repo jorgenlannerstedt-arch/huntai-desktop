@@ -11,9 +11,9 @@ export default function AddHunt() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
 
-  // Get custom background for hunt list (same as hunt list page)
+  // Get general background
   const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
-    queryKey: ['/api/hunt-list-background'],
+    queryKey: ['/api/general-background'],
     staleTime: 0,
     refetchOnMount: true,
   });

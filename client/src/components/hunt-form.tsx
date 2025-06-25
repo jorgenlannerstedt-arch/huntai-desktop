@@ -107,9 +107,9 @@ export default function HuntForm() {
     enabled: !!selectedPropertyId,
   });
 
-  // Get custom background for hunt list (same as hunt list page)
+  // Get general background
   const { data: backgroundData, isLoading: isBackgroundLoading } = useQuery<{ imageUrl?: string }>({
-    queryKey: ['/api/hunt-list-background'],
+    queryKey: ['/api/general-background'],
     staleTime: 0, // Always refetch to avoid cache issues
     refetchOnMount: true,
   });

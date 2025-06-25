@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Applied General Background to Nytt vilt (Add Hunt) page instead of hunt list background
 - June 25, 2025: ✓ Updated Jaktlista background upload component to match other components with consistent features
 - June 25, 2025: ✓ Applied two-column layout to all background upload sections in admin panel
 - June 25, 2025: ✓ Arranged Jaktminnen and Loginssida background uploads in a two-column row layout
