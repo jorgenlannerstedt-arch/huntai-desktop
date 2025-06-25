@@ -825,93 +825,106 @@ export default function HuntDetail() {
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Datum */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Datum</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-date" className="text-charcoal font-medium">Datum</Label>
+                        <Input
+                          id="hunt-date"
                           type="date"
                           value={editData.huntDate || hunt.huntDate}
                           onChange={(e) => setEditData({...editData, huntDate: e.target.value})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                         />
                       </div>
 
                       {/* Art */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Art</label>
-                        <select
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-species" className="text-charcoal font-medium">Art</Label>
+                        <Select
                           value={editData.species || hunt.species}
-                          onChange={(e) => setEditData({...editData, species: e.target.value})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          onValueChange={(value) => setEditData({...editData, species: value})}
                         >
-                          {SPECIES_OPTIONS.map(option => (
-                            <option key={option} value={option}>
-                              {option.charAt(0).toUpperCase() + option.slice(1)}
-                            </option>
-                          ))}
-                        </select>
+                          <SelectTrigger id="hunt-species" className="focus:ring-forest">
+                            <SelectValue placeholder="Välj art" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {SPECIES_OPTIONS.map(option => (
+                              <SelectItem key={option} value={option}>
+                                {option.charAt(0).toUpperCase() + option.slice(1)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
 
                       {/* Jaktmark */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Jaktmark</label>
-                        <select
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-property" className="text-charcoal font-medium">Jaktmark</Label>
+                        <Select
                           value={editData.propertyId?.toString() || hunt.propertyId?.toString() || ""}
-                          onChange={(e) => setEditData({...editData, propertyId: e.target.value ? parseInt(e.target.value) : null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          onValueChange={(value) => setEditData({...editData, propertyId: value ? parseInt(value) : null})}
                         >
-                          <option value="">Ingen jaktmark</option>
-                          {properties.map(property => (
-                            <option key={property.id} value={property.id}>
-                              {property.name}
-                            </option>
-                          ))}
-                        </select>
+                          <SelectTrigger id="hunt-property" className="focus:ring-forest">
+                            <SelectValue placeholder="Ingen jaktmark" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="">Ingen jaktmark</SelectItem>
+                            {properties.map(property => (
+                              <SelectItem key={property.id} value={property.id.toString()}>
+                                {property.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </div>
 
                       {/* Plats */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Plats</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-location" className="text-charcoal font-medium">Plats</Label>
+                        <Input
+                          id="hunt-location"
                           type="text"
                           value={editData.location || hunt.location}
                           onChange={(e) => setEditData({...editData, location: e.target.value})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                           placeholder="Ange plats"
                         />
                       </div>
 
                       {/* Pass */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Pass</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-pass" className="text-charcoal font-medium">Pass</Label>
+                        <Input
+                          id="hunt-pass"
                           type="text"
                           value={editData.pass || hunt.pass || ''}
                           onChange={(e) => setEditData({...editData, pass: e.target.value || null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                           placeholder="t.ex. Tallpasset, Stenen"
                         />
                       </div>
 
                       {/* Skottavstånd */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Avstånd (meter)</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-distance" className="text-charcoal font-medium">Avstånd (meter)</Label>
+                        <Input
+                          id="hunt-distance"
                           type="number"
                           value={editData.shootingDistance ?? hunt.shootingDistance ?? ''}
                           onChange={(e) => setEditData({...editData, shootingDistance: e.target.value ? parseInt(e.target.value) : null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                           placeholder="Avstånd i meter"
                         />
                       </div>
 
                       {/* Antal skott */}
-                      <div>
-                        <label className="text-sm text-gray-500 font-medium block mb-1">Antal skott</label>
-                        <input
+                      <div className="space-y-2">
+                        <Label htmlFor="hunt-shots" className="text-charcoal font-medium">Antal skott</Label>
+                        <Input
+                          id="hunt-shots"
                           type="number"
                           value={editData.shotsFired ?? hunt.shotsFired ?? ''}
                           onChange={(e) => setEditData({...editData, shotsFired: e.target.value ? parseInt(e.target.value) : null})}
-                          className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-forest focus:border-transparent"
+                          className="focus:ring-forest"
                           placeholder="Antal skott"
                         />
                       </div>
