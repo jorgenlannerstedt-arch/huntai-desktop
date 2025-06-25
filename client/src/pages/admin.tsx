@@ -95,14 +95,16 @@ export default function Admin() {
             <HuntInvitationsBackgroundUpload />
           </div>
 
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktminnen Bakgrundsbild</h2>
-            <BackgroundImageUpload />
-          </div>
-          
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Loginssida Bakgrundsbild</h2>
-            <LandingBackgroundUpload />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktminnen Bakgrundsbild</h2>
+              <BackgroundImageUpload />
+            </div>
+            
+            <div>
+              <h2 className="text-xl font-semibold text-charcoal mb-4">Loginssida Bakgrundsbild</h2>
+              <LandingBackgroundUpload />
+            </div>
           </div>
 
           <div>
