@@ -152,7 +152,7 @@ export default function HuntList() {
                                 const n = Math.pow(2, zoom);
                                 const x = Math.floor((lng + 180) / 360 * n);
                                 return x;
-                              })()})`
+                              })()}?v=${hunt.latitude.toFixed(6)}-${hunt.longitude.toFixed(6)}`
                             }}
                           >
                             {/* Subtle overlay for better visibility */}

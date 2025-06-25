@@ -64,8 +64,7 @@ export default function LeafletHuntDetailMap({
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
   const [isDragging, setIsDragging] = useState(false);
   
-  console.log('LeafletHuntDetailMap - isEditing:', isEditing);
-  console.log('Coordinates - hunt:', huntLatitude, huntLongitude, 'shot:', shotLatitude, shotLongitude);
+
   
   // Calculate distance between two points
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -163,14 +162,13 @@ export default function LeafletHuntDetailMap({
               draggable={isEditing}
               eventHandlers={{
                 dragstart: (e) => {
-                  console.log('Hunt marker drag started');
                   setIsDragging(true);
                 },
                 dragend: (e) => {
                   if (!isEditing) return;
                   const marker = e.target;
                   const position = marker.getLatLng();
-                  console.log('Hunt marker drag ended at:', position.lat, position.lng);
+
                   setIsDragging(false);
                   
                   // Use setTimeout to ensure state update happens after drag completes
@@ -201,14 +199,13 @@ export default function LeafletHuntDetailMap({
                   draggable={isEditing}
                   eventHandlers={{
                     dragstart: (e) => {
-                      console.log('Shot marker drag started');
                       setIsDragging(true);
                     },
                     dragend: (e) => {
                       if (!isEditing) return;
                       const marker = e.target;
                       const position = marker.getLatLng();
-                      console.log('Shot marker drag ended at:', position.lat, position.lng);
+
                       setIsDragging(false);
                       
                       // Use setTimeout to ensure state update happens after drag completes

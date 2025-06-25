@@ -129,6 +129,14 @@ export default function HuntDetail() {
         queryClient.invalidateQueries({ queryKey: [`/api/hunts/species/${hunt.species}`] });
       }
       
+      // Clear all hunt-related cache entries to force fresh data
+      queryClient.removeQueries({ 
+        predicate: (query) => {
+          const key = query.queryKey[0];
+          return typeof key === 'string' && key.includes('/api/hunts');
+        }
+      });
+      
       // Force immediate refetch of all hunt-related queries to update miniature maps
       queryClient.refetchQueries({ 
         predicate: (query) => {
@@ -1033,7 +1041,6 @@ export default function HuntDetail() {
                 className="w-full"
                 isEditing={isEditing}
                 onLocationChange={(type, lat, lng) => {
-                  console.log('Hunt detail onLocationChange:', type, lat, lng);
                   if (type === 'hunt') {
                     setEditData(prev => ({...prev, latitude: lat, longitude: lng}));
                   } else if (type === 'shot') {
@@ -1041,7 +1048,6 @@ export default function HuntDetail() {
                   }
                 }}
                 onDistanceChange={(distance) => {
-                  console.log('Hunt detail onDistanceChange:', distance);
                   setEditData(prev => ({...prev, shootingDistance: distance}));
                 }}
               />
