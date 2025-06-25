@@ -12,35 +12,6 @@ import type { HuntWithPrimaryImage } from "@shared/schema";
 import BackButton from "@/components/back-button";
 
 
-// Function to clean up location address format
-function formatLocation(location: string): string {
-  if (!location) return 'Okänd plats';
-  
-  // Split by comma and clean up each part
-  const parts = location.split(',').map(part => part.trim());
-  
-  // Remove only specific administrative terms, keep city names
-  const cleanedParts = parts.filter(part => {
-    const lowerPart = part.toLowerCase();
-    
-    // Remove if it's a postal code (numbers with spaces)
-    if (/^\d+\s*\d*$/.test(part)) return false;
-    
-    // Remove if it's "Sverige" or other countries
-    if (lowerPart === 'sverige' || lowerPart === 'sweden') return false;
-    
-    // Remove if it ends with " län" (but keep city names)
-    if (lowerPart.endsWith(' län')) return false;
-    
-    // Remove if it ends with " kommun" (but keep city names)
-    if (lowerPart.endsWith(' kommun')) return false;
-    
-    return true;
-  });
-  
-  return cleanedParts.join(', ') || 'Okänd plats';
-}
-
 export default function HuntList() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
@@ -212,7 +183,7 @@ export default function HuntList() {
                   <CardContent className="p-3">
                     <div className="mb-2">
                       <h3 className="font-bold text-sm text-charcoal mb-1 truncate">
-                        {formatLocation(hunt.location)}
+                        {hunt.location || 'Okänd plats'}
                       </h3>
                       <p className="text-xs text-gray-600">
                         {(() => {
