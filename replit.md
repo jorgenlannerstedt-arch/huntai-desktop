@@ -11,7 +11,7 @@ Huntbase is a full-stack hunting management application built with React (fronte
 - **Build Tool**: Vite with ESM modules
 - **UI Library**: Shadcn/ui components with Radix UI primitives
 - **Styling**: Tailwind CSS with custom design tokens
-- **Maps**: Leaflet.js for interactive mapping and GPS tracking
+- **Maps**: Leaflet.js with OpenStreetMap for interactive mapping and GPS tracking
 - **State Management**: TanStack Query for server state management
 - **Routing**: Wouter for client-side routing
 - **Form Handling**: React Hook Form with Zod validation
@@ -126,7 +126,6 @@ Huntbase is a full-stack hunting management application built with React (fronte
 ### Environment Configuration
 ```
 DATABASE_URL=postgresql://...
-VITE_GOOGLE_API_KEY=...
 RESEND_API_KEY=... (recommended)
 SENDGRID_API_KEY=... (alternative)
 MAILGUN_API_KEY=... (alternative)
@@ -142,7 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- June 24, 2025: ✓ Updated hunt list cards to show satellite maps when no photo available
+- June 24, 2025: ✓ Migrated from Google Maps to OpenStreetMap throughout project
+- June 24, 2025: ✓ Updated hunt list cards to show OpenStreetMap tiles when no photo available
 - June 24, 2025: ✓ Reordered hunt detail layout: Plats before Jaktmark
 - June 24, 2025: ✓ Cleaned up location display by removing län, postnummer, and land (keeping kommun)
 - June 24, 2025: ✓ Fixed hunt detail property name display by adding database relationship  

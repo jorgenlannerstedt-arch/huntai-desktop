@@ -1172,9 +1172,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              {/* Google Maps Integration */}
+              {/* Navigation Integration */}
               <div className="space-y-3">
-                <label className="text-sm font-medium">Navigering med Google Maps</label>
+                <label className="text-sm font-medium">Navigering med OpenStreetMap</label>
                 <div className="space-y-2">
                   <Input
                     placeholder="Ange adress eller koordinater (t.ex. 59.3293, 18.0686)"
@@ -1182,14 +1182,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     onChange={(e) => handleLocationChange(e.target.value)}
                   />
                   <p className="text-xs text-gray-600">
-                    Skriv in en adress eller copy/paste koordinater från Google Maps. 
+                    Skriv in en adress eller koordinater. 
                     Detta genererar automatiskt en navigeringslänk för deltagarna.
                   </p>
                   
                   {mapsUrl && (
                     <div className="flex items-center gap-2 p-3 bg-blue-50 rounded-lg">
                       <MapPin className="h-4 w-4 text-blue-600" />
-                      <span className="text-sm text-blue-700">Google Maps länk skapad</span>
+                      <span className="text-sm text-blue-700">Navigeringslänk skapad</span>
                       <a 
                         href={mapsUrl} 
                         target="_blank" 

@@ -131,11 +131,11 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite-style map using Esri World Imagery */}
+                          {/* Satellite-style map using OpenStreetMap */}
                           <div 
                             className="w-full h-full bg-cover bg-center relative"
                             style={{
-                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/${Math.floor((1 - Math.log(Math.tan(hunt.latitude * Math.PI / 180) + 1 / Math.cos(hunt.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, 15))}/${Math.floor((hunt.longitude + 180) / 360 * Math.pow(2, 15))})`
+                              backgroundImage: `url(https://tile.openstreetmap.org/15/${Math.floor((hunt.longitude + 180) / 360 * Math.pow(2, 15))}/${Math.floor((1 - Math.log(Math.tan(hunt.latitude * Math.PI / 180) + 1 / Math.cos(hunt.latitude * Math.PI / 180)) / Math.PI) / 2 * Math.pow(2, 15))}.png)`
                             }}
                           >
                             {/* Subtle overlay for better visibility */}
