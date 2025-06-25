@@ -134,74 +134,64 @@ export default function HuntList() {
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
                           {/* Satellite map using Esri World Imagery with proper positioning calculation */}
-                          <div 
-                            className="w-full h-full relative overflow-hidden"
-                            style={{
-                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/${(() => {
-                                const zoom = 15; // Lower zoom for broader area view
-                                const lat = hunt.latitude;
-                                const lng = hunt.longitude;
-                                const latRad = lat * Math.PI / 180;
-                                const n = Math.pow(2, zoom);
-                                const y = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
-                                const x = Math.floor((lng + 180) / 360 * n);
-                                return y;
-                              })()}/${(() => {
-                                const zoom = 15; // Lower zoom for broader area view
-                                const lng = hunt.longitude;
-                                const n = Math.pow(2, zoom);
-                                const x = Math.floor((lng + 180) / 360 * n);
-                                return x;
-                              })()}?cache=${Date.now()}&lat=${hunt.latitude.toFixed(6)}&lng=${hunt.longitude.toFixed(6)}`,
-                              backgroundSize: 'cover',
-                              backgroundPosition: 'center',
-                              backgroundRepeat: 'no-repeat'
-                            }}
-                          >
-                            {/* Subtle overlay for better visibility */}
-                            <div className="absolute inset-0 bg-black/10"></div>
-                            {/* Location marker positioned based on actual coordinates within tile */}
-                            <div className="absolute inset-0">
-                              {(() => {
-                                const zoom = 15;
-                                const lat = hunt.latitude;
-                                const lng = hunt.longitude;
-                                const latRad = lat * Math.PI / 180;
-                                const n = Math.pow(2, zoom);
-                                
-                                // Calculate tile coordinates
-                                const tileY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
-                                const tileX = (lng + 180) / 360 * n;
-                                
-                                // Calculate position within tile (0-1)
-                                const pixelX = (tileX - Math.floor(tileX)) * 256;
-                                const pixelY = (tileY - Math.floor(tileY)) * 256;
-                                
-                                // Convert to percentage of container
-                                const percentX = (pixelX / 256) * 100;
-                                const percentY = (pixelY / 256) * 100;
-                                
-                                return (
-                                  <div 
-                                    className="absolute"
-                                    style={{
-                                      left: `${percentX}%`,
-                                      top: `${percentY}%`,
-                                      transform: 'translate(-50%, -50%)'
-                                    }}
-                                  >
-                                    <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
-                                      <div className="w-2 h-2 bg-white rounded-full"></div>
-                                    </div>
-                                    {/* Coordinates tooltip */}
-                                    <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                      {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
-                                    </div>
+                          {(() => {
+                            const zoom = 16; // Optimal zoom for detailed view
+                            const lat = hunt.latitude;
+                            const lng = hunt.longitude;
+                            const latRad = lat * Math.PI / 180;
+                            const n = Math.pow(2, zoom);
+                            
+                            // Calculate tile coordinates
+                            const tileY = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
+                            const tileX = Math.floor((lng + 180) / 360 * n);
+                            
+                            // Calculate exact position within tile (0-1 fractional part)
+                            const exactTileY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
+                            const exactTileX = (lng + 180) / 360 * n;
+                            
+                            const offsetX = (exactTileX - tileX) * 256;
+                            const offsetY = (exactTileY - tileY) * 256;
+                            
+                            // Convert to percentage for CSS positioning
+                            const percentX = (offsetX / 256) * 100;
+                            const percentY = (offsetY / 256) * 100;
+                            
+                            // Create unique cache key based on coordinates and creation date
+                            const cacheKey = `${hunt.latitude.toFixed(8)}_${hunt.longitude.toFixed(8)}_${hunt.createdAt}`;
+                            
+                            return (
+                              <div 
+                                className="w-full h-full relative overflow-hidden"
+                                style={{
+                                  backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?v=${cacheKey})`,
+                                  backgroundSize: 'cover',
+                                  backgroundPosition: 'center',
+                                  backgroundRepeat: 'no-repeat'
+                                }}
+                              >
+                                {/* Subtle overlay for better visibility */}
+                                <div className="absolute inset-0 bg-black/10"></div>
+                                {/* Location marker positioned at exact coordinates */}
+                                <div 
+                                  className="absolute"
+                                  style={{
+                                    left: `${percentX}%`,
+                                    top: `${percentY}%`,
+                                    transform: 'translate(-50%, -50%)',
+                                    zIndex: 10
+                                  }}
+                                >
+                                  <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
+                                    <div className="w-2 h-2 bg-white rounded-full"></div>
                                   </div>
-                                );
-                              })()}
-                            </div>
-                          </div>
+                                  {/* Coordinates tooltip */}
+                                  <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
+                                    {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })()}
                         </div>
                       ) : (
                         <div className="w-full h-full bg-gray-200 flex items-center justify-center">
