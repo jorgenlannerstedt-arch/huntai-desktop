@@ -870,8 +870,8 @@ export default function HuntForm() {
               />
             </div>
 
-            {/* Ammunition Type, Shots Fired, and Hit Location Row */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Ammunition Type, Shots Fired, Hit Location, and Weapon Row */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               {/* Ammunition Type */}
               <FormField
                 control={form.control}
@@ -946,27 +946,27 @@ export default function HuntForm() {
                   </FormItem>
                 )}
               />
+
+              {/* Weapon Used */}
+              <FormField
+                control={form.control}
+                name="weapon"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Vapen som användes</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="t.ex. Remington 700 .30-06" 
+                        className="focus:ring-forest"
+                        {...field}
+                        value={field.value || ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
-            
-            {/* Weapon Used */}
-            <FormField
-              control={form.control}
-              name="weapon"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-charcoal font-medium">Vapen som användes</FormLabel>
-                  <FormControl>
-                    <Input 
-                      placeholder="t.ex. Remington 700 .30-06" 
-                      className="focus:ring-forest"
-                      {...field}
-                      value={field.value || ""}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
             
 
             
