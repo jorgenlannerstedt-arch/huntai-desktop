@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Fixed login screen to use SVG illustration instead of color photo
+- June 25, 2025: ✓ Removed photo assets and replaced with illustration fallbacks
 - June 25, 2025: ✓ Removed persistent photograph backgrounds from database
 - June 25, 2025: ✓ Added admin utility to clear all photo backgrounds at once
 - June 24, 2025: ✓ Migrated from Google Maps to OpenStreetMap throughout project

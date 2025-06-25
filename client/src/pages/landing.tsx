@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Logo from "@/components/logo";
 import { useQuery } from "@tanstack/react-query";
-import huntingBackground from "@/assets/hunting-background.jpg";
+import huntingIllustration from "@/assets/hunting-background.svg";
 
 export default function Landing() {
   const { data: landingBackground, isLoading } = useQuery({
@@ -11,7 +11,7 @@ export default function Landing() {
     refetchOnMount: true,
   });
   
-  const backgroundUrl = landingBackground?.imageUrl || huntingBackground;
+  const backgroundUrl = landingBackground?.imageUrl || huntingIllustration;
   
   return (
     <div 
