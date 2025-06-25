@@ -133,53 +133,55 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite map using Esri World Imagery with proper positioning calculation */}
+                          {/* Satellite map with centered marker approach */}
                           {(() => {
-                            const zoom = 16; // Optimal zoom for detailed view
+                            const zoom = 15; // Good balance between detail and area coverage
                             const lat = hunt.latitude;
                             const lng = hunt.longitude;
+                            
+                            // For miniature maps, we'll center the marker and adjust the tile to show the location properly
+                            // Calculate which tile contains our coordinate
                             const latRad = lat * Math.PI / 180;
                             const n = Math.pow(2, zoom);
-                            
-                            // Calculate tile coordinates
                             const tileY = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
                             const tileX = Math.floor((lng + 180) / 360 * n);
                             
-                            // Calculate exact position within tile (0-1 fractional part)
+                            // Calculate the exact position within the tile
                             const exactTileY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
                             const exactTileX = (lng + 180) / 360 * n;
                             
-                            const offsetX = (exactTileX - tileX) * 256;
-                            const offsetY = (exactTileY - tileY) * 256;
+                            // Get the fractional part (position within tile)
+                            const fracX = exactTileX - tileX;
+                            const fracY = exactTileY - tileY;
                             
-                            // Convert to percentage for CSS positioning
-                            const percentX = (offsetX / 256) * 100;
-                            const percentY = (offsetY / 256) * 100;
+                            // Convert to pixel offset within 256x256 tile
+                            const pixelX = fracX * 256;
+                            const pixelY = fracY * 256;
                             
-                            // Create unique cache key based on coordinates and creation date
-                            const cacheKey = `${hunt.latitude.toFixed(8)}_${hunt.longitude.toFixed(8)}_${hunt.createdAt}`;
+                            // For centering, we want the marker at 50% (center of container)
+                            // So we need to offset the background image to position the coordinate at center
+                            const bgOffsetX = 50 - (pixelX / 256) * 100; // Percentage offset needed
+                            const bgOffsetY = 50 - (pixelY / 256) * 100; // Percentage offset needed
+                            
+                            // Create cache-busting key
+                            const cacheKey = `${Date.now()}_${hunt.latitude.toFixed(6)}_${hunt.longitude.toFixed(6)}`;
                             
                             return (
                               <div 
                                 className="w-full h-full relative overflow-hidden"
                                 style={{
-                                  backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?v=${cacheKey})`,
-                                  backgroundSize: 'cover',
-                                  backgroundPosition: 'center',
+                                  backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?cache=${cacheKey})`,
+                                  backgroundSize: '400% 400%', // Zoom into the tile for better detail
+                                  backgroundPosition: `${bgOffsetX}% ${bgOffsetY}%`, // Position so coordinate is centered
                                   backgroundRepeat: 'no-repeat'
                                 }}
                               >
                                 {/* Subtle overlay for better visibility */}
                                 <div className="absolute inset-0 bg-black/10"></div>
-                                {/* Location marker positioned at exact coordinates */}
+                                {/* Location marker positioned at center (50%, 50%) */}
                                 <div 
-                                  className="absolute"
-                                  style={{
-                                    left: `${percentX}%`,
-                                    top: `${percentY}%`,
-                                    transform: 'translate(-50%, -50%)',
-                                    zIndex: 10
-                                  }}
+                                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                                  style={{ zIndex: 10 }}
                                 >
                                   <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
                                     <div className="w-2 h-2 bg-white rounded-full"></div>
