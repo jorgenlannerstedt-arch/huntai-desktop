@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Fixed miniature map cache issue - hunt list now updates when coordinates are changed
 - June 25, 2025: ✓ Fixed Skottplats saving issue by adding shotLatitude and shotLongitude to server update endpoint
 - June 25, 2025: ✓ Implemented interactive location editing with draggable markers for Skottplats and Viltplats
 - June 25, 2025: ✓ Confirmed hunt location editing functionality - Skottplats and Viltplats coordinates are editable in hunt detail page

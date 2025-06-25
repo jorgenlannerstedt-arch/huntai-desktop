@@ -122,6 +122,8 @@ export default function HuntDetail() {
       queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}`] });
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       queryClient.invalidateQueries({ queryKey: ['/api/trophy-summary'] });
+      // Invalidate species-specific hunt lists to update miniature maps
+      queryClient.invalidateQueries({ queryKey: ['/api/hunts/species'] });
       setIsEditing(false);
     },
     onError: (error) => {
