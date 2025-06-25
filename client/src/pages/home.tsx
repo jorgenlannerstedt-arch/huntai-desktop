@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import Navigation from "@/components/navigation";
 import TrophyDisplay from "@/components/trophy-display";
 import { Skeleton } from "@/components/ui/skeleton";
-import huntingBackground from "@assets/bkd_1749123871675.jpg";
+
 
 interface TrophySummary {
   species: string;
@@ -63,11 +63,13 @@ export default function Home() {
   return (
     <div 
       className="min-h-screen relative"
-      style={{
-        backgroundImage: `url(${backgroundImage?.imageUrl || huntingBackground})`,
+      style={backgroundImage?.imageUrl ? {
+        backgroundImage: `url(${backgroundImage.imageUrl})`,
         backgroundSize: window.innerWidth < 768 ? 'contain' : 'cover',
         backgroundPosition: 'right bottom 20px',
         backgroundRepeat: 'no-repeat'
+      } : {
+        backgroundColor: '#f8fafc'
       }}
     >
       {/* Overlay for better readability */}
