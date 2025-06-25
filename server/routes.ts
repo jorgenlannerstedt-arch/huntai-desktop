@@ -961,19 +961,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Landing page background image routes
   app.post("/api/admin/landing-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
     try {
+      console.log('Landing background upload request received');
+      console.log('User authenticated:', !!req.user);
+      console.log('File received:', !!req.file);
+      
       if (!req.file) {
+        console.log('No file in request');
         return res.status(400).json({ message: "Ingen bild uppladdad" });
       }
+
+      console.log('File details:', {
+        originalname: req.file.originalname,
+        mimetype: req.file.mimetype,
+        size: req.file.size
+      });
 
       // Convert image to base64
       const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
       
       // Save as app setting
       const setting = await storage.setAppSetting("landing_background", base64Image);
-      res.json({ imageUrl: setting.value });
+      console.log('Setting saved successfully');
+      res.json({ imageUrl: setting.value, success: true });
     } catch (error) {
       console.error("Error uploading landing background:", error);
       res.status(500).json({ message: "Misslyckades att ladda upp loginbild" });
+    }
+  });
+
+  app.delete("/api/admin/landing-background", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("landing_background", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing landing background:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort loginbild" });
     }
   });
 

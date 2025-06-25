@@ -25,30 +25,38 @@ export default function LandingBackgroundUpload() {
       const response = await fetch('/api/admin/landing-background', {
         method: 'POST',
         body: formData,
+        credentials: 'include', // Include cookies for authentication
       });
       
       if (!response.ok) {
-        throw new Error('Misslyckades att ladda upp loginbild');
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Misslyckades att ladda upp loginbild');
       }
       
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      console.log('Upload successful:', data);
+      
       // Invalidate all background-related queries
       queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
       queryClient.invalidateQueries({ queryKey: ["/api/landing-background"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/hunt-list-background"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });
       
-      // Remove from cache completely
+      // Remove from cache completely to force refresh
       queryClient.removeQueries({ queryKey: ["/api/landing-background"] });
+      queryClient.removeQueries({ queryKey: ["/api/admin/landing-background"] });
       
       toast({
         title: "Framgång",
-        description: "Loginbild uppladdad!",
+        description: "Loginbild uppladdad och sparad!",
       });
       setSelectedFile(null);
       setPreviewUrl(null);
+      
+      // Force a page reload after a short delay to show the new background
+      setTimeout(() => {
+        window.location.reload();
+      }, 2000);
     },
     onError: (error: Error) => {
       toast({
@@ -82,9 +90,46 @@ export default function LandingBackgroundUpload() {
 
   const handleUpload = () => {
     if (selectedFile) {
+      console.log('Starting upload for file:', selectedFile.name);
       uploadMutation.mutate(selectedFile);
     }
   };
+
+  const removeMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch('/api/admin/landing-background', {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+      
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Borttagning misslyckades');
+      }
+      
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/landing-background"] });
+      queryClient.removeQueries({ queryKey: ["/api/landing-background"] });
+      queryClient.removeQueries({ queryKey: ["/api/admin/landing-background"] });
+      
+      toast({
+        title: "Bakgrundsbild borttagen",
+        description: "Loginbakgrunden har återställts till illustration.",
+      });
+      
+      setTimeout(() => window.location.reload(), 1000);
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Borttagning misslyckades",
+        description: error.message,
+        variant: "destructive",
+      });
+    },
+  });
 
   return (
     <Card className="w-full max-w-2xl">
