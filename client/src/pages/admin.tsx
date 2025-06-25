@@ -15,6 +15,7 @@ import TrophyCardsDisplay from "@/components/trophy-cards-display";
 import BackButton from "@/components/back-button";
 import GeneralBackgroundUpload from "@/components/general-background-upload";
 import FriendsBackgroundUpload from "@/components/friends-background-upload";
+import HuntInvitationsBackgroundUpload from "@/components/hunt-invitations-background-upload";
 
 
 export default function Admin() {
@@ -87,6 +88,11 @@ export default function Admin() {
           <div>
             <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktvänner Bakgrundsbild</h2>
             <FriendsBackgroundUpload />
+          </div>
+
+          <div>
+            <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktinbjudningar Bakgrundsbild</h2>
+            <HuntInvitationsBackgroundUpload />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

@@ -1185,6 +1185,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hunt invitations background image routes
+  app.post("/api/admin/hunt-invitations-background", isAuthenticated, upload.single('image'), async (req: any, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Ingen bild uppladdad" });
+      }
+
+      // Convert image to base64
+      const base64Image = `data:${req.file.mimetype};base64,${req.file.buffer.toString('base64')}`;
+      
+      // Save as app setting
+      const setting = await storage.setAppSetting("hunt_invitations_background", base64Image);
+      res.json({ imageUrl: setting.value });
+    } catch (error) {
+      console.error("Error uploading hunt invitations background:", error);
+      res.status(500).json({ message: "Misslyckades att ladda upp jaktinbjudningar bakgrund" });
+    }
+  });
+
+  app.get("/api/admin/hunt-invitations-background", isAuthenticated, async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("hunt_invitations_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching hunt invitations background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktinbjudningar bakgrund" });
+    }
+  });
+
+  app.delete("/api/admin/hunt-invitations-background", isAuthenticated, async (req: any, res) => {
+    try {
+      await storage.setAppSetting("hunt_invitations_background", "");
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error removing hunt invitations background:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort jaktinbjudningar bakgrund" });
+    }
+  });
+
+  // Public endpoint for hunt invitations background
+  app.get("/api/hunt-invitations-background", async (req: any, res) => {
+    try {
+      const imageSetting = await storage.getAppSetting("hunt_invitations_background");
+      res.json({ imageUrl: imageSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching hunt invitations background:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jaktinbjudningar bakgrund" });
+    }
+  });
+
   // Clear all background images at once
   app.delete("/api/admin/clear-all-backgrounds", isAuthenticated, async (req: any, res) => {
     try {
@@ -1194,6 +1244,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       await storage.setAppSetting("property_background", "");
       await storage.setAppSetting("general_background", "");
       await storage.setAppSetting("friends_background", "");
+      await storage.setAppSetting("hunt_invitations_background", "");
       res.json({ success: true, message: "Alla bakgrundsbilder har rensats" });
     } catch (error) {
       console.error("Error clearing all backgrounds:", error);
