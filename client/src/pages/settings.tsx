@@ -135,7 +135,7 @@ export default function Settings() {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: `url(${forestBackground})`,
+        backgroundColor: '#f8fafc',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

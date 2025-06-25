@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Removed all photo backgrounds from Jaktminnen pages per user request
+- June 25, 2025: ✓ Cleaned up system to use only uploaded illustrations - no photo fallbacks
 - June 25, 2025: ✓ Fixed login background upload system - now saves and displays custom images properly
 - June 25, 2025: ✓ Removed SVG fallbacks per user preference - system uses only uploaded images
 - June 25, 2025: ✓ Removed persistent photograph backgrounds from database
