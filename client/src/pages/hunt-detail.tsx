@@ -17,7 +17,7 @@ import { Trash2, Plus, Star, StarOff, X } from "lucide-react";
 import LeafletHuntDetailMap from "@/components/leaflet-hunt-detail-map";
 import HuntInteractions from "@/components/hunt-interactions";
 import BackButton from "@/components/back-button";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 // Function to clean up location address format
 function formatLocation(location: string): string {

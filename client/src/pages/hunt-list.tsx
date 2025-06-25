@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Calendar, Target, Crosshair } from "lucide-react";
 import type { HuntWithPrimaryImage } from "@shared/schema";
 import BackButton from "@/components/back-button";
-import forestBackground from "@assets/forest_1749141956319.jpg";
+
 
 export default function HuntList() {
   const { toast } = useToast();

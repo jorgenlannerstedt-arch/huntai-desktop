@@ -25,10 +25,12 @@ export default function BackgroundImageUpload() {
       const response = await fetch('/api/admin/background-image', {
         method: 'POST',
         body: formData,
+        credentials: 'include',
       });
       
       if (!response.ok) {
-        throw new Error('Misslyckades att ladda upp bild');
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Misslyckades att ladda upp bild');
       }
       
       return response.json();
