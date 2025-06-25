@@ -1030,6 +1030,9 @@ export default function HuntDetail() {
                     setEditData({...editData, shotLatitude: lat, shotLongitude: lng});
                   }
                 }}
+                onDistanceChange={(distance) => {
+                  setEditData({...editData, shootingDistance: distance});
+                }}
               />
             ) : (
               <Card>

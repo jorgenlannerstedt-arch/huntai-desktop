@@ -161,6 +161,15 @@ export default function LeafletHuntDetailMap({
                   const marker = e.target;
                   const position = marker.getLatLng();
                   onLocationChange?.('hunt', position.lat, position.lng);
+                  
+                  // Calculate and update distance if shot position exists
+                  if (shotLatitude && shotLongitude) {
+                    const newDistance = Math.round(calculateDistance(
+                      position.lat, position.lng, 
+                      shotLatitude, shotLongitude
+                    ));
+                    onDistanceChange?.(newDistance);
+                  }
                 }
               } : undefined}
             />
@@ -178,6 +187,13 @@ export default function LeafletHuntDetailMap({
                       const marker = e.target;
                       const position = marker.getLatLng();
                       onLocationChange?.('shot', position.lat, position.lng);
+                      
+                      // Calculate and update distance
+                      const newDistance = Math.round(calculateDistance(
+                        huntLatitude, huntLongitude, 
+                        position.lat, position.lng
+                      ));
+                      onDistanceChange?.(newDistance);
                     }
                   } : undefined}
                 />
