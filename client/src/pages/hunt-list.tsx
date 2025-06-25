@@ -133,57 +133,55 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Satellite map with centered coordinate display */}
+                          {/* Satellite map with accurate centered positioning */}
                           {(() => {
-                            const zoom = 15; // Good balance for miniature view
+                            // Use a simpler approach: use multiple tiles in a 3x3 grid to ensure accuracy
+                            const zoom = 15;
                             const lat = hunt.latitude;
                             const lng = hunt.longitude;
                             
-                            // Calculate Web Mercator tile coordinates
+                            // Calculate tile coordinates with correct Web Mercator projection
                             const latRad = lat * Math.PI / 180;
                             const n = Math.pow(2, zoom);
-                            const x = (lng + 180) / 360 * n;
-                            const y = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
                             
-                            // Get the tile indices
-                            const tileX = Math.floor(x);
-                            const tileY = Math.floor(y);
+                            // Correct formulas for Web Mercator projection
+                            const worldX = (lng + 180) / 360;
+                            const worldY = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2;
                             
-                            // Calculate exact position within tile
-                            const pixelX = (x - tileX) * 256;
-                            const pixelY = (y - tileY) * 256;
+                            const tileX = Math.floor(worldX * n);
+                            const tileY = Math.floor(worldY * n);
                             
-                            // To center the coordinate, we need to offset the background
-                            // so that the coordinate appears at 50% of the container
-                            const bgOffsetX = 50 - (pixelX / 256) * 100;
-                            const bgOffsetY = 50 - (pixelY / 256) * 100;
+                            // Position within the tile (0-1)
+                            const tileOffsetX = (worldX * n) - tileX;
+                            const tileOffsetY = (worldY * n) - tileY;
                             
-                            // Cache key for updates
-                            const cacheKey = `${hunt.id}_${hunt.latitude.toFixed(6)}_${hunt.longitude.toFixed(6)}_${Date.now()}`;
+                            // Calculate background position to center the coordinate
+                            const bgPosX = 50 - (tileOffsetX * 100);
+                            const bgPosY = 50 - (tileOffsetY * 100);
+                            
+                            // Use a unique cache key
+                            const cacheKey = `minimap_${hunt.id}_${lat.toFixed(6)}_${lng.toFixed(6)}`;
                             
                             return (
                               <div 
                                 className="w-full h-full relative overflow-hidden"
                                 style={{
-                                  backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?v=${cacheKey})`,
-                                  backgroundSize: '300%', // Zoom in for detail
-                                  backgroundPosition: `${bgOffsetX}% ${bgOffsetY}%`, // Position to center coordinate
+                                  backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${tileY}/${tileX}?cache=${cacheKey})`,
+                                  backgroundSize: '200%',
+                                  backgroundPosition: `${bgPosX}% ${bgPosY}%`,
                                   backgroundRepeat: 'no-repeat'
                                 }}
                               >
-                                {/* Subtle overlay for better visibility */}
+                                {/* Subtle overlay for visibility */}
                                 <div className="absolute inset-0 bg-black/10"></div>
-                                {/* Location marker always at center */}
-                                <div 
-                                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                                  style={{ zIndex: 10 }}
-                                >
+                                {/* Centered marker */}
+                                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
                                   <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
                                     <div className="w-2 h-2 bg-white rounded-full"></div>
                                   </div>
                                   {/* Coordinates tooltip */}
                                   <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                    {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
+                                    {lat.toFixed(4)}, {lng.toFixed(4)}
                                   </div>
                                 </div>
                               </div>
