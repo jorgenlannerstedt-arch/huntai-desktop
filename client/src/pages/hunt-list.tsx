@@ -133,73 +133,29 @@ export default function HuntList() {
                     <div className="relative h-32 bg-gray-100">
                       {hunt.latitude && hunt.longitude ? (
                         <div className="w-full h-full relative overflow-hidden">
-                          {/* Static map image with exact center positioning */}
-                          {(() => {
-                            const lat = hunt.latitude;
-                            const lng = hunt.longitude;
-                            const zoom = 16;
-                            const size = 256;
-                            
-                            // Use static map service for guaranteed accuracy
-                            // This will show the exact coordinate at the center of the image
-                            const staticMapUrl = `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/pin-s-circle+ff0000(${lng},${lat})/${lng},${lat},${zoom}/${size}x${size}@2x?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw`;
-                            
-                            // Fallback to tile-based approach if static map fails
-                            const fallbackUrl = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/${(() => {
-                              const latRad = lat * Math.PI / 180;
-                              const n = Math.pow(2, 16);
-                              return Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
-                            })()}/${(() => {
-                              const n = Math.pow(2, 16);
-                              return Math.floor((lng + 180) / 360 * n);
-                            })()}`;
-                            
-                            return (
-                              <div 
-                                className="w-full h-full relative overflow-hidden"
-                                style={{
-                                  backgroundImage: `url(${fallbackUrl}?v=${hunt.id}_${lat.toFixed(6)}_${lng.toFixed(6)})`,
-                                  backgroundSize: 'cover',
-                                  backgroundPosition: 'center',
-                                  backgroundRepeat: 'no-repeat'
-                                }}
-                              >
-                                {/* Subtle overlay for visibility */}
-                                <div className="absolute inset-0 bg-black/10"></div>
-                                {/* Center marker - position based on precise calculation */}
-                                <div 
-                                  className="absolute z-10"
-                                  style={{
-                                    left: `${(() => {
-                                      const latRad = lat * Math.PI / 180;
-                                      const n = Math.pow(2, 16);
-                                      const exactX = (lng + 180) / 360 * n;
-                                      const tileX = Math.floor(exactX);
-                                      const offsetX = (exactX - tileX) * 100;
-                                      return offsetX;
-                                    })()}%`,
-                                    top: `${(() => {
-                                      const latRad = lat * Math.PI / 180;
-                                      const n = Math.pow(2, 16);
-                                      const exactY = (1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n;
-                                      const tileY = Math.floor(exactY);
-                                      const offsetY = (exactY - tileY) * 100;
-                                      return offsetY;
-                                    })()}%`,
-                                    transform: 'translate(-50%, -50%)'
-                                  }}
-                                >
-                                  <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
-                                    <div className="w-2 h-2 bg-white rounded-full"></div>
-                                  </div>
-                                  {/* Coordinates tooltip */}
-                                  <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
-                                    {lat.toFixed(4)}, {lng.toFixed(4)}
-                                  </div>
-                                </div>
+                          {/* Simple centered satellite view */}
+                          <div 
+                            className="w-full h-full relative overflow-hidden bg-gray-200"
+                            style={{
+                              backgroundImage: `url(https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${hunt.longitude - 0.005},${hunt.latitude - 0.005},${hunt.longitude + 0.005},${hunt.latitude + 0.005}&bboxSR=4326&imageSR=4326&size=256,256&format=png&f=image&cache=${hunt.id}_${hunt.latitude.toFixed(6)}_${hunt.longitude.toFixed(6)})`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                              backgroundRepeat: 'no-repeat'
+                            }}
+                          >
+                            {/* Subtle overlay for visibility */}
+                            <div className="absolute inset-0 bg-black/10"></div>
+                            {/* Center marker - always at exact center */}
+                            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+                              <div className="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg flex items-center justify-center animate-pulse">
+                                <div className="w-2 h-2 bg-white rounded-full"></div>
                               </div>
-                            );
-                          })()}
+                              {/* Coordinates tooltip */}
+                              <div className="absolute top-6 left-1/2 transform -translate-x-1/2 bg-black/80 text-white px-2 py-1 rounded text-xs whitespace-nowrap">
+                                {hunt.latitude.toFixed(4)}, {hunt.longitude.toFixed(4)}
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       ) : (
                         <div className="w-full h-full bg-gray-200 flex items-center justify-center">
