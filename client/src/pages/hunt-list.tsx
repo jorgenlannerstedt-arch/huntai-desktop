@@ -141,10 +141,12 @@ export default function HuntList() {
                                 const zoom = 15;
                                 const lat = hunt.latitude;
                                 const lng = hunt.longitude;
+                                console.log(`Hunt ${hunt.id}: lat=${lat}, lng=${lng}`); // Debug log
                                 const latRad = lat * Math.PI / 180;
                                 const n = Math.pow(2, zoom);
                                 const y = Math.floor((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2 * n);
                                 const x = Math.floor((lng + 180) / 360 * n);
+                                console.log(`Hunt ${hunt.id}: x=${x}, y=${y}`); // Debug log
                                 return y;
                               })()}/${(() => {
                                 const zoom = 15;
