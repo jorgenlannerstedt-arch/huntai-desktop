@@ -24,6 +24,13 @@ export default function HuntInvitations() {
     retry: false,
   });
 
+  // Get hunt invitations background
+  const { data: huntInvitationsBackground } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/hunt-invitations-background'],
+    staleTime: 0,
+    refetchOnMount: true,
+  });
+
   const deleteInvitationMutation = useMutation({
     mutationFn: async (id: number) => {
       return await apiRequest(`/api/hunt-invitations/${id}`, "DELETE");
@@ -113,7 +120,17 @@ export default function HuntInvitations() {
     return (
       <>
         <Navigation />
-        <div className="min-h-screen bg-gray-50 p-4">
+        <div 
+          className="min-h-screen p-4"
+          style={{
+            backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
+            backgroundColor: '#f9fafb',
+            backgroundSize: '100vw auto',
+            backgroundPosition: 'center top',
+            backgroundRepeat: 'no-repeat',
+            backgroundAttachment: 'fixed'
+          }}
+        >
           <div className="max-w-6xl mx-auto">
             <div className="animate-pulse space-y-4">
               {[1, 2, 3].map(i => (
@@ -129,7 +146,17 @@ export default function HuntInvitations() {
   return (
     <>
       <Navigation />
-      <div className="min-h-screen bg-gray-50 p-4">
+      <div 
+        className="min-h-screen p-4"
+        style={{
+          backgroundImage: huntInvitationsBackground?.imageUrl ? `url(${huntInvitationsBackground.imageUrl})` : 'none',
+          backgroundColor: '#f9fafb',
+          backgroundSize: '100vw auto',
+          backgroundPosition: 'center top',
+          backgroundRepeat: 'no-repeat',
+          backgroundAttachment: 'fixed'
+        }}
+      >
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Header */}
           <div className="flex justify-between items-center">

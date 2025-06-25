@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- June 25, 2025: ✓ Applied uploaded backgrounds to Jaktvänner and Jaktinbjudningar pages
 - June 25, 2025: ✓ Created Jaktinbjudningar (Hunt Invitations) background upload functionality in admin panel
 - June 25, 2025: ✓ Created Jaktvänner (Friends) background upload functionality in admin panel
 - June 25, 2025: ✓ Set property detail pages background color to #f0eddf for seamless integration

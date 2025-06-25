@@ -86,6 +86,13 @@ export default function Friends() {
     enabled: isAuthenticated,
   });
 
+  // Get friends background
+  const { data: friendsBackground } = useQuery<{ imageUrl?: string }>({
+    queryKey: ['/api/friends-background'],
+    staleTime: 0,
+    refetchOnMount: true,
+  });
+
   if (isLoading || !isAuthenticated) {
     return null;
   }
@@ -97,10 +104,12 @@ export default function Friends() {
     <div 
       className="min-h-screen relative"
       style={{
+        backgroundImage: friendsBackground?.imageUrl ? `url(${friendsBackground.imageUrl})` : 'none',
         backgroundColor: '#f8fafc',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+        backgroundSize: '100vw auto',
+        backgroundPosition: 'center top',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed'
       }}
     >
       {/* Overlay for better readability */}
