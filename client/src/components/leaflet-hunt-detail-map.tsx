@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline } from 'react-leaflet';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -62,6 +62,8 @@ export default function LeafletHuntDetailMap({
   onDistanceChange
 }: LeafletHuntDetailMapProps) {
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
+  
+  console.log('LeafletHuntDetailMap - isEditing:', isEditing);
   
   // Calculate distance between two points
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
@@ -156,22 +158,23 @@ export default function LeafletHuntDetailMap({
               icon={huntIcon}
               zIndexOffset={1000}
               draggable={isEditing}
-              eventHandlers={isEditing ? {
+              eventHandlers={{
                 dragend: (e) => {
+                  if (!isEditing) return;
                   const marker = e.target;
                   const position = marker.getLatLng();
                   onLocationChange?.('hunt', position.lat, position.lng);
                   
                   // Calculate and update distance if shot position exists
-                  if (shotLatitude && shotLongitude) {
+                  if (estimatedShotLat && estimatedShotLng) {
                     const newDistance = Math.round(calculateDistance(
                       position.lat, position.lng, 
-                      shotLatitude, shotLongitude
+                      estimatedShotLat, estimatedShotLng
                     ));
                     onDistanceChange?.(newDistance);
                   }
                 }
-              } : undefined}
+              }}
             />
             
             {/* Shooting position marker (target icon) - Where the hunter shot from */}
@@ -182,8 +185,9 @@ export default function LeafletHuntDetailMap({
                   icon={shotIcon}
                   zIndexOffset={900}
                   draggable={isEditing}
-                  eventHandlers={isEditing ? {
+                  eventHandlers={{
                     dragend: (e) => {
+                      if (!isEditing) return;
                       const marker = e.target;
                       const position = marker.getLatLng();
                       onLocationChange?.('shot', position.lat, position.lng);
@@ -195,7 +199,7 @@ export default function LeafletHuntDetailMap({
                       ));
                       onDistanceChange?.(newDistance);
                     }
-                  } : undefined}
+                  }}
                 />
                 <Polyline
                   positions={[
