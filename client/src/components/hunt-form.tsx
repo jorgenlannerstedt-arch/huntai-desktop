@@ -89,7 +89,8 @@ export default function HuntForm() {
     }
   };
 
-  const [huntImage, setHuntImage] = useState<string | null>(null);
+  const [huntImages, setHuntImages] = useState<File[]>([]);
+  const [huntImagePreviews, setHuntImagePreviews] = useState<string[]>([]);
   const [animalTypeClassification, setAnimalTypeClassification] = useState<{ animalType: string; confidence: number; explanation: string } | null>(null);
   const [isClassifying, setIsClassifying] = useState(false);
   const [selectedPropertyId, setSelectedPropertyId] = useState<number | null>(null);
@@ -248,28 +249,49 @@ export default function HuntForm() {
 
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) { // 5MB limit
-        toast({
-          title: "Fel",
-          description: "Bilden är för stor. Max 5MB tillåtet.",
-          variant: "destructive",
-        });
-        return;
-      }
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
 
+    // Validate file sizes
+    const oversizedFiles = files.filter(file => file.size > 5 * 1024 * 1024);
+    if (oversizedFiles.length > 0) {
+      toast({
+        title: "Fel",
+        description: "En eller flera bilder är för stora. Max 5MB per bild tillåtet.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Add new files to existing ones
+    const newImages = [...huntImages, ...files];
+    setHuntImages(newImages);
+
+    // Create preview URLs for all new files
+    files.forEach(file => {
       const reader = new FileReader();
       reader.onload = (event) => {
         const result = event.target?.result as string;
-        setHuntImage(result);
+        setHuntImagePreviews(prev => [...prev, result]);
       };
       reader.readAsDataURL(file);
+    });
+  };
+
+  const removeImage = (index: number) => {
+    const newImages = huntImages.filter((_, i) => i !== index);
+    const newPreviews = huntImagePreviews.filter((_, i) => i !== index);
+    setHuntImages(newImages);
+    setHuntImagePreviews(newPreviews);
+    
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
     }
   };
 
-  const removeImage = () => {
-    setHuntImage(null);
+  const removeAllImages = () => {
+    setHuntImages([]);
+    setHuntImagePreviews([]);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -334,7 +356,7 @@ export default function HuntForm() {
       const huntData = {
         ...data,
         huntDate: data.huntDate, // Keep huntDate as expected by backend
-        huntImageUrl: huntImage || null,
+        huntImageUrl: huntImages.length > 0 ? 'multiple_images' : null,
         // Convert numeric fields from strings to numbers
         shootingDistance: data.shootingDistance ? Number(data.shootingDistance) : undefined,
         shotsFired: data.shotsFired ? Number(data.shotsFired) : undefined,
@@ -369,7 +391,8 @@ export default function HuntForm() {
       form.reset();
       setSelectedLocation(null);
 
-      setHuntImage(null);
+      setHuntImages([]);
+      setHuntImagePreviews([]);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
@@ -1025,29 +1048,64 @@ export default function HuntForm() {
 
 
 
-            {/* Hunt Image Upload */}
+            {/* Hunt Images Upload */}
             <div className="space-y-2">
               <label className="text-sm font-medium text-gray-700">
-                Bild av fällt vilt (valfritt)
+                Bilder av fällt vilt (valfritt)
               </label>
               
               <div className="flex flex-col space-y-4">
-                {huntImage ? (
-                  <div className="relative">
-                    <img 
-                      src={huntImage} 
-                      alt="Uppladdad jaktbild" 
-                      className="w-full h-48 object-cover rounded-lg border-2 border-gray-200"
-                    />
-                    <Button
-                      type="button"
-                      variant="destructive"
-                      size="sm"
-                      className="absolute top-2 right-2"
-                      onClick={removeImage}
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
+                {huntImagePreviews.length > 0 ? (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      {huntImagePreviews.map((preview, index) => (
+                        <div key={index} className="relative group">
+                          <img 
+                            src={preview} 
+                            alt={`Jaktbild ${index + 1}`} 
+                            className="w-full aspect-square object-cover rounded-lg border-2 border-gray-200"
+                          />
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            size="sm"
+                            className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              removeImage(index);
+                            }}
+                          >
+                            <X className="w-3 h-3" />
+                          </Button>
+                          <div className="absolute bottom-1 left-1 right-1 bg-black/60 text-white text-xs p-1 rounded text-center">
+                            Bild {index + 1}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">
+                        {huntImages.length} {huntImages.length === 1 ? 'bild vald' : 'bilder valda'}
+                      </span>
+                      <div className="space-x-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => fileInputRef.current?.click()}
+                        >
+                          Lägg till fler
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={removeAllImages}
+                        >
+                          Ta bort alla
+                        </Button>
+                      </div>
+                    </div>
                   </div>
                 ) : (
                   <div 
@@ -1056,10 +1114,10 @@ export default function HuntForm() {
                   >
                     <Camera className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                     <p className="text-gray-600 font-medium mb-2">
-                      Klicka för att ladda upp bild
+                      Klicka för att ladda upp bilder
                     </p>
                     <p className="text-sm text-gray-500">
-                      Stöder JPG, PNG upp till 5MB
+                      Du kan välja flera bilder samtidigt. Stöder JPG, PNG upp till 5MB per bild
                     </p>
                   </div>
                 )}
@@ -1068,6 +1126,7 @@ export default function HuntForm() {
                   ref={fileInputRef}
                   type="file"
                   accept="image/*"
+                  multiple
                   onChange={handleImageUpload}
                   className="hidden"
                 />
