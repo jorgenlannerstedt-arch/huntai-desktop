@@ -37,7 +37,6 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/add-hunt" component={AddHunt} />
           <Route path="/hunts/species/:species" component={HuntList} />
-          <Route path="/hunt/:species" component={HuntList} />
           <Route path="/hunt/:id" component={HuntDetail} />
           <Route path="/friends" component={Friends} />
           <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
