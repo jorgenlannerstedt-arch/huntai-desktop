@@ -177,7 +177,7 @@ export default function PropertiesPage() {
   }
 
   return (
-    <>
+    <div style={{ backgroundColor: '#d9d6c4', minHeight: '100vh' }}>
       <Navigation />
       <div 
         className="min-h-screen"
@@ -186,10 +186,11 @@ export default function PropertiesPage() {
           backgroundSize: '100vw auto',
           backgroundPosition: 'center top',
           backgroundRepeat: 'no-repeat',
-          backgroundAttachment: 'fixed'
+          backgroundAttachment: 'fixed',
+          backgroundColor: 'transparent'
         }}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4 lg:py-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4 lg:py-8" style={{ backgroundColor: 'transparent' }}>
         
         {/* Back button and add property button */}
         <div className="mb-4 lg:mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
@@ -513,6 +514,6 @@ export default function PropertiesPage() {
           </div>
         </DialogContent>
       </Dialog>
-      </>
-    );
-  }
+    </div>
+  );
+}
