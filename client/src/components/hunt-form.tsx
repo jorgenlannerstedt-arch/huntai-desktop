@@ -451,7 +451,11 @@ export default function HuntForm() {
     <Card className="w-full">
           <CardContent className="p-4 sm:p-6 lg:p-8">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)}>
+            {/* Two Column Layout */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+              {/* Left Column - All Form Fields */}
+              <div className="space-y-4 sm:space-y-6">
             {/* Shot Session Import */}
             {shotSessions.length > 0 && (
               <div className="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
@@ -1200,9 +1204,61 @@ export default function HuntForm() {
                 )}
               </Button>
             </div>
+              </div>
+
+              {/* Right Column - Location Picker */}
+              <div className="space-y-4">
+                <LeafletLocationPicker 
+                  key={mapKey}
+                  onLocationSelect={handleLocationSelect}
+                  initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
+                  initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
+                />
+                
+                {/* Location and Pass Input */}
+                <div className="grid grid-cols-1 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="location"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="Ange eller redigera platsnamn" 
+                            className="focus:ring-forest"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="pass"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="T.ex. Björkpass, Granstenen" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
           </form>
         </Form>
-          </CardContent>
-            </Card>
+      </CardContent>
+    </Card>
   );
 }
