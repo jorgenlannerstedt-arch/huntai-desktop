@@ -31,6 +31,33 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [distanceLabel, setDistanceLabel] = useState<any>(null);
   const [distance, setDistance] = useState<number | null>(null);
   const [layerGroup, setLayerGroup] = useState<any>(null);
+  const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
+  const [currentTileLayer, setCurrentTileLayer] = useState<any>(null);
+
+  // Function to switch between terrain and satellite map types
+  const switchMapType = (newMapType: 'terrain' | 'satellite') => {
+    if (!map || !currentTileLayer) return;
+    
+    // Remove current tile layer
+    map.removeLayer(currentTileLayer);
+    
+    let newTileLayer;
+    if (newMapType === 'satellite') {
+      newTileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '© Esri, © OpenStreetMap contributors',
+        maxZoom: 18,
+      });
+    } else {
+      newTileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '© Esri, © OpenStreetMap contributors',
+        maxZoom: 18,
+      });
+    }
+    
+    newTileLayer.addTo(map);
+    setCurrentTileLayer(newTileLayer);
+    setMapType(newMapType);
+  };
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
     if (activeMarkerMode === 'hunt') {
@@ -517,11 +544,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           maxZoom: 19         // Set max zoom for better performance
         }).setView([defaultPos.lat, defaultPos.lng], 15);
 
-        // Add OpenStreetMap terrain layer
-        window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-          attribution: '© OpenStreetMap contributors, © OpenTopoMap',
+        // Add initial terrain layer
+        const terrainLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: '© Esri, © OpenStreetMap contributors',
           maxZoom: 18,
-        }).addTo(mapInstance);
+        });
+        
+        terrainLayer.addTo(mapInstance);
+        setCurrentTileLayer(terrainLayer);
 
         setMap(mapInstance);
 
@@ -767,40 +797,65 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           </Button>
         </div>
 
-        {/* Marker Mode Toggle - Above Map */}
+        {/* Map Type Toggle and Marker Mode Toggle */}
         <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
-          <Button
-            type="button"
-            variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => {
-              setActiveMarkerMode('shot');
-            }}
-            className={`flex-1 flex items-center gap-2 ${
-              activeMarkerMode === 'shot' 
-                ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
-                : 'border-red-300 text-red-700 hover:bg-red-50'
-            }`}
-          >
-            <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
-            Skottplats
-          </Button>
-          <Button
-            type="button"
-            variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => {
-              setActiveMarkerMode('hunt');
-            }}
-            className={`flex-1 flex items-center gap-2 ${
-              activeMarkerMode === 'hunt' 
-                ? 'bg-green-600 hover:bg-green-700 text-white border-green-600' 
-                : 'border-green-300 text-green-700 hover:bg-green-50'
-            }`}
-          >
-            <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm"></div>
-            Vilt
-          </Button>
+          {/* Map Type Toggle */}
+          <div className="flex gap-1 mr-4">
+            <Button
+              type="button"
+              variant={mapType === 'terrain' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => switchMapType('terrain')}
+              className="text-xs px-3"
+            >
+              Terräng
+            </Button>
+            <Button
+              type="button"
+              variant={mapType === 'satellite' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => switchMapType('satellite')}
+              className="text-xs px-3"
+            >
+              Satellit
+            </Button>
+          </div>
+
+          {/* Marker Mode Toggle */}
+          <div className="flex gap-2 flex-1">
+            <Button
+              type="button"
+              variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => {
+                setActiveMarkerMode('shot');
+              }}
+              className={`flex-1 flex items-center gap-2 ${
+                activeMarkerMode === 'shot' 
+                  ? 'bg-red-600 hover:bg-red-700 text-white border-red-600' 
+                  : 'border-red-300 text-red-700 hover:bg-red-50'
+              }`}
+            >
+              <div className="w-3 h-3 rounded-full bg-red-600 border border-white shadow-sm"></div>
+              Skottplats
+            </Button>
+            <Button
+              type="button"
+              variant={activeMarkerMode === 'hunt' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => {
+                setActiveMarkerMode('hunt');
+              }}
+              className={`flex-1 flex items-center gap-2 ${
+                activeMarkerMode === 'hunt' 
+                  ? 'bg-green-600 hover:bg-green-700 text-white border-green-600' 
+                  : 'border-green-300 text-green-700 hover:bg-green-50'
+              }`}
+            >
+              <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm"></div>
+              Vilt
+            </Button>
+          </div>
         </div>
 
         {/* Map Container */}
