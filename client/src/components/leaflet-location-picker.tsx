@@ -795,32 +795,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           </Button>
         </div>
 
-        {/* Map Type Toggle and Marker Mode Toggle */}
+        {/* Marker Mode Toggle and Map Type Toggle */}
         <div className="flex gap-2 p-3 bg-gray-50 rounded-lg">
-          {/* Map Type Toggle */}
-          <div className="flex gap-1 mr-4">
-            <Button
-              type="button"
-              variant={mapType === 'terrain' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => switchMapType('terrain')}
-              className="text-xs px-3"
-            >
-              Terräng
-            </Button>
-            <Button
-              type="button"
-              variant={mapType === 'satellite' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => switchMapType('satellite')}
-              className="text-xs px-3"
-            >
-              Satellit
-            </Button>
-          </div>
-
-          {/* Marker Mode Toggle */}
-          <div className="flex gap-2 flex-1">
+          {/* Marker Mode Toggle - moved to left */}
+          <div className="flex gap-2 flex-1 mr-4">
             <Button
               type="button"
               variant={activeMarkerMode === 'shot' ? 'default' : 'outline'}
@@ -852,6 +830,28 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             >
               <div className="w-3 h-3 rounded-full bg-green-600 border border-white shadow-sm"></div>
               Vilt
+            </Button>
+          </div>
+
+          {/* Map Type Toggle - moved to right */}
+          <div className="flex gap-1">
+            <Button
+              type="button"
+              variant={mapType === 'terrain' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => switchMapType('terrain')}
+              className="text-xs px-3"
+            >
+              Terräng
+            </Button>
+            <Button
+              type="button"
+              variant={mapType === 'satellite' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => switchMapType('satellite')}
+              className="text-xs px-3"
+            >
+              Satellit
             </Button>
           </div>
         </div>
