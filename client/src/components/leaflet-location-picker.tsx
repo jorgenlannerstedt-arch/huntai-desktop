@@ -865,9 +865,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             className="w-full h-96 rounded-lg border border-gray-300"
           />
           
-          {/* Distance Display - Top Right Corner */}
+          {/* Distance Display - Top Left Corner */}
           {distance !== null && (
-            <div className="absolute top-2 right-2 z-[1001] bg-white/95 backdrop-blur-sm p-3 rounded-lg border border-yellow-300 shadow-lg">
+            <div className="absolute top-2 left-2 z-[1001] bg-white/95 backdrop-blur-sm p-3 rounded-lg border border-yellow-300 shadow-lg">
               <p className="text-sm font-semibold text-yellow-800">
                 <strong>Skjutavstånd:</strong> {distance >= 1000 
                   ? `${(distance / 1000).toFixed(1)} km`
@@ -876,8 +876,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             </div>
           )}
 
-          {/* Zoom Controls */}
-          <div className="absolute top-2 right-2 flex flex-col gap-1 z-[1000]" style={{ marginTop: distance !== null ? '60px' : '0' }}>
+          {/* Zoom Controls - Top Right Corner */}
+          <div className="absolute top-2 right-2 flex flex-col gap-1 z-[1000]">
             <Button
               type="button"
               variant="outline"
