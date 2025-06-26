@@ -707,14 +707,14 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Current Location Button */}
+        {/* Current Location Button and Search Field on Same Row */}
         <div className="flex gap-2">
           <Button
             type="button"
             variant="outline"
             onClick={getCurrentLocation}
             disabled={isGettingLocation}
-            className="flex-1"
+            className="whitespace-nowrap"
           >
             {isGettingLocation ? (
               <>
@@ -728,10 +728,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               </>
             )}
           </Button>
-        </div>
-
-        {/* Search Field */}
-        <div className="flex gap-2">
+          
           <div className="flex-1 relative search-container">
             <Input
               type="text"
@@ -778,6 +775,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               </div>
             )}
           </div>
+          
           <Button
             type="button"
             variant="outline"
