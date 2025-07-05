@@ -2,8 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useHuntingMode } from "@/contexts/HuntingModeContext";
+import { useGeolocation } from "@/hooks/useGeolocation";
 import { useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send } from "lucide-react";
@@ -21,8 +23,28 @@ export default function Navigation() {
   const { createShotSession } = useHuntingMode();
   const [shotDialogOpen, setShotDialogOpen] = useState(false);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+  
+  // Get user's current location
+  const { latitude, longitude, error: locationError } = useGeolocation();
 
-  // Check for active hunt
+  // Check hunt eligibility based on location and invitations
+  const huntEligibilityMutation = useMutation({
+    mutationFn: async ({ lat, lng }: { lat: number; lng: number }) => {
+      return await apiRequest("/api/check-hunt-eligibility", "POST", {
+        latitude: lat,
+        longitude: lng,
+      });
+    },
+  });
+
+  // Check eligibility when location is available
+  useEffect(() => {
+    if (latitude && longitude && user) {
+      huntEligibilityMutation.mutate({ lat: latitude, lng: longitude });
+    }
+  }, [latitude, longitude, user]);
+
+  // Check for active hunt (for admin)
   const { data: activeHunt } = useQuery({
     queryKey: ["/api/active-hunt"],
     retry: false,
@@ -31,6 +53,7 @@ export default function Navigation() {
 
   const isHuntbaseAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
+  const canConnectToHunt = huntEligibilityMutation.data?.canConnect || false;
 
   const handleShotFired = async () => {
     window.location.href = '/hunt-start';
@@ -139,16 +162,17 @@ export default function Navigation() {
                   Inbjudningar
                 </a>
                 
-                {/* Shot Fired Button - Show for admin in all modes, others only when hunt is active */}
-                {(hasActiveHunt || isHuntbaseAdmin) && (
+                {/* Connect to Hunt Button - Show for admin with active hunt, or users invited and within hunting area */}
+                {(isHuntbaseAdmin && hasActiveHunt) || canConnectToHunt ? (
                   <Button
                     onClick={handleShotFired}
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
+                    disabled={!canConnectToHunt && !isHuntbaseAdmin}
                   >
                     <Target className="h-4 w-4 mr-1.5" />
-                    Jakt pågår
+                    Anslut till Jakt
                   </Button>
-                )}
+                ) : null}
               </div>
             )}
             

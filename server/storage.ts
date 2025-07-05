@@ -65,7 +65,7 @@ import {
   type InsertHuntInvitationRecipient,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, or, sql, count, ne, isNull } from "drizzle-orm";
+import { eq, desc, and, or, sql, count, ne, isNull, gte } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -622,6 +622,89 @@ export class DatabaseStorage implements IStorage {
       console.error("Error in getActiveHunt:", error);
       return null;
     }
+  }
+
+  // Get active hunt invitations for a user (where they are invited)
+  async getActiveHuntInvitationsForUser(userId: string): Promise<any[]> {
+    try {
+      const user = await this.getUser(userId);
+      if (!user?.email) return [];
+
+      const invitations = await db
+        .select({
+          id: huntInvitations.id,
+          title: huntInvitations.title,
+          propertyId: huntInvitations.propertyId,
+          huntDate: huntInvitations.huntDate,
+          huntEndDate: huntInvitations.huntEndDate,
+          status: huntInvitations.status,
+        })
+        .from(huntInvitations)
+        .innerJoin(huntInvitationRecipients, eq(huntInvitations.id, huntInvitationRecipients.invitationId))
+        .where(
+          and(
+            eq(huntInvitationRecipients.recipientEmail, user.email),
+            eq(huntInvitations.status, "sent"),
+            gte(huntInvitations.huntDate, new Date())
+          )
+        );
+
+      return invitations;
+    } catch (error) {
+      console.error("Error getting active hunt invitations for user:", error);
+      return [];
+    }
+  }
+
+  // Check if user is within hunting property (with 500m buffer)
+  async isUserWithinHuntingProperty(propertyId: number, userLat: number, userLng: number): Promise<boolean> {
+    try {
+      const property = await this.getProperty(propertyId);
+      if (!property) return false;
+
+      // Get all hunting areas for this property
+      const areas = await db
+        .select()
+        .from(huntingAreas)
+        .where(and(eq(huntingAreas.propertyId, propertyId), eq(huntingAreas.isActive, true)));
+
+      // Check if user is within any area or within 500m buffer
+      for (const area of areas) {
+        if (area.boundaryCoordinates) {
+          const coordinates = area.boundaryCoordinates as number[][];
+          
+          // Check if directly within area
+          if (this.isPointInPolygon(userLat, userLng, coordinates)) {
+            return true;
+          }
+          
+          // Check if within 500m of any boundary point
+          for (const coord of coordinates) {
+            const distance = this.calculateDistance(userLat, userLng, coord[0], coord[1]);
+            if (distance <= 500) { // 500 meters buffer
+              return true;
+            }
+          }
+        }
+      }
+
+      return false;
+    } catch (error) {
+      console.error("Error checking if user is within hunting property:", error);
+      return false;
+    }
+  }
+
+  // Calculate distance between two points in meters
+  private calculateDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
+    const R = 6371000; // Earth's radius in meters
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLng/2) * Math.sin(dLng/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
   }
 
   async updateAnimalHuntStatus(userId: string, species: string, taken: boolean): Promise<void> {
