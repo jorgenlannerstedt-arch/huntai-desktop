@@ -141,6 +141,9 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 05, 2025: ✓ Improved hunt detail layout - moved Hundinformation and Väderförhållanden to same card as map for better organization
+- July 05, 2025: ✓ Made trophy images smaller (w-12 h-12) for more compact design across all species cards
+- July 05, 2025: ✓ Reorganized hunt-form with two-column layout - form fields in left column, map picker in right column
 - June 25, 2025: ✓ Fixed miniature map positioning and accuracy - implemented ArcGIS export service with coordinate-based bounding box for guaranteed accuracy and perfect centering
 - June 25, 2025: ✓ Fixed miniature map cache refresh issue - added cache-busting to tile URLs to force fresh satellite imagery updates
 - June 25, 2025: ✓ Implemented automatic distance calculation when dragging Skottplats and Viltplats markers - updates Avstånd field
