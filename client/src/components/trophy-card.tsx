@@ -54,6 +54,7 @@ export default function TrophyCard({ species, count, lastHuntDate, bestDistance,
 
   return (
     <div 
+      key={`trophy-${species}-v2`}
       onClick={handleClick}
       className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:-translate-y-1 hover:scale-[1.02]"
     >
