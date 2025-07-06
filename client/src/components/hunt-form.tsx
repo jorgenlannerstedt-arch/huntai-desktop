@@ -1214,7 +1214,6 @@ export default function HuntForm() {
                 )}
               </Button>
             </div>
-            </div>
 
             {/* Right Column - Location Picker */}
             <div className="space-y-4">
@@ -1265,7 +1264,7 @@ export default function HuntForm() {
                 />
               </div>
             </div>
-            </div>
+          </div>
           </form>
         </Form>
       </CardContent>
