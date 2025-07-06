@@ -173,7 +173,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     }
   }, [position, shotPosition, map, layerGroup, address, onLocationSelect, forceCleanMap]);
 
-  const getCurrentLocation = () => {
+  const getCurrentLocation = async () => {
     console.log('getCurrentLocation called');
     setIsGettingLocation(true);
     setHasUserInteracted(true); // Mark that user has interacted with the map
@@ -183,6 +183,20 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       setIsGettingLocation(false);
       alert("Geolokalisering stöds inte av denna webbläsare.");
       return;
+    }
+
+    // Check permission first
+    try {
+      const permission = await navigator.permissions.query({name: 'geolocation'});
+      console.log('Geolocation permission:', permission.state);
+      
+      if (permission.state === 'denied') {
+        setIsGettingLocation(false);
+        alert("Platåtkomst är blockerad. Aktivera platåtkomst i webbläsarinställningarna och försök igen.");
+        return;
+      }
+    } catch (e) {
+      console.log('Permission API not available, proceeding with geolocation');
     }
     
     console.log('Starting geolocation request...');
@@ -247,25 +261,47 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           console.error('Error getting location:', error);
           setIsGettingLocation(false);
           
-          let errorMessage = "Kunde inte hämta din position.";
+          let errorMessage = "Kunde inte hämta din position. ";
+          let showFallback = false;
+          
           switch (error.code) {
             case error.PERMISSION_DENIED:
-              errorMessage = "Du måste tillåta platåtkomst i webbläsaren för att använda denna funktion.";
+              errorMessage += "Du måste tillåta platåtkomst i webbläsaren för att använda denna funktion.";
+              showFallback = true;
               break;
             case error.POSITION_UNAVAILABLE:
-              errorMessage = "Din position är inte tillgänglig just nu.";
+              errorMessage += "Din position är inte tillgänglig just nu.";
+              showFallback = true;
               break;
             case error.TIMEOUT:
-              errorMessage = "Positionshämtning tog för lång tid. Försök igen.";
+              errorMessage += "Positionshämtning tog för lång tid.";
+              showFallback = true;
               break;
+          }
+          
+          if (showFallback) {
+            errorMessage += " Använder standardplats (Mitt Sverige) istället.";
+            
+            // Set fallback location (center of Sweden)
+            const fallbackLat = 62.0;
+            const fallbackLng = 15.0;
+            const offsetLat = fallbackLat + 0.0002;
+            const offsetLng = fallbackLng + 0.0002;
+            
+            setShotPosition({ lat: fallbackLat, lng: fallbackLng });
+            setPosition({ lat: offsetLat, lng: offsetLng });
+            
+            if (map) {
+              map.setView([fallbackLat, fallbackLng], 6); // Zoom level 6 for country view
+            }
           }
           
           alert(errorMessage);
         },
         { 
-          enableHighAccuracy: true, 
-          timeout: 15000,
-          maximumAge: 30000
+          enableHighAccuracy: false, // Reduce accuracy requirements for faster response
+          timeout: 10000, // Reduce timeout to 10 seconds
+          maximumAge: 60000 // Accept cached position up to 1 minute old
         }
       );
   };
