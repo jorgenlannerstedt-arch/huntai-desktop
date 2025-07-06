@@ -1055,6 +1055,46 @@ export default function HuntForm() {
 
 
 
+            {/* Location and Pass Input */}
+            <div className="grid grid-cols-1 gap-4">
+              <FormField
+                control={form.control}
+                name="location"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="Ange eller redigera platsnamn" 
+                        className="focus:ring-forest"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="pass"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="T.ex. Björkpass, Granstenen" 
+                        className="focus:ring-forest"
+                        {...field}
+                        value={field.value || ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
             {/* Shooting Distance */}
             <div className="w-full">
               <FormField
@@ -1225,46 +1265,6 @@ export default function HuntForm() {
                 initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
                 initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
               />
-              
-              {/* Location and Pass Input */}
-              <div className="grid grid-cols-1 gap-4">
-                <FormField
-                  control={form.control}
-                  name="location"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="Ange eller redigera platsnamn" 
-                          className="focus:ring-forest"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <FormField
-                  control={form.control}
-                  name="pass"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="T.ex. Björkpass, Granstenen" 
-                          className="focus:ring-forest"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
             </div>
           </div>
           </form>
