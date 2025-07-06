@@ -174,10 +174,19 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   }, [position, shotPosition, map, layerGroup, address, onLocationSelect, forceCleanMap]);
 
   const getCurrentLocation = () => {
+    console.log('getCurrentLocation called');
     setIsGettingLocation(true);
     setHasUserInteracted(true); // Mark that user has interacted with the map
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
+    
+    if (!navigator.geolocation) {
+      console.error('Geolocation is not supported by this browser');
+      setIsGettingLocation(false);
+      alert("Geolokalisering stöds inte av denna webbläsare.");
+      return;
+    }
+    
+    console.log('Starting geolocation request...');
+    navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
           console.log('Position found:', { latitude, longitude, accuracy: position.coords.accuracy });
@@ -192,6 +201,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           
           // Update markers on map
           if (map && window.L) {
+            const targetLayer = layerGroup || map; // Use layerGroup if available, otherwise map directly
+            
             // Update shot marker (blue)
             if (shotLocationMarker) {
               shotLocationMarker.setLatLng([latitude, longitude]);
@@ -204,7 +215,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                   iconAnchor: [8, 8]
                 }),
                 draggable: true
-              }).addTo(layerGroup);
+              }).addTo(targetLayer);
               setShotLocationMarker(newShotMarker);
             }
 
@@ -220,7 +231,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                   iconAnchor: [8, 8]
                 }),
                 draggable: true
-              }).addTo(layerGroup);
+              }).addTo(targetLayer);
               setHuntLocationMarker(newHuntMarker);
             }
 
@@ -257,10 +268,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           maximumAge: 30000
         }
       );
-    } else {
-      setIsGettingLocation(false);
-      alert("Geolokalisering stöds inte av denna webbläsare.");
-    }
   };
 
   const zoomIn = () => {
