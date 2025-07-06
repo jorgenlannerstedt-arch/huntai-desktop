@@ -25,6 +25,8 @@ const formSchema = z.object({
   latitude: z.number().optional(),
   longitude: z.number().optional(),
   shootingDistance: z.number().min(1).max(1000).optional(),
+  weapon: z.string().optional(),
+  ammunition: z.string().optional(),
   animalType: z.string().optional(),
   animalAge: z.number().optional(),
   animalWeight: z.number().optional(),
@@ -54,6 +56,8 @@ export default function HuntForm() {
       latitude: undefined,
       longitude: undefined,
       shootingDistance: 50,
+      weapon: "",
+      ammunition: "",
       animalType: "",
       animalAge: undefined,
       animalWeight: undefined,
@@ -322,6 +326,47 @@ export default function HuntForm() {
                           <span>5m</span>
                           <span>1000m</span>
                         </div>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Weapon and Ammunition */}
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="weapon"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Vapen</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="T.ex. Mauser M18" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="ammunition"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Ammunition</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="T.ex. .308 Win" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
