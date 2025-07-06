@@ -722,29 +722,17 @@ export default function HuntForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                          <div className="flex gap-3">
-                            <FormControl>
-                              <Input 
-                                type="number" 
-                                min="0"
-                                step="0.1"
-                                placeholder="t.ex. 75.5" 
-                                className="focus:ring-forest flex-1 min-w-0 h-11 text-base"
-                                {...field}
-                                onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
-                              />
-                            </FormControl>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="default"
-                              onClick={() => estimateWeight()}
-                              disabled={!watchedSpecies || weightEstimationMutation.isPending}
-                              className="text-sm px-4 py-2 h-11 whitespace-nowrap shrink-0 w-16"
-                            >
-                              {weightEstimationMutation.isPending ? "..." : "AI"}
-                            </Button>
-                          </div>
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              min="0"
+                              step="0.1"
+                              placeholder="t.ex. 75.5" 
+                              className="focus:ring-forest h-11 text-base"
+                              {...field}
+                              onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                            />
+                          </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
