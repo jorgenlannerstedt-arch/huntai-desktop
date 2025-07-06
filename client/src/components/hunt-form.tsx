@@ -44,7 +44,6 @@ export default function HuntForm() {
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0); // Force map re-render when positions change
 
-
   // Debug: Log shot sessions
   console.log('HuntForm shotSessions:', shotSessions);
 
@@ -165,6 +164,11 @@ export default function HuntForm() {
       dogOwner: "",
     },
   });
+
+  // Watch form values for weight estimation
+  const watchedSpecies = form.watch("species");
+  const watchedAnimalType = form.watch("animalType");
+  const watchedAnimalAge = form.watch("animalAge");
 
   // Watch for species changes to trigger automatic classification
   const selectedSpecies = form.watch("species");
@@ -431,6 +435,49 @@ export default function HuntForm() {
     },
   });
 
+  // Weight estimation mutation
+  const weightEstimationMutation = useMutation({
+    mutationFn: async (params: { species: string; animalType?: string; animalAge?: number }) => {
+      const response = await apiRequest("/api/estimate-weight", "POST", params);
+      return await response.json();
+    },
+    onSuccess: (estimation: { estimatedWeight: number; weightRange: { min: number; max: number }; confidence: number; explanation: string }) => {
+      // Set the estimated weight in the form
+      form.setValue("animalWeight", estimation.estimatedWeight);
+      
+      // Show toast with estimation details
+      toast({
+        title: "Viktskättning klar",
+        description: `Skattad vikt: ${estimation.estimatedWeight} kg (${estimation.weightRange.min}-${estimation.weightRange.max} kg). ${estimation.explanation}`,
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Viktskättning misslyckades",
+        description: "Kunde inte skatta vikten. Försök igen eller ange vikten manuellt.",
+        variant: "destructive",
+      });
+      console.error("Weight estimation error:", error);
+    },
+  });
+
+  const estimateWeight = () => {
+    if (!watchedSpecies) {
+      toast({
+        title: "Välj art först",
+        description: "Välj vilken art du jagade för att få en viktskättning.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    weightEstimationMutation.mutate({
+      species: watchedSpecies,
+      animalType: watchedAnimalType && watchedAnimalType !== "" ? watchedAnimalType : undefined,
+      animalAge: watchedAnimalAge,
+    });
+  };
+
   const onSubmit = (data: FormData) => {
     createHuntMutation.mutate(data);
   };
@@ -672,17 +719,29 @@ export default function HuntForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number" 
-                            min="0"
-                            step="0.1"
-                            placeholder="t.ex. 75.5" 
-                            className="focus:ring-forest"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
-                          />
-                        </FormControl>
+                        <div className="flex gap-2">
+                          <FormControl>
+                            <Input 
+                              type="number" 
+                              min="0"
+                              step="0.1"
+                              placeholder="t.ex. 75.5" 
+                              className="focus:ring-forest"
+                              {...field}
+                              onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                            />
+                          </FormControl>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => estimateWeight()}
+                            disabled={!watchedSpecies || weightEstimationMutation.isPending}
+                            className="text-xs px-3 py-1 h-9 whitespace-nowrap"
+                          >
+                            {weightEstimationMutation.isPending ? "Skättar..." : "AI-skättning"}
+                          </Button>
+                        </div>
                         <FormMessage />
                       </FormItem>
                     )}
