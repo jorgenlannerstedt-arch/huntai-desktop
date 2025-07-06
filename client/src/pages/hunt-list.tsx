@@ -168,12 +168,12 @@ export default function HuntList() {
                             return firstPart;
                           })()}
                         </h3>
-                        <span className="text-xs text-gray-600 flex-shrink-0">
+                        <span className="font-bold text-sm text-charcoal flex-shrink-0">
                           {(() => {
                             const date = new Date(hunt.huntDate);
                             const months = [
-                              'jan', 'feb', 'mar', 'apr', 'maj', 'jun',
-                              'jul', 'aug', 'sep', 'okt', 'nov', 'dec'
+                              'januari', 'februari', 'mars', 'april', 'maj', 'juni',
+                              'juli', 'augusti', 'september', 'oktober', 'november', 'december'
                             ];
                             return `${months[date.getMonth()]} ${date.getFullYear()}`;
                           })()}
