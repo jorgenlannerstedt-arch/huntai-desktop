@@ -690,62 +690,65 @@ export default function HuntForm() {
                 />
               ) : (
                 <>
-                  {/* Animal Age */}
-                  <FormField
-                    control={form.control}
-                    name="animalAge"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number" 
-                            min="0"
-                            placeholder="t.ex. 3" 
-                            className="focus:ring-forest"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  {/* Animal Weight */}
-                  <FormField
-                    control={form.control}
-                    name="animalWeight"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                        <div className="flex gap-2">
+                  {/* Animal Age and Weight - Two Column Layout */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Animal Age */}
+                    <FormField
+                      control={form.control}
+                      name="animalAge"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
                           <FormControl>
                             <Input 
                               type="number" 
                               min="0"
-                              step="0.1"
-                              placeholder="t.ex. 75.5" 
+                              placeholder="t.ex. 3" 
                               className="focus:ring-forest"
                               {...field}
-                              onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                              onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
                             />
                           </FormControl>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => estimateWeight()}
-                            disabled={!watchedSpecies || weightEstimationMutation.isPending}
-                            className="text-xs px-3 py-1 h-9 whitespace-nowrap"
-                          >
-                            {weightEstimationMutation.isPending ? "Skättar..." : "AI-skättning"}
-                          </Button>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    {/* Animal Weight */}
+                    <FormField
+                      control={form.control}
+                      name="animalWeight"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                          <div className="flex gap-2">
+                            <FormControl>
+                              <Input 
+                                type="number" 
+                                min="0"
+                                step="0.1"
+                                placeholder="t.ex. 75.5" 
+                                className="focus:ring-forest"
+                                {...field}
+                                onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                              />
+                            </FormControl>
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              onClick={() => estimateWeight()}
+                              disabled={!watchedSpecies || weightEstimationMutation.isPending}
+                              className="text-xs px-2 py-1 h-9 whitespace-nowrap"
+                            >
+                              {weightEstimationMutation.isPending ? "..." : "AI"}
+                            </Button>
+                          </div>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
 
                   {/* Hunting Property Selection */}
                   <FormField

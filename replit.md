@@ -141,6 +141,9 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Optimized age and weight field layout in hunt form - arranged in compact two-column grid to save space
+- July 06, 2025: ✓ Added AI-powered weight estimation with "AI" button next to weight field for intelligent species-based suggestions
+- July 06, 2025: ✓ Implemented OpenAI weight estimation service with Swedish hunting data and fallback values
 - July 06, 2025: ✓ Reduced trophy card size on landing page from 179px to 140px for better proportions
 - July 06, 2025: ✓ Updated hunt card address display - first part (e.g. "Björkudden") as header with year, rest of address below
 - July 06, 2025: ✓ Removed zip codes from hunt card address descriptions 
