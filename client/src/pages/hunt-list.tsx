@@ -160,14 +160,36 @@ export default function HuntList() {
                   <CardContent className="p-3">
                     <div className="mb-2">
                       <h3 className="font-bold text-sm text-charcoal mb-1 truncate">
-                        {hunt.location || 'Okänd plats'}
-                      </h3>
-                      <p className="text-xs text-gray-600">
                         {(() => {
-                          const date = new Date(hunt.huntDate);
-                          return `${date.getFullYear()}`;
+                          const location = hunt.location || 'Okänd plats';
+                          // Split address and take first part (before comma or space)
+                          const firstPart = location.split(',')[0].split(' ')[0];
+                          return firstPart;
                         })()}
-                      </p>
+                      </h3>
+                      <div className="text-xs text-gray-600 space-y-0">
+                        <p>
+                          {(() => {
+                            const location = hunt.location || 'Okänd plats';
+                            // Get remaining part of address after first part
+                            const parts = location.split(',');
+                            if (parts.length > 1) {
+                              return parts.slice(1).join(',').trim();
+                            }
+                            const spaceParts = location.split(' ');
+                            if (spaceParts.length > 1) {
+                              return spaceParts.slice(1).join(' ');
+                            }
+                            return '';
+                          })()}
+                        </p>
+                        <p>
+                          {(() => {
+                            const date = new Date(hunt.huntDate);
+                            return `${date.getFullYear()}`;
+                          })()}
+                        </p>
+                      </div>
                     </div>
                     
                     {/* Hunt details */}
