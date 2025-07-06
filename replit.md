@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Implemented automatic Djurtyp classification based on selected Art (species) - no button needed
 - July 06, 2025: ✓ Restored AI functionality for Djurtyp (Animal Type) with proper API integration
 - July 06, 2025: ✓ Fixed species capitalization - proper case for species names and bold (not all caps) category headers
 - July 06, 2025: ✓ Restored categorized species list with Klövvilt, Småvilt, Rovdjur, and Fågel sections

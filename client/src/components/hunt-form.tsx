@@ -1,4 +1,4 @@
-import React, { useState, useRef, ChangeEvent } from 'react';
+import React, { useState, useRef, ChangeEvent, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -66,6 +66,17 @@ export default function HuntForm() {
     },
   });
 
+  // Auto-classify animal type when species changes
+  useEffect(() => {
+    const currentSpecies = form.watch('species');
+    if (currentSpecies && currentSpecies !== '') {
+      handleAIClassification(currentSpecies);
+    } else {
+      // Clear animal type when no species selected
+      form.setValue('animalType', '');
+    }
+  }, [form.watch('species')]);
+
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     if (shotLat !== undefined && shotLng !== undefined) {
       setSelectedLocation({ lat: huntLat, lng: huntLng, address });
@@ -100,11 +111,6 @@ export default function HuntForm() {
 
   const handleAIClassification = async (species: string) => {
     if (!species) {
-      toast({
-        title: "Välj art först",
-        description: "Du måste välja en art innan du kan använda AI-klassificering.",
-        variant: "destructive",
-      });
       return;
     }
 
@@ -114,17 +120,9 @@ export default function HuntForm() {
       const data = await response.json();
 
       form.setValue('animalType', data.animalType);
-      toast({
-        title: "AI-klassificering klar",
-        description: `Föreslagen djurtyp: ${data.animalType}`,
-      });
     } catch (error) {
       console.error('AI classification error:', error);
-      toast({
-        title: "AI-fel",
-        description: "Kunde inte klassificera djurtyp. Försök igen senare.",
-        variant: "destructive",
-      });
+      // Silently fail - no user notification needed for automatic classification
     } finally {
       setIsAILoading(false);
     }
@@ -243,26 +241,17 @@ export default function HuntForm() {
                   name="animalType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Djurtyp</FormLabel>
+                      <FormLabel className="text-charcoal font-medium">
+                        Djurtyp
+                        {isAILoading && <span className="ml-2 text-sm text-gray-500">(Föreslår...)</span>}
+                      </FormLabel>
                       <FormControl>
-                        <div className="flex gap-2">
-                          <Input 
-                            placeholder="T.ex. tjur, ko, kalv, galt, sugga" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleAIClassification(form.watch('species'))}
-                            disabled={!form.watch('species') || isAILoading}
-                            className="min-w-[50px] border-forest text-forest hover:bg-forest hover:text-white"
-                          >
-                            {isAILoading ? '...' : 'AI'}
-                          </Button>
-                        </div>
+                        <Input 
+                          placeholder="T.ex. tjur, ko, kalv, galt, sugga" 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
