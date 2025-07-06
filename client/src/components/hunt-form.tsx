@@ -48,38 +48,8 @@ export default function HuntForm() {
       huntDate: new Date().toISOString().split('T')[0],
       huntTime: new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' }),
       species: "",
-      animalType: "",
-      animalAge: undefined,
-      animalWeight: undefined,
-      birdCount: 1,
-      ammunition: "",
-      weapon: "",
-      shotsFired: 1,
-      hitLocation: "",
-      dogBreed: "",
-      dogAge: undefined,
-      dogOwner: "",
-      dogRole: "",
-      weatherTemp: undefined,
-      weatherWindDirection: undefined,
-      weatherWindSpeed: undefined,
-      weatherHumidity: undefined,
-      weatherPressure: undefined,
-      weatherConditions: "",
       location: "",
-      pass: "",
-      latitude: undefined,
-      longitude: undefined,
-      propertyId: undefined,
-      shootingDistance: undefined,
-      shotsFired: 1,
-      hitLocation: undefined,
-      weapon: "",
-      animalAge: undefined,
-      animalWeight: undefined,
-      birdCount: undefined,
       notes: "",
-      dogOwner: "",
     },
   });
 
@@ -114,17 +84,10 @@ export default function HuntForm() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent className="z-[9999]">
-                        {SPECIES_CATEGORIES.map((category) => (
-                          <div key={category.name}>
-                            <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
-                              {category.name}
-                            </div>
-                            {category.species.map((species) => (
-                              <SelectItem key={species} value={species}>
-                                {species}
-                              </SelectItem>
-                            ))}
-                          </div>
+                        {SPECIES_OPTIONS.map((species) => (
+                          <SelectItem key={species} value={species}>
+                            {species}
+                          </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
