@@ -749,62 +749,60 @@ export default function HuntForm() {
               )}
 
               {/* Hunting Property Selection */}
-                  <FormField
-                    control={form.control}
-                    name="propertyId"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark (Valfritt)</FormLabel>
-                        <Select onValueChange={(value) => {
-                          const propertyId = value === "none" ? undefined : parseInt(value);
-                          field.onChange(propertyId);
-                          setSelectedPropertyId(propertyId || null);
-                          // Reset hunting stand input when property changes
-                          form.setValue("pass", "");
-                          // Force map re-render to prevent Leaflet errors
-                          setMapKey(prev => prev + 1);
-                        }} value={field.value?.toString() || "none"}>
-                          <FormControl>
-                            <SelectTrigger className="focus:ring-forest">
-                              <SelectValue placeholder="Välj jaktmark eller lämna tom" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="none">Ingen jaktmark</SelectItem>
-                            {properties.map((property) => (
-                              <SelectItem key={property.id} value={property.id.toString()}>
-                                {property.name}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+              <FormField
+                control={form.control}
+                name="propertyId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark (Valfritt)</FormLabel>
+                    <Select onValueChange={(value) => {
+                      const propertyId = value === "none" ? undefined : parseInt(value);
+                      field.onChange(propertyId);
+                      setSelectedPropertyId(propertyId || null);
+                      // Reset hunting stand input when property changes
+                      form.setValue("pass", "");
+                      // Force map re-render to prevent Leaflet errors
+                      setMapKey(prev => prev + 1);
+                    }} value={field.value?.toString() || "none"}>
+                      <FormControl>
+                        <SelectTrigger className="focus:ring-forest">
+                          <SelectValue placeholder="Välj jaktmark eller lämna tom" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="none">Ingen jaktmark</SelectItem>
+                        {properties.map((property) => (
+                          <SelectItem key={property.id} value={property.id.toString()}>
+                            {property.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                  {/* Hunting Stand Input - shown when property is selected */}
-                  {selectedPropertyId && (
-                    <FormField
-                      control={form.control}
-                      name="pass"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-charcoal font-medium">Pass (Valfritt)</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="Ange pass/ståndplats" 
-                              className="focus:ring-forest"
-                              {...field}
-                              value={field.value || ""}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+              {/* Hunting Stand Input - shown when property is selected */}
+              {selectedPropertyId && (
+                <FormField
+                  control={form.control}
+                  name="pass"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Pass (Valfritt)</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="Ange pass/ståndplats" 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
                   )}
-                </>
+                />
               )}
             </div>
 
