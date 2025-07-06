@@ -175,14 +175,18 @@ export default function HuntList() {
                             const parts = location.split(',');
                             if (parts.length > 1) {
                               const remaining = parts.slice(1).join(',').trim();
-                              // Remove zip codes (5 digits followed by optional space and text)
-                              return remaining.replace(/\b\d{5}\s?[^,]*\b/g, '').replace(/,\s*,/g, ',').replace(/^,\s*/, '').replace(/,\s*$/, '');
+                              // Remove zip codes (5 digits) and any following text in the same segment
+                              const withoutZip = remaining.split(',')
+                                .map(part => part.trim())
+                                .filter(part => !part.match(/^\d{5}/) && !part.match(/\d{5}/))
+                                .join(', ');
+                              return withoutZip;
                             }
                             const spaceParts = location.split(' ');
                             if (spaceParts.length > 1) {
                               const remaining = spaceParts.slice(1).join(' ');
-                              // Remove zip codes from space-separated parts
-                              return remaining.replace(/\b\d{5}\s?[^,]*\b/g, '').trim();
+                              // Remove any parts containing 5 digits (zip codes)
+                              return remaining.split(' ').filter(part => !part.match(/\d{5}/)).join(' ').trim();
                             }
                             return '';
                           })()}
