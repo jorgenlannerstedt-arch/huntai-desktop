@@ -625,48 +625,7 @@ export default function HuntForm() {
                 )}
               />
 
-              {/* Animal Type for Klövvilt */}
-              {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) && (
-                <FormField
-                  control={form.control}
-                  name="animalType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">
-                        Djurtyp
-                        {isClassifying && <span className="ml-2 text-sm text-gray-500">(Klassificerar...)</span>}
-                        {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
-                          <span className="ml-2 text-sm text-amber-600">
-                            (AI-förslag: {Math.round(animalTypeClassification.confidence * 100)}% säkerhet)
-                          </span>
-                        )}
-                      </FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
-                        <FormControl>
-                          <SelectTrigger className="focus:ring-forest">
-                            <SelectValue placeholder="Välj djurtyp" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {animalTypeClassification && (
-                        <p className="text-xs text-gray-600 mt-1">
-                          {animalTypeClassification.explanation}
-                        </p>
-                      )}
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
-              
-              {/* Show Bird Count for birds, Age and Weight for other animals */}
+              {/* Show Bird Count for birds, Art/Age/Weight for other animals */}
               {isBird ? (
                 <FormField
                   control={form.control}
@@ -690,8 +649,51 @@ export default function HuntForm() {
                 />
               ) : (
                 <>
-                  {/* Animal Age and Weight - Two Column Layout */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Animal Type, Age and Weight - Three Column Layout */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {/* Animal Type for Klövvilt */}
+                    {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) ? (
+                      <FormField
+                        control={form.control}
+                        name="animalType"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-charcoal font-medium">
+                              Art
+                              {isClassifying && <span className="ml-1 text-xs text-gray-500">(AI...)</span>}
+                              {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
+                                <span className="ml-1 text-xs text-amber-600">
+                                  (AI: {Math.round(animalTypeClassification.confidence * 100)}%)
+                                </span>
+                              )}
+                            </FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
+                              <FormControl>
+                                <SelectTrigger className="focus:ring-forest">
+                                  <SelectValue placeholder="Välj djurtyp" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
+                                  <SelectItem key={type} value={type}>
+                                    {type}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            {animalTypeClassification && (
+                              <p className="text-xs text-gray-600 mt-1">
+                                {animalTypeClassification.explanation}
+                              </p>
+                            )}
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    ) : (
+                      <div></div>
+                    )}
+                    
                     {/* Animal Age */}
                     <FormField
                       control={form.control}
@@ -721,14 +723,14 @@ export default function HuntForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                          <div className="flex gap-2">
+                          <div className="flex gap-1">
                             <FormControl>
                               <Input 
                                 type="number" 
                                 min="0"
                                 step="0.1"
                                 placeholder="t.ex. 75.5" 
-                                className="focus:ring-forest"
+                                className="focus:ring-forest flex-1"
                                 {...field}
                                 onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
                               />
@@ -739,7 +741,7 @@ export default function HuntForm() {
                               size="sm"
                               onClick={() => estimateWeight()}
                               disabled={!watchedSpecies || weightEstimationMutation.isPending}
-                              className="text-xs px-2 py-1 h-9 whitespace-nowrap"
+                              className="text-xs px-2 py-1 h-9 whitespace-nowrap shrink-0"
                             >
                               {weightEstimationMutation.isPending ? "..." : "AI"}
                             </Button>
