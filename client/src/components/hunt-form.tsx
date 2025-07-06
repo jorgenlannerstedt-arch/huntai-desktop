@@ -187,12 +187,12 @@ export default function HuntForm() {
                         <SelectContent className="z-[9999]">
                           {Object.entries(SPECIES_CATEGORIES).map(([categoryName, speciesList]) => (
                             <div key={categoryName}>
-                              <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
-                                {categoryName}
+                              <div className="px-2 py-1.5 text-sm font-bold text-gray-900 bg-gray-50">
+                                {categoryName.charAt(0).toUpperCase() + categoryName.slice(1).toLowerCase()}
                               </div>
                               {speciesList.map((species) => (
                                 <SelectItem key={species} value={species}>
-                                  {species}
+                                  {species.charAt(0).toUpperCase() + species.slice(1)}
                                 </SelectItem>
                               ))}
                             </div>
