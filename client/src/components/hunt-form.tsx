@@ -45,6 +45,7 @@ export default function HuntForm() {
   const [mapKey, setMapKey] = useState(0);
   const [huntImages, setHuntImages] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isAILoading, setIsAILoading] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -95,6 +96,38 @@ export default function HuntForm() {
               Math.sin(dLng / 2) * Math.sin(dLng / 2);
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     return R * c;
+  };
+
+  const handleAIClassification = async (species: string) => {
+    if (!species) {
+      toast({
+        title: "Välj art först",
+        description: "Du måste välja en art innan du kan använda AI-klassificering.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsAILoading(true);
+    try {
+      const response = await apiRequest('/api/classify-animal', 'POST', { species });
+      const data = await response.json();
+
+      form.setValue('animalType', data.animalType);
+      toast({
+        title: "AI-klassificering klar",
+        description: `Föreslagen djurtyp: ${data.animalType}`,
+      });
+    } catch (error) {
+      console.error('AI classification error:', error);
+      toast({
+        title: "AI-fel",
+        description: "Kunde inte klassificera djurtyp. Försök igen senare.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsAILoading(false);
+    }
   };
 
   const handleImageUpload = (event: ChangeEvent<HTMLInputElement>) => {
@@ -212,12 +245,24 @@ export default function HuntForm() {
                     <FormItem>
                       <FormLabel className="text-charcoal font-medium">Djurtyp</FormLabel>
                       <FormControl>
-                        <Input 
-                          placeholder="T.ex. tjur, ko, kalv, galt, sugga" 
-                          className="focus:ring-forest"
-                          {...field}
-                          value={field.value || ""}
-                        />
+                        <div className="flex gap-2">
+                          <Input 
+                            placeholder="T.ex. tjur, ko, kalv, galt, sugga" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleAIClassification(form.watch('species'))}
+                            disabled={!form.watch('species') || isAILoading}
+                            className="min-w-[50px] border-forest text-forest hover:bg-forest hover:text-white"
+                          >
+                            {isAILoading ? '...' : 'AI'}
+                          </Button>
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
