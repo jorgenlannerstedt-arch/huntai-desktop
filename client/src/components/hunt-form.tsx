@@ -705,7 +705,7 @@ export default function HuntForm() {
                               type="number" 
                               min="0"
                               placeholder="t.ex. 3" 
-                              className="focus:ring-forest"
+                              className="focus:ring-forest h-11 text-base"
                               {...field}
                               onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
                             />
