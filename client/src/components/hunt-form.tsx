@@ -167,76 +167,6 @@ export default function HuntForm() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Left Column - Form Fields */}
               <div className="space-y-4">
-                {/* Location and Pass Input */}
-                <div className="grid grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="location"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Ange eller redigera platsnamn" 
-                            className="focus:ring-forest"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="pass"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="T.ex. Björkpass, Granstenen" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {/* Shooting Distance */}
-                <div className="w-full">
-                  <FormField
-                    control={form.control}
-                    name="shootingDistance"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">
-                          Skjutavstånd: {field.value || 50} meter
-                        </FormLabel>
-                        <FormControl>
-                          <Slider
-                            min={5}
-                            max={1000}
-                            step={5}
-                            value={[field.value || 50]}
-                            onValueChange={(value) => field.onChange(value[0])}
-                            className="w-full"
-                          />
-                        </FormControl>
-                        <div className="flex justify-between text-sm text-gray-500 mt-1">
-                          <span>5m</span>
-                          <span>1000m</span>
-                        </div>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
                 {/* Species Selection */}
                 <FormField
                   control={form.control}
@@ -322,6 +252,76 @@ export default function HuntForm() {
                             onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
                           />
                         </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Location and Pass Input */}
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="location"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="Ange eller redigera platsnamn" 
+                            className="focus:ring-forest"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="pass"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="T.ex. Björkpass, Granstenen" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Shooting Distance */}
+                <div className="w-full">
+                  <FormField
+                    control={form.control}
+                    name="shootingDistance"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">
+                          Skjutavstånd: {field.value || 50} meter
+                        </FormLabel>
+                        <FormControl>
+                          <Slider
+                            min={5}
+                            max={1000}
+                            step={5}
+                            value={[field.value || 50]}
+                            onValueChange={(value) => field.onChange(value[0])}
+                            className="w-full"
+                          />
+                        </FormControl>
+                        <div className="flex justify-between text-sm text-gray-500 mt-1">
+                          <span>5m</span>
+                          <span>1000m</span>
+                        </div>
                         <FormMessage />
                       </FormItem>
                     )}
