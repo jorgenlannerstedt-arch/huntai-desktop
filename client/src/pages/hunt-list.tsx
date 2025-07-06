@@ -171,11 +171,7 @@ export default function HuntList() {
                         <span className="font-bold text-sm text-charcoal flex-shrink-0">
                           {(() => {
                             const date = new Date(hunt.huntDate);
-                            const months = [
-                              'januari', 'februari', 'mars', 'april', 'maj', 'juni',
-                              'juli', 'augusti', 'september', 'oktober', 'november', 'december'
-                            ];
-                            return `${months[date.getMonth()]} ${date.getFullYear()}`;
+                            return `${date.getFullYear()}`;
                           })()}
                         </span>
                       </div>
