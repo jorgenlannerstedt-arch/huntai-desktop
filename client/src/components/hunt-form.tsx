@@ -66,13 +66,36 @@ export default function HuntForm() {
     },
   });
 
+  // Get animal types for selected species
+  const getAnimalTypesForSpecies = (species: string): string[] => {
+    const lowerSpecies = species.toLowerCase();
+    
+    if (lowerSpecies === "älg") {
+      return ["tjur", "ko", "kalv"];
+    } else if (["rådjur", "kronhjort", "dovhjort"].includes(lowerSpecies)) {
+      return ["bock", "hondjur", "kalv", "ungdjur"];
+    } else if (lowerSpecies === "vildsvin") {
+      return ["galt", "sugga", "hylta", "kultingar"];
+    } else if (lowerSpecies === "ren") {
+      return ["hane", "hona", "kalv"];
+    }
+    
+    return []; // No specific types for other species
+  };
+
   // Auto-classify animal type when species changes
   useEffect(() => {
     const currentSpecies = form.watch('species');
     if (currentSpecies && currentSpecies !== '') {
-      handleAIClassification(currentSpecies);
+      const animalTypes = getAnimalTypesForSpecies(currentSpecies);
+      if (animalTypes.length > 0) {
+        // For species with specific types, try AI classification as fallback
+        handleAIClassification(currentSpecies);
+      } else {
+        // Clear animal type for species without specific types
+        form.setValue('animalType', '');
+      }
     } else {
-      // Clear animal type when no species selected
       form.setValue('animalType', '');
     }
   }, [form.watch('species')]);
@@ -114,15 +137,29 @@ export default function HuntForm() {
       return;
     }
 
+    const availableTypes = getAnimalTypesForSpecies(species);
+    if (availableTypes.length === 0) {
+      return; // No classification needed for species without specific types
+    }
+
     setIsAILoading(true);
     try {
       const response = await apiRequest('/api/classify-animal', 'POST', { species });
       const data = await response.json();
 
-      form.setValue('animalType', data.animalType);
+      // Only set if the suggested type is in our available options
+      if (availableTypes.includes(data.animalType.toLowerCase())) {
+        form.setValue('animalType', data.animalType.toLowerCase());
+      } else {
+        // Default to first available type if AI suggestion doesn't match
+        form.setValue('animalType', availableTypes[0]);
+      }
     } catch (error) {
       console.error('AI classification error:', error);
-      // Silently fail - no user notification needed for automatic classification
+      // Use fallback - set to first available type
+      if (availableTypes.length > 0) {
+        form.setValue('animalType', availableTypes[0]);
+      }
     } finally {
       setIsAILoading(false);
     }
@@ -235,28 +272,36 @@ export default function HuntForm() {
                   )}
                 />
 
-                {/* Animal Type */}
-                <FormField
-                  control={form.control}
-                  name="animalType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">
-                        Djurtyp
-                        {isAILoading && <span className="ml-2 text-sm text-gray-500">(Föreslår...)</span>}
-                      </FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="T.ex. tjur, ko, kalv, galt, sugga" 
-                          className="focus:ring-forest"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                {/* Animal Type - Only show for relevant species */}
+                {getAnimalTypesForSpecies(form.watch('species') || '').length > 0 && (
+                  <FormField
+                    control={form.control}
+                    name="animalType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">
+                          Djurtyp
+                          {isAILoading && <span className="ml-2 text-sm text-gray-500">(Föreslår...)</span>}
+                        </FormLabel>
+                        <Select onValueChange={field.onChange} value={field.value || ""}>
+                          <FormControl>
+                            <SelectTrigger className="focus:ring-forest">
+                              <SelectValue placeholder="Välj djurtyp" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {getAnimalTypesForSpecies(form.watch('species') || '').map((type) => (
+                              <SelectItem key={type} value={type}>
+                                {type.charAt(0).toUpperCase() + type.slice(1)}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
 
                 {/* Age and Weight */}
                 <div className="grid grid-cols-2 gap-4">
