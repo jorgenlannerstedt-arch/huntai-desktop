@@ -750,7 +750,7 @@ export default function HuntForm() {
                     />
                   </div>
 
-                  {/* Hunting Property Selection */}
+                  {/* Hunting Property Selection - on separate line */}
                   <FormField
                     control={form.control}
                     name="propertyId"
