@@ -159,7 +159,7 @@ export default function HuntList() {
                   {/* Content */}
                   <CardContent className="p-3">
                     <div className="mb-2">
-                      <div className="flex items-baseline gap-2 mb-1">
+                      <div className="flex items-baseline gap-1 mb-1">
                         <h3 className="font-bold text-sm text-charcoal truncate">
                           {(() => {
                             const location = hunt.location || 'Okänd plats';
