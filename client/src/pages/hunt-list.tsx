@@ -165,7 +165,7 @@ export default function HuntList() {
                             const location = hunt.location || 'Okänd plats';
                             // Split address and take first part (before comma or space)
                             const firstPart = location.split(',')[0].split(' ')[0];
-                            return firstPart;
+                            return `${firstPart} –`;
                           })()}
                         </h3>
                         <span className="font-bold text-sm text-charcoal flex-shrink-0">
