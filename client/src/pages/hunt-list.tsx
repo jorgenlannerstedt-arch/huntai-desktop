@@ -171,14 +171,18 @@ export default function HuntList() {
                         <p>
                           {(() => {
                             const location = hunt.location || 'Okänd plats';
-                            // Get remaining part of address after first part
+                            // Get remaining part of address after first part, excluding zip codes
                             const parts = location.split(',');
                             if (parts.length > 1) {
-                              return parts.slice(1).join(',').trim();
+                              const remaining = parts.slice(1).join(',').trim();
+                              // Remove zip codes (5 digits followed by optional space and text)
+                              return remaining.replace(/\b\d{5}\s?[^,]*\b/g, '').replace(/,\s*,/g, ',').replace(/^,\s*/, '').replace(/,\s*$/, '');
                             }
                             const spaceParts = location.split(' ');
                             if (spaceParts.length > 1) {
-                              return spaceParts.slice(1).join(' ');
+                              const remaining = spaceParts.slice(1).join(' ');
+                              // Remove zip codes from space-separated parts
+                              return remaining.replace(/\b\d{5}\s?[^,]*\b/g, '').trim();
                             }
                             return '';
                           })()}
