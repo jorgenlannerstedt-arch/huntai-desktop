@@ -141,16 +141,6 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 06, 2025: ✓ Fixed grid layout design - separated Animal Type to full-width, Age and Weight in clean two-column row
-- July 06, 2025: ✓ Arranged hunting property, date, and time fields in same row using three-column layout for compact form design
-- July 06, 2025: ✓ Optimized age and weight field layout in hunt form - arranged in compact two-column grid to save space
-- July 06, 2025: ✓ Added AI-powered weight estimation with "AI" button next to weight field for intelligent species-based suggestions
-- July 06, 2025: ✓ Implemented OpenAI weight estimation service with Swedish hunting data and fallback values
-- July 06, 2025: ✓ Reduced trophy card size on landing page from 179px to 140px for better proportions
-- July 06, 2025: ✓ Updated hunt card address display - first part (e.g. "Björkudden") as header with year, rest of address below
-- July 06, 2025: ✓ Removed zip codes from hunt card address descriptions 
-- July 06, 2025: ✓ Formatted hunt cards as "Name – Year" (e.g. "Björkudden–2025") with minimal spacing
-- July 06, 2025: ✓ Implemented geolocation-based hunt access - "Anslut till Jakt" button requires invitation AND proximity to hunt area
 - July 05, 2025: ✓ Improved hunt detail layout - moved Hundinformation and Väderförhållanden to same card as map for better organization
 - July 05, 2025: ✓ Made trophy images smaller (w-12 h-12) for more compact design across all species cards
 - July 05, 2025: ✓ Reorganized hunt-form with two-column layout - form fields in left column, map picker in right column

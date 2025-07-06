@@ -78,13 +78,13 @@
 }
 
 .trophy-grid > * > * > div:first-child {
-  width: 140px !important;
-  height: 140px !important;
+  width: 179px !important;
+  height: 179px !important;
   margin: 0;
 }
 
 .trophy-grid > * > * > div:last-child {
-  width: 140px !important;
+  width: 179px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
