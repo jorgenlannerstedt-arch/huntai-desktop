@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Reduced trophy card size on landing page from 179px to 140px for better proportions
 - July 06, 2025: ✓ Updated hunt card address display - first part (e.g. "Björkudden") as header with year, rest of address below
 - July 06, 2025: ✓ Removed zip codes from hunt card address descriptions 
 - July 06, 2025: ✓ Formatted hunt cards as "Name – Year" (e.g. "Björkudden–2025") with minimal spacing
