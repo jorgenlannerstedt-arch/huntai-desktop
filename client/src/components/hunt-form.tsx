@@ -618,9 +618,114 @@ export default function HuntForm() {
                   )}
                 />
               )}
+
+              {/* Age and Weight fields positioned below Art field */}
+              {!isBird && (
+                <div className="grid grid-cols-2 gap-4">
+                  {/* Animal Age */}
+                  <FormField
+                    control={form.control}
+                    name="animalAge"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number" 
+                            min="0"
+                            placeholder="t.ex. 3" 
+                            className="focus:ring-forest h-11 text-base"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  {/* Animal Weight with AI Button */}
+                  <FormField
+                    control={form.control}
+                    name="animalWeight"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                        <FormControl>
+                          <div className="flex gap-2">
+                            <Input 
+                              type="number" 
+                              min="0"
+                              step="0.1"
+                              placeholder="t.ex. 75.5" 
+                              className="focus:ring-forest h-11 text-base flex-1"
+                              {...field}
+                              onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                            />
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="h-11 px-3 text-sm font-medium bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700"
+                              onClick={async () => {
+                                if (!selectedSpecies) {
+                                  toast({
+                                    title: "Välj art först",
+                                    description: "Du måste välja en art innan viktskattning kan göras.",
+                                    variant: "destructive",
+                                  });
+                                  return;
+                                }
+
+                                const animalType = form.getValues("animalType");
+                                const age = form.getValues("animalAge");
+
+                                try {
+                                  const response = await fetch(`/api/estimate-weight`, {
+                                    method: "POST",
+                                    headers: {
+                                      "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify({
+                                      species: selectedSpecies,
+                                      animalType,
+                                      age,
+                                    }),
+                                  });
+
+                                  if (response.ok) {
+                                    const result = await response.json();
+                                    if (result.estimatedWeight) {
+                                      form.setValue("animalWeight", result.estimatedWeight);
+                                      toast({
+                                        title: "Vikt skattad",
+                                        description: `Uppskattat vikt: ${result.estimatedWeight} kg (baserat på art${animalType ? `, typ: ${animalType}` : ''}${age ? `, ålder: ${age} år` : ''})`,
+                                      });
+                                    }
+                                  }
+                                } catch (error) {
+                                  console.error('Error estimating weight:', error);
+                                  toast({
+                                    title: "Fel vid viktskattning",
+                                    description: "Kunde inte skatta vikt automatiskt. Fyll i manuellt.",
+                                    variant: "destructive",
+                                  });
+                                }
+                              }}
+                            >
+                              AI
+                            </Button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              )}
               
-              {/* Show Bird Count for birds, Age and Weight for other animals */}
-              {isBird ? (
+              {/* Show Bird Count for birds */}
+              {isBird && (
                 <FormField
                   control={form.control}
                   name="birdCount"
@@ -641,54 +746,9 @@ export default function HuntForm() {
                     </FormItem>
                   )}
                 />
-              ) : (
-                <>
-                  {/* Animal Age */}
-                  <FormField
-                    control={form.control}
-                    name="animalAge"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number" 
-                            min="0"
-                            placeholder="t.ex. 3" 
-                            className="focus:ring-forest"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  {/* Animal Weight */}
-                  <FormField
-                    control={form.control}
-                    name="animalWeight"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number" 
-                            min="0"
-                            step="0.1"
-                            placeholder="t.ex. 75.5" 
-                            className="focus:ring-forest"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+              )}
 
-                  {/* Hunting Property Selection */}
+              {/* Hunting Property Selection */}
                   <FormField
                     control={form.control}
                     name="propertyId"
