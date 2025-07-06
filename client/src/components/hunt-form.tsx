@@ -722,14 +722,14 @@ export default function HuntForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                          <div className="flex gap-2">
+                          <div className="flex gap-3">
                             <FormControl>
                               <Input 
                                 type="number" 
                                 min="0"
                                 step="0.1"
                                 placeholder="t.ex. 75.5" 
-                                className="focus:ring-forest flex-1 min-w-0"
+                                className="focus:ring-forest flex-1 min-w-0 h-11 text-base"
                                 {...field}
                                 onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
                               />
@@ -737,10 +737,10 @@ export default function HuntForm() {
                             <Button
                               type="button"
                               variant="outline"
-                              size="sm"
+                              size="default"
                               onClick={() => estimateWeight()}
                               disabled={!watchedSpecies || weightEstimationMutation.isPending}
-                              className="text-xs px-3 py-1 h-9 whitespace-nowrap shrink-0 w-12"
+                              className="text-sm px-4 py-2 h-11 whitespace-nowrap shrink-0 w-16"
                             >
                               {weightEstimationMutation.isPending ? "..." : "AI"}
                             </Button>
