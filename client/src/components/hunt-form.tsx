@@ -649,50 +649,49 @@ export default function HuntForm() {
                 />
               ) : (
                 <>
-                  {/* Animal Type, Age and Weight - Three Column Layout */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {/* Animal Type for Klövvilt */}
-                    {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) ? (
-                      <FormField
-                        control={form.control}
-                        name="animalType"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="text-charcoal font-medium">
-                              Art
-                              {isClassifying && <span className="ml-1 text-xs text-gray-500">(AI...)</span>}
-                              {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
-                                <span className="ml-1 text-xs text-amber-600">
-                                  (AI: {Math.round(animalTypeClassification.confidence * 100)}%)
-                                </span>
-                              )}
-                            </FormLabel>
-                            <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
-                              <FormControl>
-                                <SelectTrigger className="focus:ring-forest">
-                                  <SelectValue placeholder="Välj djurtyp" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
-                                  <SelectItem key={type} value={type}>
-                                    {type}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            {animalTypeClassification && (
-                              <p className="text-xs text-gray-600 mt-1">
-                                {animalTypeClassification.explanation}
-                              </p>
+                  {/* Animal Type for Klövvilt - Full width when present */}
+                  {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) && (
+                    <FormField
+                      control={form.control}
+                      name="animalType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-charcoal font-medium">
+                            Art
+                            {isClassifying && <span className="ml-1 text-xs text-gray-500">(AI...)</span>}
+                            {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
+                              <span className="ml-1 text-xs text-amber-600">
+                                (AI: {Math.round(animalTypeClassification.confidence * 100)}%)
+                              </span>
                             )}
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    ) : (
-                      <div></div>
-                    )}
+                          </FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
+                            <FormControl>
+                              <SelectTrigger className="focus:ring-forest">
+                                <SelectValue placeholder="Välj djurtyp" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
+                                <SelectItem key={type} value={type}>
+                                  {type}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          {animalTypeClassification && (
+                            <p className="text-xs text-gray-600 mt-1">
+                              {animalTypeClassification.explanation}
+                            </p>
+                          )}
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  )}
+
+                  {/* Age and Weight - Two Column Layout */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     
                     {/* Animal Age */}
                     <FormField
@@ -723,7 +722,7 @@ export default function HuntForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                          <div className="flex gap-1">
+                          <div className="flex gap-2">
                             <FormControl>
                               <Input 
                                 type="number" 
