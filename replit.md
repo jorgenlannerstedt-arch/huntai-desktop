@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 06, 2025: ✓ Fixed grid layout design - separated Animal Type to full-width, Age and Weight in clean two-column row
+- July 06, 2025: ✓ Arranged hunting property, date, and time fields in same row using three-column layout for compact form design
 - July 06, 2025: ✓ Arranged hunting property, date, and time fields in same row using three-column layout for compact form design
 - July 06, 2025: ✓ Optimized age and weight field layout in hunt form - arranged in compact two-column grid to save space
 - July 06, 2025: ✓ Added AI-powered weight estimation with "AI" button next to weight field for intelligent species-based suggestions
