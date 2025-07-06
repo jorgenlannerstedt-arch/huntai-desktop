@@ -729,7 +729,7 @@ export default function HuntForm() {
                                 min="0"
                                 step="0.1"
                                 placeholder="t.ex. 75.5" 
-                                className="focus:ring-forest flex-1"
+                                className="focus:ring-forest flex-1 min-w-0"
                                 {...field}
                                 onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
                               />
@@ -740,7 +740,7 @@ export default function HuntForm() {
                               size="sm"
                               onClick={() => estimateWeight()}
                               disabled={!watchedSpecies || weightEstimationMutation.isPending}
-                              className="text-xs px-2 py-1 h-9 whitespace-nowrap shrink-0"
+                              className="text-xs px-3 py-1 h-9 whitespace-nowrap shrink-0 w-12"
                             >
                               {weightEstimationMutation.isPending ? "..." : "AI"}
                             </Button>
