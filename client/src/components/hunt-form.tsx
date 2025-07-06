@@ -854,35 +854,7 @@ export default function HuntForm() {
 
 
             
-            {/* Shooting Distance - Full width on mobile */}
-            <div className="w-full">
-              <FormField
-                control={form.control}
-                name="shootingDistance"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-charcoal font-medium">
-                      Skjutavstånd: {field.value || 50} meter
-                    </FormLabel>
-                    <FormControl>
-                      <Slider
-                        min={5}
-                        max={1000}
-                        step={5}
-                        value={[field.value || 50]}
-                        onValueChange={(value) => field.onChange(value[0])}
-                        className="w-full"
-                      />
-                    </FormControl>
-                    <div className="flex justify-between text-sm text-gray-500 mt-1">
-                      <span>5m</span>
-                      <span>1000m</span>
-                    </div>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+
 
             {/* Ammunition Type, Shots Fired, Hit Location, and Weapon Row */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -1082,6 +1054,36 @@ export default function HuntForm() {
             </div>
 
 
+
+            {/* Shooting Distance */}
+            <div className="w-full">
+              <FormField
+                control={form.control}
+                name="shootingDistance"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">
+                      Skjutavstånd: {field.value || 50} meter
+                    </FormLabel>
+                    <FormControl>
+                      <Slider
+                        min={5}
+                        max={1000}
+                        step={5}
+                        value={[field.value || 50]}
+                        onValueChange={(value) => field.onChange(value[0])}
+                        className="w-full"
+                      />
+                    </FormControl>
+                    <div className="flex justify-between text-sm text-gray-500 mt-1">
+                      <span>5m</span>
+                      <span>1000m</span>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             {/* Hunt Images Upload */}
             <div className="space-y-2">

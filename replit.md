@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Reorganized hunt form layout - moved location picker to top of right column and shooting distance to left column above images
 - July 06, 2025: ✓ Fixed critical syntax errors in hunt-form.tsx and completed proper two-column layout structure
 - July 06, 2025: ✓ Resolved JSX structure mismatches with missing closing tags that prevented app from running
 - July 06, 2025: ✓ Completed hunt form layout with form fields in left column and interactive map in right column
