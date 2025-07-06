@@ -537,8 +537,7 @@ export default function HuntForm() {
               </div>
 
               {/* Right Column - Map */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-                <h3 className="text-lg font-medium text-charcoal mb-4">Välj plats på kartan</h3>
+              <div>
                 <LeafletLocationPicker 
                   key={mapKey}
                   onLocationSelect={handleLocationSelect}
