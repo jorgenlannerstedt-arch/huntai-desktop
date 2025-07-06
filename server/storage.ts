@@ -103,6 +103,7 @@ export interface IStorage {
   // Friend operations
   sendFriendRequest(requesterId: string, addresseeId: string): Promise<Friendship>;
   acceptFriendRequest(requesterId: string, addresseeId: string): Promise<void>;
+  removeFriend(userId: string, friendId: string): Promise<void>;
   getFriends(userId: string): Promise<User[]>;
   getFriendRequests(userId: string): Promise<Array<Friendship & { requester: User }>>;
   
@@ -431,6 +432,23 @@ export class DatabaseStorage implements IStorage {
         and(
           eq(friendships.requesterId, requesterId),
           eq(friendships.addresseeId, addresseeId)
+        )
+      );
+  }
+
+  async removeFriend(userId: string, friendId: string): Promise<void> {
+    await db
+      .delete(friendships)
+      .where(
+        or(
+          and(
+            eq(friendships.requesterId, userId),
+            eq(friendships.addresseeId, friendId)
+          ),
+          and(
+            eq(friendships.requesterId, friendId),
+            eq(friendships.addresseeId, userId)
+          )
         )
       );
   }

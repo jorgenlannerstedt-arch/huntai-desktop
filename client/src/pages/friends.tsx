@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MessageCircle, Users } from "lucide-react";
+import { MessageCircle, Users, UserMinus } from "lucide-react";
 import type { User, Notification } from "@shared/schema";
 import { COUNTRIES } from "@shared/schema";
 
@@ -91,6 +91,31 @@ export default function Friends() {
     queryKey: ['/api/friends-background'],
     staleTime: 0,
     refetchOnMount: true,
+  });
+
+  // Remove friend mutation
+  const removeFriendMutation = useMutation({
+    mutationFn: async (friendId: string) => {
+      const response = await apiRequest(`/api/friends/${friendId}`, 'DELETE');
+      if (!response.ok) {
+        throw new Error('Failed to remove friend');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/friends'] });
+      toast({
+        title: "Vän borttagen",
+        description: "Vännen har tagits bort från din lista.",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte ta bort vän. Försök igen senare.",
+        variant: "destructive",
+      });
+    },
   });
 
   if (isLoading || !isAuthenticated) {
@@ -226,6 +251,19 @@ export default function Friends() {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
+                          </Button>
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            className="text-red-600 hover:text-red-800 hover:bg-red-50"
+                            onClick={() => {
+                              if (window.confirm(`Är du säker på att du vill ta bort ${friend.firstName && friend.lastName ? `${friend.firstName} ${friend.lastName}` : friend.email} från dina vänner?`)) {
+                                removeFriendMutation.mutate(friend.id);
+                              }
+                            }}
+                            disabled={removeFriendMutation.isPending}
+                          >
+                            <UserMinus className="w-4 h-4" />
                           </Button>
                           </div>
                         </div>
