@@ -13,7 +13,7 @@ import { Slider } from '@/components/ui/slider';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { X, Camera } from 'lucide-react';
-import { SPECIES_OPTIONS } from '@shared/schema';
+import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from '@shared/schema';
 import LeafletLocationPicker from './leaflet-location-picker';
 import { useHuntingMode } from '@/contexts/HuntingModeContext';
 
@@ -185,10 +185,17 @@ export default function HuntForm() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="z-[9999]">
-                          {SPECIES_OPTIONS.map((species: string) => (
-                            <SelectItem key={species} value={species}>
-                              {species}
-                            </SelectItem>
+                          {Object.entries(SPECIES_CATEGORIES).map(([categoryName, speciesList]) => (
+                            <div key={categoryName}>
+                              <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
+                                {categoryName}
+                              </div>
+                              {speciesList.map((species) => (
+                                <SelectItem key={species} value={species}>
+                                  {species}
+                                </SelectItem>
+                              ))}
+                            </div>
                           ))}
                         </SelectContent>
                       </Select>
