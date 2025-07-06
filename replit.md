@@ -141,6 +141,10 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Updated hunt card address display - first part (e.g. "Björkudden") as header with year, rest of address below
+- July 06, 2025: ✓ Removed zip codes from hunt card address descriptions 
+- July 06, 2025: ✓ Formatted hunt cards as "Name – Year" (e.g. "Björkudden–2025") with minimal spacing
+- July 06, 2025: ✓ Implemented geolocation-based hunt access - "Anslut till Jakt" button requires invitation AND proximity to hunt area
 - July 05, 2025: ✓ Improved hunt detail layout - moved Hundinformation and Väderförhållanden to same card as map for better organization
 - July 05, 2025: ✓ Made trophy images smaller (w-12 h-12) for more compact design across all species cards
 - July 05, 2025: ✓ Reorganized hunt-form with two-column layout - form fields in left column, map picker in right column
