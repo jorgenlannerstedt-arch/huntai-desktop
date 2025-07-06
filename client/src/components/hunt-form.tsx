@@ -896,7 +896,7 @@ export default function HuntForm() {
                 name="ammunitionType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Ammunitionstyp</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Ammunition</FormLabel>
                     <FormControl>
                       <RadioGroup
                         value={field.value || ""}
@@ -971,7 +971,7 @@ export default function HuntForm() {
                 name="weapon"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Vapen som användes</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Vapen</FormLabel>
                     <FormControl>
                       <Input 
                         placeholder="t.ex. Remington 700 .30-06" 
