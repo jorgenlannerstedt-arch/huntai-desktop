@@ -141,21 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 06, 2025: ✓ Restored AI functionality for Djurtyp (Animal Type) with proper API integration
-- July 06, 2025: ✓ Fixed species capitalization - proper case for species names and bold (not all caps) category headers
-- July 06, 2025: ✓ Restored categorized species list with Klövvilt, Småvilt, Rovdjur, and Fågel sections
-- July 06, 2025: ✓ Added back missing Vapen (Weapon) and Ammunition fields under Skjutavstånd section
-- July 06, 2025: ✓ Reordered form fields - moved Plats, Pass, and Skjutavstånd above image upload section
-- July 06, 2025: ✓ Arranged Plats and Pass fields on same row for more compact form layout
-- July 06, 2025: ✓ Added back missing fields: Animal Type (Djurtyp), Age (Ålder), and Weight (Vikt) to hunt form
-- July 06, 2025: ✓ Implemented two-column layout with form fields ("Art") on left and location picker map on right column
-- July 06, 2025: ✓ Completed hunt form with proper layout - map at top, location inputs, shooting distance, species selection, images, and notes below
-- July 06, 2025: ✓ Restructured hunt form to single-column layout with location picker map at the top left as requested
-- July 06, 2025: ✓ Finalized hunt form layout - right column contains only location picker map, left column contains all form fields including location inputs, shooting distance, and images
-- July 06, 2025: ✓ Fixed critical syntax errors in hunt-form.tsx and completed proper two-column layout structure
-- July 06, 2025: ✓ Resolved JSX structure mismatches with missing closing tags that prevented app from running
-- July 06, 2025: ✓ Completed hunt form layout with form fields in left column and interactive map in right column
-- July 06, 2025: ✓ Arranged hunting property, date, and time fields in same row using three-column layout for compact form design
+- July 06, 2025: ✓ Fixed grid layout design - separated Animal Type to full-width, Age and Weight in clean two-column row
 - July 06, 2025: ✓ Arranged hunting property, date, and time fields in same row using three-column layout for compact form design
 - July 06, 2025: ✓ Optimized age and weight field layout in hunt form - arranged in compact two-column grid to save space
 - July 06, 2025: ✓ Added AI-powered weight estimation with "AI" button next to weight field for intelligent species-based suggestions
