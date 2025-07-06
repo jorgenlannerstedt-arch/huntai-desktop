@@ -25,6 +25,9 @@ const formSchema = z.object({
   latitude: z.number().optional(),
   longitude: z.number().optional(),
   shootingDistance: z.number().min(1).max(1000).optional(),
+  animalType: z.string().optional(),
+  animalAge: z.number().optional(),
+  animalWeight: z.number().optional(),
   notes: z.string().optional(),
 });
 
@@ -51,6 +54,9 @@ export default function HuntForm() {
       latitude: undefined,
       longitude: undefined,
       shootingDistance: 50,
+      animalType: "",
+      animalAge: undefined,
+      animalWeight: undefined,
       notes: "",
     },
   });
@@ -256,6 +262,71 @@ export default function HuntForm() {
                     </FormItem>
                   )}
                 />
+
+                {/* Animal Type */}
+                <FormField
+                  control={form.control}
+                  name="animalType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Djurtyp</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="T.ex. tjur, ko, kalv, galt, sugga" 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Age and Weight */}
+                <div className="grid grid-cols-2 gap-4">
+                  <FormField
+                    control={form.control}
+                    name="animalAge"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number"
+                            placeholder="T.ex. 3" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="animalWeight"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number"
+                            placeholder="T.ex. 180" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
 
                 {/* Hunt Images Upload */}
                 <div className="space-y-2">
