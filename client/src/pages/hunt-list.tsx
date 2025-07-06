@@ -159,34 +159,44 @@ export default function HuntList() {
                   {/* Content */}
                   <CardContent className="p-3">
                     <div className="mb-2">
-                      <h3 className="font-bold text-sm text-charcoal mb-1 truncate">
-                        {(() => {
-                          const location = hunt.location || 'Okänd plats';
-                          // Split address and take first part (before comma or space)
-                          const firstPart = location.split(',')[0].split(' ')[0];
-                          return firstPart;
-                        })()}
-                      </h3>
-                      <div className="text-xs text-gray-600 space-y-0">
-                        <p>
+                      <div className="flex items-baseline gap-1 mb-1">
+                        <h3 className="font-bold text-sm text-charcoal truncate">
                           {(() => {
                             const location = hunt.location || 'Okänd plats';
-                            // Get remaining part of address after first part
-                            const parts = location.split(',');
-                            if (parts.length > 1) {
-                              return parts.slice(1).join(',').trim();
-                            }
-                            const spaceParts = location.split(' ');
-                            if (spaceParts.length > 1) {
-                              return spaceParts.slice(1).join(' ');
-                            }
-                            return '';
+                            // Split address and take first part (before comma or space)
+                            const firstPart = location.split(',')[0].split(' ')[0];
+                            return `${firstPart} –`;
                           })()}
-                        </p>
-                        <p>
+                        </h3>
+                        <span className="font-bold text-sm text-charcoal flex-shrink-0">
                           {(() => {
                             const date = new Date(hunt.huntDate);
                             return `${date.getFullYear()}`;
+                          })()}
+                        </span>
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        <p>
+                          {(() => {
+                            const location = hunt.location || 'Okänd plats';
+                            // Get remaining part of address after first part, excluding zip codes
+                            const parts = location.split(',');
+                            if (parts.length > 1) {
+                              const remaining = parts.slice(1).join(',').trim();
+                              // More aggressive zip code removal - remove any segment containing digits
+                              const withoutZip = remaining.split(',')
+                                .map(part => part.trim())
+                                .filter(part => !part.match(/\d/) && part.length > 0)
+                                .join(', ');
+                              return withoutZip;
+                            }
+                            const spaceParts = location.split(' ');
+                            if (spaceParts.length > 1) {
+                              const remaining = spaceParts.slice(1).join(' ');
+                              // Remove any parts containing digits
+                              return remaining.split(' ').filter(part => !part.match(/\d/)).join(' ').trim();
+                            }
+                            return '';
                           })()}
                         </p>
                       </div>

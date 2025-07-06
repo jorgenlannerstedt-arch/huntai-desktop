@@ -11,7 +11,7 @@ import multer from "multer";
 import { generateGuestAccessPage, generateErrorPage } from './guest-page-generator';
 import { getGuestAccessUrl, getBaseUrl } from './url-helper';
 import { getWeatherData } from "./weather";
-import { classifyAnimalType } from "./openai-service";
+import { classifyAnimalType, estimateAnimalWeight } from "./openai-service";
 import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
@@ -161,6 +161,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         message: "Failed to classify animal",
         fallback: { animalType: "övrig", confidence: 0.1, explanation: "Klassificering misslyckades" }
+      });
+    }
+  });
+
+  // Animal weight estimation endpoint using AI
+  app.post("/api/estimate-weight", isAuthenticated, async (req: any, res) => {
+    try {
+      const { species, animalType, animalAge } = req.body;
+      
+      if (!species) {
+        return res.status(400).json({ message: "Species is required" });
+      }
+
+      const estimation = await estimateAnimalWeight(species, animalType, animalAge);
+      res.json(estimation);
+    } catch (error) {
+      console.error("Error estimating animal weight:", error);
+      res.status(500).json({ 
+        message: "Failed to estimate animal weight",
+        fallback: { estimatedWeight: 50, weightRange: { min: 30, max: 70 }, confidence: 0.1, explanation: "Viktskattning misslyckades" }
       });
     }
   });

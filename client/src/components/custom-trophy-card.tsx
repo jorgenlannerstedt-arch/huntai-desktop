@@ -50,7 +50,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       onClick={handleClick}
     >
       {/* PNG image with transparent background */}
-      <div className="relative overflow-hidden" style={{ width: "179px", height: "179px" }}>
+      <div className="relative overflow-hidden" style={{ width: "140px", height: "140px" }}>
         <img
           src={trophyCard.imageUrl}
           alt={species}
@@ -61,7 +61,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
       </div>
       
       {/* Text content below the illustration */}
-      <div className="flex flex-col items-center justify-center text-center mt-2" style={{ width: "179px" }}>
+      <div className="flex flex-col items-center justify-center text-center mt-2" style={{ width: "140px" }}>
         <h3 className="font-bold text-lg capitalize leading-tight text-black mb-1 text-center" style={{ transform: "translateY(2px)" }}>
           {species}
         </h3>
