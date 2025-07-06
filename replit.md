@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Arranged Plats and Pass fields on same row for more compact form layout
 - July 06, 2025: ✓ Added back missing fields: Animal Type (Djurtyp), Age (Ålder), and Weight (Vikt) to hunt form
 - July 06, 2025: ✓ Implemented two-column layout with form fields ("Art") on left and location picker map on right column
 - July 06, 2025: ✓ Completed hunt form with proper layout - map at top, location inputs, shooting distance, species selection, images, and notes below
