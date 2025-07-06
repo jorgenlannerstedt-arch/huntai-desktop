@@ -507,237 +507,132 @@ export default function HuntForm() {
               </div>
             )}
 
-            {/* Species, Age and Weight row */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-              {/* Species Selection */}
+            {/* Species Selection */}
+            <FormField
+              control={form.control}
+              name="species"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-charcoal font-medium">Art <span className="text-red-500">*</span></FormLabel>
+                  <Select onValueChange={(value) => {
+                    field.onChange(value);
+                    // Clear animal type when species changes
+                    form.setValue('animalType', '');
+                    setAnimalTypeClassification(null);
+                    // Auto-classify for klövvilt
+                    if (SPECIES_CATEGORIES.KLÖVVILT.includes(value as any)) {
+                      classifyAnimal(value);
+                    }
+                  }} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="focus:ring-forest">
+                        <SelectValue placeholder="Välj art" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="z-[9999]">
+                      {/* Klövvilt section */}
+                      <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
+                        Klövvilt
+                      </div>
+                      {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
+                        <SelectItem key={species} value={species}>
+                          {getSpeciesDisplayName(species)}
+                        </SelectItem>
+                      ))}
+                      
+                      {/* Småvilt section */}
+                      <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
+                        Småvilt
+                      </div>
+                      {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
+                        <SelectItem key={species} value={species}>
+                          {getSpeciesDisplayName(species)}
+                        </SelectItem>
+                      ))}
+                      
+                      {/* Rovdjur section */}
+                      <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
+                        Rovdjur
+                      </div>
+                      {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
+                        <SelectItem key={species} value={species}>
+                          {getSpeciesDisplayName(species)}
+                        </SelectItem>
+                      ))}
+                      
+                      {/* Fågel section */}
+                      <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
+                        Fågel
+                      </div>
+                      {SPECIES_CATEGORIES.FÅGEL.map((species) => (
+                        <SelectItem key={species} value={species}>
+                          {getSpeciesDisplayName(species)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* Animal Type for Klövvilt */}
+            {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) && (
               <FormField
                 control={form.control}
-                name="species"
+                name="animalType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Art <span className="text-red-500">*</span></FormLabel>
-                    <Select onValueChange={(value) => {
-                      field.onChange(value);
-                      // Clear animal type when species changes
-                      form.setValue('animalType', '');
-                      setAnimalTypeClassification(null);
-                      // Auto-classify for klövvilt
-                      if (SPECIES_CATEGORIES.KLÖVVILT.includes(value as any)) {
-                        classifyAnimal(value);
-                      }
-                    }} value={field.value}>
+                    <FormLabel className="text-charcoal font-medium">
+                      Djurtyp
+                      {isClassifying && <span className="ml-2 text-sm text-gray-500">(Klassificerar...)</span>}
+                      {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
+                        <span className="ml-2 text-sm text-amber-600">
+                          (AI-förslag: {Math.round(animalTypeClassification.confidence * 100)}% säkerhet)
+                        </span>
+                      )}
+                    </FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
                       <FormControl>
                         <SelectTrigger className="focus:ring-forest">
-                          <SelectValue placeholder="Välj art" />
+                          <SelectValue placeholder="Välj djurtyp" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="z-[9999]">
-                        {/* Klövvilt section */}
-                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50">
-                          Klövvilt
-                        </div>
-                        {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
-                          <SelectItem key={species} value={species}>
-                            {getSpeciesDisplayName(species)}
-                          </SelectItem>
-                        ))}
-                        
-                        {/* Småvilt section */}
-                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
-                          Småvilt
-                        </div>
-                        {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
-                          <SelectItem key={species} value={species}>
-                            {getSpeciesDisplayName(species)}
-                          </SelectItem>
-                        ))}
-                        
-                        {/* Rovdjur section */}
-                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
-                          Rovdjur
-                        </div>
-                        {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
-                          <SelectItem key={species} value={species}>
-                            {getSpeciesDisplayName(species)}
-                          </SelectItem>
-                        ))}
-                        
-                        {/* Fågel section */}
-                        <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 mt-1">
-                          Fågel
-                        </div>
-                        {SPECIES_CATEGORIES.FÅGEL.map((species) => (
-                          <SelectItem key={species} value={species}>
-                            {getSpeciesDisplayName(species)}
+                      <SelectContent>
+                        {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
+                          <SelectItem key={type} value={type}>
+                            {type}
                           </SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
+                    {animalTypeClassification && (
+                      <p className="text-xs text-gray-600 mt-1">
+                        {animalTypeClassification.explanation}
+                      </p>
+                    )}
                     <FormMessage />
                   </FormItem>
                 )}
               />
+            )}
 
-              {/* Animal Type for Klövvilt */}
-              {selectedSpecies && SPECIES_CATEGORIES.KLÖVVILT.includes(selectedSpecies as any) && (
+            {/* Age and Weight fields positioned below Art field */}
+            {!isBird && (
+              <div className="grid grid-cols-2 gap-4">
+                {/* Animal Age */}
                 <FormField
                   control={form.control}
-                  name="animalType"
+                  name="animalAge"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-charcoal font-medium">
-                        Djurtyp
-                        {isClassifying && <span className="ml-2 text-sm text-gray-500">(Klassificerar...)</span>}
-                        {animalTypeClassification && animalTypeClassification.confidence < 0.7 && (
-                          <span className="ml-2 text-sm text-amber-600">
-                            (AI-förslag: {Math.round(animalTypeClassification.confidence * 100)}% säkerhet)
-                          </span>
-                        )}
-                      </FormLabel>
-                      <Select onValueChange={field.onChange} value={field.value || ""} disabled={isClassifying}>
-                        <FormControl>
-                          <SelectTrigger className="focus:ring-forest">
-                            <SelectValue placeholder="Välj djurtyp" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {getAnimalTypesForSpecies(selectedSpecies || "").map((type) => (
-                            <SelectItem key={type} value={type}>
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {animalTypeClassification && (
-                        <p className="text-xs text-gray-600 mt-1">
-                          {animalTypeClassification.explanation}
-                        </p>
-                      )}
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
-
-              {/* Age and Weight fields positioned below Art field */}
-              {!isBird && (
-                <div className="grid grid-cols-2 gap-4">
-                  {/* Animal Age */}
-                  <FormField
-                    control={form.control}
-                    name="animalAge"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number" 
-                            min="0"
-                            placeholder="t.ex. 3" 
-                            className="focus:ring-forest h-11 text-base"
-                            {...field}
-                            onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  {/* Animal Weight with AI Button */}
-                  <FormField
-                    control={form.control}
-                    name="animalWeight"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                        <FormControl>
-                          <div className="flex gap-2">
-                            <Input 
-                              type="number" 
-                              min="0"
-                              step="0.1"
-                              placeholder="t.ex. 75.5" 
-                              className="focus:ring-forest h-11 text-base flex-1"
-                              {...field}
-                              onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
-                            />
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="h-11 px-3 text-sm font-medium bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700"
-                              onClick={async () => {
-                                if (!selectedSpecies) {
-                                  toast({
-                                    title: "Välj art först",
-                                    description: "Du måste välja en art innan viktskattning kan göras.",
-                                    variant: "destructive",
-                                  });
-                                  return;
-                                }
-
-                                const animalType = form.getValues("animalType");
-                                const age = form.getValues("animalAge");
-
-                                try {
-                                  const response = await fetch(`/api/estimate-weight`, {
-                                    method: "POST",
-                                    headers: {
-                                      "Content-Type": "application/json",
-                                    },
-                                    body: JSON.stringify({
-                                      species: selectedSpecies,
-                                      animalType,
-                                      age,
-                                    }),
-                                  });
-
-                                  if (response.ok) {
-                                    const result = await response.json();
-                                    if (result.estimatedWeight) {
-                                      form.setValue("animalWeight", result.estimatedWeight);
-                                      toast({
-                                        title: "Vikt skattad",
-                                        description: `Uppskattat vikt: ${result.estimatedWeight} kg (baserat på art${animalType ? `, typ: ${animalType}` : ''}${age ? `, ålder: ${age} år` : ''})`,
-                                      });
-                                    }
-                                  }
-                                } catch (error) {
-                                  console.error('Error estimating weight:', error);
-                                  toast({
-                                    title: "Fel vid viktskattning",
-                                    description: "Kunde inte skatta vikt automatiskt. Fyll i manuellt.",
-                                    variant: "destructive",
-                                  });
-                                }
-                              }}
-                            >
-                              AI
-                            </Button>
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-              )}
-              
-              {/* Show Bird Count for birds */}
-              {isBird && (
-                <FormField
-                  control={form.control}
-                  name="birdCount"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Antal</FormLabel>
+                      <FormLabel className="text-charcoal font-medium">Uppskattad ålder (år)</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 
-                          min="1"
-                          placeholder="t.ex. 2" 
-                          className="focus:ring-forest"
+                          min="0"
+                          placeholder="t.ex. 3" 
+                          className="focus:ring-forest h-11 text-base"
                           {...field}
                           onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
                         />
@@ -746,15 +641,120 @@ export default function HuntForm() {
                     </FormItem>
                   )}
                 />
-              )}
+                
+                {/* Animal Weight with AI Button */}
+                <FormField
+                  control={form.control}
+                  name="animalWeight"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                      <FormControl>
+                        <div className="flex gap-2">
+                          <Input 
+                            type="number" 
+                            min="0"
+                            step="0.1"
+                            placeholder="t.ex. 75.5" 
+                            className="focus:ring-forest h-11 text-base flex-1"
+                            {...field}
+                            onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="h-11 px-3 text-sm font-medium bg-blue-50 hover:bg-blue-100 border-blue-200 text-blue-700"
+                            onClick={async () => {
+                              if (!selectedSpecies) {
+                                toast({
+                                  title: "Välj art först",
+                                  description: "Du måste välja en art innan viktskattning kan göras.",
+                                  variant: "destructive",
+                                });
+                                return;
+                              }
 
+                              const animalType = form.getValues("animalType");
+                              const age = form.getValues("animalAge");
+
+                              try {
+                                const response = await fetch(`/api/estimate-weight`, {
+                                  method: "POST",
+                                  headers: {
+                                    "Content-Type": "application/json",
+                                  },
+                                  body: JSON.stringify({
+                                    species: selectedSpecies,
+                                    animalType,
+                                    age,
+                                  }),
+                                });
+
+                                if (response.ok) {
+                                  const result = await response.json();
+                                  if (result.estimatedWeight) {
+                                    form.setValue("animalWeight", result.estimatedWeight);
+                                    toast({
+                                      title: "Vikt skattad",
+                                      description: `Uppskattat vikt: ${result.estimatedWeight} kg (baserat på art${animalType ? `, typ: ${animalType}` : ''}${age ? `, ålder: ${age} år` : ''})`,
+                                    });
+                                  }
+                                }
+                              } catch (error) {
+                                console.error('Error estimating weight:', error);
+                                toast({
+                                  title: "Fel vid viktskattning",
+                                  description: "Kunde inte skatta vikt automatiskt. Fyll i manuellt.",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
+                          >
+                            AI
+                          </Button>
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            )}
+            
+            {/* Show Bird Count for birds */}
+            {isBird && (
+              <FormField
+                control={form.control}
+                name="birdCount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Antal</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        min="1"
+                        placeholder="t.ex. 2" 
+                        className="focus:ring-forest"
+                        {...field}
+                        onChange={(e) => field.onChange(e.target.value ? parseInt(e.target.value) : undefined)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            
+            {/* Hunting Property, Date and Time row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {/* Hunting Property Selection */}
               <FormField
                 control={form.control}
                 name="propertyId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark (Valfritt)</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Jaktmark (Valfritt)</FormLabel>
                     <Select onValueChange={(value) => {
                       const propertyId = value === "none" ? undefined : parseInt(value);
                       field.onChange(propertyId);
@@ -766,7 +766,7 @@ export default function HuntForm() {
                     }} value={field.value?.toString() || "none"}>
                       <FormControl>
                         <SelectTrigger className="focus:ring-forest">
-                          <SelectValue placeholder="Välj jaktmark eller lämna tom" />
+                          <SelectValue placeholder="Välj jaktmark" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -783,31 +783,6 @@ export default function HuntForm() {
                 )}
               />
 
-              {/* Hunting Stand Input - shown when property is selected */}
-              {selectedPropertyId && (
-                <FormField
-                  control={form.control}
-                  name="pass"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Pass (Valfritt)</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="Ange pass/ståndplats" 
-                          className="focus:ring-forest"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
-            </div>
-
-            {/* Date and Time row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {/* Date */}
               <FormField
                 control={form.control}
@@ -848,57 +823,34 @@ export default function HuntForm() {
               />
             </div>
 
+            {/* Hunting Stand Input - shown when property is selected */}
+            {selectedPropertyId && (
+              <FormField
+                control={form.control}
+                name="pass"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Pass (Valfritt)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="Ange pass/ståndplats" 
+                        className="focus:ring-forest"
+                        {...field}
+                        value={field.value || ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+            </div>
+
+
+
 
             
-            {/* Location Picker with Leaflet/OpenStreetMap */}
-            <div className="space-y-4">
-              <LeafletLocationPicker 
-                key={mapKey}
-                onLocationSelect={handleLocationSelect}
-                initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
-                initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
-              />
-              
-              {/* Location and Pass Input */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="location"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="Ange eller redigera platsnamn" 
-                          className="focus:ring-forest"
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                
-                <FormField
-                  control={form.control}
-                  name="pass"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                      <FormControl>
-                        <Input 
-                          placeholder="t.ex. Tallpasset, Stenen" 
-                          className="focus:ring-forest"
-                          {...field}
-                          value={field.value || ""}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </div>
+
 
 
             
@@ -1262,57 +1214,57 @@ export default function HuntForm() {
                 )}
               </Button>
             </div>
-              </div>
+            </div>
 
-              {/* Right Column - Location Picker */}
-              <div className="space-y-4">
-                <LeafletLocationPicker 
-                  key={mapKey}
-                  onLocationSelect={handleLocationSelect}
-                  initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
-                  initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
+            {/* Right Column - Location Picker */}
+            <div className="space-y-4">
+              <LeafletLocationPicker 
+                key={mapKey}
+                onLocationSelect={handleLocationSelect}
+                initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
+                initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
+              />
+              
+              {/* Location and Pass Input */}
+              <div className="grid grid-cols-1 gap-4">
+                <FormField
+                  control={form.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="Ange eller redigera platsnamn" 
+                          className="focus:ring-forest"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
                 
-                {/* Location and Pass Input */}
-                <div className="grid grid-cols-1 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="location"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Ange eller redigera platsnamn" 
-                            className="focus:ring-forest"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="pass"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="T.ex. Björkpass, Granstenen" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+                <FormField
+                  control={form.control}
+                  name="pass"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="T.ex. Björkpass, Granstenen" 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
+            </div>
             </div>
           </form>
         </Form>
