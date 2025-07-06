@@ -762,7 +762,7 @@ export default function HuntForm() {
                 name="propertyId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark (Valfritt)</FormLabel>
+                    <FormLabel className="text-charcoal font-medium">Lägg till i Jaktmark</FormLabel>
                     <Select onValueChange={(value) => {
                       const propertyId = value === "none" ? undefined : parseInt(value);
                       field.onChange(propertyId);
