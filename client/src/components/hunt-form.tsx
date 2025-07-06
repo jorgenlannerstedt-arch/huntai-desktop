@@ -690,7 +690,7 @@ export default function HuntForm() {
                     />
                   )}
 
-                  {/* Age and Weight - Two Column Layout */}
+                  {/* Age and Weight - Custom Layout */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     
                     {/* Animal Age */}
@@ -722,14 +722,14 @@ export default function HuntForm() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                          <div className="space-y-2">
+                          <div className="grid grid-cols-[1fr_auto] gap-2">
                             <FormControl>
                               <Input 
                                 type="number" 
                                 min="0"
                                 step="0.1"
                                 placeholder="t.ex. 75.5" 
-                                className="focus:ring-forest h-11 text-base w-full"
+                                className="focus:ring-forest h-11 text-base"
                                 {...field}
                                 onChange={(e) => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)}
                               />
@@ -737,12 +737,12 @@ export default function HuntForm() {
                             <Button
                               type="button"
                               variant="outline"
-                              size="sm"
+                              size="default"
                               onClick={() => estimateWeight()}
                               disabled={!watchedSpecies || weightEstimationMutation.isPending}
-                              className="text-xs px-3 py-1 h-8 whitespace-nowrap w-full"
+                              className="text-sm px-3 py-2 h-11 whitespace-nowrap"
                             >
-                              {weightEstimationMutation.isPending ? "Beräknar..." : "AI Viktskattning"}
+                              {weightEstimationMutation.isPending ? "..." : "AI"}
                             </Button>
                           </div>
                           <FormMessage />
