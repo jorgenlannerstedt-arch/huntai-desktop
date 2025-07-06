@@ -33,6 +33,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   const [layerGroup, setLayerGroup] = useState<any>(null);
   const [mapType, setMapType] = useState<'terrain' | 'satellite'>('terrain');
   const [currentTileLayer, setCurrentTileLayer] = useState<any>(null);
+  const [hasUserInteracted, setHasUserInteracted] = useState(!!initialPosition || !!initialShotPosition);
 
   // Function to switch between terrain and satellite map types
   const switchMapType = (newMapType: 'terrain' | 'satellite') => {
@@ -174,6 +175,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
+    setHasUserInteracted(true); // Mark that user has interacted with the map
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -322,6 +324,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
     
     setIsSearching(true);
     setShowSuggestions(false);
+    setHasUserInteracted(true); // Mark that user has interacted with the map
     
     try {
       // Use Nominatim geocoding for search with better parameters
@@ -418,6 +421,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   };
 
   const selectSuggestion = (suggestion: any) => {
+    setHasUserInteracted(true); // Mark that user has interacted with the map
     const lat = parseFloat(suggestion.lat);
     const lng = parseFloat(suggestion.lon);
     
@@ -862,6 +866,21 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             ref={mapRef} 
             className="w-full h-96 rounded-lg border border-gray-300"
           />
+          
+          {/* Dimming Overlay */}
+          {!hasUserInteracted && (
+            <div className="absolute inset-0 bg-gray-500/40 rounded-lg flex items-center justify-center z-[999]">
+              <div className="bg-white/95 backdrop-blur-sm p-4 rounded-lg shadow-lg text-center">
+                <p className="text-sm font-medium text-gray-700 mb-2">
+                  Använd "Hitta min plats" eller sök efter en plats för att aktivera kartan
+                </p>
+                <div className="flex items-center justify-center gap-2 text-xs text-gray-500">
+                  <MapPin className="w-4 h-4" />
+                  <span>Kartan aktiveras när du väljer en plats</span>
+                </div>
+              </div>
+            </div>
+          )}
           
           {/* Distance Display - Top Left Corner */}
           {distance !== null && (
