@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 06, 2025: ✓ Completed hunt form with proper layout - map at top, location inputs, shooting distance, species selection, images, and notes below
 - July 06, 2025: ✓ Restructured hunt form to single-column layout with location picker map at the top left as requested
 - July 06, 2025: ✓ Finalized hunt form layout - right column contains only location picker map, left column contains all form fields including location inputs, shooting distance, and images
 - July 06, 2025: ✓ Fixed critical syntax errors in hunt-form.tsx and completed proper two-column layout structure

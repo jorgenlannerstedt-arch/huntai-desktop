@@ -42,16 +42,144 @@ export default function HuntForm() {
   const [selectedShotSession, setSelectedShotSession] = useState<string | null>(null);
   const [mapKey, setMapKey] = useState(0);
 
+  const [huntImages, setHuntImages] = useState<File[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       huntDate: new Date().toISOString().split('T')[0],
       huntTime: new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' }),
       species: "",
+      animalType: "",
+      animalAge: undefined,
+      animalWeight: undefined,
+      birdCount: 1,
+      weapon: "",
+      shotsFired: 1,
+      hitLocation: "",
+      dogBreed: "",
+      dogAge: undefined,
+      dogOwner: "",
+      dogRole: "",
+      weatherTemp: undefined,
+      weatherWindDirection: undefined,
+      weatherWindSpeed: undefined,
+      weatherHumidity: undefined,
+      weatherPressure: undefined,
+
       location: "",
+      pass: "",
+      latitude: undefined,
+      longitude: undefined,
+      propertyId: undefined,
+      shootingDistance: 50,
       notes: "",
     },
   });
+
+  const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
+    if (shotLat !== undefined && shotLng !== undefined) {
+      setSelectedLocation({ lat: huntLat, lng: huntLng, address });
+      form.setValue('latitude', huntLat);
+      form.setValue('longitude', huntLng);
+      
+      setShotLocation({ lat: shotLat, lng: shotLng });
+      form.setValue('shotLatitude', shotLat);
+      form.setValue('shotLongitude', shotLng);
+      
+      const distance = calculateDistance(huntLat, huntLng, shotLat, shotLng);
+      form.setValue('shootingDistance', Math.round(distance));
+    } else {
+      setSelectedLocation({ lat: huntLat, lng: huntLng, address });
+      form.setValue('latitude', huntLat);
+      form.setValue('longitude', huntLng);
+    }
+    
+    if (address) {
+      form.setValue('location', address);
+    }
+  };
+
+  const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+    const R = 6371000;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  };
+
+  const handleImageUpload = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    setHuntImages(prev => [...prev, ...files]);
+  };
+
+  const removeImage = (index: number) => {
+    setHuntImages(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const createHuntMutation = useMutation({
+    mutationFn: async (data: FormData) => {
+      const huntData = {
+        ...data,
+        huntDate: data.huntDate,
+        huntImageUrl: null,
+        shootingDistance: data.shootingDistance ? Number(data.shootingDistance) : undefined,
+        shotsFired: data.shotsFired ? Number(data.shotsFired) : undefined,
+        animalAge: data.animalAge ? Number(data.animalAge) : undefined,
+        animalWeight: data.animalWeight ? Number(data.animalWeight) : undefined,
+        latitude: data.latitude ? Number(data.latitude) : undefined,
+        longitude: data.longitude ? Number(data.longitude) : undefined,
+      };
+      
+      const response = await apiRequest("/api/hunts", "POST", huntData);
+      const hunt = await response.json();
+      
+      if (huntImages.length > 0) {
+        for (const file of huntImages) {
+          const formData = new FormData();
+          formData.append('image', file);
+          
+          const imageResponse = await fetch(`/api/hunts/${hunt.id}/images`, {
+            method: 'POST',
+            body: formData,
+          });
+          
+          if (!imageResponse.ok) {
+            console.warn('Failed to upload image:', file.name);
+          }
+        }
+      }
+      
+      return hunt;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
+      toast({
+        title: "Jaktminne tillagt",
+        description: "Ditt jaktminne har sparats framgångsrikt.",
+      });
+      form.reset();
+      setHuntImages([]);
+      setSelectedLocation(null);
+      setShotLocation(null);
+    },
+    onError: (error) => {
+      console.error('Hunt creation error:', error);
+      toast({
+        title: "Fel",
+        description: "Kunde inte spara jaktminnet. Försök igen.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = (data: FormData) => {
+    createHuntMutation.mutate(data);
+  };
 
   return (
     <Card className="w-full">
@@ -70,6 +198,76 @@ export default function HuntForm() {
 
             {/* Form Fields */}
             <div className="space-y-4">
+              {/* Location and Pass Input */}
+              <div className="grid grid-cols-1 gap-4">
+                <FormField
+                  control={form.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="Ange eller redigera platsnamn" 
+                          className="focus:ring-forest"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="pass"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                      <FormControl>
+                        <Input 
+                          placeholder="T.ex. Björkpass, Granstenen" 
+                          className="focus:ring-forest"
+                          {...field}
+                          value={field.value || ""}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              {/* Shooting Distance */}
+              <div className="w-full">
+                <FormField
+                  control={form.control}
+                  name="shootingDistance"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">
+                        Skjutavstånd: {field.value || 50} meter
+                      </FormLabel>
+                      <FormControl>
+                        <Slider
+                          min={5}
+                          max={1000}
+                          step={5}
+                          value={[field.value || 50]}
+                          onValueChange={(value) => field.onChange(value[0])}
+                          className="w-full"
+                        />
+                      </FormControl>
+                      <div className="flex justify-between text-sm text-gray-500 mt-1">
+                        <span>5m</span>
+                        <span>1000m</span>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
               {/* Species Selection */}
               <FormField
                 control={form.control}
@@ -96,13 +294,113 @@ export default function HuntForm() {
                 )}
               />
 
+              {/* Hunt Images Upload */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-gray-700">
+                  Bilder av fällt vilt (valfritt)
+                </label>
+                
+                <div className="flex flex-col space-y-4">
+                  {huntImages.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      {huntImages.map((file, index) => (
+                        <div key={index} className="relative">
+                          <img
+                            src={URL.createObjectURL(file)}
+                            alt={`Hunt image ${index + 1}`}
+                            className="w-full h-24 object-cover rounded-lg border"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeImage(index)}
+                            className="absolute -top-2 -right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 transition-colors"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  
+                  <div 
+                    onClick={() => fileInputRef.current?.click()}
+                    className="border-2 border-dashed border-gray-300 hover:border-forest rounded-lg p-8 cursor-pointer transition-colors bg-gray-50 hover:bg-gray-100"
+                  >
+                    {huntImages.length === 0 ? (
+                      <div className="text-center">
+                        <Camera className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                        <p className="text-gray-600 font-medium mb-2">
+                          Klicka för att ladda upp bilder
+                        </p>
+                        <p className="text-sm text-gray-500">
+                          Du kan välja flera bilder samtidigt. Stöder JPG, PNG upp till 5MB per bild
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="text-center">
+                        <Camera className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                        <p className="text-gray-600 text-sm">
+                          Klicka för att ladda upp fler bilder
+                        </p>
+                      </div>
+                    )}
+                    
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Notes */}
+              <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-charcoal font-medium">Anteckningar (Valfritt)</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        rows={4} 
+                        placeholder="Ytterligare detaljer om jakten..." 
+                        className="focus:ring-forest resize-none"
+                        {...field}
+                        value={field.value || ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               {/* Submit Button */}
               <div className="flex justify-end">
                 <Button 
                   type="submit" 
                   className="bg-forest hover:bg-orange-500 text-white font-medium px-8 py-3"
+                  disabled={createHuntMutation.isPending}
                 >
-                  Lägg till Jaktminne
+                  {createHuntMutation.isPending ? (
+                    <>
+                      <svg className="animate-spin -ml-1 mr-3 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Lägger till...
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                      </svg>
+                      Lägg till Jaktminne
+                    </>
+                  )}
                 </Button>
               </div>
             </div>
