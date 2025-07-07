@@ -453,7 +453,7 @@ export default function HuntForm() {
                         <FormLabel className="text-charcoal font-medium">Vapen</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="T.ex. Mauser M18" 
+                            placeholder="T.ex. Tikka T3x" 
                             className="focus:ring-forest"
                             {...field}
                             value={field.value || ""}
