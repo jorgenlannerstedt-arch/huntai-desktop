@@ -1,0 +1,408 @@
+import { useState, useRef, useEffect } from "react";
+import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { 
+  RotateCcw, 
+  Maximize2, 
+  Eye, 
+  EyeOff, 
+  Plus, 
+  Search, 
+  MapPin, 
+  Save,
+  Trash2,
+  Map,
+  Satellite,
+  Target,
+  Navigation,
+  Undo,
+  Redo
+} from "lucide-react";
+
+interface IntegratedMapEditorProps {
+  initialBoundary?: number[][];
+  initialCenter?: [number, number];
+  onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
+  enableFullFeatures?: boolean;
+  showControls?: boolean;
+  className?: string;
+}
+
+function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
+  useMapEvents({
+    click: (e) => {
+      onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+  });
+  return null;
+}
+
+// Fix for Leaflet default markers
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
+
+export default function IntegratedMapEditor({
+  initialBoundary = [],
+  initialCenter = [59.3293, 18.0686],
+  onBoundaryComplete,
+  enableFullFeatures = false,
+  showControls = true,
+  className = ""
+}: IntegratedMapEditorProps) {
+  // Core state
+  const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
+  const [center, setCenter] = useState<[number, number]>(initialCenter);
+  const [zoom, setZoom] = useState(12);
+  const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
+  const [searchQuery, setSearchQuery] = useState("");
+  
+  // Drawing states
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
+  const [currentArea, setCurrentArea] = useState<number[][]>([]);
+  const [huntingStands, setHuntingStands] = useState<any[]>([]);
+  const [areas, setAreas] = useState<any[]>([]);
+  
+  // UI states
+  const [showBoundary, setShowBoundary] = useState(true);
+  const [showAreas, setShowAreas] = useState(true);
+  const [showStands, setShowStands] = useState(true);
+  const [showControls_, setShowControls_] = useState(showControls);
+  
+  // History for undo/redo
+  const [coordinatesHistory, setCoordinatesHistory] = useState<number[][][]>([initialBoundary]);
+  const [historyIndex, setHistoryIndex] = useState(0);
+  
+  const mapRef = useRef<any>(null);
+
+  const handleMapClick = (lat: number, lng: number) => {
+    if (drawingMode === 'boundary') {
+      const newCoordinates = [...coordinates, [lat, lng]];
+      setCoordinates(newCoordinates);
+      
+      // Update history
+      const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+      newHistory.push(newCoordinates);
+      setCoordinatesHistory(newHistory);
+      setHistoryIndex(newHistory.length - 1);
+      
+      // Calculate center
+      if (newCoordinates.length >= 3) {
+        const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+        
+        onBoundaryComplete(newCoordinates, newCenter);
+      }
+    } else if (drawingMode === 'stand') {
+      const newStand = {
+        id: Date.now(),
+        name: `Pass ${huntingStands.length + 1}`,
+        latitude: lat,
+        longitude: lng,
+        description: 'Nytt pass'
+      };
+      setHuntingStands([...huntingStands, newStand]);
+    }
+  };
+
+  const handleUndo = () => {
+    if (historyIndex > 0) {
+      const newIndex = historyIndex - 1;
+      setHistoryIndex(newIndex);
+      const prevCoordinates = coordinatesHistory[newIndex];
+      setCoordinates(prevCoordinates);
+      
+      if (prevCoordinates.length >= 3) {
+        const latSum = prevCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = prevCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const newCenter = { lat: latSum / prevCoordinates.length, lng: lngSum / prevCoordinates.length };
+        onBoundaryComplete(prevCoordinates, newCenter);
+      }
+    }
+  };
+
+  const handleRedo = () => {
+    if (historyIndex < coordinatesHistory.length - 1) {
+      const newIndex = historyIndex + 1;
+      setHistoryIndex(newIndex);
+      const nextCoordinates = coordinatesHistory[newIndex];
+      setCoordinates(nextCoordinates);
+      
+      if (nextCoordinates.length >= 3) {
+        const latSum = nextCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = nextCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const newCenter = { lat: latSum / nextCoordinates.length, lng: lngSum / nextCoordinates.length };
+        onBoundaryComplete(nextCoordinates, newCenter);
+      }
+    }
+  };
+
+  const handleClearBoundary = () => {
+    setCoordinates([]);
+    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+    newHistory.push([]);
+    setCoordinatesHistory(newHistory);
+    setHistoryIndex(newHistory.length - 1);
+    onBoundaryComplete([], { lat: center[0], lng: center[1] });
+  };
+
+  const handleSearch = async () => {
+    if (!searchQuery.trim()) return;
+    
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1`
+      );
+      const data = await response.json();
+      
+      if (data && data.length > 0) {
+        const result = data[0];
+        const newCenter: [number, number] = [parseFloat(result.lat), parseFloat(result.lon)];
+        setCenter(newCenter);
+        setZoom(14);
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+    }
+  };
+
+  return (
+    <div className={`relative h-full w-full ${className}`}>
+      {/* Controls Sidebar */}
+      {showControls_ && (
+        <div className="absolute top-4 left-4 z-[1000] bg-white rounded-lg shadow-lg p-4 max-w-xs">
+          <div className="space-y-4">
+            {/* Search */}
+            <div className="space-y-2">
+              <Label className="text-sm font-medium">Sök plats</Label>
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Sök efter plats..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                  className="text-sm"
+                />
+                <Button size="sm" onClick={handleSearch}>
+                  <Search className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Drawing Mode */}
+            <div className="space-y-2">
+              <Label className="text-sm font-medium">Ritläge</Label>
+              <div className="grid grid-cols-1 gap-1">
+                <Button
+                  variant={drawingMode === 'boundary' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setDrawingMode('boundary')}
+                  className="text-xs"
+                >
+                  <Target className="h-3 w-3 mr-1" />
+                  Gränser
+                </Button>
+                {enableFullFeatures && (
+                  <>
+                    <Button
+                      variant={drawingMode === 'area' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setDrawingMode('area')}
+                      className="text-xs"
+                    >
+                      <MapPin className="h-3 w-3 mr-1" />
+                      Områden
+                    </Button>
+                    <Button
+                      variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setDrawingMode('stand')}
+                      className="text-xs"
+                    >
+                      <Navigation className="h-3 w-3 mr-1" />
+                      Pass
+                    </Button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Undo/Redo */}
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleUndo}
+                disabled={historyIndex <= 0}
+                className="flex-1"
+              >
+                <Undo className="h-3 w-3 mr-1" />
+                Ångra
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleRedo}
+                disabled={historyIndex >= coordinatesHistory.length - 1}
+                className="flex-1"
+              >
+                <Redo className="h-3 w-3 mr-1" />
+                Gör om
+              </Button>
+            </div>
+
+            {/* Clear */}
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={handleClearBoundary}
+              className="w-full"
+            >
+              <Trash2 className="h-3 w-3 mr-1" />
+              Rensa gränser
+            </Button>
+
+            {/* Visibility toggles */}
+            {enableFullFeatures && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa gränser</Label>
+                  <Switch checked={showBoundary} onCheckedChange={setShowBoundary} />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa områden</Label>
+                  <Switch checked={showAreas} onCheckedChange={setShowAreas} />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa pass</Label>
+                  <Switch checked={showStands} onCheckedChange={setShowStands} />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Map Type Toggle */}
+      <div className="absolute top-4 right-4 z-[1000] flex gap-1 bg-white rounded-md p-1 shadow-lg">
+        <Button
+          variant={mapType === 'street' ? 'default' : 'ghost'}
+          size="sm"
+          onClick={() => setMapType('street')}
+          className="text-xs px-2 py-1 h-auto"
+        >
+          <Map className="h-3 w-3 mr-1" />
+          Karta
+        </Button>
+        <Button
+          variant={mapType === 'satellite' ? 'default' : 'ghost'}
+          size="sm"
+          onClick={() => setMapType('satellite')}
+          className="text-xs px-2 py-1 h-auto"
+        >
+          <Satellite className="h-3 w-3 mr-1" />
+          Satellit
+        </Button>
+      </div>
+
+      {/* Status info */}
+      <div className="absolute bottom-4 left-4 z-[1000] bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
+        <div className="text-sm font-medium text-gray-900">
+          {drawingMode === 'boundary' && `Gränspunkter: ${coordinates.length}`}
+          {drawingMode === 'stand' && `Pass: ${huntingStands.length}`}
+          {drawingMode === 'area' && `Områden: ${areas.length}`}
+        </div>
+        {drawingMode === 'boundary' && coordinates.length >= 3 && (
+          <div className="text-xs text-green-600 mt-1">
+            ✓ Gränser definierade
+          </div>
+        )}
+      </div>
+
+      {/* Map */}
+      <MapContainer
+        ref={mapRef}
+        center={center}
+        zoom={zoom}
+        className="h-full w-full"
+        style={{ height: '100%' }}
+      >
+        {mapType === 'street' ? (
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+        ) : (
+          <TileLayer
+            attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          />
+        )}
+
+        <MapClickHandler onMapClick={handleMapClick} />
+
+        {/* Boundary polygon */}
+        {showBoundary && coordinates.length >= 3 && (
+          <Polygon
+            positions={coordinates as [number, number][]}
+            pathOptions={{
+              color: '#ff7800',
+              weight: 3,
+              opacity: 0.8,
+              fillColor: '#ff7800',
+              fillOpacity: 0.2
+            }}
+          >
+            <Popup>
+              <div className="p-2">
+                <h3 className="font-semibold">Markgränser</h3>
+                <p className="text-sm text-gray-600">{coordinates.length} punkter definierade</p>
+              </div>
+            </Popup>
+          </Polygon>
+        )}
+
+        {/* Boundary points */}
+        {showBoundary && coordinates.map((coord, index) => (
+          <Marker key={index} position={[coord[0], coord[1]]}>
+            <Popup>
+              <div className="p-2">
+                <h3 className="font-semibold">Gränspunkt {index + 1}</h3>
+                <p className="text-sm text-gray-600">
+                  Lat: {coord[0].toFixed(6)}<br />
+                  Lng: {coord[1].toFixed(6)}
+                </p>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
+
+        {/* Hunting stands */}
+        {enableFullFeatures && showStands && huntingStands.map((stand) => (
+          <Marker
+            key={stand.id}
+            position={[stand.latitude, stand.longitude]}
+          >
+            <Popup>
+              <div className="p-2">
+                <h3 className="font-semibold">{stand.name}</h3>
+                <p className="text-sm text-gray-600">{stand.description}</p>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </div>
+  );
+}

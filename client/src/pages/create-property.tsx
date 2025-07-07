@@ -11,8 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
-import StableMap from "@/components/stable-map";
-import FullscreenMapEditor from "@/components/fullscreen-map-editor";
+import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
 import { MapPin, Check, Search, Edit } from "lucide-react";
@@ -25,7 +24,7 @@ export default function CreatePropertyPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [showMapEditor, setShowMapEditor] = useState(false);
+
 
   const { data: propertyBackground } = useQuery({
     queryKey: ['/api/property-background'],
@@ -231,29 +230,21 @@ export default function CreatePropertyPage() {
                       </div>
                     </div>
 
-                    {/* Right Column - Map */}
+                    {/* Right Column - Integrated Map Editor */}
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-lg font-medium text-charcoal">Rita upp markgränser</h3>
-                        <Button
-                          type="button"
-                          onClick={() => setShowMapEditor(true)}
-                          className="bg-orange-600 hover:bg-orange-700 text-white"
-                          size="sm"
-                        >
-                          <Edit className="h-4 w-4 mr-2" />
-                          Redigera kartan
-                        </Button>
-                      </div>
-                      <div className="h-[600px] border rounded-lg overflow-hidden bg-white">
-                        <StableMap
-                          editMode={true}
-                          onBoundaryComplete={handleBoundaryComplete}
-                          initialCenter={[form.watch("centerLatitude"), form.watch("centerLongitude")]}
-                          initialZoom={12}
-                          enableFullscreen={true}
-                          className="h-full"
-                        />
+                      <h3 className="text-lg font-medium text-charcoal">Rita upp markgränser, områden och pass</h3>
+                      <div className="h-[600px] border rounded-lg overflow-hidden bg-white relative">
+                        {/* Embedded map editor with all controls */}
+                        <div className="absolute inset-0">
+                          <IntegratedMapEditor
+                            initialBoundary={form.watch("boundaryCoordinates") || []}
+                            initialCenter={[form.watch("centerLatitude") || 59.3293, form.watch("centerLongitude") || 18.0686]}
+                            onBoundaryComplete={handleBoundaryComplete}
+                            enableFullFeatures={true}
+                            showControls={true}
+                            className="h-full"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -275,28 +266,7 @@ export default function CreatePropertyPage() {
           </Card>
         </div>
 
-        {/* Fullscreen Map Editor */}
-        <FullscreenMapEditor
-          isOpen={showMapEditor}
-          onClose={() => setShowMapEditor(false)}
-          property={{
-            id: 0,
-            name: form.watch("name") || "Ny jaktmark",
-            boundaryCoordinates: form.watch("boundaryCoordinates") || [],
-            centerLatitude: form.watch("centerLatitude") || 59.3293,
-            centerLongitude: form.watch("centerLongitude") || 18.0686,
-          }}
-          existingAreas={[]}
-          huntingStands={[]}
-          onSave={(coordinates: number[][], center: { lat: number; lng: number }) => {
-            handleBoundaryComplete(coordinates, center);
-            setShowMapEditor(false);
-            toast({
-              title: "Markgränser uppdaterade",
-              description: "Nya gränser har sparats framgångsrikt.",
-            });
-          }}
-        />
+
       </div>
     </>
   );
