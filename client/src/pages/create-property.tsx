@@ -14,7 +14,8 @@ import BackButton from "@/components/back-button";
 import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
-import { MapPin, Check, Search, Edit, Save } from "lucide-react";
+import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2 } from "lucide-react";
+import { Label } from "@/components/ui/label";
 import { z } from "zod";
 
 const createPropertySchema = createInsertSchema(huntingProperties);
@@ -24,6 +25,41 @@ export default function CreatePropertyPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
+
+  const handleSearch = async () => {
+    if (!searchQuery.trim()) return;
+    
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1`);
+      const data = await response.json();
+      
+      if (data.length > 0) {
+        const { lat, lon } = data[0];
+        // Update form with new coordinates
+        form.setValue('centerLatitude', parseFloat(lat));
+        form.setValue('centerLongitude', parseFloat(lon));
+        toast({
+          title: "Plats hittad",
+          description: `Centrerat kartan på ${data[0].display_name}`,
+        });
+      } else {
+        toast({
+          title: "Plats inte hittad",
+          description: "Försök med en annan sökterm",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      toast({
+        title: "Sökfel",
+        description: "Kunde inte söka efter platsen",
+        variant: "destructive",
+      });
+    }
+  };
 
 
   const { data: propertyBackground } = useQuery({
@@ -130,7 +166,7 @@ export default function CreatePropertyPage() {
             <CardContent>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Left Column - Form Fields */}
                     <div className="space-y-4">
                       <FormField
@@ -214,18 +250,108 @@ export default function CreatePropertyPage() {
                       </div>
                     </div>
 
-                    {/* Right Column - Integrated Map Editor */}
+                    {/* Middle Column - Search Controls */}
+                    <div className="space-y-4">
+                      <h3 className="text-sm font-medium text-charcoal">Kartkontroller</h3>
+                      <div className="bg-white border rounded-lg p-4 space-y-4">
+                        {/* Search Box */}
+                        <div className="space-y-2">
+                          <Label className="text-sm font-medium">Sök plats</Label>
+                          <div className="flex gap-2">
+                            <Input
+                              placeholder="Sök efter plats..."
+                              value={searchQuery}
+                              onChange={(e) => setSearchQuery(e.target.value)}
+                              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                              className="text-sm"
+                            />
+                            <Button size="sm" onClick={handleSearch}>
+                              <Search className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Drawing Mode */}
+                        <div className="space-y-2">
+                          <Label className="text-sm font-medium">Ritläge</Label>
+                          <div className="space-y-1">
+                            <Button
+                              variant={drawingMode === 'boundary' ? 'default' : 'outline'}
+                              size="sm"
+                              onClick={() => setDrawingMode('boundary')}
+                              className="w-full text-xs justify-start"
+                            >
+                              <Target className="h-3 w-3 mr-2" />
+                              Gränser
+                            </Button>
+                            <Button
+                              variant={drawingMode === 'area' ? 'default' : 'outline'}
+                              size="sm"
+                              onClick={() => setDrawingMode('area')}
+                              className="w-full text-xs justify-start"
+                            >
+                              <MapPin className="h-3 w-3 mr-2" />
+                              Såt
+                            </Button>
+                            <Button
+                              variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                              size="sm"
+                              onClick={() => setDrawingMode('stand')}
+                              className="w-full text-xs justify-start"
+                            >
+                              <NavigationIcon className="h-3 w-3 mr-2" />
+                              Pass
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="space-y-2">
+                          <div className="grid grid-cols-2 gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {/* handleUndo */}}
+                              className="text-xs"
+                            >
+                              <Undo className="h-3 w-3 mr-1" />
+                              Ångra
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {/* handleRedo */}}
+                              className="text-xs"
+                            >
+                              <Redo className="h-3 w-3 mr-1" />
+                              Gör om
+                            </Button>
+                          </div>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => {/* handleClear */}}
+                            className="w-full text-xs"
+                          >
+                            <Trash2 className="h-3 w-3 mr-1" />
+                            Rensa gränser
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column - Map Only */}
                     <div className="space-y-3">
-                      <h3 className="text-sm font-medium text-charcoal">Rita upp markgränser, såt och pass</h3>
+                      <h3 className="text-sm font-medium text-charcoal">Karta</h3>
                       <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
-                        {/* Embedded map editor with all controls */}
+                        {/* Map without sidebar controls */}
                         <div className="absolute inset-0">
                           <IntegratedMapEditor
                             initialBoundary={form.watch("boundaryCoordinates") || []}
                             initialCenter={[form.watch("centerLatitude") || 59.3293, form.watch("centerLongitude") || 18.0686]}
                             onBoundaryComplete={handleBoundaryComplete}
                             enableFullFeatures={true}
-                            showControls={true}
+                            showControls={false}
                             className="h-full"
                           />
                         </div>
