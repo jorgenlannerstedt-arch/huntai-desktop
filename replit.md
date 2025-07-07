@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Added point insertion feature - click on boundary lines to add new points with red + cursor visual feedback
 - July 07, 2025: ✓ Implemented comprehensive Gränser editing with draggable points, individual point deletion, and undo/redo system
 - July 07, 2025: ✓ Connected Kartkontroller action buttons (Ångra, Gör om, Rensa) to actual map editing functions
 - July 07, 2025: ✓ Moved "Så här gör du" instructions section below the map for better layout flow

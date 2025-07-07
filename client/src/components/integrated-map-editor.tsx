@@ -85,12 +85,14 @@ export default function IntegratedMapEditor({
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
   const [showControls_, setShowControls_] = useState(showControls);
+  const [isHoveringBoundary, setIsHoveringBoundary] = useState(false);
   
   // History for undo/redo
   const [coordinatesHistory, setCoordinatesHistory] = useState<number[][][]>([initialBoundary]);
   const [historyIndex, setHistoryIndex] = useState(0);
   
   const mapRef = useRef<any>(null);
+  const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
 
   const handleMapClick = (lat: number, lng: number) => {
     // Only handle clicks when we have an active drawing mode
@@ -177,6 +179,45 @@ export default function IntegratedMapEditor({
     setCoordinatesHistory(newHistory);
     setHistoryIndex(newHistory.length - 1);
     onBoundaryComplete([], { lat: center[0], lng: center[1] });
+  };
+
+  // Function to find the best insertion point for a new boundary point
+  const findInsertionIndex = (clickLat: number, clickLng: number, coords: number[][]): number => {
+    let minDistance = Infinity;
+    let bestIndex = -1;
+    
+    // Check distance to each edge of the polygon
+    for (let i = 0; i < coords.length; i++) {
+      const nextIndex = (i + 1) % coords.length;
+      const [lat1, lng1] = coords[i];
+      const [lat2, lng2] = coords[nextIndex];
+      
+      // Calculate distance from click point to line segment
+      const distance = distanceToLineSegment(clickLat, clickLng, lat1, lng1, lat2, lng2);
+      
+      if (distance < minDistance) {
+        minDistance = distance;
+        bestIndex = nextIndex; // Insert after the current point
+      }
+    }
+    
+    // Only insert if click is reasonably close to an edge (within ~50 meters)
+    return minDistance < 0.0005 ? bestIndex : -1;
+  };
+
+  // Calculate distance from point to line segment
+  const distanceToLineSegment = (px: number, py: number, x1: number, y1: number, x2: number, y2: number): number => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const length = Math.sqrt(dx * dx + dy * dy);
+    
+    if (length === 0) return Math.sqrt((px - x1) ** 2 + (py - y1) ** 2);
+    
+    const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (length * length)));
+    const projectionX = x1 + t * dx;
+    const projectionY = y1 + t * dy;
+    
+    return Math.sqrt((px - projectionX) ** 2 + (py - projectionY) ** 2);
   };
 
   // Expose functions to parent component through window global
@@ -403,11 +444,56 @@ export default function IntegratedMapEditor({
               fillColor: '#ff7800',
               fillOpacity: 0.2
             }}
+            eventHandlers={{
+              click: (e) => {
+                if (drawingMode === 'boundary' && coordinates.length >= 3) {
+                  const clickedLatLng = e.latlng;
+                  const insertIndex = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
+                  if (insertIndex !== -1) {
+                    const newCoordinates = [...coordinates];
+                    newCoordinates.splice(insertIndex, 0, [clickedLatLng.lat, clickedLatLng.lng]);
+                    setCoordinates(newCoordinates);
+                    
+                    // Update history
+                    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                    newHistory.push(newCoordinates);
+                    setCoordinatesHistory(newHistory);
+                    setHistoryIndex(newHistory.length - 1);
+                    
+                    // Update center and notify parent
+                    const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                    const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                    const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                    onBoundaryComplete(newCoordinates, newCenter);
+                  }
+                }
+              },
+              mouseover: () => {
+                if (drawingMode === 'boundary') {
+                  setIsHoveringBoundary(true);
+                  if (mapRef.current) {
+                    const container = mapRef.current.getContainer();
+                    container.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23DC2626\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'12\' cy=\'12\' r=\'10\'/><path d=\'M12 8v8m-4-4h8\'/></svg>") 12 12, copy';
+                  }
+                }
+              },
+              mouseout: () => {
+                setIsHoveringBoundary(false);
+                if (mapRef.current) {
+                  mapRef.current.getContainer().style.cursor = '';
+                }
+              }
+            }}
           >
             <Popup>
               <div className="p-2">
                 <h3 className="font-semibold">Markgränser</h3>
                 <p className="text-sm text-gray-600">{coordinates.length} punkter definierade</p>
+                {drawingMode === 'boundary' && (
+                  <p className="text-xs text-blue-600 mt-1">
+                    💡 Klicka på linjen för att lägga till en punkt
+                  </p>
+                )}
               </div>
             </Popup>
           </Polygon>

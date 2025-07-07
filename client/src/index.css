@@ -17,6 +17,20 @@
   cursor: move !important;
 }
 
+/* Custom cursor for boundary line insertion */
+.boundary-insert-cursor {
+  cursor: copy !important;
+}
+
+.boundary-insert-cursor:hover {
+  cursor: copy !important;
+}
+
+/* Custom + cursor for point insertion */
+.leaflet-container.point-insertion-mode {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8m-4-4h8"/></svg>') 12 12, auto !important;
+}
+
 /* Fix Leaflet map z-index issues */
 .leaflet-container {
   z-index: 1 !important;
