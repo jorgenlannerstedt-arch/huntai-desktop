@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Adjusted map height in property detail page to match left information box - both now use min-h-[600px] for consistent layout
 - July 07, 2025: ✓ Performed comprehensive codebase cleanup - removed 12+ unused components and backup files to improve performance
 - July 07, 2025: ✓ Removed Google Maps components (google-hunt-detail-map, google-hunt-heatmap, google-location-picker) after migration to OpenStreetMap
 - July 07, 2025: ✓ Deleted backup/debug components (hunt-form-backup, hunt-form-broken, hunt-form-original, debug-trophy-test, minimal-trophy-test, working-trophy-upload)

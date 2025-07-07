@@ -895,8 +895,8 @@ export default function PropertyDetailPage() {
 
 
 
-        <div className={`flex flex-col xl:flex-row gap-4 lg:gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-3 sm:p-6' : 'h-[400px] sm:h-[500px] lg:h-[600px]'}`}>
-          <Card className="w-full xl:w-80 flex-shrink-0 flex flex-col">
+        <div className={`flex flex-col xl:flex-row gap-4 lg:gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-3 sm:p-6' : ''}`}>
+          <Card className="w-full xl:w-80 flex-shrink-0 flex flex-col min-h-[600px]">
             <CardHeader className="pb-4 flex-shrink-0">
             </CardHeader>
             <CardContent className="space-y-6 flex-1 overflow-y-auto">
@@ -1744,7 +1744,7 @@ export default function PropertyDetailPage() {
             </DialogContent>
           </Dialog>
           
-          <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+          <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 min-h-[600px]">
             {property ? (
               <div className="w-full h-full flex flex-col">
                 {/* Edit and Fullscreen buttons */}
