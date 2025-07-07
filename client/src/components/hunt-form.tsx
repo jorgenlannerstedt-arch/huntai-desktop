@@ -110,6 +110,7 @@ export default function HuntForm() {
     }
 
     try {
+      console.log('Estimating weight for:', { species, animalType, animalAge });
       const response = await apiRequest(`/api/estimate-weight`, {
         method: 'POST',
         body: JSON.stringify({ 
@@ -119,8 +120,11 @@ export default function HuntForm() {
         }),
       });
       
+      console.log('Weight estimation response:', response);
       if (response.estimatedWeight) {
         setWeightEstimation(`AI estimering ${response.estimatedWeight} kg`);
+      } else {
+        setWeightEstimation("");
       }
     } catch (error) {
       console.error('Weight estimation failed:', error);
