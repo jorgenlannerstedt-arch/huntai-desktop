@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed trophy card loading flicker - added proper loading state handling to prevent old box appearance before custom graphics load
 - July 07, 2025: ✓ Fixed landing page background flash - changed fallback color to match app theme and improved loading transition
 - July 07, 2025: ✓ Fixed create property page back button - now uses normal browser back instead of forcing home navigation
 - July 07, 2025: ✓ Fixed missing Label import causing runtime error - restored required imports for GPX import dialog functionality

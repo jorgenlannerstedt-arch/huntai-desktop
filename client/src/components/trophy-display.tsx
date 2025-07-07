@@ -30,10 +30,24 @@ export default function TrophyDisplay({
   lastAnimalWeight,
 }: TrophyDisplayProps) {
   // Check if custom trophy card exists for this species
-  const { data: customCard } = useQuery<TrophyCardData>({
+  const { data: customCard, isLoading } = useQuery<TrophyCardData>({
     queryKey: ["/api/trophy-cards", species],
     retry: false,
   });
+
+  // Show loading state to prevent flicker
+  if (isLoading) {
+    return (
+      <div 
+        className="cursor-pointer flex flex-col" 
+        style={{ width: "140px", height: "140px" }}
+      >
+        <div className="relative overflow-hidden bg-transparent" style={{ width: "140px", height: "140px" }}>
+          {/* Transparent placeholder while loading */}
+        </div>
+      </div>
+    );
+  }
 
   // If custom card exists, show it; otherwise show default trophy card
   if (customCard) {
