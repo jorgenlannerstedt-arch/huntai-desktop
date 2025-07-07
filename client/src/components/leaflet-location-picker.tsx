@@ -251,8 +251,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         },
         { 
           enableHighAccuracy: true, 
-          timeout: 15000,
-          maximumAge: 30000
+          timeout: 20000, // Increased to 20 seconds for better reliability
+          maximumAge: 60000 // Cache position for 1 minute
         }
       );
     } else {

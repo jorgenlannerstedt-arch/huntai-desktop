@@ -58,7 +58,7 @@ export function useGeolocation() {
       },
       {
         enableHighAccuracy: true,
-        timeout: 10000,
+        timeout: 20000, // Increased to 20 seconds for better reliability
         maximumAge: 60000, // Cache position for 1 minute
       }
     );
