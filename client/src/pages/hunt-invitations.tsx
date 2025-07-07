@@ -165,16 +165,15 @@ export default function HuntInvitations() {
         <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="space-y-6">
           {/* Header */}
-          <div className="flex justify-between items-center">
-            <div className="flex items-center">
-              <BackButton text="Tillbaka" className="mr-4 text-charcoal hover:text-hunter flex items-center" />
+          <div className="mb-6">
+            <BackButton text="Tillbaka till Jaktminnen" />
+            <div className="flex justify-between items-center">
               <div>
                 <h1 className="text-3xl font-bold text-gray-900">Jaktinbjudningar</h1>
                 <p className="text-gray-600 mt-1">Skapa och hantera dina jaktinbjudningar</p>
               </div>
-            </div>
-            
-            <Dialog open={showCreateForm} onOpenChange={setShowCreateForm}>
+              
+              <Dialog open={showCreateForm} onOpenChange={setShowCreateForm}>
               <DialogTrigger asChild>
                 <Button className="bg-orange-500 hover:bg-orange-600">
                   <Plus className="h-4 w-4 mr-2" />
@@ -188,6 +187,7 @@ export default function HuntInvitations() {
                 <HuntInvitationForm onSuccess={() => setShowCreateForm(false)} />
               </DialogContent>
             </Dialog>
+            </div>
           </div>
 
           {/* Edit Form Dialog */}
