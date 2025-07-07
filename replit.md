@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Completely removed "Markgränser" popup when adding boundary points - no interruptions during drawing workflow
 - July 07, 2025: ✓ Removed popup when adding points - boundary line clicks now add points silently for smoother workflow
 - July 07, 2025: ✓ Added point insertion feature - click on boundary lines to add new points with red + cursor visual feedback
 - July 07, 2025: ✓ Implemented comprehensive Gränser editing with draggable points, individual point deletion, and undo/redo system

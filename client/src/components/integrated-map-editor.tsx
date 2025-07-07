@@ -489,13 +489,6 @@ export default function IntegratedMapEditor({
                 }
               }
             }}
-          >
-            <Popup>
-              <div className="p-2">
-                <h3 className="font-semibold">Markgränser</h3>
-                <p className="text-sm text-gray-600">{coordinates.length} punkter definierade</p>
-              </div>
-            </Popup>
           </Polygon>
         )}
 
