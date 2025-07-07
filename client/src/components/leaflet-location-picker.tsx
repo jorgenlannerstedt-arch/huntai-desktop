@@ -267,9 +267,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           alert(errorMessage);
         },
         { 
-          enableHighAccuracy: true, 
-          timeout: 20000, // 20 seconds timeout
-          maximumAge: 60000 // Cache position for 1 minute
+          enableHighAccuracy: false, // Disable high accuracy to avoid GPS timeout
+          timeout: 30000, // Increase to 30 seconds
+          maximumAge: 300000 // Cache position for 5 minutes
         }
       );
     } else {
@@ -751,13 +751,33 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               variant="ghost"
               size="sm"
               onClick={() => {
+                console.log('Testing geolocation...');
                 if (navigator.geolocation) {
                   if (navigator.permissions) {
                     navigator.permissions.query({ name: 'geolocation' }).then((result) => {
-                      alert(`Geolocation permission: ${result.state}\n\nTip: Om det står "denied", klicka på låsikonen i adressfältet och välj "Tillåt"`);
+                      console.log('Permission result:', result);
+                      // Quick test with network positioning
+                      navigator.geolocation.getCurrentPosition(
+                        (pos) => {
+                          alert(`TEST OK! Lat: ${pos.coords.latitude.toFixed(6)}, Lng: ${pos.coords.longitude.toFixed(6)}, Accuracy: ${Math.round(pos.coords.accuracy)}m`);
+                        },
+                        (error) => {
+                          alert(`TEST FAILED: ${error.message} (Code: ${error.code})`);
+                        },
+                        { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
+                      );
                     });
                   } else {
-                    alert('Geolocation API: Tillgängligt\nPermissions API: Inte tillgängligt i denna webbläsare');
+                    alert('Permissions API inte tillgängligt - testar direkt');
+                    navigator.geolocation.getCurrentPosition(
+                      (pos) => {
+                        alert(`TEST OK! Lat: ${pos.coords.latitude.toFixed(6)}, Lng: ${pos.coords.longitude.toFixed(6)}`);
+                      },
+                      (error) => {
+                        alert(`TEST FAILED: ${error.message} (Code: ${error.code})`);
+                      },
+                      { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
+                    );
                   }
                 } else {
                   alert('Geolocation API: Inte tillgängligt i denna webbläsare');
@@ -765,7 +785,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               }}
               className="text-xs text-gray-600 hover:bg-gray-100"
             >
-              Kontrollera Platstillstånd
+              Testa Geolocation
             </Button>
           </div>
           
