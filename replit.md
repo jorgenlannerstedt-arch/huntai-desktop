@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Updated Jaktmark page title to "Översikt av jaktmarker" and subtitle to "Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser"
 - July 07, 2025: ✓ Applied "Tillbaka till Jaktminnen" button positioning to all property pages (Jaktmarker and individual property details)
 - July 07, 2025: ✓ Repositioned back button to "Tillbaka till Jaktminnen" above titles on Vänner and Jaktinbjudningar pages (matching Nytt vilt pattern)
 - July 06, 2025: ✓ Added remove friend functionality to Vänner page with confirmation dialog and red button styling

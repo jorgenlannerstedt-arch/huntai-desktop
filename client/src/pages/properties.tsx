@@ -197,8 +197,8 @@ export default function PropertiesPage() {
           <BackButton text="Tillbaka till Jaktminnen" />
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktmarker</h1>
-              <p className="text-gray-600">Hantera dina jaktmarker och jaktområden</p>
+              <h1 className="text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
+              <p className="text-gray-600">Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
             <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
