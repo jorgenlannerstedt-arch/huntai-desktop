@@ -105,8 +105,8 @@ export default function SimpleLocationPicker({ onLocationSelect, initialPosition
         },
         { 
           enableHighAccuracy: true, 
-          timeout: 15000, // 15 seconds timeout
-          maximumAge: 30000 // Accept cached position up to 30 seconds old
+          timeout: 20000, // Increased to 20 seconds timeout for better reliability
+          maximumAge: 60000 // Accept cached position up to 1 minute old
         }
       );
     } else {

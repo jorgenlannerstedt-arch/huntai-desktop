@@ -206,15 +206,38 @@ export default function GoogleLocationPicker({ onLocationSelect, initialPosition
           const { latitude, longitude } = position.coords;
           handlePositionChange(latitude, longitude);
           setIsGettingLocation(false);
+          alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
         },
         (error) => {
           console.error('Error getting location:', error);
           setIsGettingLocation(false);
+          
+          let errorMessage = "Kunde inte hämta din position.";
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = "Du måste tillåta platsåtkomst i webbläsaren för att använda denna funktion.";
+              break;
+            case error.POSITION_UNAVAILABLE:
+              errorMessage = "Din position är inte tillgänglig just nu.";
+              break;
+            case error.TIMEOUT:
+              errorMessage = "Det tog för lång tid att hämta din position. Försök igen.";
+              break;
+            default:
+              errorMessage = "Ett fel uppstod när din position skulle hämtas.";
+              break;
+          }
+          alert(errorMessage);
         },
-        { enableHighAccuracy: true, timeout: 10000 }
+        { 
+          enableHighAccuracy: true, 
+          timeout: 20000, // Increased to 20 seconds
+          maximumAge: 60000 // Cache position for 1 minute
+        }
       );
     } else {
       setIsGettingLocation(false);
+      alert("Geolocation stöds inte av din webbläsare.");
     }
   };
 
