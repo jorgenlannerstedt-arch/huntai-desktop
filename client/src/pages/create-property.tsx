@@ -173,12 +173,12 @@ export default function CreatePropertyPage() {
                       />
 
                       {/* Instructions */}
-                      <div className="bg-orange-50 border border-orange-200 rounded-lg p-6">
-                        <h3 className="font-semibold text-orange-800 mb-3 flex items-center gap-2">
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-6">
+                        <h3 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
                           <Check className="h-5 w-5" />
                           Så här gör du:
                         </h3>
-                        <ul className="space-y-2 text-orange-700">
+                        <ul className="space-y-2 text-green-700">
                           <li className="flex items-start gap-2">
                             <span className="font-bold">1.</span>
                             <span>Sök efter din plats med sökrutan</span>
