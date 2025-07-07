@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed weight estimation to properly respond to age changes - now recalculates when species, animal type, or age fields change
 - July 07, 2025: ✓ Added AI-powered weight estimation with "AI estimering" placeholder text for non-bird species in hunt form
 - July 07, 2025: ✓ Changed maximum shooting distance to 500 meters in hunt form
 - July 07, 2025: ✓ Removed Plats field and arranged Skjutavstånd and Pass on same row in hunt form
