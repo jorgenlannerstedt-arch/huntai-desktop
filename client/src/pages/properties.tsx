@@ -200,15 +200,16 @@ export default function PropertiesPage() {
               <h1 className="text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
               <p className="text-gray-600">Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser</p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:items-start">
-            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-              <DialogTrigger asChild>
-                <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
-                  <Plus className="h-4 w-4 mr-2" />
-                  <span className="hidden sm:inline">Lägg till jaktmark</span>
-                  <span className="sm:hidden">Lägg till</span>
-                </Button>
-              </DialogTrigger>
+            {properties.length > 0 && (
+              <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:items-start">
+              <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+                <DialogTrigger asChild>
+                  <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
+                    <Plus className="h-4 w-4 mr-2" />
+                    <span className="hidden sm:inline">Lägg till jaktmark</span>
+                    <span className="sm:hidden">Lägg till</span>
+                  </Button>
+                </DialogTrigger>
               <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
               <DialogHeader>
                 <DialogTitle>Skapa ny jaktmark</DialogTitle>
@@ -299,9 +300,10 @@ export default function PropertiesPage() {
               <span className="hidden sm:inline">Importera GPX-fil</span>
               <span className="sm:hidden">Importera GPX</span>
             </Button>
+              </div>
+            )}
           </div>
         </div>
-        
 
 
       {properties.length === 0 ? (
@@ -516,7 +518,6 @@ export default function PropertiesPage() {
           </div>
         </DialogContent>
       </Dialog>
-      </div>
     </div>
   );
 }
