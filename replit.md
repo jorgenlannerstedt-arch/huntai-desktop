@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed zoom button positioning in integrated map editor - moved zoom controls below map type toggle to prevent overlap with search box
+- July 07, 2025: ✓ Placed Markgränser and Marknamn status checkboxes side by side on same line with responsive grid layout
 - July 07, 2025: ✓ Fixed Save icon import error in create-property page 
 - July 07, 2025: ✓ Made design more lean with left-aligned headers, reduced spacing, and smaller components to match other pages
 - July 07, 2025: ✓ Renamed "Områden" to "Såt" in integrated map editor interface per user request

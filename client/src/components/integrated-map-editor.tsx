@@ -294,26 +294,59 @@ export default function IntegratedMapEditor({
         </div>
       )}
 
-      {/* Map Type Toggle */}
-      <div className="absolute top-4 right-4 z-[1000] flex gap-1 bg-white rounded-md p-1 shadow-lg">
-        <Button
-          variant={mapType === 'street' ? 'default' : 'ghost'}
-          size="sm"
-          onClick={() => setMapType('street')}
-          className="text-xs px-2 py-1 h-auto"
-        >
-          <Map className="h-3 w-3 mr-1" />
-          Karta
-        </Button>
-        <Button
-          variant={mapType === 'satellite' ? 'default' : 'ghost'}
-          size="sm"
-          onClick={() => setMapType('satellite')}
-          className="text-xs px-2 py-1 h-auto"
-        >
-          <Satellite className="h-3 w-3 mr-1" />
-          Satellit
-        </Button>
+      {/* Map Type Toggle and Zoom Controls */}
+      <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2">
+        {/* Map Type Toggle */}
+        <div className="flex gap-1 bg-white rounded-md p-1 shadow-lg">
+          <Button
+            variant={mapType === 'street' ? 'default' : 'ghost'}
+            size="sm"
+            onClick={() => setMapType('street')}
+            className="text-xs px-2 py-1 h-auto"
+          >
+            <Map className="h-3 w-3 mr-1" />
+            Karta
+          </Button>
+          <Button
+            variant={mapType === 'satellite' ? 'default' : 'ghost'}
+            size="sm"
+            onClick={() => setMapType('satellite')}
+            className="text-xs px-2 py-1 h-auto"
+          >
+            <Satellite className="h-3 w-3 mr-1" />
+            Satellit
+          </Button>
+        </div>
+        
+        {/* Zoom Controls */}
+        <div className="flex flex-col gap-1 bg-white rounded-md p-1 shadow-lg">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              if (mapRef.current) {
+                const map = mapRef.current.getMap();
+                map.zoomIn();
+              }
+            }}
+            className="text-xs px-2 py-1 h-auto w-8 flex justify-center"
+          >
+            +
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              if (mapRef.current) {
+                const map = mapRef.current.getMap();
+                map.zoomOut();
+              }
+            }}
+            className="text-xs px-2 py-1 h-auto w-8 flex justify-center"
+          >
+            -
+          </Button>
+        </div>
       </div>
 
       {/* Status info */}
