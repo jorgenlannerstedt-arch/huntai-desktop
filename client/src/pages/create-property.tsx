@@ -114,40 +114,36 @@ export default function CreatePropertyPage() {
           <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
           
           {/* Header */}
-          <div className="mb-8 text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-100 rounded-full mb-4">
-              <MapPin className="h-8 w-8 text-orange-600" />
-            </div>
-            <h1 className="text-4xl font-bold text-charcoal mb-2">Skapa din första jaktmark</h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Välkommen! Här skapar du din första jaktmark. Rita upp gränserna på kartan och lägg till grundinformation för att komma igång.
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold text-charcoal mb-2">Skapa din första jaktmark</h1>
+            <p className="text-muted-foreground">
+              Rita upp gränserna på kartan och lägg till grundinformation för att komma igång.
             </p>
           </div>
 
-          <Card className="bg-white/95 backdrop-blur-sm shadow-xl">
-            <CardHeader>
-              <CardTitle className="text-2xl text-charcoal flex items-center gap-2">
-                <MapPin className="h-6 w-6 text-orange-600" />
+          <Card className="bg-white/95 backdrop-blur-sm shadow-lg">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg font-semibold text-charcoal">
                 Jaktmarksinformation
               </CardTitle>
             </CardHeader>
             <CardContent>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Left Column - Form Fields */}
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                       <FormField
                         control={form.control}
                         name="name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-lg font-medium text-charcoal">Marknamn *</FormLabel>
+                            <FormLabel className="text-sm font-medium text-charcoal">Marknamn *</FormLabel>
                             <FormControl>
                               <Input 
                                 placeholder="t.ex. Skogsbacken Jaktmark" 
                                 {...field} 
-                                className="text-lg p-4"
+                                className="h-10"
                               />
                             </FormControl>
                             <FormMessage />
@@ -160,12 +156,12 @@ export default function CreatePropertyPage() {
                         name="description"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-lg font-medium text-charcoal">Beskrivning</FormLabel>
+                            <FormLabel className="text-sm font-medium text-charcoal">Beskrivning</FormLabel>
                             <FormControl>
                               <Textarea
                                 placeholder="Beskriv din jaktmark, t.ex. typ av terräng, djur som förekommer, etc."
                                 {...field}
-                                className="min-h-[120px] text-lg p-4"
+                                className="min-h-[80px]"
                               />
                             </FormControl>
                             <FormMessage />
@@ -174,28 +170,16 @@ export default function CreatePropertyPage() {
                       />
 
                       {/* Instructions */}
-                      <div className="bg-green-50 border border-green-200 rounded-lg p-6">
-                        <h3 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
-                          <Check className="h-5 w-5" />
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h3 className="font-medium text-green-800 mb-2 flex items-center gap-2">
+                          <Check className="h-4 w-4" />
                           Så här gör du:
                         </h3>
-                        <ul className="space-y-2 text-green-700">
-                          <li className="flex items-start gap-2">
-                            <span className="font-bold">1.</span>
-                            <span>Sök efter din plats med sökrutan</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <span className="font-bold">2.</span>
-                            <span>Klicka på kartan för att rita markgränser (minst 3 punkter)</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <span className="font-bold">3.</span>
-                            <span>Fyll i marknamn och beskrivning</span>
-                          </li>
-                          <li className="flex items-start gap-2">
-                            <span className="font-bold">4.</span>
-                            <span>Klicka "Skapa jaktmark" för att spara</span>
-                          </li>
+                        <ul className="text-green-700 space-y-1 text-sm">
+                          <li>1. Sök efter din plats med sökrutan</li>
+                          <li>2. Klicka på kartan för att rita markgränser (minst 3 punkter)</li>
+                          <li>3. Fyll i marknamn och beskrivning</li>
+                          <li>4. Klicka "Skapa jaktmark" för att spara</li>
                         </ul>
                       </div>
 
@@ -231,9 +215,9 @@ export default function CreatePropertyPage() {
                     </div>
 
                     {/* Right Column - Integrated Map Editor */}
-                    <div className="space-y-4">
-                      <h3 className="text-lg font-medium text-charcoal">Rita upp markgränser, såt och pass</h3>
-                      <div className="h-[600px] border rounded-lg overflow-hidden bg-white relative">
+                    <div className="space-y-3">
+                      <h3 className="text-sm font-medium text-charcoal">Rita upp markgränser, såt och pass</h3>
+                      <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
                         {/* Embedded map editor with all controls */}
                         <div className="absolute inset-0">
                           <IntegratedMapEditor
@@ -250,14 +234,23 @@ export default function CreatePropertyPage() {
                   </div>
 
                   {/* Submit Button */}
-                  <div className="flex justify-center pt-6">
+                  <div className="flex justify-center pt-4">
                     <Button 
                       type="submit" 
                       disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
-                      className="bg-orange-600 hover:bg-orange-700 text-white px-12 py-4 text-lg font-semibold"
-                      size="lg"
+                      className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
                     >
-                      {createPropertyMutation.isPending ? "Skapar jaktmark..." : "Skapa din första jaktmark"}
+                      {createPropertyMutation.isPending ? (
+                        <>
+                          <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
+                          Skapar...
+                        </>
+                      ) : (
+                        <>
+                          <Save className="h-4 w-4 mr-2" />
+                          Skapa jaktmark
+                        </>
+                      )}
                     </Button>
                   </div>
                 </form>
