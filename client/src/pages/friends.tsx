@@ -6,6 +6,7 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import Navigation from "@/components/navigation";
 import ChatWindow from "@/components/chat-window";
 import UserSearch from "@/components/user-search";
+import BackButton from "@/components/back-button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -144,8 +145,13 @@ export default function Friends() {
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktvänner</h1>
-            <p className="text-gray-600">Dela prestationer och håll kontakt med andra jägare</p>
+            <div className="flex items-center mb-4">
+              <BackButton text="Tillbaka" className="mr-4 text-charcoal hover:text-hunter flex items-center" />
+              <div>
+                <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktvänner</h1>
+                <p className="text-gray-600">Dela prestationer och håll kontakt med andra jägare</p>
+              </div>
+            </div>
           </div>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

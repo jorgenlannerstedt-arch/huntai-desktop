@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Added "Tillbaka" (Back) button to Vänner and Jaktinbjudningar pages to match other subpages
 - July 06, 2025: ✓ Added remove friend functionality to Vänner page with confirmation dialog and red button styling
 - July 06, 2025: ✓ Made Djurtyp field contextual - only appears for relevant species with dropdown selection
 - July 06, 2025: ✓ Implemented automatic Djurtyp classification based on selected Art (species) - no button needed

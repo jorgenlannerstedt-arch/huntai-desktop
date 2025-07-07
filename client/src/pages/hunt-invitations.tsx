@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail } from "lucide-react";
 import Navigation from "@/components/navigation";
+import BackButton from "@/components/back-button";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
 import { formatDistanceToNow } from "date-fns";
 import { sv } from "date-fns/locale";
@@ -165,9 +166,12 @@ export default function HuntInvitations() {
           <div className="space-y-6">
           {/* Header */}
           <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">Jaktinbjudningar</h1>
-              <p className="text-gray-600 mt-1">Skapa och hantera dina jaktinbjudningar</p>
+            <div className="flex items-center">
+              <BackButton text="Tillbaka" className="mr-4 text-charcoal hover:text-hunter flex items-center" />
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900">Jaktinbjudningar</h1>
+                <p className="text-gray-600 mt-1">Skapa och hantera dina jaktinbjudningar</p>
+              </div>
             </div>
             
             <Dialog open={showCreateForm} onOpenChange={setShowCreateForm}>
