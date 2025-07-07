@@ -316,11 +316,16 @@ export default function PropertyEdit() {
                     <div className="h-[500px] w-full relative">
                       <div className="absolute inset-0 flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg">
                         <div className="text-center">
-                          <div className="text-lg font-semibold text-gray-700 mb-2">
-                            Kartredigeraren öppnas automatiskt
-                          </div>
+                          <Button
+                            onClick={() => setShowMapEditor(true)}
+                            size="lg"
+                            className="mb-2 bg-orange-600 hover:bg-orange-700 text-white"
+                          >
+                            <Edit className="h-5 w-5 mr-2" />
+                            Redigera kartan
+                          </Button>
                           <p className="text-sm text-gray-600">
-                            Fullskärms-kartredigeraren laddas för att redigera markgränser
+                            Öppna fullskärms-kartredigeraren för att redigera markgränser
                           </p>
                         </div>
                       </div>
