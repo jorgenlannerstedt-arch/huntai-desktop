@@ -195,12 +195,12 @@ export default function PropertiesPage() {
         {/* Header */}
         <div className="mb-6">
           <BackButton text="Tillbaka till Jaktminnen" />
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6">
             <div>
               <h1 className="text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
               <p className="text-gray-600">Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser</p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:items-start">
             <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
