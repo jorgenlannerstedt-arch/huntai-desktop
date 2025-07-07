@@ -171,7 +171,7 @@ export default function CreatePropertyPage() {
         }}
       >
         <div className="container mx-auto p-6 max-w-6xl">
-          <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
+          <BackButton text="Tillbaka" />
           
           {/* Header */}
           <div className="mb-6">
