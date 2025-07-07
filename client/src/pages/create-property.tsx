@@ -222,8 +222,8 @@ export default function CreatePropertyPage() {
                     </div>
 
                   {/* Map Controls and Map Section */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Left Column - Map Controls (1/3 width) */}
+                  <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    {/* Left Column - Map Controls (1/5 width) */}
                     <div className="space-y-4">
                       <h3 className="text-sm font-medium text-charcoal">Kartkontroller</h3>
                       <div className="bg-white border rounded-lg p-4 space-y-4">
@@ -244,81 +244,78 @@ export default function CreatePropertyPage() {
                           </div>
                         </div>
 
-                        {/* Drawing Mode & Actions - Two Column Layout */}
-                        <div className="grid grid-cols-2 gap-4">
-                          {/* Left Column - Drawing Mode */}
-                          <div className="space-y-2">
-                            <Label className="text-sm font-medium">Ritläge</Label>
-                            <div className="space-y-1">
-                              <Button
-                                variant={drawingMode === 'boundary' ? 'default' : 'outline'}
-                                size="sm"
-                                onClick={() => setDrawingMode('boundary')}
-                                className="w-full text-xs justify-start"
-                              >
-                                <Target className="h-3 w-3 mr-1" />
-                                Gränser
-                              </Button>
-                              <Button
-                                variant={drawingMode === 'area' ? 'default' : 'outline'}
-                                size="sm"
-                                onClick={() => setDrawingMode('area')}
-                                className="w-full text-xs justify-start"
-                              >
-                                <MapPin className="h-3 w-3 mr-1" />
-                                Såt
-                              </Button>
-                              <Button
-                                variant={drawingMode === 'stand' ? 'default' : 'outline'}
-                                size="sm"
-                                onClick={() => setDrawingMode('stand')}
-                                className="w-full text-xs justify-start"
-                              >
-                                <NavigationIcon className="h-3 w-3 mr-1" />
-                                Pass
-                              </Button>
-                            </div>
+                        {/* Drawing Mode */}
+                        <div className="space-y-2">
+                          <Label className="text-sm font-medium">Ritläge</Label>
+                          <div className="space-y-1">
+                            <Button
+                              variant={drawingMode === 'boundary' ? 'default' : 'outline'}
+                              size="sm"
+                              onClick={() => setDrawingMode('boundary')}
+                              className="w-full text-xs justify-start"
+                            >
+                              <Target className="h-3 w-3 mr-1" />
+                              Gränser
+                            </Button>
+                            <Button
+                              variant={drawingMode === 'area' ? 'default' : 'outline'}
+                              size="sm"
+                              onClick={() => setDrawingMode('area')}
+                              className="w-full text-xs justify-start"
+                            >
+                              <MapPin className="h-3 w-3 mr-1" />
+                              Såt
+                            </Button>
+                            <Button
+                              variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                              size="sm"
+                              onClick={() => setDrawingMode('stand')}
+                              className="w-full text-xs justify-start"
+                            >
+                              <NavigationIcon className="h-3 w-3 mr-1" />
+                              Pass
+                            </Button>
                           </div>
+                        </div>
 
-                          {/* Right Column - Action Buttons */}
-                          <div className="space-y-2">
-                            <Label className="text-sm font-medium">Åtgärder</Label>
-                            <div className="space-y-1">
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {/* handleUndo */}}
-                                className="w-full text-xs justify-start"
-                              >
-                                <Undo className="h-3 w-3 mr-1" />
-                                Ångra
-                              </Button>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => {/* handleRedo */}}
-                                className="w-full text-xs justify-start"
-                              >
-                                <Redo className="h-3 w-3 mr-1" />
-                                Gör om
-                              </Button>
-                              <Button
-                                variant="destructive"
-                                size="sm"
-                                onClick={() => {/* handleClear */}}
-                                className="w-full text-xs justify-start"
-                              >
-                                <Trash2 className="h-3 w-3 mr-1" />
-                                Rensa
-                              </Button>
-                            </div>
+                        {/* Action Buttons */}
+                        <div className="space-y-2">
+                          <Label className="text-sm font-medium">Åtgärder</Label>
+                          <div className="space-y-1">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {/* handleUndo */}}
+                              className="w-full text-xs justify-start"
+                            >
+                              <Undo className="h-3 w-3 mr-1" />
+                              Ångra
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => {/* handleRedo */}}
+                              className="w-full text-xs justify-start"
+                            >
+                              <Redo className="h-3 w-3 mr-1" />
+                              Gör om
+                            </Button>
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              onClick={() => {/* handleClear */}}
+                              className="w-full text-xs justify-start"
+                            >
+                              <Trash2 className="h-3 w-3 mr-1" />
+                              Rensa
+                            </Button>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Right Column - Map (2/3 width) */}
-                    <div className="space-y-3 lg:col-span-2">
+                    {/* Right Column - Map (4/5 width) */}
+                    <div className="space-y-3 lg:col-span-4">
                       <h3 className="text-sm font-medium text-charcoal">Karta</h3>
                       <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
                         {/* Map without sidebar controls */}

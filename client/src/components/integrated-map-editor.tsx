@@ -318,35 +318,7 @@ export default function IntegratedMapEditor({
           </Button>
         </div>
         
-        {/* Zoom Controls */}
-        <div className="flex flex-col gap-1 bg-white rounded-md p-1 shadow-lg">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              if (mapRef.current) {
-                const map = mapRef.current.getMap();
-                map.zoomIn();
-              }
-            }}
-            className="text-sm px-3 py-2 h-8 w-8 flex items-center justify-center font-bold"
-          >
-            +
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              if (mapRef.current) {
-                const map = mapRef.current.getMap();
-                map.zoomOut();
-              }
-            }}
-            className="text-sm px-3 py-2 h-8 w-8 flex items-center justify-center font-bold"
-          >
-            −
-          </Button>
-        </div>
+
       </div>
 
       {/* Status info */}

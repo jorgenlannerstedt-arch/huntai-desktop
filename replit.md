@@ -141,7 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 07, 2025: ✓ Made Kartkontroller use two-column design (Ritläge | Åtgärder) to save space and improve organization
+- July 07, 2025: ✓ Removed zoom controls (+/-) from map interface for cleaner design
+- July 07, 2025: ✓ Restructured Kartkontroller to 1/5 page width with Åtgärder under Ritläge in single column layout
 - July 07, 2025: ✓ Removed Markgränser and Marknamn status checkboxes for cleaner form interface
 - July 07, 2025: ✓ Adjusted Kartkontroller to 1/3 width and Karta to 2/3 width for better map visibility
 - July 07, 2025: ✓ Restructured property creation layout - form fields at top, Kartkontroller and Karta in two-column grid below
