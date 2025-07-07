@@ -57,9 +57,9 @@ export function useGeolocation() {
         }));
       },
       {
-        enableHighAccuracy: false, // Disable high accuracy to avoid GPS timeout
-        timeout: 30000, // Increased to 30 seconds for better reliability
-        maximumAge: 300000, // Cache position for 5 minutes
+        enableHighAccuracy: false, // Use network positioning only
+        timeout: 5000, // Short 5-second timeout for fast response
+        maximumAge: 900000, // Cache position for 15 minutes
       }
     );
 

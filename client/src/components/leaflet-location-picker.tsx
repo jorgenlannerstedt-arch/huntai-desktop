@@ -268,8 +268,8 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         },
         { 
           enableHighAccuracy: false, // Use network positioning only
-          timeout: 15000, // 15 seconds timeout
-          maximumAge: 600000 // Cache position for 10 minutes
+          timeout: 5000, // Short 5-second timeout for fast response
+          maximumAge: 900000 // Cache position for 15 minutes
         }
       );
     } else {
@@ -750,40 +750,21 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               type="button"
               variant="ghost"
               size="sm"
-              onClick={async () => {
-                try {
-                  // Try IP-based location as fallback
-                  const response = await fetch('https://ipapi.co/json/');
-                  const data = await response.json();
+              onClick={() => {
+                if (map) {
+                  const center = map.getCenter();
+                  const offsetLat = center.lat + 0.0002;
+                  const offsetLng = center.lng + 0.0002;
                   
-                  if (data.latitude && data.longitude) {
-                    const latitude = parseFloat(data.latitude);
-                    const longitude = parseFloat(data.longitude);
-                    
-                    // Set both positions with offset
-                    const offsetLat = latitude + 0.0002;
-                    const offsetLng = longitude + 0.0002;
-                    
-                    setShotPosition({ lat: latitude, lng: longitude });
-                    setPosition({ lat: offsetLat, lng: offsetLng });
-                    
-                    // Update map view
-                    if (map) {
-                      map.setView([latitude, longitude], 14);
-                    }
-                    
-                    alert(`Plats hittad via IP: ${data.city}, ${data.country_name}\nNoggrannhet: Cirka 5-10 km`);
-                  } else {
-                    alert('Kunde inte hämta position via IP');
-                  }
-                } catch (error) {
-                  console.error('IP location error:', error);
-                  alert('Kunde inte hämta position via IP');
+                  setShotPosition({ lat: center.lat, lng: center.lng });
+                  setPosition({ lat: offsetLat, lng: offsetLng });
+                  
+                  alert('Markör placerad i kartcentrum. Dra markörerna för att justera positionen exakt.');
                 }
               }}
               className="text-xs text-gray-600 hover:bg-gray-100"
             >
-              Använd IP-position
+              Placera Här
             </Button>
           </div>
           
