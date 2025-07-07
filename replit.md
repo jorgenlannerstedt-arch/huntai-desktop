@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed landing page background flash - changed fallback color to match app theme and improved loading transition
 - July 07, 2025: ✓ Fixed create property page back button - now uses normal browser back instead of forcing home navigation
 - July 07, 2025: ✓ Fixed missing Label import causing runtime error - restored required imports for GPX import dialog functionality
 - July 07, 2025: ✓ Fixed property creation interface consistency - "Lägg till jaktmark" now uses same comprehensive interface as "Skapa din första jaktmark"

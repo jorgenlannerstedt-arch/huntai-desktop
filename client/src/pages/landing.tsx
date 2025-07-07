@@ -15,14 +15,13 @@ export default function Landing() {
   return (
     <div 
       className="min-h-screen flex items-center justify-center px-4 relative"
-      style={backgroundUrl ? {
-        backgroundImage: `url(${backgroundUrl})`,
+      style={{
+        backgroundImage: backgroundUrl ? `url(${backgroundUrl})` : 'none',
+        backgroundColor: '#d9d6c4', // Match the sage background used throughout the app
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
         transition: 'background-image 0.3s ease-in-out'
-      } : {
-        backgroundColor: '#f8fafc'
       }}
     >
       {/* Overlay for better readability */}
