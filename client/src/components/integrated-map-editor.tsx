@@ -94,13 +94,25 @@ export default function IntegratedMapEditor({
   const mapRef = useRef<any>(null);
   const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
 
-  const handleMapClick = (lat: number, lng: number) => {
+  const handleMapClick = (lat: number, lng: number, originalEvent?: any) => {
     // Only handle clicks when we have an active drawing mode
     if (!drawingMode) {
       return;
     }
     
     if (drawingMode === 'boundary') {
+      // Check if this click is on an existing polygon boundary first
+      if (coordinates.length >= 3) {
+        const insertIndex = findInsertionIndex(lat, lng, coordinates);
+        if (insertIndex !== -1) {
+          // This is a boundary insertion, let the polygon handler deal with it
+          console.log('Map click detected boundary insertion, skipping general handler');
+          return;
+        }
+      }
+      
+      // This is a new boundary point
+      console.log('Map click adding new boundary point:', { lat, lng });
       const newCoordinates = [...coordinates, [lat, lng]];
       setCoordinates(newCoordinates);
       
@@ -449,10 +461,16 @@ export default function IntegratedMapEditor({
             eventHandlers={{
               click: (e) => {
                 if (drawingMode === 'boundary' && coordinates.length >= 3) {
+                  // Stop all event propagation
+                  e.originalEvent.preventDefault();
                   e.originalEvent.stopPropagation();
+                  e.originalEvent.stopImmediatePropagation();
                   
                   const clickedLatLng = e.latlng;
                   const insertResult = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
+                  
+                  console.log('Polygon clicked:', { lat: clickedLatLng.lat, lng: clickedLatLng.lng, insertIndex: insertResult });
+                  
                   if (insertResult !== -1) {
                     const newCoordinates = [...coordinates];
                     newCoordinates.splice(insertResult, 0, [clickedLatLng.lat, clickedLatLng.lng]);
