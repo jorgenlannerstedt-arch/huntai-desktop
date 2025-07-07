@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Moved Sök plats above map and Kartkontroller to right side of map for improved layout flow
 - July 07, 2025: ✓ Removed zoom controls (+/-) from map interface for cleaner design
 - July 07, 2025: ✓ Restructured Kartkontroller to 1/5 page width with Åtgärder under Ritläge in single column layout
 - July 07, 2025: ✓ Removed Markgränser and Marknamn status checkboxes for cleaner form interface

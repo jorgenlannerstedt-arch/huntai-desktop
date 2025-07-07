@@ -221,29 +221,47 @@ export default function CreatePropertyPage() {
 
                     </div>
 
-                  {/* Map Controls and Map Section */}
+                  {/* Search Box Above Map */}
+                  <div className="space-y-2">
+                    <Label className="text-sm font-medium text-charcoal">Sök plats</Label>
+                    <div className="flex gap-2">
+                      <Input
+                        placeholder="Sök efter plats..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                        className="text-sm"
+                      />
+                      <Button size="sm" onClick={handleSearch}>
+                        <Search className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Map and Controls Section */}
                   <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-                    {/* Left Column - Map Controls (1/5 width) */}
+                    {/* Left Column - Map (4/5 width) */}
+                    <div className="space-y-3 lg:col-span-4">
+                      <h3 className="text-sm font-medium text-charcoal">Karta</h3>
+                      <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
+                        {/* Map without sidebar controls */}
+                        <div className="absolute inset-0">
+                          <IntegratedMapEditor
+                            initialBoundary={form.watch("boundaryCoordinates") || []}
+                            initialCenter={[form.watch("centerLatitude") || 59.3293, form.watch("centerLongitude") || 18.0686]}
+                            onBoundaryComplete={handleBoundaryComplete}
+                            enableFullFeatures={true}
+                            showControls={false}
+                            className="h-full"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Right Column - Map Controls (1/5 width) */}
                     <div className="space-y-4">
                       <h3 className="text-sm font-medium text-charcoal">Kartkontroller</h3>
                       <div className="bg-white border rounded-lg p-4 space-y-4">
-                        {/* Search Box */}
-                        <div className="space-y-2">
-                          <Label className="text-sm font-medium">Sök plats</Label>
-                          <div className="flex gap-2">
-                            <Input
-                              placeholder="Sök efter plats..."
-                              value={searchQuery}
-                              onChange={(e) => setSearchQuery(e.target.value)}
-                              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                              className="text-sm"
-                            />
-                            <Button size="sm" onClick={handleSearch}>
-                              <Search className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </div>
-
                         {/* Drawing Mode */}
                         <div className="space-y-2">
                           <Label className="text-sm font-medium">Ritläge</Label>
@@ -310,24 +328,6 @@ export default function CreatePropertyPage() {
                               Rensa
                             </Button>
                           </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right Column - Map (4/5 width) */}
-                    <div className="space-y-3 lg:col-span-4">
-                      <h3 className="text-sm font-medium text-charcoal">Karta</h3>
-                      <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
-                        {/* Map without sidebar controls */}
-                        <div className="absolute inset-0">
-                          <IntegratedMapEditor
-                            initialBoundary={form.watch("boundaryCoordinates") || []}
-                            initialCenter={[form.watch("centerLatitude") || 59.3293, form.watch("centerLongitude") || 18.0686]}
-                            onBoundaryComplete={handleBoundaryComplete}
-                            enableFullFeatures={true}
-                            showControls={false}
-                            className="h-full"
-                          />
                         </div>
                       </div>
                     </div>
