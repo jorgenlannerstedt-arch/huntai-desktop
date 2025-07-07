@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed property creation navigation - after creating a property, users now go to "Översikt av jaktmarker" instead of individual property page
+- July 07, 2025: ✓ Fixed "Skapa jaktmark" button validation by using consistent schema validation between create-property and properties pages
 - July 07, 2025: ✓ Fixed point insertion functionality in boundary editing - points now correctly insert between existing markers instead of at the end
 - July 07, 2025: ✓ Resolved JSX syntax error in integrated-map-editor.tsx that prevented app startup
 - July 07, 2025: ✓ Completely removed "Markgränser" popup when adding boundary points - no interruptions during drawing workflow
