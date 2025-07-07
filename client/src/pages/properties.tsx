@@ -316,96 +316,12 @@ export default function PropertiesPage() {
             <p className="text-gray-600 dark:text-gray-300 mb-6">
               Skapa din första jaktmark för att börja hantera jakter och bjuda in andra jägare
             </p>
-            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-              <DialogTrigger asChild>
-                <Button className="bg-orange-600 hover:bg-orange-700">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Skapa din första jaktmark
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto z-50">
-                <DialogHeader>
-                  <DialogTitle>Skapa ny jaktmark</DialogTitle>
-                  <DialogDescription>
-                    Fyll i information om din jaktmark och rita upp gränserna på kartan
-                  </DialogDescription>
-                </DialogHeader>
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <FormField
-                        control={form.control}
-                        name="name"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Fastighetsnamn *</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="t.ex. Skogsgläntan"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <FormField
-                        control={form.control}
-                        name="description"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Beskrivning (valfritt)</FormLabel>
-                            <FormControl>
-                              <Textarea
-                                placeholder="Beskriv din jaktmark..."
-                                className="min-h-[80px]"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                    </div>
-
-                    <div className="space-y-4">
-                      <Label className="text-base font-medium">Rita markgränser</Label>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
-                      </p>
-                      <div className="h-96 w-full rounded-lg border bg-gray-50">
-                        <StableMap 
-                          onBoundaryComplete={handleBoundaryComplete}
-                          className="h-full w-full"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex justify-end gap-3 relative z-10">
-                      <Button 
-                        type="button" 
-                        variant="outline" 
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setIsCreateDialogOpen(false);
-                        }}
-                        className="relative z-10"
-                      >
-                        Avbryt
-                      </Button>
-                      <Button 
-                        type="submit" 
-                        disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                        className="bg-orange-600 hover:bg-orange-700 relative z-10"
-                      >
-                        {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
-                      </Button>
-                    </div>
-                  </form>
-                </Form>
-              </DialogContent>
-            </Dialog>
+            <Link href="/create-property">
+              <Button className="bg-orange-600 hover:bg-orange-700">
+                <Plus className="h-4 w-4 mr-2" />
+                Skapa din första jaktmark
+              </Button>
+            </Link>
           </CardContent>
         </Card>
       ) : (

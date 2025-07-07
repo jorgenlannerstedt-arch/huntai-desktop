@@ -17,6 +17,7 @@ import FriendTrophies from "@/pages/friend-trophies";
 import Settings from "@/pages/settings";
 import Admin from "@/pages/admin";
 import Properties from "@/pages/properties";
+import CreateProperty from "@/pages/create-property";
 import PropertyDetail from "@/pages/property-detail";
 import PropertyEdit from "@/pages/property-edit";
 import GuestAccess from "@/pages/guest-access-simple";
@@ -42,6 +43,7 @@ function Router() {
           <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
 
           <Route path="/properties" component={Properties} />
+          <Route path="/create-property" component={CreateProperty} />
           <Route path="/property/:id" component={PropertyDetail} />
           <Route path="/properties/:id/edit" component={PropertyEdit} />
           <Route path="/hunt-invitations" component={HuntInvitations} />

@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Created dedicated first-time property creation page at /create-property with comprehensive guided interface
 - July 07, 2025: ✓ Fixed property creation UI - "Lägg till jaktmark" button now only shows when properties exist, first-time users see "Skapa din första jaktmark" 
 - July 07, 2025: ✓ Added location search functionality to property creation map - users can now search for places to easily position their hunting grounds
 - July 07, 2025: ✓ Fixed fullscreen mode to use true full viewport dimensions with proper z-index
