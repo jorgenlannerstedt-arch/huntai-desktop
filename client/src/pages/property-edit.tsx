@@ -321,7 +321,7 @@ export default function PropertyEdit() {
                             size="lg"
                             className="mb-2 bg-orange-600 hover:bg-orange-700 text-white"
                           >
-                            <Edit className="h-5 w-5 mr-2" />
+                            <Edit3 className="h-5 w-5 mr-2" />
                             Redigera kartan
                           </Button>
                           <p className="text-sm text-gray-600">
