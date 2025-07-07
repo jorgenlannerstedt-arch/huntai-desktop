@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Updated Pass field placeholder text to "T.ex. T1, Björkpasset" in hunt form
 - July 07, 2025: ✓ Fixed "Tillbaka till Jaktminnen" buttons to navigate to home page (/) instead of browser back
 - July 07, 2025: ✓ Aligned Jaktmark page buttons with title top and updated page titles and subtitles
 - July 07, 2025: ✓ Updated Jaktmark page title to "Översikt av jaktmarker" and subtitle to "Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser"

@@ -376,7 +376,7 @@ export default function HuntForm() {
                         <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="T.ex. Björkpass, Granstenen" 
+                            placeholder="T.ex. T1, Björkpasset" 
                             className="focus:ring-forest"
                             {...field}
                             value={field.value || ""}
