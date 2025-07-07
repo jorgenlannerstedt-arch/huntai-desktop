@@ -1802,7 +1802,7 @@ export default function PropertyDetailPage() {
                     center={getMapCenter()}
                     zoom={mapZoom}
                     className="w-full h-full"
-                    style={{ minHeight: '300px', height: 'clamp(300px, 50vh, 600px)' }}
+                    style={{ height: '100%' }}
                   >
                     {showHeatmap ? (
                       // CartoDB grayscale map for heatmap mode
