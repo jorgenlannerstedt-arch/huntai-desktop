@@ -192,10 +192,15 @@ export default function PropertiesPage() {
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4 lg:py-8" style={{ backgroundColor: 'transparent' }}>
         
-        {/* Back button and add property button */}
-        <div className="mb-4 lg:mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
-          <BackButton text="Tillbaka" onClick={() => window.location.href = "/"} className="text-orange-600 hover:text-orange-700 flex items-center" />
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+        {/* Header */}
+        <div className="mb-6">
+          <BackButton text="Tillbaka till Jaktminnen" />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktmarker</h1>
+              <p className="text-gray-600">Hantera dina jaktmarker och jaktområden</p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
             <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
               <DialogTrigger asChild>
                 <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
@@ -514,6 +519,7 @@ export default function PropertiesPage() {
           </div>
         </DialogContent>
       </Dialog>
+      </div>
     </div>
   );
 }

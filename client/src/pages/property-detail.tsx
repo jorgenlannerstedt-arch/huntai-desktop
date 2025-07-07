@@ -856,9 +856,7 @@ export default function PropertyDetailPage() {
         <div className="relative z-10">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4 lg:py-6">
         <div className="mb-4 lg:mb-6">
-          <div className="flex justify-start mb-4">
-            <BackButton text="Tillbaka" onClick={() => window.location.href = "/properties"} className="text-gray-900 hover:text-gray-700 flex items-center" />
-          </div>
+          <BackButton text="Tillbaka till Jaktminnen" />
           <div className="text-left">
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
