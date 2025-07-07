@@ -494,11 +494,6 @@ export default function IntegratedMapEditor({
               <div className="p-2">
                 <h3 className="font-semibold">Markgränser</h3>
                 <p className="text-sm text-gray-600">{coordinates.length} punkter definierade</p>
-                {drawingMode === 'boundary' && (
-                  <p className="text-xs text-blue-600 mt-1">
-                    💡 Klicka på linjen för att lägga till en punkt
-                  </p>
-                )}
               </div>
             </Popup>
           </Polygon>
@@ -540,48 +535,48 @@ export default function IntegratedMapEditor({
               }
             }}
           >
-            <Popup>
-              <div className="p-2">
-                <h3 className="font-semibold">Gränspunkt {index + 1}</h3>
-                <p className="text-sm text-gray-600">
-                  Lat: {coord[0].toFixed(6)}<br />
-                  Lng: {coord[1].toFixed(6)}
-                </p>
-                {drawingMode === 'boundary' && (
+            {drawingMode === 'boundary' && (
+              <Popup>
+                <div className="p-2">
+                  <h3 className="font-semibold">Gränspunkt {index + 1}</h3>
+                  <p className="text-sm text-gray-600">
+                    Lat: {coord[0].toFixed(6)}<br />
+                    Lng: {coord[1].toFixed(6)}
+                  </p>
                   <p className="text-xs text-blue-600 mt-1">
                     💡 Dra för att flytta punkten
                   </p>
-                )}
-                <Button
-                  size="sm"
-                  variant="destructive"
-                  onClick={(e) => {
-                    e.stopPropagation(); // Prevent triggering polygon click
-                    const newCoordinates = coordinates.filter((_, i) => i !== index);
-                    setCoordinates(newCoordinates);
-                    
-                    // Update history
-                    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
-                    newHistory.push(newCoordinates);
-                    setCoordinatesHistory(newHistory);
-                    setHistoryIndex(newHistory.length - 1);
-                    
-                    // Update center and notify parent
-                    if (newCoordinates.length >= 3) {
-                      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-                      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-                      const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
-                      onBoundaryComplete(newCoordinates, newCenter);
-                    } else {
-                      onBoundaryComplete(newCoordinates, { lat: center[0], lng: center[1] });
-                    }
-                  }}
-                  className="mt-2 w-full text-xs"
-                >
-                  Ta bort punkt
-                </Button>
-              </div>
-            </Popup>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={(e) => {
+                      e.stopPropagation(); // Prevent triggering polygon click
+                      const newCoordinates = coordinates.filter((_, i) => i !== index);
+                      setCoordinates(newCoordinates);
+                      
+                      // Update history
+                      const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                      newHistory.push(newCoordinates);
+                      setCoordinatesHistory(newHistory);
+                      setHistoryIndex(newHistory.length - 1);
+                      
+                      // Update center and notify parent
+                      if (newCoordinates.length >= 3) {
+                        const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                        const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                        const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                        onBoundaryComplete(newCoordinates, newCenter);
+                      } else {
+                        onBoundaryComplete(newCoordinates, { lat: center[0], lng: center[1] });
+                      }
+                    }}
+                    className="mt-2 w-full text-xs"
+                  >
+                    Ta bort punkt
+                  </Button>
+                </div>
+              </Popup>
+            )}
           </Marker>
         ))}
 
