@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, Tooltip } from "react-leaflet";
+import { useLocation } from "wouter";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
@@ -81,6 +82,7 @@ export default function FullscreenMapEditor({
   onStandDelete
 }: FullscreenMapEditorProps) {
   // Fixed hooks - always called
+  const [, setLocation] = useLocation();
   const [coordinates, setCoordinates] = useState<number[][]>([]);
   const [showBoundary, setShowBoundary] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
@@ -364,7 +366,15 @@ export default function FullscreenMapEditor({
                 <X className="h-4 w-4" />
               </Button>
             </div>
-            <p className="text-xs sm:text-sm text-gray-600 mt-1">{property.name}</p>
+            <button 
+              onClick={() => {
+                onClose();
+                setLocation('/properties');
+              }}
+              className="text-xs sm:text-sm text-gray-600 mt-1 hover:text-blue-600 hover:underline cursor-pointer text-left"
+            >
+              Jaktmark – {property.name}
+            </button>
           </div>
 
           {/* Content */}
