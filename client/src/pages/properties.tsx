@@ -302,12 +302,7 @@ export default function PropertiesPage() {
           </div>
         </div>
         
-        <div className="mb-4 lg:mb-6">
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
-          <p className="text-sm sm:text-base text-gray-600 mb-4 lg:mb-6">
-            Hantera din jaktmark, bjud in jägare och spåra jakter inom markgränser
-          </p>
-        </div>
+
 
       {properties.length === 0 ? (
         <Card className="text-center py-12">
