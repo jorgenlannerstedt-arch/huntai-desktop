@@ -18,7 +18,14 @@ import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
 
-const createPropertySchema = createInsertSchema(huntingProperties);
+const createPropertySchema = z.object({
+  name: z.string().min(1, "Marknamn krävs").max(100, "Namn får vara max 100 tecken"),
+  description: z.string().max(500, "Beskrivning får vara max 500 tecken").optional(),
+  boundaryCoordinates: z.array(z.array(z.number())).min(3, "Minst 3 punkter krävs för att skapa en gräns"),
+  centerLatitude: z.number(),
+  centerLongitude: z.number(),
+});
+
 type CreatePropertyData = z.infer<typeof createPropertySchema>;
 
 export default function CreatePropertyPage() {
@@ -123,6 +130,26 @@ export default function CreatePropertyPage() {
   const onSubmit = (data: CreatePropertyData) => {
     console.log('Form submitted with data:', data);
     console.log('Boundary coordinates count:', data.boundaryCoordinates?.length);
+    console.log('Form validation errors:', form.formState.errors);
+    
+    if (data.boundaryCoordinates?.length < 3) {
+      toast({
+        title: "Fel",
+        description: "Du måste rita minst 3 punkter för att skapa en gräns",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (!data.name?.trim()) {
+      toast({
+        title: "Fel", 
+        description: "Marknamn krävs",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     createPropertyMutation.mutate(data);
   };
 
