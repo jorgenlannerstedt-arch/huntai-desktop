@@ -184,7 +184,7 @@ export default function IntegratedMapEditor({
   // Function to find the best insertion point for a new boundary point
   const findInsertionIndex = (clickLat: number, clickLng: number, coords: number[][]): number => {
     let minDistance = Infinity;
-    let bestIndex = -1;
+    let bestSegmentIndex = -1;
     
     // Check distance to each edge of the polygon
     for (let i = 0; i < coords.length; i++) {
@@ -197,12 +197,13 @@ export default function IntegratedMapEditor({
       
       if (distance < minDistance) {
         minDistance = distance;
-        bestIndex = nextIndex; // Insert after the current point
+        bestSegmentIndex = i; // Store the index of the first point of the segment
       }
     }
     
     // Only insert if click is reasonably close to an edge (within ~50 meters)
-    return minDistance < 0.0005 ? bestIndex : -1;
+    // Return the insertion index: after the first point of the closest segment
+    return minDistance < 0.0005 ? bestSegmentIndex + 1 : -1;
   };
 
   // Calculate distance from point to line segment
@@ -448,10 +449,10 @@ export default function IntegratedMapEditor({
               click: (e) => {
                 if (drawingMode === 'boundary' && coordinates.length >= 3) {
                   const clickedLatLng = e.latlng;
-                  const insertIndex = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
-                  if (insertIndex !== -1) {
+                  const insertResult = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
+                  if (insertResult !== -1) {
                     const newCoordinates = [...coordinates];
-                    newCoordinates.splice(insertIndex, 0, [clickedLatLng.lat, clickedLatLng.lng]);
+                    newCoordinates.splice(insertResult, 0, [clickedLatLng.lat, clickedLatLng.lng]);
                     setCoordinates(newCoordinates);
                     
                     // Update history
