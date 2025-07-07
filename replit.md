@@ -141,6 +141,9 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Implemented fullscreen map layout for all property pages - fullscreen map on left, controls sidebar on right (following Kartredigerare design)
+- July 07, 2025: ✓ Created PropertyFullscreenLayout component for consistent layout across all property-related pages
+- July 07, 2025: ✓ Completely restructured property detail page with new fullscreen map interface and compact sidebar controls
 - July 07, 2025: ✓ Fixed map editor navigation - clicking "Jaktmark – Testmark" in fullscreen map editor now returns to properties overview
 - July 07, 2025: ✓ Fixed "Can't find variable: Edit" error by correcting Edit to Edit3 import reference in property-edit.tsx
 - July 07, 2025: ✓ Fixed property creation navigation - after creating a property, users now go to "Översikt av jaktmarker" instead of individual property page
