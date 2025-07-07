@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Added Avbryt button to left of Skapa jaktmark and positioned both buttons to the right
+- July 07, 2025: ✓ Fixed boundary drawing (Gränser) functionality - map now responds to drawing mode selections
 - July 07, 2025: ✓ Moved Sök plats above map and Kartkontroller to right side of map for improved layout flow
 - July 07, 2025: ✓ Removed zoom controls (+/-) from map interface for cleaner design
 - July 07, 2025: ✓ Restructured Kartkontroller to 1/5 page width with Åtgärder under Ritläge in single column layout
