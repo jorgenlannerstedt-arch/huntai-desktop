@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 
 interface BackButtonProps {
   text?: string;
@@ -11,11 +12,13 @@ export default function BackButton({
   onClick, 
   className = "text-orange-600 hover:text-orange-700 flex items-center mb-4" 
 }: BackButtonProps) {
+  const [, setLocation] = useLocation();
+  
   const handleClick = () => {
     if (onClick) {
       onClick();
     } else {
-      window.history.back();
+      setLocation("/");
     }
   };
 
