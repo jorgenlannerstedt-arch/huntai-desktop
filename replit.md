@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed map loading issue in property creation dialog - map now displays correctly in "Lägg till jaktmark"
 - July 07, 2025: ✓ Fixed back button navigation - property detail pages now use browser back instead of always going to home
 - July 07, 2025: ✓ Removed AI animal type suggestion - replaced with simple dropdown based on selected species
 - July 07, 2025: ✓ Implemented collapsible "Mer detaljer" section for age, weight, weapon, and ammunition fields

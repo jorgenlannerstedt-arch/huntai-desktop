@@ -91,8 +91,6 @@ export default function StableMap(props: StableMapProps) {
     }, 300);
   };
 
-  console.log('StableMap rendering with props:', props);
-  
   return (
     <div id="stable-map-container" className={`w-full h-full ${props.className || ""}`}>
       <div className="mb-3 flex gap-2 justify-between">
@@ -161,11 +159,7 @@ export default function StableMap(props: StableMapProps) {
         </Button>
       </div>
 
-      <div className="map-wrapper relative w-full h-full border rounded-lg overflow-hidden bg-gray-100">
-        {/* Debug info */}
-        <div className="absolute top-2 left-2 z-[1000] bg-white p-2 rounded shadow-md text-xs">
-          Debug: Map should load here
-        </div>
+      <div className="map-wrapper relative w-full h-full border rounded-lg overflow-hidden">
         <MapContainer
           center={mapCenter}
           zoom={mapZoom}
