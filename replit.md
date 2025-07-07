@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Added location search functionality to property creation map - users can now search for places to easily position their hunting grounds
+- July 07, 2025: ✓ Fixed fullscreen mode to use true full viewport dimensions with proper z-index
 - July 07, 2025: ✓ Fixed map loading issue in property creation dialog - map now displays correctly in "Lägg till jaktmark"
 - July 07, 2025: ✓ Fixed back button navigation - property detail pages now use browser back instead of always going to home
 - July 07, 2025: ✓ Removed AI animal type suggestion - replaced with simple dropdown based on selected species

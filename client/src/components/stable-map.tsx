@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Button } from "@/components/ui/button";
-import { RotateCcw, Maximize2, Eye, EyeOff, Plus } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { RotateCcw, Maximize2, Eye, EyeOff, Plus, Search, MapPin } from "lucide-react";
 
 interface StableMapProps {
   onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
@@ -37,20 +38,24 @@ L.Icon.Default.mergeOptions({
 });
 
 export default function StableMap(props: StableMapProps) {
-  // EXACTLY 6 hooks - NEVER CHANGES regardless of props or conditions
+  // EXACTLY 8 hooks - NEVER CHANGES regardless of props or conditions
   const hook1 = useState<number[][]>(props.initialBoundary || []);
   const hook2 = useState<[number, number]>(props.initialCenter || [59.3293, 18.0686]);
   const hook3 = useState(12);
   const hook4 = useState(true);
   const hook5 = useState(false);
   const hook6 = useState(false);
+  const hook7 = useState("");
+  const hook8 = useRef<any>(null);
 
   const [coordinates, setCoordinates] = hook1;
-  const [mapCenter] = hook2;
-  const [mapZoom] = hook3;
+  const [mapCenter, setMapCenter] = hook2;
+  const [mapZoom, setMapZoom] = hook3;
   const [showBoundary, setShowBoundary] = hook4;
   const [showAreas, setShowAreas] = hook5;
   const [showStands, setShowStands] = hook6;
+  const [searchQuery, setSearchQuery] = hook7;
+  const mapRef = hook8;
 
   const handleMapClick = (lat: number, lng: number) => {
     if (!props.editMode) return;
@@ -74,6 +79,35 @@ export default function StableMap(props: StableMapProps) {
     props.onBoundaryComplete([], { lat: 0, lng: 0 });
   };
 
+  // Search functionality
+  const searchLocation = async () => {
+    if (!searchQuery.trim()) return;
+    
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=5`);
+      const results = await response.json();
+      
+      if (results && results.length > 0) {
+        const result = results[0];
+        const lat = parseFloat(result.lat);
+        const lng = parseFloat(result.lon);
+        
+        setMapCenter([lat, lng]);
+        setMapZoom(15);
+        
+        // Center the map on the found location
+        if (mapRef.current) {
+          mapRef.current.setView([lat, lng], 15);
+        }
+      } else {
+        alert('Ingen plats hittades. Försök med en annan sökterm.');
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      alert('Fel vid sökning. Försök igen.');
+    }
+  };
+
   const toggleFullscreen = () => {
     const mapContainer = document.getElementById('stable-map-container');
     if (!mapContainer) return;
@@ -93,7 +127,29 @@ export default function StableMap(props: StableMapProps) {
 
   return (
     <div id="stable-map-container" className={`w-full h-full ${props.className || ""}`}>
-      <div className="mb-3 flex gap-2 justify-between">
+      <div className="mb-3 space-y-3">
+        {/* Search Bar */}
+        <div className="flex gap-2">
+          <Input
+            type="text"
+            placeholder="Sök plats (t.ex. Stockholm, Göteborg, Malmö)"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && searchLocation()}
+            className="flex-1"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={searchLocation}
+            disabled={!searchQuery.trim()}
+          >
+            <Search className="h-4 w-4 mr-1" />
+            Sök
+          </Button>
+        </div>
+        
+        <div className="flex gap-2 justify-between">
         <div className="flex gap-2 flex-wrap">
           <Button
             type="button"
@@ -157,10 +213,12 @@ export default function StableMap(props: StableMapProps) {
           <Maximize2 className="h-4 w-4 mr-1" />
           <span className="fullscreen-toggle-text">Fullskärm</span>
         </Button>
+        </div>
       </div>
 
       <div className="map-wrapper relative w-full h-full border rounded-lg overflow-hidden">
         <MapContainer
+          ref={mapRef}
           center={mapCenter}
           zoom={mapZoom}
           style={{ height: "100%", width: "100%", minHeight: "300px" }}
@@ -225,10 +283,13 @@ export default function StableMap(props: StableMapProps) {
           z-index: 9999;
           background: white;
           padding: 1rem;
+          width: 100vw !important;
+          height: 100vh !important;
         }
         
         #stable-map-container.fullscreen-active .map-wrapper {
-          height: calc(100vh - 120px) !important;
+          height: calc(100vh - 150px) !important;
+          width: 100% !important;
         }
         
         #stable-map-container.fullscreen-active .fullscreen-toggle-text::before {
