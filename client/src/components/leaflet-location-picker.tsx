@@ -267,9 +267,9 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           alert(errorMessage);
         },
         { 
-          enableHighAccuracy: false, // Disable high accuracy to avoid GPS timeout
-          timeout: 30000, // Increase to 30 seconds
-          maximumAge: 300000 // Cache position for 5 minutes
+          enableHighAccuracy: false, // Use network positioning only
+          timeout: 15000, // 15 seconds timeout
+          maximumAge: 600000 // Cache position for 10 minutes
         }
       );
     } else {
@@ -750,42 +750,40 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
               type="button"
               variant="ghost"
               size="sm"
-              onClick={() => {
-                console.log('Testing geolocation...');
-                if (navigator.geolocation) {
-                  if (navigator.permissions) {
-                    navigator.permissions.query({ name: 'geolocation' }).then((result) => {
-                      console.log('Permission result:', result);
-                      // Quick test with network positioning
-                      navigator.geolocation.getCurrentPosition(
-                        (pos) => {
-                          alert(`TEST OK! Lat: ${pos.coords.latitude.toFixed(6)}, Lng: ${pos.coords.longitude.toFixed(6)}, Accuracy: ${Math.round(pos.coords.accuracy)}m`);
-                        },
-                        (error) => {
-                          alert(`TEST FAILED: ${error.message} (Code: ${error.code})`);
-                        },
-                        { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
-                      );
-                    });
+              onClick={async () => {
+                try {
+                  // Try IP-based location as fallback
+                  const response = await fetch('https://ipapi.co/json/');
+                  const data = await response.json();
+                  
+                  if (data.latitude && data.longitude) {
+                    const latitude = parseFloat(data.latitude);
+                    const longitude = parseFloat(data.longitude);
+                    
+                    // Set both positions with offset
+                    const offsetLat = latitude + 0.0002;
+                    const offsetLng = longitude + 0.0002;
+                    
+                    setShotPosition({ lat: latitude, lng: longitude });
+                    setPosition({ lat: offsetLat, lng: offsetLng });
+                    
+                    // Update map view
+                    if (map) {
+                      map.setView([latitude, longitude], 14);
+                    }
+                    
+                    alert(`Plats hittad via IP: ${data.city}, ${data.country_name}\nNoggrannhet: Cirka 5-10 km`);
                   } else {
-                    alert('Permissions API inte tillgängligt - testar direkt');
-                    navigator.geolocation.getCurrentPosition(
-                      (pos) => {
-                        alert(`TEST OK! Lat: ${pos.coords.latitude.toFixed(6)}, Lng: ${pos.coords.longitude.toFixed(6)}`);
-                      },
-                      (error) => {
-                        alert(`TEST FAILED: ${error.message} (Code: ${error.code})`);
-                      },
-                      { enableHighAccuracy: false, timeout: 10000, maximumAge: 0 }
-                    );
+                    alert('Kunde inte hämta position via IP');
                   }
-                } else {
-                  alert('Geolocation API: Inte tillgängligt i denna webbläsare');
+                } catch (error) {
+                  console.error('IP location error:', error);
+                  alert('Kunde inte hämta position via IP');
                 }
               }}
               className="text-xs text-gray-600 hover:bg-gray-100"
             >
-              Testa Geolocation
+              Använd IP-position
             </Button>
           </div>
           
