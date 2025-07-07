@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed Save icon import error in create-property page 
+- July 07, 2025: ✓ Made design more lean with left-aligned headers, reduced spacing, and smaller components to match other pages
 - July 07, 2025: ✓ Renamed "Områden" to "Såt" in integrated map editor interface per user request
 - July 07, 2025: ✓ Created comprehensive integrated map editor with all vector editing capabilities (Gränser, Såt, Pass) directly in main interface
 - July 07, 2025: ✓ Created dedicated first-time property creation page at /create-property with comprehensive guided interface

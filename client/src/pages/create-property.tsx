@@ -14,7 +14,7 @@ import BackButton from "@/components/back-button";
 import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
-import { MapPin, Check, Search, Edit } from "lucide-react";
+import { MapPin, Check, Search, Edit, Save } from "lucide-react";
 import { z } from "zod";
 
 const createPropertySchema = createInsertSchema(huntingProperties);
