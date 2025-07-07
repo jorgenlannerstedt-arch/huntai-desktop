@@ -174,7 +174,21 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
+    console.log('Starting geolocation request...');
+    
     if (navigator.geolocation) {
+      // Check if permissions are already granted
+      if (navigator.permissions) {
+        navigator.permissions.query({ name: 'geolocation' }).then((result) => {
+          console.log('Geolocation permission status:', result.state);
+          if (result.state === 'denied') {
+            setIsGettingLocation(false);
+            alert('Platsåtkomst är blockerad. Aktivera platsåtkomst i webbläsarinställningar:\n\n1. Klicka på låsikonen/platsikonen i adressfältet\n2. Välj "Tillåt" för platsåtkomst\n3. Uppdatera sidan och försök igen');
+            return;
+          }
+        });
+      }
+      
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
@@ -231,19 +245,22 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           alert(`Position hittad! Noggrannhet: ${Math.round(position.coords.accuracy)} meter`);
         },
         (error) => {
-          console.error('Error getting location:', error);
+          console.error('Geolocation error:', error);
           setIsGettingLocation(false);
           
-          let errorMessage = "Kunde inte hämta din position.";
+          let errorMessage = "Kunde inte hämta din position. ";
           switch (error.code) {
             case error.PERMISSION_DENIED:
-              errorMessage = "Du måste tillåta platåtkomst i webbläsaren för att använda denna funktion.";
+              errorMessage += "Platsåtkomst är blockerad. Aktivera platsåtkomst:\n\n1. Klicka på låsikonen/platsikonen i adressfältet\n2. Välj 'Tillåt' för platsåtkomst\n3. Uppdatera sidan och försök igen";
               break;
             case error.POSITION_UNAVAILABLE:
-              errorMessage = "Din position är inte tillgänglig just nu.";
+              errorMessage += "Position är inte tillgänglig. Kontrollera att GPS är aktiverat på din enhet och att du har internetanslutning.";
               break;
             case error.TIMEOUT:
-              errorMessage = "Positionshämtning tog för lång tid. Försök igen.";
+              errorMessage += "Timeout efter 20 sekunder. Försök igen eller placera markören manuellt på kartan.";
+              break;
+            default:
+              errorMessage += "Ett okänt fel uppstod. Försök igen eller placera markören manuellt.";
               break;
           }
           
@@ -251,7 +268,7 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
         },
         { 
           enableHighAccuracy: true, 
-          timeout: 20000, // Increased to 20 seconds for better reliability
+          timeout: 20000, // 20 seconds timeout
           maximumAge: 60000 // Cache position for 1 minute
         }
       );
@@ -709,25 +726,48 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       <CardContent className="space-y-4">
         {/* Current Location Button and Search Field on Same Row */}
         <div className="flex gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={getCurrentLocation}
-            disabled={isGettingLocation}
-            className="whitespace-nowrap"
-          >
-            {isGettingLocation ? (
-              <>
-                <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
-                Hämtar position...
-              </>
-            ) : (
-              <>
-                <MapPin className="w-4 h-4 mr-2" />
-                Använd Min Position
-              </>
-            )}
-          </Button>
+          <div className="flex flex-col gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={getCurrentLocation}
+              disabled={isGettingLocation}
+              className="whitespace-nowrap"
+            >
+              {isGettingLocation ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin mr-2" />
+                  Hämtar position...
+                </>
+              ) : (
+                <>
+                  <MapPin className="w-4 h-4 mr-2" />
+                  Använd Min Position
+                </>
+              )}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                if (navigator.geolocation) {
+                  if (navigator.permissions) {
+                    navigator.permissions.query({ name: 'geolocation' }).then((result) => {
+                      alert(`Geolocation permission: ${result.state}\n\nTip: Om det står "denied", klicka på låsikonen i adressfältet och välj "Tillåt"`);
+                    });
+                  } else {
+                    alert('Geolocation API: Tillgängligt\nPermissions API: Inte tillgängligt i denna webbläsare');
+                  }
+                } else {
+                  alert('Geolocation API: Inte tillgängligt i denna webbläsare');
+                }
+              }}
+              className="text-xs text-gray-600 hover:bg-gray-100"
+            >
+              Kontrollera Platstillstånd
+            </Button>
+          </div>
           
           <div className="flex-1 relative search-container">
             <Input
