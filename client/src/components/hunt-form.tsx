@@ -1,4 +1,4 @@
-import React, { useState, useRef, ChangeEvent, useEffect } from 'react';
+import React, { useState, useRef, ChangeEvent, useEffect, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -102,7 +102,7 @@ export default function HuntForm() {
   }, [form.watch('species')]);
 
   // Weight estimation function
-  const estimateWeight = async (species: string, animalType?: string, animalAge?: number) => {
+  const estimateWeight = useCallback(async (species: string, animalType?: string, animalAge?: number) => {
     // Only estimate for non-bird species
     if (!species || ['and', 'gås', 'orre', 'tjäder', 'ripor', 'duva', 'kråka', 'skata', 'björktrast', 'koltrast', 'fasan', 'rapphonas', 'morkulla', 'kyrkogrimla'].some(bird => species.toLowerCase().includes(bird))) {
       setWeightEstimation("");
@@ -128,7 +128,7 @@ export default function HuntForm() {
       console.error('Weight estimation failed:', error);
       setWeightEstimation("");
     }
-  };
+  }, []);
 
   // Watch form fields for weight estimation
   const watchedValues = form.watch(['species', 'animalType', 'animalAge']);
@@ -144,7 +144,7 @@ export default function HuntForm() {
     } else {
       setWeightEstimation("");
     }
-  }, [watchedValues]);
+  }, [watchedValues, estimateWeight]);
 
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     if (shotLat !== undefined && shotLng !== undefined) {
