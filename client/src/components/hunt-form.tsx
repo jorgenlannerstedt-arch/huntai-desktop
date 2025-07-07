@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
-import { X, Camera } from 'lucide-react';
+import { X, Camera, ChevronDown, ChevronUp } from 'lucide-react';
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from '@shared/schema';
 import LeafletLocationPicker from './leaflet-location-picker';
 import { useHuntingMode } from '@/contexts/HuntingModeContext';
@@ -47,6 +47,7 @@ export default function HuntForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isAILoading, setIsAILoading] = useState(false);
   const [weightEstimation, setWeightEstimation] = useState<string>("");
+  const [showDetails, setShowDetails] = useState(false);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -349,51 +350,6 @@ export default function HuntForm() {
                   />
                 )}
 
-                {/* Age and Weight */}
-                <div className="grid grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="animalAge"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number"
-                            placeholder="T.ex. 3" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="animalWeight"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="number"
-                            placeholder={weightEstimation || "T.ex. 180"} 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                            onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
                 {/* Shooting Distance and Pass Input */}
                 <div className="grid grid-cols-2 gap-4">
                   <FormField
@@ -443,45 +399,107 @@ export default function HuntForm() {
                   />
                 </div>
 
-                {/* Weapon and Ammunition */}
-                <div className="grid grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="weapon"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Vapen</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="T.ex. Tikka T3x" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                {/* Collapsible Details Section */}
+                <div className="space-y-4">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setShowDetails(!showDetails)}
+                    className="flex items-center gap-2 text-charcoal hover:bg-gray-50 border-gray-300"
+                  >
+                    {showDetails ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                    Mer detaljer
+                  </Button>
 
-                  <FormField
-                    control={form.control}
-                    name="ammunition"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Ammunition</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="T.ex. .308 Win" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  {showDetails && (
+                    <div className="space-y-4 border-l-2 border-gray-200 pl-4">
+                      {/* Age and Weight */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="animalAge"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-charcoal font-medium">Ålder (år)</FormLabel>
+                              <FormControl>
+                                <Input 
+                                  type="number"
+                                  placeholder="T.ex. 3" 
+                                  className="focus:ring-forest"
+                                  {...field}
+                                  value={field.value || ""}
+                                  onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="animalWeight"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-charcoal font-medium">Vikt (kg)</FormLabel>
+                              <FormControl>
+                                <Input 
+                                  type="number"
+                                  placeholder={weightEstimation || "T.ex. 180"} 
+                                  className="focus:ring-forest"
+                                  {...field}
+                                  value={field.value || ""}
+                                  onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : undefined)}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      {/* Weapon and Ammunition */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name="weapon"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-charcoal font-medium">Vapen</FormLabel>
+                              <FormControl>
+                                <Input 
+                                  placeholder="T.ex. Tikka T3x" 
+                                  className="focus:ring-forest"
+                                  {...field}
+                                  value={field.value || ""}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name="ammunition"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel className="text-charcoal font-medium">Ammunition</FormLabel>
+                              <FormControl>
+                                <Input 
+                                  placeholder="T.ex. .308 Win" 
+                                  className="focus:ring-forest"
+                                  {...field}
+                                  value={field.value || ""}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Hunt Images Upload */}
