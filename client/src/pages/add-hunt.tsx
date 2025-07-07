@@ -62,7 +62,7 @@ export default function AddHunt() {
           <div className="mb-6">
             <BackButton text="Tillbaka till Jaktminnen" />
             <h1 className="text-3xl font-bold text-charcoal mb-2">Nytt vilt</h1>
-            <p className="text-gray-600">Grattis! Registrera din senaste jakt här</p>
+            <p className="text-gray-600">Registrera din senaste jakt här</p>
           </div>
           
           <HuntForm />
