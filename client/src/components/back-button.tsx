@@ -5,20 +5,29 @@ interface BackButtonProps {
   text?: string;
   onClick?: () => void;
   className?: string;
+  forceHome?: boolean; // Force navigation to home instead of browser back
 }
 
 export default function BackButton({ 
   text = "Tillbaka", 
   onClick, 
-  className = "text-orange-600 hover:text-orange-700 flex items-center mb-4" 
+  className = "text-orange-600 hover:text-orange-700 flex items-center mb-4",
+  forceHome = false
 }: BackButtonProps) {
   const [, setLocation] = useLocation();
   
   const handleClick = () => {
     if (onClick) {
       onClick();
-    } else {
+    } else if (forceHome) {
       setLocation("/");
+    } else {
+      // Use browser back if there's history, otherwise go home
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        setLocation("/");
+      }
     }
   };
 

@@ -145,7 +145,7 @@ export default function Friends() {
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
-            <BackButton text="Tillbaka till Jaktminnen" />
+            <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
             <h1 className="text-3xl font-bold text-charcoal mb-2">Jaktvänner</h1>
             <p className="text-gray-600">Dela prestationer och håll kontakt med andra jägare</p>
           </div>

@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed back button navigation - property detail pages now use browser back instead of always going to home
 - July 07, 2025: ✓ Removed AI animal type suggestion - replaced with simple dropdown based on selected species
 - July 07, 2025: ✓ Implemented collapsible "Mer detaljer" section for age, weight, weapon, and ammunition fields
 - July 07, 2025: ✓ Fixed persistent geolocation timeout issues - added IP-based location fallback for when GPS times out

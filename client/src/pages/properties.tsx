@@ -194,7 +194,7 @@ export default function PropertiesPage() {
         
         {/* Header */}
         <div className="mb-6">
-          <BackButton text="Tillbaka till Jaktminnen" />
+          <BackButton text="Tillbaka till Jaktminnen" forceHome={true} />
           <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-6">
             <div>
               <h1 className="text-3xl font-bold text-charcoal mb-2">Översikt av jaktmarker</h1>
