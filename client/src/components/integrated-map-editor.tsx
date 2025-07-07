@@ -106,13 +106,11 @@ export default function IntegratedMapEditor({
         const insertIndex = findInsertionIndex(lat, lng, coordinates);
         if (insertIndex !== -1) {
           // This is a boundary insertion, let the polygon handler deal with it
-          console.log('Map click detected boundary insertion, skipping general handler');
           return;
         }
       }
       
       // This is a new boundary point
-      console.log('Map click adding new boundary point:', { lat, lng });
       const newCoordinates = [...coordinates, [lat, lng]];
       setCoordinates(newCoordinates);
       
@@ -469,7 +467,7 @@ export default function IntegratedMapEditor({
                   const clickedLatLng = e.latlng;
                   const insertResult = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
                   
-                  console.log('Polygon clicked:', { lat: clickedLatLng.lat, lng: clickedLatLng.lng, insertIndex: insertResult });
+
                   
                   if (insertResult !== -1) {
                     const newCoordinates = [...coordinates];
