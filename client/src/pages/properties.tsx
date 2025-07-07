@@ -6,16 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Plus, MapPin, Users, Calendar, Settings, Eye, Clock, Upload } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import StableMap from "@/components/stable-map";
-import PropertyBoundaryEditor from "@/components/property-boundary-editor";
+
 import PropertyMinimap from "@/components/property-minimap";
 import { Link } from "wouter";
 import Navigation from "@/components/navigation";
@@ -34,18 +26,9 @@ interface HuntingProperty {
   memberCount: number;
 }
 
-const createPropertySchema = z.object({
-  name: z.string().min(1, "Fastighetsnamn krävs").max(100, "Namn får vara max 100 tecken"),
-  description: z.string().max(500, "Beskrivning får vara max 500 tecken").optional(),
-  boundaryCoordinates: z.array(z.array(z.number())).min(3, "Minst 3 punkter krävs för att skapa en gräns"),
-  centerLatitude: z.number(),
-  centerLongitude: z.number(),
-});
 
-type CreatePropertyData = z.infer<typeof createPropertySchema>;
 
 export default function PropertiesPage() {
-  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [showGPXImportDialog, setShowGPXImportDialog] = useState(false);
   const [gpxFile, setGpxFile] = useState<File | null>(null);
   const { toast } = useToast();
@@ -60,38 +43,7 @@ export default function PropertiesPage() {
     queryFn: () => fetch('/api/property-background').then(res => res.json()),
   });
 
-  const createPropertyMutation = useMutation({
-    mutationFn: async (data: CreatePropertyData) => {
-      const response = await fetch('/api/properties', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-      
-      if (!response.ok) {
-        throw new Error('Failed to create property');
-      }
-      
-      return response.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
-      setIsCreateDialogOpen(false);
-      toast({
-        title: "Fastighet skapad",
-        description: "Din jaktfastighet har skapats framgångsrikt",
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Fel",
-        description: error.message || "Misslyckades att skapa fastighet",
-        variant: "destructive",
-      });
-    },
-  });
+
 
   const importGPXMutation = useMutation({
     mutationFn: async (file: File) => {
@@ -124,31 +76,7 @@ export default function PropertiesPage() {
     },
   });
 
-  const form = useForm<CreatePropertyData>({
-    resolver: zodResolver(createPropertySchema),
-    defaultValues: {
-      name: "",
-      description: "",
-      boundaryCoordinates: [],
-      centerLatitude: 59.3293,
-      centerLongitude: 18.0686,
-    },
-  });
 
-  const onSubmit = (data: CreatePropertyData) => {
-    console.log('Form submitted with data:', data);
-    console.log('Boundary coordinates count:', data.boundaryCoordinates?.length);
-    createPropertyMutation.mutate(data);
-  };
-
-  const handleBoundaryComplete = (coordinates: number[][], center: { lat: number; lng: number }) => {
-    console.log('Boundary complete:', coordinates.length, 'points');
-    form.setValue("boundaryCoordinates", coordinates);
-    form.setValue("centerLatitude", center.lat);
-    form.setValue("centerLongitude", center.lng);
-    // Trigger form validation
-    form.trigger("boundaryCoordinates");
-  };
 
   if (isLoading) {
     return (
@@ -202,95 +130,14 @@ export default function PropertiesPage() {
             </div>
             {properties.length > 0 && (
               <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:items-start">
-              <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
-                    <Plus className="h-4 w-4 mr-2" />
-                    <span className="hidden sm:inline">Lägg till jaktmark</span>
-                    <span className="sm:hidden">Lägg till</span>
-                  </Button>
-                </DialogTrigger>
-              <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" style={{ zIndex: 50 }}>
-              <DialogHeader>
-                <DialogTitle>Skapa ny jaktmark</DialogTitle>
-                <DialogDescription>
-                  Rita upp gränserna för din jaktmark och hantera jaktaktiviteter
-                </DialogDescription>
-              </DialogHeader>
-              
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Marknamn</FormLabel>
-                          <FormControl>
-                            <Input placeholder="t.ex. Skogsbacken Jaktmark" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    
-                    <FormField
-                      control={form.control}
-                      name="description"
-                      render={({ field }) => (
-                        <FormItem className="md:col-span-2">
-                          <FormLabel>Beskrivning (valfritt)</FormLabel>
-                          <FormControl>
-                            <Textarea 
-                              placeholder="Beskriv din jaktmark..."
-                              className="resize-none"
-                              rows={3}
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+              <Link href="/create-property">
+                <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
+                  <Plus className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">Lägg till jaktmark</span>
+                  <span className="sm:hidden">Lägg till</span>
+                </Button>
+              </Link>
 
-                  <div className="space-y-4">
-                    <Label className="text-base font-medium">Rita markgränser</Label>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Klicka på kartan för att rita upp gränserna för din jaktmark. Minst 3 punkter krävs.
-                    </p>
-                    <StableMap 
-                      onBoundaryComplete={handleBoundaryComplete}
-                      className="h-96 w-full rounded-lg border"
-                    />
-                  </div>
-
-                  <div className="flex justify-end gap-3 relative z-10">
-                    <Button 
-                      type="button" 
-                      variant="outline" 
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setIsCreateDialogOpen(false);
-                      }}
-                      className="relative z-10"
-                    >
-                      Avbryt
-                    </Button>
-                    <Button 
-                      type="submit" 
-                      disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3}
-                      className="bg-orange-600 hover:bg-orange-700 relative z-10"
-                    >
-                      {createPropertyMutation.isPending ? "Skapar..." : "Skapa jaktmark"}
-                    </Button>
-                  </div>
-                </form>
-              </Form>
-            </DialogContent>
-          </Dialog>
             <Button
               onClick={() => setShowGPXImportDialog(true)}
               className="bg-white text-black border border-black hover:bg-gray-50 w-full sm:w-auto"

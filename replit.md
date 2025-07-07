@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed property creation interface consistency - "Lägg till jaktmark" now uses same comprehensive interface as "Skapa din första jaktmark"
 - July 07, 2025: ✓ Fixed property detail page back button navigation - clicking "Tillbaka" now goes to properties overview instead of browser back
 - July 07, 2025: ✓ Fixed map content to fill entire vertical space - removed height clamp restrictions so map fills its 600px container completely
 - July 07, 2025: ✓ Adjusted map height in property detail page to match left information box - both now use min-h-[600px] for consistent layout
