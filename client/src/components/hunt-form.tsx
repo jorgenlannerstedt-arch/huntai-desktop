@@ -361,7 +361,7 @@ export default function HuntForm() {
                         <FormControl>
                           <Slider
                             min={5}
-                            max={1000}
+                            max={500}
                             step={5}
                             value={[field.value || 50]}
                             onValueChange={(value) => field.onChange(value[0])}
@@ -370,7 +370,7 @@ export default function HuntForm() {
                         </FormControl>
                         <div className="flex justify-between text-sm text-gray-500 mt-1">
                           <span>5m</span>
-                          <span>1000m</span>
+                          <span>500m</span>
                         </div>
                         <FormMessage />
                       </FormItem>

@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Changed maximum shooting distance to 500 meters in hunt form
 - July 07, 2025: ✓ Removed Plats field and arranged Skjutavstånd and Pass on same row in hunt form
 - July 07, 2025: ✓ Updated Pass field placeholder text to "T.ex. T1, Björkpasset" in hunt form
 - July 07, 2025: ✓ Fixed "Tillbaka till Jaktminnen" buttons to navigate to home page (/) instead of browser back
