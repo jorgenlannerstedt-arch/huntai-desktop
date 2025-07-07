@@ -180,7 +180,7 @@ export default function IntegratedMapEditor({
   };
 
   // Expose functions to parent component through window global
-  React.useEffect(() => {
+  useEffect(() => {
     (window as any).mapEditorUndo = handleUndo;
     (window as any).mapEditorRedo = handleRedo;
     (window as any).mapEditorClear = handleClearBoundary;
