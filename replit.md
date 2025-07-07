@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 07, 2025: ✓ Created separate column layout for property creation - search controls now in dedicated middle column between form and map
+- July 07, 2025: ✓ Restructured property creation layout - form fields at top, Kartkontroller and Karta in two-column grid below
 - July 07, 2025: ✓ Fixed zoom button positioning in integrated map editor - moved zoom controls below map type toggle to prevent overlap with search box
 - July 07, 2025: ✓ Placed Markgränser and Marknamn status checkboxes side by side on same line with responsive grid layout
 - July 07, 2025: ✓ Fixed Save icon import error in create-property page 
