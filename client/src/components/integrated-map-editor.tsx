@@ -178,11 +178,11 @@ export default function IntegratedMapEditor({
   };
 
   return (
-    <div className={`h-full w-full ${className}`}>
-      {/* Search Box Above Map */}
+    <div className={`relative h-full w-full ${className}`}>
+      {/* Controls Sidebar */}
       {showControls_ && (
-        <div className="mb-3 bg-white rounded-lg shadow-md p-3 border">
-          <div className="space-y-3">
+        <div className="absolute top-4 left-4 z-[1000] bg-white rounded-lg shadow-lg p-4 max-w-xs">
+          <div className="space-y-4">
             {/* Search */}
             <div className="space-y-2">
               <Label className="text-sm font-medium">Sök plats</Label>
@@ -203,7 +203,7 @@ export default function IntegratedMapEditor({
             {/* Drawing Mode */}
             <div className="space-y-2">
               <Label className="text-sm font-medium">Ritläge</Label>
-              <div className="grid grid-cols-3 gap-1">
+              <div className="grid grid-cols-1 gap-1">
                 <Button
                   variant={drawingMode === 'boundary' ? 'default' : 'outline'}
                   size="sm"
@@ -238,7 +238,7 @@ export default function IntegratedMapEditor({
               </div>
             </div>
 
-            {/* Undo/Redo and Clear */}
+            {/* Undo/Redo */}
             <div className="flex gap-2">
               <Button
                 variant="outline"
@@ -260,40 +260,39 @@ export default function IntegratedMapEditor({
                 <Redo className="h-3 w-3 mr-1" />
                 Gör om
               </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                onClick={handleClearBoundary}
-                className="flex-1"
-              >
-                <Trash2 className="h-3 w-3 mr-1" />
-                Rensa
-              </Button>
             </div>
+
+            {/* Clear */}
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={handleClearBoundary}
+              className="w-full"
+            >
+              <Trash2 className="h-3 w-3 mr-1" />
+              Rensa gränser
+            </Button>
 
             {/* Visibility toggles */}
             {enableFullFeatures && (
-              <div className="grid grid-cols-3 gap-2 text-xs">
-                <div className="flex items-center gap-1">
-                  <Switch checked={showBoundary} onCheckedChange={setShowBoundary} size="sm" />
-                  <Label className="text-xs">Gränser</Label>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa gränser</Label>
+                  <Switch checked={showBoundary} onCheckedChange={setShowBoundary} />
                 </div>
-                <div className="flex items-center gap-1">
-                  <Switch checked={showAreas} onCheckedChange={setShowAreas} size="sm" />
-                  <Label className="text-xs">Såt</Label>
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa såt</Label>
+                  <Switch checked={showAreas} onCheckedChange={setShowAreas} />
                 </div>
-                <div className="flex items-center gap-1">
-                  <Switch checked={showStands} onCheckedChange={setShowStands} size="sm" />
-                  <Label className="text-xs">Pass</Label>
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa pass</Label>
+                  <Switch checked={showStands} onCheckedChange={setShowStands} />
                 </div>
               </div>
             )}
           </div>
         </div>
       )}
-
-      {/* Map Container */}
-      <div className="relative h-full w-full">{}
 
       {/* Map Type Toggle and Zoom Controls */}
       <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2">
@@ -322,7 +321,7 @@ export default function IntegratedMapEditor({
         {/* Zoom Controls */}
         <div className="flex flex-col gap-1 bg-white rounded-md p-1 shadow-lg">
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={() => {
               if (mapRef.current) {
@@ -330,12 +329,12 @@ export default function IntegratedMapEditor({
                 map.zoomIn();
               }
             }}
-            className="text-xs px-2 py-1 h-auto w-8 flex justify-center"
+            className="text-sm px-3 py-2 h-8 w-8 flex items-center justify-center font-bold"
           >
             +
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={() => {
               if (mapRef.current) {
@@ -343,9 +342,9 @@ export default function IntegratedMapEditor({
                 map.zoomOut();
               }
             }}
-            className="text-xs px-2 py-1 h-auto w-8 flex justify-center"
+            className="text-sm px-3 py-2 h-8 w-8 flex items-center justify-center font-bold"
           >
-            -
+            −
           </Button>
         </div>
       </div>
