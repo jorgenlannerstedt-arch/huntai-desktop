@@ -204,21 +204,6 @@ export default function CreatePropertyPage() {
                         )}
                       />
 
-                      {/* Instructions */}
-                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                        <h3 className="font-medium text-green-800 mb-2 flex items-center gap-2">
-                          <Check className="h-4 w-4" />
-                          Så här gör du:
-                        </h3>
-                        <ul className="text-green-700 space-y-1 text-sm">
-                          <li>1. Sök efter din plats med sökrutan</li>
-                          <li>2. Klicka på kartan för att rita markgränser (minst 3 punkter)</li>
-                          <li>3. Fyll i marknamn och beskrivning</li>
-                          <li>4. Klicka "Skapa jaktmark" för att spara</li>
-                        </ul>
-                      </div>
-
-
                     </div>
 
                   {/* Search Box Above Map */}
@@ -332,6 +317,20 @@ export default function CreatePropertyPage() {
                         </div>
                       </div>
                     </div>
+                  </div>
+
+                  {/* Instructions */}
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h3 className="font-medium text-green-800 mb-2 flex items-center gap-2">
+                      <Check className="h-4 w-4" />
+                      Så här gör du:
+                    </h3>
+                    <ul className="text-green-700 space-y-1 text-sm">
+                      <li>1. Sök efter din plats med sökrutan</li>
+                      <li>2. Klicka på kartan för att rita markgränser (minst 3 punkter)</li>
+                      <li>3. Fyll i marknamn och beskrivning</li>
+                      <li>4. Klicka "Skapa jaktmark" för att spara</li>
+                    </ul>
                   </div>
 
                   {/* Action Buttons */}
