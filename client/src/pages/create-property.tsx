@@ -250,8 +250,8 @@ export default function CreatePropertyPage() {
                     </div>
 
                   {/* Map Controls and Map Section */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* Left Column - Map Controls */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Left Column - Map Controls (1/3 width) */}
                     <div className="space-y-4">
                       <h3 className="text-sm font-medium text-charcoal">Kartkontroller</h3>
                       <div className="bg-white border rounded-lg p-4 space-y-4">
@@ -341,8 +341,8 @@ export default function CreatePropertyPage() {
                       </div>
                     </div>
 
-                    {/* Right Column - Map */}
-                    <div className="space-y-3">
+                    {/* Right Column - Map (2/3 width) */}
+                    <div className="space-y-3 lg:col-span-2">
                       <h3 className="text-sm font-medium text-charcoal">Karta</h3>
                       <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
                         {/* Map without sidebar controls */}
