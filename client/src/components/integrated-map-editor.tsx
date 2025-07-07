@@ -201,9 +201,10 @@ export default function IntegratedMapEditor({
       }
     }
     
-    // Only insert if click is reasonably close to an edge (within ~50 meters)
+    // Only insert if click is reasonably close to an edge (within ~100 meters for Swedish coordinates)
+    // 0.001 degrees ≈ 100 meters at Swedish latitudes
     // Return the insertion index: after the first point of the closest segment
-    return minDistance < 0.0005 ? bestSegmentIndex + 1 : -1;
+    return minDistance < 0.001 ? bestSegmentIndex + 1 : -1;
   };
 
   // Calculate distance from point to line segment
@@ -448,6 +449,9 @@ export default function IntegratedMapEditor({
             eventHandlers={{
               click: (e) => {
                 if (drawingMode === 'boundary' && coordinates.length >= 3) {
+                  // Stop event propagation to prevent conflicts
+                  e.originalEvent.stopPropagation();
+                  
                   const clickedLatLng = e.latlng;
                   const insertResult = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
                   if (insertResult !== -1) {
@@ -529,6 +533,10 @@ export default function IntegratedMapEditor({
                     onBoundaryComplete(newCoordinates, newCenter);
                   }
                 }
+              },
+              click: (e) => {
+                // Stop propagation to prevent polygon click when clicking markers
+                e.originalEvent.stopPropagation();
               }
             }}
           >
@@ -547,7 +555,8 @@ export default function IntegratedMapEditor({
                 <Button
                   size="sm"
                   variant="destructive"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation(); // Prevent triggering polygon click
                     const newCoordinates = coordinates.filter((_, i) => i !== index);
                     setCoordinates(newCoordinates);
                     
