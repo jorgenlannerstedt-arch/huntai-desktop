@@ -244,71 +244,75 @@ export default function CreatePropertyPage() {
                           </div>
                         </div>
 
-                        {/* Drawing Mode */}
-                        <div className="space-y-2">
-                          <Label className="text-sm font-medium">Ritläge</Label>
-                          <div className="space-y-1">
-                            <Button
-                              variant={drawingMode === 'boundary' ? 'default' : 'outline'}
-                              size="sm"
-                              onClick={() => setDrawingMode('boundary')}
-                              className="w-full text-xs justify-start"
-                            >
-                              <Target className="h-3 w-3 mr-2" />
-                              Gränser
-                            </Button>
-                            <Button
-                              variant={drawingMode === 'area' ? 'default' : 'outline'}
-                              size="sm"
-                              onClick={() => setDrawingMode('area')}
-                              className="w-full text-xs justify-start"
-                            >
-                              <MapPin className="h-3 w-3 mr-2" />
-                              Såt
-                            </Button>
-                            <Button
-                              variant={drawingMode === 'stand' ? 'default' : 'outline'}
-                              size="sm"
-                              onClick={() => setDrawingMode('stand')}
-                              className="w-full text-xs justify-start"
-                            >
-                              <NavigationIcon className="h-3 w-3 mr-2" />
-                              Pass
-                            </Button>
+                        {/* Drawing Mode & Actions - Two Column Layout */}
+                        <div className="grid grid-cols-2 gap-4">
+                          {/* Left Column - Drawing Mode */}
+                          <div className="space-y-2">
+                            <Label className="text-sm font-medium">Ritläge</Label>
+                            <div className="space-y-1">
+                              <Button
+                                variant={drawingMode === 'boundary' ? 'default' : 'outline'}
+                                size="sm"
+                                onClick={() => setDrawingMode('boundary')}
+                                className="w-full text-xs justify-start"
+                              >
+                                <Target className="h-3 w-3 mr-1" />
+                                Gränser
+                              </Button>
+                              <Button
+                                variant={drawingMode === 'area' ? 'default' : 'outline'}
+                                size="sm"
+                                onClick={() => setDrawingMode('area')}
+                                className="w-full text-xs justify-start"
+                              >
+                                <MapPin className="h-3 w-3 mr-1" />
+                                Såt
+                              </Button>
+                              <Button
+                                variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                                size="sm"
+                                onClick={() => setDrawingMode('stand')}
+                                className="w-full text-xs justify-start"
+                              >
+                                <NavigationIcon className="h-3 w-3 mr-1" />
+                                Pass
+                              </Button>
+                            </div>
                           </div>
-                        </div>
 
-                        {/* Action Buttons */}
-                        <div className="space-y-2">
-                          <div className="grid grid-cols-2 gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {/* handleUndo */}}
-                              className="text-xs"
-                            >
-                              <Undo className="h-3 w-3 mr-1" />
-                              Ångra
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {/* handleRedo */}}
-                              className="text-xs"
-                            >
-                              <Redo className="h-3 w-3 mr-1" />
-                              Gör om
-                            </Button>
+                          {/* Right Column - Action Buttons */}
+                          <div className="space-y-2">
+                            <Label className="text-sm font-medium">Åtgärder</Label>
+                            <div className="space-y-1">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {/* handleUndo */}}
+                                className="w-full text-xs justify-start"
+                              >
+                                <Undo className="h-3 w-3 mr-1" />
+                                Ångra
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {/* handleRedo */}}
+                                className="w-full text-xs justify-start"
+                              >
+                                <Redo className="h-3 w-3 mr-1" />
+                                Gör om
+                              </Button>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => {/* handleClear */}}
+                                className="w-full text-xs justify-start"
+                              >
+                                <Trash2 className="h-3 w-3 mr-1" />
+                                Rensa
+                              </Button>
+                            </div>
                           </div>
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => {/* handleClear */}}
-                            className="w-full text-xs"
-                          >
-                            <Trash2 className="h-3 w-3 mr-1" />
-                            Rensa gränser
-                          </Button>
                         </div>
                       </div>
                     </div>
