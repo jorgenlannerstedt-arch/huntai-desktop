@@ -111,18 +111,16 @@ export default function HuntForm() {
 
     try {
       console.log('Estimating weight for:', { species, animalType, animalAge });
-      const response = await apiRequest(`/api/estimate-weight`, {
-        method: 'POST',
-        body: JSON.stringify({ 
-          species, 
-          animalType: animalType || undefined, 
-          animalAge: animalAge || undefined 
-        }),
+      const response = await apiRequest('/api/estimate-weight', 'POST', { 
+        species, 
+        animalType: animalType || undefined, 
+        animalAge: animalAge || undefined 
       });
       
-      console.log('Weight estimation response:', response);
-      if (response.estimatedWeight) {
-        setWeightEstimation(`AI estimering ${response.estimatedWeight} kg`);
+      const data = await response.json();
+      console.log('Weight estimation response:', data);
+      if (data.estimatedWeight) {
+        setWeightEstimation(`AI estimering ${data.estimatedWeight} kg`);
       } else {
         setWeightEstimation("");
       }
