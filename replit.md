@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Renamed "Områden" to "Såt" in integrated map editor interface per user request
+- July 07, 2025: ✓ Created comprehensive integrated map editor with all vector editing capabilities (Gränser, Såt, Pass) directly in main interface
 - July 07, 2025: ✓ Created dedicated first-time property creation page at /create-property with comprehensive guided interface
 - July 07, 2025: ✓ Fixed property creation UI - "Lägg till jaktmark" button now only shows when properties exist, first-time users see "Skapa din första jaktmark" 
 - July 07, 2025: ✓ Added location search functionality to property creation map - users can now search for places to easily position their hunting grounds

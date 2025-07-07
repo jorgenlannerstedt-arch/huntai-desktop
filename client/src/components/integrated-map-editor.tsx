@@ -222,7 +222,7 @@ export default function IntegratedMapEditor({
                       className="text-xs"
                     >
                       <MapPin className="h-3 w-3 mr-1" />
-                      Områden
+                      Såt
                     </Button>
                     <Button
                       variant={drawingMode === 'stand' ? 'default' : 'outline'}
@@ -281,7 +281,7 @@ export default function IntegratedMapEditor({
                   <Switch checked={showBoundary} onCheckedChange={setShowBoundary} />
                 </div>
                 <div className="flex items-center justify-between">
-                  <Label className="text-xs">Visa områden</Label>
+                  <Label className="text-xs">Visa såt</Label>
                   <Switch checked={showAreas} onCheckedChange={setShowAreas} />
                 </div>
                 <div className="flex items-center justify-between">
@@ -321,7 +321,7 @@ export default function IntegratedMapEditor({
         <div className="text-sm font-medium text-gray-900">
           {drawingMode === 'boundary' && `Gränspunkter: ${coordinates.length}`}
           {drawingMode === 'stand' && `Pass: ${huntingStands.length}`}
-          {drawingMode === 'area' && `Områden: ${areas.length}`}
+          {drawingMode === 'area' && `Såt: ${areas.length}`}
         </div>
         {drawingMode === 'boundary' && coordinates.length >= 3 && (
           <div className="text-xs text-green-600 mt-1">

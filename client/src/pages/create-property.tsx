@@ -232,7 +232,7 @@ export default function CreatePropertyPage() {
 
                     {/* Right Column - Integrated Map Editor */}
                     <div className="space-y-4">
-                      <h3 className="text-lg font-medium text-charcoal">Rita upp markgränser, områden och pass</h3>
+                      <h3 className="text-lg font-medium text-charcoal">Rita upp markgränser, såt och pass</h3>
                       <div className="h-[600px] border rounded-lg overflow-hidden bg-white relative">
                         {/* Embedded map editor with all controls */}
                         <div className="absolute inset-0">
