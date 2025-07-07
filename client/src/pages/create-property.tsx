@@ -184,7 +184,7 @@ export default function CreatePropertyPage() {
                       </div>
 
                       {/* Status Display */}
-                      <div className="space-y-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className={`flex items-center gap-2 p-3 rounded-lg ${
                           form.watch("boundaryCoordinates").length >= 3 
                             ? 'bg-green-50 text-green-700 border border-green-200' 
@@ -193,7 +193,7 @@ export default function CreatePropertyPage() {
                           <Check className={`h-5 w-5 ${
                             form.watch("boundaryCoordinates").length >= 3 ? 'text-green-600' : 'text-gray-400'
                           }`} />
-                          <span className="font-medium">
+                          <span className="font-medium text-sm">
                             Markgränser: {form.watch("boundaryCoordinates").length} punkter
                             {form.watch("boundaryCoordinates").length >= 3 ? ' ✓' : ' (minst 3 krävs)'}
                           </span>
@@ -207,7 +207,7 @@ export default function CreatePropertyPage() {
                           <Check className={`h-5 w-5 ${
                             form.watch("name").length > 0 ? 'text-green-600' : 'text-gray-400'
                           }`} />
-                          <span className="font-medium">
+                          <span className="font-medium text-sm">
                             Marknamn: {form.watch("name").length > 0 ? '✓' : 'Ej ifyllt'}
                           </span>
                         </div>
