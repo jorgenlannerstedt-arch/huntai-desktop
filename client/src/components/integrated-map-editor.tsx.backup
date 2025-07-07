@@ -1,0 +1,593 @@
+import { useState, useRef, useEffect } from "react";
+import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { 
+  RotateCcw, 
+  Maximize2, 
+  Eye, 
+  EyeOff, 
+  Plus, 
+  Search, 
+  MapPin, 
+  Save,
+  Trash2,
+  Map,
+  Satellite,
+  Target,
+  Navigation,
+  Undo,
+  Redo
+} from "lucide-react";
+
+interface IntegratedMapEditorProps {
+  initialBoundary?: number[][];
+  initialCenter?: [number, number];
+  onBoundaryComplete: (coordinates: number[][], center: { lat: number; lng: number }) => void;
+  enableFullFeatures?: boolean;
+  showControls?: boolean;
+  className?: string;
+  drawingMode?: 'boundary' | 'area' | 'stand' | null;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onClear?: () => void;
+}
+
+function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
+  useMapEvents({
+    click: (e) => {
+      onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+  });
+  return null;
+}
+
+// Fix for Leaflet default markers
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
+
+export default function IntegratedMapEditor({
+  initialBoundary = [],
+  initialCenter = [59.3293, 18.0686],
+  onBoundaryComplete,
+  enableFullFeatures = false,
+  showControls = true,
+  drawingMode = null,
+  className = "",
+  onUndo,
+  onRedo,
+  onClear
+}: IntegratedMapEditorProps) {
+  // Core state
+  const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
+  const [center, setCenter] = useState<[number, number]>(initialCenter);
+  const [zoom, setZoom] = useState(12);
+  const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
+  const [searchQuery, setSearchQuery] = useState("");
+  
+  // Drawing states
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [currentArea, setCurrentArea] = useState<number[][]>([]);
+  const [huntingStands, setHuntingStands] = useState<any[]>([]);
+  const [areas, setAreas] = useState<any[]>([]);
+  
+  // UI states
+  const [showBoundary, setShowBoundary] = useState(true);
+  const [showAreas, setShowAreas] = useState(true);
+  const [showStands, setShowStands] = useState(true);
+  const [showControls_, setShowControls_] = useState(showControls);
+  const [isHoveringBoundary, setIsHoveringBoundary] = useState(false);
+  
+  // History for undo/redo
+  const [coordinatesHistory, setCoordinatesHistory] = useState<number[][][]>([initialBoundary]);
+  const [historyIndex, setHistoryIndex] = useState(0);
+  
+  const mapRef = useRef<any>(null);
+  const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
+
+  const handleMapClick = (lat: number, lng: number) => {
+    // Only handle clicks when we have an active drawing mode
+    if (!drawingMode) {
+      return;
+    }
+    
+    if (drawingMode === 'boundary') {
+      const newCoordinates = [...coordinates, [lat, lng]];
+      setCoordinates(newCoordinates);
+      
+      // Update history
+      const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+      newHistory.push(newCoordinates);
+      setCoordinatesHistory(newHistory);
+      setHistoryIndex(newHistory.length - 1);
+      
+      // Calculate center
+      if (newCoordinates.length >= 3) {
+        const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+        
+        onBoundaryComplete(newCoordinates, newCenter);
+      }
+    } else if (drawingMode === 'stand') {
+      const newStand = {
+        id: Date.now(),
+        name: `Pass ${huntingStands.length + 1}`,
+        latitude: lat,
+        longitude: lng,
+        description: 'Nytt pass'
+      };
+      setHuntingStands([...huntingStands, newStand]);
+    } else if (drawingMode === 'area') {
+      // Handle area drawing mode
+      const newArea = [...currentArea, [lat, lng]];
+      setCurrentArea(newArea);
+      
+      // For areas, we might want to complete after 3 points
+      if (newArea.length >= 3) {
+        setAreas([...areas, { id: Date.now(), coordinates: newArea, name: `Såt ${areas.length + 1}` }]);
+        setCurrentArea([]); // Reset for next area
+      }
+    }
+  };
+
+  const handleUndo = () => {
+    if (historyIndex > 0) {
+      const newIndex = historyIndex - 1;
+      setHistoryIndex(newIndex);
+      const prevCoordinates = coordinatesHistory[newIndex];
+      setCoordinates(prevCoordinates);
+      
+      if (prevCoordinates.length >= 3) {
+        const latSum = prevCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = prevCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const newCenter = { lat: latSum / prevCoordinates.length, lng: lngSum / prevCoordinates.length };
+        onBoundaryComplete(prevCoordinates, newCenter);
+      }
+    }
+  };
+
+  const handleRedo = () => {
+    if (historyIndex < coordinatesHistory.length - 1) {
+      const newIndex = historyIndex + 1;
+      setHistoryIndex(newIndex);
+      const nextCoordinates = coordinatesHistory[newIndex];
+      setCoordinates(nextCoordinates);
+      
+      if (nextCoordinates.length >= 3) {
+        const latSum = nextCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+        const lngSum = nextCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+        const newCenter = { lat: latSum / nextCoordinates.length, lng: lngSum / nextCoordinates.length };
+        onBoundaryComplete(nextCoordinates, newCenter);
+      }
+    }
+  };
+
+  const handleClearBoundary = () => {
+    setCoordinates([]);
+    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+    newHistory.push([]);
+    setCoordinatesHistory(newHistory);
+    setHistoryIndex(newHistory.length - 1);
+    onBoundaryComplete([], { lat: center[0], lng: center[1] });
+  };
+
+  // Function to find the best insertion point for a new boundary point
+  const findInsertionIndex = (clickLat: number, clickLng: number, coords: number[][]): number => {
+    let minDistance = Infinity;
+    let bestSegmentIndex = -1;
+    
+    // Check distance to each edge of the polygon
+    for (let i = 0; i < coords.length; i++) {
+      const nextIndex = (i + 1) % coords.length;
+      const [lat1, lng1] = coords[i];
+      const [lat2, lng2] = coords[nextIndex];
+      
+      // Calculate distance from click point to line segment
+      const distance = distanceToLineSegment(clickLat, clickLng, lat1, lng1, lat2, lng2);
+      
+      if (distance < minDistance) {
+        minDistance = distance;
+        bestSegmentIndex = i; // Store the index of the first point of the segment
+      }
+    }
+    
+    // Only insert if click is reasonably close to an edge (within ~100 meters for Swedish coordinates)
+    // 0.001 degrees ≈ 100 meters at Swedish latitudes
+    // Return the insertion index: after the first point of the closest segment
+    return minDistance < 0.001 ? bestSegmentIndex + 1 : -1;
+  };
+
+  // Calculate distance from point to line segment
+  const distanceToLineSegment = (px: number, py: number, x1: number, y1: number, x2: number, y2: number): number => {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const length = Math.sqrt(dx * dx + dy * dy);
+    
+    if (length === 0) return Math.sqrt((px - x1) ** 2 + (py - y1) ** 2);
+    
+    const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (length * length)));
+    const projectionX = x1 + t * dx;
+    const projectionY = y1 + t * dy;
+    
+    return Math.sqrt((px - projectionX) ** 2 + (py - projectionY) ** 2);
+  };
+
+  // Expose functions to parent component through window global
+  useEffect(() => {
+    (window as any).mapEditorUndo = handleUndo;
+    (window as any).mapEditorRedo = handleRedo;
+    (window as any).mapEditorClear = handleClearBoundary;
+    
+    return () => {
+      delete (window as any).mapEditorUndo;
+      delete (window as any).mapEditorRedo;
+      delete (window as any).mapEditorClear;
+    };
+  }, [historyIndex, coordinatesHistory]);
+
+  const handleSearch = async () => {
+    if (!searchQuery.trim()) return;
+    
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery)}&countrycodes=se&limit=1`
+      );
+      const data = await response.json();
+      
+      if (data && data.length > 0) {
+        const result = data[0];
+        const newCenter: [number, number] = [parseFloat(result.lat), parseFloat(result.lon)];
+        setCenter(newCenter);
+        setZoom(14);
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+    }
+  };
+
+  return (
+    <div className={`relative h-full w-full ${className}`}>
+      {/* Controls Sidebar */}
+      {showControls_ && (
+        <div className="absolute top-4 left-4 z-[1000] bg-white rounded-lg shadow-lg p-4 max-w-xs">
+          <div className="space-y-4">
+            {/* Search */}
+            <div className="space-y-2">
+              <Label className="text-sm font-medium">Sök plats</Label>
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Sök efter plats..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                  className="text-sm"
+                />
+                <Button size="sm" onClick={handleSearch}>
+                  <Search className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Drawing Mode */}
+            <div className="space-y-2">
+              <Label className="text-sm font-medium">Ritläge</Label>
+              <div className="grid grid-cols-1 gap-1">
+                <Button
+                  variant={drawingMode === 'boundary' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setDrawingMode('boundary')}
+                  className="text-xs"
+                >
+                  <Target className="h-3 w-3 mr-1" />
+                  Gränser
+                </Button>
+                {enableFullFeatures && (
+                  <>
+                    <Button
+                      variant={drawingMode === 'area' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setDrawingMode('area')}
+                      className="text-xs"
+                    >
+                      <MapPin className="h-3 w-3 mr-1" />
+                      Såt
+                    </Button>
+                    <Button
+                      variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setDrawingMode('stand')}
+                      className="text-xs"
+                    >
+                      <Navigation className="h-3 w-3 mr-1" />
+                      Pass
+                    </Button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Undo/Redo */}
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleUndo}
+                disabled={historyIndex <= 0}
+                className="flex-1"
+              >
+                <Undo className="h-3 w-3 mr-1" />
+                Ångra
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleRedo}
+                disabled={historyIndex >= coordinatesHistory.length - 1}
+                className="flex-1"
+              >
+                <Redo className="h-3 w-3 mr-1" />
+                Gör om
+              </Button>
+            </div>
+
+            {/* Clear */}
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={handleClearBoundary}
+              className="w-full"
+            >
+              <Trash2 className="h-3 w-3 mr-1" />
+              Rensa gränser
+            </Button>
+
+            {/* Visibility toggles */}
+            {enableFullFeatures && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa gränser</Label>
+                  <Switch checked={showBoundary} onCheckedChange={setShowBoundary} />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa såt</Label>
+                  <Switch checked={showAreas} onCheckedChange={setShowAreas} />
+                </div>
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs">Visa pass</Label>
+                  <Switch checked={showStands} onCheckedChange={setShowStands} />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Map Type Toggle and Zoom Controls */}
+      <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2">
+        {/* Map Type Toggle */}
+        <div className="flex gap-1 bg-white rounded-md p-1 shadow-lg">
+          <Button
+            variant={mapType === 'street' ? 'default' : 'ghost'}
+            size="sm"
+            onClick={() => setMapType('street')}
+            className="text-xs px-2 py-1 h-auto"
+          >
+            <Map className="h-3 w-3 mr-1" />
+            Karta
+          </Button>
+          <Button
+            variant={mapType === 'satellite' ? 'default' : 'ghost'}
+            size="sm"
+            onClick={() => setMapType('satellite')}
+            className="text-xs px-2 py-1 h-auto"
+          >
+            <Satellite className="h-3 w-3 mr-1" />
+            Satellit
+          </Button>
+        </div>
+        
+
+      </div>
+
+      {/* Status info */}
+      <div className="absolute bottom-4 left-4 z-[1000] bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg">
+        <div className="text-sm font-medium text-gray-900">
+          {drawingMode === 'boundary' && `Gränspunkter: ${coordinates.length}`}
+          {drawingMode === 'stand' && `Pass: ${huntingStands.length}`}
+          {drawingMode === 'area' && `Såt: ${areas.length}`}
+        </div>
+        {drawingMode === 'boundary' && coordinates.length >= 3 && (
+          <div className="text-xs text-green-600 mt-1">
+            ✓ Gränser definierade
+          </div>
+        )}
+      </div>
+
+      {/* Map */}
+      <MapContainer
+        ref={mapRef}
+        center={center}
+        zoom={zoom}
+        className="h-full w-full"
+        style={{ height: '100%' }}
+      >
+        {mapType === 'street' ? (
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+        ) : (
+          <TileLayer
+            attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          />
+        )}
+
+        <MapClickHandler onMapClick={handleMapClick} />
+
+        {/* Boundary polygon */}
+        {showBoundary && coordinates.length >= 3 && (
+          <Polygon
+            positions={coordinates as [number, number][]}
+            pathOptions={{
+              color: '#ff7800',
+              weight: 3,
+              opacity: 0.8,
+              fillColor: '#ff7800',
+              fillOpacity: 0.2
+            }}
+            eventHandlers={{
+              click: (e) => {
+                if (drawingMode === 'boundary' && coordinates.length >= 3) {
+                  // Stop event propagation to prevent conflicts
+                  e.originalEvent.stopPropagation();
+                  
+                  const clickedLatLng = e.latlng;
+                  const insertResult = findInsertionIndex(clickedLatLng.lat, clickedLatLng.lng, coordinates);
+                  if (insertResult !== -1) {
+                    const newCoordinates = [...coordinates];
+                    newCoordinates.splice(insertResult, 0, [clickedLatLng.lat, clickedLatLng.lng]);
+                    setCoordinates(newCoordinates);
+                    
+                    // Update history
+                    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                    newHistory.push(newCoordinates);
+                    setCoordinatesHistory(newHistory);
+                    setHistoryIndex(newHistory.length - 1);
+                    
+                    // Update center and notify parent
+                    const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                    const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                    const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                    onBoundaryComplete(newCoordinates, newCenter);
+                  }
+                }
+              },
+              mouseover: () => {
+                if (drawingMode === 'boundary') {
+                  setIsHoveringBoundary(true);
+                  if (mapRef.current) {
+                    const container = mapRef.current.getContainer();
+                    container.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23DC2626\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'12\' cy=\'12\' r=\'10\'/><path d=\'M12 8v8m-4-4h8\'/></svg>") 12 12, copy';
+                  }
+                }
+              },
+              mouseout: () => {
+                setIsHoveringBoundary(false);
+                if (mapRef.current) {
+                  mapRef.current.getContainer().style.cursor = '';
+                }
+              }
+            }}
+          </Polygon>
+        )}
+
+        {/* Boundary points - draggable for editing */}
+        {showBoundary && coordinates.map((coord, index) => (
+          <Marker 
+            key={index} 
+            position={[coord[0], coord[1]]}
+            draggable={drawingMode === 'boundary'}
+            eventHandlers={{
+              dragend: (e) => {
+                if (drawingMode === 'boundary') {
+                  const marker = e.target;
+                  const newPosition = marker.getLatLng();
+                  const newCoordinates = [...coordinates];
+                  newCoordinates[index] = [newPosition.lat, newPosition.lng];
+                  setCoordinates(newCoordinates);
+                  
+                  // Update history
+                  const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                  newHistory.push(newCoordinates);
+                  setCoordinatesHistory(newHistory);
+                  setHistoryIndex(newHistory.length - 1);
+                  
+                  // Update center and notify parent
+                  if (newCoordinates.length >= 3) {
+                    const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                    const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                    const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                    onBoundaryComplete(newCoordinates, newCenter);
+                  }
+                }
+              },
+              click: (e) => {
+                // Stop propagation to prevent polygon click when clicking markers
+                e.originalEvent.stopPropagation();
+              }
+            }}
+          >
+            {drawingMode === 'boundary' && (
+              <Popup>
+                <div className="p-2">
+                  <h3 className="font-semibold">Gränspunkt {index + 1}</h3>
+                  <p className="text-sm text-gray-600">
+                    Lat: {coord[0].toFixed(6)}<br />
+                    Lng: {coord[1].toFixed(6)}
+                  </p>
+                  <p className="text-xs text-blue-600 mt-1">
+                    💡 Dra för att flytta punkten
+                  </p>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={(e) => {
+                      e.stopPropagation(); // Prevent triggering polygon click
+                      const newCoordinates = coordinates.filter((_, i) => i !== index);
+                      setCoordinates(newCoordinates);
+                      
+                      // Update history
+                      const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                      newHistory.push(newCoordinates);
+                      setCoordinatesHistory(newHistory);
+                      setHistoryIndex(newHistory.length - 1);
+                      
+                      // Update center and notify parent
+                      if (newCoordinates.length >= 3) {
+                        const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                        const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                        const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                        onBoundaryComplete(newCoordinates, newCenter);
+                      } else {
+                        onBoundaryComplete(newCoordinates, { lat: center[0], lng: center[1] });
+                      }
+                    }}
+                    className="mt-2 w-full text-xs"
+                  >
+                    Ta bort punkt
+                  </Button>
+                </div>
+              </Popup>
+            )}
+          </Marker>
+        ))}
+
+        {/* Hunting stands */}
+        {enableFullFeatures && showStands && huntingStands.map((stand) => (
+          <Marker
+            key={stand.id}
+            position={[stand.latitude, stand.longitude]}
+          >
+            <Popup>
+              <div className="p-2">
+                <h3 className="font-semibold">{stand.name}</h3>
+                <p className="text-sm text-gray-600">{stand.description}</p>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </div>
+  );
+}

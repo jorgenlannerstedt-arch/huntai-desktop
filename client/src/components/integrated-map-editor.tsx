@@ -449,7 +449,6 @@ export default function IntegratedMapEditor({
             eventHandlers={{
               click: (e) => {
                 if (drawingMode === 'boundary' && coordinates.length >= 3) {
-                  // Stop event propagation to prevent conflicts
                   e.originalEvent.stopPropagation();
                   
                   const clickedLatLng = e.latlng;
@@ -459,13 +458,11 @@ export default function IntegratedMapEditor({
                     newCoordinates.splice(insertResult, 0, [clickedLatLng.lat, clickedLatLng.lng]);
                     setCoordinates(newCoordinates);
                     
-                    // Update history
                     const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
                     newHistory.push(newCoordinates);
                     setCoordinatesHistory(newHistory);
                     setHistoryIndex(newHistory.length - 1);
                     
-                    // Update center and notify parent
                     const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
                     const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
                     const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
@@ -478,7 +475,7 @@ export default function IntegratedMapEditor({
                   setIsHoveringBoundary(true);
                   if (mapRef.current) {
                     const container = mapRef.current.getContainer();
-                    container.style.cursor = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23DC2626\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><circle cx=\'12\' cy=\'12\' r=\'10\'/><path d=\'M12 8v8m-4-4h8\'/></svg>") 12 12, copy';
+                    container.style.cursor = 'copy';
                   }
                 }
               },
@@ -489,7 +486,7 @@ export default function IntegratedMapEditor({
                 }
               }
             }}
-          </Polygon>
+          />
         )}
 
         {/* Boundary points - draggable for editing */}
