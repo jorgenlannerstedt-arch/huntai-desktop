@@ -45,7 +45,6 @@ export default function HuntForm() {
   const [mapKey, setMapKey] = useState(0);
   const [huntImages, setHuntImages] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [isAILoading, setIsAILoading] = useState(false);
   const [weightEstimation, setWeightEstimation] = useState<string>("");
   const [showDetails, setShowDetails] = useState(false);
 
@@ -85,15 +84,12 @@ export default function HuntForm() {
     return []; // No specific types for other species
   };
 
-  // Auto-classify animal type when species changes
+  // Clear animal type when species changes
   useEffect(() => {
     const currentSpecies = form.watch('species');
     if (currentSpecies && currentSpecies !== '') {
       const animalTypes = getAnimalTypesForSpecies(currentSpecies);
-      if (animalTypes.length > 0) {
-        // For species with specific types, try AI classification as fallback
-        handleAIClassification(currentSpecies);
-      } else {
+      if (animalTypes.length === 0) {
         // Clear animal type for species without specific types
         form.setValue('animalType', '');
       }
@@ -179,38 +175,7 @@ export default function HuntForm() {
     return R * c;
   };
 
-  const handleAIClassification = async (species: string) => {
-    if (!species) {
-      return;
-    }
 
-    const availableTypes = getAnimalTypesForSpecies(species);
-    if (availableTypes.length === 0) {
-      return; // No classification needed for species without specific types
-    }
-
-    setIsAILoading(true);
-    try {
-      const response = await apiRequest('/api/classify-animal', 'POST', { species });
-      const data = await response.json();
-
-      // Only set if the suggested type is in our available options
-      if (availableTypes.includes(data.animalType.toLowerCase())) {
-        form.setValue('animalType', data.animalType.toLowerCase());
-      } else {
-        // Default to first available type if AI suggestion doesn't match
-        form.setValue('animalType', availableTypes[0]);
-      }
-    } catch (error) {
-      console.error('AI classification error:', error);
-      // Use fallback - set to first available type
-      if (availableTypes.length > 0) {
-        form.setValue('animalType', availableTypes[0]);
-      }
-    } finally {
-      setIsAILoading(false);
-    }
-  };
 
   const handleImageUpload = (event: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(event.target.files || []);
@@ -326,10 +291,7 @@ export default function HuntForm() {
                     name="animalType"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel className="text-charcoal font-medium">
-                          Djurtyp
-                          {isAILoading && <span className="ml-2 text-sm text-gray-500">(Föreslår...)</span>}
-                        </FormLabel>
+                        <FormLabel className="text-charcoal font-medium">Djurtyp</FormLabel>
                         <Select onValueChange={field.onChange} value={field.value || ""}>
                           <FormControl>
                             <SelectTrigger className="focus:ring-forest">
