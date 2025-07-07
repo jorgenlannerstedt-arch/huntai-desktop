@@ -33,6 +33,9 @@ interface IntegratedMapEditorProps {
   showControls?: boolean;
   className?: string;
   drawingMode?: 'boundary' | 'area' | 'stand' | null;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  onClear?: () => void;
 }
 
 function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -59,7 +62,10 @@ export default function IntegratedMapEditor({
   enableFullFeatures = false,
   showControls = true,
   drawingMode = null,
-  className = ""
+  className = "",
+  onUndo,
+  onRedo,
+  onClear
 }: IntegratedMapEditorProps) {
   // Core state
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
@@ -172,6 +178,19 @@ export default function IntegratedMapEditor({
     setHistoryIndex(newHistory.length - 1);
     onBoundaryComplete([], { lat: center[0], lng: center[1] });
   };
+
+  // Expose functions to parent component through window global
+  React.useEffect(() => {
+    (window as any).mapEditorUndo = handleUndo;
+    (window as any).mapEditorRedo = handleRedo;
+    (window as any).mapEditorClear = handleClearBoundary;
+    
+    return () => {
+      delete (window as any).mapEditorUndo;
+      delete (window as any).mapEditorRedo;
+      delete (window as any).mapEditorClear;
+    };
+  }, [historyIndex, coordinatesHistory]);
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
@@ -394,9 +413,38 @@ export default function IntegratedMapEditor({
           </Polygon>
         )}
 
-        {/* Boundary points */}
+        {/* Boundary points - draggable for editing */}
         {showBoundary && coordinates.map((coord, index) => (
-          <Marker key={index} position={[coord[0], coord[1]]}>
+          <Marker 
+            key={index} 
+            position={[coord[0], coord[1]]}
+            draggable={drawingMode === 'boundary'}
+            eventHandlers={{
+              dragend: (e) => {
+                if (drawingMode === 'boundary') {
+                  const marker = e.target;
+                  const newPosition = marker.getLatLng();
+                  const newCoordinates = [...coordinates];
+                  newCoordinates[index] = [newPosition.lat, newPosition.lng];
+                  setCoordinates(newCoordinates);
+                  
+                  // Update history
+                  const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                  newHistory.push(newCoordinates);
+                  setCoordinatesHistory(newHistory);
+                  setHistoryIndex(newHistory.length - 1);
+                  
+                  // Update center and notify parent
+                  if (newCoordinates.length >= 3) {
+                    const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                    const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                    const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                    onBoundaryComplete(newCoordinates, newCenter);
+                  }
+                }
+              }
+            }}
+          >
             <Popup>
               <div className="p-2">
                 <h3 className="font-semibold">Gränspunkt {index + 1}</h3>
@@ -404,6 +452,38 @@ export default function IntegratedMapEditor({
                   Lat: {coord[0].toFixed(6)}<br />
                   Lng: {coord[1].toFixed(6)}
                 </p>
+                {drawingMode === 'boundary' && (
+                  <p className="text-xs text-blue-600 mt-1">
+                    💡 Dra för att flytta punkten
+                  </p>
+                )}
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  onClick={() => {
+                    const newCoordinates = coordinates.filter((_, i) => i !== index);
+                    setCoordinates(newCoordinates);
+                    
+                    // Update history
+                    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
+                    newHistory.push(newCoordinates);
+                    setCoordinatesHistory(newHistory);
+                    setHistoryIndex(newHistory.length - 1);
+                    
+                    // Update center and notify parent
+                    if (newCoordinates.length >= 3) {
+                      const latSum = newCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                      const lngSum = newCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                      const newCenter = { lat: latSum / newCoordinates.length, lng: lngSum / newCoordinates.length };
+                      onBoundaryComplete(newCoordinates, newCenter);
+                    } else {
+                      onBoundaryComplete(newCoordinates, { lat: center[0], lng: center[1] });
+                    }
+                  }}
+                  className="mt-2 w-full text-xs"
+                >
+                  Ta bort punkt
+                </Button>
               </div>
             </Popup>
           </Marker>

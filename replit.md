@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Implemented comprehensive Gränser editing with draggable points, individual point deletion, and undo/redo system
+- July 07, 2025: ✓ Connected Kartkontroller action buttons (Ångra, Gör om, Rensa) to actual map editing functions
 - July 07, 2025: ✓ Moved "Så här gör du" instructions section below the map for better layout flow
 - July 07, 2025: ✓ Added Avbryt button to left of Skapa jaktmark and positioned both buttons to the right
 - July 07, 2025: ✓ Fixed boundary drawing (Gränser) functionality - map now responds to drawing mode selections

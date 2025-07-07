@@ -27,6 +27,7 @@ export default function CreatePropertyPage() {
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState("");
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
+  const [mapEditorRef, setMapEditorRef] = useState<any>(null);
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
@@ -289,7 +290,11 @@ export default function CreatePropertyPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() => {/* handleUndo */}}
+                              onClick={() => {
+                                if ((window as any).mapEditorUndo) {
+                                  (window as any).mapEditorUndo();
+                                }
+                              }}
                               className="w-full text-xs justify-start"
                             >
                               <Undo className="h-3 w-3 mr-1" />
@@ -298,7 +303,11 @@ export default function CreatePropertyPage() {
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() => {/* handleRedo */}}
+                              onClick={() => {
+                                if ((window as any).mapEditorRedo) {
+                                  (window as any).mapEditorRedo();
+                                }
+                              }}
                               className="w-full text-xs justify-start"
                             >
                               <Redo className="h-3 w-3 mr-1" />
@@ -307,7 +316,11 @@ export default function CreatePropertyPage() {
                             <Button
                               variant="destructive"
                               size="sm"
-                              onClick={() => {/* handleClear */}}
+                              onClick={() => {
+                                if ((window as any).mapEditorClear) {
+                                  (window as any).mapEditorClear();
+                                }
+                              }}
                               className="w-full text-xs justify-start"
                             >
                               <Trash2 className="h-3 w-3 mr-1" />
