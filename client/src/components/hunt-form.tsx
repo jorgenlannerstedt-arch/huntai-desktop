@@ -46,6 +46,7 @@ export default function HuntForm() {
   const [huntImages, setHuntImages] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isAILoading, setIsAILoading] = useState(false);
+  const [weightEstimation, setWeightEstimation] = useState<string>("");
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -99,6 +100,46 @@ export default function HuntForm() {
       form.setValue('animalType', '');
     }
   }, [form.watch('species')]);
+
+  // Weight estimation function
+  const estimateWeight = async (species: string, animalType?: string, animalAge?: number) => {
+    // Only estimate for non-bird species
+    if (!species || ['and', 'gås', 'orre', 'tjäder', 'ripor', 'duva', 'kråka', 'skata', 'björktrast', 'koltrast', 'fasan', 'rapphonas', 'morkulla', 'kyrkogrimla'].some(bird => species.toLowerCase().includes(bird))) {
+      setWeightEstimation("");
+      return;
+    }
+
+    try {
+      const response = await apiRequest(`/api/estimate-weight`, {
+        method: 'POST',
+        body: JSON.stringify({ 
+          species, 
+          animalType: animalType || undefined, 
+          animalAge: animalAge || undefined 
+        }),
+      });
+      
+      if (response.estimatedWeight) {
+        setWeightEstimation(`AI estimering ${response.estimatedWeight} kg`);
+      }
+    } catch (error) {
+      console.error('Weight estimation failed:', error);
+      setWeightEstimation("");
+    }
+  };
+
+  // Auto-estimate weight when species, animal type, or age changes
+  useEffect(() => {
+    const species = form.watch('species');
+    const animalType = form.watch('animalType');
+    const animalAge = form.watch('animalAge');
+    
+    if (species && species !== '') {
+      estimateWeight(species, animalType, animalAge);
+    } else {
+      setWeightEstimation("");
+    }
+  }, [form.watch('species'), form.watch('animalType'), form.watch('animalAge')]);
 
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     if (shotLat !== undefined && shotLng !== undefined) {
@@ -335,7 +376,7 @@ export default function HuntForm() {
                         <FormControl>
                           <Input 
                             type="number"
-                            placeholder="T.ex. 180" 
+                            placeholder={weightEstimation || "T.ex. 180"} 
                             className="focus:ring-forest"
                             {...field}
                             value={field.value || ""}
