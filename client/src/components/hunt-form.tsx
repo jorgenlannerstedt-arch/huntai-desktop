@@ -348,48 +348,8 @@ export default function HuntForm() {
                   />
                 </div>
 
-                {/* Location and Pass Input */}
+                {/* Shooting Distance and Pass Input */}
                 <div className="grid grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="location"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Plats</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Ange eller redigera platsnamn" 
-                            className="focus:ring-forest"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="pass"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="T.ex. T1, Björkpasset" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {/* Shooting Distance */}
-                <div className="w-full">
                   <FormField
                     control={form.control}
                     name="shootingDistance"
@@ -412,6 +372,25 @@ export default function HuntForm() {
                           <span>5m</span>
                           <span>1000m</span>
                         </div>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="pass"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
+                        <FormControl>
+                          <Input 
+                            placeholder="T.ex. T1, Björkpasset" 
+                            className="focus:ring-forest"
+                            {...field}
+                            value={field.value || ""}
+                          />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
