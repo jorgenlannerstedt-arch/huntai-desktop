@@ -32,6 +32,7 @@ interface IntegratedMapEditorProps {
   enableFullFeatures?: boolean;
   showControls?: boolean;
   className?: string;
+  drawingMode?: 'boundary' | 'area' | 'stand' | null;
 }
 
 function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
@@ -57,6 +58,7 @@ export default function IntegratedMapEditor({
   onBoundaryComplete,
   enableFullFeatures = false,
   showControls = true,
+  drawingMode = null,
   className = ""
 }: IntegratedMapEditorProps) {
   // Core state
@@ -68,7 +70,6 @@ export default function IntegratedMapEditor({
   
   // Drawing states
   const [isDrawing, setIsDrawing] = useState(false);
-  const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
   const [currentArea, setCurrentArea] = useState<number[][]>([]);
   const [huntingStands, setHuntingStands] = useState<any[]>([]);
   const [areas, setAreas] = useState<any[]>([]);
@@ -86,6 +87,11 @@ export default function IntegratedMapEditor({
   const mapRef = useRef<any>(null);
 
   const handleMapClick = (lat: number, lng: number) => {
+    // Only handle clicks when we have an active drawing mode
+    if (!drawingMode) {
+      return;
+    }
+    
     if (drawingMode === 'boundary') {
       const newCoordinates = [...coordinates, [lat, lng]];
       setCoordinates(newCoordinates);
@@ -113,6 +119,16 @@ export default function IntegratedMapEditor({
         description: 'Nytt pass'
       };
       setHuntingStands([...huntingStands, newStand]);
+    } else if (drawingMode === 'area') {
+      // Handle area drawing mode
+      const newArea = [...currentArea, [lat, lng]];
+      setCurrentArea(newArea);
+      
+      // For areas, we might want to complete after 3 points
+      if (newArea.length >= 3) {
+        setAreas([...areas, { id: Date.now(), coordinates: newArea, name: `Såt ${areas.length + 1}` }]);
+        setCurrentArea([]); // Reset for next area
+      }
     }
   };
 
