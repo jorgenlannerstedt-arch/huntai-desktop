@@ -132,18 +132,21 @@ export default function HuntForm() {
     }
   };
 
+  // Watch form fields for weight estimation
+  const watchedValues = form.watch(['species', 'animalType', 'animalAge']);
+  
   // Auto-estimate weight when species, animal type, or age changes
   useEffect(() => {
-    const species = form.watch('species');
-    const animalType = form.watch('animalType');
-    const animalAge = form.watch('animalAge');
+    const [species, animalType, animalAge] = watchedValues;
+    
+    console.log('Form values changed:', { species, animalType, animalAge });
     
     if (species && species !== '') {
       estimateWeight(species, animalType, animalAge);
     } else {
       setWeightEstimation("");
     }
-  }, [form.watch('species'), form.watch('animalType'), form.watch('animalAge')]);
+  }, [watchedValues]);
 
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     if (shotLat !== undefined && shotLng !== undefined) {
