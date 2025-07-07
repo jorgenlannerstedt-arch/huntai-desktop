@@ -126,7 +126,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         // Handle ISO strings from API (like "2025-06-27T00:00:00.000Z")
         if (dateValue.includes('T')) {
           const datePart = dateValue.split('T')[0];
-          console.log("ISO format, extracted date:", dateValue, "->", datePart);
+
           return datePart;
         }
         

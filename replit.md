@@ -141,6 +141,11 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Performed comprehensive codebase cleanup - removed 12+ unused components and backup files to improve performance
+- July 07, 2025: ✓ Removed Google Maps components (google-hunt-detail-map, google-hunt-heatmap, google-location-picker) after migration to OpenStreetMap
+- July 07, 2025: ✓ Deleted backup/debug components (hunt-form-backup, hunt-form-broken, hunt-form-original, debug-trophy-test, minimal-trophy-test, working-trophy-upload)
+- July 07, 2025: ✓ Removed unused location and map components (hunt-heatmap, simple-location-picker, property-heatmap, property-map-viewer, location-picker)
+- July 07, 2025: ✓ Cleaned up debug console.log statements from production code to reduce noise and improve performance
 - July 07, 2025: ✓ Fixed map editor navigation - clicking "Jaktmark – Testmark" in fullscreen map editor now returns to properties overview
 - July 07, 2025: ✓ Fixed "Can't find variable: Edit" error by correcting Edit to Edit3 import reference in property-edit.tsx
 - July 07, 2025: ✓ Fixed property creation navigation - after creating a property, users now go to "Översikt av jaktmarker" instead of individual property page

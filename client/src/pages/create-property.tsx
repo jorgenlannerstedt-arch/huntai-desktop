@@ -128,10 +128,6 @@ export default function CreatePropertyPage() {
   });
 
   const onSubmit = (data: CreatePropertyData) => {
-    console.log('Form submitted with data:', data);
-    console.log('Boundary coordinates count:', data.boundaryCoordinates?.length);
-    console.log('Form validation errors:', form.formState.errors);
-    
     if (data.boundaryCoordinates?.length < 3) {
       toast({
         title: "Fel",
@@ -154,7 +150,7 @@ export default function CreatePropertyPage() {
   };
 
   const handleBoundaryComplete = (coordinates: number[][], center: { lat: number; lng: number }) => {
-    console.log('Boundary completed:', coordinates.length, 'points');
+
     form.setValue("boundaryCoordinates", coordinates);
     form.setValue("centerLatitude", center.lat);
     form.setValue("centerLongitude", center.lng);
