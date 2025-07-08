@@ -644,61 +644,34 @@ export default function CreatePropertyPage() {
                   </Card>
                 </div>
 
-                {/* Danger Zone - Separate section for destructive actions */}
-                <div className="mt-8 pt-6 border-t border-red-200">
-                  <Card className="bg-white shadow-lg border-red-200">
-                    <CardHeader>
-                      <CardTitle className="text-lg font-semibold text-red-600">
-                        <Trash2 className="h-5 w-5 inline mr-2" />
-                        Farlig zon
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="p-6">
-                      <div className="flex justify-between items-center">
-                        <div className="text-sm text-gray-600">
-                          <p className="font-medium">Radera jaktmark</p>
-                          <p className="text-gray-500">Detta kommer att permanent ta bort jaktmarken och all relaterad data.</p>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="destructive"
-                          disabled={true}
-                        >
-                          <Trash2 className="h-4 w-4 mr-2" />
-                          Radera jaktmark
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
+                {/* Navigation Buttons - Inside the form box */}
+                <div className="flex justify-end gap-3 pt-6 mt-6 border-t border-gray-200">
+                  <Button 
+                    type="button" 
+                    variant="outline"
+                    onClick={() => window.history.back()}
+                    className="px-6 py-2 font-medium"
+                  >
+                    Avbryt
+                  </Button>
+                  <Button 
+                    type="button" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      // console.log('Slutför och gå till översikt clicked');
+                      setLocation('/properties');
+                    }}
+                    className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
+                  >
+                    <Check className="h-4 w-4 mr-2" />
+                    Slutför och gå till översikt
+                  </Button>
                 </div>
+
               </Form>
             </CardContent>
           </Card>
-        </div>
-
-        {/* Navigation Buttons - At the bottom */}
-        <div className="flex justify-end gap-3 pt-4">
-          <Button 
-            type="button" 
-            variant="outline"
-            onClick={() => window.history.back()}
-            className="px-6 py-2 font-medium"
-          >
-            Avbryt
-          </Button>
-          <Button 
-            type="button" 
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              // console.log('Slutför och gå till översikt clicked');
-              setLocation('/properties');
-            }}
-            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
-          >
-            <Check className="h-4 w-4 mr-2" />
-            Slutför och gå till översikt
-          </Button>
         </div>
 
       </div>

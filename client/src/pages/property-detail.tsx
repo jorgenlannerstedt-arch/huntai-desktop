@@ -1447,6 +1447,45 @@ export default function PropertyDetailPage() {
           </DialogContent>
         </Dialog>
         </div>
+        
+        {/* Farlig zon - Danger Zone Section */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4">
+          <div className="mt-8 pt-6 border-t border-red-200">
+            <Card className="bg-white shadow-lg border-red-200">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-red-600">
+                  <Trash2 className="h-5 w-5 inline mr-2" />
+                  Farlig zon
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="flex justify-between items-center">
+                  <div className="text-sm text-gray-600">
+                    <p className="font-medium">Radera jaktmark</p>
+                    <p className="text-gray-500">Detta kommer att permanent ta bort jaktmarken och all relaterad data.</p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    onClick={() => {
+                      if (window.confirm('Är du säker på att du vill radera denna jaktmark? Detta kan inte ångras.')) {
+                        if (window.confirm('Sista varningen: Detta kommer att permanent ta bort all data för denna jaktmark. Fortsätt?')) {
+                          // Delete property logic here
+                          deletePropertyMutation.mutate(parseInt(params?.id || '0'));
+                        }
+                      }
+                    }}
+                    disabled={deletePropertyMutation.isPending}
+                  >
+                    <Trash2 className="h-4 w-4 mr-2" />
+                    {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+        
         </div>
       </div>
     </>
