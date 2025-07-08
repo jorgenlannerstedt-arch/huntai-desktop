@@ -1024,22 +1024,26 @@ export default function IntegratedMapEditor({
               })}
               eventHandlers={{
                 click: () => {
-                  // Quick rename with prompt
-                  const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
-                  if (newName && newName !== area.name) {
-                    setAreas(prevAreas => 
-                      prevAreas.map(a => 
-                        a.id === area.id ? { ...a, name: newName } : a
-                      )
-                    );
-                    setTimeout(() => saveToGlobalHistory(), 100);
-                  }
-                },
-                contextmenu: () => {
-                  // Right-click to delete
-                  if (confirm(`Ta bort ${area.name}?`)) {
-                    setAreas(prevAreas => prevAreas.filter(a => a.id !== area.id));
-                    setTimeout(() => saveToGlobalHistory(), 100);
+                  // Show options: rename or delete
+                  const choice = confirm(`Vad vill du göra med ${area.name}?\n\nOK = Ändra namn\nAvbryt = Ta bort området`);
+                  
+                  if (choice) {
+                    // User chose OK - rename
+                    const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
+                    if (newName && newName !== area.name) {
+                      setAreas(prevAreas => 
+                        prevAreas.map(a => 
+                          a.id === area.id ? { ...a, name: newName } : a
+                        )
+                      );
+                      setTimeout(() => saveToGlobalHistory(), 100);
+                    }
+                  } else {
+                    // User chose Cancel - delete
+                    if (confirm(`Är du säker på att du vill ta bort ${area.name}?`)) {
+                      setAreas(prevAreas => prevAreas.filter(a => a.id !== area.id));
+                      setTimeout(() => saveToGlobalHistory(), 100);
+                    }
                   }
                 }
               }}
