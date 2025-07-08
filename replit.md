@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ COMPLETED: Added Såt and Pass drawing functionality directly to property detail page - users can now create hunting areas and stands from the "Lägg till" section in the sidebar without needing to navigate to fullscreen map editor, includes visual feedback and proper API integration
 - July 08, 2025: ✓ COMPLETED: Comprehensive property detail page cleanup - removed console.log statements, fixed TypeScript any types, removed unused state variables, cleaned up redundant functions, and improved code maintainability
 - July 08, 2025: ✓ COMPLETED: Moved "Farlig zon" section from create property page to property detail page and relocated navigation buttons into main form box for better workflow organization
 - July 08, 2025: ✓ COMPLETED: Improved create property interface - converted instructions to info button with popup dialog, moved "Bjud in jaktlag" section below map, placed navigation buttons at bottom of page for better workflow

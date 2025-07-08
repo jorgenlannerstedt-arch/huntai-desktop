@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip as LeafletTooltip, useMap } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip as LeafletTooltip, useMap, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import "leaflet.heat";
@@ -153,6 +153,51 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
   return null;
 }
 
+function DrawingHandler({ 
+  drawingMode, 
+  drawingCoordinates, 
+  setDrawingCoordinates, 
+  onDrawingComplete 
+}: { 
+  drawingMode: 'area' | 'stand' | null;
+  drawingCoordinates: number[][];
+  setDrawingCoordinates: (coords: number[][]) => void;
+  onDrawingComplete: (type: 'area' | 'stand', data: any) => void;
+}) {
+  const map = useMapEvents({
+    click: (e) => {
+      if (!drawingMode) return;
+      
+      const { lat, lng } = e.latlng;
+      
+      if (drawingMode === 'stand') {
+        // For hunting stands, just place a marker
+        onDrawingComplete('stand', { lat, lng });
+      } else if (drawingMode === 'area') {
+        // For areas, add to drawing coordinates
+        const newCoords = [...drawingCoordinates, [lat, lng]];
+        setDrawingCoordinates(newCoords);
+      }
+    },
+    dblclick: (e) => {
+      if (drawingMode === 'area' && drawingCoordinates.length >= 3) {
+        // Complete the area on double-click
+        const centerLat = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0) / drawingCoordinates.length;
+        const centerLng = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0) / drawingCoordinates.length;
+        
+        onDrawingComplete('area', {
+          coordinates: drawingCoordinates,
+          center: { lat: centerLat, lng: centerLng }
+        });
+        
+        setDrawingCoordinates([]);
+      }
+    }
+  });
+  
+  return null;
+}
+
 export default function PropertyDetailPage() {
   const [, params] = useRoute("/property/:id");
   const [, setLocation] = useLocation();
@@ -183,8 +228,54 @@ export default function PropertyDetailPage() {
   const [showRenameDialog, setShowRenameDialog] = useState(false);
   const [newPropertyName, setNewPropertyName] = useState("");
   const [statisticsSpeciesFilter, setStatisticsSpeciesFilter] = useState<string>('all');
+  const [drawingMode, setDrawingMode] = useState<'area' | 'stand' | null>(null);
+  const [drawingCoordinates, setDrawingCoordinates] = useState<number[][]>([]);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  // Handle drawing completion
+  const handleDrawingComplete = (type: 'area' | 'stand', data: any) => {
+    if (type === 'area') {
+      // Handle area creation
+      const { coordinates, center } = data;
+      fetch(`/api/properties/${property?.id}/areas`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `Nytt området ${areas.length + 1}`,
+          boundaryCoordinates: coordinates,
+          centerLatitude: center.lat,
+          centerLongitude: center.lng
+        })
+      }).then(() => {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', property?.id, 'areas'] });
+        toast({
+          title: "Såt skapat",
+          description: "Nytt såt-område har skapats.",
+        });
+        setDrawingMode(null);
+      });
+    } else if (type === 'stand') {
+      // Handle hunting stand creation
+      const { lat, lng } = data;
+      fetch(`/api/properties/${property?.id}/hunting-stands`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `Pass ${huntingStands.length + 1}`,
+          latitude: lat,
+          longitude: lng
+        })
+      }).then(() => {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', property?.id, 'stands'] });
+        toast({
+          title: "Pass skapat",
+          description: "Nytt pass har skapats.",
+        });
+        setDrawingMode(null);
+      });
+    }
+  };
 
   // Calculate center coordinates using optimal map view
   const getMapCenter = (): [number, number] => {
@@ -988,6 +1079,26 @@ export default function PropertyDetailPage() {
                           )}
                           <MapResizer isFullscreen={isFullscreen} />
                           
+                          {/* Drawing Handler */}
+                          <DrawingHandler 
+                            drawingMode={drawingMode}
+                            drawingCoordinates={drawingCoordinates}
+                            setDrawingCoordinates={setDrawingCoordinates}
+                            onDrawingComplete={handleDrawingComplete}
+                          />
+                          
+                          {/* Drawing preview */}
+                          {drawingMode === 'area' && drawingCoordinates.length > 0 && (
+                            <Polygon
+                              positions={drawingCoordinates}
+                              color="red"
+                              fillColor="red"
+                              fillOpacity={0.2}
+                              weight={2}
+                              dashArray="5, 5"
+                            />
+                          )}
+                          
                           {/* Property boundary (Område) */}
                           {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                             <Polygon
@@ -1148,6 +1259,36 @@ export default function PropertyDetailPage() {
                     />
                   </div>
                 </div>
+              </div>
+
+              {/* Drawing Controls */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Lägg till</h4>
+                <div className="space-y-2">
+                  <Button
+                    variant={drawingMode === 'area' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setDrawingMode(drawingMode === 'area' ? null : 'area')}
+                    className="w-full text-xs justify-start"
+                  >
+                    <MapPin className="h-3 w-3 mr-1" />
+                    {drawingMode === 'area' ? 'Avsluta Såt' : 'Lägg till Såt'}
+                  </Button>
+                  <Button
+                    variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setDrawingMode(drawingMode === 'stand' ? null : 'stand')}
+                    className="w-full text-xs justify-start"
+                  >
+                    <Target className="h-3 w-3 mr-1" />
+                    {drawingMode === 'stand' ? 'Avsluta Pass' : 'Lägg till Pass'}
+                  </Button>
+                </div>
+                {drawingMode && (
+                  <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
+                    {drawingMode === 'area' ? 'Klicka på kartan för att rita Såt-område, dubbelklicka för att slutföra' : 'Klicka på kartan för att placera Pass'}
+                  </div>
+                )}
               </div>
               
               {/* Heatmap Toggle */}
