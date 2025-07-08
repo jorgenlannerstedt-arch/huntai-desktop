@@ -938,13 +938,15 @@ export default function PropertyDetailPage() {
 
 
 
-        {/* Map and Controls Section - Clean Layout */}
+        {/* Map and Controls Section - Clean White Box Design */}
         <div className={`${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-3 sm:p-6' : ''}`}>
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-            {/* Left Column - Map (4/5 width) */}
-            <div className="space-y-3 lg:col-span-4">
-              <h3 className="text-sm font-medium text-charcoal">Karta</h3>
-              <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
+          <Card className="bg-white shadow-lg border-0">
+            <CardContent className="p-6">
+              <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                {/* Left Column - Map (4/5 width) */}
+                <div className="space-y-3 lg:col-span-4">
+                  <h3 className="text-sm font-medium text-charcoal">Karta</h3>
+                  <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
                 <div className="absolute inset-0">
                   {property ? (
                     <div className="w-full h-full flex flex-col">
@@ -1157,46 +1159,9 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Member Management Section */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-lg shadow p-4 sm:p-6">
-            <h3 className="font-semibold text-lg mb-4">Hantera jaktlag för denna mark</h3>
-            <div className="space-y-4">
-              <div className="border rounded-lg p-4">
-                <h4 className="font-medium text-sm mb-3">Nuvarande medlemmar</h4>
-                <div className="space-y-3">
-                  {members.map((member) => (
-                    <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                          <span className="text-sm font-medium text-gray-700">
-                            {member.user.username?.charAt(0).toUpperCase() || 'A'}
-                          </span>
-                        </div>
-                        <div>
-                          <div className="font-medium text-sm">{member.user.username}</div>
-                          <div className="text-xs text-gray-500">{member.user.email}</div>
-                        </div>
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        {member.joinedAt ? new Date(member.joinedAt).toLocaleDateString('sv-SE') : 'Okänt datum'}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
-              
-              <Button 
-                onClick={() => setShowInviteDialog(true)}
-                className="w-full"
-              >
-                Bjud in ny medlem
-              </Button>
-            </div>
-          </div>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Dialogs */}
