@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed Såt area persistence - now saves to server when created, preventing navigation issues
 - July 07, 2025: ✓ Fixed property creation navigation - now goes to property detail page instead of overview for seamless editing
 - July 07, 2025: ✓ Created proper button dialog for Såt management - blue "Ändra namn" and red "Ta bort" buttons
 - July 07, 2025: ✓ Fixed point insertion for Såt areas - now works same as boundaries, click between markers to add points

@@ -355,17 +355,43 @@ export default function IntegratedMapEditor({
       setTimeout(() => saveToGlobalHistory(), 100);
     };
     
-    (window as any).renameArea = (areaId: number) => {
+    (window as any).renameArea = async (areaId: number) => {
       const area = areas.find(a => a.id === areaId);
       if (area) {
         const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
         if (newName && newName !== area.name) {
-          setAreas(prevAreas => 
-            prevAreas.map(a => 
-              a.id === areaId ? { ...a, name: newName } : a
-            )
-          );
-          setTimeout(() => saveToGlobalHistory(), 100);
+          try {
+            // If this is a new area (negative ID), just update locally
+            if (areaId < 0) {
+              setAreas(prevAreas => 
+                prevAreas.map(a => 
+                  a.id === areaId ? { ...a, name: newName } : a
+                )
+              );
+              setTimeout(() => saveToGlobalHistory(), 100);
+            } else {
+              // If this is an existing area, save to server
+              const response = await fetch(`/api/areas/${areaId}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: newName })
+              });
+              
+              if (response.ok) {
+                setAreas(prevAreas => 
+                  prevAreas.map(a => 
+                    a.id === areaId ? { ...a, name: newName } : a
+                  )
+                );
+                setTimeout(() => saveToGlobalHistory(), 100);
+              } else {
+                alert('Kunde inte spara namnändring. Försök igen.');
+              }
+            }
+          } catch (error) {
+            console.error('Error renaming area:', error);
+            alert('Kunde inte spara namnändring. Försök igen.');
+          }
         }
       }
       // Close popup after action
@@ -374,11 +400,31 @@ export default function IntegratedMapEditor({
       }
     };
     
-    (window as any).deleteArea = (areaId: number) => {
+    (window as any).deleteArea = async (areaId: number) => {
       const area = areas.find(a => a.id === areaId);
       if (area && confirm(`Är du säker på att du vill ta bort ${area.name}?`)) {
-        setAreas(prevAreas => prevAreas.filter(a => a.id !== areaId));
-        setTimeout(() => saveToGlobalHistory(), 100);
+        try {
+          // If this is a new area (negative ID), just remove locally
+          if (areaId < 0) {
+            setAreas(prevAreas => prevAreas.filter(a => a.id !== areaId));
+            setTimeout(() => saveToGlobalHistory(), 100);
+          } else {
+            // If this is an existing area, delete from server
+            const response = await fetch(`/api/areas/${areaId}`, {
+              method: 'DELETE'
+            });
+            
+            if (response.ok) {
+              setAreas(prevAreas => prevAreas.filter(a => a.id !== areaId));
+              setTimeout(() => saveToGlobalHistory(), 100);
+            } else {
+              alert('Kunde inte ta bort området. Försök igen.');
+            }
+          }
+        } catch (error) {
+          console.error('Error deleting area:', error);
+          alert('Kunde inte ta bort området. Försök igen.');
+        }
       }
       // Close popup after action
       if (mapRef.current) {
@@ -729,22 +775,82 @@ export default function IntegratedMapEditor({
 
         <MapClickHandler 
           onMapClick={handleMapClick} 
-          onDoubleClick={(lat, lng) => {
+          onDoubleClick={async (lat, lng) => {
             // Handle double-click to complete area
             if (drawingMode === 'area' && currentArea.length >= 3) {
-              const newAreaObj = { id: Date.now(), coordinates: currentArea, name: `Såt ${areas.length + 1}` };
-              setAreas([...areas, newAreaObj]);
-              setCurrentArea([]); // Reset for next area
+              const centerLat = currentArea.reduce((sum, coord) => sum + coord[0], 0) / currentArea.length;
+              const centerLng = currentArea.reduce((sum, coord) => sum + coord[1], 0) / currentArea.length;
+              const newAreaName = `Såt ${areas.length + 1}`;
               
-              // Show completion message
-              if (mapRef.current) {
-                const centerLat = currentArea.reduce((sum, coord) => sum + coord[0], 0) / currentArea.length;
-                const centerLng = currentArea.reduce((sum, coord) => sum + coord[1], 0) / currentArea.length;
+              // Try to save to server if we have a property ID
+              if (propertyId) {
+                try {
+                  const response = await fetch(`/api/properties/${propertyId}/areas`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      name: newAreaName,
+                      description: `Såt område skapat ${new Date().toLocaleDateString()}`,
+                      boundaryCoordinates: currentArea,
+                      centerLatitude: centerLat,
+                      centerLongitude: centerLng
+                    })
+                  });
+                  
+                  if (response.ok) {
+                    const savedArea = await response.json();
+                    const newAreaObj = { 
+                      id: savedArea.id, 
+                      coordinates: currentArea, 
+                      name: newAreaName 
+                    };
+                    setAreas([...areas, newAreaObj]);
+                    setCurrentArea([]);
+                    
+                    // Show success message
+                    if (mapRef.current) {
+                      L.popup()
+                        .setLatLng([centerLat, centerLng])
+                        .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaName} sparat!</strong><br/>Klicka på området för att ändra namn</div>`)
+                        .openOn(mapRef.current);
+                    }
+                  } else {
+                    throw new Error('Failed to save area');
+                  }
+                } catch (error) {
+                  console.error('Error saving area:', error);
+                  // Fallback to local storage with negative ID
+                  const newAreaObj = { 
+                    id: -Date.now(), 
+                    coordinates: currentArea, 
+                    name: newAreaName 
+                  };
+                  setAreas([...areas, newAreaObj]);
+                  setCurrentArea([]);
+                  
+                  if (mapRef.current) {
+                    L.popup()
+                      .setLatLng([centerLat, centerLng])
+                      .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaName} skapat lokalt!</strong><br/>Kunde inte spara till server</div>`)
+                      .openOn(mapRef.current);
+                  }
+                }
+              } else {
+                // No property ID, save locally
+                const newAreaObj = { 
+                  id: -Date.now(), 
+                  coordinates: currentArea, 
+                  name: newAreaName 
+                };
+                setAreas([...areas, newAreaObj]);
+                setCurrentArea([]);
                 
-                L.popup()
-                  .setLatLng([centerLat, centerLng])
-                  .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaObj.name} skapat!</strong><br/>Klicka på området för att ändra namn</div>`)
-                  .openOn(mapRef.current);
+                if (mapRef.current) {
+                  L.popup()
+                    .setLatLng([centerLat, centerLng])
+                    .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaName} skapat!</strong><br/>Klicka på området för att ändra namn</div>`)
+                    .openOn(mapRef.current);
+                }
               }
             }
           }}
