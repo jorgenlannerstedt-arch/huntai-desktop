@@ -510,7 +510,7 @@ export default function IntegratedMapEditor({
       delete (window as any).mapEditorRedo;
       delete (window as any).mapEditorClear;
     };
-  }, [handleUndo, handleRedo, handleClearBoundary, saveToGlobalHistory]);
+  }, [handleUndo, handleRedo, handleClearBoundary, saveToGlobalHistory, huntingStands, areas]);
 
   // Function to find the best insertion point for a new boundary point
   const findInsertionIndex = (clickLat: number, clickLng: number, coords: number[][]): number => {
@@ -1303,9 +1303,11 @@ export default function IntegratedMapEditor({
             key={stand.id}
             position={[stand.latitude, stand.longitude]}
             icon={createHuntingStandIcon(stand.name)}
-            draggable={true}
+            draggable={drawingMode !== 'stand'}
             eventHandlers={{
               dragend: (e) => {
+                if (drawingMode === 'stand') return;
+                
                 const marker = e.target;
                 const newPosition = marker.getLatLng();
                 
@@ -1398,7 +1400,7 @@ export default function IntegratedMapEditor({
                 margin-top: 35px;
               ">${stand.name}</div>`,
               iconSize: [stand.name.length * 7 + 12, 20],
-              iconAnchor: [(stand.name.length * 7 + 12) / 2, 0],
+              iconAnchor: [(stand.name.length * 7 + 12) / 2, -10],
             })}
             eventHandlers={{
               // Prevent any interaction with the label
