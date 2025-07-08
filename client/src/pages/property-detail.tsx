@@ -1072,6 +1072,7 @@ export default function PropertyDetailPage() {
 
               <div className="border-t pt-2 space-y-3">
                 <Button
+                  type="button"
                   onClick={() => {
                     console.log('Delete button clicked for property:', property?.name);
                     if (window.confirm(`Vill du verkligen radera jaktmarken "${property?.name}"?`)) {
