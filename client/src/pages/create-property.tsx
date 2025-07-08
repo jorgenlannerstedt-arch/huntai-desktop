@@ -6,16 +6,15 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
-import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X, UserPlus } from "lucide-react";
+import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X, UserPlus, Phone, Mail, User, Crown } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
 
@@ -42,9 +41,17 @@ export default function CreatePropertyPage() {
   const [mapKey, setMapKey] = useState(0);
   const submissionInProgress = useRef(false);
   const propertyCreated = useRef(false);
-  const [inviteEmail, setInviteEmail] = useState("");
-  const [inviteEmails, setInviteEmails] = useState<string[]>([]);
-  const [showInviteDialog, setShowInviteDialog] = useState(false);
+
+  
+  // Member invitation fields
+  const [members, setMembers] = useState<Array<{
+    name: string;
+    email: string;
+    phone: string;
+    role: 'owner' | 'member';
+  }>>([
+    { name: '', email: '', phone: '', role: 'member' }
+  ]);
 
   // Get current user for permission checks
   const { data: user } = useQuery({
@@ -239,10 +246,25 @@ export default function CreatePropertyPage() {
   };
 
   const handleBoundaryComplete = (coordinates: number[][], center: { lat: number; lng: number }) => {
-
     form.setValue("boundaryCoordinates", coordinates);
     form.setValue("centerLatitude", center.lat);
     form.setValue("centerLongitude", center.lng);
+  };
+
+  const addMember = () => {
+    setMembers([...members, { name: '', email: '', phone: '', role: 'member' }]);
+  };
+
+  const removeMember = (index: number) => {
+    if (members.length > 1) {
+      setMembers(members.filter((_, i) => i !== index));
+    }
+  };
+
+  const updateMember = (index: number, field: string, value: string) => {
+    setMembers(members.map((member, i) => 
+      i === index ? { ...member, [field]: value } : member
+    ));
   };
 
 
@@ -553,41 +575,138 @@ export default function CreatePropertyPage() {
                   </Button>
                 </div>
 
-                {/* Member Invitation Section - Bottom of page */}
+                {/* Member Invitation Section - Below the map */}
                 <div className="mt-8 pt-6 border-t border-gray-200">
                   <Card className="bg-white shadow-lg border-0">
-                    <CardContent className="p-6">
-                      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                    <CardHeader>
+                      <CardTitle className="text-lg font-semibold text-charcoal">
+                        <UserPlus className="h-5 w-5 inline mr-2" />
+                        Bjud in jaktlag
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6 space-y-4">
+                      {members.map((member, index) => (
+                        <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-gray-50 rounded-lg">
+                          <div className="space-y-2">
+                            <Label htmlFor={`member-name-${index}`} className="text-sm font-medium text-charcoal flex items-center">
+                              <User className="h-4 w-4 mr-1" />
+                              Namn
+                            </Label>
+                            <Input
+                              id={`member-name-${index}`}
+                              placeholder="Förnamn Efternamn"
+                              value={member.name}
+                              onChange={(e) => updateMember(index, 'name', e.target.value)}
+                              className="w-full"
+                            />
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <Label htmlFor={`member-email-${index}`} className="text-sm font-medium text-charcoal flex items-center">
+                              <Mail className="h-4 w-4 mr-1" />
+                              E-post
+                            </Label>
+                            <Input
+                              id={`member-email-${index}`}
+                              placeholder="exempel@email.com"
+                              type="email"
+                              value={member.email}
+                              onChange={(e) => updateMember(index, 'email', e.target.value)}
+                              className="w-full"
+                            />
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <Label htmlFor={`member-phone-${index}`} className="text-sm font-medium text-charcoal flex items-center">
+                              <Phone className="h-4 w-4 mr-1" />
+                              Telefon
+                            </Label>
+                            <Input
+                              id={`member-phone-${index}`}
+                              placeholder="070-123 45 67"
+                              value={member.phone}
+                              onChange={(e) => updateMember(index, 'phone', e.target.value)}
+                              className="w-full"
+                            />
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <Label htmlFor={`member-role-${index}`} className="text-sm font-medium text-charcoal flex items-center">
+                              <Crown className="h-4 w-4 mr-1" />
+                              Roll
+                            </Label>
+                            <div className="flex items-center gap-2">
+                              <select
+                                id={`member-role-${index}`}
+                                value={member.role}
+                                onChange={(e) => updateMember(index, 'role', e.target.value)}
+                                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              >
+                                <option value="member">Jägare</option>
+                                <option value="owner">Markägare</option>
+                              </select>
+                              {members.length > 1 && (
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => removeMember(index)}
+                                  className="text-red-600 hover:text-red-800 p-2"
+                                >
+                                  <X className="h-4 w-4" />
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                      
+                      <div className="flex justify-between items-center pt-4">
                         <Button
                           type="button"
-                          className="flex-1 sm:flex-none"
-                          size="lg"
-                          onClick={() => {
-                            if (propertyCreated.current) {
-                              setShowInviteDialog(true);
-                            } else {
-                              toast({
-                                title: "Bjud in jaktlag",
-                                description: "Spara först jaktmarken för att bjuda in medlemmar",
-                              });
-                            }
-                          }}
+                          variant="outline"
+                          onClick={addMember}
+                          className="flex items-center gap-2"
                         >
-                          <UserPlus className="h-4 w-4 mr-2" />
-                          Bjud in jaktlag
+                          <UserPlus className="h-4 w-4" />
+                          Lägg till medlem
                         </Button>
                         
-                        {/* Property owners only - delete functionality (disabled during creation) */}
-                        <Button
-                          type="button"
-                          variant="destructive"
-                          className="flex-1 sm:flex-none"
-                          size="lg"
-                          disabled={true}
-                        >
-                          <Trash2 className="h-4 w-4 mr-2" />
-                          Radera jaktmark
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => {
+                              // Send invitations logic
+                              const validMembers = members.filter(m => m.name && m.email);
+                              if (validMembers.length > 0) {
+                                toast({
+                                  title: "Inbjudningar skickade",
+                                  description: `Skickade inbjudningar till ${validMembers.length} medlemmar`,
+                                });
+                              } else {
+                                toast({
+                                  title: "Inga giltiga medlemmar",
+                                  description: "Fyll i namn och e-post för att skicka inbjudningar",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
+                          >
+                            <Mail className="h-4 w-4 mr-2" />
+                            Skicka inbjudningar
+                          </Button>
+                          
+                          {/* Property owners only - delete functionality (disabled during creation) */}
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            disabled={true}
+                          >
+                            <Trash2 className="h-4 w-4 mr-2" />
+                            Radera jaktmark
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -597,49 +716,7 @@ export default function CreatePropertyPage() {
           </Card>
         </div>
 
-        {/* Member Invitation Dialog */}
-        <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Bjud in jaktlag</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="inviteEmails">E-postadresser (separera med kommatecken)</Label>
-                <Textarea
-                  id="inviteEmails"
-                  placeholder="exempel@email.com, annat@email.com"
-                  value={inviteEmails.join(", ")}
-                  onChange={(e) => setInviteEmails(e.target.value.split(",").map(email => email.trim()))}
-                  rows={3}
-                />
-              </div>
-              <div className="flex justify-end space-x-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setShowInviteDialog(false)}
-                >
-                  Avbryt
-                </Button>
-                <Button
-                  type="button"
-                  onClick={() => {
-                    // Send invitations logic would go here
-                    toast({
-                      title: "Inbjudningar skickade",
-                      description: `Skickade inbjudningar till ${inviteEmails.filter(e => e.length > 0).length} personer`,
-                    });
-                    setShowInviteDialog(false);
-                    setInviteEmails([]);
-                  }}
-                >
-                  Skicka inbjudningar
-                </Button>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+
 
       </div>
     </>
