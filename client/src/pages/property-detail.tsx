@@ -157,11 +157,6 @@ export default function PropertyDetailPage() {
   const [, params] = useRoute("/property/:id");
   const [, setLocation] = useLocation();
 
-  // Function to get species display name with proper capitalization
-  const getSpeciesDisplayName = (species: string): string => {
-    return species.charAt(0).toUpperCase() + species.slice(1);
-  };
-
   // Function to capitalize species names
   const capitalizeSpecies = (species: string): string => {
     return species.charAt(0).toUpperCase() + species.slice(1);
@@ -179,68 +174,17 @@ export default function PropertyDetailPage() {
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
   const [showStandNames, setShowStandNames] = useState<boolean>(false);
   const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
-  const [editingStand, setEditingStand] = useState<any>(null);
-  const [standEditName, setStandEditName] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(12); // Start with medium zoom, will be updated by useEffect
   const [showInviteDialog, setShowInviteDialog] = useState(false);
-  const [inviteEmails, setInviteEmails] = useState('');
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string, role: string}>>([
     {name: "", email: "", phone: "", role: "contributor"}
   ]);
-  const [showAreaDialog, setShowAreaDialog] = useState(false);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
-  const [showGuestInviteDialog, setShowGuestInviteDialog] = useState(false);
   const [showRenameDialog, setShowRenameDialog] = useState(false);
   const [newPropertyName, setNewPropertyName] = useState("");
-  const [guestName, setGuestName] = useState("");
-  const [guestPhone, setGuestPhone] = useState("");
-  const [guestEmail, setGuestEmail] = useState("");
-  const [huntStartDate, setHuntStartDate] = useState("");
-  const [huntEndDate, setHuntEndDate] = useState("");
-  const [assignedStands, setAssignedStands] = useState<Array<{standName: string, description: string}>>([{standName: "", description: "Såt 1"}]);
-  const [showQRDialog, setShowQRDialog] = useState(false);
-  const [currentQRCode, setCurrentQRCode] = useState<string>("");
-  const [currentGuestName, setCurrentGuestName] = useState<string>("");
   const [statisticsSpeciesFilter, setStatisticsSpeciesFilter] = useState<string>('all');
-  const [areaName, setAreaName] = useState("");
-  const [areaDescription, setAreaDescription] = useState("");
-  const [areaBoundary, setAreaBoundary] = useState<number[][]>([]);
-  const [showGPXImportDialog, setShowGPXImportDialog] = useState(false);
-  const [gpxFile, setGpxFile] = useState<File | null>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
-
-  // Calculate optimal zoom level based on boundary coordinates
-  const calculateOptimalZoom = (boundaryCoordinates: number[][], areas: any[] = []) => {
-    if (!boundaryCoordinates || boundaryCoordinates.length === 0) return 13;
-
-    const lats = boundaryCoordinates.map(coord => coord[0]);
-    const lngs = boundaryCoordinates.map(coord => coord[1]);
-    
-    // Include area coordinates for a more comprehensive view
-    if (areas && areas.length > 0) {
-      areas.forEach(area => {
-        if (area.boundaryCoordinates && Array.isArray(area.boundaryCoordinates)) {
-          area.boundaryCoordinates.forEach((coord: number[]) => {
-            lats.push(coord[0]);
-            lngs.push(coord[1]);
-          });
-        }
-      });
-    }
-    
-    const latRange = Math.max(...lats) - Math.min(...lats);
-    const lngRange = Math.max(...lngs) - Math.min(...lngs);
-    const maxRange = Math.max(latRange, lngRange);
-
-    // More conservative zoom levels to show larger areas
-    if (maxRange > 0.08) return 9;
-    if (maxRange > 0.04) return 10;
-    if (maxRange > 0.02) return 11;
-    if (maxRange > 0.01) return 12;
-    if (maxRange > 0.005) return 13;
-    return 14;
-  };
 
   // Calculate center coordinates using optimal map view
   const getMapCenter = (): [number, number] => {
@@ -439,7 +383,6 @@ export default function PropertyDetailPage() {
   useEffect(() => {
     if (property) {
       const optimalView = getOptimalMapView();
-      console.log('Property:', property.name, 'Setting new zoom level:', optimalView.zoom);
       setMapZoom(optimalView.zoom);
     }
   }, [property, huntingStands, areas, hunts]);
@@ -448,7 +391,6 @@ export default function PropertyDetailPage() {
 
   const deletePropertyMutation = useMutation({
     mutationFn: async (propertyId: number) => {
-      console.log('deletePropertyMutation.mutationFn called with propertyId:', propertyId);
       return fetch(`/api/properties/${propertyId}`, {
         method: 'DELETE',
         headers: {
@@ -460,7 +402,6 @@ export default function PropertyDetailPage() {
       });
     },
     onSuccess: () => {
-      console.log('deletePropertyMutation.onSuccess called');
       toast({
         title: "Jaktmark raderad",
         description: "Jaktmarken har raderats framgångsrikt.",
@@ -468,8 +409,7 @@ export default function PropertyDetailPage() {
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       setLocation('/properties');
     },
-    onError: (error: any) => {
-      console.log('deletePropertyMutation.onError called:', error);
+    onError: (error: Error) => {
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte radera jaktmarken.",
@@ -568,8 +508,6 @@ export default function PropertyDetailPage() {
   });
 
   const handleDeleteProperty = () => {
-    console.log('handleDeleteProperty called with property:', property?.name, 'id:', params?.id);
-    console.trace('Stack trace for handleDeleteProperty');
     if (!property || !params?.id) return;
     
     // This function is now only called after double confirmation from the button
@@ -645,13 +583,10 @@ export default function PropertyDetailPage() {
         title: "Jaktområde skapat",
         description: "Det nya jaktområdet har skapats framgångsrikt.",
       });
-      setAreaName("");
-      setAreaDescription("");
-      setAreaBoundary([]);
       setShowAreaDialog(false);
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte skapa jaktområde.",
@@ -691,11 +626,10 @@ export default function PropertyDetailPage() {
         title: "WeHunt GPX importerad",
         description: `Importerade: ${summaryParts.join(', ')} från WeHunt.`,
       });
-      setGpxFile(null);
       setShowGPXImportDialog(false);
       queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       toast({
         title: "GPX-import misslyckades",
         description: error?.message || "Kunde inte importera GPX-fil från WeHunt.",
