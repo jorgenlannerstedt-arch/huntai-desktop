@@ -105,7 +105,17 @@ export default function FullscreenMapEditor({
   // Såt area creation state
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand' | null>('boundary');
   const [currentArea, setCurrentArea] = useState<number[][]>([]);
-  const [areas, setAreas] = useState<any[]>(existingAreas || []);
+  const [areas, setAreas] = useState<any[]>([]);
+  
+  // Initialize areas from existingAreas prop
+  useEffect(() => {
+    if (existingAreas && existingAreas.length > 0) {
+      setAreas(existingAreas.map(area => ({
+        ...area,
+        coordinates: area.boundaryCoordinates || area.coordinates
+      })));
+    }
+  }, [existingAreas]);
   const [editingArea, setEditingArea] = useState<any>(null);
   const [editAreaName, setEditAreaName] = useState("");
   
@@ -761,27 +771,38 @@ export default function FullscreenMapEditor({
             <div className="flex gap-2">
               <Button
                 onClick={async () => {
-                  if (editingArea && editAreaName !== editingArea.name) {
-                    // Update local state
-                    setAreas(prevAreas => 
-                      prevAreas.map(a => 
-                        a.id === editingArea.id ? { ...a, name: editAreaName } : a
-                      )
-                    );
-                    
-                    // Update on server
-                    try {
-                      await fetch(`/api/properties/${property.id}/areas/${editingArea.id}`, {
+                  try {
+                    if (editingArea && editAreaName !== editingArea.name) {
+                      console.log('Updating area name:', editingArea.id, 'to:', editAreaName);
+                      
+                      // Update local state first
+                      setAreas(prevAreas => 
+                        prevAreas.map(a => 
+                          a.id === editingArea.id ? { ...a, name: editAreaName } : a
+                        )
+                      );
+                      
+                      // Update on server
+                      const response = await fetch(`/api/areas/${editingArea.id}`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ name: editAreaName })
                       });
-                    } catch (error) {
-                      console.error('Error updating area name:', error);
+                      
+                      if (!response.ok) {
+                        console.error('Server responded with:', response.status, response.statusText);
+                        const errorText = await response.text();
+                        console.error('Error details:', errorText);
+                      } else {
+                        console.log('Area name updated successfully');
+                      }
                     }
+                  } catch (error) {
+                    console.error('Error updating area name:', error);
+                  } finally {
+                    setEditingArea(null);
+                    setEditAreaName("");
                   }
-                  setEditingArea(null);
-                  setEditAreaName("");
                 }}
                 className="flex-1 bg-black text-white hover:bg-gray-800"
               >
@@ -796,7 +817,7 @@ export default function FullscreenMapEditor({
                     
                     // Remove from server
                     try {
-                      await fetch(`/api/properties/${property.id}/areas/${editingArea.id}`, {
+                      await fetch(`/api/areas/${editingArea.id}`, {
                         method: 'DELETE'
                       });
                     } catch (error) {
