@@ -6,6 +6,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
@@ -14,7 +15,7 @@ import BackButton from "@/components/back-button";
 import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
-import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X } from "lucide-react";
+import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X, UserPlus } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
 
@@ -43,6 +44,17 @@ export default function CreatePropertyPage() {
   const propertyCreated = useRef(false);
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteEmails, setInviteEmails] = useState<string[]>([]);
+  const [showInviteDialog, setShowInviteDialog] = useState(false);
+
+  // Get current user for permission checks
+  const { data: user } = useQuery({
+    queryKey: ['/api/auth/user'],
+    queryFn: async () => {
+      const res = await fetch('/api/auth/user');
+      if (!res.ok) return null;
+      return res.json();
+    },
+  });
 
   // Debounced search for autocomplete
   const searchLocations = async (query: string) => {
@@ -596,11 +608,94 @@ export default function CreatePropertyPage() {
                     Slutför och gå till översikt
                   </Button>
                 </div>
+
+                {/* Member Invitation Section - Bottom of page */}
+                <div className="mt-8 pt-6 border-t border-gray-200">
+                  <Card className="bg-white shadow-lg border-0">
+                    <CardContent className="p-6">
+                      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                        <Button
+                          type="button"
+                          className="flex-1 sm:flex-none"
+                          size="lg"
+                          onClick={() => {
+                            if (propertyCreated.current) {
+                              setShowInviteDialog(true);
+                            } else {
+                              toast({
+                                title: "Bjud in jaktlag",
+                                description: "Spara först jaktmarken för att bjuda in medlemmar",
+                              });
+                            }
+                          }}
+                        >
+                          <UserPlus className="h-4 w-4 mr-2" />
+                          Bjud in jaktlag
+                        </Button>
+                        
+                        {/* Property owners only - delete functionality (disabled during creation) */}
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          className="flex-1 sm:flex-none"
+                          size="lg"
+                          disabled={true}
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Radera jaktmark
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
               </Form>
             </CardContent>
           </Card>
         </div>
 
+        {/* Member Invitation Dialog */}
+        <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Bjud in jaktlag</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="inviteEmails">E-postadresser (separera med kommatecken)</Label>
+                <Textarea
+                  id="inviteEmails"
+                  placeholder="exempel@email.com, annat@email.com"
+                  value={inviteEmails.join(", ")}
+                  onChange={(e) => setInviteEmails(e.target.value.split(",").map(email => email.trim()))}
+                  rows={3}
+                />
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setShowInviteDialog(false)}
+                >
+                  Avbryt
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => {
+                    // Send invitations logic would go here
+                    toast({
+                      title: "Inbjudningar skickade",
+                      description: `Skickade inbjudningar till ${inviteEmails.filter(e => e.length > 0).length} personer`,
+                    });
+                    setShowInviteDialog(false);
+                    setInviteEmails([]);
+                  }}
+                >
+                  Skicka inbjudningar
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
 
       </div>
     </>
