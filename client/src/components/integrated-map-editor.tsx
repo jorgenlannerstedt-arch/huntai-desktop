@@ -1263,11 +1263,47 @@ export default function IntegratedMapEditor({
             key={stand.id}
             position={[stand.latitude, stand.longitude]}
             icon={createHuntingStandIcon(stand.name)}
+            draggable={true}
+            eventHandlers={{
+              dragend: (e) => {
+                const marker = e.target;
+                const newPosition = marker.getLatLng();
+                
+                // Update the stand position
+                setHuntingStands(prevStands => 
+                  prevStands.map(s => 
+                    s.id === stand.id ? { ...s, latitude: newPosition.lat, longitude: newPosition.lng } : s
+                  )
+                );
+                
+                // Save to global history for undo/redo
+                setTimeout(() => saveToGlobalHistory(), 100);
+              },
+              click: (e) => {
+                e.originalEvent.stopPropagation();
+                
+                // Show rename dialog
+                const newName = prompt(`Ändra namn för ${stand.name}:`, stand.name);
+                if (newName && newName !== stand.name) {
+                  setHuntingStands(prevStands => 
+                    prevStands.map(s => 
+                      s.id === stand.id ? { ...s, name: newName } : s
+                    )
+                  );
+                  
+                  // Save to global history for undo/redo
+                  setTimeout(() => saveToGlobalHistory(), 100);
+                }
+              }
+            }}
           >
             <Popup>
               <div className="p-2">
                 <h3 className="font-semibold">{stand.name}</h3>
                 <p className="text-sm text-gray-600">{stand.description}</p>
+                <div className="mt-2 text-xs text-blue-600">
+                  💡 Klicka för att byta namn • Dra för att flytta
+                </div>
               </div>
             </Popup>
           </Marker>
@@ -1294,8 +1330,14 @@ export default function IntegratedMapEditor({
                 margin-top: 35px;
               ">${stand.name}</div>`,
               iconSize: [stand.name.length * 7 + 12, 20],
-              iconAnchor: [(stand.name.length * 7 + 12) / 2, -18],
+              iconAnchor: [(stand.name.length * 7 + 12) / 2, -35],
             })}
+            eventHandlers={{
+              // Prevent any interaction with the label
+              click: (e) => {
+                e.originalEvent.stopPropagation();
+              }
+            }}
           />
         ))}
       </MapContainer>
