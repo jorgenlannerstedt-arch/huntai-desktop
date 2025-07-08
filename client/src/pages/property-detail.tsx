@@ -417,6 +417,7 @@ export default function PropertyDetailPage() {
 
   const deletePropertyMutation = useMutation({
     mutationFn: async (propertyId: number) => {
+      console.log('deletePropertyMutation.mutationFn called with propertyId:', propertyId);
       return fetch(`/api/properties/${propertyId}`, {
         method: 'DELETE',
         headers: {
@@ -428,6 +429,7 @@ export default function PropertyDetailPage() {
       });
     },
     onSuccess: () => {
+      console.log('deletePropertyMutation.onSuccess called');
       toast({
         title: "Jaktmark raderad",
         description: "Jaktmarken har raderats framgångsrikt.",
@@ -436,6 +438,7 @@ export default function PropertyDetailPage() {
       setLocation('/properties');
     },
     onError: (error: any) => {
+      console.log('deletePropertyMutation.onError called:', error);
       toast({
         title: "Fel",
         description: error?.message || "Kunde inte radera jaktmarken.",
