@@ -686,8 +686,11 @@ export default function IntegratedMapEditor({
         ref={mapRef}
         center={center}
         zoom={zoom}
-        className="h-full w-full"
-        style={{ height: '100%' }}
+        className={`h-full w-full ${drawingMode === 'area' || drawingMode === 'boundary' || drawingMode === 'pass' ? 'drawing-mode' : ''}`}
+        style={{ 
+          height: '100%',
+          cursor: drawingMode === 'area' || drawingMode === 'boundary' || drawingMode === 'pass' ? 'crosshair' : 'default'
+        }}
       >
         {mapType === 'street' ? (
           <TileLayer

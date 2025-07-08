@@ -105,6 +105,15 @@
   text-align: center !important;
 }
 
+/* Map cursor styles for drawing modes */
+.leaflet-container.drawing-mode {
+  cursor: crosshair !important;
+}
+
+.leaflet-container.drawing-mode * {
+  cursor: crosshair !important;
+}
+
 @media (max-width: 1279px) {
   .trophy-grid {
     grid-template-columns: repeat(3, 1fr);
