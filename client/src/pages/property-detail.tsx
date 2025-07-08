@@ -946,7 +946,6 @@ export default function PropertyDetailPage() {
               <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
                 {/* Left Column - Map (4/5 width) */}
                 <div className="space-y-3 lg:col-span-4">
-                  <h3 className="text-sm font-medium text-charcoal">Karta</h3>
                   <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
                 <div className="absolute inset-0">
                   {property ? (
