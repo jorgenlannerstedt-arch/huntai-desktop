@@ -443,7 +443,10 @@ export default function CreatePropertyPage() {
                               type="button"
                               variant={drawingMode === 'area' ? 'default' : 'outline'}
                               size="sm"
-                              onClick={() => setDrawingMode('area')}
+                              onClick={() => {
+                                console.log('Såt button clicked, setting drawingMode to area');
+                                setDrawingMode('area');
+                              }}
                               className="w-full text-xs justify-start"
                             >
                               <MapPin className="h-3 w-3 mr-1" />
@@ -453,7 +456,10 @@ export default function CreatePropertyPage() {
                               type="button"
                               variant={drawingMode === 'stand' ? 'default' : 'outline'}
                               size="sm"
-                              onClick={() => setDrawingMode('stand')}
+                              onClick={() => {
+                                console.log('Pass button clicked, setting drawingMode to stand');
+                                setDrawingMode('stand');
+                              }}
                               className="w-full text-xs justify-start"
                             >
                               <Target className="h-3 w-3 mr-1" />
