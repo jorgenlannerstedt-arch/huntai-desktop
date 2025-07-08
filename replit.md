@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Implemented unified undo/redo system for all drawing modes - now works with Gränser, Såt areas, and Pass stands
 - July 07, 2025: ✓ Fixed Såt button triggering form submission - added type="button" to all map control buttons to prevent unintended property saving
 - July 07, 2025: ✓ Enhanced Såt areas with full polygon editing - draggable points, point insertion/deletion, and subtle name labels visible on map
 - July 07, 2025: ✓ Added visual Såt areas with green polygons, individual naming functionality, and deletion capabilities - click areas to rename or delete

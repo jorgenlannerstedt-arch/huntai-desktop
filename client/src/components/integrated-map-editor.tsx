@@ -157,14 +157,28 @@ export default function IntegratedMapEditor({
   const [showControls_, setShowControls_] = useState(showControls);
   const [isHoveringBoundary, setIsHoveringBoundary] = useState(false);
   
-  // History for undo/redo
+  // Unified history system for all drawing modes
+  const [globalHistory, setGlobalHistory] = useState<Array<{
+    coordinates: number[][];
+    areas: Array<{id: number, coordinates: number[][], name: string}>;
+    huntingStands: Array<{id: number, latitude: number, longitude: number, name: string, description: string}>;
+    currentArea: number[][];
+  }>>([{
+    coordinates: initialBoundary || [],
+    areas: [],
+    huntingStands: [],
+    currentArea: []
+  }]);
+  const [globalHistoryIndex, setGlobalHistoryIndex] = useState(0);
+  
+  // Legacy history for backward compatibility
   const [coordinatesHistory, setCoordinatesHistory] = useState<number[][][]>([initialBoundary]);
   const [historyIndex, setHistoryIndex] = useState(0);
   
   const mapRef = useRef<any>(null);
   const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
 
-  // Add global functions for area management
+  // Add global functions for area management and unified undo/redo
   useEffect(() => {
     (window as any).updateAreaName = (areaId: number, newName: string) => {
       setAreas(prevAreas => 
@@ -172,6 +186,7 @@ export default function IntegratedMapEditor({
           area.id === areaId ? { ...area, name: newName } : area
         )
       );
+      setTimeout(() => saveToGlobalHistory(), 100);
     };
     
     (window as any).deleteArea = (areaId: number) => {
@@ -179,13 +194,22 @@ export default function IntegratedMapEditor({
       if (mapRef.current) {
         mapRef.current.closePopup();
       }
+      setTimeout(() => saveToGlobalHistory(), 100);
     };
+    
+    // Global undo/redo functions for external controls
+    (window as any).mapEditorUndo = handleUndo;
+    (window as any).mapEditorRedo = handleRedo;
+    (window as any).mapEditorClear = handleClearBoundary;
     
     return () => {
       delete (window as any).updateAreaName;
       delete (window as any).deleteArea;
+      delete (window as any).mapEditorUndo;
+      delete (window as any).mapEditorRedo;
+      delete (window as any).mapEditorClear;
     };
-  }, []);
+  }, [handleUndo, handleRedo, handleClearBoundary, saveToGlobalHistory]);
 
   const handleMapClick = (lat: number, lng: number, originalEvent?: any) => {
     // Only handle clicks when we have an active drawing mode
@@ -278,44 +302,78 @@ export default function IntegratedMapEditor({
     }
   };
 
+  // Save current state to global history
+  const saveToGlobalHistory = () => {
+    const newState = {
+      coordinates: [...coordinates],
+      areas: [...areas],
+      huntingStands: [...huntingStands],
+      currentArea: [...currentArea]
+    };
+    
+    const newHistory = globalHistory.slice(0, globalHistoryIndex + 1);
+    newHistory.push(newState);
+    setGlobalHistory(newHistory);
+    setGlobalHistoryIndex(newHistory.length - 1);
+  };
+
   const handleUndo = () => {
-    if (historyIndex > 0) {
-      const newIndex = historyIndex - 1;
-      setHistoryIndex(newIndex);
-      const prevCoordinates = coordinatesHistory[newIndex];
-      setCoordinates(prevCoordinates);
+    if (globalHistoryIndex > 0) {
+      const newIndex = globalHistoryIndex - 1;
+      setGlobalHistoryIndex(newIndex);
+      const previousState = globalHistory[newIndex];
       
-      if (prevCoordinates.length >= 3) {
-        const latSum = prevCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-        const lngSum = prevCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-        const newCenter = { lat: latSum / prevCoordinates.length, lng: lngSum / prevCoordinates.length };
-        onBoundaryComplete(prevCoordinates, newCenter);
+      // Restore all states
+      setCoordinates(previousState.coordinates);
+      setAreas(previousState.areas);
+      setHuntingStands(previousState.huntingStands);
+      setCurrentArea(previousState.currentArea);
+      
+      // Update boundary callback
+      if (previousState.coordinates.length > 0) {
+        const avgLat = previousState.coordinates.reduce((sum, coord) => sum + coord[0], 0) / previousState.coordinates.length;
+        const avgLng = previousState.coordinates.reduce((sum, coord) => sum + coord[1], 0) / previousState.coordinates.length;
+        const newCenter = { lat: avgLat, lng: avgLng };
+        onBoundaryComplete(previousState.coordinates, newCenter);
+      } else {
+        onBoundaryComplete([], { lat: center[0], lng: center[1] });
       }
     }
   };
 
   const handleRedo = () => {
-    if (historyIndex < coordinatesHistory.length - 1) {
-      const newIndex = historyIndex + 1;
-      setHistoryIndex(newIndex);
-      const nextCoordinates = coordinatesHistory[newIndex];
-      setCoordinates(nextCoordinates);
+    if (globalHistoryIndex < globalHistory.length - 1) {
+      const newIndex = globalHistoryIndex + 1;
+      setGlobalHistoryIndex(newIndex);
+      const nextState = globalHistory[newIndex];
       
-      if (nextCoordinates.length >= 3) {
-        const latSum = nextCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-        const lngSum = nextCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-        const newCenter = { lat: latSum / nextCoordinates.length, lng: lngSum / nextCoordinates.length };
-        onBoundaryComplete(nextCoordinates, newCenter);
+      // Restore all states
+      setCoordinates(nextState.coordinates);
+      setAreas(nextState.areas);
+      setHuntingStands(nextState.huntingStands);
+      setCurrentArea(nextState.currentArea);
+      
+      // Update boundary callback
+      if (nextState.coordinates.length > 0) {
+        const avgLat = nextState.coordinates.reduce((sum, coord) => sum + coord[0], 0) / nextState.coordinates.length;
+        const avgLng = nextState.coordinates.reduce((sum, coord) => sum + coord[1], 0) / nextState.coordinates.length;
+        const newCenter = { lat: avgLat, lng: avgLng };
+        onBoundaryComplete(nextState.coordinates, newCenter);
+      } else {
+        onBoundaryComplete([], { lat: center[0], lng: center[1] });
       }
     }
   };
 
   const handleClearBoundary = () => {
     setCoordinates([]);
-    const newHistory = coordinatesHistory.slice(0, historyIndex + 1);
-    newHistory.push([]);
-    setCoordinatesHistory(newHistory);
-    setHistoryIndex(newHistory.length - 1);
+    setAreas([]);
+    setHuntingStands([]);
+    setCurrentArea([]);
+    
+    // Save to global history
+    saveToGlobalHistory();
+    
     onBoundaryComplete([], { lat: center[0], lng: center[1] });
   };
 
@@ -532,7 +590,7 @@ export default function IntegratedMapEditor({
                 variant="outline"
                 size="sm"
                 onClick={handleUndo}
-                disabled={historyIndex <= 0}
+                disabled={globalHistoryIndex <= 0}
                 className="flex-1"
               >
                 <Undo className="h-3 w-3 mr-1" />
@@ -542,7 +600,7 @@ export default function IntegratedMapEditor({
                 variant="outline"
                 size="sm"
                 onClick={handleRedo}
-                disabled={historyIndex >= coordinatesHistory.length - 1}
+                disabled={globalHistoryIndex >= globalHistory.length - 1}
                 className="flex-1"
               >
                 <Redo className="h-3 w-3 mr-1" />
