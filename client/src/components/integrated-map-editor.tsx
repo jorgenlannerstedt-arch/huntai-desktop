@@ -141,6 +141,29 @@ export default function IntegratedMapEditor({
   const mapRef = useRef<any>(null);
   const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
 
+  // Add global functions for area management
+  useEffect(() => {
+    (window as any).updateAreaName = (areaId: number, newName: string) => {
+      setAreas(prevAreas => 
+        prevAreas.map(area => 
+          area.id === areaId ? { ...area, name: newName } : area
+        )
+      );
+    };
+    
+    (window as any).deleteArea = (areaId: number) => {
+      setAreas(prevAreas => prevAreas.filter(area => area.id !== areaId));
+      if (mapRef.current) {
+        mapRef.current.closePopup();
+      }
+    };
+    
+    return () => {
+      delete (window as any).updateAreaName;
+      delete (window as any).deleteArea;
+    };
+  }, []);
+
   const handleMapClick = (lat: number, lng: number, originalEvent?: any) => {
     // Only handle clicks when we have an active drawing mode
     if (!drawingMode) {
@@ -197,26 +220,41 @@ export default function IntegratedMapEditor({
       };
       setHuntingStands([...huntingStands, newStand]);
     } else if (drawingMode === 'area') {
-      // Validate that the point is within the boundary
-      if (coordinates.length >= 3 && !isPointInPolygon([lat, lng], coordinates)) {
-        // Point is outside boundary, show warning
-        if (mapRef.current) {
-          L.popup()
-            .setLatLng([lat, lng])
-            .setContent('<div style="text-align: center; padding: 4px;"><strong>Såt måste vara inom Gränser</strong><br/>Klicka inom markgränserna</div>')
-            .openOn(mapRef.current);
+      // Only validate if we have a boundary set
+      if (coordinates.length >= 3) {
+        const isInside = isPointInPolygon([lat, lng], coordinates);
+        if (!isInside) {
+          // Point is outside boundary, show warning
+          if (mapRef.current) {
+            L.popup()
+              .setLatLng([lat, lng])
+              .setContent('<div style="text-align: center; padding: 4px;"><strong>Såt måste vara inom Gränser</strong><br/>Klicka inom markgränserna</div>')
+              .openOn(mapRef.current);
+          }
+          return;
         }
-        return;
       }
 
       // Handle area drawing mode
       const newArea = [...currentArea, [lat, lng]];
       setCurrentArea(newArea);
       
-      // For areas, we might want to complete after 3 points
+      // For areas, complete after 3 points and show completion message
       if (newArea.length >= 3) {
-        setAreas([...areas, { id: Date.now(), coordinates: newArea, name: `Såt ${areas.length + 1}` }]);
+        const newAreaObj = { id: Date.now(), coordinates: newArea, name: `Såt ${areas.length + 1}` };
+        setAreas([...areas, newAreaObj]);
         setCurrentArea([]); // Reset for next area
+        
+        // Show success message
+        if (mapRef.current) {
+          const centerLat = newArea.reduce((sum, coord) => sum + coord[0], 0) / newArea.length;
+          const centerLng = newArea.reduce((sum, coord) => sum + coord[1], 0) / newArea.length;
+          
+          L.popup()
+            .setLatLng([centerLat, centerLng])
+            .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaObj.name} skapat!</strong><br/>Klicka på området för att ändra namn</div>`)
+            .openOn(mapRef.current);
+        }
       }
     }
   };
@@ -730,6 +768,60 @@ export default function IntegratedMapEditor({
             )}
           </Marker>
         ))}
+
+        {/* Såt areas */}
+        {enableFullFeatures && showAreas && areas.map((area) => (
+          <Polygon
+            key={area.id}
+            positions={area.coordinates as [number, number][]}
+            pathOptions={{
+              color: '#22c55e',
+              weight: 2,
+              opacity: 0.8,
+              fillColor: '#22c55e',
+              fillOpacity: 0.3
+            }}
+            eventHandlers={{
+              click: () => {
+                if (mapRef.current) {
+                  const centerLat = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length;
+                  const centerLng = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0) / area.coordinates.length;
+                  
+                  L.popup()
+                    .setLatLng([centerLat, centerLng])
+                    .setContent(`
+                      <div style="text-align: center; padding: 8px;">
+                        <input 
+                          type="text" 
+                          value="${area.name}" 
+                          onchange="updateAreaName(${area.id}, this.value)"
+                          style="border: 1px solid #ccc; padding: 4px; margin: 4px 0; width: 120px;"
+                        />
+                        <br/>
+                        <button onclick="deleteArea(${area.id})" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Ta bort</button>
+                      </div>
+                    `)
+                    .openOn(mapRef.current);
+                }
+              }
+            }}
+          />
+        ))}
+
+        {/* Current area being drawn */}
+        {drawingMode === 'area' && currentArea.length >= 2 && (
+          <Polygon
+            positions={currentArea as [number, number][]}
+            pathOptions={{
+              color: '#22c55e',
+              weight: 2,
+              opacity: 0.6,
+              fillColor: '#22c55e',
+              fillOpacity: 0.2,
+              dashArray: '5, 5'
+            }}
+          />
+        )}
 
         {/* Hunting stands */}
         {enableFullFeatures && showStands && huntingStands.map((stand) => (
