@@ -9,6 +9,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
@@ -637,15 +638,18 @@ export default function CreatePropertyPage() {
                               Roll
                             </Label>
                             <div className="flex items-center gap-2">
-                              <select
-                                id={`member-role-${index}`}
+                              <Select
                                 value={member.role}
-                                onChange={(e) => updateMember(index, 'role', e.target.value)}
-                                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                onValueChange={(value) => updateMember(index, 'role', value)}
                               >
-                                <option value="member">Jägare</option>
-                                <option value="owner">Markägare</option>
-                              </select>
+                                <SelectTrigger className="flex-1">
+                                  <SelectValue placeholder="Välj roll" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="member">Jägare</SelectItem>
+                                  <SelectItem value="owner">Markägare</SelectItem>
+                                </SelectContent>
+                              </Select>
                               {members.length > 1 && (
                                 <Button
                                   type="button"
