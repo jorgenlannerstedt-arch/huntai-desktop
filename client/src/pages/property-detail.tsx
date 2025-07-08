@@ -536,9 +536,9 @@ export default function PropertyDetailPage() {
   const handleDeleteProperty = () => {
     if (!property || !params?.id) return;
     
-    if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
-      deletePropertyMutation.mutate(parseInt(params.id));
-    }
+    // This function is now only called after double confirmation from the button
+    // No additional confirmation needed here since it's already been confirmed
+    deletePropertyMutation.mutate(parseInt(params.id));
   };
 
   const handleInviteMultipleHunters = () => {
@@ -1070,7 +1070,13 @@ export default function PropertyDetailPage() {
 
               <div className="border-t pt-2 space-y-3">
                 <Button
-                  onClick={handleDeleteProperty}
+                  onClick={() => {
+                    if (window.confirm(`Vill du verkligen radera jaktmarken "${property?.name}"?`)) {
+                      if (window.confirm('VARNING: Detta kommer att radera ALLT innehåll (jakter, områden, pass) permanent. Denna åtgärd kan INTE ångras!')) {
+                        handleDeleteProperty();
+                      }
+                    }
+                  }}
                   disabled={deletePropertyMutation.isPending}
                   className="w-full bg-gray-300 text-gray-500 border border-gray-300 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors opacity-70"
                   variant="outline"

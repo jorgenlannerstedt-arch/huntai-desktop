@@ -141,6 +141,9 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ Fixed accidental property deletion during Såt area creation - added double confirmation dialog to "Radera jaktmark" button preventing accidental clicks
+- July 08, 2025: ✓ Enhanced FullscreenMapEditor with confirmation dialogs for close actions - prevents accidental navigation during area creation
+- July 08, 2025: ✓ Fixed API endpoints for Såt area operations - corrected from `/api/properties/${id}/areas/${id}` to `/api/areas/${id}`
 - July 08, 2025: ✓ Fixed Såt area name editing in FullscreenMapEditor - replaced prompt() with proper dialog to prevent navigation issues
 - July 08, 2025: ✓ Added complete Såt area functionality to FullscreenMapEditor - now matches IntegratedMapEditor capabilities for property detail page editing
 - July 07, 2025: ✓ Fixed Såt area persistence - now saves to server when created, preventing navigation issues
