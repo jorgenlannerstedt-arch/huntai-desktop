@@ -158,11 +158,11 @@ export default function CreatePropertyPage() {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       toast({
-        title: "Jaktmark skapad!",
-        description: "Din första jaktmark har skapats framgångsrikt",
+        title: "Jaktmark sparad!",
+        description: "Du kan fortsätta lägga till Pass eller andra element",
       });
-      // Navigate to the new property detail page so user can continue editing
-      setLocation(`/property/${data.id}`);
+      // Don't navigate away - let user continue working in the creation interface
+      // They can manually navigate when done
     },
     onError: (error: any) => {
       toast({
@@ -478,19 +478,27 @@ export default function CreatePropertyPage() {
                     <Button 
                       type="submit" 
                       disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
-                      className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
+                      className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 font-medium"
                     >
                       {createPropertyMutation.isPending ? (
                         <>
                           <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
-                          Skapar...
+                          Sparar...
                         </>
                       ) : (
                         <>
                           <Save className="h-4 w-4 mr-2" />
-                          Skapa jaktmark
+                          Spara framsteg
                         </>
                       )}
+                    </Button>
+                    <Button 
+                      type="button" 
+                      onClick={() => setLocation('/properties')}
+                      className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
+                    >
+                      <Check className="h-4 w-4 mr-2" />
+                      Slutför och gå till översikt
                     </Button>
                   </div>
                 </form>
