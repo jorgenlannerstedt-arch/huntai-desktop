@@ -1024,11 +1024,18 @@ export default function IntegratedMapEditor({
               })}
               eventHandlers={{
                 click: () => {
-                  // Show options: rename or delete
-                  const choice = confirm(`Vad vill du göra med ${area.name}?\n\nOK = Ändra namn\nAvbryt = Ta bort området`);
+                  // Show options with better UX
+                  const action = prompt(`Vad vill du göra med ${area.name}?\n\nSkriv:\n"namn" för att ändra namn\n"ta bort" för att radera området\n\nEller tryck Avbryt för att inte göra något.`);
                   
-                  if (choice) {
-                    // User chose OK - rename
+                  if (action === null) {
+                    // User cancelled - do nothing
+                    return;
+                  }
+                  
+                  const normalizedAction = action.toLowerCase().trim();
+                  
+                  if (normalizedAction === 'namn' || normalizedAction === 'name') {
+                    // Rename the area
                     const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
                     if (newName && newName !== area.name) {
                       setAreas(prevAreas => 
@@ -1038,12 +1045,15 @@ export default function IntegratedMapEditor({
                       );
                       setTimeout(() => saveToGlobalHistory(), 100);
                     }
-                  } else {
-                    // User chose Cancel - delete
+                  } else if (normalizedAction === 'ta bort' || normalizedAction === 'delete' || normalizedAction === 'radera') {
+                    // Delete the area with confirmation
                     if (confirm(`Är du säker på att du vill ta bort ${area.name}?`)) {
                       setAreas(prevAreas => prevAreas.filter(a => a.id !== area.id));
                       setTimeout(() => saveToGlobalHistory(), 100);
                     }
+                  } else {
+                    // Invalid input - show error and try again
+                    alert(`"${action}" är inte ett giltigt val. Försök igen med "namn" eller "ta bort".`);
                   }
                 }
               }}
