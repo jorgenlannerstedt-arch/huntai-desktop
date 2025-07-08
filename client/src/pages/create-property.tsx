@@ -259,19 +259,8 @@ export default function CreatePropertyPage() {
 
   const removeMember = (index: number) => {
     if (members.length > 1) {
-      // Check if current user is a property owner (Markägare) before allowing deletion
-      const currentUserIsOwner = user?.role === 'owner' || user?.isAdmin;
-      const memberToDelete = members[index];
-      
-      if (currentUserIsOwner || memberToDelete.role !== 'owner') {
-        setMembers(members.filter((_, i) => i !== index));
-      } else {
-        toast({
-          title: "Otillräcklig behörighet",
-          description: "Endast markägare kan ta bort jägare",
-          variant: "destructive",
-        });
-      }
+      // User is always treated as Markägare (property owner) in create property context
+      setMembers(members.filter((_, i) => i !== index));
     }
   };
 
@@ -662,14 +651,14 @@ export default function CreatePropertyPage() {
                                   <SelectItem value="owner">Markägare</SelectItem>
                                 </SelectContent>
                               </Select>
-                              {members.length > 1 && (user?.isAdmin || user?.role === 'owner') && (
+                              {members.length > 1 && (
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => removeMember(index)}
                                   className="text-red-600 hover:text-red-800 p-2"
-                                  title="Endast markägare kan ta bort medlemmar"
+                                  title="Ta bort medlem"
                                 >
                                   <X className="h-4 w-4" />
                                 </Button>
@@ -680,59 +669,69 @@ export default function CreatePropertyPage() {
                       ))}
                       
                       <div className="flex justify-between items-center pt-4">
-                        {(user?.isAdmin || user?.role === 'owner') ? (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={addMember}
+                          className="flex items-center gap-2"
+                        >
+                          <UserPlus className="h-4 w-4" />
+                          Lägg till medlem
+                        </Button>
+                        
+                        <div className="flex gap-2">
                           <Button
                             type="button"
                             variant="outline"
-                            onClick={addMember}
-                            className="flex items-center gap-2"
+                            onClick={() => {
+                              // Send invitations logic
+                              const validMembers = members.filter(m => m.name && m.email);
+                              if (validMembers.length > 0) {
+                                toast({
+                                  title: "Inbjudningar skickade",
+                                  description: `Skickade inbjudningar till ${validMembers.length} medlemmar`,
+                                });
+                              } else {
+                                toast({
+                                  title: "Inga giltiga medlemmar",
+                                  description: "Fyll i namn och e-post för att skicka inbjudningar",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
                           >
-                            <UserPlus className="h-4 w-4" />
-                            Lägg till medlem
-                          </Button>
-                        ) : (
-                          <div className="text-sm text-gray-500 italic">
-                            Endast markägare kan hantera medlemmar
-                          </div>
-                        )}
-                        
-                        <div className="flex gap-2">
-                          {(user?.isAdmin || user?.role === 'owner') && (
-                            <Button
-                              type="button"
-                              variant="outline"
-                              onClick={() => {
-                                // Send invitations logic
-                                const validMembers = members.filter(m => m.name && m.email);
-                                if (validMembers.length > 0) {
-                                  toast({
-                                    title: "Inbjudningar skickade",
-                                    description: `Skickade inbjudningar till ${validMembers.length} medlemmar`,
-                                  });
-                                } else {
-                                  toast({
-                                    title: "Inga giltiga medlemmar",
-                                    description: "Fyll i namn och e-post för att skicka inbjudningar",
-                                    variant: "destructive",
-                                  });
-                                }
-                              }}
-                            >
-                              <Mail className="h-4 w-4 mr-2" />
-                              Skicka inbjudningar
-                            </Button>
-                          )}
-                          
-                          {/* Property owners only - delete functionality (disabled during creation) */}
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            disabled={true}
-                          >
-                            <Trash2 className="h-4 w-4 mr-2" />
-                            Radera jaktmark
+                            <Mail className="h-4 w-4 mr-2" />
+                            Skicka inbjudningar
                           </Button>
                         </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Danger Zone - Separate section for destructive actions */}
+                <div className="mt-8 pt-6 border-t border-red-200">
+                  <Card className="bg-white shadow-lg border-red-200">
+                    <CardHeader>
+                      <CardTitle className="text-lg font-semibold text-red-600">
+                        <Trash2 className="h-5 w-5 inline mr-2" />
+                        Farlig zon
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-6">
+                      <div className="flex justify-between items-center">
+                        <div className="text-sm text-gray-600">
+                          <p className="font-medium">Radera jaktmark</p>
+                          <p className="text-gray-500">Detta kommer att permanent ta bort jaktmarken och all relaterad data.</p>
+                        </div>
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          disabled={true}
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Radera jaktmark
+                        </Button>
                       </div>
                     </CardContent>
                   </Card>
