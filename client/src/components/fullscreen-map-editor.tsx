@@ -215,6 +215,22 @@ export default function FullscreenMapEditor({
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      
+      // Prevent accidental closing with escape key
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (window.confirm('Är du säker på att du vill stänga kartan? Osparade ändringar kan förloras.')) {
+            onClose();
+          }
+        }
+      };
+      
+      document.addEventListener('keydown', handleKeyDown);
+      
+      return () => {
+        document.removeEventListener('keydown', handleKeyDown);
+      };
     } else {
       document.body.style.overflow = '';
     }
@@ -222,7 +238,7 @@ export default function FullscreenMapEditor({
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   const handleMapClick = (lat: number, lng: number) => {
     if (drawingMode === 'boundary') {
@@ -286,12 +302,15 @@ export default function FullscreenMapEditor({
               onMapClick={handleMapClick} 
               onDoubleClick={async (lat, lng) => {
                 if (drawingMode === 'area' && currentArea.length >= 3) {
+                  console.log('Creating Såt area with', currentArea.length, 'points');
+                  
                   const centerLat = currentArea.reduce((sum, coord) => sum + coord[0], 0) / currentArea.length;
                   const centerLng = currentArea.reduce((sum, coord) => sum + coord[1], 0) / currentArea.length;
                   const newAreaName = `Såt ${areas.length + 1}`;
                   
                   // Save to server
                   try {
+                    console.log('Sending POST request to create area:', newAreaName);
                     const response = await fetch(`/api/properties/${property.id}/areas`, {
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json' },
@@ -306,6 +325,8 @@ export default function FullscreenMapEditor({
                     
                     if (response.ok) {
                       const savedArea = await response.json();
+                      console.log('Area saved successfully:', savedArea);
+                      
                       const newAreaObj = { 
                         id: savedArea.id, 
                         coordinates: currentArea, 
@@ -314,6 +335,12 @@ export default function FullscreenMapEditor({
                       };
                       setAreas(prev => [...prev, newAreaObj]);
                       setCurrentArea([]);
+                      console.log('Area added to local state');
+                    } else {
+                      console.error('Failed to save area:', response.status, response.statusText);
+                      const errorText = await response.text();
+                      console.error('Error details:', errorText);
+                      alert(`Kunde inte spara området: ${response.status} ${response.statusText}`);
                     }
                   } catch (error) {
                     console.error('Error saving area:', error);
@@ -679,7 +706,11 @@ export default function FullscreenMapEditor({
             <div className="flex gap-2">
               <Button
                 variant="outline"
-                onClick={onClose}
+                onClick={() => {
+                  if (window.confirm('Är du säker på att du vill stänga kartan? Osparade ändringar kan förloras.')) {
+                    onClose();
+                  }
+                }}
                 className="flex-1"
               >
                 <X className="h-4 w-4 mr-2" />
