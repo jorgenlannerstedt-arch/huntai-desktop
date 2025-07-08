@@ -76,6 +76,30 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
+// Create hunting stand icon exactly matching fullscreen-map-editor and property-detail
+const createHuntingStandIcon = (standName: string) => L.divIcon({
+  className: 'custom-stand-marker',
+  html: `<div style="
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #15803d;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  " title="${standName}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="6"/>
+      <circle cx="12" cy="12" r="2"/>
+    </svg>
+  </div>`,
+  iconSize: [28, 28],
+  iconAnchor: [14, 14]
+});
+
 // Create smaller boundary marker icon
 const createBoundaryMarkerIcon = () => L.divIcon({
   className: 'boundary-marker-icon',
@@ -1228,6 +1252,7 @@ export default function IntegratedMapEditor({
           <Marker
             key={stand.id}
             position={[stand.latitude, stand.longitude]}
+            icon={createHuntingStandIcon(stand.name)}
           >
             <Popup>
               <div className="p-2">

@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ Fixed Pass icons to use green circle with lines design matching other screens - replaced blue markers with consistent green hunting stand icons
 - July 08, 2025: ✓ MAJOR FIX: Solved property deletion issue during creation workflow - root cause was automatic navigation after "Skapa jaktmark" interrupting user workflow
 - July 08, 2025: ✓ Added dual-button system: "Spara framsteg" (green) saves without navigation, "Slutför och gå till översikt" (orange) completes workflow
 - July 08, 2025: ✓ Fixed property creation flow - users can now continuously work on Gränser, Såt, and Pass without interruption
