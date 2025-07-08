@@ -22,6 +22,7 @@ import BackButton from "@/components/back-button";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import StableMap from "@/components/stable-map";
 import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
 import QRCodeComponent from "@/components/qr-code";
 
 
@@ -322,6 +323,16 @@ export default function PropertyDetailPage() {
     queryKey: ['/api/admin/general-background'],
     staleTime: 0,
     refetchOnMount: true,
+  });
+
+  // Get current user for permission checks
+  const { data: user } = useQuery({
+    queryKey: ['/api/auth/user'],
+    queryFn: async () => {
+      const res = await fetch('/api/auth/user');
+      if (!res.ok) return null;
+      return res.json();
+    },
   });
 
   const { data: members = [] } = useQuery({
@@ -1264,39 +1275,50 @@ export default function PropertyDetailPage() {
                     <Users className="h-3 w-3 mr-1" />
                     Hantera medlemmar
                   </Button>
-                  <Button
-                    onClick={() => setShowInviteDialog(true)}
-                    variant="outline"
-                    className="w-full text-sm"
-                    size="sm"
-                  >
-                    <UserPlus className="h-3 w-3 mr-1" />
-                    Bjud in jägare
-                  </Button>
                 </div>
               </div>
-              
-              {/* Delete Property Section */}
-              <div className="space-y-3 pt-4 border-t border-gray-200">
-                <h4 className="font-medium text-sm text-red-600">Farlig zon</h4>
-                <Button
-                  onClick={() => {
-                    if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
-                      if (window.confirm('Detta kommer att radera all jaktdata permanent. Fortsätt?')) {
-                        deletePropertyMutation.mutate(property.id);
-                      }
-                    }
-                  }}
-                  variant="destructive"
-                  className="w-full text-sm"
-                  size="sm"
-                  disabled={deletePropertyMutation.isPending}
-                >
-                  <Trash2 className="h-3 w-3 mr-1" />
-                  {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
-                </Button>
-              </div>
             </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Bottom Action Buttons */}
+        <div className="mt-6">
+          <Card className="bg-white shadow-lg border-0">
+            <CardContent className="p-6">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                {/* Only show invite button for property owners */}
+                {user?.id === property?.ownerId && (
+                  <Button
+                    onClick={() => setShowInviteDialog(true)}
+                    className="flex-1 sm:flex-none"
+                    size="lg"
+                  >
+                    <UserPlus className="h-4 w-4 mr-2" />
+                    Bjud in jaktlag
+                  </Button>
+                )}
+                
+                {/* Only show delete button for property owners */}
+                {property?.ownerId === user?.id && (
+                  <Button
+                    onClick={() => {
+                      if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
+                        if (window.confirm('Detta kommer att radera all jaktdata permanent. Fortsätt?')) {
+                          deletePropertyMutation.mutate(property.id);
+                        }
+                      }
+                    }}
+                    variant="destructive"
+                    className="flex-1 sm:flex-none"
+                    size="lg"
+                    disabled={deletePropertyMutation.isPending}
+                  >
+                    <Trash2 className="h-4 w-4 mr-2" />
+                    {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
+                  </Button>
+                )}
               </div>
             </CardContent>
           </Card>
@@ -1379,16 +1401,22 @@ export default function PropertyDetailPage() {
                         <Badge variant="secondary" className="text-xs">
                           Medlem
                         </Badge>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => {
-                            // Remove member functionality would go here
-                          }}
-                          className="h-6 w-6 p-0 text-red-500 hover:text-red-700"
-                        >
-                          <UserMinus className="h-3 w-3" />
-                        </Button>
+                        {/* Only show remove button for property owners */}
+                        {user?.id === property?.ownerId && (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              if (window.confirm(`Ta bort ${member.username} från jaktlaget?`)) {
+                                removeMemberMutation.mutate(member.id);
+                              }
+                            }}
+                            className="h-6 w-6 p-0 text-red-500 hover:text-red-700"
+                            disabled={removeMemberMutation.isPending}
+                          >
+                            <UserMinus className="h-3 w-3" />
+                          </Button>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -1400,14 +1428,21 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
-              <Button
-                onClick={() => setShowInviteDialog(true)}
-                className="w-full"
-                variant="outline"
-              >
-                <UserPlus className="h-4 w-4 mr-2" />
-                Bjud in fler jägare
-              </Button>
+              {/* Only show invite button for property owners */}
+              {user?.id === property?.ownerId ? (
+                <Button
+                  onClick={() => setShowInviteDialog(true)}
+                  className="w-full"
+                  variant="outline"
+                >
+                  <UserPlus className="h-4 w-4 mr-2" />
+                  Bjud in fler jägare
+                </Button>
+              ) : (
+                <div className="text-center py-4 text-sm text-gray-500">
+                  Endast markägaren kan bjuda in nya medlemmar
+                </div>
+              )}
             </div>
           </DialogContent>
         </Dialog>

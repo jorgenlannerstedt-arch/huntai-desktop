@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ COMPLETED: Comprehensive role-based member management system - moved "Bjud in jaktlag" to bottom with single-row layout, only property owners can delete maps/invite members, enhanced member dialog with role indicators and permission checks
+- July 08, 2025: ✓ COMPLETED: Fixed hunts.map runtime error with proper null checking and array validation throughout hunt data handling
 - July 08, 2025: ✓ COMPLETED: Restored delete Jaktmark functionality with double confirmation dialogs in property detail page under "Farlig zon" section
 - July 08, 2025: ✓ COMPLETED: All missing features implementation - added Vilt toggle for hunt marker visibility, Pass statistics bar graph with hunting success by location, fixed species dropdown with proper hunt data, and organized member management under "Jaktlag" header
 - July 08, 2025: ✓ COMPLETED: Statistics page restoration - created comprehensive statistics page with hunt analytics, filtering by year/property/species, interactive charts (bar, line, pie), success rate tracking, species distribution, monthly trends, and property statistics with proper navigation integration
