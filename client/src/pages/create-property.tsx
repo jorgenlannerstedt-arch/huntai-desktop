@@ -366,6 +366,7 @@ export default function CreatePropertyPage() {
                           <Label className="text-sm font-medium">Addera</Label>
                           <div className="space-y-1">
                             <Button
+                              type="button"
                               variant={drawingMode === 'boundary' ? 'default' : 'outline'}
                               size="sm"
                               onClick={() => setDrawingMode('boundary')}
@@ -375,6 +376,7 @@ export default function CreatePropertyPage() {
                               Gränser
                             </Button>
                             <Button
+                              type="button"
                               variant={drawingMode === 'area' ? 'default' : 'outline'}
                               size="sm"
                               onClick={() => setDrawingMode('area')}
@@ -384,6 +386,7 @@ export default function CreatePropertyPage() {
                               Såt
                             </Button>
                             <Button
+                              type="button"
                               variant={drawingMode === 'stand' ? 'default' : 'outline'}
                               size="sm"
                               onClick={() => setDrawingMode('stand')}
@@ -400,6 +403,7 @@ export default function CreatePropertyPage() {
                           <Label className="text-sm font-medium">Åtgärder</Label>
                           <div className="space-y-1">
                             <Button
+                              type="button"
                               variant="outline"
                               size="sm"
                               onClick={() => {
@@ -413,6 +417,7 @@ export default function CreatePropertyPage() {
                               Ångra
                             </Button>
                             <Button
+                              type="button"
                               variant="outline"
                               size="sm"
                               onClick={() => {
@@ -426,6 +431,7 @@ export default function CreatePropertyPage() {
                               Gör om
                             </Button>
                             <Button
+                              type="button"
                               variant="destructive"
                               size="sm"
                               onClick={() => {
