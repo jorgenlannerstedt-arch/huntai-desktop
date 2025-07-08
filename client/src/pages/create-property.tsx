@@ -352,6 +352,7 @@ export default function CreatePropertyPage() {
                             showControls={false}
                             className="h-full"
                             drawingMode={drawingMode}
+                            propertyId={undefined}
                           />
                         </div>
                       </div>

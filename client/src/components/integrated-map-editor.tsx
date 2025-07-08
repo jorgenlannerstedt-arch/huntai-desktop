@@ -36,6 +36,7 @@ interface IntegratedMapEditorProps {
   onUndo?: () => void;
   onRedo?: () => void;
   onClear?: () => void;
+  propertyId?: number;
 }
 
 function MapClickHandler({ onMapClick, onDoubleClick }: { 
@@ -132,7 +133,8 @@ export default function IntegratedMapEditor({
   className = "",
   onUndo,
   onRedo,
-  onClear
+  onClear,
+  propertyId
 }: IntegratedMapEditorProps) {
   // Core state
   const [coordinates, setCoordinates] = useState<number[][]>(initialBoundary);
