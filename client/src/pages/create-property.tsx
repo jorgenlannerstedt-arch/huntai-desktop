@@ -143,7 +143,7 @@ export default function CreatePropertyPage() {
 
   const createPropertyMutation = useMutation({
     mutationFn: async (data: CreatePropertyData) => {
-      console.log('Creating property with data:', data);
+      // console.log('Creating property with data:', data);
       const response = await fetch('/api/properties', {
         method: 'POST',
         headers: {
@@ -159,7 +159,7 @@ export default function CreatePropertyPage() {
       return response.json();
     },
     onSuccess: (data) => {
-      console.log('Property creation successful:', data);
+      // console.log('Property creation successful:', data);
       submissionInProgress.current = false;
       propertyCreated.current = true; // Mark property as created
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
@@ -171,7 +171,7 @@ export default function CreatePropertyPage() {
       // They can manually navigate when done
     },
     onError: (error: any) => {
-      console.error('Property creation error:', error);
+      // console.error('Property creation error:', error);
       submissionInProgress.current = false;
       toast({
         title: "Fel",
@@ -193,11 +193,11 @@ export default function CreatePropertyPage() {
   });
 
   const onSubmit = (data: CreatePropertyData) => {
-    console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending, 'submissionInProgress:', submissionInProgress.current, 'propertyCreated:', propertyCreated.current);
+    // console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending, 'submissionInProgress:', submissionInProgress.current, 'propertyCreated:', propertyCreated.current);
     
     // Prevent duplicate submissions with multiple checks
     if (createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current) {
-      console.log('Preventing duplicate submission - mutation is pending, already in progress, or property already created');
+      // console.log('Preventing duplicate submission - mutation is pending, already in progress, or property already created');
       return;
     }
     
@@ -220,7 +220,7 @@ export default function CreatePropertyPage() {
     }
     
     submissionInProgress.current = true;
-    console.log('Calling createPropertyMutation.mutate');
+    // console.log('Calling createPropertyMutation.mutate');
     createPropertyMutation.mutate(data);
   };
 
@@ -527,7 +527,7 @@ export default function CreatePropertyPage() {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
-                      console.log('Slutför och gå till översikt clicked');
+                      // console.log('Slutför och gå till översikt clicked');
                       setLocation('/properties');
                     }}
                     className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
