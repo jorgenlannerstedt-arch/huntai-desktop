@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3, Trash2, Edit2 } from "lucide-react";
+import { X, Eye, EyeOff, RotateCcw, Plus, Save, MapPin, Navigation, BarChart3, Trash2, Edit2, Target } from "lucide-react";
 
 interface FullscreenMapEditorProps {
   isOpen: boolean;
@@ -29,10 +29,18 @@ interface FullscreenMapEditorProps {
   onStandDelete?: (standId: number) => void;
 }
 
-function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
+function MapClickHandler({ onMapClick, onDoubleClick }: { 
+  onMapClick: (lat: number, lng: number) => void;
+  onDoubleClick?: (lat: number, lng: number) => void;
+}) {
   useMapEvents({
     click: (e) => {
       onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+    dblclick: (e) => {
+      if (onDoubleClick) {
+        onDoubleClick(e.latlng.lat, e.latlng.lng);
+      }
     },
   });
   return null;
@@ -93,6 +101,11 @@ export default function FullscreenMapEditor({
   const [showStandNames, setShowStandNames] = useState(true);
   const [standSearchQuery, setStandSearchQuery] = useState("");
   const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
+  
+  // Såt area creation state
+  const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand' | null>('boundary');
+  const [currentArea, setCurrentArea] = useState<number[][]>([]);
+  const [areas, setAreas] = useState<any[]>(existingAreas || []);
   
   // Calculate area in hectares using the Shoelace formula
   const calculatePropertyArea = (coordinates: number[][]) => {
@@ -200,12 +213,21 @@ export default function FullscreenMapEditor({
   }, [isOpen]);
 
   const handleMapClick = (lat: number, lng: number) => {
-    const newCoordinates = [...coordinates, [lat, lng]];
-    setCoordinates(newCoordinates);
+    if (drawingMode === 'boundary') {
+      const newCoordinates = [...coordinates, [lat, lng]];
+      setCoordinates(newCoordinates);
+    } else if (drawingMode === 'area') {
+      const newAreaCoordinates = [...currentArea, [lat, lng]];
+      setCurrentArea(newAreaCoordinates);
+    }
   };
 
   const clearCoordinates = () => {
-    setCoordinates([]);
+    if (drawingMode === 'boundary') {
+      setCoordinates([]);
+    } else if (drawingMode === 'area') {
+      setCurrentArea([]);
+    }
   };
 
   const handleSave = () => {
@@ -248,7 +270,45 @@ export default function FullscreenMapEditor({
               />
             )}
             
-            <MapClickHandler onMapClick={handleMapClick} />
+            <MapClickHandler 
+              onMapClick={handleMapClick} 
+              onDoubleClick={async (lat, lng) => {
+                if (drawingMode === 'area' && currentArea.length >= 3) {
+                  const centerLat = currentArea.reduce((sum, coord) => sum + coord[0], 0) / currentArea.length;
+                  const centerLng = currentArea.reduce((sum, coord) => sum + coord[1], 0) / currentArea.length;
+                  const newAreaName = `Såt ${areas.length + 1}`;
+                  
+                  // Save to server
+                  try {
+                    const response = await fetch(`/api/properties/${property.id}/areas`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        name: newAreaName,
+                        description: `Såt område skapat ${new Date().toLocaleDateString()}`,
+                        boundaryCoordinates: currentArea,
+                        centerLatitude: centerLat,
+                        centerLongitude: centerLng
+                      })
+                    });
+                    
+                    if (response.ok) {
+                      const savedArea = await response.json();
+                      const newAreaObj = { 
+                        id: savedArea.id, 
+                        coordinates: currentArea, 
+                        name: newAreaName,
+                        boundaryCoordinates: currentArea
+                      };
+                      setAreas(prev => [...prev, newAreaObj]);
+                      setCurrentArea([]);
+                    }
+                  } catch (error) {
+                    console.error('Error saving area:', error);
+                  }
+                }
+              }} 
+            />
             
             {/* Property boundary */}
             {showBoundary && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
@@ -289,6 +349,49 @@ export default function FullscreenMapEditor({
                 }}
               />
             ))}
+            
+            {/* New areas created in this session */}
+            {showAreas && areas.map((area: any) => (
+              <Polygon
+                key={area.id}
+                positions={area.coordinates as [number, number][]}
+                pathOptions={{
+                  color: '#22c55e',
+                  weight: 2,
+                  opacity: 0.8,
+                  fillColor: '#22c55e',
+                  fillOpacity: 0.3
+                }}
+                eventHandlers={{
+                  click: (e) => {
+                    // Handle area name editing
+                    const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
+                    if (newName && newName !== area.name) {
+                      setAreas(prevAreas => 
+                        prevAreas.map(a => 
+                          a.id === area.id ? { ...a, name: newName } : a
+                        )
+                      );
+                    }
+                  }
+                }}
+              />
+            ))}
+            
+            {/* Current area being drawn */}
+            {drawingMode === 'area' && currentArea.length >= 2 && (
+              <Polygon
+                positions={currentArea as [number, number][]}
+                pathOptions={{
+                  color: '#22c55e',
+                  weight: 2,
+                  opacity: 0.6,
+                  fillColor: '#22c55e',
+                  fillOpacity: 0.2,
+                  dashArray: '5, 5'
+                }}
+              />
+            )}
             
             {/* Hunting stands */}
             {showStands && huntingStands
@@ -440,6 +543,35 @@ export default function FullscreenMapEditor({
               </CardContent>
             </Card>
 
+            {/* Drawing Mode Controls */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Ritläge</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <div className="grid grid-cols-1 gap-1">
+                  <Button
+                    variant={drawingMode === 'boundary' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setDrawingMode('boundary')}
+                    className="text-xs justify-start"
+                  >
+                    <Target className="h-3 w-3 mr-1" />
+                    Gränser
+                  </Button>
+                  <Button
+                    variant={drawingMode === 'area' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setDrawingMode('area')}
+                    className="text-xs justify-start"
+                  >
+                    <MapPin className="h-3 w-3 mr-1" />
+                    Såt
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Drawing Controls */}
             <Card>
               <CardHeader>
@@ -447,11 +579,13 @@ export default function FullscreenMapEditor({
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-sm text-gray-600">
-                  Klicka på kartan för att rita nya gränser
+                  {drawingMode === 'boundary' ? 'Klicka på kartan för att rita nya gränser' : 'Klicka på kartan för att rita Såt-området, dubbelklicka för att slutföra'}
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Punkter ritade:</span>
-                  <Badge variant="secondary">{coordinates.length}</Badge>
+                  <Badge variant="secondary">
+                    {drawingMode === 'boundary' ? coordinates.length : currentArea.length}
+                  </Badge>
                 </div>
                 <div className="space-y-2">
                   <Button
