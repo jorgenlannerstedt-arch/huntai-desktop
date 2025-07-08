@@ -1129,48 +1129,30 @@ export default function PropertyDetailPage() {
               <div className="space-y-3">
                 <h4 className="font-medium text-sm">Visa på karta</h4>
                 <div className="space-y-2">
-                  <label className="flex items-center space-x-2">
-                    <input
-                      type="radio"
-                      name="mapDisplay"
-                      checked={showWeHuntBoundaries}
-                      onChange={(e) => {
-                        setShowWeHuntBoundaries(e.target.checked);
-                        setShowWeHuntStands(false);
-                        setShowHuntingStands(false);
-                      }}
-                      className="rounded-full border-gray-300"
-                    />
-                    <span className="text-sm">Område</span>
-                  </label>
-                  <label className="flex items-center space-x-2">
-                    <input
-                      type="radio"
-                      name="mapDisplay"
-                      checked={showWeHuntStands}
-                      onChange={(e) => {
-                        setShowWeHuntStands(e.target.checked);
-                        setShowWeHuntBoundaries(false);
-                        setShowHuntingStands(false);
-                      }}
-                      className="rounded-full border-gray-300"
-                    />
-                    <span className="text-sm">Såt</span>
-                  </label>
-                  <label className="flex items-center space-x-2">
-                    <input
-                      type="radio"
-                      name="mapDisplay"
-                      checked={showHuntingStands}
-                      onChange={(e) => {
-                        setShowHuntingStands(e.target.checked);
-                        setShowWeHuntBoundaries(false);
-                        setShowWeHuntStands(false);
-                      }}
-                      className="rounded-full border-gray-300"
-                    />
-                    <span className="text-sm">Pass</span>
-                  </label>
+                  <Button
+                    variant={showWeHuntBoundaries ? "default" : "outline"}
+                    onClick={() => setShowWeHuntBoundaries(!showWeHuntBoundaries)}
+                    className="w-full justify-start text-sm"
+                    size="sm"
+                  >
+                    Område
+                  </Button>
+                  <Button
+                    variant={showWeHuntStands ? "default" : "outline"}
+                    onClick={() => setShowWeHuntStands(!showWeHuntStands)}
+                    className="w-full justify-start text-sm"
+                    size="sm"
+                  >
+                    Såt
+                  </Button>
+                  <Button
+                    variant={showHuntingStands ? "default" : "outline"}
+                    onClick={() => setShowHuntingStands(!showHuntingStands)}
+                    className="w-full justify-start text-sm"
+                    size="sm"
+                  >
+                    Pass
+                  </Button>
                 </div>
               </div>
               
