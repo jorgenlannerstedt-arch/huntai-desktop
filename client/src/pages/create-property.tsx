@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -33,8 +33,56 @@ export default function CreatePropertyPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchSuggestions, setSearchSuggestions] = useState<any[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
   const [mapEditorRef, setMapEditorRef] = useState<any>(null);
+
+  // Debounced search for autocomplete
+  const searchLocations = async (query: string) => {
+    if (!query.trim() || query.length < 2) {
+      setSearchSuggestions([]);
+      setShowSuggestions(false);
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=se&limit=5`);
+      const data = await response.json();
+      
+      setSearchSuggestions(data);
+      setShowSuggestions(data.length > 0);
+    } catch (error) {
+      console.error('Search error:', error);
+      setSearchSuggestions([]);
+      setShowSuggestions(false);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  // Debounce the search function
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      searchLocations(searchQuery);
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchQuery]);
+
+  const handleSuggestionSelect = (suggestion: any) => {
+    const { lat, lon, display_name } = suggestion;
+    form.setValue('centerLatitude', parseFloat(lat));
+    form.setValue('centerLongitude', parseFloat(lon));
+    setSearchQuery(display_name);
+    setShowSuggestions(false);
+    toast({
+      title: "Plats vald",
+      description: `Centrerat kartan på ${display_name}`,
+    });
+  };
 
   const handleSearch = async () => {
     if (!searchQuery.trim()) return;
@@ -233,17 +281,48 @@ export default function CreatePropertyPage() {
                   {/* Search Box Above Map */}
                   <div className="space-y-2">
                     <Label className="text-sm font-medium text-charcoal">Sök plats</Label>
-                    <div className="flex gap-2">
-                      <Input
-                        placeholder="Sök efter plats..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                        className="text-sm"
-                      />
-                      <Button size="sm" onClick={handleSearch}>
-                        <Search className="h-4 w-4" />
-                      </Button>
+                    <div className="relative">
+                      <div className="flex gap-2">
+                        <div className="relative flex-1">
+                          <Input
+                            placeholder="Sök efter plats..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+                            onFocus={() => searchSuggestions.length > 0 && setShowSuggestions(true)}
+                            onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+                            className="text-sm"
+                          />
+                          {isSearching && (
+                            <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                              <div className="animate-spin rounded-full h-4 w-4 border-2 border-gray-300 border-t-gray-600"></div>
+                            </div>
+                          )}
+                          
+                          {/* Autocomplete Dropdown */}
+                          {showSuggestions && searchSuggestions.length > 0 && (
+                            <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white border border-gray-200 rounded-md shadow-lg max-h-60 overflow-y-auto">
+                              {searchSuggestions.map((suggestion, index) => (
+                                <div
+                                  key={index}
+                                  className="px-4 py-2 hover:bg-gray-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                                  onClick={() => handleSuggestionSelect(suggestion)}
+                                >
+                                  <div className="font-medium text-sm text-gray-900">
+                                    {suggestion.display_name.split(',')[0]}
+                                  </div>
+                                  <div className="text-xs text-gray-500 truncate">
+                                    {suggestion.display_name}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <Button size="sm" onClick={handleSearch}>
+                          <Search className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
                   </div>
 
