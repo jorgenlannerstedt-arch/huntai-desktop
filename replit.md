@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
-- July 08, 2025: ✓ FIXED property duplication issue - comprehensive duplicate submission prevention with multiple protection layers (React Hook Form state, reference tracking, button-level protection, enhanced UI feedback)
+- July 08, 2025: ✓ MAJOR FIX: Property duplication issue - implemented comprehensive multi-layer protection including React Hook Form state checks, reference tracking, session-based creation flags, moved navigation button outside form, and enhanced UI feedback with proper disabled states
 - July 08, 2025: ✓ Updated instructions after Pass functionality completion - all interface instructions now reflect current Pass interaction methods (click to rename, right-click to delete, drag to move)
 - July 08, 2025: ✓ COMPLETED Pass functionality - click to rename, right-click to delete, drag to move, with integrated name labels that follow markers when dragged 
 - July 08, 2025: ✓ Added Pass interaction functionality - click to rename, drag to move, with visible text labels positioned directly under icons

@@ -40,6 +40,7 @@ export default function CreatePropertyPage() {
   const [mapEditorRef, setMapEditorRef] = useState<any>(null);
   const [mapKey, setMapKey] = useState(0);
   const submissionInProgress = useRef(false);
+  const propertyCreated = useRef(false);
 
   // Debounced search for autocomplete
   const searchLocations = async (query: string) => {
@@ -160,6 +161,7 @@ export default function CreatePropertyPage() {
     onSuccess: (data) => {
       console.log('Property creation successful:', data);
       submissionInProgress.current = false;
+      propertyCreated.current = true; // Mark property as created
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       toast({
         title: "Jaktmark sparad!",
@@ -191,11 +193,11 @@ export default function CreatePropertyPage() {
   });
 
   const onSubmit = (data: CreatePropertyData) => {
-    console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending, 'submissionInProgress:', submissionInProgress.current);
+    console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending, 'submissionInProgress:', submissionInProgress.current, 'propertyCreated:', propertyCreated.current);
     
     // Prevent duplicate submissions with multiple checks
-    if (createPropertyMutation.isPending || submissionInProgress.current) {
-      console.log('Preventing duplicate submission - mutation is pending or already in progress');
+    if (createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current) {
+      console.log('Preventing duplicate submission - mutation is pending, already in progress, or property already created');
       return;
     }
     
@@ -493,10 +495,10 @@ export default function CreatePropertyPage() {
                     </Button>
                     <Button 
                       type="submit" 
-                      disabled={createPropertyMutation.isPending || submissionInProgress.current || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
+                      disabled={createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
                       className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       onClick={(e) => {
-                        if (createPropertyMutation.isPending || submissionInProgress.current) {
+                        if (createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current) {
                           e.preventDefault();
                           e.stopPropagation();
                           return;
@@ -515,16 +517,25 @@ export default function CreatePropertyPage() {
                         </>
                       )}
                     </Button>
-                    <Button 
-                      type="button" 
-                      onClick={() => setLocation('/properties')}
-                      className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
-                    >
-                      <Check className="h-4 w-4 mr-2" />
-                      Slutför och gå till översikt
-                    </Button>
                   </div>
                 </form>
+                
+                {/* Navigation Button - Outside of form to prevent accidental submission */}
+                <div className="flex justify-end pt-4">
+                  <Button 
+                    type="button" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      console.log('Slutför och gå till översikt clicked');
+                      setLocation('/properties');
+                    }}
+                    className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
+                  >
+                    <Check className="h-4 w-4 mr-2" />
+                    Slutför och gå till översikt
+                  </Button>
+                </div>
               </Form>
             </CardContent>
           </Card>
