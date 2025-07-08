@@ -67,6 +67,21 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
+// Create smaller boundary marker icon
+const createBoundaryMarkerIcon = () => L.divIcon({
+  className: 'boundary-marker-icon',
+  html: `<div style="
+    width: 12px;
+    height: 12px;
+    background-color: #ff7800;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  "></div>`,
+  iconSize: [12, 12],
+  iconAnchor: [6, 6],
+});
+
 export default function IntegratedMapEditor({
   initialBoundary = [],
   initialCenter = [59.3293, 18.0686],
@@ -599,6 +614,7 @@ export default function IntegratedMapEditor({
             key={index} 
             position={[coord[0], coord[1]]}
             draggable={drawingMode === 'boundary'}
+            icon={createBoundaryMarkerIcon()}
             eventHandlers={{
               dragend: (e) => {
                 if (drawingMode === 'boundary') {

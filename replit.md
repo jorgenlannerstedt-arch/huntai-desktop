@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Made Gränser boundary markers smaller (12px) with orange circular design for better visibility and less map clutter
 - July 07, 2025: ✓ Fixed location search map positioning - map now properly centers when location is found via search or autocomplete
 - July 07, 2025: ✓ Changed "Ritläge" to "Addera" in map controls section per user request
 - July 07, 2025: ✓ Added autocomplete functionality to location search fields - users now get dropdown suggestions while typing locations in both property creation and map editor
