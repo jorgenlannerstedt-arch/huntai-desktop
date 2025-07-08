@@ -460,6 +460,9 @@ export default function IntegratedMapEditor({
     
     // Global functions for hunting stand management
     (window as any).renameStand = async (standId: number) => {
+      console.log('renameStand called with id:', standId);
+      console.log('Current huntingStands:', huntingStands);
+      
       const stand = huntingStands.find(s => s.id === standId);
       if (stand) {
         const newName = prompt(`Ändra namn för ${stand.name}:`, stand.name);
@@ -481,6 +484,9 @@ export default function IntegratedMapEditor({
     };
     
     (window as any).deleteStand = async (standId: number) => {
+      console.log('deleteStand called with id:', standId);
+      console.log('Current huntingStands:', huntingStands);
+      
       const stand = huntingStands.find(s => s.id === standId);
       if (stand && confirm(`Är du säker på att du vill ta bort ${stand.name}?`)) {
         setHuntingStands(prevStands => 
@@ -1328,6 +1334,8 @@ export default function IntegratedMapEditor({
                 if (drawingMode === 'stand') {
                   return; // Don't show popup when in Pass drawing mode
                 }
+                
+                console.log('Stand clicked:', stand.id, stand.name);
                 
                 // Show popup with buttons similar to Såt areas
                 const centerLat = stand.latitude;
