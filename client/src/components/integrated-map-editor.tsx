@@ -112,7 +112,7 @@ const createHuntingStandIcon = (standName: string) => L.divIcon({
       text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
       border: 1px solid rgba(255,255,255,0.3);
       white-space: nowrap;
-      pointer-events: none;
+      pointer-events: auto;
       margin-top: 5px;
     ">${standName}</div>
   </div>`,
@@ -1358,11 +1358,13 @@ export default function IntegratedMapEditor({
                 }
               },
               contextmenu: (e) => {
+                console.log('Right-click detected on stand:', stand.name);
                 e.originalEvent.stopPropagation();
                 e.originalEvent.preventDefault();
                 
                 // Right-click to delete
                 if (confirm(`Ta bort ${stand.name}?`)) {
+                  console.log('User confirmed deletion of:', stand.name);
                   setHuntingStands(prevStands => 
                     prevStands.filter(s => s.id !== stand.id)
                   );
