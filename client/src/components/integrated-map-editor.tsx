@@ -1322,6 +1322,11 @@ export default function IntegratedMapEditor({
               click: (e) => {
                 e.originalEvent.stopPropagation();
                 
+                // Only show popup if not in Pass drawing mode
+                if (drawingMode === 'stand') {
+                  return; // Don't show popup when in Pass drawing mode
+                }
+                
                 // Show popup with buttons similar to Såt areas
                 const centerLat = stand.latitude;
                 const centerLng = stand.longitude;
@@ -1393,7 +1398,7 @@ export default function IntegratedMapEditor({
                 margin-top: 35px;
               ">${stand.name}</div>`,
               iconSize: [stand.name.length * 7 + 12, 20],
-              iconAnchor: [(stand.name.length * 7 + 12) / 2, 5],
+              iconAnchor: [(stand.name.length * 7 + 12) / 2, 0],
             })}
             eventHandlers={{
               // Prevent any interaction with the label
