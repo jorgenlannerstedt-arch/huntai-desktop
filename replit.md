@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Enhanced Såt areas with full polygon editing - draggable points, point insertion/deletion, and subtle name labels visible on map
 - July 07, 2025: ✓ Added visual Såt areas with green polygons, individual naming functionality, and deletion capabilities - click areas to rename or delete
 - July 07, 2025: ✓ Added boundary validation for Såt areas and Pass - both must be placed within Gränser with warning popups for invalid placement
 - July 07, 2025: ✓ Made Gränser boundary markers smaller (12px) with orange circular design for better visibility and less map clutter

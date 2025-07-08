@@ -82,6 +82,21 @@ const createBoundaryMarkerIcon = () => L.divIcon({
   iconAnchor: [6, 6],
 });
 
+// Create area marker icon (green version for Såt)
+const createAreaMarkerIcon = () => L.divIcon({
+  className: 'area-marker-icon',
+  html: `<div style="
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  "></div>`,
+  iconSize: [10, 10],
+  iconAnchor: [5, 5],
+});
+
 // Point-in-polygon validation function
 const isPointInPolygon = (point: [number, number], polygon: number[][]): boolean => {
   const [x, y] = point;
@@ -771,41 +786,159 @@ export default function IntegratedMapEditor({
 
         {/* Såt areas */}
         {enableFullFeatures && showAreas && areas.map((area) => (
-          <Polygon
-            key={area.id}
-            positions={area.coordinates as [number, number][]}
-            pathOptions={{
-              color: '#22c55e',
-              weight: 2,
-              opacity: 0.8,
-              fillColor: '#22c55e',
-              fillOpacity: 0.3
-            }}
-            eventHandlers={{
-              click: () => {
-                if (mapRef.current) {
-                  const centerLat = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length;
-                  const centerLng = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0) / area.coordinates.length;
-                  
-                  L.popup()
-                    .setLatLng([centerLat, centerLng])
-                    .setContent(`
-                      <div style="text-align: center; padding: 8px;">
-                        <input 
-                          type="text" 
-                          value="${area.name}" 
-                          onchange="updateAreaName(${area.id}, this.value)"
-                          style="border: 1px solid #ccc; padding: 4px; margin: 4px 0; width: 120px;"
-                        />
-                        <br/>
-                        <button onclick="deleteArea(${area.id})" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Ta bort</button>
-                      </div>
-                    `)
-                    .openOn(mapRef.current);
+          <div key={area.id}>
+            <Polygon
+              positions={area.coordinates as [number, number][]}
+              pathOptions={{
+                color: '#22c55e',
+                weight: 2,
+                opacity: 0.8,
+                fillColor: '#22c55e',
+                fillOpacity: 0.3
+              }}
+              eventHandlers={{
+                click: (e) => {
+                  if (drawingMode === 'area') {
+                    // Check if this click is on an existing polygon boundary for insertion
+                    const insertIndex = findInsertionIndex(e.latlng.lat, e.latlng.lng, area.coordinates);
+                    if (insertIndex !== -1) {
+                      e.originalEvent.preventDefault();
+                      e.originalEvent.stopPropagation();
+                      e.originalEvent.stopImmediatePropagation();
+                      
+                      // Insert new point in area
+                      const newCoordinates = [...area.coordinates];
+                      newCoordinates.splice(insertIndex + 1, 0, [e.latlng.lat, e.latlng.lng]);
+                      setAreas(prevAreas => 
+                        prevAreas.map(a => 
+                          a.id === area.id ? { ...a, coordinates: newCoordinates } : a
+                        )
+                      );
+                    }
+                  } else {
+                    // Show name/delete popup
+                    if (mapRef.current) {
+                      const centerLat = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length;
+                      const centerLng = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0) / area.coordinates.length;
+                      
+                      L.popup()
+                        .setLatLng([centerLat, centerLng])
+                        .setContent(`
+                          <div style="text-align: center; padding: 8px;">
+                            <input 
+                              type="text" 
+                              value="${area.name}" 
+                              onchange="updateAreaName(${area.id}, this.value)"
+                              style="border: 1px solid #ccc; padding: 4px; margin: 4px 0; width: 120px;"
+                            />
+                            <br/>
+                            <button onclick="deleteArea(${area.id})" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Ta bort</button>
+                          </div>
+                        `)
+                        .openOn(mapRef.current);
+                    }
+                  }
+                },
+                mouseover: () => {
+                  if (drawingMode === 'area') {
+                    if (mapRef.current) {
+                      const container = mapRef.current.getContainer();
+                      container.style.cursor = 'copy';
+                    }
+                  }
+                },
+                mouseout: () => {
+                  if (mapRef.current) {
+                    mapRef.current.getContainer().style.cursor = '';
+                  }
                 }
-              }
-            }}
-          />
+              }}
+            />
+            
+            {/* Såt area points - draggable for editing */}
+            {drawingMode === 'area' && area.coordinates.map((coord, index) => (
+              <Marker 
+                key={`${area.id}-${index}`}
+                position={[coord[0], coord[1]]}
+                draggable={true}
+                icon={createAreaMarkerIcon()}
+                eventHandlers={{
+                  dragend: (e) => {
+                    const marker = e.target;
+                    const newPosition = marker.getLatLng();
+                    
+                    // Update the area coordinates
+                    const newCoordinates = [...area.coordinates];
+                    newCoordinates[index] = [newPosition.lat, newPosition.lng];
+                    
+                    setAreas(prevAreas => 
+                      prevAreas.map(a => 
+                        a.id === area.id ? { ...a, coordinates: newCoordinates } : a
+                      )
+                    );
+                  },
+                  click: (e) => {
+                    e.originalEvent.stopPropagation();
+                  }
+                }}
+              >
+                <Popup>
+                  <div className="p-2">
+                    <h3 className="font-semibold">{area.name} - Punkt {index + 1}</h3>
+                    <p className="text-sm text-gray-600">
+                      Lat: {coord[0].toFixed(6)}<br />
+                      Lng: {coord[1].toFixed(6)}
+                    </p>
+                    <p className="text-xs text-blue-600 mt-1">
+                      💡 Dra för att flytta punkten
+                    </p>
+                    <Button
+                      size="sm"
+                      variant="destructive"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (area.coordinates.length > 3) {
+                          const newCoordinates = area.coordinates.filter((_, i) => i !== index);
+                          setAreas(prevAreas => 
+                            prevAreas.map(a => 
+                              a.id === area.id ? { ...a, coordinates: newCoordinates } : a
+                            )
+                          );
+                        }
+                      }}
+                      className="mt-2 w-full text-xs"
+                    >
+                      Ta bort punkt
+                    </Button>
+                  </div>
+                </Popup>
+              </Marker>
+            ))}
+            
+            {/* Såt area name label */}
+            <Marker
+              position={[
+                area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length,
+                area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0) / area.coordinates.length
+              ]}
+              icon={L.divIcon({
+                className: 'area-name-label',
+                html: `<div style="
+                  background: rgba(34, 197, 94, 0.9);
+                  color: white;
+                  padding: 2px 6px;
+                  border-radius: 4px;
+                  font-size: 11px;
+                  font-weight: 500;
+                  text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+                  border: 1px solid rgba(255,255,255,0.3);
+                  white-space: nowrap;
+                ">${area.name}</div>`,
+                iconSize: [area.name.length * 7 + 12, 20],
+                iconAnchor: [(area.name.length * 7 + 12) / 2, 10],
+              })}
+            />
+          </div>
         ))}
 
         {/* Current area being drawn */}
