@@ -1129,31 +1129,28 @@ export default function PropertyDetailPage() {
               {/* Map Display Controls */}
               <div className="space-y-3">
                 <h4 className="font-medium text-sm">Visa på karta</h4>
-                <div className="space-y-2">
-                  <Toggle
-                    pressed={showWeHuntBoundaries}
-                    onPressedChange={setShowWeHuntBoundaries}
-                    className="w-full justify-start text-sm"
-                    size="sm"
-                  >
-                    Område
-                  </Toggle>
-                  <Toggle
-                    pressed={showWeHuntStands}
-                    onPressedChange={setShowWeHuntStands}
-                    className="w-full justify-start text-sm"
-                    size="sm"
-                  >
-                    Såt
-                  </Toggle>
-                  <Toggle
-                    pressed={showHuntingStands}
-                    onPressedChange={setShowHuntingStands}
-                    className="w-full justify-start text-sm"
-                    size="sm"
-                  >
-                    Pass
-                  </Toggle>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Område</span>
+                    <Switch
+                      checked={showWeHuntBoundaries}
+                      onCheckedChange={setShowWeHuntBoundaries}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Såt</span>
+                    <Switch
+                      checked={showWeHuntStands}
+                      onCheckedChange={setShowWeHuntStands}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Pass</span>
+                    <Switch
+                      checked={showHuntingStands}
+                      onCheckedChange={setShowHuntingStands}
+                    />
+                  </div>
                 </div>
               </div>
               
@@ -1188,6 +1185,43 @@ export default function PropertyDetailPage() {
                       }).length : 0}
                     </span>
                   </div>
+                </div>
+              </div>
+
+              {/* Member Management */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Jaktlag</h4>
+                <div className="text-sm space-y-2">
+                  <div className="flex justify-between">
+                    <span>Markägare:</span>
+                    <span className="font-medium">1</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Medlemmar:</span>
+                    <span className="font-medium">
+                      {members ? members.length - 1 : 0}
+                    </span>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Button
+                    onClick={() => setShowMembersDialog(true)}
+                    variant="outline"
+                    className="w-full text-sm"
+                    size="sm"
+                  >
+                    <Users className="h-3 w-3 mr-1" />
+                    Hantera medlemmar
+                  </Button>
+                  <Button
+                    onClick={() => setShowInviteDialog(true)}
+                    variant="outline"
+                    className="w-full text-sm"
+                    size="sm"
+                  >
+                    <UserPlus className="h-3 w-3 mr-1" />
+                    Bjud in jägare
+                  </Button>
                 </div>
               </div>
             </div>
@@ -1227,32 +1261,80 @@ export default function PropertyDetailPage() {
         <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
           <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>Medlemmar i {property.name}</DialogTitle>
+              <DialogTitle>Jaktlag för {property.name}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
+              {/* Owner Section */}
               <div className="space-y-3">
-                {members.map((member) => (
-                  <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                        <span className="text-sm font-medium text-gray-700">
-                          {member.username?.charAt(0).toUpperCase() || 'A'}
-                        </span>
-                      </div>
-                      <div>
-                        <div className="font-medium text-sm">{member.username}</div>
-                        <div className="text-xs text-gray-500">{member.email}</div>
-                      </div>
+                <h4 className="font-medium text-sm flex items-center gap-2">
+                  <Crown className="h-4 w-4 text-yellow-600" />
+                  Markägare
+                </h4>
+                <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-yellow-200 rounded-full flex items-center justify-center">
+                      <Crown className="h-4 w-4 text-yellow-600" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm">Du (Markägare)</div>
+                      <div className="text-xs text-gray-500">Fullständig behörighet</div>
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
+
+              {/* Members Section */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm flex items-center gap-2">
+                  <Users className="h-4 w-4 text-blue-600" />
+                  Medlemmar ({members ? members.length - 1 : 0})
+                </h4>
+                <div className="space-y-2">
+                  {members && members.filter(member => member.userId !== property.ownerId).map((member) => (
+                    <div key={member.id} className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center">
+                          <span className="text-sm font-medium text-blue-700">
+                            {member.username?.charAt(0).toUpperCase() || 'M'}
+                          </span>
+                        </div>
+                        <div>
+                          <div className="font-medium text-sm">{member.username}</div>
+                          <div className="text-xs text-gray-500">{member.email}</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary" className="text-xs">
+                          Medlem
+                        </Badge>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            // Remove member functionality would go here
+                          }}
+                          className="h-6 w-6 p-0 text-red-500 hover:text-red-700"
+                        >
+                          <UserMinus className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                  {(!members || members.length <= 1) && (
+                    <div className="text-center py-4 text-gray-500 text-sm">
+                      Inga medlemmar än. Bjud in jägare nedan.
+                    </div>
+                  )}
+                </div>
+              </div>
+
               <Button
                 onClick={() => setShowInviteDialog(true)}
                 className="w-full"
                 variant="outline"
               >
-                Bjud in fler medlemmar
+                <UserPlus className="h-4 w-4 mr-2" />
+                Bjud in fler jägare
               </Button>
             </div>
           </DialogContent>
