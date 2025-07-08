@@ -259,7 +259,19 @@ export default function CreatePropertyPage() {
 
   const removeMember = (index: number) => {
     if (members.length > 1) {
-      setMembers(members.filter((_, i) => i !== index));
+      // Check if current user is a property owner (Markägare) before allowing deletion
+      const currentUserIsOwner = user?.role === 'owner' || user?.isAdmin;
+      const memberToDelete = members[index];
+      
+      if (currentUserIsOwner || memberToDelete.role !== 'owner') {
+        setMembers(members.filter((_, i) => i !== index));
+      } else {
+        toast({
+          title: "Otillräcklig behörighet",
+          description: "Endast markägare kan ta bort jägare",
+          variant: "destructive",
+        });
+      }
     }
   };
 
@@ -650,13 +662,14 @@ export default function CreatePropertyPage() {
                                   <SelectItem value="owner">Markägare</SelectItem>
                                 </SelectContent>
                               </Select>
-                              {members.length > 1 && (
+                              {members.length > 1 && (user?.isAdmin || user?.role === 'owner') && (
                                 <Button
                                   type="button"
                                   variant="ghost"
                                   size="sm"
                                   onClick={() => removeMember(index)}
                                   className="text-red-600 hover:text-red-800 p-2"
+                                  title="Endast markägare kan ta bort medlemmar"
                                 >
                                   <X className="h-4 w-4" />
                                 </Button>
@@ -667,40 +680,48 @@ export default function CreatePropertyPage() {
                       ))}
                       
                       <div className="flex justify-between items-center pt-4">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={addMember}
-                          className="flex items-center gap-2"
-                        >
-                          <UserPlus className="h-4 w-4" />
-                          Lägg till medlem
-                        </Button>
-                        
-                        <div className="flex gap-2">
+                        {(user?.isAdmin || user?.role === 'owner') ? (
                           <Button
                             type="button"
                             variant="outline"
-                            onClick={() => {
-                              // Send invitations logic
-                              const validMembers = members.filter(m => m.name && m.email);
-                              if (validMembers.length > 0) {
-                                toast({
-                                  title: "Inbjudningar skickade",
-                                  description: `Skickade inbjudningar till ${validMembers.length} medlemmar`,
-                                });
-                              } else {
-                                toast({
-                                  title: "Inga giltiga medlemmar",
-                                  description: "Fyll i namn och e-post för att skicka inbjudningar",
-                                  variant: "destructive",
-                                });
-                              }
-                            }}
+                            onClick={addMember}
+                            className="flex items-center gap-2"
                           >
-                            <Mail className="h-4 w-4 mr-2" />
-                            Skicka inbjudningar
+                            <UserPlus className="h-4 w-4" />
+                            Lägg till medlem
                           </Button>
+                        ) : (
+                          <div className="text-sm text-gray-500 italic">
+                            Endast markägare kan hantera medlemmar
+                          </div>
+                        )}
+                        
+                        <div className="flex gap-2">
+                          {(user?.isAdmin || user?.role === 'owner') && (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={() => {
+                                // Send invitations logic
+                                const validMembers = members.filter(m => m.name && m.email);
+                                if (validMembers.length > 0) {
+                                  toast({
+                                    title: "Inbjudningar skickade",
+                                    description: `Skickade inbjudningar till ${validMembers.length} medlemmar`,
+                                  });
+                                } else {
+                                  toast({
+                                    title: "Inga giltiga medlemmar",
+                                    description: "Fyll i namn och e-post för att skicka inbjudningar",
+                                    variant: "destructive",
+                                  });
+                                }
+                              }}
+                            >
+                              <Mail className="h-4 w-4 mr-2" />
+                              Skicka inbjudningar
+                            </Button>
+                          )}
                           
                           {/* Property owners only - delete functionality (disabled during creation) */}
                           <Button
