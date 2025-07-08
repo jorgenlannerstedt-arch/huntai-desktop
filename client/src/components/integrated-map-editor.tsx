@@ -899,26 +899,15 @@ export default function IntegratedMapEditor({
                       );
                     }
                   } else {
-                    // Show name/delete popup
-                    if (mapRef.current) {
-                      const centerLat = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length;
-                      const centerLng = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0) / area.coordinates.length;
-                      
-                      L.popup()
-                        .setLatLng([centerLat, centerLng])
-                        .setContent(`
-                          <div style="text-align: center; padding: 8px;">
-                            <input 
-                              type="text" 
-                              value="${area.name}" 
-                              onchange="updateAreaName(${area.id}, this.value)"
-                              style="border: 1px solid #ccc; padding: 4px; margin: 4px 0; width: 120px;"
-                            />
-                            <br/>
-                            <button onclick="deleteArea(${area.id})" style="background: #ef4444; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer;">Ta bort</button>
-                          </div>
-                        `)
-                        .openOn(mapRef.current);
+                    // Simplified click to rename - show prompt dialog
+                    const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
+                    if (newName && newName !== area.name) {
+                      setAreas(prevAreas => 
+                        prevAreas.map(a => 
+                          a.id === area.id ? { ...a, name: newName } : a
+                        )
+                      );
+                      setTimeout(() => saveToGlobalHistory(), 100);
                     }
                   }
                 },
@@ -998,7 +987,7 @@ export default function IntegratedMapEditor({
               </Marker>
             ))}
             
-            {/* Såt area name label */}
+            {/* Såt area name label with right-click menu */}
             <Marker
               position={[
                 area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length,
@@ -1016,10 +1005,32 @@ export default function IntegratedMapEditor({
                   text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
                   border: 1px solid rgba(255,255,255,0.3);
                   white-space: nowrap;
+                  cursor: pointer;
                 ">${area.name}</div>`,
                 iconSize: [area.name.length * 7 + 12, 20],
                 iconAnchor: [(area.name.length * 7 + 12) / 2, 10],
               })}
+              eventHandlers={{
+                click: () => {
+                  // Quick rename with prompt
+                  const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
+                  if (newName && newName !== area.name) {
+                    setAreas(prevAreas => 
+                      prevAreas.map(a => 
+                        a.id === area.id ? { ...a, name: newName } : a
+                      )
+                    );
+                    setTimeout(() => saveToGlobalHistory(), 100);
+                  }
+                },
+                contextmenu: () => {
+                  // Right-click to delete
+                  if (confirm(`Ta bort ${area.name}?`)) {
+                    setAreas(prevAreas => prevAreas.filter(a => a.id !== area.id));
+                    setTimeout(() => saveToGlobalHistory(), 100);
+                  }
+                }
+              }}
             />
           </div>
         ))}
