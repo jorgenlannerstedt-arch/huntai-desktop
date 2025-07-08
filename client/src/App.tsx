@@ -19,7 +19,7 @@ import Admin from "@/pages/admin";
 import Properties from "@/pages/properties";
 import CreateProperty from "@/pages/create-property";
 import PropertyDetail from "@/pages/property-detail";
-import PropertyEdit from "@/pages/property-edit";
+
 import GuestAccess from "@/pages/guest-access-simple";
 import QRTest from "@/pages/qr-test";
 import HuntInvitations from "@/pages/hunt-invitations";
@@ -46,7 +46,6 @@ function Router() {
           <Route path="/properties" component={Properties} />
           <Route path="/create-property" component={CreateProperty} />
           <Route path="/property/:id" component={PropertyDetail} />
-          <Route path="/properties/:id/edit" component={PropertyEdit} />
           <Route path="/hunt-invitations" component={HuntInvitations} />
           <Route path="/hunt-start" component={HuntStart} />
           <Route path="/statistics" component={Statistics} />
