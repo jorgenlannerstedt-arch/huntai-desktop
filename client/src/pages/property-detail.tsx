@@ -172,6 +172,7 @@ export default function PropertyDetailPage() {
   const [showHuntingStands, setShowHuntingStands] = useState(false);
   const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
   const [showWeHuntStands, setShowWeHuntStands] = useState(false);
+  const [showHunts, setShowHunts] = useState(true);
 
   const [selectedSpecies, setSelectedSpecies] = useState<string>("all");
   const [huntingStandSearch, setHuntingStandSearch] = useState<string>("");
