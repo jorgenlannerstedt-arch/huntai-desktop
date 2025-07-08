@@ -834,6 +834,16 @@ export default function IntegratedMapEditor({
             ✓ Gränser definierade
           </div>
         )}
+        {drawingMode === 'stand' && (
+          <div className="text-xs text-blue-600 mt-1">
+            Klicka: byt namn • Högerklicka: ta bort • Dra: flytta
+          </div>
+        )}
+        {drawingMode === 'area' && (
+          <div className="text-xs text-green-600 mt-1">
+            Klicka på Såt-områden för att hantera dem
+          </div>
+        )}
       </div>
 
       {/* Map */}

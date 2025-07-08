@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ Updated instructions after Pass functionality completion - all interface instructions now reflect current Pass interaction methods (click to rename, right-click to delete, drag to move)
 - July 08, 2025: ✓ COMPLETED Pass functionality - click to rename, right-click to delete, drag to move, with integrated name labels that follow markers when dragged 
 - July 08, 2025: ✓ Added Pass interaction functionality - click to rename, drag to move, with visible text labels positioned directly under icons
 - July 08, 2025: ✓ Fixed Pass mode to prevent Såt interaction - disabled Såt clicks when Pass button is active to avoid unwanted rename dialogs

@@ -720,7 +720,7 @@ export default function FullscreenMapEditor({
             </div>
             {coordinates.length === 0 && (
               <p className="text-xs text-gray-500 mt-2">
-                Jaktpass som flyttas sparas automatiskt. Klicka på kartan för att rita nya gränser.
+                <strong>Pass:</strong> Klicka för att byta namn, högerklicka för att ta bort, dra för att flytta. Alla ändringar sparas automatiskt.
               </p>
             )}
           </div>

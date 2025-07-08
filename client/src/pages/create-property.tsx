@@ -458,10 +458,10 @@ export default function CreatePropertyPage() {
                       Så här gör du:
                     </h3>
                     <ul className="text-green-700 space-y-1 text-sm">
-                      <li>1. Sök efter din plats med sökrutan</li>
-                      <li>2. Klicka på kartan för att rita markgränser (minst 3 punkter)</li>
-                      <li>3. Fyll i marknamn och beskrivning</li>
-                      <li>4. Klicka "Skapa jaktmark" för att spara</li>
+                      <li><strong>Gränser:</strong> Klicka på kartan för att rita markgränser (minst 3 punkter)</li>
+                      <li><strong>Såt:</strong> Klicka på Såt-områden för att byta namn eller ta bort dem</li>
+                      <li><strong>Pass:</strong> Klicka för att byta namn, högerklicka för att ta bort, dra för att flytta</li>
+                      <li><strong>Avsluta:</strong> Fyll i marknamn och beskrivning, klicka "Spara framsteg"</li>
                     </ul>
                   </div>
 
