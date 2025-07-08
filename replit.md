@@ -140,7 +140,9 @@ SESSION_SECRET=...
 - Hot reload via Vite dev server
 - TypeScript compilation checking
 
-## Changelog
+## Changelog  
+- July 08, 2025: ✓ Fixed Såt area name editing in FullscreenMapEditor - replaced prompt() with proper dialog to prevent navigation issues
+- July 08, 2025: ✓ Added complete Såt area functionality to FullscreenMapEditor - now matches IntegratedMapEditor capabilities for property detail page editing
 - July 07, 2025: ✓ Fixed Såt area persistence - now saves to server when created, preventing navigation issues
 - July 07, 2025: ✓ Fixed property creation navigation - now goes to property detail page instead of overview for seamless editing
 - July 07, 2025: ✓ Created proper button dialog for Såt management - blue "Ändra namn" and red "Ta bort" buttons

@@ -106,6 +106,8 @@ export default function FullscreenMapEditor({
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand' | null>('boundary');
   const [currentArea, setCurrentArea] = useState<number[][]>([]);
   const [areas, setAreas] = useState<any[]>(existingAreas || []);
+  const [editingArea, setEditingArea] = useState<any>(null);
+  const [editAreaName, setEditAreaName] = useState("");
   
   // Calculate area in hectares using the Shoelace formula
   const calculatePropertyArea = (coordinates: number[][]) => {
@@ -364,15 +366,11 @@ export default function FullscreenMapEditor({
                 }}
                 eventHandlers={{
                   click: (e) => {
-                    // Handle area name editing
-                    const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
-                    if (newName && newName !== area.name) {
-                      setAreas(prevAreas => 
-                        prevAreas.map(a => 
-                          a.id === area.id ? { ...a, name: newName } : a
-                        )
-                      );
-                    }
+                    e.originalEvent.preventDefault();
+                    e.originalEvent.stopPropagation();
+                    // Handle area name editing with dialog
+                    setEditingArea(area);
+                    setEditAreaName(area.name);
                   }
                 }}
               />
@@ -735,6 +733,82 @@ export default function FullscreenMapEditor({
               >
                 <Trash2 className="h-4 w-4 mr-2" />
                 Radera
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Area Edit Dialog */}
+      <Dialog open={!!editingArea} onOpenChange={() => {
+        setEditingArea(null);
+        setEditAreaName("");
+      }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Redigera Såt område</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="area-name">Namn</Label>
+              <Input
+                id="area-name"
+                value={editAreaName}
+                onChange={(e) => setEditAreaName(e.target.value)}
+                placeholder="Ange områdesnamn"
+              />
+            </div>
+            <div className="flex gap-2">
+              <Button
+                onClick={async () => {
+                  if (editingArea && editAreaName !== editingArea.name) {
+                    // Update local state
+                    setAreas(prevAreas => 
+                      prevAreas.map(a => 
+                        a.id === editingArea.id ? { ...a, name: editAreaName } : a
+                      )
+                    );
+                    
+                    // Update on server
+                    try {
+                      await fetch(`/api/properties/${property.id}/areas/${editingArea.id}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: editAreaName })
+                      });
+                    } catch (error) {
+                      console.error('Error updating area name:', error);
+                    }
+                  }
+                  setEditingArea(null);
+                  setEditAreaName("");
+                }}
+                className="flex-1 bg-black text-white hover:bg-gray-800"
+              >
+                Ändra namn
+              </Button>
+              <Button
+                variant="outline"
+                onClick={async () => {
+                  if (editingArea && window.confirm(`Är du säker på att du vill ta bort området ${editingArea.name}?`)) {
+                    // Remove from local state
+                    setAreas(prevAreas => prevAreas.filter(a => a.id !== editingArea.id));
+                    
+                    // Remove from server
+                    try {
+                      await fetch(`/api/properties/${property.id}/areas/${editingArea.id}`, {
+                        method: 'DELETE'
+                      });
+                    } catch (error) {
+                      console.error('Error deleting area:', error);
+                    }
+                  }
+                  setEditingArea(null);
+                  setEditAreaName("");
+                }}
+                className="text-red-600 hover:text-red-700 hover:bg-red-50 border-red-300"
+              >
+                Ta bort området
               </Button>
             </div>
           </div>
