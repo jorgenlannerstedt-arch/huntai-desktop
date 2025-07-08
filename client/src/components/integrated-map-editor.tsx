@@ -458,11 +458,8 @@ export default function IntegratedMapEditor({
       }
     };
     
-    // Global functions for hunting stand management
+    // Global functions for hunting stand management (kept for compatibility)
     (window as any).renameStand = async (standId: number) => {
-      console.log('renameStand called with id:', standId);
-      console.log('Current huntingStands:', huntingStands);
-      
       const stand = huntingStands.find(s => s.id === standId);
       if (stand) {
         const newName = prompt(`Ändra namn för ${stand.name}:`, stand.name);
@@ -484,9 +481,6 @@ export default function IntegratedMapEditor({
     };
     
     (window as any).deleteStand = async (standId: number) => {
-      console.log('deleteStand called with id:', standId);
-      console.log('Current huntingStands:', huntingStands);
-      
       const stand = huntingStands.find(s => s.id === standId);
       if (stand && confirm(`Är du säker på att du vill ta bort ${stand.name}?`)) {
         setHuntingStands(prevStands => 
@@ -1309,7 +1303,7 @@ export default function IntegratedMapEditor({
             key={stand.id}
             position={[stand.latitude, stand.longitude]}
             icon={createHuntingStandIcon(stand.name)}
-            draggable={drawingMode !== 'stand'}
+            draggable={true}
             eventHandlers={{
               dragend: (e) => {
                 if (drawingMode === 'stand') return;
@@ -1330,58 +1324,32 @@ export default function IntegratedMapEditor({
               click: (e) => {
                 e.originalEvent.stopPropagation();
                 
-                // Only show popup if not in Pass drawing mode
-                if (drawingMode === 'stand') {
-                  return; // Don't show popup when in Pass drawing mode
+                // Show rename dialog (keep it simple like before)
+                const newName = prompt(`Ändra namn för ${stand.name}:`, stand.name);
+                if (newName && newName !== stand.name) {
+                  setHuntingStands(prevStands => 
+                    prevStands.map(s => 
+                      s.id === stand.id ? { ...s, name: newName } : s
+                    )
+                  );
+                  
+                  // Save to global history for undo/redo
+                  setTimeout(() => saveToGlobalHistory(), 100);
                 }
+              },
+              contextmenu: (e) => {
+                e.originalEvent.stopPropagation();
+                e.originalEvent.preventDefault();
                 
-                console.log('Stand clicked:', stand.id, stand.name);
-                
-                // Show popup with buttons similar to Såt areas
-                const centerLat = stand.latitude;
-                const centerLng = stand.longitude;
-                
-                L.popup()
-                  .setLatLng([centerLat, centerLng])
-                  .setContent(`
-                    <div style="text-align: center; padding: 8px; min-width: 180px;">
-                      <h3 style="margin: 0 0 12px 0; font-weight: bold; color: #1f2937;">Vad vill du göra med ${stand.name}?</h3>
-                      <button 
-                        onclick="window.renameStand(${stand.id})" 
-                        style="
-                          background: #000000; 
-                          color: white; 
-                          border: none; 
-                          padding: 8px 16px; 
-                          border-radius: 6px; 
-                          cursor: pointer; 
-                          margin: 4px;
-                          width: 140px;
-                          font-size: 14px;
-                        "
-                      >
-                        Ändra namn
-                      </button>
-                      <br/>
-                      <button 
-                        onclick="window.deleteStand(${stand.id})" 
-                        style="
-                          background: #dc2626; 
-                          color: white; 
-                          border: none; 
-                          padding: 8px 16px; 
-                          border-radius: 6px; 
-                          cursor: pointer; 
-                          margin: 4px;
-                          width: 140px;
-                          font-size: 14px;
-                        "
-                      >
-                        Ta bort
-                      </button>
-                    </div>
-                  `)
-                  .openOn(mapRef.current);
+                // Right-click to delete
+                if (confirm(`Ta bort ${stand.name}?`)) {
+                  setHuntingStands(prevStands => 
+                    prevStands.filter(s => s.id !== stand.id)
+                  );
+                  
+                  // Save to global history for undo/redo
+                  setTimeout(() => saveToGlobalHistory(), 100);
+                }
               }
             }}
           />
