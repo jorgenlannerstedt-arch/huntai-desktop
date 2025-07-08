@@ -6,6 +6,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,7 +17,7 @@ import BackButton from "@/components/back-button";
 import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
-import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X, UserPlus, Phone, Mail, User, Crown } from "lucide-react";
+import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X, UserPlus, Phone, Mail, User, Crown, Info } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
 
@@ -54,6 +55,9 @@ export default function CreatePropertyPage() {
   }>>([
     { name: '', email: '', phone: '', role: 'member' }
   ]);
+  
+  // Info dialog state
+  const [showInfoDialog, setShowInfoDialog] = useState(false);
 
   // Get current user for permission checks
   const { data: user } = useQuery({
@@ -486,52 +490,29 @@ export default function CreatePropertyPage() {
                           </Button>
                         </div>
 
+                        {/* Info Button */}
+                        <div className="pt-4">
+                          <Button 
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setShowInfoDialog(true)}
+                            className="w-full"
+                          >
+                            <Info className="h-4 w-4 mr-2" />
+                            Instruktioner
+                          </Button>
+                        </div>
+
 
                       </div>
                     </div>
                   </div>
 
-                  {/* Instructions */}
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                    <h3 className="font-medium text-green-800 mb-2 flex items-center gap-2">
-                      <Check className="h-4 w-4" />
-                      Så här gör du:
-                    </h3>
-                    <ul className="text-green-700 space-y-1 text-sm">
-                      <li><strong>Gränser:</strong> Klicka på kartan för att rita markgränser (minst 3 punkter)</li>
-                      <li><strong>Såt:</strong> Klicka på Såt-områden för att byta namn eller ta bort dem</li>
-                      <li><strong>Pass:</strong> Klicka för att byta namn, högerklicka för att ta bort, dra för att flytta</li>
-                      <li><strong>Avsluta:</strong> Fyll i marknamn och beskrivning, klicka "Spara framsteg"</li>
-                    </ul>
-                  </div>
+
 
                 </form>
                 
-                {/* Navigation Buttons - Outside of form, side by side */}
-                <div className="flex justify-end gap-3 pt-4">
-                  <Button 
-                    type="button" 
-                    variant="outline"
-                    onClick={() => window.history.back()}
-                    className="px-6 py-2 font-medium"
-                  >
-                    Avbryt
-                  </Button>
-                  <Button 
-                    type="button" 
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      // console.log('Slutför och gå till översikt clicked');
-                      setLocation('/properties');
-                    }}
-                    className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
-                  >
-                    <Check className="h-4 w-4 mr-2" />
-                    Slutför och gå till översikt
-                  </Button>
-                </div>
-
                 {/* Member Invitation Section - Below the map */}
                 <div className="mt-8 pt-6 border-t border-gray-200">
                   <Card className="bg-white shadow-lg border-0">
@@ -695,9 +676,55 @@ export default function CreatePropertyPage() {
           </Card>
         </div>
 
-
+        {/* Navigation Buttons - At the bottom */}
+        <div className="flex justify-end gap-3 pt-4">
+          <Button 
+            type="button" 
+            variant="outline"
+            onClick={() => window.history.back()}
+            className="px-6 py-2 font-medium"
+          >
+            Avbryt
+          </Button>
+          <Button 
+            type="button" 
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              // console.log('Slutför och gå till översikt clicked');
+              setLocation('/properties');
+            }}
+            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 font-medium"
+          >
+            <Check className="h-4 w-4 mr-2" />
+            Slutför och gå till översikt
+          </Button>
+        </div>
 
       </div>
+      
+      {/* Info Dialog */}
+      <Dialog open={showInfoDialog} onOpenChange={setShowInfoDialog}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Så här gör du</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 text-sm">
+            <div>
+              <strong>Gränser:</strong> Klicka på kartan för att rita markgränser (minst 3 punkter)
+            </div>
+            <div>
+              <strong>Såt:</strong> Klicka på Såt-områden för att byta namn eller ta bort dem
+            </div>
+            <div>
+              <strong>Pass:</strong> Klicka för att byta namn, högerklicka för att ta bort, dra för att flytta
+            </div>
+            <div>
+              <strong>Avsluta:</strong> Fyll i marknamn och beskrivning, klicka "Spara framsteg"
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ COMPLETED: Improved create property interface - converted instructions to info button with popup dialog, moved "Bjud in jaktlag" section below map, placed navigation buttons at bottom of page for better workflow
 - July 08, 2025: ✓ COMPLETED: Reorganized create property interface - removed Åtgärder section (Ångra/Gör om/Rensa), moved "Spara framsteg" button below Pass section, placed "Avbryt" and "Slutför och gå till översikt" buttons side by side, swapped icons for Gränser (NavigationIcon) and Pass (Target)
 - July 08, 2025: ✓ COMPLETED: Enhanced member invitation system - converted "Bjud in jaktlag" from button to comprehensive section with individual name, email, phone, and role fields for each member, includes add/remove functionality and proper form validation
 - July 08, 2025: ✓ COMPLETED: Comprehensive role-based member management system - moved "Bjud in jaktlag" to bottom with single-row layout, only property owners can delete maps/invite members, enhanced member dialog with role indicators and permission checks
