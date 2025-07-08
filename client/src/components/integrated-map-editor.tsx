@@ -1304,6 +1304,24 @@ export default function IntegratedMapEditor({
                 <div className="mt-2 text-xs text-blue-600">
                   💡 Klicka för att byta namn • Dra för att flytta
                 </div>
+                <Button
+                  size="sm"
+                  variant="destructive"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (confirm(`Ta bort ${stand.name}?`)) {
+                      setHuntingStands(prevStands => 
+                        prevStands.filter(s => s.id !== stand.id)
+                      );
+                      
+                      // Save to global history for undo/redo
+                      setTimeout(() => saveToGlobalHistory(), 100);
+                    }
+                  }}
+                  className="mt-2 w-full text-xs"
+                >
+                  Ta bort pass
+                </Button>
               </div>
             </Popup>
           </Marker>
@@ -1330,7 +1348,7 @@ export default function IntegratedMapEditor({
                 margin-top: 35px;
               ">${stand.name}</div>`,
               iconSize: [stand.name.length * 7 + 12, 20],
-              iconAnchor: [(stand.name.length * 7 + 12) / 2, -35],
+              iconAnchor: [(stand.name.length * 7 + 12) / 2, -25],
             })}
             eventHandlers={{
               // Prevent any interaction with the label
