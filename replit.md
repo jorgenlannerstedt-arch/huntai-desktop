@@ -141,6 +141,9 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ COMPLETED: Statistics page restoration - created comprehensive statistics page with hunt analytics, filtering by year/property/species, interactive charts (bar, line, pie), success rate tracking, species distribution, monthly trends, and property statistics with proper navigation integration
+- July 08, 2025: ✓ COMPLETED: Switch component toggles for map layers - implemented proper slider toggles for Område/Såt/Pass visibility controls instead of button toggles
+- July 08, 2025: ✓ COMPLETED: Enhanced member management system - added visible member management section with landowner (crown icon, yellow styling) and member (user icon, blue styling) classifications, member counts, and easy access buttons for "Hantera medlemmar" and "Bjud in jägare"
 - July 08, 2025: ✓ COMPLETED: Clean white box design implementation - successfully adapted property detail page to match "Skapa din första jaktmark" design with Card component, fixed species dropdown with proper uniqueSpecies data, added "Karta" header above map section, organized all controls in clean sidebar layout, preserved all functionality including member management
 - July 08, 2025: ✓ COMPLETED: Property detail page layout adaptation - successfully implemented clean 4/5 + 1/5 grid layout matching creation page design with map on left (4/5 width) and organized controls sidebar on right (1/5 width), fixed all JSX syntax errors and runtime variable issues, preserved full functionality
 - July 08, 2025: ✓ SOLVED: Property duplication issue - comprehensive multi-layer protection successfully prevents duplicate submissions (React Hook Form state checks, reference tracking, session-based creation flags, navigation button moved outside form, enhanced UI feedback)

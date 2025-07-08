@@ -8,7 +8,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send } from "lucide-react";
+import { Menu, X, ChevronDown, Settings, Shield, LogOut, Target, Users, Send, BarChart3 } from "lucide-react";
 import Logo from "@/components/logo";
 import ShotDialog from "@/components/ShotDialog";
 
@@ -160,6 +160,17 @@ export default function Navigation() {
                 >
                   <Send className="w-4 h-4 mr-1.5" />
                   Inbjudningar
+                </a>
+                <a 
+                  href="/statistics"
+                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
+                    isActive("/statistics") 
+                      ? "bg-white/35 border-white/40" 
+                      : "hover:bg-white/35 hover:border-white/40"
+                  }`}
+                >
+                  <BarChart3 className="w-4 h-4 mr-1.5" />
+                  Statistik
                 </a>
                 
                 {/* Connect to Hunt Button - Show for admin with active hunt, or users invited and within hunting area */}
@@ -324,6 +335,30 @@ export default function Navigation() {
                       {friendRequestCount}
                     </Badge>
                   )}
+                </a>
+                <a 
+                  href="/hunt-invitations"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                    isActive("/hunt-invitations") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <Send className="w-4 h-4 mr-3" />
+                  Inbjudningar
+                </a>
+                <a 
+                  href="/statistics"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                    isActive("/statistics") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <BarChart3 className="w-4 h-4 mr-3" />
+                  Statistik
                 </a>
                 
                 {/* Mobile Shot Fired Button - Show for admin in all modes, others only when hunt is active */}
