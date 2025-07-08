@@ -344,6 +344,7 @@ export default function FullscreenMapEditor({
                     }
                   } catch (error) {
                     console.error('Error saving area:', error);
+                    alert(`Fel vid sparande av område: ${error.message || error}`);
                   }
                 }
               }} 

@@ -42,7 +42,7 @@ export default function PropertyEdit() {
   const [areaName, setAreaName] = useState("");
   const [editingStand, setEditingStand] = useState<any>(null);
   const [standEditName, setStandEditName] = useState("");
-  const [showMapEditor, setShowMapEditor] = useState(true);
+  const [showMapEditor, setShowMapEditor] = useState(false);
 
   const { data: property, isLoading } = useQuery<PropertyData>({
     queryKey: ['/api/properties', params?.id],
@@ -467,6 +467,7 @@ export default function PropertyEdit() {
           <FullscreenMapEditor
             isOpen={showMapEditor}
             onClose={() => {
+              console.log('FullscreenMapEditor onClose called, navigating to property detail');
               setShowMapEditor(false);
               setLocation(`/property/${params?.id}`);
             }}
