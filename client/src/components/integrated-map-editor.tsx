@@ -1039,6 +1039,11 @@ export default function IntegratedMapEditor({
               }}
               eventHandlers={{
                 click: (e) => {
+                  // Don't allow Såt area interaction when Pass mode is active
+                  if (drawingMode === 'stand') {
+                    return;
+                  }
+                  
                   if (drawingMode === 'area') {
                     // Check if this click is on an existing polygon boundary for insertion
                     const insertIndex = findInsertionIndex(e.latlng.lat, e.latlng.lng, area.coordinates);
