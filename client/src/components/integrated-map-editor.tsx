@@ -47,6 +47,18 @@ function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number
   return null;
 }
 
+function MapCenterUpdater({ center }: { center: [number, number] }) {
+  const map = useMapEvents({});
+  
+  useEffect(() => {
+    if (map && center) {
+      map.setView(center, map.getZoom());
+    }
+  }, [center, map]);
+  
+  return null;
+}
+
 // Fix for Leaflet default markers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -519,6 +531,7 @@ export default function IntegratedMapEditor({
         )}
 
         <MapClickHandler onMapClick={handleMapClick} />
+        <MapCenterUpdater center={center} />
 
         {/* Boundary polygon */}
         {showBoundary && coordinates.length >= 3 && (

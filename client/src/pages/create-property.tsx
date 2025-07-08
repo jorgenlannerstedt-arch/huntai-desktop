@@ -38,6 +38,7 @@ export default function CreatePropertyPage() {
   const [isSearching, setIsSearching] = useState(false);
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
   const [mapEditorRef, setMapEditorRef] = useState<any>(null);
+  const [mapKey, setMapKey] = useState(0);
 
   // Debounced search for autocomplete
   const searchLocations = async (query: string) => {
@@ -78,6 +79,10 @@ export default function CreatePropertyPage() {
     form.setValue('centerLongitude', parseFloat(lon));
     setSearchQuery(display_name);
     setShowSuggestions(false);
+    
+    // Force re-render to update map center
+    setMapKey(prev => prev + 1);
+    
     toast({
       title: "Plats vald",
       description: `Centrerat kartan på ${display_name}`,
@@ -96,6 +101,10 @@ export default function CreatePropertyPage() {
         // Update form with new coordinates
         form.setValue('centerLatitude', parseFloat(lat));
         form.setValue('centerLongitude', parseFloat(lon));
+        
+        // Force re-render to update map center
+        setMapKey(prev => prev + 1);
+        
         toast({
           title: "Plats hittad",
           description: `Centrerat kartan på ${data[0].display_name}`,
@@ -335,6 +344,7 @@ export default function CreatePropertyPage() {
                         {/* Map without sidebar controls */}
                         <div className="absolute inset-0">
                           <IntegratedMapEditor
+                            key={mapKey}
                             initialBoundary={form.watch("boundaryCoordinates") || []}
                             initialCenter={[form.watch("centerLatitude") || 59.3293, form.watch("centerLongitude") || 18.0686]}
                             onBoundaryComplete={handleBoundaryComplete}
