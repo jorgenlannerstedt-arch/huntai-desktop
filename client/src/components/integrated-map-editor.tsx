@@ -76,28 +76,48 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// Create hunting stand icon exactly matching fullscreen-map-editor and property-detail
+// Create hunting stand icon with integrated name label  
 const createHuntingStandIcon = (standName: string) => L.divIcon({
   className: 'custom-stand-marker',
   html: `<div style="
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
-    background: #15803d;
-    border: 2px solid white;
-    border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-  " title="${standName}">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <circle cx="12" cy="12" r="6"/>
-      <circle cx="12" cy="12" r="2"/>
-    </svg>
+  ">
+    <div style="
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: #15803d;
+      border: 2px solid white;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    " title="${standName}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="12" cy="12" r="6"/>
+        <circle cx="12" cy="12" r="2"/>
+      </svg>
+    </div>
+    <div style="
+      background: rgba(21, 128, 61, 0.9);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.3);
+      white-space: nowrap;
+      pointer-events: none;
+      margin-top: 5px;
+    ">${standName}</div>
   </div>`,
-  iconSize: [28, 28],
-  iconAnchor: [14, 14]
+  iconSize: [Math.max(28, standName.length * 7 + 12), 60],
+  iconAnchor: [Math.max(14, (standName.length * 7 + 12) / 2), 14]
 });
 
 // Create smaller boundary marker icon
@@ -1355,37 +1375,7 @@ export default function IntegratedMapEditor({
           />
         ))}
         
-        {/* Hunting stand name labels */}
-        {enableFullFeatures && showStands && huntingStands.map((stand) => (
-          <Marker
-            key={`${stand.id}-label`}
-            position={[stand.latitude, stand.longitude]}
-            icon={L.divIcon({
-              className: 'stand-name-label',
-              html: `<div style="
-                background: rgba(21, 128, 61, 0.9);
-                color: white;
-                padding: 2px 6px;
-                border-radius: 4px;
-                font-size: 11px;
-                font-weight: 500;
-                text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
-                border: 1px solid rgba(255,255,255,0.3);
-                white-space: nowrap;
-                pointer-events: none;
-                margin-top: 35px;
-              ">${stand.name}</div>`,
-              iconSize: [stand.name.length * 7 + 12, 20],
-              iconAnchor: [(stand.name.length * 7 + 12) / 2, -10],
-            })}
-            eventHandlers={{
-              // Prevent any interaction with the label
-              click: (e) => {
-                e.originalEvent.stopPropagation();
-              }
-            }}
-          />
-        ))}
+
       </MapContainer>
     </div>
   );
