@@ -161,8 +161,8 @@ export default function CreatePropertyPage() {
         title: "Jaktmark skapad!",
         description: "Din första jaktmark har skapats framgångsrikt",
       });
-      // Navigate to properties overview page
-      setLocation('/properties');
+      // Navigate to the new property detail page so user can continue editing
+      setLocation(`/property/${data.id}`);
     },
     onError: (error: any) => {
       toast({
