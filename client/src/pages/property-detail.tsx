@@ -276,12 +276,21 @@ export default function PropertyDetailPage() {
 
   const { data: hunts } = useQuery<Hunt[]>({
     queryKey: ['/api/properties', params?.id, 'hunts'],
-    queryFn: () => fetch(`/api/properties/${params?.id}/hunts`).then(res => res.json()),
+    queryFn: async () => {
+      const res = await fetch(`/api/properties/${params?.id}/hunts`);
+      if (!res.ok) {
+        if (res.status === 404 || res.status === 403) {
+          return []; // Return empty array if property not found or no access
+        }
+        throw new Error('Failed to fetch hunts');
+      }
+      return res.json();
+    },
     enabled: !!params?.id,
   });
 
   // Get unique species from hunts data
-  const uniqueSpecies = hunts ? [...new Set(hunts.map(hunt => hunt.species))] : [];
+  const uniqueSpecies = hunts && Array.isArray(hunts) ? [...new Set(hunts.map(hunt => hunt.species))].filter(Boolean) : [];
 
   const { data: areas = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'areas'],
@@ -1072,12 +1081,12 @@ export default function PropertyDetailPage() {
                           ))}
                           
                           {/* Heatmap layer */}
-                          {showHeatmap && hunts && (
+                          {showHeatmap && hunts && Array.isArray(hunts) && hunts.length > 0 && (
                             <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
                           )}
                           
                           {/* Hunt markers */}
-                          {!showHeatmap && showHunts && hunts && hunts
+                          {!showHeatmap && showHunts && hunts && Array.isArray(hunts) && hunts
                             .filter((hunt: Hunt) => {
                               if (selectedSpecies === 'all') return true;
                               return hunt.species === selectedSpecies;
@@ -1215,13 +1224,13 @@ export default function PropertyDetailPage() {
                   <div className="flex justify-between">
                     <span>Totalt antal jakter:</span>
                     <span className="font-medium">
-                      {hunts ? hunts.length : 0}
+                      {hunts && Array.isArray(hunts) ? hunts.length : 0}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Filtrerade jakter:</span>
                     <span className="font-medium">
-                      {hunts ? hunts.filter((hunt: Hunt) => {
+                      {hunts && Array.isArray(hunts) ? hunts.filter((hunt: Hunt) => {
                         if (selectedSpecies === 'all') return true;
                         return hunt.species === selectedSpecies;
                       }).length : 0}
