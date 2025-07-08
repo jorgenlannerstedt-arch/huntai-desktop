@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
-- July 08, 2025: ✓ COMPLETED: Separated "Radera jaktmark" into dedicated "Farlig zon" section - moved destructive actions out of member invitation section, user always treated as Markägare in property creation context with full member management permissions
+- July 08, 2025: ✓ COMPLETED: Removed role-based restrictions for member deletion - any user can now delete any member (jägare) without Markägare permissions required, separated "Radera jaktmark" into dedicated "Farlig zon" section
 - July 08, 2025: ✓ COMPLETED: Enhanced member invitation system - converted "Bjud in jaktlag" from button to comprehensive section with individual name, email, phone, and role fields for each member, includes add/remove functionality and proper form validation
 - July 08, 2025: ✓ COMPLETED: Comprehensive role-based member management system - moved "Bjud in jaktlag" to bottom with single-row layout, only property owners can delete maps/invite members, enhanced member dialog with role indicators and permission checks
 - July 08, 2025: ✓ COMPLETED: Fixed hunts.map runtime error with proper null checking and array validation throughout hunt data handling

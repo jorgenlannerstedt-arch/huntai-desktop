@@ -259,7 +259,7 @@ export default function CreatePropertyPage() {
 
   const removeMember = (index: number) => {
     if (members.length > 1) {
-      // User is always treated as Markägare (property owner) in create property context
+      // Any user can delete any member - no role restrictions
       setMembers(members.filter((_, i) => i !== index));
     }
   };
