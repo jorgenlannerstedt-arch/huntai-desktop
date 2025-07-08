@@ -82,6 +82,23 @@ const createBoundaryMarkerIcon = () => L.divIcon({
   iconAnchor: [6, 6],
 });
 
+// Point-in-polygon validation function
+const isPointInPolygon = (point: [number, number], polygon: number[][]): boolean => {
+  const [x, y] = point;
+  let inside = false;
+  
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const [xi, yi] = polygon[i];
+    const [xj, yj] = polygon[j];
+    
+    if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) {
+      inside = !inside;
+    }
+  }
+  
+  return inside;
+};
+
 export default function IntegratedMapEditor({
   initialBoundary = [],
   initialCenter = [59.3293, 18.0686],
@@ -159,6 +176,18 @@ export default function IntegratedMapEditor({
         onBoundaryComplete(newCoordinates, newCenter);
       }
     } else if (drawingMode === 'stand') {
+      // Validate that the point is within the boundary
+      if (coordinates.length >= 3 && !isPointInPolygon([lat, lng], coordinates)) {
+        // Point is outside boundary, show warning
+        if (mapRef.current) {
+          L.popup()
+            .setLatLng([lat, lng])
+            .setContent('<div style="text-align: center; padding: 4px;"><strong>Pass måste vara inom Gränser</strong><br/>Klicka inom markgränserna</div>')
+            .openOn(mapRef.current);
+        }
+        return;
+      }
+
       const newStand = {
         id: Date.now(),
         name: `Pass ${huntingStands.length + 1}`,
@@ -168,6 +197,18 @@ export default function IntegratedMapEditor({
       };
       setHuntingStands([...huntingStands, newStand]);
     } else if (drawingMode === 'area') {
+      // Validate that the point is within the boundary
+      if (coordinates.length >= 3 && !isPointInPolygon([lat, lng], coordinates)) {
+        // Point is outside boundary, show warning
+        if (mapRef.current) {
+          L.popup()
+            .setLatLng([lat, lng])
+            .setContent('<div style="text-align: center; padding: 4px;"><strong>Såt måste vara inom Gränser</strong><br/>Klicka inom markgränserna</div>')
+            .openOn(mapRef.current);
+        }
+        return;
+      }
+
       // Handle area drawing mode
       const newArea = [...currentArea, [lat, lng]];
       setCurrentArea(newArea);

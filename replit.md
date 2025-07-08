@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Added boundary validation for Såt areas and Pass - both must be placed within Gränser with warning popups for invalid placement
 - July 07, 2025: ✓ Made Gränser boundary markers smaller (12px) with orange circular design for better visibility and less map clutter
 - July 07, 2025: ✓ Fixed location search map positioning - map now properly centers when location is found via search or autocomplete
 - July 07, 2025: ✓ Changed "Ritläge" to "Addera" in map controls section per user request
