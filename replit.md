@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Fixed point insertion for Såt areas - now works same as boundaries, click between markers to add points
+- July 07, 2025: ✓ Added crosshair cursor for all drawing modes - shows copy cursor when hovering over insertion points
 - July 07, 2025: ✓ Simplified Såt area naming - click namn-etiketten för snabb namnändring, högerklick för borttagning
 - July 07, 2025: ✓ Implemented unified undo/redo system for all drawing modes - now works with Gränser, Såt areas, and Pass stands
 - July 07, 2025: ✓ Fixed Såt button triggering form submission - added type="button" to all map control buttons to prevent unintended property saving

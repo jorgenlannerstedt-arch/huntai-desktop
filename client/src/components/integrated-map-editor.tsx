@@ -400,7 +400,7 @@ export default function IntegratedMapEditor({
     // Only insert if click is reasonably close to an edge (within ~100 meters for Swedish coordinates)
     // 0.001 degrees ≈ 100 meters at Swedish latitudes
     // Return the insertion index: after the first point of the closest segment
-    return minDistance < 0.001 ? bestSegmentIndex + 1 : -1;
+    return minDistance < 0.001 ? bestSegmentIndex : -1;
   };
 
   // Calculate distance from point to line segment
@@ -892,7 +892,7 @@ export default function IntegratedMapEditor({
                       e.originalEvent.stopPropagation();
                       e.originalEvent.stopImmediatePropagation();
                       
-                      // Insert new point in area
+                      // Insert new point in area using same logic as boundary
                       const newCoordinates = [...area.coordinates];
                       newCoordinates.splice(insertIndex + 1, 0, [e.latlng.lat, e.latlng.lng]);
                       setAreas(prevAreas => 
@@ -900,6 +900,9 @@ export default function IntegratedMapEditor({
                           a.id === area.id ? { ...a, coordinates: newCoordinates } : a
                         )
                       );
+                      
+                      // Save to global history for undo/redo
+                      setTimeout(() => saveToGlobalHistory(), 100);
                     }
                   } else {
                     // Simplified click to rename - show prompt dialog
@@ -914,11 +917,17 @@ export default function IntegratedMapEditor({
                     }
                   }
                 },
-                mouseover: () => {
+                mouseover: (e) => {
                   if (drawingMode === 'area') {
                     if (mapRef.current) {
                       const container = mapRef.current.getContainer();
-                      container.style.cursor = 'copy';
+                      // Show insertion point cursor when hovering over polygon edge
+                      const insertIndex = findInsertionIndex(e.latlng.lat, e.latlng.lng, area.coordinates);
+                      if (insertIndex !== -1) {
+                        container.style.cursor = 'copy';
+                      } else {
+                        container.style.cursor = 'crosshair';
+                      }
                     }
                   }
                 },
