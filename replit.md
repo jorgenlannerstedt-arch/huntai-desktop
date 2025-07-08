@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 07, 2025: ✓ Enhanced Såt name click - choose rename or delete in simple dialog flow
+- July 07, 2025: ✓ Created proper button dialog for Såt management - blue "Ändra namn" and red "Ta bort" buttons
 - July 07, 2025: ✓ Fixed point insertion for Såt areas - now works same as boundaries, click between markers to add points
 - July 07, 2025: ✓ Added crosshair cursor for all drawing modes - shows copy cursor when hovering over insertion points
 - July 07, 2025: ✓ Simplified Såt area naming - click namn-etiketten för snabb namnändring, högerklick för borttagning

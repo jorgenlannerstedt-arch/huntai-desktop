@@ -355,12 +355,35 @@ export default function IntegratedMapEditor({
       setTimeout(() => saveToGlobalHistory(), 100);
     };
     
-    (window as any).deleteArea = (areaId: number) => {
-      setAreas(prevAreas => prevAreas.filter(area => area.id !== areaId));
+    (window as any).renameArea = (areaId: number) => {
+      const area = areas.find(a => a.id === areaId);
+      if (area) {
+        const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
+        if (newName && newName !== area.name) {
+          setAreas(prevAreas => 
+            prevAreas.map(a => 
+              a.id === areaId ? { ...a, name: newName } : a
+            )
+          );
+          setTimeout(() => saveToGlobalHistory(), 100);
+        }
+      }
+      // Close popup after action
       if (mapRef.current) {
         mapRef.current.closePopup();
       }
-      setTimeout(() => saveToGlobalHistory(), 100);
+    };
+    
+    (window as any).deleteArea = (areaId: number) => {
+      const area = areas.find(a => a.id === areaId);
+      if (area && confirm(`Är du säker på att du vill ta bort ${area.name}?`)) {
+        setAreas(prevAreas => prevAreas.filter(a => a.id !== areaId));
+        setTimeout(() => saveToGlobalHistory(), 100);
+      }
+      // Close popup after action
+      if (mapRef.current) {
+        mapRef.current.closePopup();
+      }
     };
     
     // Global undo/redo functions for external controls
@@ -1024,36 +1047,52 @@ export default function IntegratedMapEditor({
               })}
               eventHandlers={{
                 click: () => {
-                  // Show options with better UX
-                  const action = prompt(`Vad vill du göra med ${area.name}?\n\nSkriv:\n"namn" för att ändra namn\n"ta bort" för att radera området\n\nEller tryck Avbryt för att inte göra något.`);
-                  
-                  if (action === null) {
-                    // User cancelled - do nothing
-                    return;
-                  }
-                  
-                  const normalizedAction = action.toLowerCase().trim();
-                  
-                  if (normalizedAction === 'namn' || normalizedAction === 'name') {
-                    // Rename the area
-                    const newName = prompt(`Ändra namn för ${area.name}:`, area.name);
-                    if (newName && newName !== area.name) {
-                      setAreas(prevAreas => 
-                        prevAreas.map(a => 
-                          a.id === area.id ? { ...a, name: newName } : a
-                        )
-                      );
-                      setTimeout(() => saveToGlobalHistory(), 100);
-                    }
-                  } else if (normalizedAction === 'ta bort' || normalizedAction === 'delete' || normalizedAction === 'radera') {
-                    // Delete the area with confirmation
-                    if (confirm(`Är du säker på att du vill ta bort ${area.name}?`)) {
-                      setAreas(prevAreas => prevAreas.filter(a => a.id !== area.id));
-                      setTimeout(() => saveToGlobalHistory(), 100);
-                    }
-                  } else {
-                    // Invalid input - show error and try again
-                    alert(`"${action}" är inte ett giltigt val. Försök igen med "namn" eller "ta bort".`);
+                  // Show area menu popup with proper buttons
+                  if (mapRef.current) {
+                    const centerLat = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length;
+                    const centerLng = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0) / area.coordinates.length;
+                    
+                    L.popup()
+                      .setLatLng([centerLat, centerLng])
+                      .setContent(`
+                        <div style="text-align: center; padding: 8px; min-width: 180px;">
+                          <h3 style="margin: 0 0 12px 0; font-weight: bold; color: #1f2937;">Vad vill du göra med ${area.name}?</h3>
+                          <button 
+                            onclick="window.renameArea(${area.id})" 
+                            style="
+                              background: #3b82f6; 
+                              color: white; 
+                              border: none; 
+                              padding: 8px 16px; 
+                              border-radius: 6px; 
+                              cursor: pointer; 
+                              margin: 4px;
+                              width: 140px;
+                              font-size: 14px;
+                            "
+                          >
+                            Ändra namn
+                          </button>
+                          <br/>
+                          <button 
+                            onclick="window.deleteArea(${area.id})" 
+                            style="
+                              background: #ef4444; 
+                              color: white; 
+                              border: none; 
+                              padding: 8px 16px; 
+                              border-radius: 6px; 
+                              cursor: pointer; 
+                              margin: 4px;
+                              width: 140px;
+                              font-size: 14px;
+                            "
+                          >
+                            Ta bort området
+                          </button>
+                        </div>
+                      `)
+                      .openOn(mapRef.current);
                   }
                 }
               }}
