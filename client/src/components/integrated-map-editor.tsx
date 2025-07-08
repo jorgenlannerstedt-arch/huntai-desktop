@@ -38,10 +38,18 @@ interface IntegratedMapEditorProps {
   onClear?: () => void;
 }
 
-function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lng: number) => void }) {
+function MapClickHandler({ onMapClick, onDoubleClick }: { 
+  onMapClick: (lat: number, lng: number) => void;
+  onDoubleClick?: (lat: number, lng: number) => void;
+}) {
   useMapEvents({
     click: (e) => {
       onMapClick(e.latlng.lat, e.latlng.lng);
+    },
+    dblclick: (e) => {
+      if (onDoubleClick) {
+        onDoubleClick(e.latlng.lat, e.latlng.lng);
+      }
     },
   });
   return null;
@@ -254,20 +262,16 @@ export default function IntegratedMapEditor({
       const newArea = [...currentArea, [lat, lng]];
       setCurrentArea(newArea);
       
-      // For areas, complete after 3 points and show completion message
-      if (newArea.length >= 3) {
-        const newAreaObj = { id: Date.now(), coordinates: newArea, name: `Såt ${areas.length + 1}` };
-        setAreas([...areas, newAreaObj]);
-        setCurrentArea([]); // Reset for next area
-        
-        // Show success message
+      // Show completion instructions after 3 points
+      if (newArea.length === 3) {
         if (mapRef.current) {
-          const centerLat = newArea.reduce((sum, coord) => sum + coord[0], 0) / newArea.length;
-          const centerLng = newArea.reduce((sum, coord) => sum + coord[1], 0) / newArea.length;
-          
           L.popup()
-            .setLatLng([centerLat, centerLng])
-            .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaObj.name} skapat!</strong><br/>Klicka på området för att ändra namn</div>`)
+            .setLatLng([lat, lng])
+            .setContent(`<div style="text-align: center; padding: 6px;">
+              <strong>Såt område påbörjat!</strong><br/>
+              <small>Fortsätt klicka för fler punkter<br/>
+              eller dubbelklicka för att avsluta</small>
+            </div>`)
             .openOn(mapRef.current);
         }
       }
@@ -639,7 +643,28 @@ export default function IntegratedMapEditor({
           />
         )}
 
-        <MapClickHandler onMapClick={handleMapClick} />
+        <MapClickHandler 
+          onMapClick={handleMapClick} 
+          onDoubleClick={(lat, lng) => {
+            // Handle double-click to complete area
+            if (drawingMode === 'area' && currentArea.length >= 3) {
+              const newAreaObj = { id: Date.now(), coordinates: currentArea, name: `Såt ${areas.length + 1}` };
+              setAreas([...areas, newAreaObj]);
+              setCurrentArea([]); // Reset for next area
+              
+              // Show completion message
+              if (mapRef.current) {
+                const centerLat = currentArea.reduce((sum, coord) => sum + coord[0], 0) / currentArea.length;
+                const centerLng = currentArea.reduce((sum, coord) => sum + coord[1], 0) / currentArea.length;
+                
+                L.popup()
+                  .setLatLng([centerLat, centerLng])
+                  .setContent(`<div style="text-align: center; padding: 4px;"><strong>${newAreaObj.name} skapat!</strong><br/>Klicka på området för att ändra namn</div>`)
+                  .openOn(mapRef.current);
+              }
+            }
+          }}
+        />
         <MapCenterUpdater center={center} />
 
         {/* Boundary polygon */}
