@@ -225,10 +225,8 @@ export default function IntegratedMapEditor({
   const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
 
   const handleMapClick = (lat: number, lng: number, originalEvent?: any) => {
-    console.log('Map clicked with drawingMode:', drawingMode);
     // Only handle clicks when we have an active drawing mode
     if (!drawingMode) {
-      console.log('No drawing mode active, returning');
       return;
     }
     
