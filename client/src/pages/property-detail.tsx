@@ -1266,6 +1266,27 @@ export default function PropertyDetailPage() {
                   </Button>
                 </div>
               </div>
+              
+              {/* Delete Property Section */}
+              <div className="space-y-3 pt-4 border-t border-gray-200">
+                <h4 className="font-medium text-sm text-red-600">Farlig zon</h4>
+                <Button
+                  onClick={() => {
+                    if (window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta kan inte ångras.`)) {
+                      if (window.confirm('Detta kommer att radera all jaktdata permanent. Fortsätt?')) {
+                        deletePropertyMutation.mutate(property.id);
+                      }
+                    }
+                  }}
+                  variant="destructive"
+                  className="w-full text-sm"
+                  size="sm"
+                  disabled={deletePropertyMutation.isPending}
+                >
+                  <Trash2 className="h-3 w-3 mr-1" />
+                  {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
+                </Button>
+              </div>
             </div>
               </div>
             </CardContent>
