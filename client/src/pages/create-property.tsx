@@ -432,7 +432,7 @@ export default function CreatePropertyPage() {
                               onClick={() => setDrawingMode('boundary')}
                               className="w-full text-xs justify-start"
                             >
-                              <Target className="h-3 w-3 mr-1" />
+                              <NavigationIcon className="h-3 w-3 mr-1" />
                               Gränser
                             </Button>
                             <Button
@@ -452,60 +452,41 @@ export default function CreatePropertyPage() {
                               onClick={() => setDrawingMode('stand')}
                               className="w-full text-xs justify-start"
                             >
-                              <NavigationIcon className="h-3 w-3 mr-1" />
+                              <Target className="h-3 w-3 mr-1" />
                               Pass
                             </Button>
                           </div>
                         </div>
 
-                        {/* Action Buttons */}
-                        <div className="space-y-2">
-                          <Label className="text-sm font-medium">Åtgärder</Label>
-                          <div className="space-y-1">
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                if ((window as any).mapEditorUndo) {
-                                  (window as any).mapEditorUndo();
-                                }
-                              }}
-                              className="w-full text-xs justify-start"
-                            >
-                              <Undo className="h-3 w-3 mr-1" />
-                              Ångra
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              onClick={() => {
-                                if ((window as any).mapEditorRedo) {
-                                  (window as any).mapEditorRedo();
-                                }
-                              }}
-                              className="w-full text-xs justify-start"
-                            >
-                              <Redo className="h-3 w-3 mr-1" />
-                              Gör om
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="destructive"
-                              size="sm"
-                              onClick={() => {
-                                if ((window as any).mapEditorClear) {
-                                  (window as any).mapEditorClear();
-                                }
-                              }}
-                              className="w-full text-xs justify-start"
-                            >
-                              <Trash2 className="h-3 w-3 mr-1" />
-                              Rensa
-                            </Button>
-                          </div>
+                        {/* Save Button - Below Pass */}
+                        <div className="pt-4">
+                          <Button 
+                            type="submit" 
+                            disabled={createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
+                            className="w-full bg-green-600 hover:bg-green-700 text-white font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                            onClick={(e) => {
+                              if (createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                return;
+                              }
+                            }}
+                          >
+                            {createPropertyMutation.isPending ? (
+                              <>
+                                <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
+                                Sparar...
+                              </>
+                            ) : (
+                              <>
+                                <Save className="h-4 w-4 mr-2" />
+                                Spara framsteg
+                              </>
+                            )}
+                          </Button>
                         </div>
+
+
                       </div>
                     </div>
                   </div>
@@ -524,45 +505,18 @@ export default function CreatePropertyPage() {
                     </ul>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex justify-end gap-3 pt-4">
-                    <Button 
-                      type="button" 
-                      variant="outline"
-                      onClick={() => window.history.back()}
-                      className="px-6 py-2 font-medium"
-                    >
-                      Avbryt
-                    </Button>
-                    <Button 
-                      type="submit" 
-                      disabled={createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
-                      className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
-                      onClick={(e) => {
-                        if (createPropertyMutation.isPending || submissionInProgress.current || propertyCreated.current) {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          return;
-                        }
-                      }}
-                    >
-                      {createPropertyMutation.isPending ? (
-                        <>
-                          <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
-                          Sparar...
-                        </>
-                      ) : (
-                        <>
-                          <Save className="h-4 w-4 mr-2" />
-                          Spara framsteg
-                        </>
-                      )}
-                    </Button>
-                  </div>
                 </form>
                 
-                {/* Navigation Button - Outside of form to prevent accidental submission */}
-                <div className="flex justify-end pt-4">
+                {/* Navigation Buttons - Outside of form, side by side */}
+                <div className="flex justify-end gap-3 pt-4">
+                  <Button 
+                    type="button" 
+                    variant="outline"
+                    onClick={() => window.history.back()}
+                    className="px-6 py-2 font-medium"
+                  >
+                    Avbryt
+                  </Button>
                   <Button 
                     type="button" 
                     onClick={(e) => {
