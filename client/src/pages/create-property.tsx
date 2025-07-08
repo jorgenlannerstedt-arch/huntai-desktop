@@ -141,6 +141,7 @@ export default function CreatePropertyPage() {
 
   const createPropertyMutation = useMutation({
     mutationFn: async (data: CreatePropertyData) => {
+      console.log('Creating property with data:', data);
       const response = await fetch('/api/properties', {
         method: 'POST',
         headers: {
@@ -156,6 +157,7 @@ export default function CreatePropertyPage() {
       return response.json();
     },
     onSuccess: (data) => {
+      console.log('Property creation successful:', data);
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       toast({
         title: "Jaktmark sparad!",
@@ -165,6 +167,7 @@ export default function CreatePropertyPage() {
       // They can manually navigate when done
     },
     onError: (error: any) => {
+      console.error('Property creation error:', error);
       toast({
         title: "Fel",
         description: error.message || "Misslyckades att skapa jaktmark",
@@ -185,6 +188,14 @@ export default function CreatePropertyPage() {
   });
 
   const onSubmit = (data: CreatePropertyData) => {
+    console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending);
+    
+    // Prevent duplicate submissions
+    if (createPropertyMutation.isPending) {
+      console.log('Preventing duplicate submission - mutation is pending');
+      return;
+    }
+    
     if (data.boundaryCoordinates?.length < 3) {
       toast({
         title: "Fel",
@@ -203,6 +214,7 @@ export default function CreatePropertyPage() {
       return;
     }
     
+    console.log('Calling createPropertyMutation.mutate');
     createPropertyMutation.mutate(data);
   };
 
@@ -328,7 +340,7 @@ export default function CreatePropertyPage() {
                             </div>
                           )}
                         </div>
-                        <Button size="sm" onClick={handleSearch}>
+                        <Button type="button" size="sm" onClick={handleSearch}>
                           <Search className="h-4 w-4" />
                         </Button>
                       </div>
