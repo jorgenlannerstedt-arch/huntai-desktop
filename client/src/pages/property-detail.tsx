@@ -1028,8 +1028,8 @@ export default function PropertyDetailPage() {
                           )}
                           <MapResizer isFullscreen={isFullscreen} />
                           
-                          {/* Property boundary */}
-                          {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                          {/* Property boundary (Område) */}
+                          {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                             <Polygon
                               positions={property.boundaryCoordinates}
                               color="orange"
@@ -1039,8 +1039,8 @@ export default function PropertyDetailPage() {
                             />
                           )}
                           
-                          {/* Hunting areas */}
-                          {property.areas && property.areas.map((area: any) => (
+                          {/* Hunting areas (Såt) */}
+                          {showWeHuntStands && property.areas && property.areas.map((area: any) => (
                             <Polygon
                               key={area.id}
                               positions={area.coordinates}
@@ -1051,8 +1051,8 @@ export default function PropertyDetailPage() {
                             />
                           ))}
                           
-                          {/* Hunting stands */}
-                          {property.stands && property.stands.map((stand: any) => (
+                          {/* Hunting stands (Pass) */}
+                          {showHuntingStands && property.stands && property.stands.map((stand: any) => (
                             <Marker
                               key={stand.id}
                               position={[stand.latitude, stand.longitude]}
@@ -1118,11 +1118,60 @@ export default function PropertyDetailPage() {
                     <SelectItem value="all">Alla arter</SelectItem>
                     {uniqueSpecies.map((species) => (
                       <SelectItem key={species} value={species}>
-                        {species}
+                        {capitalizeSpecies(species)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
+              </div>
+
+              {/* Map Display Controls */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Visa på karta</h4>
+                <div className="space-y-2">
+                  <label className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      name="mapDisplay"
+                      checked={showWeHuntBoundaries}
+                      onChange={(e) => {
+                        setShowWeHuntBoundaries(e.target.checked);
+                        setShowWeHuntStands(false);
+                        setShowHuntingStands(false);
+                      }}
+                      className="rounded-full border-gray-300"
+                    />
+                    <span className="text-sm">Område</span>
+                  </label>
+                  <label className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      name="mapDisplay"
+                      checked={showWeHuntStands}
+                      onChange={(e) => {
+                        setShowWeHuntStands(e.target.checked);
+                        setShowWeHuntBoundaries(false);
+                        setShowHuntingStands(false);
+                      }}
+                      className="rounded-full border-gray-300"
+                    />
+                    <span className="text-sm">Såt</span>
+                  </label>
+                  <label className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      name="mapDisplay"
+                      checked={showHuntingStands}
+                      onChange={(e) => {
+                        setShowHuntingStands(e.target.checked);
+                        setShowWeHuntBoundaries(false);
+                        setShowWeHuntStands(false);
+                      }}
+                      className="rounded-full border-gray-300"
+                    />
+                    <span className="text-sm">Pass</span>
+                  </label>
+                </div>
               </div>
               
               {/* Heatmap Toggle */}

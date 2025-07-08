@@ -14,7 +14,7 @@ import BackButton from "@/components/back-button";
 import IntegratedMapEditor from "@/components/integrated-map-editor";
 import { createInsertSchema } from "drizzle-zod";
 import { huntingProperties } from "../../../shared/schema";
-import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2 } from "lucide-react";
+import { MapPin, Check, Search, Edit, Save, Target, Navigation as NavigationIcon, Undo, Redo, Trash2, X } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { z } from "zod";
 
@@ -41,6 +41,8 @@ export default function CreatePropertyPage() {
   const [mapKey, setMapKey] = useState(0);
   const submissionInProgress = useRef(false);
   const propertyCreated = useRef(false);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteEmails, setInviteEmails] = useState<string[]>([]);
 
   // Debounced search for autocomplete
   const searchLocations = async (query: string) => {
@@ -231,6 +233,17 @@ export default function CreatePropertyPage() {
     form.setValue("centerLongitude", center.lng);
   };
 
+  const handleAddInvite = () => {
+    if (inviteEmail.trim() && !inviteEmails.includes(inviteEmail.trim())) {
+      setInviteEmails([...inviteEmails, inviteEmail.trim()]);
+      setInviteEmail("");
+    }
+  };
+
+  const handleRemoveInvite = (index: number) => {
+    setInviteEmails(inviteEmails.filter((_, i) => i !== index));
+  };
+
   return (
     <>
       <Navigation />
@@ -302,6 +315,53 @@ export default function CreatePropertyPage() {
                           </FormItem>
                         )}
                       />
+
+                      {/* Member Invitation Section */}
+                      <div className="space-y-4">
+                        <h3 className="text-sm font-medium text-charcoal">Bjud in jaktlag</h3>
+                        <div className="space-y-3">
+                          <div className="flex space-x-2">
+                            <Input
+                              placeholder="E-postadress"
+                              value={inviteEmail}
+                              onChange={(e) => setInviteEmail(e.target.value)}
+                              onKeyDown={(e) => e.key === 'Enter' && handleAddInvite()}
+                              className="flex-1"
+                            />
+                            <Button
+                              type="button"
+                              variant="outline"
+                              onClick={handleAddInvite}
+                              disabled={!inviteEmail.trim()}
+                              className="whitespace-nowrap"
+                            >
+                              Lägg till
+                            </Button>
+                          </div>
+                          
+                          {inviteEmails.length > 0 && (
+                            <div className="space-y-2">
+                              <p className="text-sm font-medium">Inbjudningar ({inviteEmails.length})</p>
+                              <div className="space-y-1">
+                                {inviteEmails.map((email, index) => (
+                                  <div key={index} className="flex items-center justify-between bg-gray-50 p-2 rounded">
+                                    <span className="text-sm">{email}</span>
+                                    <Button
+                                      type="button"
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => handleRemoveInvite(index)}
+                                      className="h-6 w-6 p-0"
+                                    >
+                                      <X className="h-3 w-3" />
+                                    </Button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
 
                     </div>
 
