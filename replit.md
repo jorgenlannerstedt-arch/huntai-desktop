@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 08, 2025: ✓ Added Pass deletion functionality matching Såt area system - click Pass icon for popup with "Ändra namn" and "Ta bort" buttons 
 - July 08, 2025: ✓ Added Pass interaction functionality - click to rename, drag to move, with visible text labels positioned directly under icons
 - July 08, 2025: ✓ Fixed Pass mode to prevent Såt interaction - disabled Såt clicks when Pass button is active to avoid unwanted rename dialogs
 - July 08, 2025: ✓ Fixed Pass icons to use green circle with lines design matching other screens - replaced blue markers with consistent green hunting stand icons
