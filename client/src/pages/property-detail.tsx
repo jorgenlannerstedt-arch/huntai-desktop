@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload } from "lucide-react";
+import { Toggle } from "@/components/ui/toggle";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
@@ -1129,30 +1130,30 @@ export default function PropertyDetailPage() {
               <div className="space-y-3">
                 <h4 className="font-medium text-sm">Visa på karta</h4>
                 <div className="space-y-2">
-                  <Button
-                    variant={showWeHuntBoundaries ? "default" : "outline"}
-                    onClick={() => setShowWeHuntBoundaries(!showWeHuntBoundaries)}
+                  <Toggle
+                    pressed={showWeHuntBoundaries}
+                    onPressedChange={setShowWeHuntBoundaries}
                     className="w-full justify-start text-sm"
                     size="sm"
                   >
                     Område
-                  </Button>
-                  <Button
-                    variant={showWeHuntStands ? "default" : "outline"}
-                    onClick={() => setShowWeHuntStands(!showWeHuntStands)}
+                  </Toggle>
+                  <Toggle
+                    pressed={showWeHuntStands}
+                    onPressedChange={setShowWeHuntStands}
                     className="w-full justify-start text-sm"
                     size="sm"
                   >
                     Såt
-                  </Button>
-                  <Button
-                    variant={showHuntingStands ? "default" : "outline"}
-                    onClick={() => setShowHuntingStands(!showHuntingStands)}
+                  </Toggle>
+                  <Toggle
+                    pressed={showHuntingStands}
+                    onPressedChange={setShowHuntingStands}
                     className="w-full justify-start text-sm"
                     size="sm"
                   >
                     Pass
-                  </Button>
+                  </Toggle>
                 </div>
               </div>
               
