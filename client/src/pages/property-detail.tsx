@@ -175,6 +175,7 @@ export default function PropertyDetailPage() {
   const [standEditName, setStandEditName] = useState<string>("");
   const [mapZoom, setMapZoom] = useState(12); // Start with medium zoom, will be updated by useEffect
   const [showInviteDialog, setShowInviteDialog] = useState(false);
+  const [inviteEmails, setInviteEmails] = useState('');
   const [inviteList, setInviteList] = useState<Array<{name: string, email: string, phone: string, role: string}>>([
     {name: "", email: "", phone: "", role: "contributor"}
   ]);
@@ -755,6 +756,40 @@ export default function PropertyDetailPage() {
       });
     },
   });
+
+  const inviteUsersMutation = useMutation({
+    mutationFn: async (emails: string[]) => {
+      const response = await fetch(`/api/properties/${params?.id}/invite-users`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ emails }),
+      });
+      if (!response.ok) {
+        throw new Error('Failed to invite users');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
+      setInviteEmails('');
+      setShowInviteDialog(false);
+    },
+  });
+
+  const handleInviteUsers = () => {
+    if (!inviteEmails.trim()) return;
+    
+    const emailList = inviteEmails
+      .split(',')
+      .map(email => email.trim())
+      .filter(email => email.length > 0);
+    
+    if (emailList.length === 0) return;
+    
+    inviteUsersMutation.mutate(emailList);
+  };
 
   const handleCreateGuestInvitation = () => {
     if (!guestName.trim() || !huntStartDate || !huntEndDate) return;
