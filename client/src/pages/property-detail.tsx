@@ -1133,7 +1133,7 @@ export default function PropertyDetailPage() {
               <div className="border rounded-lg p-4">
                 <h4 className="font-medium text-sm mb-3">Nuvarande medlemmar</h4>
                 <div className="space-y-3">
-                  {propertyMembers.map((member) => (
+                  {members.map((member) => (
                     <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
