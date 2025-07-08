@@ -272,6 +272,9 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
+  // Get unique species from hunts data
+  const uniqueSpecies = hunts ? [...new Set(hunts.map(hunt => hunt.species))] : [];
+
   const { data: areas = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'areas'],
     queryFn: () => fetch(`/api/properties/${params?.id}/areas`).then(res => {
@@ -1026,12 +1029,12 @@ export default function PropertyDetailPage() {
                           ))}
                           
                           {/* Heatmap layer */}
-                          {showHeatmap && huntsData && (
-                            <HeatmapLayer hunts={huntsData} selectedSpecies={selectedSpecies} />
+                          {showHeatmap && hunts && (
+                            <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
                           )}
                           
                           {/* Hunt markers */}
-                          {!showHeatmap && huntsData && huntsData
+                          {!showHeatmap && hunts && hunts
                             .filter((hunt: Hunt) => {
                               if (selectedSpecies === 'all') return true;
                               return hunt.species === selectedSpecies;
@@ -1104,13 +1107,13 @@ export default function PropertyDetailPage() {
                   <div className="flex justify-between">
                     <span>Totalt antal jakter:</span>
                     <span className="font-medium">
-                      {huntsData ? huntsData.length : 0}
+                      {hunts ? hunts.length : 0}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span>Filtrerade jakter:</span>
                     <span className="font-medium">
-                      {huntsData ? huntsData.filter((hunt: Hunt) => {
+                      {hunts ? hunts.filter((hunt: Hunt) => {
                         if (selectedSpecies === 'all') return true;
                         return hunt.species === selectedSpecies;
                       }).length : 0}
