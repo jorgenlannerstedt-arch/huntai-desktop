@@ -1179,6 +1179,11 @@ export default function IntegratedMapEditor({
               })}
               eventHandlers={{
                 click: () => {
+                  // Don't allow Såt interaction when Pass mode is active
+                  if (drawingMode === 'stand') {
+                    return;
+                  }
+                  
                   // Show area menu popup with proper buttons
                   if (mapRef.current) {
                     const centerLat = area.coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0) / area.coordinates.length;
@@ -1261,6 +1266,32 @@ export default function IntegratedMapEditor({
               </div>
             </Popup>
           </Marker>
+        ))}
+        
+        {/* Hunting stand name labels */}
+        {enableFullFeatures && showStands && huntingStands.map((stand) => (
+          <Marker
+            key={`${stand.id}-label`}
+            position={[stand.latitude, stand.longitude]}
+            icon={L.divIcon({
+              className: 'stand-name-label',
+              html: `<div style="
+                background: rgba(21, 128, 61, 0.9);
+                color: white;
+                padding: 2px 6px;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 500;
+                text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+                border: 1px solid rgba(255,255,255,0.3);
+                white-space: nowrap;
+                pointer-events: none;
+                margin-top: 35px;
+              ">${stand.name}</div>`,
+              iconSize: [stand.name.length * 7 + 12, 20],
+              iconAnchor: [(stand.name.length * 7 + 12) / 2, -18],
+            })}
+          />
         ))}
       </MapContainer>
     </div>
