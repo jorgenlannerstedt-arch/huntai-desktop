@@ -1060,7 +1060,7 @@ export default function IntegratedMapEditor({
                           <button 
                             onclick="window.renameArea(${area.id})" 
                             style="
-                              background: #3b82f6; 
+                              background: #000000; 
                               color: white; 
                               border: none; 
                               padding: 8px 16px; 
@@ -1077,7 +1077,7 @@ export default function IntegratedMapEditor({
                           <button 
                             onclick="window.deleteArea(${area.id})" 
                             style="
-                              background: #ef4444; 
+                              background: #dc2626; 
                               color: white; 
                               border: none; 
                               padding: 8px 16px; 
