@@ -900,1436 +900,330 @@ export default function PropertyDetailPage() {
 
 
 
-        <div className={`flex flex-col xl:flex-row gap-4 lg:gap-6 ${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-3 sm:p-6' : ''}`}>
-          <Card className="w-full xl:w-80 flex-shrink-0 flex flex-col min-h-[600px]">
-            <CardHeader className="pb-4 flex-shrink-0">
-            </CardHeader>
-            <CardContent className="space-y-6 flex-1 overflow-y-auto">
+        {/* Map and Controls Section - Clean Layout */}
+        <div className={`${isFullscreen ? 'h-screen fixed inset-0 bg-white dark:bg-gray-900 z-50 p-3 sm:p-6' : ''}`}>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            {/* Left Column - Map (4/5 width) */}
+            <div className="space-y-3 lg:col-span-4">
+              <h3 className="text-sm font-medium text-charcoal">Karta</h3>
+              <div className="h-[500px] border rounded-lg overflow-hidden bg-white relative">
+                <div className="absolute inset-0">
+                  {property ? (
+                    <div className="w-full h-full flex flex-col">
+                      {/* Edit and Fullscreen buttons */}
+                      <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-2 sm:p-4">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setLocation(`/properties/${params?.id}/edit`)}
+                            className="w-full sm:w-auto"
+                          >
+                            <Edit className="h-4 w-4 mr-2" />
+                            <span className="hidden sm:inline">Redigera kartan</span>
+                            <span className="sm:hidden">Redigera</span>
+                          </Button>
+                          
+                          <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            {/* Map Type Toggle */}
+                            <div className="flex gap-1 bg-gray-100 rounded-md p-1">
+                              <Button
+                                variant={mapType === 'street' ? 'default' : 'ghost'}
+                                size="sm"
+                                onClick={() => setMapType('street')}
+                                className="text-xs px-2 py-1 h-auto"
+                              >
+                                Karta
+                              </Button>
+                              <Button
+                                variant={mapType === 'satellite' ? 'default' : 'ghost'}
+                                size="sm"
+                                onClick={() => setMapType('satellite')}
+                                className="text-xs px-2 py-1 h-auto"
+                              >
+                                Satellit
+                              </Button>
+                            </div>
+                            
+                            {/* Separator */}
+                            <div className="hidden sm:block w-px h-6 bg-gray-300"></div>
+                            
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setIsFullscreen(!isFullscreen)}
+                              className="p-2"
+                            >
+                              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
 
-              <div>
-                <h4 className="font-medium text-sm mb-3">Artfilter</h4>
+                      <div className="flex-1">
+                        <MapContainer
+                          center={getMapCenter()}
+                          zoom={mapZoom}
+                          className="w-full h-full"
+                          style={{ height: '100%' }}
+                        >
+                          {showHeatmap ? (
+                            // CartoDB grayscale map for heatmap mode
+                            <TileLayer
+                              url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                              subdomains="abcd"
+                              maxZoom={20}
+                            />
+                          ) : mapType === 'street' ? (
+                            <TileLayer
+                              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                            />
+                          ) : (
+                            <TileLayer
+                              attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
+                              url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                            />
+                          )}
+                          <MapResizer isFullscreen={isFullscreen} />
+                          
+                          {/* Property boundary */}
+                          {property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+                            <Polygon
+                              positions={property.boundaryCoordinates}
+                              color="orange"
+                              fillColor="orange"
+                              fillOpacity={0.1}
+                              weight={2}
+                            />
+                          )}
+                          
+                          {/* Hunting areas */}
+                          {property.areas && property.areas.map((area: any) => (
+                            <Polygon
+                              key={area.id}
+                              positions={area.coordinates}
+                              color="green"
+                              fillColor="green"
+                              fillOpacity={0.2}
+                              weight={2}
+                            />
+                          ))}
+                          
+                          {/* Hunting stands */}
+                          {property.stands && property.stands.map((stand: any) => (
+                            <Marker
+                              key={stand.id}
+                              position={[stand.latitude, stand.longitude]}
+                              icon={huntingStandIcon}
+                            >
+                              <Popup>
+                                <span className="font-medium">{stand.name}</span>
+                                {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                              </Popup>
+                            </Marker>
+                          ))}
+                          
+                          {/* Heatmap layer */}
+                          {showHeatmap && huntsData && (
+                            <HeatmapLayer hunts={huntsData} selectedSpecies={selectedSpecies} />
+                          )}
+                          
+                          {/* Hunt markers */}
+                          {!showHeatmap && huntsData && huntsData
+                            .filter((hunt: Hunt) => {
+                              if (selectedSpecies === 'all') return true;
+                              return hunt.species === selectedSpecies;
+                            })
+                            .map((hunt: Hunt) => (
+                              <Marker
+                                key={hunt.id}
+                                position={[hunt.latitude, hunt.longitude]}
+                                icon={huntIcon}
+                              >
+                                <Popup>
+                                  <div className="text-sm">
+                                    <div className="font-medium">{hunt.species}</div>
+                                    <div>{hunt.huntDate}</div>
+                                  </div>
+                                </Popup>
+                              </Marker>
+                            ))}
+                          
+                        </MapContainer>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-center h-full">
+                      <div className="text-center">
+                        <div className="text-gray-500">Laddar karta...</div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+            
+            {/* Right Column - Controls (1/5 width) */}
+            <div className="space-y-4 lg:col-span-1">
+              {/* Filter Controls */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Artfilter</h4>
                 <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Välj art" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">Alla arter</SelectItem>
-                    
-                    {/* Klövvilt section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800">
-                      Klövvilt
-                    </div>
-                    {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
+                    {uniqueSpecies.map((species) => (
                       <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                    
-                    {/* Småvilt section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
-                      Småvilt
-                    </div>
-                    {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                    
-                    {/* Rovdjur section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
-                      Rovdjur
-                    </div>
-                    {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                    
-                    {/* Fågel section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
-                      Fågel
-                    </div>
-                    {SPECIES_CATEGORIES.FÅGEL.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
+                        {species}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
-
-              <div className="border-t pt-4">
-                <h4 className="font-medium text-sm mb-3">Kartlager</h4>
-                <div className="space-y-3">
-
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 border-2 border-orange-600 rounded"></div>
-                      <span className="text-sm">Jaktgränser</span>
-                    </div>
-                    <Switch
-                      checked={showWeHuntBoundaries}
-                      onCheckedChange={setShowWeHuntBoundaries}
-                    />
-                  </div>
-                  
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-                      <span className="text-sm">Såtar</span>
-                    </div>
-                    <Switch
-                      checked={showWeHuntStands}
-                      onCheckedChange={setShowWeHuntStands}
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Target className="h-4 w-4 text-green-700" />
-                        <span className="text-sm">Jaktpass</span>
-                      </div>
-                      <Switch
-                        checked={showHuntingStands}
-                        onCheckedChange={setShowHuntingStands}
-                      />
-                    </div>
-                    {showHuntingStands && (
-                      <div className="ml-6 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs">Visa namn</span>
-                          <Switch
-                            checked={showStandNames}
-                            onCheckedChange={setShowStandNames}
-                          />
-                        </div>
-                        <Input
-                          placeholder={huntingStands && huntingStands.length > 0 ? "Sök jaktpass..." : "Inga jaktpass att söka"}
-                          value={huntingStandSearch}
-                          onChange={(e) => setHuntingStandSearch(e.target.value)}
-                          className="h-8 text-xs"
-                          disabled={!huntingStands || huntingStands.length === 0}
-                        />
-                        {huntingStands && huntingStands.length > 0 && huntingStandSearch && (
-                          <div className="text-xs text-gray-500 mt-1">
-                            {huntingStands.filter((stand: any) => 
-                              stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
-                              (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
-                            ).length} av {huntingStands.length} pass
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-red-500" />
-                      <span className="text-sm">Fällt vilt</span>
-                    </div>
-                    <Switch
-                      checked={showWildlife}
-                      onCheckedChange={(checked) => {
-                        setShowWildlife(checked);
-                        if (checked) {
-                          setShowHeatmap(false);
-                        }
-                      }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Map className="h-4 w-4 text-orange-500" />
-                      <span className="text-sm">Heatmap</span>
-                    </div>
-                    <Switch
-                      checked={showHeatmap}
-                      onCheckedChange={(checked) => {
-                        setShowHeatmap(checked);
-                        if (checked) {
-                          setShowWildlife(false);
-                        }
-                      }}
-                    />
-                  </div>
-                </div>
-              </div>
-
-
-
-              <div className="border-t pt-4 pb-6">
-                <h4 className="font-medium text-sm mb-3">Hantera jaktlag för denna mark</h4>
-                <div className="space-y-2">
-                  <Button
-                    onClick={() => setShowMembersDialog(true)}
-                    className="w-full bg-white text-black border border-black hover:bg-gray-50"
-                    variant="outline"
-                  >
-                    <Users className="h-4 w-4 mr-2" />
-                    Visa medlemmar ({members.length})
-                  </Button>
-
-                </div>
-              </div>
-
-              <div className="border-t pt-2 space-y-3">
-                <Button
-                  type="button"
-                  onClick={() => {
-                    console.log('Delete button clicked for property:', property?.name);
-                    if (window.confirm(`Vill du verkligen radera jaktmarken "${property?.name}"?`)) {
-                      console.log('First confirmation accepted');
-                      if (window.confirm('VARNING: Detta kommer att radera ALLT innehåll (jakter, områden, pass) permanent. Denna åtgärd kan INTE ångras!')) {
-                        console.log('Second confirmation accepted, deleting property');
-                        handleDeleteProperty();
-                      } else {
-                        console.log('Second confirmation rejected');
-                      }
-                    } else {
-                      console.log('First confirmation rejected');
-                    }
-                  }}
-                  disabled={deletePropertyMutation.isPending}
-                  className="w-full bg-gray-300 text-gray-500 border border-gray-300 hover:bg-red-500 hover:text-white hover:border-red-500 transition-colors opacity-70"
-                  variant="outline"
+              
+              {/* Heatmap Toggle */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Heatmap</h4>
+                <Button 
+                  variant={showHeatmap ? "default" : "outline"}
+                  onClick={() => setShowHeatmap(!showHeatmap)}
+                  className="w-full"
                 >
-                  <Trash2 className="h-4 w-4 mr-2" />
-                  {deletePropertyMutation.isPending ? 'Raderar...' : 'Radera jaktmark'}
+                  {showHeatmap ? "Dölj heatmap" : "Visa heatmap"}
                 </Button>
               </div>
-
-
-            </CardContent>
-          </Card>
-
-          <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
-            <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>Bjud in jaktlag till {property.name}</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <h4 className="font-medium">Medlemmar att bjuda in</h4>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setInviteList([...inviteList, {name: "", email: "", phone: "", role: "contributor"}])}
-                    >
-                      <Plus className="h-4 w-4 mr-1" />
-                      Lägg till
-                    </Button>
+              
+              {/* Statistics */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm">Statistik</h4>
+                <div className="text-sm space-y-2">
+                  <div className="flex justify-between">
+                    <span>Totalt antal jakter:</span>
+                    <span className="font-medium">
+                      {huntsData ? huntsData.length : 0}
+                    </span>
                   </div>
-                  
-                  {inviteList.map((invite, index) => (
-                    <div key={index} className="border rounded-lg p-4 space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-medium text-gray-600">Medlem {index + 1}</span>
-                        {inviteList.length > 1 && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setInviteList(inviteList.filter((_, i) => i !== index))}
-                            className="text-red-500 hover:text-red-700"
-                          >
-                            <X className="h-4 w-4" />
-                          </Button>
-                        )}
+                  <div className="flex justify-between">
+                    <span>Filtrerade jakter:</span>
+                    <span className="font-medium">
+                      {huntsData ? huntsData.filter((hunt: Hunt) => {
+                        if (selectedSpecies === 'all') return true;
+                        return hunt.species === selectedSpecies;
+                      }).length : 0}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Member Management Section */}
+        <div className="space-y-6">
+          <div className="bg-white rounded-lg shadow p-4 sm:p-6">
+            <h3 className="font-semibold text-lg mb-4">Hantera jaktlag för denna mark</h3>
+            <div className="space-y-4">
+              <div className="border rounded-lg p-4">
+                <h4 className="font-medium text-sm mb-3">Nuvarande medlemmar</h4>
+                <div className="space-y-3">
+                  {propertyMembers.map((member) => (
+                    <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                          <span className="text-sm font-medium text-gray-700">
+                            {member.user.username?.charAt(0).toUpperCase() || 'A'}
+                          </span>
+                        </div>
+                        <div>
+                          <div className="font-medium text-sm">{member.user.username}</div>
+                          <div className="text-xs text-gray-500">{member.user.email}</div>
+                        </div>
                       </div>
-                      
-                      <div className="grid gap-3">
-                        <div>
-                          <Label htmlFor={`name-${index}`}>Namn *</Label>
-                          <Input
-                            id={`name-${index}`}
-                            placeholder="Förnamn Efternamn"
-                            value={invite.name}
-                            onChange={(e) => {
-                              const newList = [...inviteList];
-                              newList[index].name = e.target.value;
-                              setInviteList(newList);
-                            }}
-                            required
-                          />
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-3">
-                          <div>
-                            <Label htmlFor={`email-${index}`}>E-postadress *</Label>
-                            <Input
-                              id={`email-${index}`}
-                              type="email"
-                              placeholder="namn@exempel.se"
-                              value={invite.email}
-                              onChange={(e) => {
-                                const newList = [...inviteList];
-                                newList[index].email = e.target.value;
-                                setInviteList(newList);
-                              }}
-                              required
-                            />
-                          </div>
-                          
-                          <div>
-                            <Label htmlFor={`phone-${index}`}>Telefonnummer *</Label>
-                            <Input
-                              id={`phone-${index}`}
-                              type="tel"
-                              placeholder="+46 70 123 45 67"
-                              value={invite.phone}
-                              onChange={(e) => {
-                                const newList = [...inviteList];
-                                newList[index].phone = e.target.value;
-                                setInviteList(newList);
-                              }}
-                              required
-                            />
-                          </div>
-                        </div>
-                        
-                        <div>
-                          <Label htmlFor={`role-${index}`}>Roll</Label>
-                          <Select
-                            value={invite.role}
-                            onValueChange={(value) => {
-                              const newList = [...inviteList];
-                              newList[index].role = value;
-                              setInviteList(newList);
-                            }}
-                          >
-                            <SelectTrigger>
-                              <SelectValue placeholder="Välj roll" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="contributor">
-                                <div className="flex items-center gap-2">
-                                  <Shield className="h-4 w-4 text-blue-500" />
-                                  <span>Medlem</span>
-                                </div>
-                              </SelectItem>
-                              <SelectItem value="owner">
-                                <div className="flex items-center gap-2">
-                                  <Crown className="h-4 w-4 text-yellow-500" />
-                                  <span>Markägare</span>
-                                </div>
-                              </SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <p className="text-xs text-gray-500 mt-1">
-                            {invite.role === 'owner' ? 'Markägare kan hantera medlemmar och redigera egenskaper' : 'Medlem kan lägga till jakter och se statistik'}
-                          </p>
-                        </div>
+                      <div className="text-xs text-gray-500">
+                        {member.joinedAt ? new Date(member.joinedAt).toLocaleDateString('sv-SE') : 'Okänt datum'}
                       </div>
                     </div>
                   ))}
                 </div>
-                
-                <div className="flex gap-2 pt-4 border-t">
-                  <Button
-                    onClick={handleInviteMultipleHunters}
-                    disabled={
-                      inviteList.some(invite => 
-                        !invite.name.trim() || 
-                        !invite.email.trim() || 
-                        !invite.phone.trim()
-                      ) || inviteHunterMutation.isPending
-                    }
-                    className="flex-1"
-                  >
-                    <UserPlus className="h-4 w-4 mr-2" />
-                    {inviteHunterMutation.isPending ? 'Skickar...' : `Skicka ${inviteList.length} inbjudan${inviteList.length > 1 ? 'ar' : ''}`}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setShowInviteDialog(false);
-                      setInviteList([{name: "", email: "", phone: "", role: "contributor"}]);
-                    }}
-                  >
-                    Avbryt
-                  </Button>
-                </div>
               </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* Guest Hunter Invitation Dialog */}
-          <Dialog open={showGuestInviteDialog} onOpenChange={setShowGuestInviteDialog}>
-            <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>Bjud in Gästjägare</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="guest-name">Namn</Label>
-                  <Input
-                    id="guest-name"
-                    placeholder="Förnamn Efternamn"
-                    value={guestName}
-                    onChange={(e) => setGuestName(e.target.value)}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="guest-phone">Telefonnummer (valfritt)</Label>
-                  <Input
-                    id="guest-phone"
-                    type="tel"
-                    placeholder="+46 70 123 45 67"
-                    value={guestPhone}
-                    onChange={(e) => setGuestPhone(e.target.value)}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="guest-email">E-post (valfritt)</Label>
-                  <Input
-                    id="guest-email"
-                    type="email"
-                    placeholder="namn@exempel.se"
-                    value={guestEmail}
-                    onChange={(e) => setGuestEmail(e.target.value)}
-                  />
-                </div>
-                
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <Label htmlFor="hunt-start-date">Jaktstart</Label>
-                    <Input
-                      id="hunt-start-date"
-                      type="datetime-local"
-                      value={huntStartDate}
-                      onChange={(e) => setHuntStartDate(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="hunt-end-date">Jaktslut</Label>
-                    <Input
-                      id="hunt-end-date"
-                      type="datetime-local"
-                      value={huntEndDate}
-                      onChange={(e) => setHuntEndDate(e.target.value)}
-                    />
-                  </div>
-                </div>
-                
-                {/* Assigned Stands Section */}
-                <div className="space-y-3 border border-blue-200 p-3 rounded-lg bg-blue-50">
-                  <div className="flex items-center justify-between">
-                    <Label className="text-sm font-medium text-blue-800">Tilldelade jaktpass (Debug: {assignedStands.length} stands)</Label>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={addStandAssignment}
-                      disabled={assignedStands.length >= 4}
-                    >
-                      <Plus className="h-4 w-4 mr-1" />
-                      Lägg till pass
-                    </Button>
-                  </div>
-                  
-                  <div className="space-y-2 max-h-48 overflow-y-auto">
-                    {assignedStands.map((stand, index) => (
-                      <div key={index} className="flex gap-2 items-start p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                        <div className="flex-1 space-y-2">
-                          <div>
-                            <Label className="text-xs text-gray-600">{stand.description}</Label>
-                            <Input
-                              placeholder="T.ex. Torn24, Högstorp, Stenslätten..."
-                              value={stand.standName}
-                              onChange={(e) => updateStandAssignment(index, 'standName', e.target.value)}
-                              className="h-8"
-                            />
-                          </div>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeStandAssignment(index)}
-                          className="text-red-600 hover:text-red-700 hover:bg-red-50 mt-5"
-                          disabled={assignedStands.length === 1}
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <p className="text-xs text-gray-500">
-                    Maximalt 4 jaktpass kan tilldelas per gästjägare. Lämna tomt för ingen tilldelning.
-                  </p>
-                </div>
-                
-                <div className="flex gap-2">
-                  <Button
-                    onClick={handleCreateGuestInvitation}
-                    disabled={
-                      !guestName.trim() || 
-                      !huntStartDate || 
-                      !huntEndDate ||
-                      createGuestInvitationMutation.isPending
-                    }
-                    className="flex-1"
-                  >
-                    {createGuestInvitationMutation.isPending ? 'Skapar...' : 'Skapa QR-kod'}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => {
-                      setShowGuestInviteDialog(false);
-                      setGuestName("");
-                      setGuestPhone("");
-                      setGuestEmail("");
-                      setHuntStartDate("");
-                      setHuntEndDate("");
-                      setAssignedStands([{standName: "", description: "Såt 1"}]);
-                    }}
-                    className="flex-1"
-                  >
-                    Avbryt
-                  </Button>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* Add Hunting Area Dialog */}
-          <Dialog open={showAreaDialog} onOpenChange={setShowAreaDialog}>
-            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>Lägg till Jaktområde till {property.name}</DialogTitle>
-              </DialogHeader>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-1 space-y-4">
-                  <div>
-                    <Label htmlFor="area-name">Områdesnamn</Label>
-                    <Input
-                      id="area-name"
-                      placeholder="T.ex. Norra området"
-                      value={areaName}
-                      onChange={(e) => setAreaName(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="area-description">Beskrivning (valfritt)</Label>
-                    <Textarea
-                      id="area-description"
-                      placeholder="Beskrivning av området..."
-                      value={areaDescription}
-                      onChange={(e) => setAreaDescription(e.target.value)}
-                      rows={3}
-                    />
-                  </div>
-                  <div className="flex gap-2 pt-4">
-                    <Button
-                      onClick={handleCreateArea}
-                      disabled={!areaName.trim() || areaBoundary.length < 3 || createAreaMutation.isPending}
-                      className="flex-1"
-                    >
-                      <Plus className="h-4 w-4 mr-2" />
-                      {createAreaMutation.isPending ? 'Skapar...' : 'Skapa område'}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      onClick={() => setShowAreaDialog(false)}
-                    >
-                      Avbryt
-                    </Button>
-                  </div>
-                </div>
-                <div className="lg:col-span-2">
-                  <div className="h-[500px] w-full">
-                    <StableMap
-                      onBoundaryComplete={(coordinates: number[][], center: { lat: number; lng: number }) => {
-                        setAreaBoundary(coordinates);
-                      }}
-                      propertyBoundary={property?.boundaryCoordinates || []}
-                      initialCenter={[property?.centerLatitude || 59.3293, property?.centerLongitude || 18.0686]}
-                      existingAreas={areas}
-                      className="h-full"
-                    />
-                  </div>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* Members Management Dialog */}
-          <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
-            <DialogContent className="max-w-4xl">
-              <DialogHeader>
-                <DialogTitle>Medlemmar på {property.name}</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                {/* Add Member Button */}
-                <div className="flex justify-between items-center pb-4 border-b">
-                  <h3 className="text-lg font-medium">Permanenta jaktlagsmedlemmar</h3>
-                  <Button
-                    onClick={() => setShowInviteDialog(true)}
-                    className="bg-orange-600 hover:bg-orange-700 text-white"
-                    size="sm"
-                  >
-                    <UserPlus className="h-4 w-4 mr-2" />
-                    Lägg till medlem
-                  </Button>
-                </div>
-                {members.length === 0 ? (
-                  <div className="text-center py-8">
-                    <Users className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-500">Inga jaktlagsmedlemmar än</p>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {members.map((member: any) => (
-                      <div key={member.id} className="flex items-center justify-between p-4 border rounded-lg">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
-                            {member.user.profileImageUrl ? (
-                              <img
-                                src={member.user.profileImageUrl}
-                                alt={member.user.firstName || member.user.username}
-                                className="w-10 h-10 rounded-full object-cover"
-                              />
-                            ) : (
-                              <span className="text-sm font-medium text-gray-600">
-                                {(member.user.firstName || member.user.username || 'U').charAt(0).toUpperCase()}
-                              </span>
-                            )}
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <p className="font-medium">
-                                {member.user.firstName && member.user.lastName
-                                  ? `${member.user.firstName} ${member.user.lastName}`
-                                  : member.user.username || 'Okänd användare'}
-                              </p>
-                              {member.role === 'owner' && (
-                                <Crown className="h-4 w-4 text-yellow-500" />
-                              )}
-                              {member.role === 'contributor' && (
-                                <Shield className="h-4 w-4 text-blue-500" />
-                              )}
-                            </div>
-                            <p className="text-sm text-gray-500">
-                              {member.role === 'owner' ? 'Ägare' : 'Bidragsgivare'}
-                              {member.user.email && ` • ${member.user.email}`}
-                            </p>
-                            <p className="text-xs text-gray-400">
-                              Medlem sedan {new Date(member.joinedAt).toLocaleDateString('sv-SE')}
-                            </p>
-                          </div>
-                        </div>
-                        {member.role !== 'owner' && (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleRemoveMember(
-                              member.user.id,
-                              member.user.firstName && member.user.lastName
-                                ? `${member.user.firstName} ${member.user.lastName}`
-                                : member.user.username || 'denna medlem'
-                            )}
-                            disabled={removeMemberMutation.isPending}
-                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                          >
-                            <UserMinus className="h-4 w-4" />
-                          </Button>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Guest Hunter Invitations Section */}
-                {guestInvitations && guestInvitations.length > 0 && (
-                  <div className="space-y-4 pt-4 border-t">
-                    <h3 className="text-lg font-medium">Gästjägarinbjudningar</h3>
-                    <div className="space-y-3">
-                      {guestInvitations.map((invitation: any) => {
-                        const now = new Date();
-                        const startDate = new Date(invitation.huntStartDate);
-                        const endDate = new Date(invitation.huntEndDate);
-                        const isActive = now >= startDate && now <= endDate;
-                        const isUpcoming = now < startDate;
-                        const isExpired = now > endDate;
-                        
-                        return (
-                          <div key={invitation.id} className="flex items-center justify-between p-4 border rounded-lg">
-                            <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
-                                <UserPlus className="h-5 w-5 text-orange-600" />
-                              </div>
-                              <div>
-                                <div className="flex items-center gap-2">
-                                  <p className="font-medium">{invitation.guestName}</p>
-                                  <span className={`px-2 py-1 text-xs rounded-full ${
-                                    isActive ? 'bg-green-100 text-green-800' :
-                                    isUpcoming ? 'bg-blue-100 text-blue-800' :
-                                    'bg-gray-100 text-gray-800'
-                                  }`}>
-                                    {isActive ? 'Aktiv' : isUpcoming ? 'Kommande' : 'Avslutad'}
-                                  </span>
-                                </div>
-                                <p className="text-sm text-gray-500">
-                                  {startDate.toLocaleDateString('sv-SE')} - {endDate.toLocaleDateString('sv-SE')}
-                                </p>
-                                {invitation.assignedStands && invitation.assignedStands.length > 0 && (
-                                  <div className="text-xs text-blue-600 mt-1">
-                                    <span className="font-medium">Tilldelade pass: </span>
-                                    {invitation.assignedStands.map((stand: any, index: number) => (
-                                      <span key={index}>
-                                        {stand.description}: {stand.standName}
-                                        {index < invitation.assignedStands.length - 1 ? ', ' : ''}
-                                      </span>
-                                    ))}
-                                  </div>
-                                )}
-                                {invitation.guestPhone && (
-                                  <p className="text-xs text-gray-400">{invitation.guestPhone}</p>
-                                )}
-                                {invitation.guestEmail && (
-                                  <p className="text-xs text-gray-400">{invitation.guestEmail}</p>
-                                )}
-                              </div>
-                            </div>
-                            <div className="flex flex-col gap-2">
-                              <div className="flex items-center gap-2">
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    setCurrentQRCode(`${window.location.origin}/guest-access/${invitation.qrCode}`);
-                                    setCurrentGuestName(invitation.guestName);
-                                    setShowQRDialog(true);
-                                  }}
-                                  className="flex-1"
-                                >
-                                  <QrCode className="h-4 w-4 mr-1" />
-                                  QR-kod
-                                </Button>
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    const url = `${window.location.origin}/guest-access/${invitation.qrCode}`;
-                                    navigator.clipboard.writeText(url);
-                                    toast({
-                                      title: "Länk kopierad",
-                                      description: "QR-kodlänken har kopierats till urklipp.",
-                                    });
-                                  }}
-                                  className="flex-1"
-                                >
-                                  <Copy className="h-4 w-4 mr-1" />
-                                  Kopiera
-                                </Button>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    const emailPreviewUrl = `${window.location.origin}/api/email-preview/${invitation.qrCode}`;
-                                    window.open(emailPreviewUrl, '_blank');
-                                  }}
-                                  className="flex-1"
-                                >
-                                  <Mail className="h-4 w-4 mr-1" />
-                                  E-post
-                                </Button>
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => handleDeleteGuestInvitation(invitation.id, invitation.guestName)}
-                                  disabled={deleteGuestInvitationMutation.isPending}
-                                  className="text-red-600 hover:text-red-700 hover:bg-red-50 flex-1"
-                                >
-                                  <Trash2 className="h-4 w-4 mr-1" />
-                                  Radera
-                                </Button>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex justify-end pt-4 border-t">
-                  <Button
-                    variant="outline"
-                    onClick={() => setShowMembersDialog(false)}
-                  >
-                    Stäng
-                  </Button>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* QR Code Display Dialog */}
-          {/* Rename Property Dialog */}
-          <Dialog open={showRenameDialog} onOpenChange={setShowRenameDialog}>
-            <DialogContent className="max-w-md">
-              <DialogHeader>
-                <DialogTitle>Byt namn på jaktmark</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="propertyName">Namn</Label>
-                  <Input
-                    id="propertyName"
-                    value={newPropertyName}
-                    onChange={(e) => setNewPropertyName(e.target.value)}
-                    placeholder="Ange nytt namn"
-                  />
-                </div>
-                <div className="flex justify-end gap-2">
-                  <Button variant="outline" onClick={() => setShowRenameDialog(false)}>
-                    Avbryt
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      if (property && newPropertyName.trim()) {
-                        renamePropertyMutation.mutate({
-                          propertyId: property.id,
-                          name: newPropertyName.trim()
-                        });
-                      }
-                    }}
-                    disabled={!newPropertyName.trim() || renamePropertyMutation.isPending}
-                  >
-                    {renamePropertyMutation.isPending ? "Sparar..." : "Spara"}
-                  </Button>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          <Dialog open={showQRDialog} onOpenChange={setShowQRDialog}>
-            <DialogContent className="max-w-md" data-dialog="qr-code">
-              <DialogHeader>
-                <DialogTitle>QR-kod för {currentGuestName}</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4 text-center">
-                <div className="bg-white p-6 rounded-lg border-2 border-gray-200 inline-block">
-                  <QRCodeComponent value={currentQRCode} size={200} />
-                </div>
-                <div className="space-y-2">
-                  <p className="text-sm text-gray-600">
-                    Dela denna QR-kod med gästjägaren för att ge tillgång till jaktmarken.
-                  </p>
-                  <div className="flex gap-2 justify-center">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        navigator.clipboard.writeText(currentQRCode);
-                        toast({
-                          title: "Länk kopierad",
-                          description: "QR-kodlänken har kopierats till urklipp.",
-                        });
-                      }}
-                    >
-                      Kopiera länk
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        const qrDialog = document.querySelector('[data-dialog="qr-code"]');
-                        const canvas = qrDialog?.querySelector('canvas');
-                        if (canvas) {
-                          const link = document.createElement('a');
-                          link.download = `qr-kod-${currentGuestName.replace(/\s+/g, '-').toLowerCase()}.png`;
-                          link.href = canvas.toDataURL('image/png');
-                          link.click();
-                          toast({
-                            title: "QR-kod nedladdad",
-                            description: "QR-koden har sparats som PNG-fil.",
-                          });
-                        }
-                      }}
-                    >
-                      Ladda ner QR-kod
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-          
-          <div className="flex-1 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 min-h-[600px]">
-            {property ? (
-              <div className="w-full h-full flex flex-col">
-                {/* Edit and Fullscreen buttons */}
-                <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 p-2 sm:p-4">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setLocation(`/properties/${params?.id}/edit`)}
-                      className="w-full sm:w-auto"
-                    >
-                      <Edit className="h-4 w-4 mr-2" />
-                      <span className="hidden sm:inline">Redigera kartan</span>
-                      <span className="sm:hidden">Redigera</span>
-                    </Button>
-                    
-                    <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-                      {/* Map Type Toggle */}
-                      <div className="flex gap-1 bg-gray-100 rounded-md p-1">
-                        <Button
-                          variant={mapType === 'street' ? 'default' : 'ghost'}
-                          size="sm"
-                          onClick={() => setMapType('street')}
-                          className="text-xs px-2 py-1 h-auto"
-                        >
-                          Karta
-                        </Button>
-                        <Button
-                          variant={mapType === 'satellite' ? 'default' : 'ghost'}
-                          size="sm"
-                          onClick={() => setMapType('satellite')}
-                          className="text-xs px-2 py-1 h-auto"
-                        >
-                          Satellit
-                        </Button>
-                      </div>
-                      
-                      {/* Separator */}
-                      <div className="hidden sm:block w-px h-6 bg-gray-300"></div>
-                      
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setIsFullscreen(!isFullscreen)}
-                        className="p-2"
-                      >
-                        {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex-1">
-                  <MapContainer
-                    center={getMapCenter()}
-                    zoom={mapZoom}
-                    className="w-full h-full"
-                    style={{ height: '100%' }}
-                  >
-                    {showHeatmap ? (
-                      // CartoDB grayscale map for heatmap mode
-                      <TileLayer
-                        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                        subdomains="abcd"
-                        maxZoom={20}
-                      />
-                    ) : mapType === 'street' ? (
-                      <TileLayer
-                        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                      />
-                    ) : (
-                      <TileLayer
-                        attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
-                        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                      />
-                    )}
-                    <MapResizer isFullscreen={isFullscreen} />
-                    
-                    {/* Property boundary - controlled by WeHunt boundaries toggle */}
-                    {showWeHuntBoundaries && property.boundaryCoordinates && Array.isArray(property.boundaryCoordinates) && property.boundaryCoordinates.length > 0 && (
-                      <Polygon
-                        positions={property.boundaryCoordinates as [number, number][]}
-                        pathOptions={{
-                          color: '#ff7800',
-                          weight: 3,
-                          opacity: 0.8,
-                          fillColor: '#ff7800',
-                          fillOpacity: showHeatmap ? 0 : 0.2 // No fill in heatmap mode
-                        }}
-                      >
-                        <Popup>
-                          <div className="p-2">
-                            <h3 className="font-semibold">{property.name}</h3>
-                            {property.description && (
-                              <p className="text-sm text-gray-600">{property.description}</p>
-                            )}
-                          </div>
-                        </Popup>
-                      </Polygon>
-                    )}
-
-
-
-                    {/* Regular hunting areas (non-WeHunt) */}
-                    {areas && areas.filter((area: any) => !area.weHuntCategory).map((area: any) => (
-                      <Polygon
-                        key={`area-${area.id}`}
-                        positions={area.boundaryCoordinates as [number, number][]}
-                        pathOptions={{
-                          color: '#ff7800',
-                          weight: 2,
-                          opacity: 0.8,
-                          fillColor: '#ff7800',
-                          fillOpacity: showHeatmap ? 0 : 0.15
-                        }}
-                      >
-                        <Popup>
-                          <div className="p-2">
-                            <h3 className="font-semibold">{area.name}</h3>
-                            {area.description && (
-                              <p className="text-sm text-gray-600">{area.description}</p>
-                            )}
-                          </div>
-                        </Popup>
-                      </Polygon>
-                    ))}
-
-
-
-                    {/* WeHunt Boundaries */}
-                    {showWeHuntBoundaries && areas && areas.filter((area: any) => area.weHuntCategory === 'boundaries').map((area: any) => (
-                      <Polygon
-                        key={`wehunt-boundary-${area.id}`}
-                        positions={area.boundaryCoordinates as [number, number][]}
-                        pathOptions={{
-                          color: '#ea580c',
-                          weight: 2,
-                          opacity: 0.8,
-                          fillColor: '#ea580c',
-                          fillOpacity: 0.1,
-                          dashArray: '5, 10'
-                        }}
-                      >
-                        <Popup>
-                          <div className="p-2">
-                            <h3 className="font-semibold">Gräns: {area.name}</h3>
-                            {area.description && (
-                              <p className="text-sm text-gray-600">{area.description}</p>
-                            )}
-                          </div>
-                        </Popup>
-                      </Polygon>
-                    ))}
-
-                    {/* WeHunt Såtar (Hunting Areas) - combines both 'stands' and 'passes' categories */}
-                    {showWeHuntStands && areas && areas.filter((area: any) => area.weHuntCategory === 'stands' || area.weHuntCategory === 'passes').map((area: any) => (
-                      <Polygon
-                        key={`wehunt-area-${area.id}`}
-                        positions={area.boundaryCoordinates as [number, number][]}
-                        pathOptions={{
-                          color: '#2563eb',
-                          weight: 2,
-                          opacity: 0.8,
-                          fillColor: '#2563eb',
-                          fillOpacity: 0.15,
-                          dashArray: '3, 6'
-                        }}
-                      >
-                        <Popup>
-                          <div className="p-2">
-                            <h3 className="font-semibold">Område: {area.name}</h3>
-                            {area.description && (
-                              <p className="text-sm text-gray-600">{area.description}</p>
-                            )}
-                          </div>
-                        </Popup>
-                      </Polygon>
-                    ))}
-
-
-
-                    {/* Heatmap layer - color gradient based on hunt density */}
-                    {showHeatmap && hunts && (
-                      <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
-                    )}
-
-                    {/* Hunt markers - only show harvested animals when not in heatmap mode */}
-                    {showWildlife && !showHeatmap && hunts && hunts.length > 0 && hunts
-                      .filter((hunt: Hunt) => {
-                        // Show only harvested animals (hitLocation exists and > 0, or if hitLocation doesn't exist assume it's harvested)
-                        const isHarvested = hunt.hitLocation === undefined || hunt.hitLocation === null || hunt.hitLocation > 0;
-                        return isHarvested && (selectedSpecies === 'all' || hunt.species === selectedSpecies);
-                      })
-                      .map((hunt: Hunt) => (
-                        <Marker
-                          key={hunt.id}
-                          position={[hunt.latitude, hunt.longitude]}
-                          icon={L.divIcon({
-                            className: 'custom-hunt-marker',
-                            html: `<div class="w-4 h-4 rounded-full bg-green-600 border-2 border-white shadow-lg" title="Fällt ${hunt.species}"></div>`,
-                            iconSize: [16, 16],
-                            iconAnchor: [8, 8]
-                          })}
-                        >
-                          <LeafletTooltip permanent={false} direction="top" offset={[0, -10]} opacity={0.9}>
-                            <div className="text-xs">
-                              <strong>{hunt.subspecies ? `${hunt.species} (${hunt.subspecies})` : hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}</strong><br />
-                              <strong>Jägare:</strong> {hunt.user?.firstName && hunt.user?.lastName 
-                                ? `${hunt.user?.firstName} ${hunt.user?.lastName}`
-                                : hunt.user?.username || 'Okänd'}<br />
-                              {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}
-                              {hunt.shootingDistance && <><br />Skottavstånd: {hunt.shootingDistance}m</>}
-                            </div>
-                          </LeafletTooltip>
-                          <Popup>
-                            <div className="p-2 min-w-[200px]">
-                              <h3 className="font-semibold text-sm mb-2">
-                                Fällt {hunt.subspecies ? `${hunt.species} (${hunt.subspecies})` : hunt.species.charAt(0).toUpperCase() + hunt.species.slice(1)}
-                              </h3>
-                              <div className="space-y-1 text-xs">
-                                <p><span className="font-medium">Jägare:</span> {hunt.user?.firstName && hunt.user?.lastName 
-                                  ? `${hunt.user?.firstName} ${hunt.user?.lastName}`
-                                  : hunt.user?.username || 'Okänd jägare'}</p>
-                                <p><span className="font-medium">Datum:</span> {hunt.huntDate ? new Date(hunt.huntDate).toLocaleDateString('sv-SE') : 'Okänt datum'}</p>
-                                <p><span className="font-medium">Tid:</span> {hunt.huntTime}</p>
-                                {hunt.shootingDistance && <p><span className="font-medium">Skottavstånd:</span> {hunt.shootingDistance}m</p>}
-                                {hunt.notes && (
-                                  <p><span className="font-medium">Anteckningar:</span> {hunt.notes}</p>
-                                )}
-                              </div>
-                            </div>
-                          </Popup>
-                        </Marker>
-                      ))}
-
-                    {/* Hunting stands markers */}
-                    {showHuntingStands && huntingStands && huntingStands.length > 0 && huntingStands
-                      .filter((stand: any) => 
-                        huntingStandSearch === "" || 
-                        stand.name.toLowerCase().includes(huntingStandSearch.toLowerCase()) ||
-                        (stand.description && stand.description.toLowerCase().includes(huntingStandSearch.toLowerCase()))
-                      )
-                      .map((stand: any) => (
-                      <Marker
-                        key={`stand-${stand.id}`}
-                        position={[stand.latitude, stand.longitude]}
-                        icon={L.divIcon({
-                          className: 'custom-stand-marker',
-                          html: `<div style="
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            width: 28px;
-                            height: 28px;
-                            background: #15803d;
-                            border: 2px solid white;
-                            border-radius: 50%;
-                            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-                          " title="${stand.name}">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                              <circle cx="12" cy="12" r="10"/>
-                              <circle cx="12" cy="12" r="6"/>
-                              <circle cx="12" cy="12" r="2"/>
-                            </svg>
-                          </div>`,
-                          iconSize: [28, 28],
-                          iconAnchor: [14, 14]
-                        })}
-                      >
-                        <Popup>
-                          <div className="text-sm">
-                            <div className="space-y-2">
-                              <div className="font-semibold">{stand.name}</div>
-                              <div className="flex gap-2">
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() => {
-                                    setEditingStand(stand);
-                                    setStandEditName(stand.name);
-                                  }}
-                                  className="text-xs px-2 py-1 h-6"
-                                >
-                                  <Edit className="h-3 w-3 mr-1" />
-                                  Redigera
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="destructive"
-                                  onClick={() => {
-                                    if (window.confirm(`Är du säker på att du vill radera passet "${stand.name}"?`)) {
-                                      fetch(`/api/hunting-stands/${stand.id}`, { method: 'DELETE' })
-                                        .then(() => {
-                                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                                          toast({
-                                            title: "Pass raderat",
-                                            description: `${stand.name} har raderats.`,
-                                          });
-                                        })
-                                        .catch(() => {
-                                          toast({
-                                            title: "Fel",
-                                            description: "Kunde inte radera passet.",
-                                            variant: "destructive",
-                                          });
-                                        });
-                                    }
-                                  }}
-                                  className="text-xs px-2 py-1 h-6"
-                                >
-                                  <Trash2 className="h-3 w-3 mr-1" />
-                                  Radera
-                                </Button>
-                              </div>
-                            </div>
-                          </div>
-                        </Popup>
-                        {showStandNames && (
-                          <LeafletTooltip permanent direction="top" offset={[0, -15]} className="stand-name-tooltip">
-                            <div className="text-xs font-medium bg-white px-1 py-0.5 rounded shadow-lg border">
-                              {stand.name}
-                            </div>
-                          </LeafletTooltip>
-                        )}
-                      </Marker>
-                    ))}
-
-
-                  </MapContainer>
-                </div>
-              </div>
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-                <div className="text-center">
-                  <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-500">Laddar karta...</p>
-                </div>
-              </div>
-            )}
+              
+              <Button 
+                onClick={() => setShowInviteDialog(true)}
+                className="w-full"
+              >
+                Bjud in ny medlem
+              </Button>
+            </div>
           </div>
         </div>
 
-        {/* Pass Statistics Section */}
-        <div className="mt-6">
-          <Card>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-orange-600" />
-                  <CardTitle>Statistik</CardTitle>
-                </div>
-                <Select value={statisticsSpeciesFilter} onValueChange={setStatisticsSpeciesFilter}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Filtrera på art" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Alla arter</SelectItem>
-                    
-                    {/* Klövvilt section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800">
-                      Klövvilt
-                    </div>
-                    {SPECIES_CATEGORIES.KLÖVVILT.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                    
-                    {/* Småvilt section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
-                      Småvilt
-                    </div>
-                    {SPECIES_CATEGORIES.SMÅVILT.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                    
-                    {/* Rovdjur section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
-                      Rovdjur
-                    </div>
-                    {SPECIES_CATEGORIES.ROVDJUR.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                    
-                    {/* Fågel section */}
-                    <div className="px-2 py-1.5 text-sm font-semibold text-gray-900 bg-gray-50 dark:text-gray-100 dark:bg-gray-800 mt-1">
-                      Fågel
-                    </div>
-                    {SPECIES_CATEGORIES.FÅGEL.map((species) => (
-                      <SelectItem key={species} value={species}>
-                        {getSpeciesDisplayName(species)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+        {/* Dialogs */}
+        <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
+          <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Bjud in jaktlag till {property.name}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="inviteEmails">E-postadresser (separera med kommatecken)</Label>
+                <Textarea
+                  id="inviteEmails"
+                  placeholder="exempel@email.com, annat@email.com"
+                  value={inviteEmails}
+                  onChange={(e) => setInviteEmails(e.target.value)}
+                  rows={3}
+                />
               </div>
-            </CardHeader>
-            <CardContent>
-              {passStatistics.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
-                  <BarChart3 className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-                  <p>Ingen passdata tillgänglig</p>
-                  <p className="text-sm mt-1">Pass måste anges i jaktminnena för att visa statistik</p>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Pass med flest fällda djur {statisticsSpeciesFilter !== 'all' ? `(${statisticsSpeciesFilter})` : ''}
-                  </p>
-                  <div className="h-64">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={passStatistics}
-                        margin={{ top: 20, right: 30, left: 20, bottom: 60 }}
-                      >
-                        <XAxis 
-                          dataKey="pass" 
-                          tick={{ fontSize: 12 }}
-                          angle={-45}
-                          textAnchor="end"
-                          height={60}
-                        />
-                        <YAxis 
-                          tick={{ fontSize: 12 }}
-                          label={{ value: 'Antal fällda djur', angle: -90, position: 'insideLeft' }}
-                          allowDecimals={false}
-                        />
-                        <RechartsTooltip 
-                          formatter={(value: number, name: string) => [value, 'Antal fällda']}
-                          labelFormatter={(label: string) => `Pass: ${label}`}
-                        />
-                        <Bar 
-                          dataKey="count" 
-                          fill="#ff7800" 
-                          radius={[4, 4, 0, 0]}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
+              <Button
+                onClick={handleInviteUsers}
+                disabled={inviteUsersMutation.isPending}
+                className="w-full"
+              >
+                {inviteUsersMutation.isPending ? 'Skickar...' : 'Skicka inbjudningar'}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
+          <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Medlemmar i {property.name}</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div className="space-y-3">
+                {members.map((member) => (
+                  <div key={member.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <span className="text-sm font-medium text-gray-700">
+                          {member.username?.charAt(0).toUpperCase() || 'A'}
+                        </span>
+                      </div>
+                      <div>
+                        <div className="font-medium text-sm">{member.username}</div>
+                        <div className="text-xs text-gray-500">{member.email}</div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-        </div>
-        </div>
-
-        {/* GPX Import Dialog */}
-        <Dialog open={showGPXImportDialog} onOpenChange={setShowGPXImportDialog}>
-          <DialogContent className="max-w-md">
-            <DialogHeader>
-              <DialogTitle>Importera GPX-fil</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <p className="text-sm text-gray-600">
-                Välj en GPX-fil för att importera jaktområden och jaktpass.
-              </p>
-              <div>
-                <Label htmlFor="gpx-file">GPX-fil</Label>
-                <Input
-                  id="gpx-file"
-                  type="file"
-                  accept=".gpx"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      setGpxFile(file);
-                    }
-                  }}
-                />
+                ))}
               </div>
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => {
-                    if (gpxFile) {
-                      importGPXMutation.mutate(gpxFile);
-                    }
-                  }}
-                  disabled={!gpxFile || importGPXMutation.isPending}
-                  className="flex-1"
-                >
-                  {importGPXMutation.isPending ? 'Importerar...' : 'Importera'}
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setShowGPXImportDialog(false);
-                    setGpxFile(null);
-                  }}
-                >
-                  Avbryt
-                </Button>
-              </div>
+              <Button
+                onClick={() => setShowInviteDialog(true)}
+                className="w-full"
+                variant="outline"
+              >
+                Bjud in fler medlemmar
+              </Button>
             </div>
           </DialogContent>
         </Dialog>
-
-
-
-        {/* Edit Hunting Stand Dialog */}
-        <Dialog open={!!editingStand} onOpenChange={() => setEditingStand(null)}>
-          <DialogContent className="max-w-md">
-            <DialogHeader>
-              <DialogTitle>Redigera Pass</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="stand-name">Passnamn</Label>
-                <Input
-                  id="stand-name"
-                  value={standEditName}
-                  onChange={(e) => setStandEditName(e.target.value)}
-                  placeholder="Ange passnamn..."
-                />
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => {
-                    if (!standEditName.trim()) return;
-                    
-                    fetch(`/api/hunting-stands/${editingStand.id}`, {
-                      method: 'PATCH',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ name: standEditName.trim() })
-                    })
-                      .then(() => {
-                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                        toast({
-                          title: "Pass uppdaterat",
-                          description: `Passet har döpts om till "${standEditName.trim()}".`,
-                        });
-                        setEditingStand(null);
-                        setStandEditName("");
-                      })
-                      .catch(() => {
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte uppdatera passet.",
-                          variant: "destructive",
-                        });
-                      });
-                  }}
-                  disabled={!standEditName.trim()}
-                  className="flex-1"
-                >
-                  Spara
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setEditingStand(null);
-                    setStandEditName("");
-                  }}
-                >
-                  Avbryt
-                </Button>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+        </div>
+        </div>
       </div>
     </>
   );
