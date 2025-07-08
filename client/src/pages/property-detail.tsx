@@ -534,6 +534,8 @@ export default function PropertyDetailPage() {
   });
 
   const handleDeleteProperty = () => {
+    console.log('handleDeleteProperty called with property:', property?.name, 'id:', params?.id);
+    console.trace('Stack trace for handleDeleteProperty');
     if (!property || !params?.id) return;
     
     // This function is now only called after double confirmation from the button
@@ -1071,10 +1073,17 @@ export default function PropertyDetailPage() {
               <div className="border-t pt-2 space-y-3">
                 <Button
                   onClick={() => {
+                    console.log('Delete button clicked for property:', property?.name);
                     if (window.confirm(`Vill du verkligen radera jaktmarken "${property?.name}"?`)) {
+                      console.log('First confirmation accepted');
                       if (window.confirm('VARNING: Detta kommer att radera ALLT innehåll (jakter, områden, pass) permanent. Denna åtgärd kan INTE ångras!')) {
+                        console.log('Second confirmation accepted, deleting property');
                         handleDeleteProperty();
+                      } else {
+                        console.log('Second confirmation rejected');
                       }
+                    } else {
+                      console.log('First confirmation rejected');
                     }
                   }}
                   disabled={deletePropertyMutation.isPending}
