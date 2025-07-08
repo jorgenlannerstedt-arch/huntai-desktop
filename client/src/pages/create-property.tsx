@@ -353,7 +353,7 @@ export default function CreatePropertyPage() {
                       <div className="bg-white border rounded-lg p-4 space-y-4">
                         {/* Drawing Mode */}
                         <div className="space-y-2">
-                          <Label className="text-sm font-medium">Ritläge</Label>
+                          <Label className="text-sm font-medium">Addera</Label>
                           <div className="space-y-1">
                             <Button
                               variant={drawingMode === 'boundary' ? 'default' : 'outline'}

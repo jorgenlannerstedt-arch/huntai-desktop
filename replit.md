@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
+- July 07, 2025: ✓ Changed "Ritläge" to "Addera" in map controls section per user request
 - July 07, 2025: ✓ Added autocomplete functionality to location search fields - users now get dropdown suggestions while typing locations in both property creation and map editor
 - July 07, 2025: ✓ Cleaned up debug console logs from trophy card upload component to improve performance
 - July 07, 2025: ✓ Fixed trophy card loading flicker - added proper loading state handling to prevent old box appearance before custom graphics load

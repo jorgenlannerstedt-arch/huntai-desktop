@@ -365,7 +365,7 @@ export default function IntegratedMapEditor({
 
             {/* Drawing Mode */}
             <div className="space-y-2">
-              <Label className="text-sm font-medium">Ritläge</Label>
+              <Label className="text-sm font-medium">Addera</Label>
               <div className="grid grid-cols-1 gap-1">
                 <Button
                   variant={drawingMode === 'boundary' ? 'default' : 'outline'}
