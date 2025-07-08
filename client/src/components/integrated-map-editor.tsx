@@ -1393,7 +1393,7 @@ export default function IntegratedMapEditor({
                 margin-top: 35px;
               ">${stand.name}</div>`,
               iconSize: [stand.name.length * 7 + 12, 20],
-              iconAnchor: [(stand.name.length * 7 + 12) / 2, -25],
+              iconAnchor: [(stand.name.length * 7 + 12) / 2, 5],
             })}
             eventHandlers={{
               // Prevent any interaction with the label
