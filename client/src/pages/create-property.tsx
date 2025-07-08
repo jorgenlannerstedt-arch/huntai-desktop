@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -39,6 +39,7 @@ export default function CreatePropertyPage() {
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand'>('boundary');
   const [mapEditorRef, setMapEditorRef] = useState<any>(null);
   const [mapKey, setMapKey] = useState(0);
+  const submissionInProgress = useRef(false);
 
   // Debounced search for autocomplete
   const searchLocations = async (query: string) => {
@@ -158,6 +159,7 @@ export default function CreatePropertyPage() {
     },
     onSuccess: (data) => {
       console.log('Property creation successful:', data);
+      submissionInProgress.current = false;
       queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
       toast({
         title: "Jaktmark sparad!",
@@ -168,6 +170,7 @@ export default function CreatePropertyPage() {
     },
     onError: (error: any) => {
       console.error('Property creation error:', error);
+      submissionInProgress.current = false;
       toast({
         title: "Fel",
         description: error.message || "Misslyckades att skapa jaktmark",
@@ -188,11 +191,11 @@ export default function CreatePropertyPage() {
   });
 
   const onSubmit = (data: CreatePropertyData) => {
-    console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending);
+    console.log('onSubmit called with data:', data, 'isPending:', createPropertyMutation.isPending, 'submissionInProgress:', submissionInProgress.current);
     
-    // Prevent duplicate submissions
-    if (createPropertyMutation.isPending) {
-      console.log('Preventing duplicate submission - mutation is pending');
+    // Prevent duplicate submissions with multiple checks
+    if (createPropertyMutation.isPending || submissionInProgress.current) {
+      console.log('Preventing duplicate submission - mutation is pending or already in progress');
       return;
     }
     
@@ -214,6 +217,7 @@ export default function CreatePropertyPage() {
       return;
     }
     
+    submissionInProgress.current = true;
     console.log('Calling createPropertyMutation.mutate');
     createPropertyMutation.mutate(data);
   };
@@ -489,8 +493,15 @@ export default function CreatePropertyPage() {
                     </Button>
                     <Button 
                       type="submit" 
-                      disabled={createPropertyMutation.isPending || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
-                      className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 font-medium"
+                      disabled={createPropertyMutation.isPending || submissionInProgress.current || form.watch("boundaryCoordinates").length < 3 || !form.watch("name")}
+                      className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                      onClick={(e) => {
+                        if (createPropertyMutation.isPending || submissionInProgress.current) {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          return;
+                        }
+                      }}
                     >
                       {createPropertyMutation.isPending ? (
                         <>
