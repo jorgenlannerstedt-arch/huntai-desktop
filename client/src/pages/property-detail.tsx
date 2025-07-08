@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Users, Calendar, Clock, MapPin, Maximize2, Minimize2, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload } from "lucide-react";
 import { Toggle } from "@/components/ui/toggle";
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { Link } from "wouter";
 import BackButton from "@/components/back-button";
@@ -158,6 +158,11 @@ export default function PropertyDetailPage() {
 
   // Function to get species display name with proper capitalization
   const getSpeciesDisplayName = (species: string): string => {
+    return species.charAt(0).toUpperCase() + species.slice(1);
+  };
+
+  // Function to capitalize species names
+  const capitalizeSpecies = (species: string): string => {
     return species.charAt(0).toUpperCase() + species.slice(1);
   };
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -1071,7 +1076,7 @@ export default function PropertyDetailPage() {
                           )}
                           
                           {/* Hunt markers */}
-                          {!showHeatmap && hunts && hunts
+                          {!showHeatmap && showHunts && hunts && hunts
                             .filter((hunt: Hunt) => {
                               if (selectedSpecies === 'all') return true;
                               return hunt.species === selectedSpecies;
@@ -1107,6 +1112,36 @@ export default function PropertyDetailPage() {
             
             {/* Right Column - Controls (1/5 width) */}
             <div className="space-y-4 lg:col-span-1">
+              {/* Pass Statistics Bar Graph */}
+              {passStatistics && passStatistics.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="font-medium text-sm">Pass statistik</h4>
+                  <div className="h-64 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={passStatistics}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis 
+                          dataKey="pass" 
+                          tick={{ fontSize: 12 }}
+                          interval={0}
+                          angle={-45}
+                          textAnchor="end"
+                          height={80}
+                        />
+                        <YAxis tick={{ fontSize: 12 }} />
+                        <RechartsTooltip 
+                          formatter={(value) => [value, 'Antal vilt']}
+                          labelFormatter={(label) => `Pass: ${label}`}
+                        />
+                        <Bar dataKey="count" fill="#22c55e" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+              )}
+              
+              {/* Spacer */}
+              <div className="border-t border-gray-200 pt-4"></div>
               {/* Filter Controls */}
               <div className="space-y-3">
                 <h4 className="font-medium text-sm">Artfilter</h4>
@@ -1148,6 +1183,13 @@ export default function PropertyDetailPage() {
                     <Switch
                       checked={showHuntingStands}
                       onCheckedChange={setShowHuntingStands}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Vilt</span>
+                    <Switch
+                      checked={showHunts}
+                      onCheckedChange={setShowHunts}
                     />
                   </div>
                 </div>
