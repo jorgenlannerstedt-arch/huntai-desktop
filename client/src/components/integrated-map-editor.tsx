@@ -178,39 +178,6 @@ export default function IntegratedMapEditor({
   const mapRef = useRef<any>(null);
   const [insertionPoint, setInsertionPoint] = useState<{ lat: number; lng: number; index: number } | null>(null);
 
-  // Add global functions for area management and unified undo/redo
-  useEffect(() => {
-    (window as any).updateAreaName = (areaId: number, newName: string) => {
-      setAreas(prevAreas => 
-        prevAreas.map(area => 
-          area.id === areaId ? { ...area, name: newName } : area
-        )
-      );
-      setTimeout(() => saveToGlobalHistory(), 100);
-    };
-    
-    (window as any).deleteArea = (areaId: number) => {
-      setAreas(prevAreas => prevAreas.filter(area => area.id !== areaId));
-      if (mapRef.current) {
-        mapRef.current.closePopup();
-      }
-      setTimeout(() => saveToGlobalHistory(), 100);
-    };
-    
-    // Global undo/redo functions for external controls
-    (window as any).mapEditorUndo = handleUndo;
-    (window as any).mapEditorRedo = handleRedo;
-    (window as any).mapEditorClear = handleClearBoundary;
-    
-    return () => {
-      delete (window as any).updateAreaName;
-      delete (window as any).deleteArea;
-      delete (window as any).mapEditorUndo;
-      delete (window as any).mapEditorRedo;
-      delete (window as any).mapEditorClear;
-    };
-  }, [handleUndo, handleRedo, handleClearBoundary, saveToGlobalHistory]);
-
   const handleMapClick = (lat: number, lng: number, originalEvent?: any) => {
     // Only handle clicks when we have an active drawing mode
     if (!drawingMode) {
@@ -376,6 +343,39 @@ export default function IntegratedMapEditor({
     
     onBoundaryComplete([], { lat: center[0], lng: center[1] });
   };
+
+  // Add global functions for area management and unified undo/redo
+  useEffect(() => {
+    (window as any).updateAreaName = (areaId: number, newName: string) => {
+      setAreas(prevAreas => 
+        prevAreas.map(area => 
+          area.id === areaId ? { ...area, name: newName } : area
+        )
+      );
+      setTimeout(() => saveToGlobalHistory(), 100);
+    };
+    
+    (window as any).deleteArea = (areaId: number) => {
+      setAreas(prevAreas => prevAreas.filter(area => area.id !== areaId));
+      if (mapRef.current) {
+        mapRef.current.closePopup();
+      }
+      setTimeout(() => saveToGlobalHistory(), 100);
+    };
+    
+    // Global undo/redo functions for external controls
+    (window as any).mapEditorUndo = handleUndo;
+    (window as any).mapEditorRedo = handleRedo;
+    (window as any).mapEditorClear = handleClearBoundary;
+    
+    return () => {
+      delete (window as any).updateAreaName;
+      delete (window as any).deleteArea;
+      delete (window as any).mapEditorUndo;
+      delete (window as any).mapEditorRedo;
+      delete (window as any).mapEditorClear;
+    };
+  }, [handleUndo, handleRedo, handleClearBoundary, saveToGlobalHistory]);
 
   // Function to find the best insertion point for a new boundary point
   const findInsertionIndex = (clickLat: number, clickLng: number, coords: number[][]): number => {
