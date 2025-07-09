@@ -582,7 +582,7 @@ export default function PropertyDetailPage() {
                 onClick={() => setShowSidebar(false)}
                 className="text-gray-500 hover:text-gray-700 mr-2"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-6 w-6" />
               </Button>
               <h2 className="text-sm font-medium">Dölj panel</h2>
             </div>
