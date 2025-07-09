@@ -201,8 +201,8 @@ export default function PropertyDetailPage() {
   const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
-  const [showWeHuntStands, setShowWeHuntStands] = useState(true);
-  const [showHuntingStands, setShowHuntingStands] = useState(true);
+  const [showWeHuntStands, setShowWeHuntStands] = useState(false);
+  const [showHuntingStands, setShowHuntingStands] = useState(false);
   const [showHunts, setShowHunts] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
   const [drawingMode, setDrawingMode] = useState<'area' | 'stand' | null>(null);
@@ -256,6 +256,14 @@ export default function PropertyDetailPage() {
       return res.json();
     }),
     enabled: !!params?.id,
+  });
+
+  const { data: backgroundImage } = useQuery({
+    queryKey: ['/api/admin/general-background'],
+    queryFn: () => fetch('/api/admin/general-background').then(res => {
+      if (!res.ok) throw new Error('Failed to fetch background');
+      return res.json();
+    }),
   });
 
   // Handle drawing completion
@@ -366,8 +374,16 @@ export default function PropertyDetailPage() {
   return (
     <>
       <Navigation />
-      <div className="h-screen flex pt-16 bg-gray-50">
-        {/* Left Column - Large Map */}
+      <div 
+        className="h-screen flex pt-16 bg-gray-50"
+        style={{
+          backgroundImage: backgroundImage?.imageUrl ? `url(${backgroundImage.imageUrl})` : 'none',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        {/* Left Column - Large Map and Statistics */}
         <div className="flex-1 flex flex-col">
           <div className="bg-white border-b border-gray-200 p-4">
             <div className="flex items-center justify-between">
@@ -513,6 +529,48 @@ export default function PropertyDetailPage() {
                 ))}
             </MapContainer>
           </div>
+          
+          {/* Statistics Section - Below Map */}
+          <div className="bg-white border-t border-gray-200 p-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Basic Statistics */}
+              <div className="space-y-3">
+                <h3 className="font-medium text-sm">Statistik</h3>
+                <div className="space-y-2">
+                  <div className="flex justify-between text-sm">
+                    <span>Totalt antal jakter:</span>
+                    <span className="font-medium">{hunts.length}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span>Områden:</span>
+                    <span className="font-medium">{areas.length}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span>Pass:</span>
+                    <span className="font-medium">{huntingStands.length}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pass Statistics Chart */}
+              {getStatisticsData().length > 0 && (
+                <div className="space-y-3">
+                  <h3 className="font-medium text-sm">Pass statistik</h3>
+                  <div className="h-32">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={getStatisticsData()}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="name" fontSize={10} />
+                        <YAxis fontSize={10} />
+                        <RechartsTooltip />
+                        <Bar dataKey="count" fill="#16a34a" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Right Column - Scrollable Content */}
@@ -554,6 +612,31 @@ export default function PropertyDetailPage() {
               </div>
             </div>
 
+            {/* Species Filter - Right under Vilt */}
+            <div className="space-y-3">
+              <h3 className="font-medium text-sm">Artfilter</h3>
+              <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Välj art" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Alla arter</SelectItem>
+                  {Object.entries(SPECIES_CATEGORIES).map(([category, species]) => (
+                    <div key={category}>
+                      <div className="px-2 py-1 text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        {category}
+                      </div>
+                      {species.map((speciesName) => (
+                        <SelectItem key={speciesName} value={speciesName}>
+                          {speciesName}
+                        </SelectItem>
+                      ))}
+                    </div>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
             {/* Drawing Controls */}
             <div className="space-y-3">
               <h3 className="font-medium text-sm">Lägg till</h3>
@@ -584,24 +667,6 @@ export default function PropertyDetailPage() {
               )}
             </div>
 
-            {/* Species Filter */}
-            <div className="space-y-3">
-              <h3 className="font-medium text-sm">Artfilter</h3>
-              <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Välj art" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">Alla arter</SelectItem>
-                  {getUniqueSpecies().map((species) => (
-                    <SelectItem key={species} value={species}>
-                      {species}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
             {/* Species List */}
             <div className="space-y-3">
               <h3 className="font-medium text-sm">Artlista</h3>
@@ -617,43 +682,6 @@ export default function PropertyDetailPage() {
                 })}
               </div>
             </div>
-
-            {/* Statistics */}
-            <div className="space-y-3">
-              <h3 className="font-medium text-sm">Statistik</h3>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Totalt antal jakter:</span>
-                  <span className="font-medium">{hunts.length}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Områden:</span>
-                  <span className="font-medium">{areas.length}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Pass:</span>
-                  <span className="font-medium">{huntingStands.length}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Pass Statistics Chart */}
-            {getStatisticsData().length > 0 && (
-              <div className="space-y-3">
-                <h3 className="font-medium text-sm">Pass statistik</h3>
-                <div className="h-48">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={getStatisticsData()}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="name" fontSize={12} />
-                      <YAxis fontSize={12} />
-                      <RechartsTooltip />
-                      <Bar dataKey="count" fill="#16a34a" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-            )}
 
             {/* Member Management */}
             <div className="space-y-3">
