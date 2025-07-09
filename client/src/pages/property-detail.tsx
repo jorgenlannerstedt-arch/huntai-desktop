@@ -821,7 +821,7 @@ export default function PropertyDetailPage() {
 
             {/* Statistics Section */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Statistik</h3>
+              <h3 className="font-bold text-sm">Statistik</h3>
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>Område:</span>
