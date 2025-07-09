@@ -109,19 +109,23 @@ function MapResizer() {
   return null;
 }
 
-function FitBounds({ bounds }: { bounds?: number[][] }) {
+function FitBounds({ bounds, sidebarVisible }: { bounds?: number[][], sidebarVisible?: boolean }) {
   const map = useMap();
   
   useEffect(() => {
     if (bounds && bounds.length > 0) {
       try {
         const leafletBounds = L.latLngBounds(bounds as [number, number][]);
-        map.fitBounds(leafletBounds, { padding: [20, 20] });
+        // Adjust padding based on sidebar visibility
+        const paddingOptions = sidebarVisible 
+          ? { paddingTopLeft: [20, 20], paddingBottomRight: [320, 20] } // Extra padding for sidebar
+          : { padding: [20, 20] };
+        map.fitBounds(leafletBounds, paddingOptions);
       } catch (error) {
         console.error('Error fitting bounds:', error);
       }
     }
-  }, [map, bounds]);
+  }, [map, bounds, sidebarVisible]);
   
   return null;
 }
@@ -461,6 +465,7 @@ export default function PropertyDetailPage() {
               {/* Auto-fit bounds when property loads */}
               <FitBounds 
                 bounds={property.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? property.boundaryCoordinates : undefined}
+                sidebarVisible={showSidebar}
               />
               
               <DrawingHandler 
@@ -578,8 +583,11 @@ export default function PropertyDetailPage() {
           <div className="absolute top-0 right-0 w-80 h-full bg-white shadow-lg overflow-y-auto z-20">
           <div className="p-4 space-y-6">
             
-            {/* Close Button - Top Right */}
-            <div className="flex justify-end mb-4">
+            {/* Header with hunting ground name and close button */}
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-bold text-gray-900">
+                Jaktmark – Importerat område
+              </h3>
               <Button
                 variant="outline"
                 size="sm"
@@ -588,13 +596,6 @@ export default function PropertyDetailPage() {
               >
                 <X className="h-4 w-4" />
               </Button>
-            </div>
-            
-            {/* Hunting Ground Name */}
-            <div className="mb-3">
-              <h3 className="text-sm text-gray-600 text-left">
-                Jaktmark – Importerat område
-              </h3>
             </div>
             
             {/* Sidebar Header */}
