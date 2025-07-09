@@ -397,18 +397,7 @@ export default function PropertyDetailPage() {
       <div className="h-screen flex bg-gray-50">
         {/* Left Column - Fullscreen Map */}
         <div className="flex-1 relative">
-          {/* Close Button - Top Left */}
-          <div className="absolute top-4 left-4 z-10">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setLocation('/properties')}
-              className="bg-white shadow-md hover:bg-gray-50"
-            >
-              <ChevronLeft className="h-4 w-4 mr-1" />
-              Stäng
-            </Button>
-          </div>
+
           
 
           
@@ -568,10 +557,19 @@ export default function PropertyDetailPage() {
           <div className="p-4 space-y-6">
             
             {/* Main Title */}
-            <div className="text-center border-b pb-4">
+            <div className="relative text-center border-b pb-4">
               <h1 className="text-lg font-bold text-gray-900">
                 Jaktmark – Importerat område
               </h1>
+              {/* Close Button - Top Right */}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setLocation('/properties')}
+                className="absolute top-0 right-0 bg-red-50 border-red-200 text-red-600 hover:bg-red-100 hover:text-red-700"
+              >
+                <X className="h-4 w-4" />
+              </Button>
             </div>
             
             {/* Sidebar Header */}
