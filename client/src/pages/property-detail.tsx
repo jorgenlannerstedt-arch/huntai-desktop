@@ -452,29 +452,40 @@ export default function PropertyDetailPage() {
                 />
               )}
               
-              {showWeHuntStands && areas && areas.map((area: any) => (
-                <Polygon
-                  key={area.id}
-                  positions={area.coordinates}
-                  color="green"
-                  fillColor="green"
-                  fillOpacity={0.2}
-                  weight={2}
-                />
-              ))}
+              {showWeHuntStands && areas && areas.map((area: any) => {
+                const coordinates = area.boundaryCoordinates || area.coordinates;
+                if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
+                  return null;
+                }
+                return (
+                  <Polygon
+                    key={area.id}
+                    positions={coordinates}
+                    color="green"
+                    fillColor="green"
+                    fillOpacity={0.2}
+                    weight={2}
+                  />
+                );
+              })}
               
-              {showHuntingStands && huntingStands && huntingStands.map((stand: any) => (
-                <Marker
-                  key={stand.id}
-                  position={[stand.latitude, stand.longitude]}
-                  icon={huntingStandIcon}
-                >
-                  <Popup>
-                    <span className="font-medium">{stand.name}</span>
-                    {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-                  </Popup>
-                </Marker>
-              ))}
+              {showHuntingStands && huntingStands && huntingStands.map((stand: any) => {
+                if (!stand.latitude || !stand.longitude) {
+                  return null;
+                }
+                return (
+                  <Marker
+                    key={stand.id}
+                    position={[stand.latitude, stand.longitude]}
+                    icon={huntingStandIcon}
+                  >
+                    <Popup>
+                      <span className="font-medium">{stand.name}</span>
+                      {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                    </Popup>
+                  </Marker>
+                );
+              })}
               
               {showHeatmap && hunts && Array.isArray(hunts) && hunts.length > 0 && (
                 <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
@@ -485,6 +496,7 @@ export default function PropertyDetailPage() {
                   if (selectedSpecies === 'all') return true;
                   return hunt.species === selectedSpecies;
                 })
+                .filter((hunt: Hunt) => hunt.latitude && hunt.longitude)
                 .map((hunt: Hunt) => (
                   <Marker
                     key={hunt.id}
