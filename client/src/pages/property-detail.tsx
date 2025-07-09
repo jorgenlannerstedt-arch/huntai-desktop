@@ -20,6 +20,7 @@ import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import QRCodeComponent from "@/components/qr-code";
+import FullscreenMapEditor from "@/components/fullscreen-map-editor";
 
 interface PropertyDetailData {
   id: number;
@@ -210,6 +211,7 @@ export default function PropertyDetailPage() {
   const [showInviteDialog, setShowInviteDialog] = useState(false);
   const [inviteEmails, setInviteEmails] = useState("");
   const [showMembersDialog, setShowMembersDialog] = useState(false);
+  const [showFullscreenEditor, setShowFullscreenEditor] = useState(false);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -336,6 +338,23 @@ export default function PropertyDetailPage() {
       name,
       count
     }));
+  };
+
+  const getHuntsByYear = () => {
+    if (!hunts || !Array.isArray(hunts)) return [];
+    
+    const huntsByYear = hunts.reduce((acc: any, hunt: Hunt) => {
+      const year = new Date(hunt.huntDate).getFullYear();
+      acc[year] = (acc[year] || 0) + 1;
+      return acc;
+    }, {});
+    
+    return Object.entries(huntsByYear)
+      .map(([year, count]) => ({
+        year: year,
+        count: count
+      }))
+      .sort((a, b) => a.year.localeCompare(b.year));
   };
 
   if (isLoading) {
@@ -532,7 +551,7 @@ export default function PropertyDetailPage() {
           
           {/* Statistics Section - Below Map */}
           <div className="bg-white border-t border-gray-200 p-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-4">
               {/* Basic Statistics */}
               <div className="space-y-3">
                 <h3 className="font-medium text-sm">Statistik</h3>
@@ -542,8 +561,8 @@ export default function PropertyDetailPage() {
                     <span className="font-medium">{hunts.length}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span>Områden:</span>
-                    <span className="font-medium">{areas.length}</span>
+                    <span>Vilt:</span>
+                    <span className="font-medium">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span>Pass:</span>
@@ -552,23 +571,40 @@ export default function PropertyDetailPage() {
                 </div>
               </div>
 
-              {/* Pass Statistics Chart */}
-              {getStatisticsData().length > 0 && (
+              {/* Charts Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Pass Statistics Chart */}
                 <div className="space-y-3">
-                  <h3 className="font-medium text-sm">Pass statistik</h3>
-                  <div className="h-32">
+                  <h3 className="font-medium text-sm">Mest framgångsrika Pass</h3>
+                  <div className="h-48">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={getStatisticsData()}>
+                      <BarChart data={getStatisticsData()} layout="horizontal">
                         <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="name" fontSize={10} />
-                        <YAxis fontSize={10} />
+                        <XAxis type="number" fontSize={10} />
+                        <YAxis type="category" dataKey="name" fontSize={10} width={60} />
                         <RechartsTooltip />
                         <Bar dataKey="count" fill="#16a34a" />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
-              )}
+
+                {/* Hunt Per Year Chart */}
+                <div className="space-y-3">
+                  <h3 className="font-medium text-sm">Jakter per år i Område</h3>
+                  <div className="h-48">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={getHuntsByYear()}>
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="year" fontSize={10} />
+                        <YAxis fontSize={10} />
+                        <RechartsTooltip />
+                        <Bar dataKey="count" fill="#3b82f6" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -642,6 +678,15 @@ export default function PropertyDetailPage() {
               <h3 className="font-medium text-sm">Lägg till</h3>
               <div className="space-y-2">
                 <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowFullscreenEditor(true)}
+                  className="w-full text-xs justify-start"
+                >
+                  <Edit className="h-3 w-3 mr-1" />
+                  Justera område
+                </Button>
+                <Button
                   variant={drawingMode === 'area' ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setDrawingMode(drawingMode === 'area' ? null : 'area')}
@@ -670,16 +715,24 @@ export default function PropertyDetailPage() {
             {/* Species List */}
             <div className="space-y-3">
               <h3 className="font-medium text-sm">Artlista</h3>
-              <div className="space-y-2">
-                {getUniqueSpecies().map((species) => {
-                  const speciesCount = hunts.filter((hunt: Hunt) => hunt.species === species).length;
-                  return (
-                    <div key={species} className="flex items-center justify-between text-sm">
-                      <span>{species}</span>
-                      <Badge variant="outline">{speciesCount}</Badge>
+              <div className="space-y-1">
+                {Object.entries(SPECIES_CATEGORIES).map(([category, species]) => (
+                  <div key={category} className="space-y-1">
+                    <div className="text-xs font-bold text-gray-600 uppercase tracking-wider py-1">
+                      {category}
                     </div>
-                  );
-                })}
+                    {species.map((speciesName) => {
+                      const speciesCount = hunts.filter((hunt: Hunt) => hunt.species === speciesName).length;
+                      if (speciesCount === 0) return null;
+                      return (
+                        <div key={speciesName} className="flex items-center justify-between text-sm pl-2">
+                          <span>{speciesName}</span>
+                          <Badge variant="outline">{speciesCount}</Badge>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -693,7 +746,7 @@ export default function PropertyDetailPage() {
                 </div>
                 <div className="flex justify-between">
                   <span>Medlemmar:</span>
-                  <span className="font-medium">{members.length - 1}</span>
+                  <span className="font-medium">{Math.max(0, members.length - 1)}</span>
                 </div>
               </div>
               <div className="space-y-2">
@@ -800,6 +853,61 @@ export default function PropertyDetailPage() {
             </div>
           </DialogContent>
         </Dialog>
+        
+        {/* Fullscreen Map Editor */}
+        <FullscreenMapEditor
+          isOpen={showFullscreenEditor}
+          onClose={() => setShowFullscreenEditor(false)}
+          property={property}
+          existingAreas={areas}
+          huntingStands={huntingStands}
+          onSave={(coordinates, center) => {
+            fetch(`/api/properties/${property.id}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                boundaryCoordinates: coordinates,
+                centerLatitude: center.lat,
+                centerLongitude: center.lng
+              })
+            }).then(() => {
+              queryClient.invalidateQueries({ queryKey: ['/api/properties', property.id] });
+              toast({
+                title: "Område uppdaterat",
+                description: "Jaktmarkens gränser har uppdaterats.",
+              });
+              setShowFullscreenEditor(false);
+            });
+          }}
+          onStandUpdate={(stand) => {
+            fetch(`/api/hunting-stands/${stand.id}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: stand.name,
+                latitude: stand.latitude,
+                longitude: stand.longitude
+              })
+            }).then(() => {
+              queryClient.invalidateQueries({ queryKey: ['/api/properties', property.id, 'stands'] });
+              toast({
+                title: "Pass uppdaterat",
+                description: "Pass har uppdaterats.",
+              });
+            });
+          }}
+          onStandDelete={(standId) => {
+            fetch(`/api/hunting-stands/${standId}`, {
+              method: 'DELETE'
+            }).then(() => {
+              queryClient.invalidateQueries({ queryKey: ['/api/properties', property.id, 'stands'] });
+              toast({
+                title: "Pass borttaget",
+                description: "Pass har tagits bort.",
+              });
+            });
+          }}
+        />
       </div>
     </>
   );
