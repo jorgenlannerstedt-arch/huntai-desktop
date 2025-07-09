@@ -584,7 +584,7 @@ export default function PropertyDetailPage() {
               >
                 <ChevronRight className="h-8 w-8" />
               </Button>
-              <h2 className="text-sm font-medium">Dölj panel</h2>
+              <h2 className="text-sm font-medium translate-y-0.5">Dölj panel</h2>
             </div>
             
             {/* Map Controls */}
