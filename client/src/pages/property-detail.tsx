@@ -455,7 +455,7 @@ export default function PropertyDetailPage() {
 
           
           {/* Map Controls - Top Right */}
-          <div className={`absolute top-4 z-10 flex gap-2 ${showSidebar ? 'right-96' : 'right-4'}`}>
+          <div className="absolute top-4 right-4 z-10 flex gap-2" style={{ marginRight: showSidebar ? '340px' : '0px' }}>
             <Button
               variant="outline"
               size="sm"
