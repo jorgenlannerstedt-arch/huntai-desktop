@@ -647,7 +647,7 @@ export default function PropertyDetailPage() {
                 
                 {/* Pass Search - Only show when Pass toggle is active */}
                 {showHuntingStands && (
-                  <div className="pl-4 space-y-2">
+                  <div className="space-y-2">
                     <Input
                       placeholder="Sök Pass..."
                       value={searchTerm}
