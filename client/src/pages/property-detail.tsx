@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
-import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip as LeafletTooltip, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip as LeafletTooltip, useMap, useMapEvents, ZoomControl } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import "leaflet.heat";
@@ -480,6 +480,7 @@ export default function PropertyDetailPage() {
               zoom={13}
               className="w-full h-full"
               style={{ height: '100%' }}
+              zoomControl={false}
             >
               {mapType === 'street' ? (
                 <TileLayer
@@ -493,6 +494,9 @@ export default function PropertyDetailPage() {
                 />
               )}
               <MapResizer />
+              
+              {/* Custom Zoom Control - Right Side */}
+              <ZoomControl position="bottomright" />
               
               {/* Auto-fit bounds when property loads */}
               <FitBounds 
