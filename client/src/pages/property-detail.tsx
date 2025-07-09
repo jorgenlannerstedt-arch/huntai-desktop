@@ -585,9 +585,14 @@ export default function PropertyDetailPage() {
             
             {/* Header with hunting ground name and close button */}
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold text-gray-900">
-                Jaktmark – Importerat område
-              </h3>
+              <div>
+                <h3 className="text-lg font-bold text-gray-900">
+                  Jaktmark
+                </h3>
+                <p className="text-sm text-gray-600">
+                  Importerat område
+                </p>
+              </div>
               <Button
                 variant="outline"
                 size="sm"
