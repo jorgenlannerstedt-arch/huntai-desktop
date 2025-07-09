@@ -235,6 +235,7 @@ export default function PropertyDetailPage() {
   const [newMemberEmail, setNewMemberEmail] = useState("");
   const [newMemberRole, setNewMemberRole] = useState("member");
   const [showSidebar, setShowSidebar] = useState(true);
+  const [showPassNames, setShowPassNames] = useState(false);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -568,6 +569,11 @@ export default function PropertyDetailPage() {
                         <span className="font-medium">{stand.name}</span>
                         {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
                       </Popup>
+                      {showPassNames && (
+                        <LeafletTooltip permanent direction="bottom" offset={[0, 10]}>
+                          <span className="text-xs font-medium">{stand.name}</span>
+                        </LeafletTooltip>
+                      )}
                     </Marker>
                   );
                 })}
@@ -687,6 +693,13 @@ export default function PropertyDetailPage() {
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="text-sm w-full"
                     />
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-gray-600">Visa Pass namn</span>
+                      <Switch
+                        checked={showPassNames}
+                        onCheckedChange={setShowPassNames}
+                      />
+                    </div>
                   </div>
                 )}
                 <div className="flex items-center justify-between">
