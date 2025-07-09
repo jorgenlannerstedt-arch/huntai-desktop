@@ -652,7 +652,7 @@ export default function PropertyDetailPage() {
                       placeholder="Sök Pass..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="text-sm"
+                      className="text-sm w-full"
                     />
                   </div>
                 )}
