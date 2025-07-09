@@ -479,7 +479,7 @@ export default function PropertyDetailPage() {
             <MapContainer
               center={getMapCenter()}
               zoom={13}
-              className="w-full h-full"
+              className={`w-full h-full ${showSidebar ? 'sidebar-visible' : 'sidebar-hidden'}`}
               style={{ height: '100%' }}
               zoomControl={false}
             >
@@ -497,7 +497,7 @@ export default function PropertyDetailPage() {
               <MapResizer />
               
               {/* Custom Zoom Control - Positioned to avoid sidebar */}
-              <ZoomControl position={showSidebar ? "bottomleft" : "bottomright"} />
+              <ZoomControl position="bottomright" />
               
               {/* Auto-fit bounds when property loads */}
               <FitBounds 

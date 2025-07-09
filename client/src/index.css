@@ -45,8 +45,14 @@
 }
 
 /* Adjust zoom controls to avoid sidebar collision */
-.leaflet-control-zoom.leaflet-bar.leaflet-control {
+.sidebar-visible .leaflet-control-zoom.leaflet-bar.leaflet-control {
   margin-right: 340px !important;
+  transition: margin-right 0.3s ease;
+}
+
+.sidebar-hidden .leaflet-control-zoom.leaflet-bar.leaflet-control {
+  margin-right: 10px !important;
+  transition: margin-right 0.3s ease;
 }
 
 /* Ensure dialog content has proper z-index */
