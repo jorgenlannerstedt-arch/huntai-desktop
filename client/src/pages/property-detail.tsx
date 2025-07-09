@@ -659,12 +659,12 @@ export default function PropertyDetailPage() {
                   <SelectItem value="all">Alla arter</SelectItem>
                   {Object.entries(SPECIES_CATEGORIES).map(([category, species]) => (
                     <div key={category}>
-                      <div className="px-2 py-1 text-xs font-bold text-gray-500 uppercase tracking-wider">
+                      <div className="px-2 py-1 text-xs font-bold text-gray-500">
                         {category}
                       </div>
                       {species.map((speciesName) => (
                         <SelectItem key={speciesName} value={speciesName}>
-                          {speciesName}
+                          <span className="pl-2">{speciesName}</span>
                         </SelectItem>
                       ))}
                     </div>
@@ -712,29 +712,7 @@ export default function PropertyDetailPage() {
               )}
             </div>
 
-            {/* Species List */}
-            <div className="space-y-3">
-              <h3 className="font-medium text-sm">Artlista</h3>
-              <div className="space-y-1">
-                {Object.entries(SPECIES_CATEGORIES).map(([category, species]) => (
-                  <div key={category} className="space-y-1">
-                    <div className="text-xs font-bold text-gray-600 uppercase tracking-wider py-1">
-                      {category}
-                    </div>
-                    {species.map((speciesName) => {
-                      const speciesCount = hunts.filter((hunt: Hunt) => hunt.species === speciesName).length;
-                      if (speciesCount === 0) return null;
-                      return (
-                        <div key={speciesName} className="flex items-center justify-between text-sm pl-2">
-                          <span>{speciesName}</span>
-                          <Badge variant="outline">{speciesCount}</Badge>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-            </div>
+
 
             {/* Member Management */}
             <div className="space-y-3">
