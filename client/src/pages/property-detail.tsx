@@ -395,7 +395,7 @@ export default function PropertyDetailPage() {
     <>
       <Navigation />
       <div 
-        className="h-screen flex pt-16 bg-gray-50"
+        className="h-screen flex pt-12 bg-gray-50"
         style={{
           backgroundImage: backgroundImage?.imageUrl ? `url(${backgroundImage.imageUrl})` : 'none',
           backgroundSize: 'cover',
@@ -405,9 +405,9 @@ export default function PropertyDetailPage() {
       >
         {/* Left Column - Full Map */}
         <div className="flex-1 flex flex-col">
-          <div className="bg-white border-b border-gray-200 p-4">
+          <div className="bg-white border-b border-gray-200 p-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -417,9 +417,10 @@ export default function PropertyDetailPage() {
                   <ChevronLeft className="h-4 w-4 mr-1" />
                   Tillbaka
                 </Button>
-                <h1 className="text-xl font-bold text-gray-900">
+                <h1 className="text-lg font-bold text-gray-900">
                   {property.name}
                 </h1>
+                <span className="text-sm text-gray-500">Importerat område</span>
               </div>
               <div className="flex items-center gap-2">
                 <Button
