@@ -44,6 +44,11 @@
   z-index: 3 !important;
 }
 
+/* Adjust zoom controls to avoid sidebar collision */
+.leaflet-control-zoom.leaflet-bar.leaflet-control {
+  margin-right: 340px !important;
+}
+
 /* Ensure dialog content has proper z-index */
 [data-radix-dialog-content] {
   z-index: 50 !important;
