@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ChevronLeft, ChevronRight, Users, Calendar, Clock, MapPin, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload } from "lucide-react";
+import { ChevronLeft, ChevronRight, Users, Calendar, Clock, MapPin, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload, Eye, EyeOff } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
@@ -660,28 +660,37 @@ export default function PropertyDetailPage() {
             
             {/* Map Controls */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Visa på karta</h3>
+              <h3 className="font-medium text-sm">Lager</h3>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Område</span>
-                  <Switch
-                    checked={showWeHuntBoundaries}
-                    onCheckedChange={setShowWeHuntBoundaries}
-                  />
+                  <span className="text-sm">Markgränser</span>
+                  <Button
+                    variant={showWeHuntBoundaries ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowWeHuntBoundaries(!showWeHuntBoundaries)}
+                  >
+                    {showWeHuntBoundaries ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Såt</span>
-                  <Switch
-                    checked={showWeHuntStands}
-                    onCheckedChange={setShowWeHuntStands}
-                  />
+                  <span className="text-sm">Jaktområden</span>
+                  <Button
+                    variant={showWeHuntStands ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowWeHuntStands(!showWeHuntStands)}
+                  >
+                    {showWeHuntStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Pass</span>
-                  <Switch
-                    checked={showHuntingStands}
-                    onCheckedChange={setShowHuntingStands}
-                  />
+                  <span className="text-sm">Jaktpass</span>
+                  <Button
+                    variant={showHuntingStands ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowHuntingStands(!showHuntingStands)}
+                  >
+                    {showHuntingStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
                 </div>
                 
                 {/* Pass Search - Only show when Pass toggle is active */}
@@ -695,19 +704,25 @@ export default function PropertyDetailPage() {
                     />
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-gray-600">Visa Pass namn</span>
-                      <Switch
-                        checked={showPassNames}
-                        onCheckedChange={setShowPassNames}
-                      />
+                      <Button
+                        variant={showPassNames ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setShowPassNames(!showPassNames)}
+                      >
+                        {showPassNames ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                      </Button>
                     </div>
                   </div>
                 )}
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Vilt</span>
-                  <Switch
-                    checked={showHunts}
-                    onCheckedChange={setShowHunts}
-                  />
+                  <Button
+                    variant={showHunts ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setShowHunts(!showHunts)}
+                  >
+                    {showHunts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                  </Button>
                 </div>
               </div>
             </div>
