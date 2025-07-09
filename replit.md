@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 09, 2025: ✓ COMPLETED: Added Pass search function under Pass toggle - users can now search for specific hunting stands by name when Pass toggle is active, with real-time filtering on the map display
 - July 09, 2025: ✓ COMPLETED: Fixed Artfilter dropdown design to match "Nytt vilt" page - updated category styling with proper gray background, font weights, and consistent capitalization for both categories and species names
 - July 09, 2025: ✓ COMPLETED: Changed section heading from "Redigera" to "Redigera kartan" for better clarity about the map editing functionality
 - July 09, 2025: ✓ COMPLETED: Simplified button text in Redigera section - changed "Justera område" to "Område", "Lägg till Såt" to "Såt", and "Lägg till Pass" to "Pass" for cleaner, more concise interface

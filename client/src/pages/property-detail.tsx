@@ -206,6 +206,7 @@ export default function PropertyDetailPage() {
   const [showHuntingStands, setShowHuntingStands] = useState(false);
   const [showHunts, setShowHunts] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
+  const [searchTerm, setSearchTerm] = useState<string>('');
   const [drawingMode, setDrawingMode] = useState<'area' | 'stand' | null>(null);
   const [drawingCoordinates, setDrawingCoordinates] = useState<number[][]>([]);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
@@ -504,23 +505,28 @@ export default function PropertyDetailPage() {
                 );
               })}
               
-              {showHuntingStands && huntingStands && huntingStands.map((stand: any) => {
-                if (!stand.latitude || !stand.longitude) {
-                  return null;
-                }
-                return (
-                  <Marker
-                    key={stand.id}
-                    position={[stand.latitude, stand.longitude]}
-                    icon={huntingStandIcon}
-                  >
-                    <Popup>
-                      <span className="font-medium">{stand.name}</span>
-                      {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-                    </Popup>
-                  </Marker>
-                );
-              })}
+              {showHuntingStands && huntingStands && huntingStands
+                .filter((stand: any) => 
+                  searchTerm === "" || 
+                  stand.name.toLowerCase().includes(searchTerm.toLowerCase())
+                )
+                .map((stand: any) => {
+                  if (!stand.latitude || !stand.longitude) {
+                    return null;
+                  }
+                  return (
+                    <Marker
+                      key={stand.id}
+                      position={[stand.latitude, stand.longitude]}
+                      icon={huntingStandIcon}
+                    >
+                      <Popup>
+                        <span className="font-medium">{stand.name}</span>
+                        {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                      </Popup>
+                    </Marker>
+                  );
+                })}
               
               {showHeatmap && hunts && Array.isArray(hunts) && hunts.length > 0 && (
                 <HeatmapLayer hunts={hunts} selectedSpecies={selectedSpecies} />
@@ -638,6 +644,18 @@ export default function PropertyDetailPage() {
                     onCheckedChange={setShowHuntingStands}
                   />
                 </div>
+                
+                {/* Pass Search - Only show when Pass toggle is active */}
+                {showHuntingStands && (
+                  <div className="pl-4 space-y-2">
+                    <Input
+                      placeholder="Sök Pass..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="text-sm"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Vilt</span>
                   <Switch
