@@ -575,16 +575,16 @@ export default function PropertyDetailPage() {
             </div>
             
             {/* Sidebar Header */}
-            <div className="flex items-center justify-between border-b pb-3">
-              <h2 className="text-lg font-semibold">Kontroller</h2>
+            <div className="flex items-center border-b pb-3">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSidebar(false)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-gray-500 hover:text-gray-700 mr-2"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-5 w-5" />
               </Button>
+              <h2 className="text-lg font-semibold">Dölj panel</h2>
             </div>
             
             {/* Map Controls */}
