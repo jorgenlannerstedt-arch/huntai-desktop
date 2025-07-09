@@ -213,6 +213,7 @@ export default function PropertyDetailPage() {
   const [showFullscreenEditor, setShowFullscreenEditor] = useState(false);
   const [newMemberEmail, setNewMemberEmail] = useState("");
   const [newMemberRole, setNewMemberRole] = useState("member");
+  const [showSidebar, setShowSidebar] = useState(true);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -393,55 +394,52 @@ export default function PropertyDetailPage() {
 
   return (
     <>
-      <Navigation />
-      <div 
-        className="h-screen flex pt-12 bg-gray-50"
-        style={{
-          backgroundImage: backgroundImage?.imageUrl ? `url(${backgroundImage.imageUrl})` : 'none',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        {/* Left Column - Full Map */}
-        <div className="flex-1 flex flex-col">
-          <div className="bg-white border-b border-gray-200 p-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setLocation('/properties')}
-                  className="text-gray-600 hover:text-gray-900"
-                >
-                  <ChevronLeft className="h-4 w-4 mr-1" />
-                  Tillbaka
-                </Button>
-                <h1 className="text-lg font-bold text-gray-900">
-                  {property.name}
-                </h1>
-                <span className="text-sm text-gray-500">Importerat område</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setMapType(mapType === 'street' ? 'satellite' : 'street')}
-                >
-                  {mapType === 'street' ? 'Satellit' : 'Karta'}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowHeatmap(!showHeatmap)}
-                >
-                  {showHeatmap ? 'Markörer' : 'Heatmap'}
-                </Button>
-              </div>
+      <div className="h-screen flex bg-gray-50">
+        {/* Left Column - Fullscreen Map */}
+        <div className="flex-1 relative">
+          {/* Close Button - Top Left */}
+          <div className="absolute top-4 left-4 z-10">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLocation('/properties')}
+              className="bg-white shadow-md hover:bg-gray-50"
+            >
+              <ChevronLeft className="h-4 w-4 mr-1" />
+              Stäng
+            </Button>
+          </div>
+          
+          {/* Title - Top Center */}
+          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-10">
+            <div className="bg-white px-4 py-2 rounded-lg shadow-md">
+              <h1 className="text-lg font-bold text-gray-900">
+                Jaktmark – Importerat område
+              </h1>
             </div>
           </div>
           
-          <div className="flex-1 relative">
+          {/* Map Controls - Top Right */}
+          <div className="absolute top-4 right-4 z-10 flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setMapType(mapType === 'street' ? 'satellite' : 'street')}
+              className="bg-white shadow-md hover:bg-gray-50"
+            >
+              {mapType === 'street' ? 'Satellit' : 'Karta'}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowHeatmap(!showHeatmap)}
+              className="bg-white shadow-md hover:bg-gray-50"
+            >
+              {showHeatmap ? 'Markörer' : 'Heatmap'}
+            </Button>
+          </div>
+          
+          <div className="w-full h-full">
             <MapContainer
               center={getMapCenter()}
               zoom={15}
@@ -557,9 +555,37 @@ export default function PropertyDetailPage() {
           </div>
         </div>
 
-        {/* Right Column - Scrollable Content */}
-        <div className="w-80 bg-white border-l border-gray-200 overflow-y-auto">
+        {/* Sidebar Toggle Button - When Hidden */}
+        {!showSidebar && (
+          <div className="absolute top-4 right-4 z-30">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowSidebar(true)}
+              className="bg-white shadow-md hover:bg-gray-50"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
+
+        {/* Right Sidebar - Overlay */}
+        {showSidebar && (
+          <div className="absolute top-0 right-0 w-80 h-full bg-white shadow-lg overflow-y-auto z-20">
           <div className="p-4 space-y-6">
+            
+            {/* Sidebar Header */}
+            <div className="flex items-center justify-between border-b pb-3">
+              <h2 className="text-lg font-semibold">Kontroller</h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowSidebar(false)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
             
             {/* Map Controls */}
             <div className="space-y-3">
@@ -737,6 +763,7 @@ export default function PropertyDetailPage() {
 
           </div>
         </div>
+        )}
 
         {/* Members Management Dialog */}
         <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
