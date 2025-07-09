@@ -403,7 +403,7 @@ export default function PropertyDetailPage() {
           backgroundRepeat: 'no-repeat'
         }}
       >
-        {/* Left Column - Large Map and Statistics */}
+        {/* Left Column - Full Map */}
         <div className="flex-1 flex flex-col">
           <div className="bg-white border-b border-gray-200 p-4">
             <div className="flex items-center justify-between">
@@ -554,65 +554,6 @@ export default function PropertyDetailPage() {
                 ))}
             </MapContainer>
           </div>
-          
-          {/* Statistics Section - Below Map */}
-          <div className="bg-white border-t border-gray-200 p-4">
-            <div className="space-y-4">
-              {/* Basic Statistics */}
-              <div className="space-y-3">
-                <h3 className="font-medium text-sm">Statistik</h3>
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Totalt antal jakter:</span>
-                    <span className="font-medium">{hunts.length}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span>Vilt:</span>
-                    <span className="font-medium">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length}</span>
-                  </div>
-                  <div className="flex justify-between text-sm">
-                    <span>Pass:</span>
-                    <span className="font-medium">{huntingStands.length}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Charts Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Pass Statistics Chart */}
-                <div className="space-y-3">
-                  <h3 className="font-medium text-sm">Mest framgångsrika Pass</h3>
-                  <div className="h-48">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={getStatisticsData()} layout="horizontal">
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis type="number" fontSize={10} />
-                        <YAxis type="category" dataKey="name" fontSize={10} width={60} />
-                        <RechartsTooltip />
-                        <Bar dataKey="count" fill="#16a34a" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-
-                {/* Hunt Per Year Chart */}
-                <div className="space-y-3">
-                  <h3 className="font-medium text-sm">Jakter per år i Område</h3>
-                  <div className="h-48">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={getHuntsByYear()}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis dataKey="year" fontSize={10} />
-                        <YAxis fontSize={10} />
-                        <RechartsTooltip />
-                        <Bar dataKey="count" fill="#3b82f6" />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Right Column - Scrollable Content */}
@@ -755,6 +696,41 @@ export default function PropertyDetailPage() {
                   <Users className="h-3 w-3 mr-1" />
                   Hantera medlemmar
                 </Button>
+              </div>
+            </div>
+
+            {/* Statistics Section */}
+            <div className="space-y-3">
+              <h3 className="font-medium text-sm">Statistik</h3>
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>Totalt antal jakter:</span>
+                  <span className="font-medium">{hunts.length}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span>Vilt:</span>
+                  <span className="font-medium">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span>Pass:</span>
+                  <span className="font-medium">{huntingStands.length}</span>
+                </div>
+              </div>
+
+              {/* Pass Statistics Chart */}
+              <div className="space-y-2">
+                <h4 className="font-medium text-xs">Mest framgångsrika Pass</h4>
+                <div className="h-32">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={getStatisticsData()} layout="horizontal">
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis type="number" fontSize={8} />
+                      <YAxis type="category" dataKey="name" fontSize={8} width={40} />
+                      <RechartsTooltip />
+                      <Bar dataKey="count" fill="#16a34a" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
             </div>
 
