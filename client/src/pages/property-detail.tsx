@@ -675,7 +675,7 @@ export default function PropertyDetailPage() {
 
             {/* Drawing Controls */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Redigera</h3>
+              <h3 className="font-medium text-sm">Redigera kartan</h3>
               <div className="space-y-2">
                 <Button
                   variant="outline"
