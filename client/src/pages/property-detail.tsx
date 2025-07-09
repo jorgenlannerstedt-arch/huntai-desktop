@@ -109,6 +109,23 @@ function MapResizer() {
   return null;
 }
 
+function FitBounds({ bounds }: { bounds?: number[][] }) {
+  const map = useMap();
+  
+  useEffect(() => {
+    if (bounds && bounds.length > 0) {
+      try {
+        const leafletBounds = L.latLngBounds(bounds as [number, number][]);
+        map.fitBounds(leafletBounds, { padding: [20, 20] });
+      } catch (error) {
+        console.error('Error fitting bounds:', error);
+      }
+    }
+  }, [map, bounds]);
+  
+  return null;
+}
+
 function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpecies: string }) {
   const map = useMap();
   const heatLayerRef = useRef<any>(null);
@@ -424,7 +441,7 @@ export default function PropertyDetailPage() {
           <div className="w-full h-full">
             <MapContainer
               center={getMapCenter()}
-              zoom={15}
+              zoom={13}
               className="w-full h-full"
               style={{ height: '100%' }}
             >
@@ -440,6 +457,11 @@ export default function PropertyDetailPage() {
                 />
               )}
               <MapResizer />
+              
+              {/* Auto-fit bounds when property loads */}
+              <FitBounds 
+                bounds={property.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? property.boundaryCoordinates : undefined}
+              />
               
               <DrawingHandler 
                 drawingMode={drawingMode}
@@ -462,10 +484,10 @@ export default function PropertyDetailPage() {
               {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                 <Polygon
                   positions={property.boundaryCoordinates}
-                  color="orange"
-                  fillColor="orange"
-                  fillOpacity={0.1}
-                  weight={2}
+                  color="#ff6600"
+                  fillColor="#ff6600"
+                  fillOpacity={0.15}
+                  weight={3}
                 />
               )}
               
@@ -556,20 +578,23 @@ export default function PropertyDetailPage() {
           <div className="absolute top-0 right-0 w-80 h-full bg-white shadow-lg overflow-y-auto z-20">
           <div className="p-4 space-y-6">
             
-            {/* Main Title */}
-            <div className="relative text-center border-b pb-4">
-              <h1 className="text-lg font-bold text-gray-900">
-                Jaktmark – Importerat område
-              </h1>
-              {/* Close Button - Top Right */}
+            {/* Close Button - Top Right */}
+            <div className="flex justify-end mb-4">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setLocation('/properties')}
-                className="absolute top-0 right-0 bg-red-50 border-red-200 text-red-600 hover:bg-red-100 hover:text-red-700"
+                className="bg-black text-white border-black hover:bg-gray-800 hover:text-white rounded-none w-8 h-8 p-0"
               >
                 <X className="h-4 w-4" />
               </Button>
+            </div>
+            
+            {/* Hunting Ground Name */}
+            <div className="mb-3">
+              <h3 className="text-sm text-gray-600 text-left">
+                Jaktmark – Importerat område
+              </h3>
             </div>
             
             {/* Sidebar Header */}
