@@ -796,16 +796,16 @@ export default function PropertyDetailPage() {
                   <span className="font-medium">{calculateAreaInHectares().toLocaleString()} hektar</span>
                 </div>
                 <div className="flex justify-between text-sm">
+                  <span>Pass:</span>
+                  <span className="font-medium">{huntingStands.length}</span>
+                </div>
+                <div className="flex justify-between text-sm">
                   <span>Totalt antal jakter:</span>
                   <span className="font-medium">{hunts.length}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>Vilt:</span>
                   <span className="font-medium">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span>Pass:</span>
-                  <span className="font-medium">{huntingStands.length}</span>
                 </div>
               </div>
 
