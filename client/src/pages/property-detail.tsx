@@ -395,7 +395,7 @@ export default function PropertyDetailPage() {
     <>
       <Navigation />
       <div 
-        className="h-screen flex pt-16 bg-gray-50 relative"
+        className="h-screen flex pt-16 bg-gray-50"
         style={{
           backgroundImage: backgroundImage?.imageUrl ? `url(${backgroundImage.imageUrl})` : 'none',
           backgroundSize: 'cover',
@@ -403,46 +403,42 @@ export default function PropertyDetailPage() {
           backgroundRepeat: 'no-repeat'
         }}
       >
-        {/* Header overlay on background */}
-        <div className="absolute top-16 left-0 right-0 z-10 p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setLocation('/properties')}
-                className="text-white hover:text-gray-200 hover:bg-black/20"
-              >
-                <ChevronLeft className="h-4 w-4 mr-1" />
-                Tillbaka
-              </Button>
-              <h1 className="text-2xl font-bold text-white drop-shadow-lg">
-                {property.name}
-              </h1>
-            </div>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setMapType(mapType === 'street' ? 'satellite' : 'street')}
-                className="bg-white/90 hover:bg-white text-gray-900 border-white/50"
-              >
-                {mapType === 'street' ? 'Satellit' : 'Karta'}
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setShowHeatmap(!showHeatmap)}
-                className="bg-white/90 hover:bg-white text-gray-900 border-white/50"
-              >
-                {showHeatmap ? 'Markörer' : 'Heatmap'}
-              </Button>
+        {/* Left Column - Full Map */}
+        <div className="flex-1 flex flex-col">
+          <div className="bg-white border-b border-gray-200 p-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setLocation('/properties')}
+                  className="text-gray-600 hover:text-gray-900"
+                >
+                  <ChevronLeft className="h-4 w-4 mr-1" />
+                  Tillbaka
+                </Button>
+                <h1 className="text-xl font-bold text-gray-900">
+                  {property.name}
+                </h1>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setMapType(mapType === 'street' ? 'satellite' : 'street')}
+                >
+                  {mapType === 'street' ? 'Satellit' : 'Karta'}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowHeatmap(!showHeatmap)}
+                >
+                  {showHeatmap ? 'Markörer' : 'Heatmap'}
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Left Column - Full Map */}
-        <div className="flex-1 flex flex-col pt-16">
           
           <div className="flex-1 relative">
             <MapContainer
