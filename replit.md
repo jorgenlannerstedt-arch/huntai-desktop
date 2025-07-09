@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 09, 2025: ✓ COMPLETED: Fixed Artfilter dropdown design to match "Nytt vilt" page - updated category styling with proper gray background, font weights, and consistent capitalization for both categories and species names
 - July 09, 2025: ✓ COMPLETED: Changed section heading from "Redigera" to "Redigera kartan" for better clarity about the map editing functionality
 - July 09, 2025: ✓ COMPLETED: Simplified button text in Redigera section - changed "Justera område" to "Område", "Lägg till Såt" to "Såt", and "Lägg till Pass" to "Pass" for cleaner, more concise interface
 - July 09, 2025: ✓ COMPLETED: Changed "Lägg till" section heading to "Redigera" in property detail page sidebar for better semantic clarity

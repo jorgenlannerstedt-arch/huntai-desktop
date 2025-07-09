@@ -659,12 +659,12 @@ export default function PropertyDetailPage() {
                   <SelectItem value="all">Alla arter</SelectItem>
                   {Object.entries(SPECIES_CATEGORIES).map(([category, species]) => (
                     <div key={category}>
-                      <div className="px-2 py-1 text-xs font-bold text-gray-500">
-                        {category}
+                      <div className="px-2 py-1.5 text-sm font-bold text-gray-900 bg-gray-50">
+                        {category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()}
                       </div>
                       {species.map((speciesName) => (
                         <SelectItem key={speciesName} value={speciesName}>
-                          <span className="pl-2">{speciesName}</span>
+                          {speciesName.charAt(0).toUpperCase() + speciesName.slice(1)}
                         </SelectItem>
                       ))}
                     </div>
