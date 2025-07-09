@@ -409,7 +409,7 @@ export default function PropertyDetailPage() {
     // Convert square meters to hectares (1 hectare = 10,000 square meters)
     const areaInHectares = areaInSquareMeters / 10000;
     
-    return Math.round(areaInHectares * 100) / 100; // Round to 2 decimal places
+    return Math.round(areaInHectares); // Round to whole numbers
   };
 
   if (isLoading) {
