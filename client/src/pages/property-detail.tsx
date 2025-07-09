@@ -410,14 +410,7 @@ export default function PropertyDetailPage() {
             </Button>
           </div>
           
-          {/* Title - Top Center */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-10">
-            <div className="bg-white px-4 py-2 rounded-lg shadow-md">
-              <h1 className="text-lg font-bold text-gray-900">
-                Jaktmark – Importerat område
-              </h1>
-            </div>
-          </div>
+
           
           {/* Map Controls - Top Right */}
           <div className="absolute top-4 right-4 z-10 flex gap-2">
@@ -573,6 +566,13 @@ export default function PropertyDetailPage() {
         {showSidebar && (
           <div className="absolute top-0 right-0 w-80 h-full bg-white shadow-lg overflow-y-auto z-20">
           <div className="p-4 space-y-6">
+            
+            {/* Main Title */}
+            <div className="text-center border-b pb-4">
+              <h1 className="text-lg font-bold text-gray-900">
+                Jaktmark – Importerat område
+              </h1>
+            </div>
             
             {/* Sidebar Header */}
             <div className="flex items-center justify-between border-b pb-3">
