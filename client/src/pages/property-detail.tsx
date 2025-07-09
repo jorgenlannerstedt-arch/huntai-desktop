@@ -380,6 +380,33 @@ export default function PropertyDetailPage() {
       .sort((a, b) => a.year.localeCompare(b.year));
   };
 
+  const calculateAreaInSquareMeters = () => {
+    if (!property?.boundaryCoordinates || property.boundaryCoordinates.length < 3) {
+      return 0;
+    }
+    
+    const coords = property.boundaryCoordinates;
+    
+    // Using the Shoelace formula for polygon area calculation
+    let area = 0;
+    const n = coords.length;
+    
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      area += coords[i][0] * coords[j][1];
+      area -= coords[j][0] * coords[i][1];
+    }
+    
+    area = Math.abs(area) / 2;
+    
+    // Convert from lat/lng degrees to approximate square meters
+    // This is an approximation for Swedish coordinates (around 60°N)
+    const latFactor = 111320; // meters per degree latitude
+    const lngFactor = 55800; // meters per degree longitude at 60°N
+    
+    return Math.round(area * latFactor * lngFactor);
+  };
+
   if (isLoading) {
     return (
       <>
@@ -584,12 +611,12 @@ export default function PropertyDetailPage() {
           <div className="p-4 space-y-6">
             
             {/* Header with hunting ground name and close button */}
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex justify-between items-start mb-4">
               <div>
                 <h3 className="text-lg font-bold text-gray-900">
                   Jaktmark
                 </h3>
-                <p className="text-sm text-gray-600">
+                <p className="text-base font-semibold text-gray-600">
                   Importerat område
                 </p>
               </div>
@@ -759,6 +786,10 @@ export default function PropertyDetailPage() {
             <div className="space-y-3">
               <h3 className="font-medium text-sm">Statistik</h3>
               <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span>Område:</span>
+                  <span className="font-medium">{calculateAreaInSquareMeters().toLocaleString()} m²</span>
+                </div>
                 <div className="flex justify-between text-sm">
                   <span>Totalt antal jakter:</span>
                   <span className="font-medium">{hunts.length}</span>
