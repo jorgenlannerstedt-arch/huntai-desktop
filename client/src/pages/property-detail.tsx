@@ -580,9 +580,9 @@ export default function PropertyDetailPage() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowSidebar(false)}
-                className="text-gray-500 hover:text-gray-700 mr-1"
+                className="text-gray-500 hover:text-gray-700 mr-0.5"
               >
-                <ChevronRight className="h-7 w-7" />
+                <ChevronRight className="h-8 w-8" />
               </Button>
               <h2 className="text-sm font-medium">Dölj panel</h2>
             </div>
