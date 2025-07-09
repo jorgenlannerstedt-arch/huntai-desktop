@@ -181,10 +181,10 @@ function DrawingHandler({
   setDrawingCoordinates, 
   onDrawingComplete 
 }: { 
-  drawingMode: 'area' | 'stand' | null;
+  drawingMode: 'boundary' | 'area' | 'stand' | null;
   drawingCoordinates: number[][];
   setDrawingCoordinates: (coords: number[][]) => void;
-  onDrawingComplete: (type: 'area' | 'stand', data: any) => void;
+  onDrawingComplete: (type: 'boundary' | 'area' | 'stand', data: any) => void;
 }) {
   const map = useMapEvents({
     click: (e) => {
@@ -194,7 +194,7 @@ function DrawingHandler({
       
       if (drawingMode === 'stand') {
         onDrawingComplete('stand', { lat, lng });
-      } else if (drawingMode === 'area') {
+      } else if (drawingMode === 'area' || drawingMode === 'boundary') {
         const newCoords = [...drawingCoordinates, [lat, lng]];
         setDrawingCoordinates(newCoords);
       }
@@ -228,7 +228,7 @@ export default function PropertyDetailPage() {
   const [showHunts, setShowHunts] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [drawingMode, setDrawingMode] = useState<'area' | 'stand' | null>(null);
+  const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand' | null>(null);
   const [drawingCoordinates, setDrawingCoordinates] = useState<number[][]>([]);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
   const [showFullscreenEditor, setShowFullscreenEditor] = useState(false);
@@ -293,8 +293,11 @@ export default function PropertyDetailPage() {
   });
 
   // Handle drawing completion
-  const handleDrawingComplete = (type: 'area' | 'stand', data: any) => {
-    if (type === 'area') {
+  const handleDrawingComplete = (type: 'boundary' | 'area' | 'stand', data: any) => {
+    if (type === 'boundary') {
+      // Boundary mode is handled by the button click in the UI
+      return;
+    } else if (type === 'area') {
       const { coordinates, center } = data;
       fetch(`/api/properties/${property?.id}/areas`, {
         method: 'POST',
@@ -456,23 +459,33 @@ export default function PropertyDetailPage() {
 
           
           {/* Map Controls - Top Right */}
-          <div className={`absolute top-4 z-10 flex gap-2 ${showSidebar ? 'right-[360px]' : 'right-16'}`}>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setMapType(mapType === 'street' ? 'satellite' : 'street')}
-              className="bg-white shadow-md hover:bg-gray-50"
-            >
-              {mapType === 'street' ? 'Satellit' : 'Karta'}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setShowHeatmap(!showHeatmap)}
-              className="bg-white shadow-md hover:bg-gray-50"
-            >
-              {showHeatmap ? 'Markörer' : 'Heatmap'}
-            </Button>
+          <div className={`absolute top-4 z-10 ${showSidebar ? 'right-[360px]' : 'right-16'}`}>
+            <div className="bg-white rounded-lg shadow-md p-1 flex gap-1">
+              <Button
+                variant={mapType === 'street' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setMapType('street')}
+                className="text-xs px-2 py-1"
+              >
+                Karta
+              </Button>
+              <Button
+                variant={mapType === 'satellite' ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setMapType('satellite')}
+                className="text-xs px-2 py-1"
+              >
+                Satellit
+              </Button>
+              <Button
+                variant={showHeatmap ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => setShowHeatmap(!showHeatmap)}
+                className="text-xs px-2 py-1"
+              >
+                Heatmap
+              </Button>
+            </div>
           </div>
           
           <div className="w-full h-full">
@@ -496,8 +509,8 @@ export default function PropertyDetailPage() {
               )}
               <MapResizer />
               
-              {/* Custom Zoom Control - Positioned to avoid sidebar */}
-              <ZoomControl position="bottomright" />
+              {/* Custom Zoom Control - Positioned in upper left corner */}
+              <ZoomControl position="topleft" />
               
               {/* Auto-fit bounds when property loads */}
               <FitBounds 
@@ -519,6 +532,17 @@ export default function PropertyDetailPage() {
                   fillColor="red"
                   fillOpacity={0.2}
                   weight={2}
+                  dashArray="5, 5"
+                />
+              )}
+              
+              {drawingMode === 'boundary' && drawingCoordinates.length > 0 && (
+                <Polygon
+                  positions={drawingCoordinates}
+                  color="#f97316"
+                  fillColor="#f97316"
+                  fillOpacity={0.2}
+                  weight={3}
                   dashArray="5, 5"
                 />
               )}
@@ -755,15 +779,17 @@ export default function PropertyDetailPage() {
             {/* Drawing Controls */}
             <div className="space-y-3">
               <h3 className="font-bold text-sm">Redigera kartan</h3>
+              
+              {/* Drawing Mode Selection */}
               <div className="space-y-2">
                 <Button
-                  variant="outline"
+                  variant={drawingMode === 'boundary' ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setShowFullscreenEditor(true)}
+                  onClick={() => setDrawingMode(drawingMode === 'boundary' ? null : 'boundary')}
                   className="w-full text-xs justify-start"
                 >
-                  <Edit className="h-3 w-3 mr-1" />
-                  Område
+                  <Target className="h-3 w-3 mr-1" />
+                  Gränser
                 </Button>
                 <Button
                   variant={drawingMode === 'area' ? 'default' : 'outline'}
@@ -772,7 +798,7 @@ export default function PropertyDetailPage() {
                   className="w-full text-xs justify-start"
                 >
                   <MapPin className="h-3 w-3 mr-1" />
-                  {drawingMode === 'area' ? 'Avsluta Såt' : 'Såt'}
+                  Såt
                 </Button>
                 <Button
                   variant={drawingMode === 'stand' ? 'default' : 'outline'}
@@ -780,13 +806,87 @@ export default function PropertyDetailPage() {
                   onClick={() => setDrawingMode(drawingMode === 'stand' ? null : 'stand')}
                   className="w-full text-xs justify-start"
                 >
-                  <Target className="h-3 w-3 mr-1" />
-                  {drawingMode === 'stand' ? 'Avsluta Pass' : 'Pass'}
+                  <NavigationIcon className="h-3 w-3 mr-1" />
+                  Pass
                 </Button>
               </div>
+
+              {/* Drawing Instructions */}
               {drawingMode && (
                 <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
-                  {drawingMode === 'area' ? 'Klicka på kartan för att rita Såt-område, dubbelklicka för att slutföra' : 'Klicka på kartan för att placera Pass'}
+                  {drawingMode === 'boundary' && 'Klicka på kartan för att rita nya gränser'}
+                  {drawingMode === 'area' && 'Klicka på kartan för att rita Såt-området, dubbelklicka för att slutföra'}
+                  {drawingMode === 'stand' && 'Klicka på kartan för att placera Pass'}
+                </div>
+              )}
+
+              {/* Drawing Stats */}
+              {drawingMode && (
+                <div className="flex items-center justify-between text-xs">
+                  <span>Punkter ritade:</span>
+                  <span className="font-medium">{drawingCoordinates.length}</span>
+                </div>
+              )}
+
+              {/* Drawing Actions */}
+              {drawingMode && (
+                <div className="space-y-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setDrawingCoordinates([])}
+                    className="w-full text-xs"
+                  >
+                    Ångra
+                  </Button>
+                  {drawingMode === 'boundary' && (
+                    <Button
+                      onClick={async () => {
+                        if (drawingCoordinates.length >= 3) {
+                          const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                          const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                          const center = {
+                            lat: latSum / drawingCoordinates.length,
+                            lng: lngSum / drawingCoordinates.length
+                          };
+                          
+                          try {
+                            const response = await fetch(`/api/properties/${property.id}`, {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                ...property,
+                                boundaryCoordinates: drawingCoordinates,
+                                centerLatitude: center.lat,
+                                centerLongitude: center.lng
+                              })
+                            });
+                            
+                            if (response.ok) {
+                              toast({
+                                title: "Gränser sparade",
+                                description: "Markgränser har sparats framgångsrikt",
+                              });
+                              setDrawingMode(null);
+                              setDrawingCoordinates([]);
+                              queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
+                            }
+                          } catch (error) {
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte spara gränser",
+                              variant: "destructive",
+                            });
+                          }
+                        }
+                      }}
+                      disabled={drawingCoordinates.length < 3}
+                      size="sm"
+                      className="w-full text-xs"
+                    >
+                      Spara gränser
+                    </Button>
+                  )}
                 </div>
               )}
             </div>
@@ -823,21 +923,21 @@ export default function PropertyDetailPage() {
             <div className="space-y-3">
               <h3 className="font-bold text-sm">Statistik</h3>
               <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span>Område:</span>
-                  <span className="font-medium">{calculateAreaInHectares().toLocaleString()} hektar</span>
+                <div className="flex items-center gap-2">
+                  <BarChart3 className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">{calculateAreaInHectares().toLocaleString()} hektar</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span>Pass:</span>
-                  <span className="font-medium">{huntingStands.length}</span>
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">{huntingStands.length} pass</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span>Totalt antal jakter:</span>
-                  <span className="font-medium">{hunts.length}</span>
+                <div className="flex items-center gap-2">
+                  <Target className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">{hunts.length} jakter</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span>Vilt:</span>
-                  <span className="font-medium">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length}</span>
+                <div className="flex items-center gap-2">
+                  <NavigationIcon className="h-4 w-4 text-gray-400" />
+                  <span className="text-sm">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length} vilt</span>
                 </div>
               </div>
 

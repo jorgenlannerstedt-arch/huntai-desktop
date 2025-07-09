@@ -44,15 +44,15 @@
   z-index: 3 !important;
 }
 
-/* Adjust zoom controls to avoid sidebar collision */
-.sidebar-visible .leaflet-control-zoom.leaflet-bar.leaflet-control {
-  margin-right: 340px !important;
-  transition: margin-right 0.3s ease;
-}
-
-.sidebar-hidden .leaflet-control-zoom.leaflet-bar.leaflet-control {
-  margin-right: 10px !important;
-  transition: margin-right 0.3s ease;
+/* Position zoom controls in upper left corner */
+.leaflet-control-zoom.leaflet-bar.leaflet-control {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  z-index: 1000 !important;
 }
 
 /* Ensure dialog content has proper z-index */
