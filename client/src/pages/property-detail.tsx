@@ -660,7 +660,7 @@ export default function PropertyDetailPage() {
             
             {/* Map Controls */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Lager</h3>
+              <h3 className="font-bold text-sm">Lager</h3>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Markgränser</span>
@@ -729,7 +729,7 @@ export default function PropertyDetailPage() {
 
             {/* Species Filter - Right under Vilt */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Artfilter</h3>
+              <h3 className="font-bold text-sm">Artfilter</h3>
               <Select value={selectedSpecies} onValueChange={setSelectedSpecies}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Välj art" />
@@ -754,7 +754,7 @@ export default function PropertyDetailPage() {
 
             {/* Drawing Controls */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Redigera kartan</h3>
+              <h3 className="font-bold text-sm">Redigera kartan</h3>
               <div className="space-y-2">
                 <Button
                   variant="outline"
@@ -795,7 +795,7 @@ export default function PropertyDetailPage() {
 
             {/* Member Management */}
             <div className="space-y-3">
-              <h3 className="font-medium text-sm">Jaktlag</h3>
+              <h3 className="font-bold text-sm">Jaktlag</h3>
               <div className="text-sm space-y-2">
                 <div className="flex justify-between">
                   <span>Markägare:</span>
