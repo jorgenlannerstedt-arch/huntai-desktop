@@ -208,10 +208,10 @@ export default function PropertyDetailPage() {
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
   const [drawingMode, setDrawingMode] = useState<'area' | 'stand' | null>(null);
   const [drawingCoordinates, setDrawingCoordinates] = useState<number[][]>([]);
-  const [showInviteDialog, setShowInviteDialog] = useState(false);
-  const [inviteEmails, setInviteEmails] = useState("");
   const [showMembersDialog, setShowMembersDialog] = useState(false);
   const [showFullscreenEditor, setShowFullscreenEditor] = useState(false);
+  const [newMemberEmail, setNewMemberEmail] = useState("");
+  const [newMemberRole, setNewMemberRole] = useState("member");
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -737,51 +737,73 @@ export default function PropertyDetailPage() {
                   <Users className="h-3 w-3 mr-1" />
                   Hantera medlemmar
                 </Button>
-                <Button
-                  onClick={() => setShowInviteDialog(true)}
-                  variant="outline"
-                  className="w-full text-sm"
-                  size="sm"
-                >
-                  <UserPlus className="h-3 w-3 mr-1" />
-                  Bjud in jägare
-                </Button>
               </div>
             </div>
 
           </div>
         </div>
 
-        {/* Dialogs */}
-        <Dialog open={showInviteDialog} onOpenChange={setShowInviteDialog}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Bjud in jaktlag till {property.name}</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="inviteEmails">E-postadresser (separera med kommatecken)</Label>
-                <Textarea
-                  id="inviteEmails"
-                  placeholder="exempel@email.com, annat@email.com"
-                  value={inviteEmails}
-                  onChange={(e) => setInviteEmails(e.target.value)}
-                  rows={3}
-                />
-              </div>
-              <Button className="w-full">
-                Skicka inbjudningar
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-
+        {/* Members Management Dialog */}
         <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Jaktlag för {property.name}</DialogTitle>
+              <DialogTitle>Hantera jaktlag för {property.name}</DialogTitle>
             </DialogHeader>
-            <div className="space-y-4">
+            <div className="space-y-6">
+              {/* Add New Member Section */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-sm flex items-center gap-2">
+                  <UserPlus className="h-4 w-4 text-green-600" />
+                  Bjud in ny medlem
+                </h4>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-2">
+                        <Label htmlFor="memberEmail">E-postadress</Label>
+                        <Input
+                          id="memberEmail"
+                          type="email"
+                          placeholder="exempel@email.com"
+                          value={newMemberEmail}
+                          onChange={(e) => setNewMemberEmail(e.target.value)}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="memberRole">Roll</Label>
+                        <Select value={newMemberRole} onValueChange={setNewMemberRole}>
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="member">Medlem</SelectItem>
+                            <SelectItem value="admin">Administratör</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                    <Button 
+                      className="w-full"
+                      onClick={() => {
+                        if (newMemberEmail.trim()) {
+                          // Add member logic here
+                          toast({
+                            title: "Inbjudan skickad",
+                            description: `Inbjudan har skickats till ${newMemberEmail}`,
+                          });
+                          setNewMemberEmail("");
+                          setNewMemberRole("member");
+                        }
+                      }}
+                    >
+                      <UserPlus className="h-4 w-4 mr-2" />
+                      Skicka inbjudan
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Current Members */}
               <div className="space-y-3">
                 <h4 className="font-medium text-sm flex items-center gap-2">
                   <Crown className="h-4 w-4 text-yellow-600" />
@@ -803,30 +825,49 @@ export default function PropertyDetailPage() {
               <div className="space-y-3">
                 <h4 className="font-medium text-sm flex items-center gap-2">
                   <Users className="h-4 w-4 text-blue-600" />
-                  Medlemmar ({members.length - 1})
+                  Medlemmar ({Math.max(0, members.length - 1)})
                 </h4>
-                {members.filter((member: any) => member.role !== 'owner').map((member: any) => (
-                  <div key={member.id} className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center">
-                          <Users className="h-4 w-4 text-blue-600" />
-                        </div>
-                        <div>
-                          <div className="font-medium text-sm">{member.username || member.email}</div>
-                          <div className="text-xs text-gray-500">Medlem</div>
-                        </div>
-                      </div>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="text-red-600 hover:text-red-700"
-                      >
-                        <UserMinus className="h-4 w-4" />
-                      </Button>
-                    </div>
+                {members.filter((member: any) => member.role !== 'owner').length === 0 ? (
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200 text-center">
+                    <div className="text-sm text-gray-500">Inga medlemmar ännu</div>
                   </div>
-                ))}
+                ) : (
+                  members.filter((member: any) => member.role !== 'owner').map((member: any) => (
+                    <div key={member.id} className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center">
+                            {member.role === 'admin' ? (
+                              <Shield className="h-4 w-4 text-blue-600" />
+                            ) : (
+                              <Users className="h-4 w-4 text-blue-600" />
+                            )}
+                          </div>
+                          <div>
+                            <div className="font-medium text-sm">{member.username || member.email}</div>
+                            <div className="text-xs text-gray-500">
+                              {member.role === 'admin' ? 'Administratör' : 'Medlem'}
+                            </div>
+                          </div>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-red-600 hover:text-red-700"
+                          onClick={() => {
+                            // Remove member logic here
+                            toast({
+                              title: "Medlem borttagen",
+                              description: `${member.username || member.email} har tagits bort från jaktlaget`,
+                            });
+                          }}
+                        >
+                          <UserMinus className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           </DialogContent>

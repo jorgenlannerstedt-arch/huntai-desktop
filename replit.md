@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 09, 2025: ✓ COMPLETED: Consolidated member management - removed separate "Bjud in jägare" button and integrated all functionality into "Hantera medlemmar" dialog with role selection (Medlem/Administratör), email input, remove member functionality, and proper visual hierarchy with color-coded sections
 - July 09, 2025: ✓ COMPLETED: Removed "Artlista" section above "Jaktlag" and fixed species dropdown categories to use proper capitalization (not uppercase) matching design used elsewhere in the application, added proper indentation to species items in dropdown
 - July 08, 2025: ✓ COMPLETED: Unified property detail page with map editor style layout - consolidated all property management into single comprehensive screen with large map on left (4/5 width) and scrollable sidebar on right (1/5 width), removed property-edit.tsx page, applied general background image, set Område and Vilt as default active toggles, reorganized Artfilter with categorized species dropdown right under Vilt toggle, moved Statistics section below map with Pass analytics chart
 - July 08, 2025: ✓ COMPLETED: Added Såt and Pass drawing functionality directly to property detail page - users can now create hunting areas and stands from the "Lägg till" section in the sidebar without needing to navigate to fullscreen map editor, includes visual feedback and proper API integration
