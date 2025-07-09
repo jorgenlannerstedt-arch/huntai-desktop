@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 09, 2025: ✓ COMPLETED: Simplified button text in Redigera section - changed "Justera område" to "Område", "Lägg till Såt" to "Såt", and "Lägg till Pass" to "Pass" for cleaner, more concise interface
 - July 09, 2025: ✓ COMPLETED: Changed "Lägg till" section heading to "Redigera" in property detail page sidebar for better semantic clarity
 - July 09, 2025: ✓ COMPLETED: Consolidated member management - removed separate "Bjud in jägare" button and integrated all functionality into "Hantera medlemmar" dialog with role selection (Medlem/Administratör), email input, remove member functionality, and proper visual hierarchy with color-coded sections
 - July 09, 2025: ✓ COMPLETED: Removed "Artlista" section above "Jaktlag" and fixed species dropdown categories to use proper capitalization (not uppercase) matching design used elsewhere in the application, added proper indentation to species items in dropdown

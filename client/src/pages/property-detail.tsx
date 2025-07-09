@@ -684,7 +684,7 @@ export default function PropertyDetailPage() {
                   className="w-full text-xs justify-start"
                 >
                   <Edit className="h-3 w-3 mr-1" />
-                  Justera område
+                  Område
                 </Button>
                 <Button
                   variant={drawingMode === 'area' ? 'default' : 'outline'}
@@ -693,7 +693,7 @@ export default function PropertyDetailPage() {
                   className="w-full text-xs justify-start"
                 >
                   <MapPin className="h-3 w-3 mr-1" />
-                  {drawingMode === 'area' ? 'Avsluta Såt' : 'Lägg till Såt'}
+                  {drawingMode === 'area' ? 'Avsluta Såt' : 'Såt'}
                 </Button>
                 <Button
                   variant={drawingMode === 'stand' ? 'default' : 'outline'}
@@ -702,7 +702,7 @@ export default function PropertyDetailPage() {
                   className="w-full text-xs justify-start"
                 >
                   <Target className="h-3 w-3 mr-1" />
-                  {drawingMode === 'stand' ? 'Avsluta Pass' : 'Lägg till Pass'}
+                  {drawingMode === 'stand' ? 'Avsluta Pass' : 'Pass'}
                 </Button>
               </div>
               {drawingMode && (
