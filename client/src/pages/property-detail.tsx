@@ -456,7 +456,7 @@ export default function PropertyDetailPage() {
 
           
           {/* Map Controls - Top Right */}
-          <div className="absolute top-4 right-4 z-10 flex gap-2" style={{ marginRight: showSidebar ? '340px' : '0px' }}>
+          <div className={`absolute top-4 z-10 flex gap-2 ${showSidebar ? 'right-[360px]' : 'right-16'}`}>
             <Button
               variant="outline"
               size="sm"
@@ -497,7 +497,7 @@ export default function PropertyDetailPage() {
               <MapResizer />
               
               {/* Custom Zoom Control - Positioned to avoid sidebar */}
-              <ZoomControl position="bottomright" />
+              <ZoomControl position={showSidebar ? "bottomleft" : "bottomright"} />
               
               {/* Auto-fit bounds when property loads */}
               <FitBounds 
