@@ -380,7 +380,7 @@ export default function PropertyDetailPage() {
       .sort((a, b) => a.year.localeCompare(b.year));
   };
 
-  const calculateAreaInSquareMeters = () => {
+  const calculateAreaInHectares = () => {
     if (!property?.boundaryCoordinates || property.boundaryCoordinates.length < 3) {
       return 0;
     }
@@ -404,7 +404,12 @@ export default function PropertyDetailPage() {
     const latFactor = 111320; // meters per degree latitude
     const lngFactor = 55800; // meters per degree longitude at 60°N
     
-    return Math.round(area * latFactor * lngFactor);
+    const areaInSquareMeters = area * latFactor * lngFactor;
+    
+    // Convert square meters to hectares (1 hectare = 10,000 square meters)
+    const areaInHectares = areaInSquareMeters / 10000;
+    
+    return Math.round(areaInHectares * 100) / 100; // Round to 2 decimal places
   };
 
   if (isLoading) {
@@ -788,7 +793,7 @@ export default function PropertyDetailPage() {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span>Område:</span>
-                  <span className="font-medium">{calculateAreaInSquareMeters().toLocaleString()} m²</span>
+                  <span className="font-medium">{calculateAreaInHectares().toLocaleString()} hektar</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>Totalt antal jakter:</span>
