@@ -1060,7 +1060,7 @@ export default function PropertyDetailPage() {
                           });
                         }
                       }}
-                      className="bg-green-600 text-white hover:bg-green-700"
+                      className="bg-gray-900 text-white hover:bg-gray-800 shadow-sm"
                       disabled={!newPropertyName.trim()}
                     >
                       Spara ändringar
