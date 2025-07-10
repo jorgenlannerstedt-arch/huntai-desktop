@@ -575,6 +575,7 @@ export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitat
   updatedAt: true,
 }).extend({
   invitedEmail: z.string().email("Valid email address is required").min(1, "Email address is required"),
+  invitedPhone: z.string().min(1, "Phone number is required"),
 });
 
 export const insertPropertyMemberSchema = createInsertSchema(propertyMembers).omit({

@@ -310,6 +310,16 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
+  // Fetch pending invitations
+  const { data: pendingInvitations = [] } = useQuery({
+    queryKey: ['/api/properties', params?.id, 'invitations'],
+    queryFn: () => fetch(`/api/properties/${params?.id}/invitations`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch invitations');
+      return res.json();
+    }),
+    enabled: !!params?.id,
+  });
+
   const { data: backgroundImage } = useQuery({
     queryKey: ['/api/admin/general-background'],
     queryFn: () => fetch('/api/admin/general-background').then(res => {
@@ -1695,7 +1705,7 @@ export default function PropertyDetailPage() {
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label htmlFor={`memberPhone-${member.id}`}>Telefonnummer</Label>
+                            <Label htmlFor={`memberPhone-${member.id}`}>Telefonnummer *</Label>
                             <Input
                               id={`memberPhone-${member.id}`}
                               type="tel"
@@ -1706,6 +1716,7 @@ export default function PropertyDetailPage() {
                                   m.id === member.id ? { ...m, phone: e.target.value } : m
                                 ));
                               }}
+                              required
                             />
                           </div>
                         </div>
@@ -1734,13 +1745,13 @@ export default function PropertyDetailPage() {
                         className="flex-1"
                         onClick={async () => {
                           const validMembers = batchMembers.filter(m => 
-                            m.name.trim() && m.email.trim()
+                            m.name.trim() && m.email.trim() && m.phone.trim()
                           );
                           
                           if (validMembers.length === 0) {
                             toast({
                               title: "Ingen giltig medlem",
-                              description: "Ange namn och e-postadress för varje medlem",
+                              description: "Ange namn, e-postadress och telefonnummer för varje medlem",
                               variant: "destructive"
                             });
                             return;
@@ -1755,7 +1766,7 @@ export default function PropertyDetailPage() {
                                 body: JSON.stringify({
                                   invitedName: member.name,
                                   invitedEmail: member.email,
-                                  invitedPhone: member.phone || null,
+                                  invitedPhone: member.phone,
                                   role: member.role,
                                   expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
                                 })
@@ -1843,12 +1854,38 @@ export default function PropertyDetailPage() {
                           variant="ghost"
                           size="sm"
                           className="text-red-600 hover:text-red-700"
-                          onClick={() => {
-                            // Remove member logic here
-                            toast({
-                              title: "Medlem borttagen",
-                              description: `${member.username || member.email} har tagits bort från jaktlaget`,
-                            });
+                          onClick={async () => {
+                            if (window.confirm(`Är du säker på att du vill ta bort ${member.user?.username || member.user?.email} från jaktlaget?`)) {
+                              try {
+                                const response = await fetch(`/api/properties/${params?.id}/members/${member.userId}`, {
+                                  method: 'DELETE',
+                                  headers: { 'Content-Type': 'application/json' },
+                                });
+                                
+                                if (response.ok) {
+                                  toast({
+                                    title: "Medlem borttagen",
+                                    description: `${member.user?.username || member.user?.email} har tagits bort från jaktlaget`,
+                                  });
+                                  
+                                  // Refresh members list
+                                  queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
+                                } else {
+                                  toast({
+                                    title: "Fel",
+                                    description: "Kunde inte ta bort medlem. Försök igen.",
+                                    variant: "destructive"
+                                  });
+                                }
+                              } catch (error) {
+                                console.error('Error removing member:', error);
+                                toast({
+                                  title: "Fel",
+                                  description: "Kunde inte ta bort medlem. Försök igen.",
+                                  variant: "destructive"
+                                });
+                              }
+                            }
                           }}
                         >
                           <UserMinus className="h-4 w-4" />
@@ -1858,6 +1895,36 @@ export default function PropertyDetailPage() {
                   ))
                 )}
               </div>
+
+              {/* Pending Invitations */}
+              {pendingInvitations && pendingInvitations.length > 0 && (
+                <div className="space-y-3">
+                  <h4 className="font-medium text-sm flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-orange-600" />
+                    Väntande inbjudningar ({pendingInvitations.length})
+                  </h4>
+                  <div className="space-y-2">
+                    {pendingInvitations.map((invitation: any) => (
+                      <div key={invitation.id} className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-orange-200 rounded-full flex items-center justify-center">
+                            <Mail className="h-4 w-4 text-orange-600" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-sm">{invitation.invitedEmail}</div>
+                            <div className="text-xs text-gray-500">
+                              {invitation.invitedPhone && (
+                                <span className="block">{invitation.invitedPhone}</span>
+                              )}
+                              <span className="text-orange-600 font-medium">Väntar på svar...</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </DialogContent>
         </Dialog>

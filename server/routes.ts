@@ -5,7 +5,7 @@ import { db } from "./db";
 import { users, hunts, huntImages, huntInvitationRecipients } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema } from "@shared/schema";
+import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import { generateGuestAccessPage, generateErrorPage } from './guest-page-generator';
