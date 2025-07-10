@@ -1197,11 +1197,12 @@ export default function PropertyDetailPage() {
                           setDrawingCoordinates([]);
                           setEditingBoundary(false);
                           
-                          // Update the query cache with the new data
-                          queryClient.setQueryData([`/api/properties/${property.id}`], updatedProperty);
+                          // Update the query cache with the new data (using correct query key format)
+                          queryClient.setQueryData(['/api/properties', params?.id], updatedProperty);
                           
-                          // Force a full refetch to ensure UI updates
-                          await queryClient.refetchQueries({ queryKey: [`/api/properties/${property.id}`] });
+                          // Force invalidation and refetch
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                          queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id] });
                         } else {
                           toast({
                             title: "Fel",
