@@ -1192,15 +1192,16 @@ export default function PropertyDetailPage() {
                             description: "Markgränser har sparats framgångsrikt",
                           });
                           
-                          // Update the query cache immediately with the new data
-                          queryClient.setQueryData([`/api/properties/${property.id}`], updatedProperty);
-                          
+                          // Clear local state immediately
                           setDrawingMode(null);
                           setDrawingCoordinates([]);
                           setEditingBoundary(false);
                           
-                          // Also invalidate to ensure fresh data
-                          queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
+                          // Update the query cache with the new data
+                          queryClient.setQueryData([`/api/properties/${property.id}`], updatedProperty);
+                          
+                          // Force a full refetch to ensure UI updates
+                          await queryClient.refetchQueries({ queryKey: [`/api/properties/${property.id}`] });
                         } else {
                           toast({
                             title: "Fel",
