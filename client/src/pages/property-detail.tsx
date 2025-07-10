@@ -892,9 +892,11 @@ export default function PropertyDetailPage() {
                         },
                         dblclick: (e) => {
                           e.originalEvent.stopPropagation();
+                          console.log('Double-click detected on stand:', stand.name);
                           // Open clean dialog for editing
                           setEditingStand(stand);
                           setEditStandName(stand.name);
+                          console.log('Dialog state set:', stand);
                         }
                       }}
                     >
@@ -1617,6 +1619,7 @@ export default function PropertyDetailPage() {
 
         {/* Hunting Stand Edit Dialog */}
         <Dialog open={!!editingStand} onOpenChange={() => {
+          console.log('Dialog onOpenChange called');
           setEditingStand(null);
           setEditStandName("");
         }}>
