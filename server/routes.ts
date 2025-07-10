@@ -1828,14 +1828,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
             ? `${inviter.firstName} ${inviter.lastName}`
             : inviter?.username || inviter?.email || 'Okänd användare';
           
-          await sendGuestInvitationEmail({
-            to: invitedEmail,
-            guestName: invitedName,
-            propertyName: property?.name || 'Jaktmark',
-            inviterName: inviterName,
-            inviteCode: inviteCode,
-            role: role === 'owner' ? 'Markägare' : 'Jägare'
-          });
+          // Create invitation link
+          const invitationLink = `${req.get('host')?.includes('localhost') ? 'http' : 'https'}://${req.get('host')}/guest-access/${inviteCode}`;
+          
+          await sendGuestInvitationEmail(
+            invitedEmail,
+            invitedName || 'Gästjägare',
+            property?.name || 'Jaktmark',
+            invitationLink,
+            new Date().toISOString().split('T')[0], // Start date (today)
+            new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // End date (30 days from now)
+            'noreply@resend.dev'
+          );
         } catch (emailError) {
           console.error('Error sending invitation email:', emailError);
           // Continue even if email fails
