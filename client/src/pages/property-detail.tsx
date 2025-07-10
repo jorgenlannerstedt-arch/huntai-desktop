@@ -179,15 +179,24 @@ function DrawingHandler({
   drawingMode, 
   drawingCoordinates, 
   setDrawingCoordinates, 
-  onDrawingComplete 
+  onDrawingComplete,
+  editingBoundary,
+  editingAreaId
 }: { 
   drawingMode: 'boundary' | 'area' | 'stand' | null;
   drawingCoordinates: number[][];
   setDrawingCoordinates: (coords: number[][]) => void;
   onDrawingComplete: (type: 'boundary' | 'area' | 'stand', data: any) => void;
+  editingBoundary: boolean;
+  editingAreaId: number | null;
 }) {
   const map = useMapEvents({
     click: (e) => {
+      // Don't handle map clicks if we're editing existing boundaries or areas
+      if (editingBoundary || editingAreaId) {
+        return;
+      }
+      
       if (!drawingMode) return;
       
       const { lat, lng } = e.latlng;
@@ -200,6 +209,11 @@ function DrawingHandler({
       }
     },
     dblclick: (e) => {
+      // Don't handle map double-clicks if we're editing existing boundaries or areas
+      if (editingBoundary || editingAreaId) {
+        return;
+      }
+      
       if (drawingMode === 'area' && drawingCoordinates.length >= 3) {
         const centerLat = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0) / drawingCoordinates.length;
         const centerLng = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0) / drawingCoordinates.length;
@@ -525,6 +539,8 @@ export default function PropertyDetailPage() {
                 drawingCoordinates={drawingCoordinates}
                 setDrawingCoordinates={setDrawingCoordinates}
                 onDrawingComplete={handleDrawingComplete}
+                editingBoundary={editingBoundary}
+                editingAreaId={editingAreaId}
               />
               
               {drawingMode === 'area' && drawingCoordinates.length > 0 && (
