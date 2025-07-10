@@ -260,6 +260,8 @@ export default function PropertyDetailPage() {
   const [editingStand, setEditingStand] = useState<any>(null);
   const [editStandName, setEditStandName] = useState("");
   const [showMapEditor, setShowMapEditor] = useState(false);
+  const [editingPropertyName, setEditingPropertyName] = useState(false);
+  const [newPropertyName, setNewPropertyName] = useState("");
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -952,13 +954,108 @@ export default function PropertyDetailPage() {
             
             {/* Header with hunting ground name and controls */}
             <div className="flex justify-between items-start mb-4">
-              <div>
+              <div className="flex-1">
                 <h3 className="text-lg font-bold text-gray-900">
                   Jaktmark
                 </h3>
-                <p className="text-base font-semibold text-gray-600">
-                  Importerat område
-                </p>
+                {editingPropertyName ? (
+                  <div className="flex items-center gap-2 mt-1">
+                    <Input
+                      value={newPropertyName}
+                      onChange={(e) => setNewPropertyName(e.target.value)}
+                      className="text-base font-semibold"
+                      placeholder="Ange nytt namn"
+                      autoFocus
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          // Save property name
+                          if (newPropertyName.trim()) {
+                            fetch(`/api/properties/${property.id}`, {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                name: newPropertyName.trim()
+                              })
+                            }).then(response => {
+                              if (response.ok) {
+                                toast({
+                                  title: "Namn uppdaterat",
+                                  description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                                });
+                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                                setEditingPropertyName(false);
+                              } else {
+                                toast({
+                                  title: "Fel",
+                                  description: "Kunde inte uppdatera namnet",
+                                  variant: "destructive",
+                                });
+                              }
+                            });
+                          }
+                        } else if (e.key === 'Escape') {
+                          setEditingPropertyName(false);
+                        }
+                      }}
+                    />
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        if (newPropertyName.trim()) {
+                          fetch(`/api/properties/${property.id}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              name: newPropertyName.trim()
+                            })
+                          }).then(response => {
+                            if (response.ok) {
+                              toast({
+                                title: "Namn uppdaterat",
+                                description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                              });
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                              setEditingPropertyName(false);
+                            } else {
+                              toast({
+                                title: "Fel",
+                                description: "Kunde inte uppdatera namnet",
+                                variant: "destructive",
+                              });
+                            }
+                          });
+                        }
+                      }}
+                      className="bg-green-600 text-white hover:bg-green-700"
+                    >
+                      Spara
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setEditingPropertyName(false)}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 mt-1">
+                    <p className="text-base font-semibold text-gray-600">
+                      {property.name}
+                    </p>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        setEditingPropertyName(true);
+                        setNewPropertyName(property.name);
+                      }}
+                      className="h-6 w-6 p-0 text-gray-400 hover:text-gray-600"
+                    >
+                      <Edit className="h-3 w-3" />
+                    </Button>
+                  </div>
+                )}
               </div>
               <div className="flex gap-2">
                 <Button
