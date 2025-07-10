@@ -57,17 +57,6 @@ export default function HuntForm() {
     enabled: isAuthenticated,
   });
 
-  // Fetch property details when property is selected
-  const selectedPropertyId = form.watch('propertyId');
-  const { data: selectedPropertyDetails } = useQuery({
-    queryKey: ['/api/properties', selectedPropertyId],
-    queryFn: () => fetch(`/api/properties/${selectedPropertyId}`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch property');
-      return res.json();
-    }),
-    enabled: !!selectedPropertyId,
-  });
-
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -85,6 +74,17 @@ export default function HuntForm() {
       animalWeight: undefined,
       notes: "",
     },
+  });
+
+  // Fetch property details when property is selected
+  const selectedPropertyId = form.watch('propertyId');
+  const { data: selectedPropertyDetails } = useQuery({
+    queryKey: ['/api/properties', selectedPropertyId],
+    queryFn: () => fetch(`/api/properties/${selectedPropertyId}`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch property');
+      return res.json();
+    }),
+    enabled: !!selectedPropertyId,
   });
 
   // Get animal types for selected species
