@@ -20,7 +20,7 @@ import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import QRCodeComponent from "@/components/qr-code";
-import FullscreenMapEditor from "@/components/fullscreen-map-editor";
+
 
 interface PropertyDetailData {
   id: number;
@@ -249,7 +249,7 @@ export default function PropertyDetailPage() {
   const [editingBoundary, setEditingBoundary] = useState(false);
   const [editingAreaId, setEditingAreaId] = useState<number | null>(null);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
-  const [showFullscreenEditor, setShowFullscreenEditor] = useState(false);
+
   const [newMemberEmail, setNewMemberEmail] = useState("");
   const [newMemberRole, setNewMemberRole] = useState("member");
   const [showSidebar, setShowSidebar] = useState(true);
@@ -892,11 +892,9 @@ export default function PropertyDetailPage() {
                         },
                         dblclick: (e) => {
                           e.originalEvent.stopPropagation();
-                          console.log('Double-click detected on stand:', stand.name);
                           // Open clean dialog for editing
                           setEditingStand(stand);
                           setEditStandName(stand.name);
-                          console.log('Dialog state set:', stand);
                         }
                       }}
                     >
@@ -1562,64 +1560,10 @@ export default function PropertyDetailPage() {
           </DialogContent>
         </Dialog>
         
-        {/* Fullscreen Map Editor */}
-        <FullscreenMapEditor
-          isOpen={showFullscreenEditor}
-          onClose={() => setShowFullscreenEditor(false)}
-          property={property}
-          existingAreas={areas}
-          huntingStands={huntingStands}
-          onSave={(coordinates, center) => {
-            fetch(`/api/properties/${property.id}`, {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                boundaryCoordinates: coordinates,
-                centerLatitude: center.lat,
-                centerLongitude: center.lng
-              })
-            }).then(() => {
-              queryClient.invalidateQueries({ queryKey: ['/api/properties', property.id] });
-              toast({
-                title: "Område uppdaterat",
-                description: "Jaktmarkens gränser har uppdaterats.",
-              });
-              setShowFullscreenEditor(false);
-            });
-          }}
-          onStandUpdate={(stand) => {
-            fetch(`/api/hunting-stands/${stand.id}`, {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                name: stand.name,
-                latitude: stand.latitude,
-                longitude: stand.longitude
-              })
-            }).then(() => {
-              queryClient.invalidateQueries({ queryKey: ['/api/properties', property.id, 'stands'] });
-              toast({
-                title: "Pass uppdaterat",
-                description: "Pass har uppdaterats.",
-              });
-            });
-          }}
-          onStandDelete={(standId) => {
-            fetch(`/api/hunting-stands/${standId}`, {
-              method: 'DELETE'
-            }).then(() => {
-              queryClient.invalidateQueries({ queryKey: ['/api/properties', property.id, 'stands'] });
-              toast({
-                title: "Pass borttaget",
-                description: "Pass har tagits bort.",
-              });
-            });
-          }}
-        />
+
 
         {/* Hunting Stand Edit Dialog */}
         <Dialog open={!!editingStand} onOpenChange={() => {
-          console.log('Dialog onOpenChange called');
           setEditingStand(null);
           setEditStandName("");
         }}>
