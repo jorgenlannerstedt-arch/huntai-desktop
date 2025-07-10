@@ -609,7 +609,7 @@ export default function PropertyDetailPage() {
                 />
               ))}
               
-              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && !editingBoundary && (
                 <Polygon
                   positions={property.boundaryCoordinates}
                   color="#ff6600"
@@ -621,7 +621,7 @@ export default function PropertyDetailPage() {
                       if (drawingMode === 'boundary') {
                         e.originalEvent.stopPropagation();
                         // Enable boundary editing mode
-                        setDrawingCoordinates(property.boundaryCoordinates);
+                        setDrawingCoordinates([...property.boundaryCoordinates]);
                         setEditingBoundary(true);
                         toast({
                           title: "Redigerar gränser",
@@ -630,6 +630,18 @@ export default function PropertyDetailPage() {
                       }
                     }
                   }}
+                />
+              )}
+              
+              {/* Show editing boundary with different style */}
+              {editingBoundary && drawingCoordinates.length > 0 && (
+                <Polygon
+                  positions={drawingCoordinates}
+                  color="#f97316"
+                  fillColor="#f97316"
+                  fillOpacity={0.3}
+                  weight={3}
+                  dashArray="5, 5"
                 />
               )}
               
@@ -1014,7 +1026,6 @@ export default function PropertyDetailPage() {
                               method: 'PUT',
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({
-                                ...property,
                                 boundaryCoordinates: drawingCoordinates,
                                 centerLatitude: center.lat,
                                 centerLongitude: center.lng
