@@ -897,7 +897,7 @@ export default function PropertyDetailPage() {
                   </Button>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-sm">Jaktområden</span>
+                  <span className="text-sm">Såt</span>
                   <Button
                     variant={showWeHuntStands ? "default" : "outline"}
                     size="sm"
@@ -1036,7 +1036,7 @@ export default function PropertyDetailPage() {
                   className="w-full text-xs justify-start"
                 >
                   <NavigationIcon className="h-3 w-3 mr-1" />
-                  Pass
+                  Jaktpass
                 </Button>
               </div>
 
