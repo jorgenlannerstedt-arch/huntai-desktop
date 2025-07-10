@@ -194,6 +194,7 @@ function DrawingHandler({
     click: (e) => {
       // Don't handle map clicks if we're editing existing boundaries or areas
       if (editingBoundary || editingAreaId) {
+        e.originalEvent?.stopPropagation();
         return;
       }
       
@@ -211,6 +212,7 @@ function DrawingHandler({
     dblclick: (e) => {
       // Don't handle map double-clicks if we're editing existing boundaries or areas
       if (editingBoundary || editingAreaId) {
+        e.originalEvent?.stopPropagation();
         return;
       }
       
@@ -679,6 +681,10 @@ export default function PropertyDetailPage() {
                         // Enable boundary editing mode
                         setDrawingCoordinates([...property.boundaryCoordinates]);
                         setEditingBoundary(true);
+                        // Auto-show boundaries if hidden
+                        if (!showWeHuntBoundaries) {
+                          setShowWeHuntBoundaries(true);
+                        }
                         toast({
                           title: "Redigerar gränser",
                           description: "Du kan nu redigera markgränser genom att dra punkter eller klicka för att lägga till nya",
@@ -750,6 +756,10 @@ export default function PropertyDetailPage() {
                           // Enable area editing mode
                           setDrawingCoordinates(coordinates);
                           setEditingAreaId(area.id);
+                          // Auto-show areas if hidden
+                          if (!showWeHuntStands) {
+                            setShowWeHuntStands(true);
+                          }
                           toast({
                             title: "Redigerar område",
                             description: `Du kan nu redigera ${area.name} genom att dra punkter eller klicka för att lägga till nya`,
@@ -1151,6 +1161,56 @@ export default function PropertyDetailPage() {
                 </div>
               )}
 
+              {/* Save Button - Right under Drawing Stats */}
+              {drawingMode === 'boundary' && editingBoundary && (
+                <Button
+                  onClick={async () => {
+                    if (drawingCoordinates.length >= 3) {
+                      const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                      const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                      const center = {
+                        lat: latSum / drawingCoordinates.length,
+                        lng: lngSum / drawingCoordinates.length
+                      };
+                      
+                      try {
+                        const response = await fetch(`/api/properties/${property.id}`, {
+                          method: 'PUT',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            boundaryCoordinates: drawingCoordinates,
+                            centerLatitude: center.lat,
+                            centerLongitude: center.lng
+                          })
+                        });
+                        
+                        if (response.ok) {
+                          toast({
+                            title: "Gränser sparade",
+                            description: "Markgränser har sparats framgångsrikt",
+                          });
+                          setDrawingMode(null);
+                          setDrawingCoordinates([]);
+                          setEditingBoundary(false);
+                          queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
+                        }
+                      } catch (error) {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte spara gränser",
+                          variant: "destructive",
+                        });
+                      }
+                    }
+                  }}
+                  disabled={drawingCoordinates.length < 3}
+                  className="w-full text-xs bg-black text-white hover:bg-gray-800"
+                  size="sm"
+                >
+                  Spara gränser
+                </Button>
+              )}
+
               {/* Drawing Actions */}
               {drawingMode && (
                 <div className="space-y-2">
@@ -1166,54 +1226,6 @@ export default function PropertyDetailPage() {
                   >
                     Ångra
                   </Button>
-                  {drawingMode === 'boundary' && (
-                    <Button
-                      onClick={async () => {
-                        if (drawingCoordinates.length >= 3) {
-                          const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-                          const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-                          const center = {
-                            lat: latSum / drawingCoordinates.length,
-                            lng: lngSum / drawingCoordinates.length
-                          };
-                          
-                          try {
-                            const response = await fetch(`/api/properties/${property.id}`, {
-                              method: 'PUT',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                boundaryCoordinates: drawingCoordinates,
-                                centerLatitude: center.lat,
-                                centerLongitude: center.lng
-                              })
-                            });
-                            
-                            if (response.ok) {
-                              toast({
-                                title: "Gränser sparade",
-                                description: "Markgränser har sparats framgångsrikt",
-                              });
-                              setDrawingMode(null);
-                              setDrawingCoordinates([]);
-                              setEditingBoundary(false);
-                              queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
-                            }
-                          } catch (error) {
-                            toast({
-                              title: "Fel",
-                              description: "Kunde inte spara gränser",
-                              variant: "destructive",
-                            });
-                          }
-                        }
-                      }}
-                      disabled={drawingCoordinates.length < 3}
-                      size="sm"
-                      className="w-full text-xs"
-                    >
-                      Spara gränser
-                    </Button>
-                  )}
                   
                   {drawingMode === 'area' && editingAreaId && (
                     <Button
@@ -1258,7 +1270,7 @@ export default function PropertyDetailPage() {
                       }}
                       disabled={drawingCoordinates.length < 3}
                       size="sm"
-                      className="w-full text-xs"
+                      className="w-full text-xs bg-black text-white hover:bg-gray-800"
                     >
                       Spara område
                     </Button>
