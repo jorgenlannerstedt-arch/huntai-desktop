@@ -1911,8 +1911,11 @@ export default function PropertyDetailPage() {
                             <Mail className="h-4 w-4 text-orange-600" />
                           </div>
                           <div className="flex-1">
-                            <div className="font-medium text-sm">{invitation.invitedEmail}</div>
+                            <div className="font-medium text-sm">{invitation.invitedName || invitation.invitedEmail}</div>
                             <div className="text-xs text-gray-500">
+                              {invitation.invitedEmail && invitation.invitedName && (
+                                <span className="block">{invitation.invitedEmail}</span>
+                              )}
                               {invitation.invitedPhone && (
                                 <span className="block">{invitation.invitedPhone}</span>
                               )}
