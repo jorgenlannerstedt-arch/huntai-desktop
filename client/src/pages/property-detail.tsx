@@ -259,6 +259,7 @@ export default function PropertyDetailPage() {
   const [showPassNames, setShowPassNames] = useState(false);
   const [editingStand, setEditingStand] = useState<any>(null);
   const [editStandName, setEditStandName] = useState("");
+  const [showMapEditor, setShowMapEditor] = useState(false);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -1075,9 +1076,16 @@ export default function PropertyDetailPage() {
 
             {/* Drawing Controls */}
             <div className="space-y-3">
-              <h3 className="font-bold text-sm">Redigera kartan</h3>
+              <button
+                onClick={() => setShowMapEditor(!showMapEditor)}
+                className="flex items-center justify-between w-full text-left font-bold text-sm hover:text-gray-600 transition-colors"
+              >
+                <span>Redigera kartan</span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${showMapEditor ? 'rotate-180' : ''}`} />
+              </button>
               
-              {/* Drawing Mode Selection */}
+              {/* Drawing Mode Selection - Collapsible Content */}
+              {showMapEditor && (
               <div className="space-y-2">
                 {/* Markgränser row */}
                 <div className="flex gap-2">
@@ -1312,8 +1320,7 @@ export default function PropertyDetailPage() {
                   <NavigationIcon className="h-3 w-3 mr-1" />
                   Jaktpass
                 </Button>
-              </div>
-
+              
               {/* Drawing Instructions */}
               {drawingMode && (
                 <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
@@ -1331,8 +1338,6 @@ export default function PropertyDetailPage() {
                 </div>
               )}
 
-
-
               {/* Drawing Actions */}
               {drawingMode && (
                 <div className="space-y-2">
@@ -1348,9 +1353,9 @@ export default function PropertyDetailPage() {
                   >
                     Ångra
                   </Button>
-                  
-
                 </div>
+              )}
+              </div>
               )}
             </div>
 
@@ -1423,7 +1428,6 @@ export default function PropertyDetailPage() {
 
             {/* Delete Property Section */}
             <div className="space-y-3 border-t pt-3 mt-6">
-              <h3 className="font-bold text-sm text-red-600">Farlig zon</h3>
               <Button
                 variant="destructive"
                 size="sm"
