@@ -1265,7 +1265,7 @@ export default function PropertyDetailPage() {
                           
                           try {
                             const response = await fetch(`/api/areas/${editingAreaId}`, {
-                              method: 'PUT',
+                              method: 'PATCH',
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({
                                 boundaryCoordinates: drawingCoordinates,
