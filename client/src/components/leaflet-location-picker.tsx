@@ -45,15 +45,29 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
     let newTileLayer;
     if (newMapType === 'satellite') {
       newTileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '© Esri, © OpenStreetMap contributors',
+        attribution: '© Esri',
         maxZoom: 18,
       });
     } else {
-      newTileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '© Esri, © OpenStreetMap contributors',
-        maxZoom: 18,
+      newTileLayer = window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenTopoMap contributors',
+        maxZoom: 17,
+        subdomains: ['a', 'b', 'c'],
       });
     }
+    
+    // Add error handling for new layer
+    newTileLayer.on('tileerror', (e) => {
+      console.warn('Tile loading error for', newMapType, ':', e);
+      // Fallback to OpenStreetMap if tiles fail
+      const osmLayer = window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19,
+      });
+      map.removeLayer(newTileLayer);
+      osmLayer.addTo(map);
+      setCurrentTileLayer(osmLayer);
+    });
     
     newTileLayer.addTo(map);
     setCurrentTileLayer(newTileLayer);
@@ -716,15 +730,29 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
 
         console.log('Map instance created successfully');
 
-        // Add initial terrain layer
-        const terrainLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-          attribution: '© Esri, © OpenStreetMap contributors',
-          maxZoom: 18,
+        // Add initial terrain layer with fallback
+        const terrainLayer = window.L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenTopoMap contributors',
+          maxZoom: 17,
+          subdomains: ['a', 'b', 'c'],
         });
         
         terrainLayer.addTo(mapInstance);
         setCurrentTileLayer(terrainLayer);
         console.log('Terrain layer added successfully');
+        
+        // Add error handling for tile loading
+        terrainLayer.on('tileerror', (e) => {
+          console.warn('Tile loading error:', e);
+          // Fallback to OpenStreetMap if terrain fails
+          const osmLayer = window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19,
+          });
+          mapInstance.removeLayer(terrainLayer);
+          osmLayer.addTo(mapInstance);
+          setCurrentTileLayer(osmLayer);
+        });
 
         setMap(mapInstance);
 
