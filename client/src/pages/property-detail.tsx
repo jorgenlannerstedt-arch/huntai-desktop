@@ -230,6 +230,8 @@ export default function PropertyDetailPage() {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [drawingMode, setDrawingMode] = useState<'boundary' | 'area' | 'stand' | null>(null);
   const [drawingCoordinates, setDrawingCoordinates] = useState<number[][]>([]);
+  const [editingBoundary, setEditingBoundary] = useState(false);
+  const [editingAreaId, setEditingAreaId] = useState<number | null>(null);
   const [showMembersDialog, setShowMembersDialog] = useState(false);
   const [showFullscreenEditor, setShowFullscreenEditor] = useState(false);
   const [newMemberEmail, setNewMemberEmail] = useState("");
@@ -547,6 +549,66 @@ export default function PropertyDetailPage() {
                 />
               )}
               
+              {/* Draggable boundary markers when editing */}
+              {editingBoundary && drawingCoordinates.length > 0 && drawingCoordinates.map((coord, index) => (
+                <Marker
+                  key={`boundary-${index}`}
+                  position={[coord[0], coord[1]]}
+                  draggable={true}
+                  icon={L.divIcon({
+                    className: 'custom-boundary-marker',
+                    html: `<div style="
+                      width: 12px;
+                      height: 12px;
+                      background: #f97316;
+                      border: 2px solid white;
+                      border-radius: 50%;
+                      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                    "></div>`,
+                    iconSize: [12, 12],
+                    iconAnchor: [6, 6]
+                  })}
+                  eventHandlers={{
+                    dragend: (e) => {
+                      const newPos = e.target.getLatLng();
+                      const newCoords = [...drawingCoordinates];
+                      newCoords[index] = [newPos.lat, newPos.lng];
+                      setDrawingCoordinates(newCoords);
+                    }
+                  }}
+                />
+              ))}
+              
+              {/* Draggable area markers when editing */}
+              {editingAreaId && drawingCoordinates.length > 0 && drawingCoordinates.map((coord, index) => (
+                <Marker
+                  key={`area-${editingAreaId}-${index}`}
+                  position={[coord[0], coord[1]]}
+                  draggable={true}
+                  icon={L.divIcon({
+                    className: 'custom-area-marker',
+                    html: `<div style="
+                      width: 12px;
+                      height: 12px;
+                      background: #22c55e;
+                      border: 2px solid white;
+                      border-radius: 50%;
+                      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                    "></div>`,
+                    iconSize: [12, 12],
+                    iconAnchor: [6, 6]
+                  })}
+                  eventHandlers={{
+                    dragend: (e) => {
+                      const newPos = e.target.getLatLng();
+                      const newCoords = [...drawingCoordinates];
+                      newCoords[index] = [newPos.lat, newPos.lng];
+                      setDrawingCoordinates(newCoords);
+                    }
+                  }}
+                />
+              ))}
+              
               {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                 <Polygon
                   positions={property.boundaryCoordinates}
@@ -554,6 +616,20 @@ export default function PropertyDetailPage() {
                   fillColor="#ff6600"
                   fillOpacity={0.15}
                   weight={3}
+                  eventHandlers={{
+                    click: (e) => {
+                      if (drawingMode === 'boundary') {
+                        e.originalEvent.stopPropagation();
+                        // Enable boundary editing mode
+                        setDrawingCoordinates(property.boundaryCoordinates);
+                        setEditingBoundary(true);
+                        toast({
+                          title: "Redigerar gränser",
+                          description: "Du kan nu redigera markgränser genom att dra punkter eller klicka för att lägga till nya",
+                        });
+                      }
+                    }
+                  }}
                 />
               )}
               
@@ -570,6 +646,20 @@ export default function PropertyDetailPage() {
                     fillColor="green"
                     fillOpacity={0.2}
                     weight={2}
+                    eventHandlers={{
+                      click: (e) => {
+                        if (drawingMode === 'area') {
+                          e.originalEvent.stopPropagation();
+                          // Enable area editing mode
+                          setDrawingCoordinates(coordinates);
+                          setEditingAreaId(area.id);
+                          toast({
+                            title: "Redigerar område",
+                            description: `Du kan nu redigera ${area.name} genom att dra punkter eller klicka för att lägga till nya`,
+                          });
+                        }
+                      }
+                    }}
                   />
                 );
               })}
@@ -588,10 +678,75 @@ export default function PropertyDetailPage() {
                       key={stand.id}
                       position={[stand.latitude, stand.longitude]}
                       icon={huntingStandIcon}
+                      draggable={drawingMode === 'stand'}
+                      eventHandlers={{
+                        dragend: async (e) => {
+                          const newPos = e.target.getLatLng();
+                          try {
+                            const response = await fetch(`/api/hunting-stands/${stand.id}`, {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                ...stand,
+                                latitude: newPos.lat,
+                                longitude: newPos.lng
+                              })
+                            });
+                            
+                            if (response.ok) {
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                              toast({
+                                title: "Pass flyttat",
+                                description: `${stand.name} har flyttats till ny position`,
+                              });
+                            } else {
+                              toast({
+                                title: "Fel",
+                                description: "Kunde inte flytta pass",
+                                variant: "destructive",
+                              });
+                            }
+                          } catch (error) {
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte flytta pass",
+                              variant: "destructive",
+                            });
+                          }
+                        },
+                        click: (e) => {
+                          if (drawingMode === 'stand') {
+                            e.originalEvent.stopPropagation();
+                            // Allow editing stand name
+                            const newName = prompt("Ange nytt namn för passet:", stand.name);
+                            if (newName && newName !== stand.name) {
+                              fetch(`/api/hunting-stands/${stand.id}`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  ...stand,
+                                  name: newName
+                                })
+                              }).then(() => {
+                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                                toast({
+                                  title: "Pass omdöpt",
+                                  description: `Pass har omdöpts till ${newName}`,
+                                });
+                              });
+                            }
+                          }
+                        }
+                      }}
                     >
                       <Popup>
                         <span className="font-medium">{stand.name}</span>
                         {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                        {drawingMode === 'stand' && (
+                          <div className="mt-2 text-xs text-gray-500">
+                            Dra för att flytta • Klicka för att byta namn
+                          </div>
+                        )}
                       </Popup>
                       {showPassNames && (
                         <LeafletTooltip permanent direction="bottom" offset={[0, 10]}>
@@ -814,9 +969,9 @@ export default function PropertyDetailPage() {
               {/* Drawing Instructions */}
               {drawingMode && (
                 <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
-                  {drawingMode === 'boundary' && 'Klicka på kartan för att rita nya gränser'}
-                  {drawingMode === 'area' && 'Klicka på kartan för att rita Såt-området, dubbelklicka för att slutföra'}
-                  {drawingMode === 'stand' && 'Klicka på kartan för att placera Pass'}
+                  {drawingMode === 'boundary' && 'Klicka på befintliga gränser för att redigera, eller klicka på kartan för att rita nya gränser'}
+                  {drawingMode === 'area' && 'Klicka på befintliga Såt-områden för att redigera, eller klicka på kartan för att rita nya områden'}
+                  {drawingMode === 'stand' && 'Befintliga Pass går att dra för att flytta och klicka för att byta namn. Klicka på kartan för att placera nya Pass'}
                 </div>
               )}
 
@@ -834,7 +989,11 @@ export default function PropertyDetailPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setDrawingCoordinates([])}
+                    onClick={() => {
+                      setDrawingCoordinates([]);
+                      setEditingBoundary(false);
+                      setEditingAreaId(null);
+                    }}
                     className="w-full text-xs"
                   >
                     Ångra
@@ -869,6 +1028,7 @@ export default function PropertyDetailPage() {
                               });
                               setDrawingMode(null);
                               setDrawingCoordinates([]);
+                              setEditingBoundary(false);
                               queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
                             }
                           } catch (error) {
@@ -885,6 +1045,55 @@ export default function PropertyDetailPage() {
                       className="w-full text-xs"
                     >
                       Spara gränser
+                    </Button>
+                  )}
+                  
+                  {drawingMode === 'area' && editingAreaId && (
+                    <Button
+                      onClick={async () => {
+                        if (drawingCoordinates.length >= 3) {
+                          const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                          const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                          const center = {
+                            lat: latSum / drawingCoordinates.length,
+                            lng: lngSum / drawingCoordinates.length
+                          };
+                          
+                          try {
+                            const response = await fetch(`/api/areas/${editingAreaId}`, {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                boundaryCoordinates: drawingCoordinates,
+                                centerLatitude: center.lat,
+                                centerLongitude: center.lng
+                              })
+                            });
+                            
+                            if (response.ok) {
+                              toast({
+                                title: "Område sparat",
+                                description: "Såt-området har sparats framgångsrikt",
+                              });
+                              setDrawingMode(null);
+                              setDrawingCoordinates([]);
+                              setEditingAreaId(null);
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+                            }
+                          } catch (error) {
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte spara område",
+                              variant: "destructive",
+                            });
+                          }
+                        }
+                      }}
+                      disabled={drawingCoordinates.length < 3}
+                      size="sm"
+                      className="w-full text-xs"
+                    >
+                      Spara område
                     </Button>
                   )}
                 </div>
