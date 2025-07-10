@@ -87,6 +87,16 @@ export default function HuntForm() {
     enabled: !!selectedPropertyId,
   });
 
+  // Fetch hunting stands for the selected property
+  const { data: huntingStands = [] } = useQuery({
+    queryKey: ['/api/properties', selectedPropertyId, 'stands'],
+    queryFn: () => fetch(`/api/properties/${selectedPropertyId}/stands`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch hunting stands');
+      return res.json();
+    }),
+    enabled: !!selectedPropertyId,
+  });
+
   // Get animal types for selected species
   const getAnimalTypesForSpecies = (species: string): string[] => {
     const lowerSpecies = species.toLowerCase();
@@ -207,6 +217,29 @@ export default function HuntForm() {
     return R * c;
   };
 
+  // Get hunting stands sorted by distance from hunt location
+  const getSortedHuntingStands = () => {
+    if (!huntingStands.length || !selectedLocation) {
+      return huntingStands;
+    }
+
+    return [...huntingStands].sort((a, b) => {
+      const distanceA = calculateDistance(
+        selectedLocation.lat, 
+        selectedLocation.lng, 
+        a.latitude, 
+        a.longitude
+      );
+      const distanceB = calculateDistance(
+        selectedLocation.lat, 
+        selectedLocation.lng, 
+        b.latitude, 
+        b.longitude
+      );
+      return distanceA - distanceB;
+    });
+  };
+
 
 
   const handleImageUpload = (event: ChangeEvent<HTMLInputElement>) => {
@@ -324,32 +357,6 @@ export default function HuntForm() {
                   )}
                 />
 
-                {/* Property Selection */}
-                <FormField
-                  control={form.control}
-                  name="propertyId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-charcoal font-medium">Jaktmark</FormLabel>
-                      <Select onValueChange={(value) => field.onChange(value ? Number(value) : undefined)} value={field.value?.toString() || ""}>
-                        <FormControl>
-                          <SelectTrigger className="focus:ring-forest">
-                            <SelectValue placeholder="Välj jaktmark (valfritt)" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {properties.map((property) => (
-                            <SelectItem key={property.id} value={property.id.toString()}>
-                              {property.name}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
                 {/* Animal Type - Only show for relevant species */}
                 {getAnimalTypesForSpecies(form.watch('species') || '').length > 0 && (
                   <FormField
@@ -377,6 +384,32 @@ export default function HuntForm() {
                     )}
                   />
                 )}
+
+                {/* Property Selection */}
+                <FormField
+                  control={form.control}
+                  name="propertyId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Jaktmark</FormLabel>
+                      <Select onValueChange={(value) => field.onChange(value ? Number(value) : undefined)} value={field.value?.toString() || ""}>
+                        <FormControl>
+                          <SelectTrigger className="focus:ring-forest">
+                            <SelectValue placeholder="Välj jaktmark (valfritt)" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {properties.map((property) => (
+                            <SelectItem key={property.id} value={property.id.toString()}>
+                              {property.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 {/* Shooting Distance and Pass Input */}
                 <div className="grid grid-cols-2 gap-4">
@@ -413,14 +446,44 @@ export default function HuntForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="T.ex. T1, Björkpasset" 
-                            className="focus:ring-forest"
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
+                        {selectedPropertyId && huntingStands.length > 0 ? (
+                          <Select onValueChange={field.onChange} value={field.value || ""}>
+                            <FormControl>
+                              <SelectTrigger className="focus:ring-forest">
+                                <SelectValue placeholder="Välj jaktpass" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {getSortedHuntingStands().map((stand, index) => {
+                                const distance = selectedLocation 
+                                  ? Math.round(calculateDistance(
+                                      selectedLocation.lat, 
+                                      selectedLocation.lng, 
+                                      stand.latitude, 
+                                      stand.longitude
+                                    ))
+                                  : null;
+                                return (
+                                  <SelectItem key={stand.id} value={stand.name}>
+                                    {stand.name}
+                                    {distance && ` (${distance}m)`}
+                                    {index === 0 && distance && " - Närmast"}
+                                  </SelectItem>
+                                );
+                              })}
+                              <SelectItem value="custom">Annat pass...</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        ) : (
+                          <FormControl>
+                            <Input 
+                              placeholder="T.ex. T1, Björkpasset" 
+                              className="focus:ring-forest"
+                              {...field}
+                              value={field.value || ""}
+                            />
+                          </FormControl>
+                        )}
                         <FormMessage />
                       </FormItem>
                     )}
