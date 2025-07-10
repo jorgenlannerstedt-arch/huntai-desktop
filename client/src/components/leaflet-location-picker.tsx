@@ -216,7 +216,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                   iconAnchor: [8, 8]
                 }),
                 draggable: true
-              }).addTo(layerGroup);
+              });
+              if (layerGroup) {
+                newShotMarker.addTo(layerGroup);
+              } else {
+                newShotMarker.addTo(map);
+              }
               setShotLocationMarker(newShotMarker);
             }
 
@@ -232,7 +237,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                   iconAnchor: [8, 8]
                 }),
                 draggable: true
-              }).addTo(layerGroup);
+              });
+              if (layerGroup) {
+                newHuntMarker.addTo(layerGroup);
+              } else {
+                newHuntMarker.addTo(map);
+              }
               setHuntLocationMarker(newHuntMarker);
             }
 
@@ -392,7 +402,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 iconAnchor: [8, 8]
               }),
               draggable: true
-            }).addTo(layerGroup);
+            });
+            if (layerGroup) {
+              newHuntMarker.addTo(layerGroup);
+            } else {
+              newHuntMarker.addTo(map);
+            }
             setHuntLocationMarker(newHuntMarker);
           }
 
@@ -468,7 +483,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             iconAnchor: [8, 8]
           }),
           draggable: true
-        }).addTo(layerGroup);
+        });
+        if (layerGroup) {
+          newHuntMarker.addTo(layerGroup);
+        } else {
+          newHuntMarker.addTo(map);
+        }
         setHuntLocationMarker(newHuntMarker);
       }
 
@@ -484,7 +504,12 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
             iconAnchor: [8, 8]
           }),
           draggable: true
-        }).addTo(layerGroup);
+        });
+        if (layerGroup) {
+          newShotMarker.addTo(layerGroup);
+        } else {
+          newShotMarker.addTo(map);
+        }
         setShotLocationMarker(newShotMarker);
       }
     }
