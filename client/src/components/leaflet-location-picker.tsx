@@ -61,19 +61,33 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
   };
 
   const handlePositionChange = async (lat: number, lng: number, markAsMoved = true) => {
+    // Validate coordinates first
+    if (!validateCoordinate(lat) || !validateCoordinate(lng)) {
+      console.warn('Invalid coordinates provided to handlePositionChange:', { lat, lng });
+      return;
+    }
+
     if (activeMarkerMode === 'hunt') {
       setPosition({ lat, lng });
       
       // Update hunt location marker
       if (huntLocationMarker && window.L) {
-        huntLocationMarker.setLatLng([lat, lng]);
+        try {
+          huntLocationMarker.setLatLng([lat, lng]);
+        } catch (error) {
+          console.warn('Error updating hunt marker position:', error);
+        }
       }
     } else {
       setShotPosition({ lat, lng });
       
       // Update shot location marker
       if (shotLocationMarker && window.L) {
-        shotLocationMarker.setLatLng([lat, lng]);
+        try {
+          shotLocationMarker.setLatLng([lat, lng]);
+        } catch (error) {
+          console.warn('Error updating shot marker position:', error);
+        }
       }
     }
 
@@ -113,6 +127,19 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
     return R * c;
   };
 
+  // Function to validate coordinates
+  const validateCoordinate = (coord: any): boolean => {
+    return typeof coord === 'number' && !isNaN(coord) && isFinite(coord);
+  };
+
+  // Function to validate position objects  
+  const validatePosition = (pos: any): pos is { lat: number; lng: number } => {
+    return pos && 
+           typeof pos === 'object' && 
+           validateCoordinate(pos.lat) && 
+           validateCoordinate(pos.lng);
+  };
+
   // Function to force clear all polylines from map
   const forceCleanMap = useCallback(() => {
     if (map) {
@@ -138,36 +165,66 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
     const currentHuntPos = huntPos || position;
     const currentShotPos = shotPos || shotPosition;
     
-    if (currentHuntPos && currentShotPos && map && window.L) {
-      console.log('Updating distance line - positions:', currentHuntPos, currentShotPos);
-      
-      // Force clean all polylines first
+    // Validate positions before proceeding
+    if (!validatePosition(currentHuntPos) || !validatePosition(currentShotPos) || !map || !window.L) {
+      console.warn('Invalid positions or map not ready:', { currentHuntPos, currentShotPos, map: !!map });
       forceCleanMap();
-      
-      // Clear layer group if it exists with error handling
-      if (layerGroup) {
-        try {
-          layerGroup.eachLayer((layer) => {
-            try {
-              layerGroup.removeLayer(layer);
-            } catch (error) {
-              console.warn('Error removing layer:', error);
-            }
-          });
-        } catch (error) {
-          console.warn('Error clearing layer group:', error);
-        }
+      setDistanceLine(null);
+      setDistance(null);
+      return;
+    }
+    
+    console.log('Updating distance line - positions:', currentHuntPos, currentShotPos);
+    
+    // Force clean all polylines first
+    forceCleanMap();
+    
+    // Clear layer group if it exists with error handling
+    if (layerGroup) {
+      try {
+        layerGroup.eachLayer((layer) => {
+          try {
+            layerGroup.removeLayer(layer);
+          } catch (error) {
+            console.warn('Error removing layer:', error);
+          }
+        });
+      } catch (error) {
+        console.warn('Error clearing layer group:', error);
       }
+    }
 
-      // Calculate distance
+    // Calculate distance with validated coordinates
+    try {
       const calculatedDistance = calculateDistance(currentHuntPos.lat, currentHuntPos.lng, currentShotPos.lat, currentShotPos.lng);
+      
+      if (!validateCoordinate(calculatedDistance)) {
+        console.warn('Invalid distance calculated:', calculatedDistance);
+        return;
+      }
+      
       setDistance(calculatedDistance);
 
-      // Create animated line from shot to hunt position
-      const newLine = window.L.polyline([
+      // Create animated line from shot to hunt position with validated coordinates
+      const coords = [
         [currentShotPos.lat, currentShotPos.lng],
         [currentHuntPos.lat, currentHuntPos.lng]
-      ], {
+      ];
+      
+      // Validate coordinates before creating polyline
+      const validCoords = coords.filter(coord => 
+        Array.isArray(coord) && 
+        coord.length === 2 && 
+        validateCoordinate(coord[0]) && 
+        validateCoordinate(coord[1])
+      );
+      
+      if (validCoords.length !== 2) {
+        console.warn('Invalid coordinates for polyline:', coords);
+        return;
+      }
+
+      const newLine = window.L.polyline(validCoords, {
         color: '#fbbf24',
         weight: 4,
         opacity: 0.9,
@@ -181,15 +238,13 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
       setDistanceLine(newLine);
 
       console.log('New distance line created between:', currentHuntPos, currentShotPos);
-
-      // Don't call onLocationSelect here - only from confirm button
-    } else {
-      // Clean map if positions are missing
+    } catch (error) {
+      console.error('Error creating distance line:', error);
       forceCleanMap();
       setDistanceLine(null);
       setDistance(null);
     }
-  }, [position, shotPosition, map, layerGroup, address, onLocationSelect, forceCleanMap]);
+  }, [position, shotPosition, map, layerGroup, forceCleanMap, validatePosition, validateCoordinate]);
 
   const getCurrentLocation = () => {
     setIsGettingLocation(true);
