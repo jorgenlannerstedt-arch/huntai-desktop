@@ -1427,11 +1427,11 @@ export default function PropertyDetailPage() {
 
         {/* Members Management Dialog */}
         <Dialog open={showMembersDialog} onOpenChange={setShowMembersDialog}>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
+          <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
+            <DialogHeader className="flex-shrink-0">
               <DialogTitle>Hantera jaktlag för {property.name}</DialogTitle>
             </DialogHeader>
-            <div className="space-y-6">
+            <div className="space-y-6 overflow-y-auto flex-1 pr-2">
               {/* Batch Member Invitation Section */}
               <div className="space-y-3">
                 <h4 className="font-medium text-sm flex items-center gap-2">
