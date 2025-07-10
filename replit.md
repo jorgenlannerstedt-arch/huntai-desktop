@@ -141,6 +141,12 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Fixed boundary editing save functionality - "Spara gränser" button now properly saves boundary modifications with immediate cache updates and visual feedback
+- July 10, 2025: ✓ COMPLETED: Enhanced boundary editing UI - moved "Spara gränser" button under "Punkter ritade" counter with black styling for better visibility
+- July 10, 2025: ✓ COMPLETED: Added auto-show feature for hidden layers - when clicking to edit boundaries or areas, they automatically become visible if previously hidden in Lager section
+- July 10, 2025: ✓ COMPLETED: Improved point insertion system - users can click on polygon lines to add new points between existing markers for both boundaries (Markgränser) and areas (Såt)
+- July 10, 2025: ✓ COMPLETED: Enhanced visual feedback - editing modes now show dashed lines (orange for boundaries, green for areas) to clearly indicate active editing state
+- July 10, 2025: ✓ COMPLETED: Changed terminology from "Gränser" to "Markgränser" in editing section for better clarity
 - July 09, 2025: ✓ COMPLETED: Added Pass search function under Pass toggle - users can now search for specific hunting stands by name when Pass toggle is active, with real-time filtering on the map display
 - July 09, 2025: ✓ COMPLETED: Fixed Artfilter dropdown design to match "Nytt vilt" page - updated category styling with proper gray background, font weights, and consistent capitalization for both categories and species names
 - July 09, 2025: ✓ COMPLETED: Changed section heading from "Redigera" to "Redigera kartan" for better clarity about the map editing functionality

@@ -1165,7 +1165,6 @@ export default function PropertyDetailPage() {
               {drawingMode === 'boundary' && editingBoundary && (
                 <Button
                   onClick={async () => {
-                    console.log('Save button clicked', { drawingCoordinates, length: drawingCoordinates.length });
                     if (drawingCoordinates.length >= 3) {
                       const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
                       const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
@@ -1173,12 +1172,6 @@ export default function PropertyDetailPage() {
                         lat: latSum / drawingCoordinates.length,
                         lng: lngSum / drawingCoordinates.length
                       };
-                      
-                      console.log('Sending update to server', {
-                        boundaryCoordinates: drawingCoordinates,
-                        centerLatitude: center.lat,
-                        centerLongitude: center.lng
-                      });
                       
                       try {
                         const response = await fetch(`/api/properties/${property.id}`, {
@@ -1191,11 +1184,8 @@ export default function PropertyDetailPage() {
                           })
                         });
                         
-                        console.log('Response status:', response.status);
-                        
                         if (response.ok) {
                           const updatedProperty = await response.json();
-                          console.log('Updated property received:', updatedProperty);
                           
                           toast({
                             title: "Gränser sparade",
@@ -1212,7 +1202,6 @@ export default function PropertyDetailPage() {
                           // Also invalidate to ensure fresh data
                           queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
                         } else {
-                          console.error('Save failed with status:', response.status);
                           toast({
                             title: "Fel",
                             description: "Kunde inte spara gränser",
@@ -1220,15 +1209,12 @@ export default function PropertyDetailPage() {
                           });
                         }
                       } catch (error) {
-                        console.error('Save error:', error);
                         toast({
                           title: "Fel",
                           description: "Kunde inte spara gränser",
                           variant: "destructive",
                         });
                       }
-                    } else {
-                      console.log('Not enough coordinates to save:', drawingCoordinates.length);
                     }
                   }}
                   disabled={drawingCoordinates.length < 3}
