@@ -549,76 +549,116 @@ export default function PropertyDetailPage() {
                 />
               )}
               
-              {/* Draggable boundary markers when editing */}
-              {editingBoundary && drawingCoordinates.length > 0 && drawingCoordinates.map((coord, index) => (
+              {/* Draggable boundary markers when editing OR when boundary mode is active */}
+              {(editingBoundary || drawingMode === 'boundary') && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (editingBoundary ? drawingCoordinates : property.boundaryCoordinates).map((coord, index) => (
                 <Marker
                   key={`boundary-${index}`}
                   position={[coord[0], coord[1]]}
-                  draggable={true}
+                  draggable={editingBoundary}
                   icon={L.divIcon({
                     className: 'custom-boundary-marker',
                     html: `<div style="
                       width: 12px;
                       height: 12px;
-                      background: #f97316;
+                      background: ${editingBoundary ? '#f97316' : '#ff6600'};
                       border: 2px solid white;
                       border-radius: 50%;
                       box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                      animation: ${editingBoundary ? 'none' : 'pulse 2s infinite'};
                     "></div>`,
                     iconSize: [12, 12],
                     iconAnchor: [6, 6]
                   })}
                   eventHandlers={{
                     dragend: (e) => {
-                      const newPos = e.target.getLatLng();
-                      const newCoords = [...drawingCoordinates];
-                      newCoords[index] = [newPos.lat, newPos.lng];
-                      setDrawingCoordinates(newCoords);
+                      if (editingBoundary) {
+                        const newPos = e.target.getLatLng();
+                        const newCoords = [...drawingCoordinates];
+                        newCoords[index] = [newPos.lat, newPos.lng];
+                        setDrawingCoordinates(newCoords);
+                      }
+                    },
+                    click: (e) => {
+                      if (drawingMode === 'boundary' && !editingBoundary) {
+                        e.originalEvent.stopPropagation();
+                        setDrawingCoordinates([...property.boundaryCoordinates]);
+                        setEditingBoundary(true);
+                        toast({
+                          title: "Redigerar gränser",
+                          description: "Du kan nu redigera markgränser genom att dra punkter",
+                        });
+                      }
                     }
                   }}
                 />
               ))}
               
-              {/* Draggable area markers when editing */}
-              {editingAreaId && drawingCoordinates.length > 0 && drawingCoordinates.map((coord, index) => (
-                <Marker
-                  key={`area-${editingAreaId}-${index}`}
-                  position={[coord[0], coord[1]]}
-                  draggable={true}
-                  icon={L.divIcon({
-                    className: 'custom-area-marker',
-                    html: `<div style="
-                      width: 12px;
-                      height: 12px;
-                      background: #22c55e;
-                      border: 2px solid white;
-                      border-radius: 50%;
-                      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-                    "></div>`,
-                    iconSize: [12, 12],
-                    iconAnchor: [6, 6]
-                  })}
-                  eventHandlers={{
-                    dragend: (e) => {
-                      const newPos = e.target.getLatLng();
-                      const newCoords = [...drawingCoordinates];
-                      newCoords[index] = [newPos.lat, newPos.lng];
-                      setDrawingCoordinates(newCoords);
-                    }
-                  }}
-                />
-              ))}
+              {/* Area markers when editing OR when area mode is active */}
+              {showWeHuntStands && areas && areas.map((area: any) => {
+                const coordinates = area.boundaryCoordinates || area.coordinates;
+                if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
+                  return null;
+                }
+                
+                const isEditingThisArea = editingAreaId === area.id;
+                const showMarkers = isEditingThisArea || drawingMode === 'area';
+                const coordsToShow = isEditingThisArea ? drawingCoordinates : coordinates;
+                
+                return showMarkers && coordsToShow.map((coord, index) => (
+                  <Marker
+                    key={`area-${area.id}-${index}`}
+                    position={[coord[0], coord[1]]}
+                    draggable={isEditingThisArea}
+                    icon={L.divIcon({
+                      className: 'custom-area-marker',
+                      html: `<div style="
+                        width: 12px;
+                        height: 12px;
+                        background: #22c55e;
+                        border: 2px solid white;
+                        border-radius: 50%;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                        animation: ${isEditingThisArea ? 'none' : 'pulse 2s infinite'};
+                      "></div>`,
+                      iconSize: [12, 12],
+                      iconAnchor: [6, 6]
+                    })}
+                    eventHandlers={{
+                      dragend: (e) => {
+                        if (isEditingThisArea) {
+                          const newPos = e.target.getLatLng();
+                          const newCoords = [...drawingCoordinates];
+                          newCoords[index] = [newPos.lat, newPos.lng];
+                          setDrawingCoordinates(newCoords);
+                        }
+                      },
+                      click: (e) => {
+                        if (drawingMode === 'area' && !isEditingThisArea) {
+                          e.originalEvent.stopPropagation();
+                          setDrawingCoordinates([...coordinates]);
+                          setEditingAreaId(area.id);
+                          toast({
+                            title: "Redigerar område",
+                            description: `Du kan nu redigera ${area.name} genom att dra punkter`,
+                          });
+                        }
+                      }
+                    }}
+                  />
+                ));
+              })}
               
-              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && !editingBoundary && (
+              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                 <Polygon
-                  positions={property.boundaryCoordinates}
-                  color="#ff6600"
-                  fillColor="#ff6600"
-                  fillOpacity={0.15}
+                  positions={editingBoundary ? drawingCoordinates : property.boundaryCoordinates}
+                  color={editingBoundary ? "#f97316" : "#ff6600"}
+                  fillColor={editingBoundary ? "#f97316" : "#ff6600"}
+                  fillOpacity={editingBoundary ? 0.3 : 0.15}
                   weight={3}
+                  dashArray={editingBoundary ? "5, 5" : undefined}
                   eventHandlers={{
                     click: (e) => {
-                      if (drawingMode === 'boundary') {
+                      if (drawingMode === 'boundary' && !editingBoundary) {
                         e.originalEvent.stopPropagation();
                         // Enable boundary editing mode
                         setDrawingCoordinates([...property.boundaryCoordinates]);
@@ -630,18 +670,6 @@ export default function PropertyDetailPage() {
                       }
                     }
                   }}
-                />
-              )}
-              
-              {/* Show editing boundary with different style */}
-              {editingBoundary && drawingCoordinates.length > 0 && (
-                <Polygon
-                  positions={drawingCoordinates}
-                  color="#f97316"
-                  fillColor="#f97316"
-                  fillOpacity={0.3}
-                  weight={3}
-                  dashArray="5, 5"
                 />
               )}
               
@@ -699,7 +727,8 @@ export default function PropertyDetailPage() {
                               method: 'PUT',
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({
-                                ...stand,
+                                name: stand.name,
+                                description: stand.description,
                                 latitude: newPos.lat,
                                 longitude: newPos.lng
                               })
@@ -717,6 +746,8 @@ export default function PropertyDetailPage() {
                                 description: "Kunde inte flytta pass",
                                 variant: "destructive",
                               });
+                              // Revert position on error
+                              e.target.setLatLng([stand.latitude, stand.longitude]);
                             }
                           } catch (error) {
                             toast({
@@ -724,6 +755,8 @@ export default function PropertyDetailPage() {
                               description: "Kunde inte flytta pass",
                               variant: "destructive",
                             });
+                            // Revert position on error
+                            e.target.setLatLng([stand.latitude, stand.longitude]);
                           }
                         },
                         click: (e) => {
@@ -952,7 +985,17 @@ export default function PropertyDetailPage() {
                 <Button
                   variant={drawingMode === 'boundary' ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setDrawingMode(drawingMode === 'boundary' ? null : 'boundary')}
+                  onClick={() => {
+                    if (drawingMode === 'boundary') {
+                      setDrawingMode(null);
+                      setEditingBoundary(false);
+                      setDrawingCoordinates([]);
+                    } else {
+                      setDrawingMode('boundary');
+                      setEditingAreaId(null);
+                      setDrawingCoordinates([]);
+                    }
+                  }}
                   className="w-full text-xs justify-start"
                 >
                   <Target className="h-3 w-3 mr-1" />
@@ -961,7 +1004,17 @@ export default function PropertyDetailPage() {
                 <Button
                   variant={drawingMode === 'area' ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setDrawingMode(drawingMode === 'area' ? null : 'area')}
+                  onClick={() => {
+                    if (drawingMode === 'area') {
+                      setDrawingMode(null);
+                      setEditingAreaId(null);
+                      setDrawingCoordinates([]);
+                    } else {
+                      setDrawingMode('area');
+                      setEditingBoundary(false);
+                      setDrawingCoordinates([]);
+                    }
+                  }}
                   className="w-full text-xs justify-start"
                 >
                   <MapPin className="h-3 w-3 mr-1" />
@@ -970,7 +1023,16 @@ export default function PropertyDetailPage() {
                 <Button
                   variant={drawingMode === 'stand' ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setDrawingMode(drawingMode === 'stand' ? null : 'stand')}
+                  onClick={() => {
+                    if (drawingMode === 'stand') {
+                      setDrawingMode(null);
+                    } else {
+                      setDrawingMode('stand');
+                      setEditingBoundary(false);
+                      setEditingAreaId(null);
+                      setDrawingCoordinates([]);
+                    }
+                  }}
                   className="w-full text-xs justify-start"
                 >
                   <NavigationIcon className="h-3 w-3 mr-1" />
