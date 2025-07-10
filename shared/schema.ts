@@ -261,11 +261,12 @@ export const propertyInvitations = pgTable("property_invitations", {
   id: serial("id").primaryKey(),
   propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
   invitedBy: varchar("invited_by", { length: 255 }).notNull(),
+  invitedName: varchar("invited_name", { length: 255 }), // full name of invitee
   invitedEmail: varchar("invited_email", { length: 255 }), // nullable - either email or phone required
   invitedPhone: varchar("invited_phone", { length: 50 }), // nullable - either email or phone required
   invitedUserId: varchar("invited_user_id", { length: 255 }), // null until user accepts
   status: varchar("status", { length: 50 }).default("pending").notNull(), // pending, accepted, declined
-  role: varchar("role", { length: 50 }).default("contributor").notNull(), // owner, contributor
+  role: varchar("role", { length: 50 }).default("hunter").notNull(), // hunter, owner
   permissions: jsonb("permissions").default(["contribute_hunts"]).notNull(), // ["contribute_hunts", "view_analytics"]
   inviteCode: varchar("invite_code", { length: 100 }).notNull().unique(),
   expiresAt: timestamp("expires_at").notNull(),
@@ -278,7 +279,7 @@ export const propertyMembers = pgTable("property_members", {
   id: serial("id").primaryKey(),
   propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
   userId: varchar("user_id", { length: 255 }).notNull(),
-  role: varchar("role", { length: 50 }).default("contributor").notNull(), // owner, contributor
+  role: varchar("role", { length: 50 }).default("hunter").notNull(), // hunter, owner
   permissions: jsonb("permissions").default(["contribute_hunts"]).notNull(),
   joinedAt: timestamp("joined_at").defaultNow().notNull(),
 }, (table) => ({

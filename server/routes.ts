@@ -1776,6 +1776,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post('/api/properties/:id/invitations/batch', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const propertyId = parseInt(req.params.id);
+      const { invitedName, invitedEmail, invitedPhone, role, expiresAt } = req.body;
+      
+      // Generate unique invite code
+      const inviteCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+      
+      const invitation = await storage.createPropertyInvitation({
+        propertyId,
+        invitedBy: userId,
+        invitedName,
+        invitedEmail,
+        invitedPhone,
+        role: role || "hunter",
+        permissions: ["contribute_hunts"],
+        inviteCode,
+        expiresAt: new Date(expiresAt),
+        status: "pending",
+      });
+
+      // Send email invitation if email is provided
+      if (invitedEmail) {
+        try {
+          const property = await storage.getProperty(propertyId);
+          const inviter = await storage.getUser(userId);
+          const inviterName = inviter?.firstName && inviter?.lastName 
+            ? `${inviter.firstName} ${inviter.lastName}`
+            : inviter?.username || inviter?.email || 'Okänd användare';
+          
+          await sendGuestInvitationEmail({
+            to: invitedEmail,
+            guestName: invitedName,
+            propertyName: property?.name || 'Jaktmark',
+            inviterName: inviterName,
+            inviteCode: inviteCode,
+            role: role === 'owner' ? 'Markägare' : 'Jägare'
+          });
+        } catch (emailError) {
+          console.error('Error sending invitation email:', emailError);
+          // Continue even if email fails
+        }
+      }
+      
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error creating batch invitation:", error);
+      res.status(500).json({ message: "Misslyckades att skapa inbjudan" });
+    }
+  });
+
   app.post('/api/properties/:id/invitations', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;

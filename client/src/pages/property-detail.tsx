@@ -252,6 +252,9 @@ export default function PropertyDetailPage() {
 
   const [newMemberEmail, setNewMemberEmail] = useState("");
   const [newMemberRole, setNewMemberRole] = useState("member");
+  const [batchMembers, setBatchMembers] = useState([
+    { id: 1, name: "", email: "", phone: "", role: "hunter" }
+  ]);
   const [showSidebar, setShowSidebar] = useState(true);
   const [showPassNames, setShowPassNames] = useState(false);
   const [editingStand, setEditingStand] = useState<any>(null);
@@ -1429,55 +1432,174 @@ export default function PropertyDetailPage() {
               <DialogTitle>Hantera jaktlag för {property.name}</DialogTitle>
             </DialogHeader>
             <div className="space-y-6">
-              {/* Add New Member Section */}
+              {/* Batch Member Invitation Section */}
               <div className="space-y-3">
                 <h4 className="font-medium text-sm flex items-center gap-2">
                   <UserPlus className="h-4 w-4 text-green-600" />
-                  Bjud in ny medlem
+                  Bjud in nya medlemmar
                 </h4>
                 <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                  <div className="space-y-3">
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="space-y-2">
-                        <Label htmlFor="memberEmail">E-postadress</Label>
-                        <Input
-                          id="memberEmail"
-                          type="email"
-                          placeholder="exempel@email.com"
-                          value={newMemberEmail}
-                          onChange={(e) => setNewMemberEmail(e.target.value)}
-                        />
+                  <div className="space-y-4">
+                    {batchMembers.map((member, index) => (
+                      <div key={member.id} className="space-y-3 p-3 bg-white rounded-lg border border-green-100">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm font-medium text-green-700">Medlem {index + 1}</span>
+                          {batchMembers.length > 1 && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                setBatchMembers(prev => prev.filter(m => m.id !== member.id));
+                              }}
+                              className="h-6 w-6 p-0 text-red-600 hover:text-red-700"
+                            >
+                              <X className="h-3 w-3" />
+                            </Button>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-2">
+                            <Label htmlFor={`memberName-${member.id}`}>Namn</Label>
+                            <Input
+                              id={`memberName-${member.id}`}
+                              placeholder="Förnamn Efternamn"
+                              value={member.name}
+                              onChange={(e) => {
+                                setBatchMembers(prev => prev.map(m => 
+                                  m.id === member.id ? { ...m, name: e.target.value } : m
+                                ));
+                              }}
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor={`memberRole-${member.id}`}>Roll</Label>
+                            <Select 
+                              value={member.role} 
+                              onValueChange={(value) => {
+                                setBatchMembers(prev => prev.map(m => 
+                                  m.id === member.id ? { ...m, role: value } : m
+                                ));
+                              }}
+                            >
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="hunter">Jägare</SelectItem>
+                                <SelectItem value="owner">Markägare</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="space-y-2">
+                            <Label htmlFor={`memberEmail-${member.id}`}>E-postadress</Label>
+                            <Input
+                              id={`memberEmail-${member.id}`}
+                              type="email"
+                              placeholder="exempel@email.com"
+                              value={member.email}
+                              onChange={(e) => {
+                                setBatchMembers(prev => prev.map(m => 
+                                  m.id === member.id ? { ...m, email: e.target.value } : m
+                                ));
+                              }}
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor={`memberPhone-${member.id}`}>Telefonnummer</Label>
+                            <Input
+                              id={`memberPhone-${member.id}`}
+                              type="tel"
+                              placeholder="070-123 45 67"
+                              value={member.phone}
+                              onChange={(e) => {
+                                setBatchMembers(prev => prev.map(m => 
+                                  m.id === member.id ? { ...m, phone: e.target.value } : m
+                                ));
+                              }}
+                            />
+                          </div>
+                        </div>
                       </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="memberRole">Roll</Label>
-                        <Select value={newMemberRole} onValueChange={setNewMemberRole}>
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="member">Medlem</SelectItem>
-                            <SelectItem value="admin">Administratör</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
+                    ))}
+                    
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => {
+                          const newId = Math.max(...batchMembers.map(m => m.id)) + 1;
+                          setBatchMembers(prev => [...prev, { 
+                            id: newId, 
+                            name: "", 
+                            email: "", 
+                            phone: "", 
+                            role: "hunter" 
+                          }]);
+                        }}
+                        className="flex-1"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Lägg till medlem
+                      </Button>
+                      <Button 
+                        className="flex-1"
+                        onClick={async () => {
+                          const validMembers = batchMembers.filter(m => 
+                            m.name.trim() && (m.email.trim() || m.phone.trim())
+                          );
+                          
+                          if (validMembers.length === 0) {
+                            toast({
+                              title: "Ingen giltig medlem",
+                              description: "Ange åtminstone namn och e-post eller telefon för varje medlem",
+                              variant: "destructive"
+                            });
+                            return;
+                          }
+
+                          try {
+                            // Send batch invitations
+                            const promises = validMembers.map(member =>
+                              fetch(`/api/properties/${params?.id}/invitations/batch`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  invitedName: member.name,
+                                  invitedEmail: member.email || null,
+                                  invitedPhone: member.phone || null,
+                                  role: member.role,
+                                  expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+                                })
+                              })
+                            );
+
+                            await Promise.all(promises);
+                            
+                            toast({
+                              title: "Inbjudningar skickade",
+                              description: `${validMembers.length} inbjudningar har skickats till jaktlaget`,
+                            });
+
+                            // Reset form
+                            setBatchMembers([{ id: 1, name: "", email: "", phone: "", role: "hunter" }]);
+                            
+                            // Refresh members list
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
+                          } catch (error) {
+                            console.error('Error sending invitations:', error);
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte skicka inbjudningar. Försök igen.",
+                              variant: "destructive"
+                            });
+                          }
+                        }}
+                      >
+                        <Mail className="h-4 w-4 mr-2" />
+                        Skicka alla inbjudningar
+                      </Button>
                     </div>
-                    <Button 
-                      className="w-full"
-                      onClick={() => {
-                        if (newMemberEmail.trim()) {
-                          // Add member logic here
-                          toast({
-                            title: "Inbjudan skickad",
-                            description: `Inbjudan har skickats till ${newMemberEmail}`,
-                          });
-                          setNewMemberEmail("");
-                          setNewMemberRole("member");
-                        }
-                      }}
-                    >
-                      <UserPlus className="h-4 w-4 mr-2" />
-                      Skicka inbjudan
-                    </Button>
                   </div>
                 </div>
               </div>
@@ -1516,8 +1638,8 @@ export default function PropertyDetailPage() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center">
-                            {member.role === 'admin' ? (
-                              <Shield className="h-4 w-4 text-blue-600" />
+                            {member.role === 'owner' ? (
+                              <Crown className="h-4 w-4 text-blue-600" />
                             ) : (
                               <Users className="h-4 w-4 text-blue-600" />
                             )}
@@ -1525,7 +1647,7 @@ export default function PropertyDetailPage() {
                           <div>
                             <div className="font-medium text-sm">{member.username || member.email}</div>
                             <div className="text-xs text-gray-500">
-                              {member.role === 'admin' ? 'Administratör' : 'Medlem'}
+                              {member.role === 'owner' ? 'Markägare' : 'Jägare'}
                             </div>
                           </div>
                         </div>
