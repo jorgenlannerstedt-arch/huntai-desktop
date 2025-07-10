@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ChevronLeft, ChevronRight, Users, Calendar, Clock, MapPin, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload, Eye, EyeOff } from "lucide-react";
+import { ChevronLeft, ChevronRight, Users, Calendar, Clock, MapPin, Target, NavigationIcon, Map, Trash2, X, UserPlus, Mail, Edit, Plus, Phone, UserMinus, Shield, Crown, QrCode, Copy, BarChart3, Upload, Eye, EyeOff, Save } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip } from "recharts";
 import Navigation from "@/components/navigation";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
@@ -254,6 +254,8 @@ export default function PropertyDetailPage() {
   const [newMemberRole, setNewMemberRole] = useState("member");
   const [showSidebar, setShowSidebar] = useState(true);
   const [showPassNames, setShowPassNames] = useState(false);
+  const [editingStand, setEditingStand] = useState<any>(null);
+  const [editStandName, setEditStandName] = useState("");
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -890,45 +892,9 @@ export default function PropertyDetailPage() {
                         },
                         dblclick: (e) => {
                           e.originalEvent.stopPropagation();
-                          // Show rename/delete options for any hunting stand
-                          const action = window.confirm(`Vad vill du göra med ${stand.name}?\n\nOK = Byt namn\nAvbryt = Ta bort`);
-                          
-                          if (action) {
-                            // Rename
-                            const newName = prompt("Ange nytt namn för passet:", stand.name);
-                            if (newName && newName !== stand.name) {
-                              fetch(`/api/properties/${params?.id}/stands/${stand.id}`, {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                  name: newName,
-                                  description: stand.description,
-                                  latitude: stand.latitude,
-                                  longitude: stand.longitude
-                                })
-                              }).then(() => {
-                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                                toast({
-                                  title: "Pass omdöpt",
-                                  description: `Pass har omdöpts till ${newName}`,
-                                });
-                              });
-                            }
-                          } else {
-                            // Delete
-                            const confirmDelete = window.confirm(`Är du säker på att du vill ta bort ${stand.name}?`);
-                            if (confirmDelete) {
-                              fetch(`/api/hunting-stands/${stand.id}`, {
-                                method: 'DELETE'
-                              }).then(() => {
-                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                                toast({
-                                  title: "Pass borttaget",
-                                  description: `${stand.name} har tagits bort`,
-                                });
-                              });
-                            }
-                          }
+                          // Open clean dialog for editing
+                          setEditingStand(stand);
+                          setEditStandName(stand.name);
                         }
                       }}
                     >
@@ -1648,6 +1614,93 @@ export default function PropertyDetailPage() {
             });
           }}
         />
+
+        {/* Hunting Stand Edit Dialog */}
+        <Dialog open={!!editingStand} onOpenChange={() => {
+          setEditingStand(null);
+          setEditStandName("");
+        }}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Redigera jaktpass</DialogTitle>
+            </DialogHeader>
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="stand-name">Namn</Label>
+                <Input
+                  id="stand-name"
+                  value={editStandName}
+                  onChange={(e) => setEditStandName(e.target.value)}
+                  placeholder="Ange passnamn"
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  onClick={async () => {
+                    if (editingStand && editStandName) {
+                      try {
+                        const response = await fetch(`/api/properties/${params?.id}/stands/${editingStand.id}`, {
+                          method: 'PATCH',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            name: editStandName,
+                            description: editingStand.description,
+                            latitude: editingStand.latitude,
+                            longitude: editingStand.longitude
+                          })
+                        });
+                        
+                        if (response.ok) {
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                          toast({
+                            title: "Pass sparat",
+                            description: `Pass har omdöpts till ${editStandName}`,
+                          });
+                        }
+                      } catch (error) {
+                        console.error('Error updating stand:', error);
+                      }
+                    }
+                    setEditingStand(null);
+                    setEditStandName("");
+                  }}
+                  className="flex-1"
+                >
+                  <Save className="h-4 w-4 mr-2" />
+                  Spara
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    if (editingStand && window.confirm(`Är du säker på att du vill radera ${editingStand.name}?`)) {
+                      try {
+                        const response = await fetch(`/api/hunting-stands/${editingStand.id}`, {
+                          method: 'DELETE'
+                        });
+                        
+                        if (response.ok) {
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                          toast({
+                            title: "Pass borttaget",
+                            description: `${editingStand.name} har tagits bort`,
+                          });
+                        }
+                      } catch (error) {
+                        console.error('Error deleting stand:', error);
+                      }
+                    }
+                    setEditingStand(null);
+                    setEditStandName("");
+                  }}
+                  className="text-red-600 hover:text-red-700"
+                >
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Radera
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </>
   );
