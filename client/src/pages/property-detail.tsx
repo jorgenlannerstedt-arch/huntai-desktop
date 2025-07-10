@@ -959,46 +959,60 @@ export default function PropertyDetailPage() {
                   Jaktmark
                 </h3>
                 {editingPropertyName ? (
-                  <div className="space-y-2 mt-1">
-                    <Input
-                      value={newPropertyName}
-                      onChange={(e) => setNewPropertyName(e.target.value)}
-                      className="text-base font-semibold w-full"
-                      placeholder="Ange nytt namn"
-                      autoFocus
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          // Save property name
-                          if (newPropertyName.trim()) {
-                            fetch(`/api/properties/${property.id}`, {
-                              method: 'PUT',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                name: newPropertyName.trim()
-                              })
-                            }).then(response => {
-                              if (response.ok) {
-                                toast({
-                                  title: "Namn uppdaterat",
-                                  description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
-                                });
-                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                                setEditingPropertyName(false);
-                              } else {
-                                toast({
-                                  title: "Fel",
-                                  description: "Kunde inte uppdatera namnet",
-                                  variant: "destructive",
-                                });
-                              }
-                            });
+                  <div className="mt-2 p-3 border border-gray-200 rounded-lg bg-gray-50 space-y-3">
+                    <div className="space-y-1">
+                      <Label htmlFor="property-name" className="text-sm font-medium text-gray-700">
+                        Namn på jaktmark
+                      </Label>
+                      <Input
+                        id="property-name"
+                        value={newPropertyName}
+                        onChange={(e) => setNewPropertyName(e.target.value)}
+                        className="text-base font-semibold w-full bg-white border-gray-300 focus:border-green-500 focus:ring-green-500"
+                        placeholder="Ange nytt namn"
+                        autoFocus
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            // Save property name
+                            if (newPropertyName.trim()) {
+                              fetch(`/api/properties/${property.id}`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  name: newPropertyName.trim()
+                                })
+                              }).then(response => {
+                                if (response.ok) {
+                                  toast({
+                                    title: "Namn uppdaterat",
+                                    description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                                  });
+                                  queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                                  setEditingPropertyName(false);
+                                } else {
+                                  toast({
+                                    title: "Fel",
+                                    description: "Kunde inte uppdatera namnet",
+                                    variant: "destructive",
+                                  });
+                                }
+                              });
+                            }
+                          } else if (e.key === 'Escape') {
+                            setEditingPropertyName(false);
                           }
-                        } else if (e.key === 'Escape') {
-                          setEditingPropertyName(false);
-                        }
-                      }}
-                    />
-                    <div className="flex gap-2">
+                        }}
+                      />
+                    </div>
+                    <div className="flex justify-end gap-2 pt-1">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setEditingPropertyName(false)}
+                        className="text-gray-600 hover:text-gray-800"
+                      >
+                        Avbryt
+                      </Button>
                       <Button
                         size="sm"
                         onClick={() => {
@@ -1028,15 +1042,9 @@ export default function PropertyDetailPage() {
                           }
                         }}
                         className="bg-green-600 text-white hover:bg-green-700"
+                        disabled={!newPropertyName.trim()}
                       >
-                        Spara
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => setEditingPropertyName(false)}
-                      >
-                        <X className="h-4 w-4" />
+                        Spara ändringar
                       </Button>
                     </div>
                   </div>
