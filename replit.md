@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Fixed Såt area save functionality - corrected HTTP method mismatch from PUT to PATCH, resolved JSON parsing errors, and ensured proper cache invalidation with immediate UI updates
 - July 10, 2025: ✓ COMPLETED: Fixed boundary editing save functionality - "Spara gränser" button now properly saves boundary modifications with immediate cache updates and visual feedback
 - July 10, 2025: ✓ COMPLETED: Enhanced boundary editing UI - moved "Spara gränser" button under "Punkter ritade" counter with black styling for better visibility
 - July 10, 2025: ✓ COMPLETED: Added auto-show feature for hidden layers - when clicking to edit boundaries or areas, they automatically become visible if previously hidden in Lager section
