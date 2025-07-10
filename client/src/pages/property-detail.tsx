@@ -959,11 +959,11 @@ export default function PropertyDetailPage() {
                   Jaktmark
                 </h3>
                 {editingPropertyName ? (
-                  <div className="flex items-center gap-2 mt-1">
+                  <div className="space-y-2 mt-1">
                     <Input
                       value={newPropertyName}
                       onChange={(e) => setNewPropertyName(e.target.value)}
-                      className="text-base font-semibold"
+                      className="text-base font-semibold w-full"
                       placeholder="Ange nytt namn"
                       autoFocus
                       onKeyDown={(e) => {
@@ -998,45 +998,47 @@ export default function PropertyDetailPage() {
                         }
                       }}
                     />
-                    <Button
-                      size="sm"
-                      onClick={() => {
-                        if (newPropertyName.trim()) {
-                          fetch(`/api/properties/${property.id}`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                              name: newPropertyName.trim()
-                            })
-                          }).then(response => {
-                            if (response.ok) {
-                              toast({
-                                title: "Namn uppdaterat",
-                                description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
-                              });
-                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                              setEditingPropertyName(false);
-                            } else {
-                              toast({
-                                title: "Fel",
-                                description: "Kunde inte uppdatera namnet",
-                                variant: "destructive",
-                              });
-                            }
-                          });
-                        }
-                      }}
-                      className="bg-green-600 text-white hover:bg-green-700"
-                    >
-                      Spara
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => setEditingPropertyName(false)}
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          if (newPropertyName.trim()) {
+                            fetch(`/api/properties/${property.id}`, {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                name: newPropertyName.trim()
+                              })
+                            }).then(response => {
+                              if (response.ok) {
+                                toast({
+                                  title: "Namn uppdaterat",
+                                  description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                                });
+                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                                setEditingPropertyName(false);
+                              } else {
+                                toast({
+                                  title: "Fel",
+                                  description: "Kunde inte uppdatera namnet",
+                                  variant: "destructive",
+                                });
+                              }
+                            });
+                          }
+                        }}
+                        className="bg-green-600 text-white hover:bg-green-700"
+                      >
+                        Spara
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setEditingPropertyName(false)}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 mt-1">
