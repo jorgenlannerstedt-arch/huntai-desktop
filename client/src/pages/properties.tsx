@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Plus, MapPin, Users, Calendar, Settings, Eye, Clock, Upload, Trash2, MoreVertical } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
@@ -77,6 +78,37 @@ export default function PropertiesPage() {
       });
     },
   });
+
+  const deletePropertyMutation = useMutation({
+    mutationFn: async (propertyId: number) => {
+      return apiRequest(`/api/properties/${propertyId}`, {
+        method: 'DELETE',
+      });
+    },
+    onSuccess: (_, propertyId) => {
+      const deletedProperty = properties.find(p => p.id === propertyId);
+      toast({
+        title: "Jaktmark borttagen",
+        description: `"${deletedProperty?.name}" har tagits bort permanent.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Kunde inte ta bort jaktmark",
+        description: error?.message || "Ett fel uppstod när jaktmarken skulle tas bort.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleDeleteProperty = (property: HuntingProperty) => {
+    if (window.confirm(`Är du säker på att du vill ta bort "${property.name}"? Detta går inte att ångra och all data kommer att försvinna permanent.`)) {
+      if (window.confirm('Detta är din sista chans. Klicka OK för att ta bort jaktmarken permanent.')) {
+        deletePropertyMutation.mutate(property.id);
+      }
+    }
+  };
 
 
 
@@ -218,12 +250,33 @@ export default function PropertiesPage() {
                   </div>
                   
                   <div className="flex gap-2 pt-2">
-                    <Link href={`/property/${property.id}`} className="flex-1">
-                      <Button size="sm" className="w-full" variant="outline">
-                        <Eye className="h-4 w-4 mr-1" />
-                        Visa
-                      </Button>
-                    </Link>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button size="sm" className="w-full" variant="outline">
+                          <MoreVertical className="h-4 w-4 mr-1" />
+                          Åtgärder
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-48">
+                        <DropdownMenuItem asChild>
+                          <Link href={`/property/${property.id}`} className="flex items-center w-full">
+                            <Eye className="h-4 w-4 mr-2" />
+                            Visa
+                          </Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem 
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleDeleteProperty(property);
+                          }}
+                          className="text-red-600 focus:text-red-600"
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Ta bort
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </div>
               </CardContent>
