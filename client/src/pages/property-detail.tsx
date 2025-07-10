@@ -1275,6 +1275,8 @@ export default function PropertyDetailPage() {
                             });
                             
                             if (response.ok) {
+                              const updatedArea = await response.json();
+                              
                               toast({
                                 title: "Område sparat",
                                 description: "Såt-området har sparats framgångsrikt",
@@ -1284,6 +1286,14 @@ export default function PropertyDetailPage() {
                               setDrawingMode(null);
                               setDrawingCoordinates([]);
                               setEditingAreaId(null);
+                              
+                              // Update the query cache with the new area data
+                              queryClient.setQueryData(['/api/properties', params?.id, 'areas'], (oldAreas: any[]) => {
+                                if (!oldAreas) return oldAreas;
+                                return oldAreas.map(area => 
+                                  area.id === editingAreaId ? updatedArea : area
+                                );
+                              });
                               
                               // Force invalidation and refetch using correct query key format
                               queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
