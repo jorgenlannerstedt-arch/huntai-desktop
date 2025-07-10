@@ -1493,12 +1493,13 @@ export default function PropertyDetailPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div className="space-y-2">
-                            <Label htmlFor={`memberEmail-${member.id}`}>E-postadress</Label>
+                            <Label htmlFor={`memberEmail-${member.id}`}>E-postadress *</Label>
                             <Input
                               id={`memberEmail-${member.id}`}
                               type="email"
                               placeholder="exempel@email.com"
                               value={member.email}
+                              required
                               onChange={(e) => {
                                 setBatchMembers(prev => prev.map(m => 
                                   m.id === member.id ? { ...m, email: e.target.value } : m
@@ -1546,13 +1547,13 @@ export default function PropertyDetailPage() {
                         className="flex-1"
                         onClick={async () => {
                           const validMembers = batchMembers.filter(m => 
-                            m.name.trim() && (m.email.trim() || m.phone.trim())
+                            m.name.trim() && m.email.trim()
                           );
                           
                           if (validMembers.length === 0) {
                             toast({
                               title: "Ingen giltig medlem",
-                              description: "Ange åtminstone namn och e-post eller telefon för varje medlem",
+                              description: "Ange namn och e-postadress för varje medlem",
                               variant: "destructive"
                             });
                             return;
@@ -1566,7 +1567,7 @@ export default function PropertyDetailPage() {
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({
                                   invitedName: member.name,
-                                  invitedEmail: member.email || null,
+                                  invitedEmail: member.email,
                                   invitedPhone: member.phone || null,
                                   role: member.role,
                                   expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()

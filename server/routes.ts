@@ -1782,6 +1782,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const propertyId = parseInt(req.params.id);
       const { invitedName, invitedEmail, invitedPhone, role, expiresAt } = req.body;
       
+      // Validate required fields - email is now mandatory
+      const validationResult = insertPropertyInvitationSchema.safeParse({
+        propertyId,
+        invitedBy: userId,
+        invitedName,
+        invitedEmail,
+        invitedPhone,
+        role: role || "hunter",
+        permissions: ["contribute_hunts"],
+        inviteCode: "temp", // Will be generated below
+        expiresAt: new Date(expiresAt),
+        status: "pending",
+      });
+
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          message: "Ogiltig data",
+          errors: validationResult.error.issues 
+        });
+      }
+      
       // Generate unique invite code
       const inviteCode = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
       

@@ -573,13 +573,9 @@ export const insertPropertyInvitationSchema = createInsertSchema(propertyInvitat
   id: true,
   createdAt: true,
   updatedAt: true,
-}).refine(
-  (data) => data.invitedEmail || data.invitedPhone,
-  {
-    message: "Either email or phone number is required",
-    path: ["invitedEmail"],
-  }
-);
+}).extend({
+  invitedEmail: z.string().email("Valid email address is required").min(1, "Email address is required"),
+});
 
 export const insertPropertyMemberSchema = createInsertSchema(propertyMembers).omit({
   id: true,

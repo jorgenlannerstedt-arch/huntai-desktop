@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Made email mandatory for member invitations - updated schema validation to require email addresses, enhanced UI with asterisk indicators, improved frontend validation to only accept entries with valid email addresses, ensuring all hunting property invitations now require proper email contact information
 - July 10, 2025: ✓ COMPLETED: Fixed member list scrolling functionality - enhanced batch member invitation dialog with proper scrollable container (max-h-[80vh] with overflow-y-auto) to handle multiple member additions without UI overflow
 - July 10, 2025: ✓ COMPLETED: Converted "Dölj panel" to icon and repositioned - replaced text with ChevronRight icon positioned to the left of close button for cleaner, more intuitive interface design
 - July 10, 2025: ✓ COMPLETED: Enhanced editing UX with half-width buttons and adjacent save buttons - when editing Markgränser or Såt, editing button becomes half-width to make room for green "Spara" button, preventing users from forgetting to save their edits
