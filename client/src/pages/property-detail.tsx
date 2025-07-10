@@ -1275,7 +1275,19 @@ export default function PropertyDetailPage() {
                             });
                             
                             if (response.ok) {
-                              const updatedArea = await response.json();
+                              let updatedArea;
+                              try {
+                                updatedArea = await response.json();
+                              } catch (parseError) {
+                                console.error('Error parsing response:', parseError);
+                                // If response parsing fails, we can still proceed with the update
+                                updatedArea = {
+                                  id: editingAreaId,
+                                  boundaryCoordinates: drawingCoordinates,
+                                  centerLatitude: center.lat,
+                                  centerLongitude: center.lng
+                                };
+                              }
                               
                               toast({
                                 title: "Område sparat",
@@ -1291,18 +1303,27 @@ export default function PropertyDetailPage() {
                               queryClient.setQueryData(['/api/properties', params?.id, 'areas'], (oldAreas: any[]) => {
                                 if (!oldAreas) return oldAreas;
                                 return oldAreas.map(area => 
-                                  area.id === editingAreaId ? updatedArea : area
+                                  area.id === editingAreaId ? { ...area, ...updatedArea } : area
                                 );
                               });
                               
                               // Force invalidation and refetch using correct query key format
                               queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
                               queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+                            } else {
+                              const errorText = await response.text();
+                              console.error('Server error:', response.status, errorText);
+                              toast({
+                                title: "Fel",
+                                description: `Kunde inte spara område: ${response.status}`,
+                                variant: "destructive",
+                              });
                             }
                           } catch (error) {
+                            console.error('Network error:', error);
                             toast({
                               title: "Fel",
-                              description: "Kunde inte spara område",
+                              description: "Kunde inte spara område - nätverksfel",
                               variant: "destructive",
                             });
                           }
