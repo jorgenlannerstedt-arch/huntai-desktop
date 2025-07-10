@@ -1061,7 +1061,9 @@ export default function PropertyDetailPage() {
                                 title: "Namn uppdaterat",
                                 description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
                               });
+                              // Invalidate both specific property and properties list for hunt references
                               queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
                               setEditingPropertyName(false);
                             } else {
                               toast({
