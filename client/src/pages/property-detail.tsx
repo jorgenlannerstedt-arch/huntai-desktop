@@ -953,69 +953,46 @@ export default function PropertyDetailPage() {
           <div className="p-4 space-y-6">
             
             {/* Header with hunting ground name and controls */}
-            <div className="flex justify-between items-start mb-4">
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-gray-900">
-                  Jaktmark
-                </h3>
-                {editingPropertyName ? (
-                  <div className="mt-2 p-3 border border-gray-200 rounded-lg bg-gray-50 space-y-3">
-                    <div className="space-y-1">
-                      <Label htmlFor="property-name" className="text-sm font-medium text-gray-700">
-                        Namn på jaktmark
-                      </Label>
-                      <Input
-                        id="property-name"
-                        value={newPropertyName}
-                        onChange={(e) => setNewPropertyName(e.target.value)}
-                        className="text-base font-semibold w-full bg-white border-gray-300 focus:border-green-500 focus:ring-green-500"
-                        placeholder="Ange nytt namn"
-                        autoFocus
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            // Save property name
-                            if (newPropertyName.trim()) {
-                              fetch(`/api/properties/${property.id}`, {
-                                method: 'PUT',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                  name: newPropertyName.trim()
-                                })
-                              }).then(response => {
-                                if (response.ok) {
-                                  toast({
-                                    title: "Namn uppdaterat",
-                                    description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
-                                  });
-                                  queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                                  setEditingPropertyName(false);
-                                } else {
-                                  toast({
-                                    title: "Fel",
-                                    description: "Kunde inte uppdatera namnet",
-                                    variant: "destructive",
-                                  });
-                                }
-                              });
-                            }
-                          } else if (e.key === 'Escape') {
-                            setEditingPropertyName(false);
-                          }
-                        }}
-                      />
-                    </div>
-                    <div className="flex justify-end gap-2 pt-1">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => setEditingPropertyName(false)}
-                        className="text-gray-600 hover:text-gray-800"
-                      >
-                        Avbryt
-                      </Button>
-                      <Button
-                        size="sm"
-                        onClick={() => {
+            {editingPropertyName ? (
+              <div className="mb-4">
+                <div className="flex justify-between items-center mb-3">
+                  <h3 className="text-lg font-bold text-gray-900">
+                    Jaktmark
+                  </h3>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowSidebar(false)}
+                      className="w-8 h-8 p-0"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setLocation('/properties')}
+                      className="bg-black text-white border-black hover:bg-gray-800 hover:text-white rounded-none w-8 h-8 p-0"
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-3 border border-gray-200 rounded-lg bg-gray-50 space-y-3">
+                  <div className="space-y-1">
+                    <Label htmlFor="property-name" className="text-sm font-medium text-gray-700">
+                      Namn på jaktmark
+                    </Label>
+                    <Input
+                      id="property-name"
+                      value={newPropertyName}
+                      onChange={(e) => setNewPropertyName(e.target.value)}
+                      className="text-base font-semibold w-full bg-white border-gray-300 focus:border-green-500 focus:ring-green-500"
+                      placeholder="Ange nytt namn"
+                      autoFocus
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          // Save property name
                           if (newPropertyName.trim()) {
                             fetch(`/api/properties/${property.id}`, {
                               method: 'PUT',
@@ -1040,15 +1017,63 @@ export default function PropertyDetailPage() {
                               }
                             });
                           }
-                        }}
-                        className="bg-green-600 text-white hover:bg-green-700"
-                        disabled={!newPropertyName.trim()}
-                      >
-                        Spara ändringar
-                      </Button>
-                    </div>
+                        } else if (e.key === 'Escape') {
+                          setEditingPropertyName(false);
+                        }
+                      }}
+                    />
                   </div>
-                ) : (
+                  <div className="flex justify-end gap-2 pt-1">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setEditingPropertyName(false)}
+                      className="text-gray-600 hover:text-gray-800"
+                    >
+                      Avbryt
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        if (newPropertyName.trim()) {
+                          fetch(`/api/properties/${property.id}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              name: newPropertyName.trim()
+                            })
+                          }).then(response => {
+                            if (response.ok) {
+                              toast({
+                                title: "Namn uppdaterat",
+                                description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                              });
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                              setEditingPropertyName(false);
+                            } else {
+                              toast({
+                                title: "Fel",
+                                description: "Kunde inte uppdatera namnet",
+                                variant: "destructive",
+                              });
+                            }
+                          });
+                        }
+                      }}
+                      className="bg-green-600 text-white hover:bg-green-700"
+                      disabled={!newPropertyName.trim()}
+                    >
+                      Spara ändringar
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="flex justify-between items-start mb-4">
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-900">
+                    Jaktmark
+                  </h3>
                   <div className="flex items-center gap-2 mt-1">
                     <p className="text-base font-semibold text-gray-600">
                       {property.name}
@@ -1065,27 +1090,27 @@ export default function PropertyDetailPage() {
                       <Edit className="h-3 w-3" />
                     </Button>
                   </div>
-                )}
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowSidebar(false)}
+                    className="w-8 h-8 p-0"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setLocation('/properties')}
+                    className="bg-black text-white border-black hover:bg-gray-800 hover:text-white rounded-none w-8 h-8 p-0"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowSidebar(false)}
-                  className="w-8 h-8 p-0"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setLocation('/properties')}
-                  className="bg-black text-white border-black hover:bg-gray-800 hover:text-white rounded-none w-8 h-8 p-0"
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
+            )}
             
             {/* Map Controls */}
             <div className="space-y-3">
