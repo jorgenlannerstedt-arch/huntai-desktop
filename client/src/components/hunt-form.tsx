@@ -57,6 +57,17 @@ export default function HuntForm() {
     enabled: isAuthenticated,
   });
 
+  // Fetch property details when property is selected
+  const selectedPropertyId = form.watch('propertyId');
+  const { data: selectedPropertyDetails } = useQuery({
+    queryKey: ['/api/properties', selectedPropertyId],
+    queryFn: () => fetch(`/api/properties/${selectedPropertyId}`).then(res => {
+      if (!res.ok) throw new Error('Failed to fetch property');
+      return res.json();
+    }),
+    enabled: !!selectedPropertyId,
+  });
+
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -151,6 +162,18 @@ export default function HuntForm() {
       setWeightEstimation("");
     }
   }, [watchedValues, estimateWeight]);
+
+  // Navigate map to selected property
+  useEffect(() => {
+    if (selectedPropertyDetails && selectedPropertyDetails.centerLatitude && selectedPropertyDetails.centerLongitude) {
+      console.log('Navigating map to property:', selectedPropertyDetails.name);
+      setSelectedLocation({
+        lat: selectedPropertyDetails.centerLatitude,
+        lng: selectedPropertyDetails.centerLongitude,
+      });
+      setMapKey(prev => prev + 1); // Force map re-render to update center
+    }
+  }, [selectedPropertyDetails]);
 
   const handleLocationSelect = (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => {
     if (shotLat !== undefined && shotLng !== undefined) {

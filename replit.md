@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Added automatic map navigation in hunt form - when selecting a Jaktmark in the dropdown, the map automatically navigates to that property's center coordinates for easier hunt location selection
 - July 10, 2025: ✓ COMPLETED: Fixed heatmap toggle and species filtering - improved HeatmapLayer component to properly remove layers when toggled off and enhanced cleanup on component unmount, heatmap now correctly responds to both toggle state and Artfilter species selection
 - July 10, 2025: ✓ COMPLETED: Fixed hunt display on property maps - resolved SQL parameter binding error in getPropertyHunts function that prevented hunts from showing on property detail page maps, hunts assigned to properties now display correctly as Vilt markers
 - July 10, 2025: ✓ COMPLETED: Fixed property selection saving in hunt forms - added missing propertyId handling to hunt update endpoint in server routes, enabling proper property assignment during hunt editing with comprehensive cache invalidation for immediate UI updates
