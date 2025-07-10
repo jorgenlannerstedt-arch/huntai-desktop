@@ -1194,13 +1194,22 @@ export default function PropertyDetailPage() {
                         console.log('Response status:', response.status);
                         
                         if (response.ok) {
+                          const updatedProperty = await response.json();
+                          console.log('Updated property received:', updatedProperty);
+                          
                           toast({
                             title: "Gränser sparade",
                             description: "Markgränser har sparats framgångsrikt",
                           });
+                          
+                          // Update the query cache immediately with the new data
+                          queryClient.setQueryData([`/api/properties/${property.id}`], updatedProperty);
+                          
                           setDrawingMode(null);
                           setDrawingCoordinates([]);
                           setEditingBoundary(false);
+                          
+                          // Also invalidate to ensure fresh data
                           queryClient.invalidateQueries({ queryKey: [`/api/properties/${property.id}`] });
                         } else {
                           console.error('Save failed with status:', response.status);
