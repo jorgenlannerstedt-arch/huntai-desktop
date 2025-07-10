@@ -827,8 +827,8 @@ export default function PropertyDetailPage() {
                         dragend: async (e) => {
                           const newPos = e.target.getLatLng();
                           try {
-                            const response = await fetch(`/api/hunting-stands/${stand.id}`, {
-                              method: 'PUT',
+                            const response = await fetch(`/api/properties/${params?.id}/stands/${stand.id}`, {
+                              method: 'PATCH',
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({
                                 name: stand.name,
@@ -869,12 +869,14 @@ export default function PropertyDetailPage() {
                             // Allow editing stand name
                             const newName = prompt("Ange nytt namn för passet:", stand.name);
                             if (newName && newName !== stand.name) {
-                              fetch(`/api/hunting-stands/${stand.id}`, {
-                                method: 'PUT',
+                              fetch(`/api/properties/${params?.id}/stands/${stand.id}`, {
+                                method: 'PATCH',
                                 headers: { 'Content-Type': 'application/json' },
                                 body: JSON.stringify({
-                                  ...stand,
-                                  name: newName
+                                  name: newName,
+                                  description: stand.description,
+                                  latitude: stand.latitude,
+                                  longitude: stand.longitude
                                 })
                               }).then(() => {
                                 queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
