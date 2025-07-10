@@ -887,6 +887,48 @@ export default function PropertyDetailPage() {
                               });
                             }
                           }
+                        },
+                        dblclick: (e) => {
+                          e.originalEvent.stopPropagation();
+                          // Show rename/delete options for any hunting stand
+                          const action = window.confirm(`Vad vill du göra med ${stand.name}?\n\nOK = Byt namn\nAvbryt = Ta bort`);
+                          
+                          if (action) {
+                            // Rename
+                            const newName = prompt("Ange nytt namn för passet:", stand.name);
+                            if (newName && newName !== stand.name) {
+                              fetch(`/api/properties/${params?.id}/stands/${stand.id}`, {
+                                method: 'PATCH',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  name: newName,
+                                  description: stand.description,
+                                  latitude: stand.latitude,
+                                  longitude: stand.longitude
+                                })
+                              }).then(() => {
+                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                                toast({
+                                  title: "Pass omdöpt",
+                                  description: `Pass har omdöpts till ${newName}`,
+                                });
+                              });
+                            }
+                          } else {
+                            // Delete
+                            const confirmDelete = window.confirm(`Är du säker på att du vill ta bort ${stand.name}?`);
+                            if (confirmDelete) {
+                              fetch(`/api/hunting-stands/${stand.id}`, {
+                                method: 'DELETE'
+                              }).then(() => {
+                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                                toast({
+                                  title: "Pass borttaget",
+                                  description: `${stand.name} har tagits bort`,
+                                });
+                              });
+                            }
+                          }
                         }
                       }}
                     >
