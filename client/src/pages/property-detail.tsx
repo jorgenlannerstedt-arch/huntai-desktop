@@ -1783,8 +1783,9 @@ export default function PropertyDetailPage() {
                             // Reset form
                             setBatchMembers([{ id: 1, name: "", email: "", phone: "", role: "hunter" }]);
                             
-                            // Refresh members list
+                            // Refresh members and invitations lists
                             queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'invitations'] });
                           } catch (error) {
                             console.error('Error sending invitations:', error);
                             toast({
