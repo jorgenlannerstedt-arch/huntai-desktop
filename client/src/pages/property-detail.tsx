@@ -1144,6 +1144,15 @@ export default function PropertyDetailPage() {
                       setEditingBoundary(false);
                       setEditingAreaId(null);
                       setDrawingCoordinates([]);
+                      
+                      // Auto-show hunting stands layer if hidden
+                      if (!showHuntingStands) {
+                        setShowHuntingStands(true);
+                        toast({
+                          title: "Pass visas",
+                          description: "Jaktpass är nu synliga på kartan",
+                        });
+                      }
                     }
                   }}
                   className="w-full text-xs justify-start"
