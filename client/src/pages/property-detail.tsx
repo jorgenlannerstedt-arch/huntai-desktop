@@ -868,26 +868,9 @@ export default function PropertyDetailPage() {
                         click: (e) => {
                           if (drawingMode === 'stand') {
                             e.originalEvent.stopPropagation();
-                            // Allow editing stand name
-                            const newName = prompt("Ange nytt namn för passet:", stand.name);
-                            if (newName && newName !== stand.name) {
-                              fetch(`/api/properties/${params?.id}/stands/${stand.id}`, {
-                                method: 'PATCH',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                  name: newName,
-                                  description: stand.description,
-                                  latitude: stand.latitude,
-                                  longitude: stand.longitude
-                                })
-                              }).then(() => {
-                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                                toast({
-                                  title: "Pass omdöpt",
-                                  description: `Pass har omdöpts till ${newName}`,
-                                });
-                              });
-                            }
+                            // Open clean dialog for editing
+                            setEditingStand(stand);
+                            setEditStandName(stand.name);
                           }
                         },
                         dblclick: (e) => {
@@ -903,7 +886,7 @@ export default function PropertyDetailPage() {
                         {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
                         {drawingMode === 'stand' && (
                           <div className="mt-2 text-xs text-gray-500">
-                            Dra för att flytta • Klicka för att byta namn
+                            Dra för att flytta • Klicka för att redigera
                           </div>
                         )}
                       </Popup>
@@ -1177,7 +1160,7 @@ export default function PropertyDetailPage() {
                 <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
                   {drawingMode === 'boundary' && 'Klicka på befintliga gränser för att redigera, eller klicka på kartan för att rita nya gränser'}
                   {drawingMode === 'area' && 'Klicka på befintliga Såt-områden för att redigera, eller klicka på kartan för att rita nya områden'}
-                  {drawingMode === 'stand' && 'Befintliga Pass går att dra för att flytta och klicka för att byta namn. Klicka på kartan för att placera nya Pass'}
+                  {drawingMode === 'stand' && 'Befintliga Pass går att dra för att flytta och klicka för att redigera. Klicka på kartan för att placera nya Pass'}
                 </div>
               )}
 
