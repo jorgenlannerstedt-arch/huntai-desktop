@@ -218,10 +218,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                   }),
                   draggable: true
                 });
-                if (layerGroup && map.hasLayer(layerGroup)) {
+                if (layerGroup && mapInstance.hasLayer(layerGroup)) {
                   newShotMarker.addTo(layerGroup);
                 } else {
-                  newShotMarker.addTo(map);
+                  newShotMarker.addTo(mapInstance);
                 }
                 setShotLocationMarker(newShotMarker);
               }
@@ -239,10 +239,10 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                   }),
                   draggable: true
                 });
-                if (layerGroup && map.hasLayer(layerGroup)) {
+                if (layerGroup && mapInstance.hasLayer(layerGroup)) {
                   newHuntMarker.addTo(layerGroup);
                 } else {
-                  newHuntMarker.addTo(map);
+                  newHuntMarker.addTo(mapInstance);
                 }
                 setHuntLocationMarker(newHuntMarker);
               }
@@ -614,42 +614,99 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
 
         setMap(mapInstance);
 
-        // Create hunt location marker (green) - both markers always visible
-        const huntMarkerInstance = window.L.marker([defaultPos.lat + 0.001, defaultPos.lng + 0.001], {
-          icon: window.L.divIcon({
-            className: 'custom-marker hunt-marker',
-            html: '<div style="background-color: #16a34a; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          }),
-          draggable: true,
-          title: 'Vilt - Dra mig till platsen där viltet var',
-          bubblingMouseEvents: false  // Prevent event bubbling conflicts
-        }).addTo(mapInstance);
+        // Wait for map to be fully initialized before adding markers
+        setTimeout(() => {
+          try {
+            // Create hunt location marker (green) - both markers always visible
+            const huntMarkerInstance = window.L.marker([defaultPos.lat + 0.001, defaultPos.lng + 0.001], {
+              icon: window.L.divIcon({
+                className: 'custom-marker hunt-marker',
+                html: '<div style="background-color: #16a34a; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
+                iconSize: [20, 20],
+                iconAnchor: [10, 10]
+              }),
+              draggable: true,
+              title: 'Vilt - Dra mig till platsen där viltet var',
+              bubblingMouseEvents: false  // Prevent event bubbling conflicts
+            });
 
-        setHuntLocationMarker(huntMarkerInstance);
-        setPosition({ lat: defaultPos.lat + 0.001, lng: defaultPos.lng + 0.001 });
+            huntMarkerInstance.addTo(mapInstance);
+            setHuntLocationMarker(huntMarkerInstance);
+            setPosition({ lat: defaultPos.lat + 0.001, lng: defaultPos.lng + 0.001 });
 
-        // Create shot location marker (red) - both markers always visible
-        const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
-          icon: window.L.divIcon({
-            className: 'custom-marker shot-marker',
-            html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          }),
-          draggable: true,
-          title: 'Skottplats - Dra mig till platsen där du sköt',
-          bubblingMouseEvents: false  // Prevent event bubbling conflicts
-        }).addTo(mapInstance);
+            // Create shot location marker (red) - both markers always visible
+            const shotMarkerInstance = window.L.marker([defaultPos.lat, defaultPos.lng], {
+              icon: window.L.divIcon({
+                className: 'custom-marker shot-marker',
+                html: '<div style="background-color: #dc2626; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; touch-action: manipulation;"></div>',
+                iconSize: [20, 20],
+                iconAnchor: [10, 10]
+              }),
+              draggable: true,
+              title: 'Skottplats - Dra mig till platsen där du sköt',
+              bubblingMouseEvents: false  // Prevent event bubbling conflicts
+            });
 
-        setShotPosition({ lat: defaultPos.lat, lng: defaultPos.lng });
+            shotMarkerInstance.addTo(mapInstance);
+            setShotPosition({ lat: defaultPos.lat, lng: defaultPos.lng });
+            setShotLocationMarker(shotMarkerInstance);
 
-        setShotLocationMarker(shotMarkerInstance);
+            // Create dedicated layer group for distance lines
+            const distanceLayerGroup = window.L.layerGroup().addTo(mapInstance);
+            setLayerGroup(distanceLayerGroup);
 
-        // Create dedicated layer group for distance lines
-        const distanceLayerGroup = window.L.layerGroup().addTo(mapInstance);
-        setLayerGroup(distanceLayerGroup);
+            // Add comprehensive touch and drag listeners to markers
+            huntMarkerInstance.on('dragstart', () => {
+              setActiveMarkerMode('hunt');
+            });
+            
+            huntMarkerInstance.on('drag', () => {
+              const newPos = huntMarkerInstance.getLatLng();
+              const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
+              setPosition(newHuntPos);
+            });
+            
+            huntMarkerInstance.on('dragend', () => {
+              const newPos = huntMarkerInstance.getLatLng();
+              const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
+              const currentShotPos = shotMarkerInstance.getLatLng();
+              const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
+              console.log('Hunt marker moved to:', newHuntPos, 'Shot at:', shotPos);
+              setPosition(newHuntPos);
+              setActiveMarkerMode('hunt');
+              setHasMovedMarker(true);
+              // Force immediate distance update with both actual positions
+              updateDistanceAndLine(newHuntPos, shotPos);
+            });
+
+            shotMarkerInstance.on('dragstart', () => {
+              setActiveMarkerMode('shot');
+            });
+            
+            shotMarkerInstance.on('drag', () => {
+              const newPos = shotMarkerInstance.getLatLng();
+              const newShotPos = { lat: newPos.lat, lng: newPos.lng };
+              setShotPosition(newShotPos);
+            });
+            
+            shotMarkerInstance.on('dragend', () => {
+              const newPos = shotMarkerInstance.getLatLng();
+              const newShotPos = { lat: newPos.lat, lng: newPos.lng };
+              const currentHuntPos = huntMarkerInstance.getLatLng();
+              const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
+              console.log('Shot marker moved to:', newShotPos, 'Hunt at:', huntPos);
+              setShotPosition(newShotPos);
+              setActiveMarkerMode('shot');
+              setHasMovedMarker(true);
+              // Force immediate distance update with both actual positions
+              updateDistanceAndLine(huntPos, newShotPos);
+            });
+
+            console.log('Markers added successfully after delay');
+          } catch (error) {
+            console.error('Error adding markers after delay:', error);
+          }
+        }, 100);
 
         // Initial distance calculation and line - force update after markers are created
         setTimeout(() => {
@@ -662,53 +719,6 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
           const lat = e.latlng.lat;
           const lng = e.latlng.lng;
           handlePositionChange(lat, lng);
-        });
-
-        // Add comprehensive touch and drag listeners to markers
-        huntMarkerInstance.on('dragstart', () => {
-          setActiveMarkerMode('hunt');
-        });
-        
-        huntMarkerInstance.on('drag', () => {
-          const newPos = huntMarkerInstance.getLatLng();
-          const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
-          setPosition(newHuntPos);
-        });
-        
-        huntMarkerInstance.on('dragend', () => {
-          const newPos = huntMarkerInstance.getLatLng();
-          const newHuntPos = { lat: newPos.lat, lng: newPos.lng };
-          const currentShotPos = shotMarkerInstance.getLatLng();
-          const shotPos = { lat: currentShotPos.lat, lng: currentShotPos.lng };
-          console.log('Hunt marker moved to:', newHuntPos, 'Shot at:', shotPos);
-          setPosition(newHuntPos);
-          setActiveMarkerMode('hunt');
-          setHasMovedMarker(true);
-          // Force immediate distance update with both actual positions
-          updateDistanceAndLine(newHuntPos, shotPos);
-        });
-
-        shotMarkerInstance.on('dragstart', () => {
-          setActiveMarkerMode('shot');
-        });
-        
-        shotMarkerInstance.on('drag', () => {
-          const newPos = shotMarkerInstance.getLatLng();
-          const newShotPos = { lat: newPos.lat, lng: newPos.lng };
-          setShotPosition(newShotPos);
-        });
-        
-        shotMarkerInstance.on('dragend', () => {
-          const newPos = shotMarkerInstance.getLatLng();
-          const newShotPos = { lat: newPos.lat, lng: newPos.lng };
-          const currentHuntPos = huntMarkerInstance.getLatLng();
-          const huntPos = { lat: currentHuntPos.lat, lng: currentHuntPos.lng };
-          console.log('Shot marker moved to:', newShotPos, 'Hunt at:', huntPos);
-          setShotPosition(newShotPos);
-          setActiveMarkerMode('shot');
-          setHasMovedMarker(true);
-          // Force immediate distance update with both actual positions
-          updateDistanceAndLine(huntPos, newShotPos);
         });
 
         // Set initial position
