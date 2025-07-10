@@ -115,7 +115,7 @@ export default function HuntDetail() {
 
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (updatedHunt) => {
       toast({
         title: "Uppdaterat",
         description: "Jaktinformationen har sparats.",
@@ -123,6 +123,17 @@ export default function HuntDetail() {
       queryClient.invalidateQueries({ queryKey: [`/api/hunts/${id}`] });
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
       queryClient.invalidateQueries({ queryKey: ['/api/trophy-summary'] });
+      
+      // Invalidate property-specific queries if hunt was assigned to a property
+      if (updatedHunt.propertyId) {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', updatedHunt.propertyId, 'hunts'] });
+        queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+      }
+      
+      // Also invalidate old property if it was changed
+      if (hunt?.propertyId && hunt.propertyId !== updatedHunt.propertyId) {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', hunt.propertyId, 'hunts'] });
+      }
       
       // Invalidate species-specific hunt queries for miniature map updates
       if (hunt?.species) {

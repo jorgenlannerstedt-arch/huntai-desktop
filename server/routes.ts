@@ -251,6 +251,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (req.body.hitLocation) updateData.hitLocation = req.body.hitLocation;
       if (req.body.weapon) updateData.weapon = req.body.weapon;
       if (req.body.notes) updateData.notes = req.body.notes;
+      
+      // Handle propertyId
+      if (req.body.propertyId !== undefined) {
+        updateData.propertyId = req.body.propertyId ? parseInt(req.body.propertyId) : null;
+      }
 
       // Handle image upload
       if (req.file) {
