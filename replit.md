@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Fixed hunt display on property maps - resolved SQL parameter binding error in getPropertyHunts function that prevented hunts from showing on property detail page maps, hunts assigned to properties now display correctly as Vilt markers
 - July 10, 2025: ✓ COMPLETED: Fixed property selection saving in hunt forms - added missing propertyId handling to hunt update endpoint in server routes, enabling proper property assignment during hunt editing with comprehensive cache invalidation for immediate UI updates
 - July 10, 2025: ✓ COMPLETED: Fixed hunt display issue on property detail pages - corrected getPropertyHunts function to include property owners (not just members) when retrieving hunts, ensuring property owners can see their own hunts on property detail pages
 - July 10, 2025: ✓ COMPLETED: Added property selection to hunt form - implemented Jaktmark dropdown in "Nytt vilt" form allowing users to assign hunts to specific hunting properties, with proper schema validation and cache invalidation

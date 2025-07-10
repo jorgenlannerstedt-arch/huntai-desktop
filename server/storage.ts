@@ -1189,7 +1189,7 @@ export class DatabaseStorage implements IStorage {
       .where(
         userId 
           ? eq(hunts.userId, userId)
-          : sql`user_id IN (SELECT user_id FROM property_members WHERE property_id = ${propertyId} UNION SELECT '${property.ownerId}')`
+          : sql`user_id IN (SELECT user_id FROM property_members WHERE property_id = ${propertyId} UNION SELECT ${property.ownerId})`
       );
     
     // Filter legacy hunts that are within property boundaries and not already assigned to a property
