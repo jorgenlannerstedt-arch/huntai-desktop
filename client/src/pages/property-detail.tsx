@@ -135,8 +135,10 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
   const heatLayerRef = useRef<any>(null);
   
   useEffect(() => {
+    // Always remove existing layer first
     if (heatLayerRef.current) {
       map.removeLayer(heatLayerRef.current);
+      heatLayerRef.current = null;
     }
 
     if (!hunts || hunts.length === 0) return;
@@ -171,6 +173,16 @@ function HeatmapLayer({ hunts, selectedSpecies }: { hunts: Hunt[], selectedSpeci
       }
     }).addTo(map);
   }, [hunts, selectedSpecies, map]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (heatLayerRef.current) {
+        map.removeLayer(heatLayerRef.current);
+        heatLayerRef.current = null;
+      }
+    };
+  }, [map]);
 
   return null;
 }
