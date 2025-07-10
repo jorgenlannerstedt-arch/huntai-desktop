@@ -50,6 +50,7 @@ export default function HuntForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [weightEstimation, setWeightEstimation] = useState<string>("");
   const [showDetails, setShowDetails] = useState(false);
+  const [positionsConfirmed, setPositionsConfirmed] = useState(false);
 
   // Fetch user's hunting properties
   const { data: properties = [] } = useQuery<Array<{ id: number; name: string }>>({
@@ -446,7 +447,7 @@ export default function HuntForm() {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel className="text-charcoal font-medium">Pass</FormLabel>
-                        {selectedPropertyId && huntingStands.length > 0 ? (
+                        {selectedPropertyId && huntingStands.length > 0 && positionsConfirmed ? (
                           <Select onValueChange={field.onChange} value={field.value || ""}>
                             <FormControl>
                               <SelectTrigger className="focus:ring-forest">
@@ -709,6 +710,7 @@ export default function HuntForm() {
                 <LeafletLocationPicker 
                   key={mapKey}
                   onLocationSelect={handleLocationSelect}
+                  onPositionsConfirmed={() => setPositionsConfirmed(true)}
                   initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
                   initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
                 />

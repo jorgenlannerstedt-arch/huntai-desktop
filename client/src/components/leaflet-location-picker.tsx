@@ -6,12 +6,13 @@ import { Search, MapPin, Plus, Minus, Target, Dog } from 'lucide-react';
 
 interface LeafletLocationPickerProps {
   onLocationSelect: (huntLat: number, huntLng: number, address?: string, shotLat?: number, shotLng?: number) => void;
+  onPositionsConfirmed?: () => void;
   initialPosition?: { lat: number; lng: number };
   initialShotPosition?: { lat: number; lng: number };
   className?: string;
 }
 
-export default function LeafletLocationPicker({ onLocationSelect, initialPosition, initialShotPosition, className }: LeafletLocationPickerProps) {
+export default function LeafletLocationPicker({ onLocationSelect, onPositionsConfirmed, initialPosition, initialShotPosition, className }: LeafletLocationPickerProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<any>(null);
   const [huntLocationMarker, setHuntLocationMarker] = useState<any>(null);
@@ -1062,6 +1063,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 position.lng
               );
               setHasMovedMarker(false); // Reset after confirming
+              
+              // Trigger the positions confirmed callback
+              if (onPositionsConfirmed) {
+                onPositionsConfirmed();
+              }
             } catch (error) {
               console.error('Error getting shot position address:', error);
               // Use coordinates as fallback
@@ -1074,6 +1080,11 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
                 position.lng
               );
               setHasMovedMarker(false); // Reset after confirming
+              
+              // Trigger the positions confirmed callback
+              if (onPositionsConfirmed) {
+                onPositionsConfirmed();
+              }
             }
           }}
           disabled={!position}
