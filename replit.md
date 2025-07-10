@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Converted "Dölj panel" to icon and repositioned - replaced text with ChevronRight icon positioned to the left of close button for cleaner, more intuitive interface design
 - July 10, 2025: ✓ COMPLETED: Enhanced editing UX with half-width buttons and adjacent save buttons - when editing Markgränser or Såt, editing button becomes half-width to make room for green "Spara" button, preventing users from forgetting to save their edits
 - July 10, 2025: ✓ COMPLETED: Fixed single-click functionality for hunting stands - single-click now opens clean dialog with name input, green "Spara" button, and red "Radera" button instead of old prompt system
 - July 10, 2025: ✓ COMPLETED: Removed fullscreen map editor (Kartredigerare) - all map editing functionality is now fully integrated into the Jaktmark property detail page with clean dialog UX patterns
