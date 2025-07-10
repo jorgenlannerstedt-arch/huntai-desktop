@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Enhanced editing UX with half-width buttons and adjacent save buttons - when editing Markgränser or Såt, editing button becomes half-width to make room for green "Spara" button, preventing users from forgetting to save their edits
+- July 10, 2025: ✓ COMPLETED: Fixed single-click functionality for hunting stands - single-click now opens clean dialog with name input, green "Spara" button, and red "Radera" button instead of old prompt system
 - July 10, 2025: ✓ COMPLETED: Removed fullscreen map editor (Kartredigerare) - all map editing functionality is now fully integrated into the Jaktmark property detail page with clean dialog UX patterns
 - July 10, 2025: ✓ COMPLETED: Implemented clean dialog UX for hunting stand editing - double-click any hunting stand to open dialog with name input, green "Spara" button, and red "Radera" button matching create functionality pattern
 - July 10, 2025: ✓ COMPLETED: Fixed Såt area save functionality - corrected HTTP method mismatch from PUT to PATCH, resolved JSON parsing errors, and ensured proper cache invalidation with immediate UI updates

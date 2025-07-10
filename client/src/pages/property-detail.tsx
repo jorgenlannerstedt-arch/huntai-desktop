@@ -1079,181 +1079,125 @@ export default function PropertyDetailPage() {
               
               {/* Drawing Mode Selection */}
               <div className="space-y-2">
-                <Button
-                  variant={drawingMode === 'boundary' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => {
-                    if (drawingMode === 'boundary') {
-                      setDrawingMode(null);
-                      setEditingBoundary(false);
-                      setDrawingCoordinates([]);
-                    } else {
-                      setDrawingMode('boundary');
-                      setEditingAreaId(null);
-                      setDrawingCoordinates([]);
-                    }
-                  }}
-                  className="w-full text-xs justify-start"
-                >
-                  <Target className="h-3 w-3 mr-1" />
-                  Markgränser
-                </Button>
-                <Button
-                  variant={drawingMode === 'area' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => {
-                    if (drawingMode === 'area') {
-                      setDrawingMode(null);
-                      setEditingAreaId(null);
-                      setDrawingCoordinates([]);
-                    } else {
-                      setDrawingMode('area');
-                      setEditingBoundary(false);
-                      setDrawingCoordinates([]);
-                      
-                      // Auto-show areas layer if hidden
-                      if (!showWeHuntStands) {
-                        setShowWeHuntStands(true);
-                        toast({
-                          title: "Såt-områden visas",
-                          description: "Såt-områden är nu synliga på kartan",
-                        });
-                      }
-                    }
-                  }}
-                  className="w-full text-xs justify-start"
-                >
-                  <MapPin className="h-3 w-3 mr-1" />
-                  Såt
-                </Button>
-                <Button
-                  variant={drawingMode === 'stand' ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => {
-                    if (drawingMode === 'stand') {
-                      setDrawingMode(null);
-                    } else {
-                      setDrawingMode('stand');
-                      setEditingBoundary(false);
-                      setEditingAreaId(null);
-                      setDrawingCoordinates([]);
-                      
-                      // Auto-show hunting stands layer if hidden
-                      if (!showHuntingStands) {
-                        setShowHuntingStands(true);
-                        toast({
-                          title: "Pass visas",
-                          description: "Jaktpass är nu synliga på kartan",
-                        });
-                      }
-                    }
-                  }}
-                  className="w-full text-xs justify-start"
-                >
-                  <NavigationIcon className="h-3 w-3 mr-1" />
-                  Jaktpass
-                </Button>
-              </div>
-
-              {/* Drawing Instructions */}
-              {drawingMode && (
-                <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
-                  {drawingMode === 'boundary' && 'Klicka på befintliga gränser för att redigera, eller klicka på kartan för att rita nya gränser'}
-                  {drawingMode === 'area' && 'Klicka på befintliga Såt-områden för att redigera, eller klicka på kartan för att rita nya områden'}
-                  {drawingMode === 'stand' && 'Befintliga Pass går att dra för att flytta och klicka för att redigera. Klicka på kartan för att placera nya Pass'}
-                </div>
-              )}
-
-              {/* Drawing Stats */}
-              {drawingMode && (
-                <div className="flex items-center justify-between text-xs">
-                  <span>Punkter ritade:</span>
-                  <span className="font-medium">{drawingCoordinates.length}</span>
-                </div>
-              )}
-
-              {/* Save Button - Right under Drawing Stats */}
-              {drawingMode === 'boundary' && editingBoundary && (
-                <Button
-                  onClick={async () => {
-                    if (drawingCoordinates.length >= 3) {
-                      const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
-                      const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
-                      const center = {
-                        lat: latSum / drawingCoordinates.length,
-                        lng: lngSum / drawingCoordinates.length
-                      };
-                      
-                      try {
-                        const response = await fetch(`/api/properties/${property.id}`, {
-                          method: 'PUT',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({
-                            boundaryCoordinates: drawingCoordinates,
-                            centerLatitude: center.lat,
-                            centerLongitude: center.lng
-                          })
-                        });
-                        
-                        if (response.ok) {
-                          const updatedProperty = await response.json();
-                          
-                          toast({
-                            title: "Gränser sparade",
-                            description: "Markgränser har sparats framgångsrikt",
-                          });
-                          
-                          // Clear local state immediately
-                          setDrawingMode(null);
-                          setDrawingCoordinates([]);
-                          setEditingBoundary(false);
-                          
-                          // Update the query cache with the new data (using correct query key format)
-                          queryClient.setQueryData(['/api/properties', params?.id], updatedProperty);
-                          
-                          // Force invalidation and refetch
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                          queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id] });
-                        } else {
-                          toast({
-                            title: "Fel",
-                            description: "Kunde inte spara gränser",
-                            variant: "destructive",
-                          });
-                        }
-                      } catch (error) {
-                        toast({
-                          title: "Fel",
-                          description: "Kunde inte spara gränser",
-                          variant: "destructive",
-                        });
-                      }
-                    }
-                  }}
-                  disabled={drawingCoordinates.length < 3}
-                  className="w-full text-xs bg-black text-white hover:bg-gray-800"
-                  size="sm"
-                >
-                  Spara gränser
-                </Button>
-              )}
-
-              {/* Drawing Actions */}
-              {drawingMode && (
-                <div className="space-y-2">
+                {/* Markgränser row */}
+                <div className="flex gap-2">
                   <Button
-                    variant="outline"
+                    variant={drawingMode === 'boundary' ? 'default' : 'outline'}
                     size="sm"
                     onClick={() => {
-                      setDrawingCoordinates([]);
-                      setEditingBoundary(false);
-                      setEditingAreaId(null);
+                      if (drawingMode === 'boundary') {
+                        setDrawingMode(null);
+                        setEditingBoundary(false);
+                        setDrawingCoordinates([]);
+                      } else {
+                        setDrawingMode('boundary');
+                        setEditingAreaId(null);
+                        setDrawingCoordinates([]);
+                      }
                     }}
-                    className="w-full text-xs"
+                    className={`${(drawingMode === 'boundary' && editingBoundary) ? 'w-1/2' : 'w-full'} text-xs justify-start`}
                   >
-                    Ångra
+                    <Target className="h-3 w-3 mr-1" />
+                    Markgränser
                   </Button>
-                  
+                  {/* Save button for boundaries */}
+                  {drawingMode === 'boundary' && editingBoundary && (
+                    <Button
+                      onClick={async () => {
+                        if (drawingCoordinates.length >= 3) {
+                          const latSum = drawingCoordinates.reduce((sum, coord) => sum + coord[0], 0);
+                          const lngSum = drawingCoordinates.reduce((sum, coord) => sum + coord[1], 0);
+                          const center = {
+                            lat: latSum / drawingCoordinates.length,
+                            lng: lngSum / drawingCoordinates.length
+                          };
+                          
+                          try {
+                            const response = await fetch(`/api/properties/${property.id}`, {
+                              method: 'PUT',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                boundaryCoordinates: drawingCoordinates,
+                                centerLatitude: center.lat,
+                                centerLongitude: center.lng
+                              })
+                            });
+                            
+                            if (response.ok) {
+                              const updatedProperty = await response.json();
+                              
+                              toast({
+                                title: "Gränser sparade",
+                                description: "Markgränser har sparats framgångsrikt",
+                              });
+                              
+                              // Clear local state immediately
+                              setDrawingMode(null);
+                              setDrawingCoordinates([]);
+                              setEditingBoundary(false);
+                              
+                              // Update the query cache with the new data (using correct query key format)
+                              queryClient.setQueryData(['/api/properties', params?.id], updatedProperty);
+                              
+                              // Force invalidation and refetch
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                              queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id] });
+                            } else {
+                              toast({
+                                title: "Fel",
+                                description: "Kunde inte spara gränser",
+                                variant: "destructive",
+                              });
+                            }
+                          } catch (error) {
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte spara gränser",
+                              variant: "destructive",
+                            });
+                          }
+                        }
+                      }}
+                      disabled={drawingCoordinates.length < 3}
+                      size="sm"
+                      className="w-1/2 text-xs bg-green-600 text-white hover:bg-green-700"
+                    >
+                      Spara
+                    </Button>
+                  )}
+                </div>
+
+                {/* Såt row */}
+                <div className="flex gap-2">
+                  <Button
+                    variant={drawingMode === 'area' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => {
+                      if (drawingMode === 'area') {
+                        setDrawingMode(null);
+                        setEditingAreaId(null);
+                        setDrawingCoordinates([]);
+                      } else {
+                        setDrawingMode('area');
+                        setEditingBoundary(false);
+                        setDrawingCoordinates([]);
+                        
+                        // Auto-show areas layer if hidden
+                        if (!showWeHuntStands) {
+                          setShowWeHuntStands(true);
+                          toast({
+                            title: "Såt-områden visas",
+                            description: "Såt-områden är nu synliga på kartan",
+                          });
+                        }
+                      }
+                    }}
+                    className={`${(drawingMode === 'area' && editingAreaId) ? 'w-1/2' : 'w-full'} text-xs justify-start`}
+                  >
+                    <MapPin className="h-3 w-3 mr-1" />
+                    Såt
+                  </Button>
+                  {/* Save button for areas */}
                   {drawingMode === 'area' && editingAreaId && (
                     <Button
                       onClick={async () => {
@@ -1333,11 +1277,79 @@ export default function PropertyDetailPage() {
                       }}
                       disabled={drawingCoordinates.length < 3}
                       size="sm"
-                      className="w-full text-xs bg-black text-white hover:bg-gray-800"
+                      className="w-1/2 text-xs bg-green-600 text-white hover:bg-green-700"
                     >
-                      Spara område
+                      Spara
                     </Button>
                   )}
+                </div>
+
+                {/* Jaktpass row - always full width as it auto-saves */}
+                <Button
+                  variant={drawingMode === 'stand' ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => {
+                    if (drawingMode === 'stand') {
+                      setDrawingMode(null);
+                    } else {
+                      setDrawingMode('stand');
+                      setEditingBoundary(false);
+                      setEditingAreaId(null);
+                      setDrawingCoordinates([]);
+                      
+                      // Auto-show hunting stands layer if hidden
+                      if (!showHuntingStands) {
+                        setShowHuntingStands(true);
+                        toast({
+                          title: "Pass visas",
+                          description: "Jaktpass är nu synliga på kartan",
+                        });
+                      }
+                    }
+                  }}
+                  className="w-full text-xs justify-start"
+                >
+                  <NavigationIcon className="h-3 w-3 mr-1" />
+                  Jaktpass
+                </Button>
+              </div>
+
+              {/* Drawing Instructions */}
+              {drawingMode && (
+                <div className="text-xs text-gray-600 p-2 bg-gray-50 rounded">
+                  {drawingMode === 'boundary' && 'Klicka på befintliga gränser för att redigera, eller klicka på kartan för att rita nya gränser'}
+                  {drawingMode === 'area' && 'Klicka på befintliga Såt-områden för att redigera, eller klicka på kartan för att rita nya områden'}
+                  {drawingMode === 'stand' && 'Befintliga Pass går att dra för att flytta och klicka för att redigera. Klicka på kartan för att placera nya Pass'}
+                </div>
+              )}
+
+              {/* Drawing Stats */}
+              {drawingMode && (
+                <div className="flex items-center justify-between text-xs">
+                  <span>Punkter ritade:</span>
+                  <span className="font-medium">{drawingCoordinates.length}</span>
+                </div>
+              )}
+
+
+
+              {/* Drawing Actions */}
+              {drawingMode && (
+                <div className="space-y-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setDrawingCoordinates([]);
+                      setEditingBoundary(false);
+                      setEditingAreaId(null);
+                    }}
+                    className="w-full text-xs"
+                  >
+                    Ångra
+                  </Button>
+                  
+
                 </div>
               )}
             </div>
