@@ -1117,6 +1117,15 @@ export default function PropertyDetailPage() {
                       setDrawingMode('area');
                       setEditingBoundary(false);
                       setDrawingCoordinates([]);
+                      
+                      // Auto-show areas layer if hidden
+                      if (!showWeHuntStands) {
+                        setShowWeHuntStands(true);
+                        toast({
+                          title: "Såt-områden visas",
+                          description: "Såt-områden är nu synliga på kartan",
+                        });
+                      }
                     }
                   }}
                   className="w-full text-xs justify-start"
@@ -1270,10 +1279,15 @@ export default function PropertyDetailPage() {
                                 title: "Område sparat",
                                 description: "Såt-området har sparats framgångsrikt",
                               });
+                              
+                              // Clear local state immediately
                               setDrawingMode(null);
                               setDrawingCoordinates([]);
                               setEditingAreaId(null);
+                              
+                              // Force invalidation and refetch using correct query key format
                               queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+                              queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
                             }
                           } catch (error) {
                             toast({
