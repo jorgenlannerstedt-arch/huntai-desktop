@@ -643,12 +643,19 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
   }, [debounceTimer]);
 
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!mapRef.current) {
+      console.log('Map ref not ready yet');
+      return;
+    }
 
     const initMap = async () => {
       try {
+        console.log('Starting map initialization...');
+        
         // Load Leaflet dynamically
         if (!window.L) {
+          console.log('Loading Leaflet library...');
+          
           // Load Leaflet CSS
           const cssLink = document.createElement('link');
           cssLink.rel = 'stylesheet';
@@ -663,19 +670,33 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
             script.onerror = reject;
             document.head.appendChild(script);
           });
+          
+          console.log('Leaflet library loaded successfully');
+        }
+
+        // Wait a bit for DOM to be ready
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // Check if map container still exists
+        if (!mapRef.current) {
+          console.warn('Map container disappeared during initialization');
+          return;
         }
 
         // Default to Stockholm if no initial position
         const defaultPos = initialPosition || { lat: 59.3293, lng: 18.0686 };
+        console.log('Using default position:', defaultPos);
 
         // Create map with terrain layer and mobile-optimized settings
-        const mapInstance = window.L.map(mapRef.current!, {
+        const mapInstance = window.L.map(mapRef.current, {
           zoomControl: false,  // Disable default zoom controls to avoid duplicates
           tapTolerance: 15,   // Increase tap tolerance for better mobile experience
           touchZoom: true,    // Enable touch zoom
           dragging: true,     // Enable dragging
           maxZoom: 19         // Set max zoom for better performance
         }).setView([defaultPos.lat, defaultPos.lng], 15);
+
+        console.log('Map instance created successfully');
 
         // Add initial terrain layer
         const terrainLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
@@ -685,6 +706,7 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
         
         terrainLayer.addTo(mapInstance);
         setCurrentTileLayer(terrainLayer);
+        console.log('Terrain layer added successfully');
 
         setMap(mapInstance);
 
@@ -1040,6 +1062,7 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
           <div 
             ref={mapRef} 
             className="w-full h-96 rounded-lg border border-gray-300"
+            style={{ minHeight: '384px' }}
           />
           
           {/* Distance Display - Top Left Corner */}
