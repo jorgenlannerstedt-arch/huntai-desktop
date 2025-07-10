@@ -115,11 +115,33 @@ function FitBounds({ bounds, sidebarVisible }: { bounds?: number[][], sidebarVis
   useEffect(() => {
     if (bounds && bounds.length > 0) {
       try {
-        const leafletBounds = L.latLngBounds(bounds as [number, number][]);
+        // Validate bounds data first
+        const validBounds = bounds.filter(coord => 
+          Array.isArray(coord) && 
+          coord.length === 2 && 
+          typeof coord[0] === 'number' && 
+          typeof coord[1] === 'number' &&
+          !isNaN(coord[0]) && !isNaN(coord[1])
+        );
+        
+        if (validBounds.length === 0) {
+          console.warn('No valid bounds coordinates found');
+          return;
+        }
+        
+        const leafletBounds = L.latLngBounds(validBounds as [number, number][]);
+        
+        // Validate the bounds object before using it
+        if (!leafletBounds || !leafletBounds.isValid()) {
+          console.warn('Invalid bounds object created');
+          return;
+        }
+        
         // Adjust padding based on sidebar visibility
         const paddingOptions = sidebarVisible 
           ? { paddingTopLeft: [20, 20], paddingBottomRight: [320, 20] } // Extra padding for sidebar
           : { padding: [20, 20] };
+        
         map.fitBounds(leafletBounds, paddingOptions);
       } catch (error) {
         console.error('Error fitting bounds:', error);

@@ -35,26 +35,50 @@ export default function PropertyMinimap({
   let zoomLevel = 13;
   
   if (boundaryPositions.length > 0) {
-    const lats = boundaryPositions.map(pos => pos[0]);
-    const lngs = boundaryPositions.map(pos => pos[1]);
-    
-    // Calculate actual center of the boundary
-    const minLat = Math.min(...lats);
-    const maxLat = Math.max(...lats);
-    const minLng = Math.min(...lngs);
-    const maxLng = Math.max(...lngs);
-    
-    optimalCenter = [(minLat + maxLat) / 2, (minLng + maxLng) / 2];
-    
-    // Calculate zoom based on area size - zoomed in one level more
-    const latDiff = maxLat - minLat;
-    const lngDiff = maxLng - minLng;
-    const maxDiff = Math.max(latDiff, lngDiff);
-    
-    if (maxDiff > 0.02) zoomLevel = 11;      // Large area
-    else if (maxDiff > 0.01) zoomLevel = 12; // Medium area  
-    else if (maxDiff > 0.005) zoomLevel = 13; // Small area
-    else zoomLevel = 14;                     // Very small area
+    try {
+      // Validate positions before calculating bounds
+      const validPositions = boundaryPositions.filter(pos => 
+        Array.isArray(pos) && 
+        pos.length === 2 && 
+        typeof pos[0] === 'number' && 
+        typeof pos[1] === 'number' &&
+        !isNaN(pos[0]) && !isNaN(pos[1])
+      );
+      
+      if (validPositions.length === 0) {
+        console.warn('No valid boundary positions found for minimap');
+        return;
+      }
+      
+      const lats = validPositions.map(pos => pos[0]);
+      const lngs = validPositions.map(pos => pos[1]);
+      
+      // Calculate actual center of the boundary
+      const minLat = Math.min(...lats);
+      const maxLat = Math.max(...lats);
+      const minLng = Math.min(...lngs);
+      const maxLng = Math.max(...lngs);
+      
+      // Validate calculated bounds
+      if (isNaN(minLat) || isNaN(maxLat) || isNaN(minLng) || isNaN(maxLng)) {
+        console.warn('Invalid bounds calculated for minimap');
+        return;
+      }
+      
+      optimalCenter = [(minLat + maxLat) / 2, (minLng + maxLng) / 2];
+      
+      // Calculate zoom based on area size - zoomed in one level more
+      const latDiff = maxLat - minLat;
+      const lngDiff = maxLng - minLng;
+      const maxDiff = Math.max(latDiff, lngDiff);
+      
+      if (maxDiff > 0.02) zoomLevel = 11;      // Large area
+      else if (maxDiff > 0.01) zoomLevel = 12; // Medium area  
+      else if (maxDiff > 0.005) zoomLevel = 13; // Small area
+      else zoomLevel = 14;                     // Very small area
+    } catch (error) {
+      console.error('Error calculating minimap bounds:', error);
+    }
   }
 
   return (
