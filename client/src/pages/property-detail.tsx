@@ -1421,6 +1421,54 @@ export default function PropertyDetailPage() {
               </div>
             </div>
 
+            {/* Delete Property Section */}
+            <div className="space-y-3 border-t pt-3 mt-6">
+              <h3 className="font-bold text-sm text-red-600">Farlig zon</h3>
+              <Button
+                variant="destructive"
+                size="sm"
+                className="w-full text-xs"
+                onClick={async () => {
+                  const confirmed = window.confirm(`Är du säker på att du vill radera jaktmarken "${property.name}"? Detta går inte att ångra.`);
+                  if (confirmed) {
+                    const doubleConfirmed = window.confirm("Detta kommer att radera all data permanent. Fortsätt?");
+                    if (doubleConfirmed) {
+                      try {
+                        const response = await fetch(`/api/properties/${property.id}`, {
+                          method: 'DELETE',
+                        });
+                        
+                        if (response.ok) {
+                          toast({
+                            title: "Jaktmark raderad",
+                            description: `${property.name} har raderats permanent`,
+                          });
+                          
+                          queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+                          setLocation('/properties');
+                        } else {
+                          toast({
+                            title: "Fel",
+                            description: "Kunde inte radera jaktmarken",
+                            variant: "destructive",
+                          });
+                        }
+                      } catch (error) {
+                        toast({
+                          title: "Fel",
+                          description: "Kunde inte radera jaktmarken",
+                          variant: "destructive",
+                        });
+                      }
+                    }
+                  }
+                }}
+              >
+                <Trash2 className="h-3 w-3 mr-1" />
+                Radera jaktmark
+              </Button>
+            </div>
+
           </div>
         </div>
         )}
