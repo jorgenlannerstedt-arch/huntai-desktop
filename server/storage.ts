@@ -1398,6 +1398,29 @@ export class DatabaseStorage implements IStorage {
       .where(eq(propertyInvitations.inviteCode, inviteCode));
   }
 
+  async deletePropertyInvitation(invitationId: number, userId: string): Promise<void> {
+    // First verify that the user is the property owner or the one who created the invitation
+    const result = await db.execute(sql`
+      SELECT pi.id, pi.invited_by, hp.owner_id
+      FROM property_invitations pi
+      JOIN hunting_properties hp ON pi.property_id = hp.id
+      WHERE pi.id = ${invitationId}
+    `);
+
+    if (result.rows.length === 0) {
+      throw new Error("Invitation not found");
+    }
+
+    const invitation = result.rows[0];
+    if (invitation.owner_id !== userId && invitation.invited_by !== userId) {
+      throw new Error("Access denied");
+    }
+
+    // Delete the invitation
+    await db.delete(propertyInvitations)
+      .where(eq(propertyInvitations.id, invitationId));
+  }
+
   // Property member operations
   async isPropertyMember(propertyId: number, userId: string): Promise<boolean> {
     const [member] = await db

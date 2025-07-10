@@ -1931,6 +1931,46 @@ export default function PropertyDetailPage() {
                               </span>
                             </div>
                           </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-red-600 hover:text-red-700"
+                            onClick={async () => {
+                              if (window.confirm(`Är du säker på att du vill ta bort inbjudan till ${invitation.invitedName || invitation.invitedEmail}?`)) {
+                                try {
+                                  const response = await fetch(`/api/property-invitations/${invitation.id}`, {
+                                    method: 'DELETE',
+                                    headers: { 'Content-Type': 'application/json' },
+                                  });
+                                  
+                                  if (response.ok) {
+                                    toast({
+                                      title: "Inbjudan borttagen",
+                                      description: `Inbjudan till ${invitation.invitedName || invitation.invitedEmail} har tagits bort`,
+                                    });
+                                    
+                                    // Refresh invitations list
+                                    queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'invitations'] });
+                                  } else {
+                                    toast({
+                                      title: "Fel",
+                                      description: "Kunde inte ta bort inbjudan. Försök igen.",
+                                      variant: "destructive"
+                                    });
+                                  }
+                                } catch (error) {
+                                  console.error('Error removing invitation:', error);
+                                  toast({
+                                    title: "Fel",
+                                    description: "Kunde inte ta bort inbjudan. Försök igen.",
+                                    variant: "destructive"
+                                  });
+                                }
+                              }
+                            }}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
                         </div>
                       </div>
                     ))}

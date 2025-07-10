@@ -1925,6 +1925,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.delete('/api/property-invitations/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      
+      // Verify property ownership or invitation ownership before deletion
+      await storage.deletePropertyInvitation(invitationId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting invitation:", error);
+      res.status(500).json({ message: "Misslyckades att ta bort inbjudan" });
+    }
+  });
+
   // Property member routes
   app.get('/api/properties/:id/members', isAuthenticated, async (req: any, res) => {
     try {
