@@ -683,6 +683,43 @@ export default function PropertyDetailPage() {
                           title: "Redigerar gränser",
                           description: "Du kan nu redigera markgränser genom att dra punkter eller klicka för att lägga till nya",
                         });
+                      } else if (editingBoundary) {
+                        // Insert point on polygon line
+                        e.originalEvent.stopPropagation();
+                        const clickedPoint = e.latlng;
+                        
+                        // Find the closest edge to insert the point
+                        let closestEdgeIndex = 0;
+                        let minDistance = Infinity;
+                        
+                        for (let i = 0; i < drawingCoordinates.length; i++) {
+                          const j = (i + 1) % drawingCoordinates.length;
+                          const edge = {
+                            start: { lat: drawingCoordinates[i][0], lng: drawingCoordinates[i][1] },
+                            end: { lat: drawingCoordinates[j][0], lng: drawingCoordinates[j][1] }
+                          };
+                          
+                          // Calculate distance from click point to edge
+                          const distance = Math.sqrt(
+                            Math.pow(clickedPoint.lat - (edge.start.lat + edge.end.lat) / 2, 2) +
+                            Math.pow(clickedPoint.lng - (edge.start.lng + edge.end.lng) / 2, 2)
+                          );
+                          
+                          if (distance < minDistance) {
+                            minDistance = distance;
+                            closestEdgeIndex = i;
+                          }
+                        }
+                        
+                        // Insert new point after the closest edge
+                        const newCoords = [...drawingCoordinates];
+                        newCoords.splice(closestEdgeIndex + 1, 0, [clickedPoint.lat, clickedPoint.lng]);
+                        setDrawingCoordinates(newCoords);
+                        
+                        toast({
+                          title: "Punkt tillagd",
+                          description: "Ny punkt har lagts till på gränsen",
+                        });
                       }
                     }
                   }}
@@ -694,17 +731,21 @@ export default function PropertyDetailPage() {
                 if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
                   return null;
                 }
+                
+                const isEditingThisArea = editingAreaId === area.id;
+                
                 return (
                   <Polygon
                     key={area.id}
-                    positions={coordinates}
-                    color="green"
-                    fillColor="green"
-                    fillOpacity={0.2}
+                    positions={isEditingThisArea ? drawingCoordinates : coordinates}
+                    color={isEditingThisArea ? "#22c55e" : "green"}
+                    fillColor={isEditingThisArea ? "#22c55e" : "green"}
+                    fillOpacity={isEditingThisArea ? 0.3 : 0.2}
                     weight={2}
+                    dashArray={isEditingThisArea ? "5, 5" : undefined}
                     eventHandlers={{
                       click: (e) => {
-                        if (drawingMode === 'area') {
+                        if (drawingMode === 'area' && !isEditingThisArea) {
                           e.originalEvent.stopPropagation();
                           // Enable area editing mode
                           setDrawingCoordinates(coordinates);
@@ -712,6 +753,43 @@ export default function PropertyDetailPage() {
                           toast({
                             title: "Redigerar område",
                             description: `Du kan nu redigera ${area.name} genom att dra punkter eller klicka för att lägga till nya`,
+                          });
+                        } else if (isEditingThisArea) {
+                          // Insert point on area polygon line
+                          e.originalEvent.stopPropagation();
+                          const clickedPoint = e.latlng;
+                          
+                          // Find the closest edge to insert the point
+                          let closestEdgeIndex = 0;
+                          let minDistance = Infinity;
+                          
+                          for (let i = 0; i < drawingCoordinates.length; i++) {
+                            const j = (i + 1) % drawingCoordinates.length;
+                            const edge = {
+                              start: { lat: drawingCoordinates[i][0], lng: drawingCoordinates[i][1] },
+                              end: { lat: drawingCoordinates[j][0], lng: drawingCoordinates[j][1] }
+                            };
+                            
+                            // Calculate distance from click point to edge
+                            const distance = Math.sqrt(
+                              Math.pow(clickedPoint.lat - (edge.start.lat + edge.end.lat) / 2, 2) +
+                              Math.pow(clickedPoint.lng - (edge.start.lng + edge.end.lng) / 2, 2)
+                            );
+                            
+                            if (distance < minDistance) {
+                              minDistance = distance;
+                              closestEdgeIndex = i;
+                            }
+                          }
+                          
+                          // Insert new point after the closest edge
+                          const newCoords = [...drawingCoordinates];
+                          newCoords.splice(closestEdgeIndex + 1, 0, [clickedPoint.lat, clickedPoint.lng]);
+                          setDrawingCoordinates(newCoords);
+                          
+                          toast({
+                            title: "Punkt tillagd",
+                            description: "Ny punkt har lagts till på området",
                           });
                         }
                       }
@@ -1015,7 +1093,7 @@ export default function PropertyDetailPage() {
                   className="w-full text-xs justify-start"
                 >
                   <Target className="h-3 w-3 mr-1" />
-                  Gränser
+                  Markgränser
                 </Button>
                 <Button
                   variant={drawingMode === 'area' ? 'default' : 'outline'}
