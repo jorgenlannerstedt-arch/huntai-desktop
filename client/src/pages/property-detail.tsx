@@ -946,7 +946,7 @@ export default function PropertyDetailPage() {
           <div className="absolute top-0 right-0 w-80 h-full bg-white shadow-lg overflow-y-auto z-20">
           <div className="p-4 space-y-6">
             
-            {/* Header with hunting ground name and close button */}
+            {/* Header with hunting ground name and controls */}
             <div className="flex justify-between items-start mb-4">
               <div>
                 <h3 className="text-lg font-bold text-gray-900">
@@ -956,27 +956,24 @@ export default function PropertyDetailPage() {
                   Importerat område
                 </p>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setLocation('/properties')}
-                className="bg-black text-white border-black hover:bg-gray-800 hover:text-white rounded-none w-8 h-8 p-0"
-              >
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-            
-            {/* Sidebar Header */}
-            <div className="flex items-center border-b pb-3">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setShowSidebar(false)}
-                className="text-gray-500 hover:text-gray-700 mr-0.5"
-              >
-                <ChevronRight className="h-8 w-8" />
-              </Button>
-              <h2 className="text-sm font-medium translate-y-0.5">Dölj panel</h2>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowSidebar(false)}
+                  className="w-8 h-8 p-0"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setLocation('/properties')}
+                  className="bg-black text-white border-black hover:bg-gray-800 hover:text-white rounded-none w-8 h-8 p-0"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
             
             {/* Map Controls */}
