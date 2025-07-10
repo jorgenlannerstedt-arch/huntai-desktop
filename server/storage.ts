@@ -1180,15 +1180,16 @@ export class DatabaseStorage implements IStorage {
           : eq(hunts.propertyId, propertyId)
       );
 
-    // Also get hunts from property members that fall within property boundaries (legacy support)
+    // Also get hunts from property owner and members that fall within property boundaries (legacy support)
     const coordinates = property.boundaryCoordinates as number[][];
     
+    // Get all hunts from owner and members
     const allHunts = await db.select()
       .from(hunts)
       .where(
         userId 
           ? eq(hunts.userId, userId)
-          : sql`user_id IN (SELECT user_id FROM property_members WHERE property_id = ${propertyId})`
+          : sql`user_id IN (SELECT user_id FROM property_members WHERE property_id = ${propertyId} UNION SELECT '${property.ownerId}')`
       );
     
     // Filter legacy hunts that are within property boundaries and not already assigned to a property

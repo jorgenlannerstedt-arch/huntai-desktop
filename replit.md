@@ -141,6 +141,8 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Fixed hunt display issue on property detail pages - corrected getPropertyHunts function to include property owners (not just members) when retrieving hunts, ensuring property owners can see their own hunts on property detail pages
+- July 10, 2025: ✓ COMPLETED: Added property selection to hunt form - implemented Jaktmark dropdown in "Nytt vilt" form allowing users to assign hunts to specific hunting properties, with proper schema validation and cache invalidation
 - July 10, 2025: ✓ COMPLETED: Fixed hunt-property name synchronization - when a Jaktmark is renamed, all Vilt (hunts) tagged to that property automatically follow the new name through proper cache invalidation of both specific property and properties list queries
 - July 10, 2025: ✓ COMPLETED: Implemented comprehensive member management system - added pending invitations display with "Väntar på svar..." status text, enabled member deletion functionality for Markägare and Admin users with confirmation dialogs, made phone field mandatory alongside email for all property invitations, added proper query invalidation and error handling for seamless member management experience
 - July 10, 2025: ✓ COMPLETED: Added property delete functionality below Statistik section - implemented red "Radera jaktmark" button under "Farlig zon" section with double confirmation dialogs to safely delete hunting properties from property detail page

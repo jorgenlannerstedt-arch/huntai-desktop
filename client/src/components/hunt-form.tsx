@@ -2,7 +2,7 @@ import React, { useState, useRef, ChangeEvent, useEffect, useCallback } from 're
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -16,6 +16,7 @@ import { X, Camera, ChevronDown, ChevronUp } from 'lucide-react';
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from '@shared/schema';
 import LeafletLocationPicker from './leaflet-location-picker';
 import { useHuntingMode } from '@/contexts/HuntingModeContext';
+import { useAuth } from '@/hooks/useAuth';
 
 const formSchema = z.object({
   species: z.string().min(1, 'Art är obligatoriskt'),
@@ -31,6 +32,7 @@ const formSchema = z.object({
   animalAge: z.number().optional(),
   animalWeight: z.number().optional(),
   notes: z.string().optional(),
+  propertyId: z.number().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -38,6 +40,7 @@ type FormData = z.infer<typeof formSchema>;
 export default function HuntForm() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { isAuthenticated } = useAuth();
   const { shotSessions, clearAllSessions } = useHuntingMode();
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number; lng: number; address?: string } | null>(null);
   const [shotLocation, setShotLocation] = useState<{ lat: number; lng: number } | null>(null);
@@ -47,6 +50,12 @@ export default function HuntForm() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [weightEstimation, setWeightEstimation] = useState<string>("");
   const [showDetails, setShowDetails] = useState(false);
+
+  // Fetch user's hunting properties
+  const { data: properties = [] } = useQuery<Array<{ id: number; name: string }>>({
+    queryKey: ["/api/properties"],
+    enabled: isAuthenticated,
+  });
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -218,8 +227,16 @@ export default function HuntForm() {
       
       return hunt;
     },
-    onSuccess: () => {
+    onSuccess: (hunt) => {
+      // Invalidate all hunt-related queries
       queryClient.invalidateQueries({ queryKey: ['/api/hunts'] });
+      
+      // If the hunt was assigned to a property, invalidate property-specific queries
+      if (hunt.propertyId) {
+        queryClient.invalidateQueries({ queryKey: ['/api/properties', hunt.propertyId, 'hunts'] });
+        queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+      }
+      
       toast({
         title: "Jaktminne tillagt",
         description: "Ditt jaktminne har sparats framgångsrikt.",
@@ -276,6 +293,32 @@ export default function HuntForm() {
                                 </SelectItem>
                               ))}
                             </div>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Property Selection */}
+                <FormField
+                  control={form.control}
+                  name="propertyId"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-charcoal font-medium">Jaktmark</FormLabel>
+                      <Select onValueChange={(value) => field.onChange(value ? Number(value) : undefined)} value={field.value?.toString() || ""}>
+                        <FormControl>
+                          <SelectTrigger className="focus:ring-forest">
+                            <SelectValue placeholder="Välj jaktmark (valfritt)" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {properties.map((property) => (
+                            <SelectItem key={property.id} value={property.id.toString()}>
+                              {property.name}
+                            </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
