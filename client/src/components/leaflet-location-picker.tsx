@@ -115,12 +115,20 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
   // Function to force clear all polylines from map
   const forceCleanMap = useCallback(() => {
     if (map) {
-      // Remove all polylines by iterating through all layers
-      map.eachLayer((layer: any) => {
-        if (layer instanceof window.L.Polyline && layer !== huntLocationMarker && layer !== shotLocationMarker) {
-          map.removeLayer(layer);
-        }
-      });
+      // Remove all polylines by iterating through all layers with error handling
+      try {
+        map.eachLayer((layer: any) => {
+          if (layer instanceof window.L.Polyline && layer !== huntLocationMarker && layer !== shotLocationMarker) {
+            try {
+              map.removeLayer(layer);
+            } catch (error) {
+              console.warn('Error removing polyline:', error);
+            }
+          }
+        });
+      } catch (error) {
+        console.warn('Error iterating map layers:', error);
+      }
     }
   }, [map, huntLocationMarker, shotLocationMarker]);
 
@@ -135,9 +143,19 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       // Force clean all polylines first
       forceCleanMap();
       
-      // Clear layer group if it exists
+      // Clear layer group if it exists with error handling
       if (layerGroup) {
-        layerGroup.clearLayers();
+        try {
+          layerGroup.eachLayer((layer) => {
+            try {
+              layerGroup.removeLayer(layer);
+            } catch (error) {
+              console.warn('Error removing layer:', error);
+            }
+          });
+        } catch (error) {
+          console.warn('Error clearing layer group:', error);
+        }
       }
 
       // Calculate distance
@@ -754,12 +772,26 @@ export default function LeafletLocationPicker({ onLocationSelect, initialPositio
       try {
         forceCleanMap();
         if (layerGroup && map && map.hasLayer(layerGroup)) {
-          layerGroup.clearLayers();
-          map.removeLayer(layerGroup);
+          try {
+            layerGroup.eachLayer((layer) => {
+              try {
+                layerGroup.removeLayer(layer);
+              } catch (error) {
+                console.warn('Error removing layer in cleanup:', error);
+              }
+            });
+            map.removeLayer(layerGroup);
+          } catch (error) {
+            console.warn('Error cleaning layer group in cleanup:', error);
+          }
         }
         if (map) {
-          map.off();
-          map.remove();
+          try {
+            map.off();
+            map.remove();
+          } catch (error) {
+            console.warn('Error removing map in cleanup:', error);
+          }
         }
       } catch (error) {
         console.warn('Error during Leaflet cleanup:', error);
