@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 10, 2025: ✓ COMPLETED: Changed invitation section title to "Bjud in permanenta medlemmar" - updated UI text to better clarify the permanent member invitation functionality
 - July 10, 2025: ✓ COMPLETED: Made email mandatory for member invitations - updated schema validation to require email addresses, enhanced UI with asterisk indicators, improved frontend validation to only accept entries with valid email addresses, ensuring all hunting property invitations now require proper email contact information
 - July 10, 2025: ✓ COMPLETED: Fixed member list scrolling functionality - enhanced batch member invitation dialog with proper scrollable container (max-h-[80vh] with overflow-y-auto) to handle multiple member additions without UI overflow
 - July 10, 2025: ✓ COMPLETED: Converted "Dölj panel" to icon and repositioned - replaced text with ChevronRight icon positioned to the left of close button for cleaner, more intuitive interface design

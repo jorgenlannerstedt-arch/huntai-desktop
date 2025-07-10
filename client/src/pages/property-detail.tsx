@@ -1436,7 +1436,7 @@ export default function PropertyDetailPage() {
               <div className="space-y-3">
                 <h4 className="font-medium text-sm flex items-center gap-2">
                   <UserPlus className="h-4 w-4 text-green-600" />
-                  Bjud in nya medlemmar
+                  Bjud in permanenta medlemmar
                 </h4>
                 <div className="p-4 bg-green-50 rounded-lg border border-green-200">
                   <div className="space-y-4">
