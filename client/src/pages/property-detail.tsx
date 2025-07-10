@@ -1921,6 +1921,14 @@ export default function PropertyDetailPage() {
                                 <span className="block">{invitation.invitedPhone}</span>
                               )}
                               <span className="text-orange-600 font-medium">Väntar på svar...</span>
+                              <span className="block text-gray-400 mt-1">
+                                Skickad {(() => {
+                                  const days = Math.floor((new Date().getTime() - new Date(invitation.createdAt).getTime()) / (1000 * 60 * 60 * 24));
+                                  if (days === 0) return 'idag';
+                                  if (days === 1) return 'igår';
+                                  return `${days} dagar sedan`;
+                                })()}
+                              </span>
                             </div>
                           </div>
                         </div>
