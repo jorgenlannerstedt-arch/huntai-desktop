@@ -839,10 +839,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     console.log("🦌 ANIMAL QUOTAS STATE:", animalQuotas);
     console.log("🦌 ANIMAL QUOTAS IN FORM DATA:", formData.animalQuotas);
     
-    // Debug specific animal quota issue
-    if (animalQuotas['Älg']) {
-      console.log("🦌 ÄLG QUOTA FOUND:", animalQuotas['Älg']);
-      console.log("🦌 ÄLG SUBTYPES:", animalQuotas['Älg'].subtypes);
+    // Debug specific animal quota issue (fixed case sensitivity)
+    if (animalQuotas['älg']) {
+      console.log("🦌 ÄLG QUOTA FOUND:", animalQuotas['älg']);
+      console.log("🦌 ÄLG SUBTYPES:", animalQuotas['älg'].subtypes);
     } else {
       console.log("🦌 NO ÄLG QUOTA FOUND");
     }
@@ -1295,11 +1295,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                                 onCheckedChange={(checked) => {
                                   console.log("🔥 KLÖVVILT CHECKBOX CLICKED:", species, "checked:", checked);
                                   console.log("🔥 Current field value:", field.value);
-                                  
-                                  // Add alert for debugging
-                                  if (species === "älg") {
-                                    alert(`ÄLG CLICKED: ${checked ? 'CHECKED' : 'UNCHECKED'}`);
-                                  }
                                   
                                   if (checked) {
                                     field.onChange([...(field.value || []), species]);

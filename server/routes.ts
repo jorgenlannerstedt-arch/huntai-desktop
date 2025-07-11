@@ -3131,6 +3131,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
       const updateData = { ...req.body };
       
+      // Debug animalQuotas
+      console.log("🦌 SERVER: Received animalQuotas:", updateData.animalQuotas);
+      
       // Convert ISO strings to Date objects for date fields
       if (updateData.huntDate === '' || updateData.huntDate === null || updateData.huntDate === undefined) {
         updateData.huntDate = null;
@@ -3180,6 +3183,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           } else {
             setParts.push(`rsvp_deadline = '${updateData.rsvpDeadline.toISOString()}'::timestamp`);
           }
+        }
+        
+        // Add animalQuotas to the raw SQL update
+        if (updateData.animalQuotas !== undefined) {
+          setParts.push(`animal_quotas = '${JSON.stringify(updateData.animalQuotas)}'::jsonb`);
         }
         
         setParts.push('updated_at = NOW()');
