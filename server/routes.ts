@@ -357,49 +357,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Check if user can connect to hunt (is invited and within hunting area)
-  app.post("/api/check-hunt-eligibility", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const { latitude, longitude } = req.body;
 
-      if (!latitude || !longitude) {
-        return res.status(400).json({ message: "Location coordinates required" });
-      }
-
-      // Get active hunt invitations for the user
-      const activeInvitations = await storage.getActiveHuntInvitationsForUser(userId);
-      
-      // Check if user is within any hunting area they're invited to
-      let canConnect = false;
-      let nearbyHunt = null;
-
-      for (const invitation of activeInvitations) {
-        if (invitation.propertyId) {
-          const isWithinArea = await storage.isUserWithinHuntingProperty(
-            invitation.propertyId, 
-            latitude, 
-            longitude
-          );
-          
-          if (isWithinArea) {
-            canConnect = true;
-            nearbyHunt = invitation;
-            break;
-          }
-        }
-      }
-
-      res.json({ 
-        canConnect, 
-        nearbyHunt,
-        invitationCount: activeInvitations.length 
-      });
-    } catch (error) {
-      console.error("Error checking hunt eligibility:", error);
-      res.status(500).json({ message: "Failed to check hunt eligibility" });
-    }
-  });
 
   // Hunt images endpoints
   app.get("/api/hunts/:id/images", isAuthenticated, async (req: any, res) => {
