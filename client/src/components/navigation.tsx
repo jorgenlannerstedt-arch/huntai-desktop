@@ -57,6 +57,11 @@ export default function Navigation() {
   const isHuntbaseAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
   const canConnectToHunt = huntEligibilityMutation.data?.canConnect || false;
+  
+  // Debug logs
+  console.log("🔍 DEBUG - huntEligibilityMutation.data:", huntEligibilityMutation.data);
+  console.log("🔍 DEBUG - canConnectToHunt:", canConnectToHunt);
+  console.log("🔍 DEBUG - user:", user?.email);
 
   const handleShotFired = async () => {
     window.location.href = '/hunt-start';
