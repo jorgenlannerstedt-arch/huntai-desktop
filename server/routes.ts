@@ -2710,8 +2710,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const { latitude, longitude } = req.body;
       
-      console.log("🔍 Checking hunt eligibility for user:", userId);
-      console.log("📍 User location:", { latitude, longitude });
+      console.log("🔍 HUNT ELIGIBILITY CHECK - User:", userId);
+      console.log("📍 HUNT ELIGIBILITY CHECK - Location:", { latitude, longitude });
       
       // Check if user has active hunt invitations
       const invitations = await storage.getHuntInvitationsForUser(userId);

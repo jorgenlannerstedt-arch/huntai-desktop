@@ -2028,7 +2028,16 @@ export class DatabaseStorage implements IStorage {
     // In production, this would also check geographical proximity
     
     try {
-      console.log("DEBUG: Checking assignments for user:", userId);
+      console.log("🔍 DEBUG: Checking assignments for user:", userId);
+      
+      // First, let's check what's in the hunter_assignments table
+      const allAssignments = await db
+        .select()
+        .from(hunterAssignments)
+        .where(eq(hunterAssignments.hunterId, userId));
+      
+      console.log("🔍 DEBUG: User assignments found:", allAssignments.length);
+      console.log("🔍 DEBUG: Assignment details:", allAssignments);
       
       // Check if user has assignments in any active hunt
       const assignments = await db
@@ -2057,8 +2066,8 @@ export class DatabaseStorage implements IStorage {
         )
         .limit(1);
 
-      console.log("DEBUG: Found assignments:", assignments);
-      console.log("DEBUG: Assignment count:", assignments.length);
+      console.log("🔍 DEBUG: Final assignments:", assignments);
+      console.log("🔍 DEBUG: Assignment count:", assignments.length);
       
       return assignments.length > 0 ? assignments[0] : null;
     } catch (error) {
