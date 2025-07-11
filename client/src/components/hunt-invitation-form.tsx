@@ -211,35 +211,45 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       const draftData = { ...data, status: "utkast" };
       
+      console.log("=== DRAFT SAVE MUTATION START ===");
       console.log("Draft data:", draftData);
       console.log("Recipients to save with draft:", recipients);
+      console.log("Initial data ID:", initialData?.id);
       
       // Save the invitation first
       let invitation: any;
       if (initialData?.id) {
+        console.log("Updating existing invitation with ID:", initialData.id);
         invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
+        console.log("Update response:", invitation);
       } else {
+        console.log("Creating new invitation");
         invitation = await apiRequest("/api/hunt-invitations", "POST", draftData);
+        console.log("Create response:", invitation);
       }
       
-      console.log("Saved draft invitation:", invitation);
-      
       // Now save recipients if we have an invitation ID
-      if (invitation?.id) {
-        console.log("About to save recipients for draft ID:", invitation.id);
+      const invitationId = invitation?.id || initialData?.id;
+      if (invitationId) {
+        console.log("About to save recipients for invitation ID:", invitationId);
         console.log("Recipients to save:", recipients);
         try {
-          await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
-          console.log("Recipients saved successfully for draft");
+          const recipientResponse = await apiRequest(`/api/hunt-invitations/${invitationId}/recipients`, "PUT", { recipients });
+          console.log("Recipients saved successfully for draft, response:", recipientResponse);
         } catch (error) {
           console.error("Error saving recipients for draft:", error);
           throw error; // Re-throw so the mutation shows as failed
         }
+      } else {
+        console.error("No invitation ID found, cannot save recipients");
+        throw new Error("No invitation ID found");
       }
       
+      console.log("=== DRAFT SAVE MUTATION END ===");
       return invitation;
     },
     onSuccess: () => {
+      console.log("Draft save successful!");
       toast({
         title: "Utkast sparat",
         description: "Ditt utkast har sparats framgångsrikt!",
@@ -791,8 +801,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const handleSaveDraft = async () => {
     console.log("HandleSaveDraft called, recipients:", recipients);
+    console.log("Form is valid:", form.formState.isValid);
+    console.log("Form errors:", form.formState.errors);
+    
     const data = form.getValues();
-
+    console.log("Form data:", data);
     
     const formData = {
       ...convertFormDataForServer(data),
@@ -800,6 +813,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     };
     
     console.log("Calling saveDraftMutation with formData:", formData);
+    console.log("Initial data ID:", initialData?.id);
     saveDraftMutation.mutate(formData as any);
   };
 
