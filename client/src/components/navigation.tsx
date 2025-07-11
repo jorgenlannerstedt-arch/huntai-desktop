@@ -89,17 +89,9 @@ export default function Navigation() {
       <nav className="bg-gradient-to-r from-forest to-emerald-800 shadow-xl backdrop-blur-sm sticky top-0 z-50 border-b border-emerald-700/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            {/* Desktop Logo - Left aligned */}
-            <div className="hidden md:flex items-center flex-shrink-0">
+            <div className="flex items-center flex-shrink-0">
               <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" type="standing" />
-              </a>
-            </div>
-            
-            {/* Mobile Logo - Centered */}
-            <div className="md:hidden flex items-center justify-center flex-1">
-              <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" type="standing" />
+                <Logo size="medium" type="horizontal" />
               </a>
             </div>
             
