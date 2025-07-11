@@ -194,7 +194,7 @@ export default function HuntInvitations() {
           <Dialog open={showEditForm} onOpenChange={setShowEditForm}>
             <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>Redigera jaktinbjudan</DialogTitle>
+                <DialogTitle>Uppdatera jaktinbjudan</DialogTitle>
               </DialogHeader>
               {selectedInvitation && (
                 <HuntInvitationForm 
@@ -318,7 +318,7 @@ export default function HuntInvitations() {
                                   onClick={() => handleEdit(invitation)}
                                 >
                                   <Edit className="h-4 w-4 mr-1" />
-                                  Redigera
+                                  Uppdatera
                                 </Button>
                               )}
                               
@@ -330,7 +330,7 @@ export default function HuntInvitations() {
                                   onClick={() => handleEdit(invitation)}
                                 >
                                   <Edit className="h-4 w-4 mr-1" />
-                                  Redigera
+                                  Uppdatera
                                 </Button>
                               )}
                               
