@@ -1,0 +1,24 @@
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (@radix-ui_react-dialog.js, line 340)
+[Log] 🦌 Adding animal quota for species: – "älg" (hunt-invitation-form.tsx, line 517)
+[Log] 🦌 Species already exists in quotas: – {count: 1, details: "", subtypes: {älgtjur: {count: 1, details: ""}}} (hunt-invitation-form.tsx, line 528)
+[Log] 🦌 Adding subtype quota for species: – "älg" – "subtype:" – "älgtjur" (hunt-invitation-form.tsx, line 532)
+[Log] 🦌 Updated animal quotas after adding subtype: – {älg: Object} (hunt-invitation-form.tsx, line 544)
+{älg: Object}Object
+[Log] === DRAFT SAVE MUTATION START === (hunt-invitation-form.tsx, line 186)
+[Log] Draft data: – {title: "Morgonjakten vid Bergvik", description: "Morgonpass med inriktning på älg och rådjur. Tre såt planerade.", huntDate: "2025-01-11T00:00:00.000Z", …} (hunt-invitation-form.tsx, line 187)
+{title: "Morgonjakten vid Bergvik", description: "Morgonpass med inriktning på älg och rådjur. Tre såt planerade.", huntDate: "2025-01-11T00:00:00.000Z", huntEndDate: "2025-07-12T00:00:00.000Z", huntTime: "06:00:00", …}Object
+[Log] Recipients to save with draft: – [Object] (1) (hunt-invitation-form.tsx, line 188)
+[Object]Array (1)
+[Log] Initial data ID: – 18 (hunt-invitation-form.tsx, line 189)
+[Log] Updating existing invitation with ID: – 18 (hunt-invitation-form.tsx, line 192)
+[Log] Update response: – Response {type: "basic", url: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…m88mxwhc.spock.replit.dev/api/hunt-invitations/18", redirected: false, …} (hunt-invitation-form.tsx, line 194)
+Response {type: "basic", url: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…m88mxwhc.spock.replit.dev/api/hunt-invitations/18", redirected: false, status: 200, ok: true, …}Response
+[Log] About to save recipients for invitation ID: – 18 (hunt-invitation-form.tsx, line 202)
+[Log] Recipients to save: – [Object] (1) (hunt-invitation-form.tsx, line 203)
+[Object]Array (1)
+[Log] Recipients saved successfully for draft, response: – Response {type: "basic", url: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…ock.replit.dev/api/hunt-invitations/18/recipients", redirected: false, …} (hunt-invitation-form.tsx, line 206)
+Response {type: "basic", url: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…ock.replit.dev/api/hunt-invitations/18/recipients", redirected: false, status: 200, ok: true, …}Response
+[Log] === DRAFT SAVE MUTATION END === (hunt-invitation-form.tsx, line 215)
+[Log] Draft save successful! – Response {type: "basic", url: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…m88mxwhc.spock.replit.dev/api/hunt-invitations/18", redirected: false, …} (hunt-invitation-form.tsx, line 219)
+Response {type: "basic", url: "https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…m88mxwhc.spock.replit.dev/api/hunt-invitations/18", redirected: false, status: 200, ok: true, …}Response
+[Warning] Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}. (@radix-ui_react-dialog.js, line 340)
