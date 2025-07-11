@@ -311,7 +311,7 @@ export default function HuntInvitations() {
                             </span>
                             
                             <div className="flex items-center gap-2">
-                              {invitation.status === "utkast" && (
+                              {(invitation.status === "utkast" || invitation.status === "draft") && (
                                 <Button 
                                   variant="outline" 
                                   size="sm"
@@ -322,7 +322,19 @@ export default function HuntInvitations() {
                                 </Button>
                               )}
                               
-                              {invitation.status === "utkast" && totalRecipients > 0 && (
+                              {/* Show edit button for all invitations, not just drafts */}
+                              {invitation.status !== "utkast" && invitation.status !== "draft" && (
+                                <Button 
+                                  variant="outline" 
+                                  size="sm"
+                                  onClick={() => handleEdit(invitation)}
+                                >
+                                  <Edit className="h-4 w-4 mr-1" />
+                                  Redigera
+                                </Button>
+                              )}
+                              
+                              {(invitation.status === "utkast" || invitation.status === "draft") && totalRecipients > 0 && (
                                 <Button 
                                   size="sm" 
                                   className="bg-orange-500 hover:bg-orange-600"
