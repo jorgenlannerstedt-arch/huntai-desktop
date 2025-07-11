@@ -73,8 +73,8 @@ const HuntStart: React.FC = () => {
   // Check if user is authenticated
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-        <Card className="bg-gray-800 border-gray-700 max-w-md">
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#16221a' }}>
+        <Card className="border-gray-700 max-w-md" style={{ backgroundColor: '#27332a' }}>
           <CardContent className="p-6 text-center">
             <h2 className="text-xl font-bold text-white mb-4">Inloggning krävs</h2>
             <p className="text-gray-400 mb-4">
@@ -100,7 +100,7 @@ const HuntStart: React.FC = () => {
   // Show hunt eligibility check
   if (isEligibilityLoading || !userLocation) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#16221a' }}>
         <div className="text-white text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
           <p>Letar efter aktiva jakter...</p>
@@ -110,21 +110,18 @@ const HuntStart: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
+    <div className="min-h-screen text-white" style={{ backgroundColor: '#16221a' }}>
       {/* Header */}
-      <div className="bg-gray-800 p-4 border-b border-gray-700">
+      <div className="p-4 border-b border-gray-700" style={{ backgroundColor: '#27332a' }}>
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Button
-              onClick={() => setLocation('/')}
-              variant="ghost"
-              size="sm"
-              className="text-white hover:bg-gray-700"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </Button>
-            <h1 className="text-xl font-bold">Anslut till jakt</h1>
-          </div>
+          <Button
+            onClick={() => setLocation('/')}
+            variant="ghost"
+            size="sm"
+            className="text-white hover:bg-gray-600"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
           
           {/* Mobile Logo */}
           <div className="flex-1 flex justify-center">
@@ -132,13 +129,13 @@ const HuntStart: React.FC = () => {
               <img 
                 src={logo.logoUrl} 
                 alt="Huntbase Logo" 
-                className="h-8 w-auto"
+                className="h-10 w-auto"
               />
             )}
           </div>
           
           {/* Empty space for balance */}
-          <div className="w-24"></div>
+          <div className="w-12"></div>
         </div>
       </div>
 
@@ -166,7 +163,7 @@ interface HuntConnectionCardProps {
 
 const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect }) => {
   return (
-    <Card className="bg-gray-800 border-gray-700">
+    <Card className="border-gray-700" style={{ backgroundColor: '#27332a' }}>
       <CardHeader>
         <CardTitle className="flex items-center justify-between text-white">
           <div>
@@ -241,7 +238,7 @@ interface NoHuntAvailableProps {
 const NoHuntAvailable: React.FC<NoHuntAvailableProps> = ({ invitationCount, userLocation }) => {
   return (
     <div className="space-y-6">
-      <Card className="bg-gray-800 border-gray-700">
+      <Card className="border-gray-700" style={{ backgroundColor: '#27332a' }}>
         <CardContent className="p-6 text-center">
           <div className="mb-4">
             <MapPin className="h-12 w-12 text-gray-500 mx-auto mb-2" />
@@ -278,7 +275,7 @@ const NoHuntAvailable: React.FC<NoHuntAvailableProps> = ({ invitationCount, user
       </Card>
 
       {userLocation && (
-        <Card className="bg-gray-800 border-gray-700">
+        <Card className="border-gray-700" style={{ backgroundColor: '#27332a' }}>
           <CardHeader>
             <CardTitle className="text-white">Din position</CardTitle>
           </CardHeader>
