@@ -121,15 +121,16 @@ const HuntStart: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </button>
           
-          {/* Mobile Logo */}
+          {/* Hunt Title */}
           <div className="flex-1 flex justify-center">
-            {logo?.logoUrl && (
-              <img 
-                src={logo.logoUrl} 
-                alt="Huntbase Logo" 
-                className="h-10 w-auto"
-              />
-            )}
+            <div className="text-center">
+              <h1 className="text-white font-semibold text-lg">
+                {eligibility?.nearbyHunt?.title || 'Morgonjakten'}
+              </h1>
+              <p className="text-gray-400 text-sm">
+                Såt {eligibility?.nearbyHunt?.currentSat || 1} av {eligibility?.nearbyHunt?.totalSats || 3}
+              </p>
+            </div>
           </div>
           
           {/* Empty space for balance */}
