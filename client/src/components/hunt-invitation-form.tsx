@@ -1295,6 +1295,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                                 onCheckedChange={(checked) => {
                                   console.log("🔥 KLÖVVILT CHECKBOX CLICKED:", species, "checked:", checked);
                                   console.log("🔥 Current field value:", field.value);
+                                  
+                                  // Add alert for debugging
+                                  if (species === "älg") {
+                                    alert(`ÄLG CLICKED: ${checked ? 'CHECKED' : 'UNCHECKED'}`);
+                                  }
+                                  
                                   if (checked) {
                                     field.onChange([...(field.value || []), species]);
                                     console.log("🔥 Calling addAnimalQuota for:", species);
