@@ -29,6 +29,11 @@ const HuntStart: React.FC = () => {
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [activeHuntId, setActiveHuntId] = useState<number | null>(null);
 
+  // Fetch mobile logo
+  const { data: logo } = useQuery({
+    queryKey: ['/api/logo-mobile'],
+  });
+
   // Check for eligible hunts
   const { data: eligibility, isLoading: isEligibilityLoading } = useQuery({
     queryKey: ['/api/check-hunt-eligibility', userLocation],
@@ -108,16 +113,32 @@ const HuntStart: React.FC = () => {
     <div className="min-h-screen bg-gray-900 text-white">
       {/* Header */}
       <div className="bg-gray-800 p-4 border-b border-gray-700">
-        <div className="flex items-center gap-4">
-          <Button
-            onClick={() => setLocation('/')}
-            variant="ghost"
-            size="sm"
-            className="text-white hover:bg-gray-700"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Button>
-          <h1 className="text-xl font-bold">Anslut till jakt</h1>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Button
+              onClick={() => setLocation('/')}
+              variant="ghost"
+              size="sm"
+              className="text-white hover:bg-gray-700"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <h1 className="text-xl font-bold">Anslut till jakt</h1>
+          </div>
+          
+          {/* Mobile Logo */}
+          <div className="flex-1 flex justify-center">
+            {logo?.logoUrl && (
+              <img 
+                src={logo.logoUrl} 
+                alt="Huntbase Logo" 
+                className="h-8 w-auto"
+              />
+            )}
+          </div>
+          
+          {/* Empty space for balance */}
+          <div className="w-24"></div>
         </div>
       </div>
 
