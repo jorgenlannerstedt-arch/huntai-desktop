@@ -3189,6 +3189,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
           setParts.push(`animal_quotas = '${JSON.stringify(updateData.animalQuotas)}'::jsonb`);
         }
         
+        // Add radio fields to the raw SQL update
+        if (updateData.radioType !== undefined) {
+          setParts.push(`radio_type = '${updateData.radioType}'`);
+        }
+        
+        if (updateData.radioFrequency !== undefined) {
+          setParts.push(`radio_frequency = '${updateData.radioFrequency}'`);
+        }
+        
         setParts.push('updated_at = NOW()');
         query += setParts.join(', ');
         query += ` WHERE id = ${invitationId} RETURNING *`;
@@ -3211,6 +3220,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           endTime: updated.end_time,
           meetingPoint: updated.meeting_point,
           googleMapsAddress: updated.google_maps_address,
+          radioType: updated.radio_type,
           radioFrequency: updated.radio_frequency,
           allowedAnimals: updated.allowed_animals,
           animalQuotas: updated.animal_quotas,
