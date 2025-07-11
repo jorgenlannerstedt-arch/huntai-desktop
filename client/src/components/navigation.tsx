@@ -58,11 +58,6 @@ export default function Navigation() {
   const isHuntbaseAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
   const hasActiveHunt = !!activeHunt;
   const canConnectToHunt = huntEligibilityMutation.data?.canConnect || false;
-  
-  // Debug logs
-  console.log("🔍 DEBUG - huntEligibilityMutation.data:", huntEligibilityMutation.data);
-  console.log("🔍 DEBUG - canConnectToHunt:", canConnectToHunt);
-  console.log("🔍 DEBUG - user:", user?.email);
 
   const handleShotFired = async () => {
     window.location.href = '/hunt-start';
@@ -176,7 +171,7 @@ export default function Navigation() {
                 {canConnectToHunt && (
                   <a
                     href="/hunt-start"
-                    className="bg-green-600 hover:bg-green-700 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
+                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
                   >
                     <Target className="h-4 w-4 mr-1.5" />
                     Anslut till jakt
