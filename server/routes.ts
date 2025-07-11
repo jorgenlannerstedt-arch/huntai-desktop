@@ -2729,7 +2729,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userLocation: { latitude, longitude }
       };
       
-      console.log("Hunt eligibility response:", response);
+      console.log("🚀 FINAL RESPONSE:", response);
+      console.log("🚀 nearbyHunt exists:", !!nearbyHunt);
+      console.log("🚀 nearbyHunt value:", nearbyHunt);
       
       res.json(response);
     } catch (error) {
