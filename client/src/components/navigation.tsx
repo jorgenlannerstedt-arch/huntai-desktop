@@ -174,7 +174,7 @@ export default function Navigation() {
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
                   >
                     <Target className="h-4 w-4 mr-1.5" />
-                    Anslut till jakt
+                    ATJ
                   </a>
                 )}
 
