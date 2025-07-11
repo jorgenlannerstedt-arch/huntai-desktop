@@ -140,69 +140,47 @@ export default function GeneralBackgroundUpload() {
   };
 
   return (
-    <Card className="mb-8">
-      <CardContent className="p-6">
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-lg font-medium text-charcoal">Allmän Bakgrundsbild</h3>
-              <p className="text-sm text-gray-600 mt-1">
-                Standardbakgrundsbild som kan användas på olika sidor när ingen specifik bakgrund är uppladdad.
-              </p>
-            </div>
-            {currentBackground?.imageUrl && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleDelete}
-                disabled={deleteMutation.isPending}
-                className="text-red-600 hover:text-red-700 border-red-200 hover:border-red-300"
-              >
-                <Trash2 className="h-4 w-4 mr-2" />
-                Radera
-              </Button>
-            )}
-          </div>
-
+    <Card className="h-full">
+      <CardContent className="p-4">
+        <div className="space-y-3">
           {currentBackground?.imageUrl ? (
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="relative group">
                 <img
                   src={currentBackground.imageUrl}
-                  alt="Allmän bakgrundsbild"
-                  className="w-full h-48 object-cover rounded-lg border-2 border-gray-200"
+                  alt="Nuvarande bakgrundsbild"
+                  className="w-full h-24 object-cover rounded-md border border-gray-200"
                 />
-                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
-                  <div className="text-white text-center">
-                    <ImageIcon className="h-8 w-8 mx-auto mb-2" />
-                    <p className="text-sm font-medium">Nuvarande allmän bakgrundsbild</p>
-                  </div>
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-md flex items-center justify-center">
+                  <ImageIcon className="h-4 w-4 text-white" />
                 </div>
               </div>
               
-              <div
-                className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors ${
-                  isDragging 
-                    ? 'border-orange-400 bg-orange-50' 
-                    : 'border-gray-300 hover:border-orange-400 hover:bg-orange-50'
-                }`}
-                onDrop={handleDrop}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                <Upload className="h-8 w-8 text-gray-400 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 font-medium mb-1">
-                  Klicka eller dra för att byta bakgrundsbild
-                </p>
-                <p className="text-xs text-gray-500">
-                  JPG, PNG upp till 5MB
-                </p>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploadMutation.isPending}
+                  className="flex-1 text-xs"
+                >
+                  <Upload className="h-3 w-3 mr-1" />
+                  Byt
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleDelete}
+                  disabled={deleteMutation.isPending}
+                  className="text-red-600 hover:text-red-700 border-red-200 hover:border-red-300 text-xs"
+                >
+                  <Trash2 className="h-3 w-3" />
+                </Button>
               </div>
             </div>
           ) : (
             <div
-              className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
+              className={`border-2 border-dashed rounded-md p-4 text-center cursor-pointer transition-colors ${
                 isDragging 
                   ? 'border-orange-400 bg-orange-50' 
                   : 'border-gray-300 hover:border-orange-400 hover:bg-orange-50'
@@ -212,22 +190,11 @@ export default function GeneralBackgroundUpload() {
               onDragLeave={handleDragLeave}
               onClick={() => fileInputRef.current?.click()}
             >
-              <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600 font-medium mb-2">
-                Ladda upp allmän bakgrundsbild
+              <Upload className="h-6 w-6 text-gray-400 mx-auto mb-2" />
+              <p className="text-sm text-gray-600 font-medium mb-1">
+                Ladda upp bakgrundsbild
               </p>
-              <p className="text-sm text-gray-500 mb-4">
-                Klicka eller dra en bildfil hit
-              </p>
-              <Button
-                variant="outline"
-                disabled={uploadMutation.isPending}
-                className="border-orange-300 text-orange-600 hover:bg-orange-50"
-              >
-                <Upload className="h-4 w-4 mr-2" />
-                {uploadMutation.isPending ? 'Laddar upp...' : 'Välj fil'}
-              </Button>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-gray-500">
                 JPG, PNG upp till 5MB
               </p>
             </div>

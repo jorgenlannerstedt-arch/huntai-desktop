@@ -134,26 +134,42 @@ export default function DualLogoUpload() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:col-span-2">
       {/* Standing Logo for Login Page */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Logo Stående (Inloggningssida)</CardTitle>
+      <Card className="h-full">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-sm">Logo Stående</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="text-center space-y-4">
-            <div className="w-20 h-24 mx-auto rounded overflow-hidden bg-gray-100 flex items-center justify-center">
-              {appSettings?.logoStandingUrl ? (
-                <img 
-                  src={appSettings.logoStandingUrl} 
-                  alt="Logo Stående" 
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <div className="w-full h-full bg-forest flex items-center justify-center text-white font-bold text-lg">
-                  AH
-                </div>
-              )}
+        <CardContent className="pt-0">
+          <div className="space-y-3">
+            <div className="text-center">
+              <div className="w-16 h-20 mx-auto rounded overflow-hidden bg-gray-100 flex items-center justify-center">
+                {appSettings?.logoStandingUrl ? (
+                  <img 
+                    src={appSettings.logoStandingUrl} 
+                    alt="Logo Stående" 
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-forest flex items-center justify-center text-white font-bold text-sm">
+                    AH
+                  </div>
+                )}
+              </div>
+            </div>
+            
+            <div>
+              <Input
+                id="standing-logo-upload"
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleFileChange(e, 'standing')}
+                disabled={uploadingStanding || updateStandingLogoMutation.isPending}
+                className="text-xs"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                Vertikal orientering. Max 2MB.
+              </p>
             </div>
             
             {appSettings?.logoStandingUrl && (
@@ -161,53 +177,58 @@ export default function DualLogoUpload() {
                 variant="outline" 
                 onClick={removeStandingLogo}
                 disabled={updateStandingLogoMutation.isPending}
-                className="w-full"
+                className="w-full text-xs"
                 size="sm"
               >
-                Återställ till standard
+                Återställ
               </Button>
             )}
+            
+            {(uploadingStanding || updateStandingLogoMutation.isPending) && (
+              <div className="flex items-center justify-center space-x-2">
+                <div className="w-3 h-3 border-2 border-forest border-t-transparent rounded-full animate-spin"></div>
+                <span className="text-xs text-gray-600">Laddar upp...</span>
+              </div>
+            )}
           </div>
-          
-          <div className="space-y-2">
-            <Label htmlFor="standing-logo-upload">Ladda upp ny stående logotyp</Label>
-            <Input
-              id="standing-logo-upload"
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleFileChange(e, 'standing')}
-              disabled={uploadingStanding || updateStandingLogoMutation.isPending}
-            />
-            <p className="text-xs text-gray-500">
-              Rekommenderat format: Stående/vertikal orientering. Max storlek: 2MB.
-            </p>
-          </div>
-          
-          {(uploadingStanding || updateStandingLogoMutation.isPending) && (
-            <p className="text-sm text-gray-600 text-center">Laddar upp...</p>
-          )}
         </CardContent>
       </Card>
 
       {/* Horizontal Logo for Navbar */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Logo Liggande (Navigationsmenyn)</CardTitle>
+      <Card className="h-full">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-sm">Logo Liggande</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="text-center space-y-4">
-            <div className="w-24 h-16 mx-auto rounded overflow-hidden bg-gray-100 flex items-center justify-center">
-              {appSettings?.logoHorizontalUrl ? (
-                <img 
-                  src={appSettings.logoHorizontalUrl} 
-                  alt="Logo Liggande" 
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <div className="w-full h-full bg-forest flex items-center justify-center text-white font-bold text-sm">
-                  HUNTBOOK
-                </div>
-              )}
+        <CardContent className="pt-0">
+          <div className="space-y-3">
+            <div className="text-center">
+              <div className="w-20 h-12 mx-auto rounded overflow-hidden bg-gray-100 flex items-center justify-center">
+                {appSettings?.logoHorizontalUrl ? (
+                  <img 
+                    src={appSettings.logoHorizontalUrl} 
+                    alt="Logo Liggande" 
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-forest flex items-center justify-center text-white font-bold text-sm">
+                    HUNTBOOK
+                  </div>
+                )}
+              </div>
+            </div>
+            
+            <div>
+              <Input
+                id="horizontal-logo-upload"
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleFileChange(e, 'horizontal')}
+                disabled={uploadingHorizontal || updateHorizontalLogoMutation.isPending}
+                className="text-xs"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                Horisontell orientering. Max 2MB.
+              </p>
             </div>
             
             {appSettings?.logoHorizontalUrl && (
@@ -215,31 +236,20 @@ export default function DualLogoUpload() {
                 variant="outline" 
                 onClick={removeHorizontalLogo}
                 disabled={updateHorizontalLogoMutation.isPending}
-                className="w-full"
+                className="w-full text-xs"
                 size="sm"
               >
-                Återställ till standard
+                Återställ
               </Button>
             )}
+            
+            {(uploadingHorizontal || updateHorizontalLogoMutation.isPending) && (
+              <div className="flex items-center justify-center space-x-2">
+                <div className="w-3 h-3 border-2 border-forest border-t-transparent rounded-full animate-spin"></div>
+                <span className="text-xs text-gray-600">Laddar upp...</span>
+              </div>
+            )}
           </div>
-          
-          <div className="space-y-2">
-            <Label htmlFor="horizontal-logo-upload">Ladda upp ny liggande logotyp</Label>
-            <Input
-              id="horizontal-logo-upload"
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleFileChange(e, 'horizontal')}
-              disabled={uploadingHorizontal || updateHorizontalLogoMutation.isPending}
-            />
-            <p className="text-xs text-gray-500">
-              Rekommenderat format: Liggande/horisontell orientering. Max storlek: 2MB.
-            </p>
-          </div>
-          
-          {(uploadingHorizontal || updateHorizontalLogoMutation.isPending) && (
-            <p className="text-sm text-gray-600 text-center">Laddar upp...</p>
-          )}
         </CardContent>
       </Card>
     </div>

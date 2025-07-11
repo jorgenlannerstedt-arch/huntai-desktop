@@ -85,41 +85,39 @@ export default function MobileLogoUpload() {
   };
 
   return (
-    <Card className="w-full">
-      <CardHeader>
-        <CardTitle>Mobil Logo</CardTitle>
+    <Card className="h-full">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-sm">Mobil Logo</CardTitle>
       </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
+      <CardContent className="pt-0">
+        <div className="space-y-3">
+          {logo?.logoUrl && (
+            <div className="space-y-2">
+              <img 
+                src={logo.logoUrl} 
+                alt="Mobil logo" 
+                className="h-8 w-auto border border-gray-200 rounded p-1 bg-white"
+              />
+            </div>
+          )}
+
           <div>
-            <Label htmlFor="mobile-logo">Ladda upp mobil logo</Label>
             <Input
               id="mobile-logo"
               type="file"
               accept="image/*"
               onChange={handleFileChange}
-              className="mt-2"
+              className="text-xs"
             />
-            <p className="text-sm text-gray-500 mt-1">
-              Rekommenderad storlek: 120x40px. Max 5MB. Stöds: JPG, PNG, SVG
+            <p className="text-xs text-gray-500 mt-1">
+              120x40px. Max 5MB. JPG, PNG, SVG
             </p>
           </div>
 
-          {logo?.logoUrl && (
-            <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Nuvarande mobil logo:</p>
-              <img 
-                src={logo.logoUrl} 
-                alt="Current mobile logo" 
-                className="h-10 w-auto border border-gray-200 rounded p-2 bg-white"
-              />
-            </div>
-          )}
-
           {uploading && (
             <div className="flex items-center space-x-2">
-              <div className="w-4 h-4 border-2 border-forest border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-sm text-gray-600">Laddar upp...</span>
+              <div className="w-3 h-3 border-2 border-forest border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-xs text-gray-600">Laddar upp...</span>
             </div>
           )}
         </div>

@@ -73,94 +73,103 @@ export default function Admin() {
           <p className="text-gray-600">Hantera appinställningar och konfiguration</p>
         </div>
 
-        <div className="space-y-8">
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Logotyper</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <div>
+        <div className="space-y-12">
+          {/* Logo Management Section */}
+          <section className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div className="px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900">Logotyper</h2>
+              <p className="text-sm text-gray-600">Hantera logotyper för olika delar av applikationen</p>
+            </div>
+            <div className="p-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <DualLogoUpload />
-              </div>
-              <div>
                 <MobileLogoUpload />
               </div>
             </div>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Allmän Bakgrundsbild</h2>
-              <GeneralBackgroundUpload />
-            </div>
-            
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktvänner Bakgrundsbild</h2>
-              <FriendsBackgroundUpload />
-            </div>
-          </div>
+          </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktinbjudningar Bakgrundsbild</h2>
-              <HuntInvitationsBackgroundUpload />
+          {/* Background Images Section */}
+          <section className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div className="px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900">Bakgrundsbilder</h2>
+              <p className="text-sm text-gray-600">Anpassa bakgrundsbilder för olika sidor</p>
             </div>
-            
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktlista Bakgrundsbild</h2>
-              <HuntListBackgroundUpload />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktminnen Bakgrundsbild</h2>
-              <BackgroundImageUpload />
-            </div>
-            
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Loginssida Bakgrundsbild</h2>
-              <LandingBackgroundUpload />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Jaktmarks Bakgrundsbild</h2>
-              <PropertyBackgroundUpload />
-            </div>
-            
-            <div>
-              {/* Empty space for visual balance */}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-semibold text-charcoal mb-4">Information</h2>
-              <div className="bg-white p-6 rounded-xl shadow-lg">
-                <p className="text-sm text-gray-600 mb-4">
-                  Här kan du hantera globala inställningar för Huntbase-appen.
-                </p>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Version:</span>
-                    <span className="font-medium">1.0.0</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Miljö:</span>
-                    <span className="font-medium">Utveckling</span>
-                  </div>
+            <div className="p-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Allmän Bakgrund</h3>
+                  <GeneralBackgroundUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Jaktvänner</h3>
+                  <FriendsBackgroundUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Jaktinbjudningar</h3>
+                  <HuntInvitationsBackgroundUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Jaktlista</h3>
+                  <HuntListBackgroundUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Jaktminnen</h3>
+                  <BackgroundImageUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Loginssida</h3>
+                  <LandingBackgroundUpload />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-sm font-medium text-gray-700">Jaktmarks</h3>
+                  <PropertyBackgroundUpload />
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div>
-            <h2 className="text-xl font-semibold text-charcoal mb-4">Anpassade Trofékort</h2>
-            <div className="space-y-4">
+          {/* System Information Section */}
+          <section className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div className="px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900">Systeminformation</h2>
+              <p className="text-sm text-gray-600">Allmän information om systemet</p>
+            </div>
+            <div className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <div className="flex justify-between py-2 border-b border-gray-100">
+                    <span className="text-sm text-gray-600">Version</span>
+                    <span className="text-sm font-medium">1.0.0</span>
+                  </div>
+                  <div className="flex justify-between py-2 border-b border-gray-100">
+                    <span className="text-sm text-gray-600">Miljö</span>
+                    <span className="text-sm font-medium">Utveckling</span>
+                  </div>
+                  <div className="flex justify-between py-2">
+                    <span className="text-sm text-gray-600">Status</span>
+                    <span className="text-sm font-medium text-green-600">Aktiv</span>
+                  </div>
+                </div>
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <p className="text-sm text-gray-700">
+                    Här kan du hantera globala inställningar för Huntbase-appen, inklusive logotyper, bakgrundsbilder och anpassade trofékort.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Trophy Cards Section */}
+          <section className="bg-white rounded-lg shadow-sm border border-gray-200">
+            <div className="px-6 py-4 border-b border-gray-200">
+              <h2 className="text-lg font-semibold text-gray-900">Anpassade Trofékort</h2>
+              <p className="text-sm text-gray-600">Hantera anpassade trofékort för olika djurarter</p>
+            </div>
+            <div className="p-6 space-y-6">
               <SimpleTrophyUpload />
               <TrophyCardsDisplay />
             </div>
-          </div>
+          </section>
         </div>
         </main>
       </div>
