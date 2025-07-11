@@ -2220,10 +2220,32 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               <p className="text-sm text-gray-600">
                 Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare.
               </p>
+              
+              {initialData?.status === "active" && (
+                <div className="mt-4 pt-4 border-t">
+                  <Button 
+                    type="button" 
+                    onClick={handleSendNow}
+                    disabled={sendInvitationMutation.isPending}
+                    className="bg-orange-500 hover:bg-orange-600"
+                  >
+                    {sendInvitationMutation.isPending ? "Skickar..." : "Skicka"}
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
 
           <div className="flex justify-end gap-4">
+            {initialData?.status === "active" && (
+              <Button 
+                type="button" 
+                variant="outline"
+                onClick={() => window.history.back()}
+              >
+                Avbryt
+              </Button>
+            )}
             <Button 
               type="button" 
               variant="outline"
@@ -2232,14 +2254,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             >
               {saveDraftMutation.isPending ? "Sparar..." : (initialData?.status === "active" ? "Spara" : "Spara utkast")}
             </Button>
-            <Button 
-              type="button" 
-              onClick={handleSendNow}
-              disabled={sendInvitationMutation.isPending}
-              className="bg-orange-500 hover:bg-orange-600"
-            >
-              {sendInvitationMutation.isPending ? "Skickar..." : "Skicka nu"}
-            </Button>
+            {initialData?.status !== "active" && (
+              <Button 
+                type="button" 
+                onClick={handleSendNow}
+                disabled={sendInvitationMutation.isPending}
+                className="bg-orange-500 hover:bg-orange-600"
+              >
+                {sendInvitationMutation.isPending ? "Skickar..." : "Skicka nu"}
+              </Button>
+            )}
           </div>
         </form>
       </Form>
