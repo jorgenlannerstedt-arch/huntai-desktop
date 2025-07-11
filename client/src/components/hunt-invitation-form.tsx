@@ -53,9 +53,24 @@ const huntInvitationSchema = z.object({
   rsvpDeadline: z.string().optional(),
   isPublic: z.boolean().default(false),
   showParticipantsToAll: z.boolean().default(true),
+  radioType: z.string().optional(),
+  radioFrequency: z.string().optional(),
 });
 
 type FormData = z.infer<typeof huntInvitationSchema>;
+
+// Radio type mapping between form display and database values
+const RADIO_TYPE_MAP = {
+  "öppen_kanal": "open",
+  "pilotton": "pilotton", 
+  "ingen": "ingen"
+} as const;
+
+const RADIO_TYPE_REVERSE_MAP = {
+  "open": "öppen_kanal",
+  "pilotton": "pilotton",
+  "ingen": "ingen"
+} as const;
 
 interface HuntInvitationFormProps {
   onSuccess?: () => void;
@@ -201,6 +216,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       isPublic: initialData?.isPublic || false,
       showParticipantsToAll: initialData?.showParticipantsToAll ?? true,
       propertyId: initialData?.propertyId || undefined,
+      radioType: RADIO_TYPE_REVERSE_MAP[initialData?.radioType as keyof typeof RADIO_TYPE_REVERSE_MAP] || "öppen_kanal",
+      radioFrequency: initialData?.radioFrequency || "",
     },
   });
 
@@ -208,7 +225,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const radioType = useWatch({
     control: form.control,
     name: "radioType",
-    defaultValue: "open"
+    defaultValue: "öppen_kanal"
   });
 
   // Debug form values
@@ -802,6 +819,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     // Extract allowed animals from animalQuotas to ensure consistency
     const allowedAnimals = Object.keys(animalQuotas);
     
+    // Convert radio type from form display value to database value
+    const radioTypeForDb = data.radioType ? RADIO_TYPE_MAP[data.radioType as keyof typeof RADIO_TYPE_MAP] : undefined;
+    
     const converted = {
       ...data,
       huntDate: forcedHuntDate, // Use forced conversion for debugging
@@ -810,6 +830,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       allowedAnimals, // Sync with animalQuotas
       animalQuotas,
       huntHosts,
+      radioType: radioTypeForDb, // Convert to database format
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
