@@ -30,10 +30,11 @@ export default function Navigation() {
   // Check hunt eligibility based on location and invitations
   const huntEligibilityMutation = useMutation({
     mutationFn: async ({ lat, lng }: { lat: number; lng: number }) => {
-      return await apiRequest("/api/check-hunt-eligibility", "POST", {
+      const response = await apiRequest("/api/check-hunt-eligibility", "POST", {
         latitude: lat,
         longitude: lng,
       });
+      return await response.json();
     },
   });
 
