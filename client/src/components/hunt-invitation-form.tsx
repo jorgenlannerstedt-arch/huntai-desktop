@@ -816,36 +816,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
-    console.log("=== HANDLE SAVE DRAFT CALLED ===");
-    console.log("HandleSaveDraft called, recipients:", recipients);
-    console.log("Form is valid:", form.formState.isValid);
-    console.log("Form errors:", form.formState.errors);
-    console.log("Form dirty fields:", form.formState.dirtyFields);
-    
     const data = form.getValues();
-    console.log("Raw form data:", data);
-    
     const convertedData = convertFormDataForServer(data);
-    console.log("Converted form data:", convertedData);
     
     const formData = {
       ...convertedData,
       status: "utkast"
     };
-    
-    console.log("Final form data being sent:", formData);
-    console.log("Initial data ID:", initialData?.id);
-    console.log("Current recipients:", recipients);
-    console.log("🦌 ANIMAL QUOTAS STATE:", animalQuotas);
-    console.log("🦌 ANIMAL QUOTAS IN FORM DATA:", formData.animalQuotas);
-    
-    // Debug specific animal quota issue (fixed case sensitivity)
-    if (animalQuotas['älg']) {
-      console.log("🦌 ÄLG QUOTA FOUND:", animalQuotas['älg']);
-      console.log("🦌 ÄLG SUBTYPES:", animalQuotas['älg'].subtypes);
-    } else {
-      console.log("🦌 NO ÄLG QUOTA FOUND");
-    }
     
     saveDraftMutation.mutate(formData as any);
   };
@@ -1293,16 +1270,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                                 id={species}
                                 checked={field.value?.includes(species) || false}
                                 onCheckedChange={(checked) => {
-                                  console.log("🔥 KLÖVVILT CHECKBOX CLICKED:", species, "checked:", checked);
-                                  console.log("🔥 Current field value:", field.value);
-                                  
                                   if (checked) {
                                     field.onChange([...(field.value || []), species]);
-                                    console.log("🔥 Calling addAnimalQuota for:", species);
                                     addAnimalQuota(species);
                                   } else {
                                     field.onChange(field.value?.filter(s => s !== species) || []);
-                                    console.log("🔥 Calling removeAnimalQuota for:", species);
                                     removeAnimalQuota(species);
                                   }
                                 }}
