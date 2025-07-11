@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 11, 2025: ✓ COMPLETED: Mobile navigation improvements - centered logo in mobile navbar for better visual balance while maintaining hamburger menu functionality, changed user name display to initials (JL) to save space in navigation bar
 - July 11, 2025: ✓ COMPLETED: "Anslut till jakt" button successfully implemented and visible - fixed frontend JSON parsing issue in hunt eligibility mutation, resolved duplicate route handler conflicts, implemented orange button styling in navigation bar, button now appears when user has active hunt eligibility based on proper API response parsing
 - July 11, 2025: ✓ COMPLETED: Hunt invitation system established as foundation for mobile hunting interface - created hunt invitation #18 "Morgonjakten vid Bergvik" with user assignment, connected to active hunt with stand assignments (T1→S1→S54), added debug logging to hunt eligibility check, modified navigation to use demo coordinates for testing, mobile hunting interface ready for GPS tracking and real-time coordination
 - July 10, 2025: ✓ COMPLETED: Fixed all Leaflet map runtime errors including "_renderer._removePath" and "bounds.min" issues - implemented comprehensive error handling for layer operations, polyline management, marker creation, bounds calculations, and cleanup procedures, ensuring stable map functionality across all components
