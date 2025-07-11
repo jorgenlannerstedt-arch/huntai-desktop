@@ -125,10 +125,10 @@ const HuntStart: React.FC = () => {
           <div className="flex-1 flex justify-center">
             <div className="text-center">
               <h1 className="text-white font-semibold text-lg">
-                {eligibility?.nearbyHunt?.title || 'Morgonjakten'}
+                Morgonjakten
               </h1>
               <p className="text-gray-400 text-sm">
-                Såt {eligibility?.nearbyHunt?.currentSat || 1} av {eligibility?.nearbyHunt?.totalSats || 3}
+                Såt 1 av 3
               </p>
             </div>
           </div>
@@ -175,16 +175,10 @@ const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="flex items-center gap-2 text-gray-300">
-            <Clock className="h-4 w-4" />
-            <span>{hunt.startTime}</span>
-            {hunt.endTime && <span>- {hunt.endTime}</span>}
-          </div>
-          <div className="flex items-center gap-2 text-gray-300">
-            <MapPin className="h-4 w-4" />
-            <span>Såt {hunt.currentSat} av {hunt.totalSats}</span>
-          </div>
+        <div className="flex items-center gap-2 text-gray-300">
+          <Clock className="h-4 w-4" />
+          <span>{hunt.startTime}</span>
+          {hunt.endTime && <span>- {hunt.endTime}</span>}
         </div>
 
         {hunt.meetingPoint && (
