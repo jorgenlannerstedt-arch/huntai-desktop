@@ -50,6 +50,11 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
   const [isCompassMode, setIsCompassMode] = useState(false);
   const queryClient = useQueryClient();
 
+  // Fetch logo
+  const { data: logo } = useQuery({
+    queryKey: ['/api/logo-horizontal'],
+  });
+
   // Fetch active hunt data
   const { data: activeHunt, isLoading: isHuntLoading } = useQuery<ActiveHunt>({
     queryKey: ['/api/active-hunts', activeHuntId],
@@ -194,6 +199,15 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
     <div className="min-h-screen bg-gray-900 text-white relative">
       {/* Header */}
       <div className="bg-gray-800 p-4 border-b border-gray-700">
+        <div className="flex items-center justify-center mb-4">
+          {logo?.logoUrl && (
+            <img 
+              src={logo.logoUrl} 
+              alt="Huntbase Logo" 
+              className="h-8 w-auto"
+            />
+          )}
+        </div>
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold">{activeHunt?.title}</h1>
