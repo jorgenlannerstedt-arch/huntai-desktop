@@ -120,7 +120,7 @@ const HuntStart: React.FC = () => {
             size="sm"
             className="text-white hover:bg-gray-600"
           >
-            <ArrowLeft className="h-5 w-5" />
+            <ArrowLeft className="h-6 w-6" />
           </Button>
           
           {/* Mobile Logo */}
