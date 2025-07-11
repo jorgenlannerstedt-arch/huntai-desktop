@@ -173,17 +173,27 @@ export default function Navigation() {
                   Statistik
                 </a>
                 
-                {/* Connect to Hunt Button - Show for admin with active hunt, or users invited and within hunting area */}
-                {(isHuntbaseAdmin && hasActiveHunt) || canConnectToHunt ? (
+                {/* Connect to Hunt Button - Show when user can connect to hunt */}
+                {canConnectToHunt && (
+                  <a
+                    href="/hunt-start"
+                    className="bg-green-600 hover:bg-green-700 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
+                  >
+                    <Target className="h-4 w-4 mr-1.5" />
+                    Anslut till jakt
+                  </a>
+                )}
+
+                {/* Shot Fired Button - Show for admin with active hunt */}
+                {(isHuntbaseAdmin && hasActiveHunt) && (
                   <Button
                     onClick={handleShotFired}
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
-                    disabled={!canConnectToHunt && !isHuntbaseAdmin}
                   >
                     <Target className="h-4 w-4 mr-1.5" />
-                    Anslut till Jakt
+                    Jakt pågår
                   </Button>
-                ) : null}
+                )}
               </div>
             )}
             
@@ -361,6 +371,18 @@ export default function Navigation() {
                   Statistik
                 </a>
                 
+                {/* Hunt Connection Button - Show when user can connect to hunt */}
+                {canConnectToHunt && (
+                  <a
+                    href="/hunt-start"
+                    className="bg-green-600 hover:bg-green-700 text-white font-semibold text-sm px-4 py-3 rounded-lg flex items-center transition-all duration-200 w-full justify-start"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <Target className="h-4 w-4 mr-3" />
+                    Anslut till jakt
+                  </a>
+                )}
+
                 {/* Mobile Shot Fired Button - Show for admin in all modes, others only when hunt is active */}
                 {(hasActiveHunt || isHuntbookAdmin) && (
                   <Button

@@ -31,9 +31,20 @@ const HuntStart: React.FC = () => {
 
   // Check for eligible hunts
   const { data: eligibility, isLoading: isEligibilityLoading } = useQuery({
-    queryKey: ['/api/check-hunt-eligibility'],
+    queryKey: ['/api/check-hunt-eligibility', userLocation],
     enabled: isAuthenticated && userLocation !== null,
     refetchInterval: 10000,
+    queryFn: async () => {
+      const response = await fetch('/api/check-hunt-eligibility', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          latitude: userLocation!.lat,
+          longitude: userLocation!.lng,
+        }),
+      });
+      return response.json();
+    },
   });
 
   // Get user location

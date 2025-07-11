@@ -2710,11 +2710,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const { latitude, longitude } = req.body;
       
+      console.log("Checking hunt eligibility for user:", userId);
+      
       // Check if user has active hunt invitations
       const invitations = await storage.getHuntInvitationsForUser(userId);
       
       // Check if user is within hunting area for any active hunt
       const nearbyHunt = await storage.checkNearbyActiveHunt(userId, latitude, longitude);
+      
+      console.log("Nearby hunt result:", nearbyHunt);
       
       const response = {
         canConnect: !!nearbyHunt,
@@ -2722,6 +2726,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         invitationCount: invitations.length,
         userLocation: { latitude, longitude }
       };
+      
+      console.log("Hunt eligibility response:", response);
       
       res.json(response);
     } catch (error) {
