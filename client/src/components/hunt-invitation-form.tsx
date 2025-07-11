@@ -214,6 +214,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       console.log("Draft data:", draftData);
       console.log("Recipients to save with draft:", recipients);
       
+      // Save the invitation first
       let invitation: any;
       if (initialData?.id) {
         invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
@@ -223,26 +224,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("Saved draft invitation:", invitation);
       
-      return invitation;
-    },
-    onSuccess: async (invitation: any) => {
-      console.log("Draft mutation onSuccess, invitation:", invitation);
-      console.log("Recipients in onSuccess:", recipients);
-      
-      // Update recipients - ALWAYS try to save, even if empty to clear old ones
+      // Now save recipients if we have an invitation ID
       if (invitation?.id) {
         console.log("About to save recipients for draft ID:", invitation.id);
         console.log("Recipients to save:", recipients);
         try {
-          const result = await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
-          console.log("Recipients saved successfully for draft, result:", result);
+          await apiRequest(`/api/hunt-invitations/${invitation.id}/recipients`, "PUT", { recipients });
+          console.log("Recipients saved successfully for draft");
         } catch (error) {
           console.error("Error saving recipients for draft:", error);
+          throw error; // Re-throw so the mutation shows as failed
         }
-      } else {
-        console.log("No invitation.id found, invitation object:", invitation);
       }
       
+      return invitation;
+    },
+    onSuccess: () => {
       toast({
         title: "Utkast sparat",
         description: "Ditt utkast har sparats framgångsrikt!",
@@ -251,8 +248,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
       onSuccess?.();
     },
-
     onError: (error) => {
+      console.error("Save draft error:", error);
       toast({
         title: "Fel",
         description: "Kunde inte spara utkast. Försök igen.",
@@ -281,6 +278,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           console.log("Recipients saved successfully in send mutation");
         } catch (error) {
           console.error("Failed to save recipients:", error);
+          throw error; // Re-throw so the mutation shows as failed
         }
       }
       
