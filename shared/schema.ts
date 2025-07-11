@@ -304,6 +304,72 @@ export const guestHunterInvitations = pgTable("guest_hunter_invitations", {
   expiresAt: timestamp("expires_at").notNull(),
 });
 
+// Active hunts table for managing live hunting sessions
+export const activeHunts = pgTable("active_hunts", {
+  id: serial("id").primaryKey(),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id, { onDelete: "cascade" }),
+  invitationId: integer("invitation_id").references(() => huntInvitations.id, { onDelete: "cascade" }),
+  title: varchar("title", { length: 255 }).notNull(),
+  huntDate: date("hunt_date").notNull(),
+  startTime: varchar("start_time", { length: 10 }).notNull(), // HH:MM format
+  endTime: varchar("end_time", { length: 10 }), // HH:MM format
+  meetingPoint: text("meeting_point"),
+  huntLeaderId: varchar("hunt_leader_id", { length: 255 }).notNull().references(() => users.id),
+  huntLeaderName: varchar("hunt_leader_name", { length: 255 }),
+  huntLeaderPhone: varchar("hunt_leader_phone", { length: 50 }),
+  isActive: boolean("is_active").default(true).notNull(),
+  currentSat: integer("current_sat").default(1).notNull(), // Current "Såt" (hunting session)
+  totalSats: integer("total_sats").default(1).notNull(), // Total number of "Såt" planned
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+// Hunter assignments for active hunts
+export const hunterAssignments = pgTable("hunter_assignments", {
+  id: serial("id").primaryKey(),
+  activeHuntId: integer("active_hunt_id").notNull().references(() => activeHunts.id, { onDelete: "cascade" }),
+  hunterId: varchar("hunter_id", { length: 255 }).notNull().references(() => users.id),
+  hunterName: varchar("hunter_name", { length: 255 }).notNull(),
+  hunterEmail: varchar("hunter_email", { length: 255 }),
+  hunterPhone: varchar("hunter_phone", { length: 50 }),
+  // Current assignment details
+  assignedStandId: integer("assigned_stand_id").references(() => huntingStands.id),
+  assignedStandName: varchar("assigned_stand_name", { length: 255 }),
+  satNumber: integer("sat_number").default(1).notNull(), // Which "Såt" this assignment is for
+  // Driver information
+  driverId: varchar("driver_id", { length: 255 }).references(() => users.id),
+  driverName: varchar("driver_name", { length: 255 }),
+  driverPhone: varchar("driver_phone", { length: 50 }),
+  vehicleDescription: varchar("vehicle_description", { length: 255 }), // e.g., "black Toyota Tundra"
+  // Status tracking
+  status: varchar("status", { length: 50 }).default("assigned").notNull(), // assigned, accepted, in_transit, arrived, completed
+  acceptedAt: timestamp("accepted_at"),
+  arrivedAt: timestamp("arrived_at"),
+  // All stand assignments for this hunter (for multi-Såt hunts)
+  allAssignments: jsonb("all_assignments").default("[]").notNull(), // [{"satNumber": 1, "standName": "T1"}, {"satNumber": 2, "standName": "S1"}]
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (table) => ({
+  uniqueHunterSat: unique().on(table.activeHuntId, table.hunterId, table.satNumber),
+}));
+
+// Hunter locations for real-time tracking during hunts
+export const hunterLocations = pgTable("hunter_locations", {
+  id: serial("id").primaryKey(),
+  activeHuntId: integer("active_hunt_id").notNull().references(() => activeHunts.id, { onDelete: "cascade" }),
+  hunterId: varchar("hunter_id", { length: 255 }).notNull().references(() => users.id),
+  hunterName: varchar("hunter_name", { length: 255 }).notNull(),
+  latitude: decimal("latitude", { precision: 10, scale: 7 }).notNull(),
+  longitude: decimal("longitude", { precision: 10, scale: 7 }).notNull(),
+  accuracy: real("accuracy"), // GPS accuracy in meters
+  batteryLevel: integer("battery_level"), // Battery percentage
+  isAtAssignedStand: boolean("is_at_assigned_stand").default(false).notNull(),
+  lastUpdateTime: timestamp("last_update_time").defaultNow().notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (table) => ({
+  uniqueHunterLocation: unique().on(table.activeHuntId, table.hunterId),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   hunts: many(hunts),
@@ -508,6 +574,53 @@ export const guestHunterInvitationsRelations = relations(guestHunterInvitations,
   }),
 }));
 
+export const activeHuntsRelations = relations(activeHunts, ({ one, many }) => ({
+  property: one(huntingProperties, {
+    fields: [activeHunts.propertyId],
+    references: [huntingProperties.id],
+  }),
+  invitation: one(huntInvitations, {
+    fields: [activeHunts.invitationId],
+    references: [huntInvitations.id],
+  }),
+  huntLeader: one(users, {
+    fields: [activeHunts.huntLeaderId],
+    references: [users.id],
+  }),
+  assignments: many(hunterAssignments),
+  locations: many(hunterLocations),
+}));
+
+export const hunterAssignmentsRelations = relations(hunterAssignments, ({ one }) => ({
+  activeHunt: one(activeHunts, {
+    fields: [hunterAssignments.activeHuntId],
+    references: [activeHunts.id],
+  }),
+  hunter: one(users, {
+    fields: [hunterAssignments.hunterId],
+    references: [users.id],
+  }),
+  assignedStand: one(huntingStands, {
+    fields: [hunterAssignments.assignedStandId],
+    references: [huntingStands.id],
+  }),
+  driver: one(users, {
+    fields: [hunterAssignments.driverId],
+    references: [users.id],
+  }),
+}));
+
+export const hunterLocationsRelations = relations(hunterLocations, ({ one }) => ({
+  activeHunt: one(activeHunts, {
+    fields: [hunterLocations.activeHuntId],
+    references: [activeHunts.id],
+  }),
+  hunter: one(users, {
+    fields: [hunterLocations.hunterId],
+    references: [users.id],
+  }),
+}));
+
 // Zod schemas
 export const insertHuntSchema = createInsertSchema(hunts).omit({
   id: true,
@@ -589,6 +702,26 @@ export const insertGuestHunterInvitationSchema = createInsertSchema(guestHunterI
   usedAt: true,
 });
 
+export const insertActiveHuntSchema = createInsertSchema(activeHunts).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const insertHunterAssignmentSchema = createInsertSchema(hunterAssignments).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  acceptedAt: true,
+  arrivedAt: true,
+});
+
+export const insertHunterLocationSchema = createInsertSchema(hunterLocations).omit({
+  id: true,
+  createdAt: true,
+  lastUpdateTime: true,
+});
+
 export const insertHuntImageSchema = createInsertSchema(huntImages).omit({
   id: true,
   createdAt: true,
@@ -650,8 +783,12 @@ export type InsertGuestHunterInvitation = z.infer<typeof insertGuestHunterInvita
 export type GuestHunterInvitation = typeof guestHunterInvitations.$inferSelect;
 export type InsertPropertyMember = z.infer<typeof insertPropertyMemberSchema>;
 export type PropertyMember = typeof propertyMembers.$inferSelect;
-export type InsertGuestHunterInvitation = z.infer<typeof insertGuestHunterInvitationSchema>;
-export type GuestHunterInvitation = typeof guestHunterInvitations.$inferSelect;
+export type InsertActiveHunt = z.infer<typeof insertActiveHuntSchema>;
+export type ActiveHunt = typeof activeHunts.$inferSelect;
+export type InsertHunterAssignment = z.infer<typeof insertHunterAssignmentSchema>;
+export type HunterAssignment = typeof hunterAssignments.$inferSelect;
+export type InsertHunterLocation = z.infer<typeof insertHunterLocationSchema>;
+export type HunterLocation = typeof hunterLocations.$inferSelect;
 export type InsertHuntImage = z.infer<typeof insertHuntImageSchema>;
 export type HuntImage = typeof huntImages.$inferSelect;
 

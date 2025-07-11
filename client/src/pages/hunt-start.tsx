@@ -1,140 +1,74 @@
-import { useState, useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Target, CheckCircle, AlertCircle, Users, Clock } from "lucide-react";
-
-interface AllowedAnimal {
-  species: string;
-  quota: number;
-  taken: number;
-  details?: string;
-}
+import React, { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useAuth } from '@/hooks/useAuth';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { MapPin, Clock, Users, Phone, Car, CheckCircle, ArrowLeft } from 'lucide-react';
+import { useLocation } from 'wouter';
+import MobileHuntingInterface from '@/components/MobileHuntingInterface';
 
 interface ActiveHunt {
   id: number;
   title: string;
-  propertyName: string;
-  allowedAnimals: AllowedAnimal[];
   huntDate: string;
-  huntTime: string;
+  startTime: string;
   endTime?: string;
-  participants: number;
+  meetingPoint?: string;
+  huntLeaderName?: string;
+  huntLeaderPhone?: string;
+  currentSat: number;
+  totalSats: number;
   isActive: boolean;
+  propertyName?: string;
 }
 
-export default function HuntStart() {
-  const { user } = useAuth();
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
-  const [checkedAnimals, setCheckedAnimals] = useState<Set<string>>(new Set());
+const HuntStart: React.FC = () => {
+  const [, setLocation] = useLocation();
+  const { user, isAuthenticated } = useAuth();
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [activeHuntId, setActiveHuntId] = useState<number | null>(null);
 
-  const isAdmin = user?.email === "jorgen.lannerstedt@gmail.com";
-  const isMobile = window.innerWidth < 768;
-  const shouldShowPage = isMobile || isAdmin;
-
-  // Fetch active hunt data
-  const { data: activeHunt, isLoading } = useQuery({
-    queryKey: ["/api/active-hunt"],
-    retry: false,
-    enabled: shouldShowPage,
+  // Check for eligible hunts
+  const { data: eligibility, isLoading: isEligibilityLoading } = useQuery({
+    queryKey: ['/api/check-hunt-eligibility'],
+    enabled: isAuthenticated && userLocation !== null,
+    refetchInterval: 10000,
   });
 
-  // Update animal status mutation
-  const updateAnimalStatusMutation = useMutation({
-    mutationFn: async ({ species, taken }: { species: string; taken: boolean }) => {
-      return await apiRequest(`/api/active-hunt/animal-status`, "PUT", {
-        species,
-        taken,
-      });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/active-hunt"] });
-      toast({
-        title: "Status uppdaterad",
-        description: "Djurstatus har uppdaterats",
-      });
-    },
-    onError: (error) => {
-      toast({
-        title: "Fel",
-        description: "Kunde inte uppdatera djurstatus",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const handleAnimalCheck = (species: string, isChecked: boolean) => {
-    const newChecked = new Set(checkedAnimals);
-    if (isChecked) {
-      newChecked.add(species);
-    } else {
-      newChecked.delete(species);
-    }
-    setCheckedAnimals(newChecked);
-    updateAnimalStatusMutation.mutate({ species, taken: isChecked });
-  };
-
-  // Initialize checked animals from hunt data
+  // Get user location
   useEffect(() => {
-    if (activeHunt?.allowedAnimals) {
-      const takenAnimals = new Set(
-        activeHunt.allowedAnimals
-          .filter((animal: AllowedAnimal) => animal.taken >= animal.quota)
-          .map((animal: AllowedAnimal) => animal.species)
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          setUserLocation({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          });
+        },
+        (error) => {
+          console.error('Geolocation error:', error);
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
       );
-      setCheckedAnimals(takenAnimals);
     }
-  }, [activeHunt]);
+  }, []);
 
-  if (!shouldShowPage) {
+  // Check if user is authenticated
+  if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <Card className="max-w-md">
+      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+        <Card className="bg-gray-800 border-gray-700 max-w-md">
           <CardContent className="p-6 text-center">
-            <AlertCircle className="h-12 w-12 text-amber-500 mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">Endast för mobila enheter</h2>
-            <p className="text-gray-600">
-              Denna sida är optimerad för mobila enheter under jakt. 
-              Använd din telefon för att komma åt jaktfunktionerna.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <Target className="h-8 w-8 animate-spin text-orange-500 mx-auto mb-2" />
-          <p className="text-gray-600">Laddar jaktinformation...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!activeHunt) {
-    return (
-      <div className="min-h-screen bg-gray-50 p-4">
-        <Card className="max-w-md mx-auto mt-8">
-          <CardContent className="p-6 text-center">
-            <AlertCircle className="h-12 w-12 text-amber-500 mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">Ingen aktiv jakt</h2>
-            <p className="text-gray-600 mb-4">
-              Det finns ingen pågående jakt för tillfället.
+            <h2 className="text-xl font-bold text-white mb-4">Inloggning krävs</h2>
+            <p className="text-gray-400 mb-4">
+              Du måste logga in för att ansluta till jakter.
             </p>
             <Button 
-              onClick={() => window.location.href = "/hunt-invitations"}
-              className="w-full"
+              onClick={() => window.location.href = '/api/login'}
+              className="bg-green-600 hover:bg-green-700"
             >
-              Skapa ny jakt
+              Logga in
             </Button>
           </CardContent>
         </Card>
@@ -142,149 +76,195 @@ export default function HuntStart() {
     );
   }
 
-  const getAnimalDisplayName = (species: string) => {
-    const animalNames: Record<string, string> = {
-      "älg": "Älg",
-      "rådjur": "Rådjur", 
-      "vildsvin": "Vildsvin",
-      "älgtjur": "Älgtjur",
-      "älgko": "Älgko",
-      "älgkalv": "Älgkalv",
-      "råbock": "Råbock",
-      "råget": "Råget",
-      "rådkött": "Rådkött",
-      "vildsvingalt": "Vildsvingalt",
-      "vildsvinsugga": "Vildsvinsugga",
-      "kultingar": "Kultingar",
-      "björn": "Björn",
-      "varg": "Varg",
-      "lo": "Lo",
-      "järv": "Järv",
-      "utter": "Utter",
-      "bäver": "Bäver",
-      "hare": "Hare",
-      "kanin": "Kanin",
-      "ekorre": "Ekorre",
-      "igelkott": "Igelkott",
-      "räv": "Räv",
-      "grävling": "Grävling",
-      "mård": "Mård",
-      "hermelin": "Hermelin",
-      "vessla": "Vessla",
-      "iller": "Iller",
-      "mink": "Mink"
-    };
-    return animalNames[species] || species.charAt(0).toUpperCase() + species.slice(1);
-  };
+  // If user is in active hunt, show mobile interface
+  if (activeHuntId) {
+    return <MobileHuntingInterface activeHuntId={activeHuntId} />;
+  }
+
+  // Show hunt eligibility check
+  if (isEligibilityLoading || !userLocation) {
+    return (
+      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+        <div className="text-white text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+          <p>Letar efter aktiva jakter...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4">
-      <div className="max-w-md mx-auto space-y-4">
-        {/* Hunt Header */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <Target className="h-5 w-5 text-orange-500" />
-              {activeHunt.title}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Clock className="h-4 w-4" />
-              {activeHunt.huntDate} {activeHunt.huntTime}
-              {activeHunt.endTime && ` - ${activeHunt.endTime}`}
-            </div>
-            <div className="flex items-center gap-2 text-sm text-gray-600">
-              <Users className="h-4 w-4" />
-              {activeHunt.participants} deltagare
-            </div>
-            <p className="text-sm font-medium">{activeHunt.propertyName}</p>
-            {activeHunt.isActive && (
-              <Badge className="bg-green-100 text-green-800 border-green-200">
-                <CheckCircle className="h-3 w-3 mr-1" />
-                Aktiv jakt
-              </Badge>
-            )}
-          </CardContent>
-        </Card>
+    <div className="min-h-screen bg-gray-900 text-white">
+      {/* Header */}
+      <div className="bg-gray-800 p-4 border-b border-gray-700">
+        <div className="flex items-center gap-4">
+          <Button
+            onClick={() => setLocation('/')}
+            variant="ghost"
+            size="sm"
+            className="text-white hover:bg-gray-700"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Button>
+          <h1 className="text-xl font-bold">Anslut till jakt</h1>
+        </div>
+      </div>
 
-        {/* Allowed Animals */}
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-lg">Tillåtna djur</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {activeHunt.allowedAnimals?.length > 0 ? (
-              activeHunt.allowedAnimals.map((animal: AllowedAnimal) => {
-                const isChecked = checkedAnimals.has(animal.species);
-                const isQuotaFull = animal.taken >= animal.quota;
-                
-                return (
-                  <div
-                    key={animal.species}
-                    className={`flex items-center justify-between p-3 rounded-lg border ${
-                      isChecked || isQuotaFull 
-                        ? 'bg-gray-50 border-gray-200' 
-                        : 'bg-white border-gray-200'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <Checkbox
-                        checked={isChecked || isQuotaFull}
-                        onCheckedChange={(checked) => 
-                          handleAnimalCheck(animal.species, checked as boolean)
-                        }
-                        disabled={updateAnimalStatusMutation.isPending}
-                      />
-                      <div>
-                        <p className={`font-medium ${
-                          isChecked || isQuotaFull ? 'line-through text-gray-500' : ''
-                        }`}>
-                          {getAnimalDisplayName(animal.species)}
-                        </p>
-                        {animal.details && (
-                          <p className={`text-xs ${
-                            isChecked || isQuotaFull ? 'text-gray-400' : 'text-gray-600'
-                          }`}>
-                            {animal.details}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <Badge 
-                        variant={isQuotaFull ? "secondary" : "outline"}
-                        className={isQuotaFull ? "bg-red-100 text-red-800" : ""}
-                      >
-                        {animal.taken}/{animal.quota}
-                      </Badge>
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="text-center py-6 text-gray-500">
-                <AlertCircle className="h-8 w-8 mx-auto mb-2" />
-                <p>Inga djur specificerade för denna jakt</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        {isAdmin && (
-          <Card className="border-amber-200 bg-amber-50">
-            <CardContent className="p-4">
-              <div className="flex items-center gap-2 text-sm text-amber-800">
-                <AlertCircle className="h-4 w-4" />
-                <span className="font-medium">Admin-vy</span>
-              </div>
-              <p className="text-xs text-amber-700 mt-1">
-                Du ser denna sida som administratör. Vanliga användare ser endast denna vy på mobila enheter.
-              </p>
-            </CardContent>
-          </Card>
+      <div className="p-4">
+        {eligibility?.canConnect && eligibility?.nearbyHunt ? (
+          <HuntConnectionCard 
+            hunt={eligibility.nearbyHunt} 
+            onConnect={() => setActiveHuntId(eligibility.nearbyHunt.id)}
+          />
+        ) : (
+          <NoHuntAvailable 
+            invitationCount={eligibility?.invitationCount || 0}
+            userLocation={userLocation}
+          />
         )}
       </div>
     </div>
   );
+};
+
+interface HuntConnectionCardProps {
+  hunt: ActiveHunt;
+  onConnect: () => void;
 }
+
+const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect }) => {
+  return (
+    <Card className="bg-gray-800 border-gray-700">
+      <CardHeader>
+        <CardTitle className="flex items-center justify-between text-white">
+          <div>
+            <h2 className="text-xl">{hunt.title}</h2>
+            <p className="text-gray-400 text-sm">{hunt.propertyName}</p>
+          </div>
+          <Badge variant="outline" className="bg-green-600 text-white">
+            Aktiv
+          </Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="flex items-center gap-2 text-gray-300">
+            <Clock className="h-4 w-4" />
+            <span>{hunt.startTime}</span>
+            {hunt.endTime && <span>- {hunt.endTime}</span>}
+          </div>
+          <div className="flex items-center gap-2 text-gray-300">
+            <MapPin className="h-4 w-4" />
+            <span>Såt {hunt.currentSat} av {hunt.totalSats}</span>
+          </div>
+        </div>
+
+        {hunt.meetingPoint && (
+          <div className="flex items-start gap-2 text-gray-300">
+            <MapPin className="h-4 w-4 mt-0.5" />
+            <div>
+              <p className="text-sm text-gray-400">Mötesplats:</p>
+              <p>{hunt.meetingPoint}</p>
+            </div>
+          </div>
+        )}
+
+        {hunt.huntLeaderName && (
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-gray-300">
+              <Users className="h-4 w-4" />
+              <span>Jaktledare: {hunt.huntLeaderName}</span>
+            </div>
+            {hunt.huntLeaderPhone && (
+              <a 
+                href={`tel:${hunt.huntLeaderPhone}`}
+                className="text-blue-400 hover:text-blue-300"
+              >
+                <Phone className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+        )}
+
+        <div className="pt-4 border-t border-gray-700">
+          <Button 
+            onClick={onConnect}
+            className="w-full bg-green-600 hover:bg-green-700"
+            size="lg"
+          >
+            <CheckCircle className="h-5 w-5 mr-2" />
+            Anslut till jakt
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
+interface NoHuntAvailableProps {
+  invitationCount: number;
+  userLocation: { lat: number; lng: number } | null;
+}
+
+const NoHuntAvailable: React.FC<NoHuntAvailableProps> = ({ invitationCount, userLocation }) => {
+  return (
+    <div className="space-y-6">
+      <Card className="bg-gray-800 border-gray-700">
+        <CardContent className="p-6 text-center">
+          <div className="mb-4">
+            <MapPin className="h-12 w-12 text-gray-500 mx-auto mb-2" />
+            <h2 className="text-xl font-bold text-white mb-2">
+              Ingen aktiv jakt hittad
+            </h2>
+            <p className="text-gray-400">
+              Du befinner dig inte inom räckhåll för någon aktiv jakt just nu.
+            </p>
+          </div>
+
+          {invitationCount > 0 && (
+            <div className="bg-gray-700 rounded-lg p-4 mb-4">
+              <p className="text-white">
+                Du har {invitationCount} aktiv{invitationCount === 1 ? '' : 'a'} jaktinbjudning
+                {invitationCount === 1 ? '' : 'ar'}.
+              </p>
+              <p className="text-gray-400 text-sm mt-1">
+                Var på plats inom jaktmarken för att ansluta.
+              </p>
+            </div>
+          )}
+
+          <div className="text-left space-y-2">
+            <h3 className="text-white font-medium">För att ansluta till en jakt:</h3>
+            <ul className="text-gray-400 text-sm space-y-1">
+              <li>• Var inbjuden till jakten</li>
+              <li>• Befinn dig inom jaktmarkens gränser</li>
+              <li>• Jakten måste vara aktiv</li>
+              <li>• Ha GPS-läge aktiverat</li>
+            </ul>
+          </div>
+        </CardContent>
+      </Card>
+
+      {userLocation && (
+        <Card className="bg-gray-800 border-gray-700">
+          <CardHeader>
+            <CardTitle className="text-white">Din position</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center gap-2 text-gray-300">
+              <MapPin className="h-4 w-4" />
+              <span className="font-mono text-sm">
+                {userLocation.lat.toFixed(6)}, {userLocation.lng.toFixed(6)}
+              </span>
+            </div>
+            <p className="text-gray-400 text-sm mt-2">
+              GPS-position uppdaterad
+            </p>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+export default HuntStart;

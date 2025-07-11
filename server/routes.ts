@@ -2704,6 +2704,103 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Mobile hunting day API endpoints
+  app.post('/api/check-hunt-eligibility', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { latitude, longitude } = req.body;
+      
+      // Check if user has active hunt invitations
+      const invitations = await storage.getHuntInvitationsForUser(userId);
+      
+      // Check if user is within hunting area for any active hunt
+      const nearbyHunt = await storage.checkNearbyActiveHunt(userId, latitude, longitude);
+      
+      const response = {
+        canConnect: !!nearbyHunt,
+        nearbyHunt,
+        invitationCount: invitations.length,
+        userLocation: { latitude, longitude }
+      };
+      
+      res.json(response);
+    } catch (error) {
+      console.error("Error checking hunt eligibility:", error);
+      res.status(500).json({ message: "Misslyckades att kontrollera jaktbehörighet" });
+    }
+  });
+
+  app.get('/api/active-hunts/:id', isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const activeHunt = await storage.getActiveHunt(huntId);
+      
+      if (!activeHunt) {
+        return res.status(404).json({ message: "Aktiv jakt hittades inte" });
+      }
+      
+      res.json(activeHunt);
+    } catch (error) {
+      console.error("Error fetching active hunt:", error);
+      res.status(500).json({ message: "Misslyckades att hämta aktiv jakt" });
+    }
+  });
+
+  app.get('/api/active-hunts/:id/assignments', isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const assignments = await storage.getHunterAssignments(huntId);
+      res.json(assignments);
+    } catch (error) {
+      console.error("Error fetching hunter assignments:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jägartilldelningar" });
+    }
+  });
+
+  app.post('/api/active-hunts/:id/assignments/accept', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntId = parseInt(req.params.id);
+      
+      await storage.acceptHunterAssignment(huntId, userId);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error accepting assignment:", error);
+      res.status(500).json({ message: "Misslyckades att acceptera tilldelning" });
+    }
+  });
+
+  app.get('/api/active-hunts/:id/locations', isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.id);
+      const locations = await storage.getHunterLocations(huntId);
+      res.json(locations);
+    } catch (error) {
+      console.error("Error fetching hunter locations:", error);
+      res.status(500).json({ message: "Misslyckades att hämta jägarpositioner" });
+    }
+  });
+
+  app.post('/api/active-hunts/:id/locations', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const huntId = parseInt(req.params.id);
+      const { latitude, longitude, accuracy, batteryLevel } = req.body;
+      
+      await storage.updateHunterLocation(huntId, userId, {
+        latitude,
+        longitude,
+        accuracy,
+        batteryLevel
+      });
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating hunter location:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera jägarposition" });
+    }
+  });
+
   // Email preview endpoint for manual sharing
   app.get('/api/email-preview/:qrCode', async (req: any, res) => {
     try {

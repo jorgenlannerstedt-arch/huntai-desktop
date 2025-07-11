@@ -20,6 +20,9 @@ import {
   guestHunterInvitations,
   huntInvitations,
   huntInvitationRecipients,
+  activeHunts,
+  hunterAssignments,
+  hunterLocations,
   type User,
   type UpsertUser,
   type Hunt,
@@ -195,6 +198,15 @@ export interface IStorage {
   updateRsvpStatus(recipientId: number, status: string, plusOnes?: number, specialRequests?: string): Promise<void>;
   updateHuntInvitationStatus(id: number, status: string): Promise<void>;
   getHuntInvitationRecipients(invitationId: number): Promise<HuntInvitationRecipient[]>;
+  
+  // Mobile hunting day operations
+  getHuntInvitationsForUser(userId: string): Promise<any[]>;
+  checkNearbyActiveHunt(userId: string, latitude: number, longitude: number): Promise<any>;
+  getActiveHunt(huntId: number): Promise<any>;
+  getHunterAssignments(huntId: number): Promise<any[]>;
+  acceptHunterAssignment(huntId: number, userId: string): Promise<void>;
+  getHunterLocations(huntId: number): Promise<any[]>;
+  updateHunterLocation(huntId: number, userId: string, location: { latitude: number; longitude: number; accuracy?: number; batteryLevel?: number }): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -1978,6 +1990,150 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(huntInvitationRecipients)
       .where(eq(huntInvitationRecipients.invitationId, invitationId));
+  }
+
+  // Mobile hunting day operations
+  async getHuntInvitationsForUser(userId: string): Promise<any[]> {
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    if (!user) return [];
+
+    // Get invitations where user is a recipient
+    const recipientInvitations = await db
+      .select({
+        id: huntInvitations.id,
+        title: huntInvitations.title,
+        huntDate: huntInvitations.huntDate,
+        status: huntInvitations.status,
+        propertyId: huntInvitations.propertyId,
+        propertyName: huntingProperties.name,
+      })
+      .from(huntInvitationRecipients)
+      .leftJoin(huntInvitations, eq(huntInvitationRecipients.invitationId, huntInvitations.id))
+      .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+      .where(
+        and(
+          eq(huntInvitationRecipients.email, user.email),
+          eq(huntInvitations.status, 'sent')
+        )
+      );
+
+    return recipientInvitations;
+  }
+
+  async checkNearbyActiveHunt(userId: string, latitude: number, longitude: number): Promise<any> {
+    // Check if user has assignments in any active hunt
+    const assignments = await db
+      .select({
+        id: activeHunts.id,
+        title: activeHunts.title,
+        huntDate: activeHunts.huntDate,
+        startTime: activeHunts.startTime,
+        endTime: activeHunts.endTime,
+        meetingPoint: activeHunts.meetingPoint,
+        huntLeaderName: activeHunts.huntLeaderName,
+        huntLeaderPhone: activeHunts.huntLeaderPhone,
+        currentSat: activeHunts.currentSat,
+        totalSats: activeHunts.totalSats,
+        isActive: activeHunts.isActive,
+        propertyName: huntingProperties.name,
+      })
+      .from(hunterAssignments)
+      .leftJoin(activeHunts, eq(hunterAssignments.activeHuntId, activeHunts.id))
+      .leftJoin(huntingProperties, eq(activeHunts.propertyId, huntingProperties.id))
+      .where(
+        and(
+          eq(hunterAssignments.hunterId, userId),
+          eq(activeHunts.isActive, true)
+        )
+      )
+      .limit(1);
+
+    return assignments.length > 0 ? assignments[0] : null;
+  }
+
+  async getActiveHunt(huntId: number): Promise<any> {
+    const [activeHunt] = await db
+      .select({
+        id: activeHunts.id,
+        title: activeHunts.title,
+        huntDate: activeHunts.huntDate,
+        startTime: activeHunts.startTime,
+        endTime: activeHunts.endTime,
+        meetingPoint: activeHunts.meetingPoint,
+        huntLeaderName: activeHunts.huntLeaderName,
+        huntLeaderPhone: activeHunts.huntLeaderPhone,
+        currentSat: activeHunts.currentSat,
+        totalSats: activeHunts.totalSats,
+        isActive: activeHunts.isActive,
+        propertyName: huntingProperties.name,
+      })
+      .from(activeHunts)
+      .leftJoin(huntingProperties, eq(activeHunts.propertyId, huntingProperties.id))
+      .where(eq(activeHunts.id, huntId));
+
+    return activeHunt;
+  }
+
+  async getHunterAssignments(huntId: number): Promise<any[]> {
+    const assignments = await db
+      .select()
+      .from(hunterAssignments)
+      .where(eq(hunterAssignments.activeHuntId, huntId));
+
+    return assignments;
+  }
+
+  async acceptHunterAssignment(huntId: number, userId: string): Promise<void> {
+    await db
+      .update(hunterAssignments)
+      .set({ 
+        status: 'accepted',
+        acceptedAt: new Date(),
+        updatedAt: new Date()
+      })
+      .where(
+        and(
+          eq(hunterAssignments.activeHuntId, huntId),
+          eq(hunterAssignments.hunterId, userId)
+        )
+      );
+  }
+
+  async getHunterLocations(huntId: number): Promise<any[]> {
+    const locations = await db
+      .select()
+      .from(hunterLocations)
+      .where(eq(hunterLocations.activeHuntId, huntId));
+
+    return locations;
+  }
+
+  async updateHunterLocation(huntId: number, userId: string, location: { latitude: number; longitude: number; accuracy?: number; batteryLevel?: number }): Promise<void> {
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    if (!user) return;
+
+    await db
+      .insert(hunterLocations)
+      .values({
+        activeHuntId: huntId,
+        hunterId: userId,
+        hunterName: `${user.firstName} ${user.lastName}`.trim() || user.email,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        accuracy: location.accuracy,
+        batteryLevel: location.batteryLevel,
+        lastUpdateTime: new Date(),
+      })
+      .onConflictDoUpdate({
+        target: [hunterLocations.activeHuntId, hunterLocations.hunterId],
+        set: {
+          latitude: location.latitude,
+          longitude: location.longitude,
+          accuracy: location.accuracy,
+          batteryLevel: location.batteryLevel,
+          lastUpdateTime: new Date(),
+        },
+      });
   }
 }
 
