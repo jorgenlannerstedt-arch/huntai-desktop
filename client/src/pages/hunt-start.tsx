@@ -116,7 +116,7 @@ const HuntStart: React.FC = () => {
         <div className="flex items-center justify-between">
           <button
             onClick={() => setLocation('/')}
-            className="text-white hover:bg-gray-600 p-2 rounded-md"
+            className="text-white hover:bg-green-600 p-2 rounded-md"
           >
             <ArrowLeft className="h-6 w-6" />
           </button>
