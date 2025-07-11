@@ -92,14 +92,14 @@ export default function Navigation() {
             {/* Desktop Logo - Left aligned */}
             <div className="hidden md:flex items-center flex-shrink-0">
               <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" type="horizontal" />
+                <Logo size="medium" type="standing" />
               </a>
             </div>
             
             {/* Mobile Logo - Centered */}
             <div className="md:hidden flex items-center justify-center flex-1">
               <a href="/" className="flex items-center hover:opacity-80 transition-opacity py-2 px-1">
-                <Logo size="medium" type="horizontal" />
+                <Logo size="medium" type="standing" />
               </a>
             </div>
             
