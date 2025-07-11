@@ -1293,11 +1293,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                                 id={species}
                                 checked={field.value?.includes(species) || false}
                                 onCheckedChange={(checked) => {
+                                  console.log("🔥 KLÖVVILT CHECKBOX CLICKED:", species, "checked:", checked);
+                                  console.log("🔥 Current field value:", field.value);
                                   if (checked) {
                                     field.onChange([...(field.value || []), species]);
+                                    console.log("🔥 Calling addAnimalQuota for:", species);
                                     addAnimalQuota(species);
                                   } else {
                                     field.onChange(field.value?.filter(s => s !== species) || []);
+                                    console.log("🔥 Calling removeAnimalQuota for:", species);
                                     removeAnimalQuota(species);
                                   }
                                 }}
