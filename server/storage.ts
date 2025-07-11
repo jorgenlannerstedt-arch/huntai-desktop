@@ -2021,34 +2021,42 @@ export class DatabaseStorage implements IStorage {
   }
 
   async checkNearbyActiveHunt(userId: string, latitude: number, longitude: number): Promise<any> {
-    // Check if user has assignments in any active hunt
-    const assignments = await db
-      .select({
-        id: activeHunts.id,
-        title: activeHunts.title,
-        huntDate: activeHunts.huntDate,
-        startTime: activeHunts.startTime,
-        endTime: activeHunts.endTime,
-        meetingPoint: activeHunts.meetingPoint,
-        huntLeaderName: activeHunts.huntLeaderName,
-        huntLeaderPhone: activeHunts.huntLeaderPhone,
-        currentSat: activeHunts.currentSat,
-        totalSats: activeHunts.totalSats,
-        isActive: activeHunts.isActive,
-        propertyName: huntingProperties.name,
-      })
-      .from(hunterAssignments)
-      .leftJoin(activeHunts, eq(hunterAssignments.activeHuntId, activeHunts.id))
-      .leftJoin(huntingProperties, eq(activeHunts.propertyId, huntingProperties.id))
-      .where(
-        and(
-          eq(hunterAssignments.hunterId, userId),
-          eq(activeHunts.isActive, true)
+    // For demo purposes, return the active hunt if the user has assignments
+    // In production, this would also check geographical proximity
+    
+    try {
+      // Check if user has assignments in any active hunt
+      const assignments = await db
+        .select({
+          id: activeHunts.id,
+          title: activeHunts.title,
+          huntDate: activeHunts.huntDate,
+          startTime: activeHunts.startTime,
+          endTime: activeHunts.endTime,
+          meetingPoint: activeHunts.meetingPoint,
+          huntLeaderName: activeHunts.huntLeaderName,
+          huntLeaderPhone: activeHunts.huntLeaderPhone,
+          currentSat: activeHunts.currentSat,
+          totalSats: activeHunts.totalSats,
+          isActive: activeHunts.isActive,
+          propertyName: huntingProperties.name,
+        })
+        .from(hunterAssignments)
+        .innerJoin(activeHunts, eq(hunterAssignments.activeHuntId, activeHunts.id))
+        .innerJoin(huntingProperties, eq(activeHunts.propertyId, huntingProperties.id))
+        .where(
+          and(
+            eq(hunterAssignments.hunterId, userId),
+            eq(activeHunts.isActive, true)
+          )
         )
-      )
-      .limit(1);
+        .limit(1);
 
-    return assignments.length > 0 ? assignments[0] : null;
+      return assignments.length > 0 ? assignments[0] : null;
+    } catch (error) {
+      console.error("Error checking nearby active hunt:", error);
+      return null;
+    }
   }
 
   async getActiveHunt(huntId: number): Promise<any> {
