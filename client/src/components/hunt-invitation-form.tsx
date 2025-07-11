@@ -617,25 +617,37 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const addAnimalQuota = (species: string) => {
+    console.log("🦌 Adding animal quota for species:", species);
     if (!animalQuotas[species]) {
-      setAnimalQuotas(prev => ({
-        ...prev,
-        [species]: { count: 1, details: "", subtypes: {} }
-      }));
+      setAnimalQuotas(prev => {
+        const updated = {
+          ...prev,
+          [species]: { count: 1, details: "", subtypes: {} }
+        };
+        console.log("🦌 Updated animal quotas after adding species:", updated);
+        return updated;
+      });
+    } else {
+      console.log("🦌 Species already exists in quotas:", animalQuotas[species]);
     }
   };
 
   const addSubtypeQuota = (species: string, subtype: string) => {
-    setAnimalQuotas(prev => ({
-      ...prev,
-      [species]: {
-        ...prev[species],
-        subtypes: {
-          ...prev[species]?.subtypes,
-          [subtype]: { count: 1, details: "" }
+    console.log("🦌 Adding subtype quota for species:", species, "subtype:", subtype);
+    setAnimalQuotas(prev => {
+      const updated = {
+        ...prev,
+        [species]: {
+          ...prev[species],
+          subtypes: {
+            ...prev[species]?.subtypes,
+            [subtype]: { count: 1, details: "" }
+          }
         }
-      }
-    }));
+      };
+      console.log("🦌 Updated animal quotas after adding subtype:", updated);
+      return updated;
+    });
   };
 
   const updateSubtypeQuota = (species: string, subtype: string, field: 'count' | 'details', value: number | string) => {
@@ -824,6 +836,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     console.log("Final form data being sent:", formData);
     console.log("Initial data ID:", initialData?.id);
     console.log("Current recipients:", recipients);
+    console.log("🦌 ANIMAL QUOTAS STATE:", animalQuotas);
+    console.log("🦌 ANIMAL QUOTAS IN FORM DATA:", formData.animalQuotas);
+    
+    // Debug specific animal quota issue
+    if (animalQuotas['Älg']) {
+      console.log("🦌 ÄLG QUOTA FOUND:", animalQuotas['Älg']);
+      console.log("🦌 ÄLG SUBTYPES:", animalQuotas['Älg'].subtypes);
+    } else {
+      console.log("🦌 NO ÄLG QUOTA FOUND");
+    }
+    
     saveDraftMutation.mutate(formData as any);
   };
 
