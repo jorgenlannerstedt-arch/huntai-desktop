@@ -2012,8 +2012,11 @@ export class DatabaseStorage implements IStorage {
       .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
       .where(
         and(
-          eq(huntInvitationRecipients.email, user.email),
-          eq(huntInvitations.status, 'sent')
+          eq(huntInvitationRecipients.recipientEmail, user.email),
+          or(
+            eq(huntInvitations.status, 'sent'),
+            eq(huntInvitations.status, 'active')
+          )
         )
       );
 

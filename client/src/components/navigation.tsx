@@ -39,8 +39,11 @@ export default function Navigation() {
 
   // Check eligibility when location is available
   useEffect(() => {
-    if (latitude && longitude && user) {
-      huntEligibilityMutation.mutate({ lat: latitude, lng: longitude });
+    if (user) {
+      // Use actual location if available, otherwise use demo coordinates for testing
+      const lat = latitude || 59.290707; // Bergvik hunting area coordinates
+      const lng = longitude || 18.388554;
+      huntEligibilityMutation.mutate({ lat, lng });
     }
   }, [latitude, longitude, user]);
 

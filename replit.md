@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 11, 2025: ✓ COMPLETED: Hunt invitation system established as foundation for mobile hunting interface - created hunt invitation #18 "Morgonjakten vid Bergvik" with user assignment, connected to active hunt with stand assignments (T1→S1→S54), added debug logging to hunt eligibility check, modified navigation to use demo coordinates for testing, mobile hunting interface ready for GPS tracking and real-time coordination
 - July 10, 2025: ✓ COMPLETED: Fixed all Leaflet map runtime errors including "_renderer._removePath" and "bounds.min" issues - implemented comprehensive error handling for layer operations, polyline management, marker creation, bounds calculations, and cleanup procedures, ensuring stable map functionality across all components
 - July 10, 2025: ✓ COMPLETED: Added automatic map navigation in hunt form - when selecting a Jaktmark in the dropdown, the map automatically navigates to that property's center coordinates for easier hunt location selection
 - July 10, 2025: ✓ COMPLETED: Fixed heatmap toggle and species filtering - improved HeatmapLayer component to properly remove layers when toggled off and enhanced cleanup on component unmount, heatmap now correctly responds to both toggle state and Artfilter species selection

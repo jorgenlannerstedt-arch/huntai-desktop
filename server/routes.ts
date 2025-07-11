@@ -2714,6 +2714,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Check if user has active hunt invitations
       const invitations = await storage.getHuntInvitationsForUser(userId);
+      console.log("Hunt invitations found:", invitations);
       
       // Check if user is within hunting area for any active hunt
       const nearbyHunt = await storage.checkNearbyActiveHunt(userId, latitude, longitude);
