@@ -2319,7 +2319,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               <Button 
                 type="button" 
                 variant="outline"
-                onClick={() => window.history.back()}
+                onClick={() => window.location.href = '/hunt-invitations'}
               >
                 Avbryt
               </Button>
