@@ -117,10 +117,10 @@ const HuntStart: React.FC = () => {
           <Button
             onClick={() => setLocation('/')}
             variant="ghost"
-            size="sm"
-            className="text-white hover:bg-gray-600"
+            size="default"
+            className="text-white hover:bg-gray-600 p-3"
           >
-            <ArrowLeft className="h-6 w-6" />
+            <ArrowLeft className="h-7 w-7" />
           </Button>
           
           {/* Mobile Logo */}
