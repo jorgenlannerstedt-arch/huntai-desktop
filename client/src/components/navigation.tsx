@@ -174,7 +174,7 @@ export default function Navigation() {
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm px-3 py-2 rounded-lg flex items-center transition-all duration-200"
                   >
                     <Target className="h-4 w-4 mr-1.5" />
-                    ATJ
+                    Anslut till jakt
                   </a>
                 )}
 
@@ -215,8 +215,8 @@ export default function Navigation() {
                     <div className="text-left">
                       <p className="text-sm font-medium text-charcoal">
                         {(user as any)?.firstName && (user as any)?.lastName 
-                          ? `${(user as any).firstName} ${(user as any).lastName}` 
-                          : (user as any)?.firstName || (user as any)?.email || 'User'}
+                          ? `${(user as any).firstName[0]}${(user as any).lastName[0]}` 
+                          : (user as any)?.firstName?.[0] || (user as any)?.email?.[0]?.toUpperCase() || 'U'}
                       </p>
                     </div>
                     <ChevronDown className="h-4 w-4 text-charcoal/80" />
