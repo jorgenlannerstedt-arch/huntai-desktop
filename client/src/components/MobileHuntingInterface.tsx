@@ -50,9 +50,9 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
   const [isCompassMode, setIsCompassMode] = useState(false);
   const queryClient = useQueryClient();
 
-  // Fetch logo
+  // Fetch mobile logo
   const { data: logo } = useQuery({
-    queryKey: ['/api/logo-horizontal'],
+    queryKey: ['/api/logo-mobile'],
   });
 
   // Fetch active hunt data

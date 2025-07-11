@@ -954,6 +954,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public endpoint for mobile logo (for mobile interface)
+  app.get("/api/logo-mobile", async (req: any, res) => {
+    try {
+      const logoSetting = await storage.getAppSetting("logo_mobile");
+      res.json({ logoUrl: logoSetting?.value || null });
+    } catch (error) {
+      console.error("Error fetching mobile logo:", error);
+      res.status(500).json({ message: "Misslyckades att hämta mobil logotyp" });
+    }
+  });
+
   // Public endpoint for Google Maps API key
   app.get("/api/maps-config", async (req: any, res) => {
     try {
@@ -1005,6 +1016,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating horizontal logo:", error);
       res.status(500).json({ message: "Misslyckades att uppdatera liggande logotyp" });
+    }
+  });
+
+  // Mobile logo for mobile interface
+  app.post("/api/admin/logo-mobile", isAuthenticated, async (req: any, res) => {
+    try {
+      const { logoUrl } = req.body;
+      const setting = await storage.setAppSetting("logo_mobile", logoUrl || "");
+      res.json({ logoUrl: setting.value });
+    } catch (error) {
+      console.error("Error updating mobile logo:", error);
+      res.status(500).json({ message: "Misslyckades att uppdatera mobil logotyp" });
     }
   });
 

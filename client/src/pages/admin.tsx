@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import Navigation from "@/components/navigation";
 import DualLogoUpload from "@/components/dual-logo-upload";
+import MobileLogoUpload from "@/components/mobile-logo-upload";
 import BackgroundImageUpload from "@/components/background-image-upload";
 import LandingBackgroundUpload from "@/components/landing-background-upload";
 import HuntListBackgroundUpload from "@/components/hunt-list-background-upload";
@@ -75,7 +76,14 @@ export default function Admin() {
         <div className="space-y-8">
           <div>
             <h2 className="text-xl font-semibold text-charcoal mb-4">Logotyper</h2>
-            <DualLogoUpload />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <DualLogoUpload />
+              </div>
+              <div>
+                <MobileLogoUpload />
+              </div>
+            </div>
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
