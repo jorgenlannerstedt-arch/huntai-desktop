@@ -225,13 +225,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       return invitation;
     },
-    onSuccess: async (invitationResponse: any) => {
-      console.log("Draft mutation onSuccess, invitationResponse:", invitationResponse);
+    onSuccess: async (invitation: any) => {
+      console.log("Draft mutation onSuccess, invitation:", invitation);
       console.log("Recipients in onSuccess:", recipients);
-      
-      // Extract invitation data from response
-      const invitation = await invitationResponse.json();
-      console.log("Extracted invitation data:", invitation);
       
       // Update recipients - ALWAYS try to save, even if empty to clear old ones
       if (invitation?.id) {
@@ -275,7 +271,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         invitation = await apiRequest("/api/hunt-invitations", "POST", data);
       }
       
-      console.log("Created invitation:", invitation);
+      console.log("Created invitation in send mutation:", invitation);
       
       // Update recipients - ensure they are saved
       if (invitation?.id) {
