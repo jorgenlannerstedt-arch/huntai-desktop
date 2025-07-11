@@ -248,15 +248,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       console.log("=== DRAFT SAVE MUTATION END ===");
       return invitation;
     },
-    onSuccess: () => {
-      console.log("Draft save successful!");
+    onSuccess: (savedInvitation) => {
+      console.log("Draft save successful!", savedInvitation);
       toast({
         title: "Utkast sparat",
         description: "Ditt utkast har sparats framgångsrikt!",
       });
       
+      // Invalidate queries to refresh the data
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
-      onSuccess?.();
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations", initialData?.id] });
+      
+      // Force a data refresh without calling onSuccess (which might close the form)
+      // onSuccess?.();
     },
     onError: (error) => {
       console.error("Save draft error:", error);
@@ -800,20 +804,26 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const handleSaveDraft = async () => {
+    console.log("=== HANDLE SAVE DRAFT CALLED ===");
     console.log("HandleSaveDraft called, recipients:", recipients);
     console.log("Form is valid:", form.formState.isValid);
     console.log("Form errors:", form.formState.errors);
+    console.log("Form dirty fields:", form.formState.dirtyFields);
     
     const data = form.getValues();
-    console.log("Form data:", data);
+    console.log("Raw form data:", data);
+    
+    const convertedData = convertFormDataForServer(data);
+    console.log("Converted form data:", convertedData);
     
     const formData = {
-      ...convertFormDataForServer(data),
+      ...convertedData,
       status: "utkast"
     };
     
-    console.log("Calling saveDraftMutation with formData:", formData);
+    console.log("Final form data being sent:", formData);
     console.log("Initial data ID:", initialData?.id);
+    console.log("Current recipients:", recipients);
     saveDraftMutation.mutate(formData as any);
   };
 
