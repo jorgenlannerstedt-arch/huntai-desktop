@@ -114,14 +114,12 @@ const HuntStart: React.FC = () => {
       {/* Header */}
       <div className="p-4 border-b border-gray-700" style={{ backgroundColor: '#27332a' }}>
         <div className="flex items-center justify-between">
-          <Button
+          <button
             onClick={() => setLocation('/')}
-            variant="ghost"
-            size="default"
-            className="text-white hover:bg-gray-600 p-3"
+            className="text-white hover:bg-gray-600 p-3 rounded-md"
           >
-            <ArrowLeft className="h-7 w-7" />
-          </Button>
+            <ArrowLeft className="h-8 w-8" />
+          </button>
           
           {/* Mobile Logo */}
           <div className="flex-1 flex justify-center">
