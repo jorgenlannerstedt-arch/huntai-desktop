@@ -161,17 +161,7 @@ export default function Navigation() {
                   <Send className="w-4 h-4 mr-1.5" />
                   Inbjudningar
                 </a>
-                <a 
-                  href="/statistics"
-                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/statistics") 
-                      ? "bg-white/35 border-white/40" 
-                      : "hover:bg-white/35 hover:border-white/40"
-                  }`}
-                >
-                  <BarChart3 className="w-4 h-4 mr-1.5" />
-                  Statistik
-                </a>
+
                 
                 {/* Connect to Hunt Button - Show when user can connect to hunt */}
                 {canConnectToHunt && (
@@ -230,6 +220,14 @@ export default function Navigation() {
                   
                   {isUserDropdownOpen && (
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                      <a 
+                        href="/statistics"
+                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                        onClick={() => setIsUserDropdownOpen(false)}
+                      >
+                        <BarChart3 className="w-4 h-4 mr-3" />
+                        Statistik
+                      </a>
                       <a 
                         href="/settings"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
@@ -358,18 +356,7 @@ export default function Navigation() {
                   <Send className="w-4 h-4 mr-3" />
                   Inbjudningar
                 </a>
-                <a 
-                  href="/statistics"
-                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/statistics") 
-                      ? "bg-orange-100 border-orange-200 text-orange-900" 
-                      : "border-gray-200 hover:border-orange-300"
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <BarChart3 className="w-4 h-4 mr-3" />
-                  Statistik
-                </a>
+
                 
                 {/* Hunt Connection Button - Show when user can connect to hunt */}
                 {canConnectToHunt && (
@@ -421,6 +408,19 @@ export default function Navigation() {
                       </p>
                     </div>
                   </div>
+                  
+                  <a 
+                    href="/statistics"
+                    className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                      isActive("/statistics") 
+                        ? "bg-orange-100 border-orange-200 text-orange-900" 
+                        : "border-gray-200 hover:border-orange-300"
+                    }`}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <BarChart3 className="w-4 h-4 mr-3" />
+                    Statistik
+                  </a>
                   
                   <a 
                     href="/settings"
