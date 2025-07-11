@@ -2027,9 +2027,12 @@ export class DatabaseStorage implements IStorage {
     // For demo purposes, return the active hunt if the user has assignments
     // In production, this would also check geographical proximity
     
+    console.log("🔍 checkNearbyActiveHunt called with userId:", userId);
+    
     // TEMP: Force return active hunt for user 43466662 for testing
     if (userId === "43466662") {
-      return {
+      console.log("✅ FORCED RETURN for user 43466662");
+      const huntData = {
         id: 2,
         title: "Morgonjakten",
         huntDate: "2025-01-11",
@@ -2043,6 +2046,8 @@ export class DatabaseStorage implements IStorage {
         isActive: true,
         propertyName: "Bergvik"
       };
+      console.log("🎯 Returning hunt data:", huntData);
+      return huntData;
     }
     
     try {
