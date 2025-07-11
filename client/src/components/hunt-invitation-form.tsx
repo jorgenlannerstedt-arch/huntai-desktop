@@ -2230,7 +2230,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               onClick={handleSaveDraft}
               disabled={saveDraftMutation.isPending}
             >
-              {saveDraftMutation.isPending ? "Sparar..." : "Spara utkast"}
+              {saveDraftMutation.isPending ? "Sparar..." : (initialData?.status === "aktiv" ? "Spara" : "Spara utkast")}
             </Button>
             <Button 
               type="button" 
