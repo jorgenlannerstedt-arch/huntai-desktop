@@ -85,6 +85,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>>([]);
+  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
   const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string; subtypes?: Record<string, { count: number; details: string }> }>>(() => {
@@ -446,8 +447,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const addRecipient = () => {
-    if (currentEmail && !recipients.find(r => r.email === currentEmail)) {
-      setRecipients([...recipients, { email: currentEmail, name: currentName || undefined, assignedStands: [] }]);
+    if (!currentEmail) {
+      toast({
+        title: "E-postadress krävs",
+        description: "Du måste ange en e-postadress för att lägga till en mottagare.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (!recipients.find(r => r.email === currentEmail) && !newRecipients.find(r => r.email === currentEmail)) {
+      const newRecipient = { email: currentEmail, name: currentName || undefined, assignedStands: [] };
+      
+      // If editing an active invitation, track as new recipient
+      if (initialData?.status === "active") {
+        setNewRecipients([...newRecipients, newRecipient]);
+      } else {
+        setRecipients([...recipients, newRecipient]);
+      }
+      
       setCurrentEmail("");
       setCurrentName("");
     }
@@ -455,6 +473,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   const removeRecipient = (email: string) => {
     setRecipients(recipients.filter(r => r.email !== email));
+    setNewRecipients(newRecipients.filter(r => r.email !== email));
   };
 
 
@@ -852,8 +871,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     saveDraftMutation.mutate(formData as any);
   };
 
-  const handleSendNow = async () => {
-    if (recipients.length === 0) {
+  const handleSendNow = async (specificRecipients?: Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>) => {
+    const recipientsToSend = specificRecipients || recipients;
+    
+    if (recipientsToSend.length === 0) {
       toast({
         title: "Inga mottagare",
         description: "Du måste lägga till minst en mottagare för att skicka inbjudan.",
@@ -875,6 +896,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
     const data = form.getValues();
     const formData = convertFormDataForServer(data);
+    
+    // If sending to specific recipients, include them in the form data
+    if (specificRecipients) {
+      const formattedRecipients = specificRecipients.map(recipient => ({
+        recipientEmail: recipient.email,
+        recipientName: recipient.name || null,
+        assignedStands: JSON.stringify(recipient.assignedStands || [])
+      }));
+      formData.recipients = formattedRecipients;
+    }
+    
     sendInvitationMutation.mutate(formData as any);
   };
 
@@ -1996,11 +2028,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               {/* Manual entry */}
               <div className="flex gap-2">
                 <Input
-                  placeholder="E-postadress"
+                  placeholder="E-postadress *"
                   type="email"
                   value={currentEmail}
                   onChange={(e) => setCurrentEmail(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                  required
                 />
                 <Input
                   placeholder="Namn (valfritt)"
@@ -2221,16 +2254,61 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare.
               </p>
               
-              {initialData?.status === "active" && (
+              {/* New Recipients Section for Active Invitations */}
+              {initialData?.status === "active" && newRecipients.length > 0 && (
                 <div className="mt-4 pt-4 border-t">
-                  <Button 
-                    type="button" 
-                    onClick={handleSendNow}
-                    disabled={sendInvitationMutation.isPending}
-                    className="bg-orange-500 hover:bg-orange-600"
-                  >
-                    {sendInvitationMutation.isPending ? "Skickar..." : "Skicka"}
-                  </Button>
+                  <h4 className="text-sm font-medium text-gray-900 mb-3">Nya deltagare att skicka inbjudan till:</h4>
+                  <div className="space-y-2">
+                    {newRecipients.map((recipient, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-md">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <Send className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div>
+                            <p className="font-medium text-sm">{recipient.name || recipient.email}</p>
+                            {recipient.name && (
+                              <p className="text-xs text-gray-600">{recipient.email}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button 
+                            type="button" 
+                            size="sm"
+                            onClick={() => {
+                              // Send invitation for this specific recipient
+                              handleSendNow([recipient]);
+                            }}
+                            disabled={sendInvitationMutation.isPending}
+                            className="bg-orange-500 hover:bg-orange-600"
+                          >
+                            {sendInvitationMutation.isPending ? "Skickar..." : "Skicka"}
+                          </Button>
+                          <Button 
+                            type="button" 
+                            size="sm"
+                            variant="outline"
+                            onClick={() => removeRecipient(recipient.email)}
+                          >
+                            <X className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {newRecipients.length > 1 && (
+                    <div className="mt-3 pt-3 border-t border-green-200">
+                      <Button 
+                        type="button" 
+                        onClick={() => handleSendNow(newRecipients)}
+                        disabled={sendInvitationMutation.isPending}
+                        className="bg-orange-500 hover:bg-orange-600"
+                      >
+                        {sendInvitationMutation.isPending ? "Skickar..." : "Skicka till alla nya"}
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
             </CardContent>
@@ -2248,9 +2326,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             )}
             <Button 
               type="button" 
-              variant="outline"
+              variant={initialData?.status === "active" ? "default" : "outline"}
               onClick={handleSaveDraft}
               disabled={saveDraftMutation.isPending}
+              className={initialData?.status === "active" ? "bg-black hover:bg-gray-800 text-white" : ""}
             >
               {saveDraftMutation.isPending ? "Sparar..." : (initialData?.status === "active" ? "Spara" : "Spara utkast")}
             </Button>
