@@ -3198,6 +3198,123 @@ export async function registerRoutes(app: Express): Promise<Server> {
           setParts.push(`radio_frequency = '${updateData.radioFrequency}'`);
         }
         
+        // Add all other fields that might be updated
+        if (updateData.title !== undefined) {
+          setParts.push(`title = '${updateData.title.replace(/'/g, "''")}'`);
+        }
+        
+        if (updateData.description !== undefined) {
+          const desc = updateData.description ? updateData.description.replace(/'/g, "''") : null;
+          setParts.push(`description = ${desc ? `'${desc}'` : 'NULL'}`);
+        }
+        
+        if (updateData.huntHosts !== undefined) {
+          setParts.push(`hunt_hosts = '${JSON.stringify(updateData.huntHosts)}'::jsonb`);
+        }
+        
+        if (updateData.headerImageUrl !== undefined) {
+          const url = updateData.headerImageUrl ? updateData.headerImageUrl.replace(/'/g, "''") : null;
+          setParts.push(`header_image_url = ${url ? `'${url}'` : 'NULL'}`);
+        }
+        
+        if (updateData.huntTime !== undefined) {
+          const time = updateData.huntTime ? updateData.huntTime.replace(/'/g, "''") : null;
+          setParts.push(`hunt_time = ${time ? `'${time}'` : 'NULL'}`);
+        }
+        
+        if (updateData.endTime !== undefined) {
+          const endTime = updateData.endTime ? updateData.endTime.replace(/'/g, "''") : null;
+          setParts.push(`end_time = ${endTime ? `'${endTime}'` : 'NULL'}`);
+        }
+        
+        if (updateData.meetingPoint !== undefined) {
+          const meeting = updateData.meetingPoint ? updateData.meetingPoint.replace(/'/g, "''") : null;
+          setParts.push(`meeting_point = ${meeting ? `'${meeting}'` : 'NULL'}`);
+        }
+        
+        if (updateData.googleMapsAddress !== undefined) {
+          const address = updateData.googleMapsAddress ? updateData.googleMapsAddress.replace(/'/g, "''") : null;
+          setParts.push(`google_maps_address = ${address ? `'${address}'` : 'NULL'}`);
+        }
+        
+        if (updateData.allowedAnimals !== undefined) {
+          const animals = updateData.allowedAnimals ? JSON.stringify(updateData.allowedAnimals) : null;
+          setParts.push(`allowed_animals = ${animals ? `'${animals}'` : 'NULL'}`);
+        }
+        
+        if (updateData.securityDetails !== undefined) {
+          const security = updateData.securityDetails ? updateData.securityDetails.replace(/'/g, "''") : null;
+          setParts.push(`security_details = ${security ? `'${security}'` : 'NULL'}`);
+        }
+        
+        if (updateData.securityTemplate !== undefined) {
+          const template = updateData.securityTemplate ? updateData.securityTemplate.replace(/'/g, "''") : null;
+          setParts.push(`security_template = ${template ? `'${template}'` : 'NULL'}`);
+        }
+        
+        if (updateData.wehuntCode !== undefined) {
+          const code = updateData.wehuntCode ? updateData.wehuntCode.replace(/'/g, "''") : null;
+          setParts.push(`wehunt_code = ${code ? `'${code}'` : 'NULL'}`);
+        }
+        
+        if (updateData.autoConnectAcceptedUsers !== undefined) {
+          setParts.push(`auto_connect_accepted_users = ${updateData.autoConnectAcceptedUsers}`);
+        }
+        
+        if (updateData.huntLeaderName !== undefined) {
+          const name = updateData.huntLeaderName ? updateData.huntLeaderName.replace(/'/g, "''") : null;
+          setParts.push(`hunt_leader_name = ${name ? `'${name}'` : 'NULL'}`);
+        }
+        
+        if (updateData.huntLeaderPhone !== undefined) {
+          const phone = updateData.huntLeaderPhone ? updateData.huntLeaderPhone.replace(/'/g, "''") : null;
+          setParts.push(`hunt_leader_phone = ${phone ? `'${phone}'` : 'NULL'}`);
+        }
+        
+        if (updateData.huntLeaderEmail !== undefined) {
+          const email = updateData.huntLeaderEmail ? updateData.huntLeaderEmail.replace(/'/g, "''") : null;
+          setParts.push(`hunt_leader_email = ${email ? `'${email}'` : 'NULL'}`);
+        }
+        
+        if (updateData.drivingInstructions !== undefined) {
+          const instructions = updateData.drivingInstructions ? updateData.drivingInstructions.replace(/'/g, "''") : null;
+          setParts.push(`driving_instructions = ${instructions ? `'${instructions}'` : 'NULL'}`);
+        }
+        
+        if (updateData.mapsUrl !== undefined) {
+          const url = updateData.mapsUrl ? updateData.mapsUrl.replace(/'/g, "''") : null;
+          setParts.push(`maps_url = ${url ? `'${url}'` : 'NULL'}`);
+        }
+        
+        if (updateData.additionalNotes !== undefined) {
+          const notes = updateData.additionalNotes ? updateData.additionalNotes.replace(/'/g, "''") : null;
+          setParts.push(`additional_notes = ${notes ? `'${notes}'` : 'NULL'}`);
+        }
+        
+        if (updateData.maxParticipants !== undefined) {
+          setParts.push(`max_participants = ${updateData.maxParticipants}`);
+        }
+        
+        if (updateData.requiresRsvp !== undefined) {
+          setParts.push(`requires_rsvp = ${updateData.requiresRsvp}`);
+        }
+        
+        if (updateData.isPublic !== undefined) {
+          setParts.push(`is_public = ${updateData.isPublic}`);
+        }
+        
+        if (updateData.showParticipantsToAll !== undefined) {
+          setParts.push(`show_participants_to_all = ${updateData.showParticipantsToAll}`);
+        }
+        
+        if (updateData.status !== undefined) {
+          setParts.push(`status = '${updateData.status}'`);
+        }
+        
+        if (updateData.propertyId !== undefined) {
+          setParts.push(`property_id = ${updateData.propertyId}`);
+        }
+        
         setParts.push('updated_at = NOW()');
         query += setParts.join(', ');
         query += ` WHERE id = ${invitationId} RETURNING *`;
