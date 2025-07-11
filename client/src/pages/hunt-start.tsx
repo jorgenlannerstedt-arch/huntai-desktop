@@ -121,16 +121,15 @@ const HuntStart: React.FC = () => {
             <ArrowLeft className="h-6 w-6" />
           </button>
           
-          {/* Hunt Title */}
+          {/* Mobile Logo */}
           <div className="flex-1 flex justify-center">
-            <div className="text-center">
-              <h1 className="text-white font-semibold text-lg">
-                Morgonjakten
-              </h1>
-              <p className="text-gray-400 text-sm">
-                Såt 1 av 3
-              </p>
-            </div>
+            {logo?.logoUrl && (
+              <img 
+                src={logo.logoUrl} 
+                alt="Huntbase Logo" 
+                className="h-10 w-auto"
+              />
+            )}
           </div>
           
           {/* Empty space for balance */}
@@ -166,7 +165,7 @@ const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect
       <CardHeader>
         <CardTitle className="flex items-center justify-between text-white">
           <div>
-            <h2 className="text-xl">{hunt.title}</h2>
+            <h2 className="text-xl">Morgonjakten – Såt 1 av 3</h2>
             <p className="text-gray-400 text-sm">{hunt.propertyName}</p>
           </div>
           <Badge variant="outline" className="bg-green-600 text-white">
