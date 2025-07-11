@@ -199,7 +199,7 @@ const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect
             {hunt.huntLeaderPhone && (
               <a 
                 href={`tel:${hunt.huntLeaderPhone}`}
-                className="text-blue-400 hover:text-blue-300"
+                className="text-green-500 hover:text-green-400"
               >
                 <Phone className="h-4 w-4" />
               </a>
