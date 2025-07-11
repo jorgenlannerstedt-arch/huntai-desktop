@@ -168,7 +168,7 @@ const HuntConnectionCard: React.FC<HuntConnectionCardProps> = ({ hunt, onConnect
             <h2 className="text-xl">Morgonjakten – Såt 1 av 3</h2>
             <p className="text-gray-400 text-sm">{hunt.propertyName}</p>
           </div>
-          <Badge variant="outline" className="bg-green-600 text-white">
+          <Badge variant="outline" className="bg-green-600 text-white flex items-center justify-center">
             Aktiv
           </Badge>
         </CardTitle>
