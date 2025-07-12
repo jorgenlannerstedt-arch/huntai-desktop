@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2 } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
