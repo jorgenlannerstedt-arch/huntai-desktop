@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ DEVELOPMENT: Set Anna Lindström and Erik Johansson to "accepted" status on "Sommargrisjakt Östergården" for testing purposes - now shows 2 accepted participants and 1 pending
 - July 12, 2025: ✓ UPDATED: Reduced line-height for hunt invitation titles using "leading-tight" class to fix excessive spacing in headings like "Sommargrisjakt Östergården"
 - July 12, 2025: ✓ UPDATED: Changed "Pass" button to "Passfördelning" in hunt invitations interface for better clarity of the pass assignment functionality
 - July 12, 2025: ✓ FIXED: Hunt invitation phase regression issue - resolved bug where editing hunt invitations would reset status to "utkast" (Phase 1) regardless of current phase, now preserves existing status when editing invitations (skickad stays skickad, aktiv stays aktiv), corrected "Sommargrisjakt Östergården" status from "utkast" to "skickad" (Phase 2) since it had recipients
