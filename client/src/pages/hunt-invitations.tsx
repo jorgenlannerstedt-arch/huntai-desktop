@@ -448,10 +448,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                   locale: sv 
                 })}</>
               ) : (
-                <>Skapad {formatDistanceToNow(new Date(invitation.createdAt), { 
-                  addSuffix: true, 
-                  locale: sv 
-                })}</>
+                <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
               )}
             </span>
             
