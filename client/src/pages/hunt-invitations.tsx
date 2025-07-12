@@ -253,16 +253,14 @@ export default function HuntInvitations() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Column 1: Bjud in (Phase 1) */}
-              <div className="space-y-4">
-                <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-orange-200">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold">
-                      1
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-semibold text-gray-900">Bjud in</h2>
-                      <p className="text-sm text-gray-600">Skapa och skicka inbjudningar</p>
-                    </div>
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-orange-200">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold">
+                    1
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-gray-900">Bjud in</h2>
+                    <p className="text-sm text-gray-600">Skapa och skicka inbjudningar</p>
                   </div>
                 </div>
                 
@@ -278,20 +276,23 @@ export default function HuntInvitations() {
                       getRsvpCounts={getRsvpCounts}
                     />
                   ))}
+                  {invitations.filter((inv: any) => inv.status === 'draft' || inv.status === 'utkast').length === 0 && (
+                    <div className="text-center py-8 text-gray-500">
+                      <p className="text-sm">Inga utkast för tillfället</p>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Column 2: Planera (Phase 2) */}
-              <div className="space-y-4">
-                <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-blue-200">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">
-                      2
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-semibold text-gray-900">Planera</h2>
-                      <p className="text-sm text-gray-600">Planera jaktpass och uppdrag</p>
-                    </div>
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-blue-200">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">
+                    2
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-gray-900">Planera</h2>
+                    <p className="text-sm text-gray-600">Planera jaktpass och uppdrag</p>
                   </div>
                 </div>
                 
@@ -307,20 +308,23 @@ export default function HuntInvitations() {
                       getRsvpCounts={getRsvpCounts}
                     />
                   ))}
+                  {invitations.filter((inv: any) => inv.status === 'sent' || inv.status === 'skickad').length === 0 && (
+                    <div className="text-center py-8 text-gray-500">
+                      <p className="text-sm">Inga skickade inbjudningar</p>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Column 3: Genomför (Phase 3) */}
-              <div className="space-y-4">
-                <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">
-                      3
-                    </div>
-                    <div>
-                      <h2 className="text-xl font-semibold text-gray-900">Genomför</h2>
-                      <p className="text-sm text-gray-600">Aktiv jakt och koordination</p>
-                    </div>
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">
+                    3
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-gray-900">Genomför</h2>
+                    <p className="text-sm text-gray-600">Aktiv jakt och koordination</p>
                   </div>
                 </div>
                 
@@ -336,6 +340,11 @@ export default function HuntInvitations() {
                       getRsvpCounts={getRsvpCounts}
                     />
                   ))}
+                  {invitations.filter((inv: any) => inv.status === 'active' || inv.status === 'aktiv').length === 0 && (
+                    <div className="text-center py-8 text-gray-500">
+                      <p className="text-sm">Inga aktiva jakter</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
