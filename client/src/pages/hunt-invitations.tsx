@@ -442,10 +442,17 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
           {/* Phase-specific actions */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-100">
             <span className="text-xs text-gray-500">
-              Skapad {formatDistanceToNow(new Date(invitation.createdAt), { 
-                addSuffix: true, 
-                locale: sv 
-              })}
+              {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
+                <>Ändrad {formatDistanceToNow(new Date(invitation.updatedAt), { 
+                  addSuffix: true, 
+                  locale: sv 
+                })}</>
+              ) : (
+                <>Skapad {formatDistanceToNow(new Date(invitation.createdAt), { 
+                  addSuffix: true, 
+                  locale: sv 
+                })}</>
+              )}
             </span>
             
             <div className="flex items-center gap-2">
