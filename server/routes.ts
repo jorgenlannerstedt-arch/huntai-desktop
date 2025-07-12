@@ -3130,7 +3130,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
       const updateData = { ...req.body };
-      console.log('PUT /api/hunt-invitations/:id - updateData:', JSON.stringify(updateData, null, 2));
       
 
       
@@ -3335,7 +3334,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
         query += setParts.join(', ');
         query += ` WHERE id = ${invitationId} RETURNING *`;
         
-        console.log('Executing SQL query:', query);
         const result = await db.execute(sql`${sql.raw(query)}`);
         const updated = result.rows[0] as any;
         
