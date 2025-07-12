@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ REPOSITIONED: Moved Passfördelning button to left side of Phase cards - improved layout with Passfördelning on left and Visa button on right for better visual balance
 - July 12, 2025: ✓ CLEANED UP: Removed description text from Phase cards - hunt invitation cards now show only title, status, creation date, property name, date/time, and participant count for cleaner interface
 - July 12, 2025: ✓ FIXED: Phase card title spacing issue - added padding between hunt invitation titles and status badges to prevent text like "Välkommen till Älgjakt på Bergvik!" from being too close to "Utkast" label
 - July 12, 2025: ✓ FIXED: WeHunt kod field removal completed - removed from form schema, database table, server routes, and storage layer, fixed SQL query error that was preventing hunt invitations from loading
