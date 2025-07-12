@@ -1856,7 +1856,6 @@ export class DatabaseStorage implements IStorage {
         hi.auto_connect_accepted_users,
         hi.google_maps_address,
         hi.maps_url,
-        hi.wehunt_code,
         hi.created_at,
         hi.updated_at,
         hi.status,

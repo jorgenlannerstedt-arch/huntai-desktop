@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ FIXED: WeHunt kod field removal completed - removed from form schema, database table, server routes, and storage layer, fixed SQL query error that was preventing hunt invitations from loading
 - July 12, 2025: ✓ FIXED: Landing page white bar issue completely resolved - removed bg-sage from App wrapper, added comprehensive CSS reset, set global background color to #efeddf, used fixed positioning for landing page to cover entire viewport, eliminated all white space gaps
 - July 12, 2025: ✓ COMPLETED: Hunt invitation delete functionality moved to form - repositioned delete button from Phase cards to inside invitation form in opposite corner from save/send buttons, added proper delete mutation with confirmation dialog, only shows for draft invitations
 - July 12, 2025: ✓ IMPROVED: Cleaned up Phase card timestamps - removed "Ändrad mindre än en minut sedan" text that was constantly changing, now only shows "Skapad" with creation date for cleaner interface
