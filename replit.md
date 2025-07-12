@@ -141,7 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
-- July 12, 2025: ✓ FIXED: Removed line-clamp-2 constraint on hunt invitation descriptions to allow text like "Traditionell älgjakt med erfaret jaktlag. Alla välkomna!" to flow naturally without premature line breaks
+- July 12, 2025: ✓ FIXED: Removed line-clamp-2 constraint on hunt invitation descriptions to allow text like "Traditionell älgjakt med erfaret jaktlag. Alla välkomna!" to flow naturally without premature line breaks - fixed both InvitationCard component and Archive section
 - July 12, 2025: ✓ DEVELOPMENT: Set Anna Lindström and Erik Johansson to "accepted" status on "Sommargrisjakt Östergården" for testing purposes - now shows 2 accepted participants and 1 pending
 - July 12, 2025: ✓ UPDATED: Reduced line-height for hunt invitation titles using "leading-tight" class to fix excessive spacing in headings like "Sommargrisjakt Östergården"
 - July 12, 2025: ✓ UPDATED: Changed "Pass" button to "Passfördelning" in hunt invitations interface for better clarity of the pass assignment functionality

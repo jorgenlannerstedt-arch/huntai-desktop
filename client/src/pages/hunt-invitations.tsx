@@ -409,7 +409,7 @@ export default function HuntInvitations() {
                         <div className="flex-1">
                           <h3 className="text-lg font-semibold text-gray-900">{invitation.title}</h3>
                           {invitation.description && (
-                            <p className="text-gray-600 text-sm mt-1 line-clamp-2">{invitation.description}</p>
+                            <p className="text-gray-600 text-sm mt-1">{invitation.description}</p>
                           )}
                           
                           <div className="mt-3 space-y-1 text-sm">
