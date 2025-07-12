@@ -141,6 +141,24 @@ export default function HuntInvitations() {
     return counts;
   };
 
+  // Helper function to determine phase visibility and opacity
+  const getPhaseVisibility = () => {
+    const hasPhase1 = invitations.some((inv: any) => inv.status === 'draft' || inv.status === 'utkast');
+    const hasPhase2 = invitations.some((inv: any) => inv.status === 'sent' || inv.status === 'skickad');
+    const hasPhase3 = invitations.some((inv: any) => inv.status === 'active' || inv.status === 'aktiv');
+    
+    let maxActivePhase = 0;
+    if (hasPhase1) maxActivePhase = 1;
+    if (hasPhase2) maxActivePhase = 2;
+    if (hasPhase3) maxActivePhase = 3;
+    
+    return {
+      phase1: { visible: true, opacity: hasPhase1 ? 1 : 0.3 },
+      phase2: { visible: maxActivePhase >= 1, opacity: hasPhase2 ? 1 : (maxActivePhase >= 1 ? 0.3 : 0.1) },
+      phase3: { visible: maxActivePhase >= 2, opacity: hasPhase3 ? 1 : (maxActivePhase >= 2 ? 0.3 : 0.1) }
+    };
+  };
+
   if (isLoading) {
     return (
       <div 
@@ -252,9 +270,16 @@ export default function HuntInvitations() {
             </Card>
           ) : (
             <>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Column 1: Bjud in (Phase 1) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-red-200">
+              {(() => {
+                const phaseVisibility = getPhaseVisibility();
+                
+                return (
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Column 1: Bjud in (Phase 1) */}
+                    <div 
+                      className="bg-white rounded-lg p-4 shadow-sm border-2 border-red-200 transition-opacity duration-300"
+                      style={{ opacity: phaseVisibility.phase1.opacity }}
+                    >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="text-3xl font-bold text-black">
                     1
@@ -286,8 +311,12 @@ export default function HuntInvitations() {
                 </div>
               </div>
 
-              {/* Column 2: Planera (Phase 2) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-yellow-400">
+                    {/* Column 2: Planera (Phase 2) */}
+                    {phaseVisibility.phase2.visible && (
+                      <div 
+                        className="bg-white rounded-lg p-4 shadow-sm border-2 border-yellow-400 transition-opacity duration-300"
+                        style={{ opacity: phaseVisibility.phase2.opacity }}
+                      >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="text-3xl font-bold text-black">
                     2
@@ -317,10 +346,15 @@ export default function HuntInvitations() {
                     </div>
                   )}
                 </div>
-              </div>
+                      </div>
+                    )}
 
-              {/* Column 3: Genomför (Phase 3) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200">
+                    {/* Column 3: Genomför (Phase 3) */}
+                    {phaseVisibility.phase3.visible && (
+                      <div 
+                        className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200 transition-opacity duration-300"
+                        style={{ opacity: phaseVisibility.phase3.opacity }}
+                      >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="text-3xl font-bold text-black">
                     3
@@ -350,10 +384,13 @@ export default function HuntInvitations() {
                     </div>
                   )}
                 </div>
-              </div>
-            </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
-            {/* Archive Section */}
+              {/* Archive Section */}
             <div className="mt-12">
               <div className="mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">Arkiv</h2>
