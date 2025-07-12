@@ -142,6 +142,7 @@ SESSION_SECRET=...
 
 ## Changelog  
 - July 12, 2025: ✓ IMPROVED: Reorganized Phase card layout to give description text more space - moved status badge to top right, added Jaktområde above date, description now uses full card width for better text flow
+- July 12, 2025: ✓ FIXED: Added property information to hunt invitations API - modified getHuntInvitations to include property name via LEFT JOIN with hunting_properties table, Jaktområde now displays in Phase cards underneath timestamp
 - July 12, 2025: ✓ FIXED: Removed line-clamp-2 constraint on hunt invitation descriptions to allow text like "Traditionell älgjakt med erfaret jaktlag. Alla välkomna!" to flow naturally without premature line breaks - fixed both InvitationCard component and Archive section
 - July 12, 2025: ✓ DEVELOPMENT: Set Anna Lindström and Erik Johansson to "accepted" status on "Sommargrisjakt Östergården" for testing purposes - now shows 2 accepted participants and 1 pending
 - July 12, 2025: ✓ UPDATED: Reduced line-height for hunt invitation titles using "leading-tight" class to fix excessive spacing in headings like "Sommargrisjakt Östergården"

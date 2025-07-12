@@ -190,7 +190,7 @@ export interface IStorage {
   
   // Hunt invitation operations
   createHuntInvitation(invitation: InsertHuntInvitation): Promise<HuntInvitation>;
-  getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[] }>>;
+  getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[], property?: HuntingProperty }>>;
   getHuntInvitation(id: number): Promise<HuntInvitation & { recipients: HuntInvitationRecipient[], creator: User, property?: HuntingProperty } | undefined>;
   updateHuntInvitation(id: number, updates: Partial<HuntInvitation>): Promise<HuntInvitation>;
   deleteHuntInvitation(id: number): Promise<void>;
@@ -1823,47 +1823,49 @@ export class DatabaseStorage implements IStorage {
     return newInvitation;
   }
 
-  async getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[] }>> {
-    // Use raw SQL to properly handle date fields
+  async getHuntInvitations(creatorId: string): Promise<Array<HuntInvitation & { recipients: HuntInvitationRecipient[], property?: HuntingProperty }>> {
+    // Use raw SQL to properly handle date fields and include property information
     const invitations = await db.execute(sql`
       SELECT 
-        id,
-        creator_id,
-        property_id,
-        title,
-        description,
-        hunt_date,
-        hunt_end_date,
-        hunt_time,
-        end_time,
-        rsvp_deadline,
-        meeting_point,
-        additional_notes,
-        security_details,
-        security_template,
-        driving_instructions,
-        animal_quotas,
-        allowed_animals,
-        hunt_hosts,
-        hunt_leader_name,
-        hunt_leader_email,
-        hunt_leader_phone,
-        radio_frequency,
-        max_participants,
-        requires_rsvp,
-        is_public,
-        show_participants_to_all,
-        auto_connect_accepted_users,
-        google_maps_address,
-        maps_url,
-        wehunt_code,
-        created_at,
-        updated_at,
-        status,
-        header_image_url
-      FROM hunt_invitations 
-      WHERE creator_id = ${creatorId}
-      ORDER BY created_at DESC
+        hi.id,
+        hi.creator_id,
+        hi.property_id,
+        hi.title,
+        hi.description,
+        hi.hunt_date,
+        hi.hunt_end_date,
+        hi.hunt_time,
+        hi.end_time,
+        hi.rsvp_deadline,
+        hi.meeting_point,
+        hi.additional_notes,
+        hi.security_details,
+        hi.security_template,
+        hi.driving_instructions,
+        hi.animal_quotas,
+        hi.allowed_animals,
+        hi.hunt_hosts,
+        hi.hunt_leader_name,
+        hi.hunt_leader_email,
+        hi.hunt_leader_phone,
+        hi.radio_frequency,
+        hi.max_participants,
+        hi.requires_rsvp,
+        hi.is_public,
+        hi.show_participants_to_all,
+        hi.auto_connect_accepted_users,
+        hi.google_maps_address,
+        hi.maps_url,
+        hi.wehunt_code,
+        hi.created_at,
+        hi.updated_at,
+        hi.status,
+        hi.header_image_url,
+        hp.name as property_name
+      FROM hunt_invitations hi
+      LEFT JOIN hunting_properties hp ON hi.property_id = hp.id
+      WHERE hi.creator_id = ${creatorId}
+      ORDER BY hi.created_at DESC
     `);
 
     const result = [];
@@ -1909,7 +1911,8 @@ export class DatabaseStorage implements IStorage {
         updatedAt: invitation.updated_at as Date,
         status: invitation.status as string,
         headerImageUrl: invitation.header_image_url as string,
-        recipients
+        recipients,
+        property: invitation.property_name ? { name: invitation.property_name } : undefined
       } as any;
       
       result.push(formattedInvitation);
