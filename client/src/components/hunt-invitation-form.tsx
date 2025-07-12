@@ -265,9 +265,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       if (invitationId) {
         console.log("About to save recipients for invitation ID:", invitationId);
         console.log("Recipients to save:", recipients);
+        console.log("New recipients to save:", newRecipients);
+        
+        // In Phase 2/3, we need to save both existing recipients and new recipients
+        const allRecipients = [...recipients, ...newRecipients];
+        console.log("All recipients combined:", allRecipients);
+        
         try {
-          const recipientResponse = await apiRequest(`/api/hunt-invitations/${invitationId}/recipients`, "PUT", { recipients });
+          const recipientResponse = await apiRequest(`/api/hunt-invitations/${invitationId}/recipients`, "PUT", { recipients: allRecipients });
           console.log("Recipients saved successfully for draft, response:", recipientResponse);
+          
+          // Clear new recipients after successful save
+          setNewRecipients([]);
+          
         } catch (error) {
           console.error("Error saving recipients for draft:", error);
           throw error; // Re-throw so the mutation shows as failed
