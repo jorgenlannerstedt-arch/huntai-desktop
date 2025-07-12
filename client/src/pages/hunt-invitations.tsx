@@ -521,13 +521,6 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               </span>
             </div>
             
-            {invitation.meetingPoint && (
-              <div className="flex items-center gap-2 text-gray-600">
-                <MapPin className="h-4 w-4" />
-                <span className="truncate">{invitation.meetingPoint}</span>
-              </div>
-            )}
-            
             <div className="flex items-center gap-2 text-gray-600">
               <Users className="h-4 w-4" />
               <span>{totalRecipients} {phase === "execute" ? "deltagare" : "mottagare"}</span>
