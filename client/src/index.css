@@ -24,6 +24,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Ensure no white bars on landing page */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #efeddf;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
 /* Leaflet map cursor styles for boundary drawing */
 .leaflet-container {
   cursor: crosshair !important;
