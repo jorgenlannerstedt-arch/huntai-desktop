@@ -22,7 +22,7 @@ function getStatusColor(status: string) {
       return "bg-red-500";
     case "sent": 
     case "skickad": 
-      return "bg-yellow-500";
+      return "bg-yellow-600";
     case "active": 
     case "aktiv": 
       return "bg-green-500";
@@ -286,7 +286,7 @@ export default function HuntInvitations() {
               </div>
 
               {/* Column 2: Planera (Phase 2) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-yellow-200">
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-yellow-400">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="text-3xl font-bold text-black">
                     2
