@@ -3190,7 +3190,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (updateData.animalQuotas === null || updateData.animalQuotas === '') {
             setParts.push('animal_quotas = NULL');
           } else {
-            const quotasJson = Array.isArray(updateData.animalQuotas) ? JSON.stringify(updateData.animalQuotas) : updateData.animalQuotas;
+            const quotasJson = JSON.stringify(updateData.animalQuotas);
             setParts.push(`animal_quotas = '${quotasJson.replace(/'/g, "''")}'::jsonb`);
           }
         }
@@ -3218,7 +3218,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (updateData.huntHosts === null || updateData.huntHosts === '') {
             setParts.push('hunt_hosts = NULL');
           } else {
-            const hostsJson = Array.isArray(updateData.huntHosts) ? JSON.stringify(updateData.huntHosts) : updateData.huntHosts;
+            const hostsJson = JSON.stringify(updateData.huntHosts);
             setParts.push(`hunt_hosts = '${hostsJson.replace(/'/g, "''")}'::jsonb`);
           }
         }
@@ -3252,7 +3252,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           if (updateData.allowedAnimals === null || updateData.allowedAnimals === '') {
             setParts.push('allowed_animals = NULL');
           } else {
-            const animalsJson = Array.isArray(updateData.allowedAnimals) ? JSON.stringify(updateData.allowedAnimals) : updateData.allowedAnimals;
+            const animalsJson = JSON.stringify(updateData.allowedAnimals);
             setParts.push(`allowed_animals = '${animalsJson.replace(/'/g, "''")}'::jsonb`);
           }
         }
