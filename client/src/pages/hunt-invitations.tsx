@@ -506,18 +506,18 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                 <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
               )}
             </div>
+            
+            {/* Jaktområde right after timestamp */}
+            {invitation.property && (
+              <div className="flex items-center gap-2 text-gray-600 text-sm">
+                <MapPin className="h-4 w-4" />
+                <span>Jaktområde</span>
+              </div>
+            )}
           </div>
 
           {/* Key Details */}
           <div className="space-y-2 text-sm">
-            {/* Jaktområde above date */}
-            {invitation.property && (
-              <div className="flex items-center gap-2 text-gray-600">
-                <MapPin className="h-4 w-4" />
-                <span>{invitation.property.name}</span>
-              </div>
-            )}
-            
             <div className="flex items-center gap-2 text-gray-600">
               <Calendar className="h-4 w-4" />
               <span>
