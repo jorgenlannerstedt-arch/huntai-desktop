@@ -581,7 +581,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                   onClick={() => window.location.href = `/hunt-pass-assignment/${invitation.id}`}
                 >
                   <MapPin className="h-4 w-4 mr-1" />
-                  Pass
+                  Passfördelning
                 </Button>
               )}
               <Button 
