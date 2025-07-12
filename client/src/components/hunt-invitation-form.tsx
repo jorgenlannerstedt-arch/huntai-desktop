@@ -865,9 +865,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const data = form.getValues();
     const convertedData = convertFormDataForServer(data);
     
+    // Preserve existing status if editing, otherwise set to "utkast"
+    const currentStatus = initialData?.status || "utkast";
     const formData = {
       ...convertedData,
-      status: "utkast"
+      status: currentStatus
     };
     
     saveDraftMutation.mutate(formData as any);
