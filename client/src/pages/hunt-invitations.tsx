@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail } from "lucide-react";
+import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
@@ -12,6 +12,7 @@ import { formatDistanceToNow } from "date-fns";
 import { sv } from "date-fns/locale";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { Link } from "wouter";
 
 export default function HuntInvitations() {
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -89,23 +90,7 @@ export default function HuntInvitations() {
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "draft": return "bg-gray-500";
-      case "sent": return "bg-blue-500";
-      case "cancelled": return "bg-red-500";
-      default: return "bg-gray-500";
-    }
-  };
 
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case "draft": return "Utkast";
-      case "sent": return "Skickad";
-      case "cancelled": return "Avbruten";
-      default: return status;
-    }
-  };
 
   const getRsvpCounts = (recipients: any[]) => {
     const counts = {
@@ -208,7 +193,7 @@ export default function HuntInvitations() {
             </DialogContent>
           </Dialog>
 
-          {/* Invitations List */}
+          {/* Three-Column Layout for Hunt Phases */}
           {invitations.length === 0 ? (
             <Card className="text-center py-12">
               <CardContent>
@@ -227,147 +212,284 @@ export default function HuntInvitations() {
               </CardContent>
             </Card>
           ) : (
-            <div className="space-y-4">
-              {invitations.map((invitation: any) => {
-                const rsvpCounts = getRsvpCounts(invitation.recipients);
-                const totalRecipients = invitation.recipients.length;
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Column 1: Bjud in (Phase 1) */}
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-orange-200">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold">
+                      1
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-gray-900">Bjud in</h2>
+                      <p className="text-sm text-gray-600">Skapa och skicka inbjudningar</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-3">
+                  {invitations.filter((inv: any) => inv.status === 'draft' || inv.status === 'utkast').map((invitation: any) => (
+                    <InvitationCard 
+                      key={invitation.id} 
+                      invitation={invitation} 
+                      phase="invite"
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                      onSend={handleSend}
+                      getRsvpCounts={getRsvpCounts}
+                    />
+                  ))}
+                </div>
+              </div>
 
-                return (
-                  <Card key={invitation.id} className="hover:shadow-md transition-shadow">
-                    <CardContent className="p-6">
-                      <div className="flex justify-between items-start">
-                        <div className="flex-1 space-y-3">
-                          {/* Header */}
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <h3 className="text-xl font-semibold text-gray-900">{invitation.title}</h3>
-                              {invitation.description && (
-                                <p className="text-gray-600 mt-1 line-clamp-2">{invitation.description}</p>
-                              )}
-                            </div>
-                            
-                            <div className="flex items-center gap-2 ml-4">
-                              <Badge className={getStatusColor(invitation.status)}>
-                                {getStatusText(invitation.status)}
-                              </Badge>
-                            </div>
-                          </div>
+              {/* Column 2: Planera (Phase 2) */}
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-blue-200">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">
+                      2
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-gray-900">Planera</h2>
+                      <p className="text-sm text-gray-600">Planera jaktpass och uppdrag</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-3">
+                  {invitations.filter((inv: any) => inv.status === 'sent' || inv.status === 'skickad').map((invitation: any) => (
+                    <InvitationCard 
+                      key={invitation.id} 
+                      invitation={invitation} 
+                      phase="plan"
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                      onSend={handleSend}
+                      getRsvpCounts={getRsvpCounts}
+                    />
+                  ))}
+                </div>
+              </div>
 
-                          {/* Key Details */}
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                            <div className="flex items-center gap-2 text-gray-600">
-                              <Calendar className="h-4 w-4" />
-                              <span>
-                                {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum'}
-                                {invitation.huntEndDate && 
-                                  ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
-                                }
-                                {invitation.huntTime && ` kl. ${invitation.huntTime}`}
-                              </span>
-                            </div>
-                            
-                            {invitation.meetingPoint && (
-                              <div className="flex items-center gap-2 text-gray-600">
-                                <MapPin className="h-4 w-4" />
-                                <span className="truncate">{invitation.meetingPoint}</span>
-                              </div>
-                            )}
-                            
-                            <div className="flex items-center gap-2 text-gray-600">
-                              <Users className="h-4 w-4" />
-                              <span>{totalRecipients} mottagare</span>
-                            </div>
-                          </div>
-
-                          {/* RSVP Status */}
-                          {totalRecipients > 0 && invitation.status === "aktiv" && (
-                            <div className="flex items-center gap-4 text-sm">
-                              <div className="flex items-center gap-1">
-                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                                <span>{rsvpCounts.accepted} ja</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                                <span>{rsvpCounts.declined} nej</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-                                <span>{rsvpCounts.maybe} kanske</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-                                <span>{rsvpCounts.pending} väntar</span>
-                              </div>
-                            </div>
-                          )}
-
-                          {/* Footer */}
-                          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                            <span className="text-sm text-gray-500">
-                              Skapad {formatDistanceToNow(new Date(invitation.createdAt), { 
-                                addSuffix: true, 
-                                locale: sv 
-                              })}
-                            </span>
-                            
-                            <div className="flex items-center gap-2">
-                              {(invitation.status === "utkast" || invitation.status === "draft") && (
-                                <Button 
-                                  variant="outline" 
-                                  size="sm"
-                                  onClick={() => handleEdit(invitation)}
-                                >
-                                  <Edit className="h-4 w-4 mr-1" />
-                                  Uppdatera
-                                </Button>
-                              )}
-                              
-                              {/* Show edit button for all invitations, not just drafts */}
-                              {invitation.status !== "utkast" && invitation.status !== "draft" && (
-                                <Button 
-                                  variant="outline" 
-                                  size="sm"
-                                  onClick={() => handleEdit(invitation)}
-                                >
-                                  <Edit className="h-4 w-4 mr-1" />
-                                  Uppdatera
-                                </Button>
-                              )}
-                              
-                              {(invitation.status === "utkast" || invitation.status === "draft") && totalRecipients > 0 && (
-                                <Button 
-                                  size="sm" 
-                                  className="bg-orange-500 hover:bg-orange-600"
-                                  onClick={() => handleSend(invitation.id)}
-                                  disabled={sendInvitationMutation.isPending}
-                                >
-                                  <Send className="h-4 w-4 mr-1" />
-                                  Skicka
-                                </Button>
-                              )}
-                              
-                              <Button 
-                                variant="outline" 
-                                size="sm" 
-                                className="text-red-600 hover:text-red-700"
-                                onClick={() => handleDelete(invitation.id)}
-                                disabled={deleteInvitationMutation.isPending}
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
+              {/* Column 3: Genomför (Phase 3) */}
+              <div className="space-y-4">
+                <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">
+                      3
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-semibold text-gray-900">Genomför</h2>
+                      <p className="text-sm text-gray-600">Aktiv jakt och koordination</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-3">
+                  {invitations.filter((inv: any) => inv.status === 'active' || inv.status === 'aktiv').map((invitation: any) => (
+                    <InvitationCard 
+                      key={invitation.id} 
+                      invitation={invitation} 
+                      phase="execute"
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                      onSend={handleSend}
+                      getRsvpCounts={getRsvpCounts}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           )}
-          </div>
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
+  </div>
+);
+
+// InvitationCard component for reusable invitation cards
+const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCounts }: any) => {
+  const rsvpCounts = getRsvpCounts(invitation.recipients);
+  const totalRecipients = invitation.recipients.length;
+
+  return (
+    <Card className="hover:shadow-md transition-shadow">
+      <CardContent className="p-4">
+        <div className="space-y-3">
+          {/* Header */}
+          <div className="flex items-start justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900">{invitation.title}</h3>
+              {invitation.description && (
+                <p className="text-gray-600 text-sm mt-1 line-clamp-2">{invitation.description}</p>
+              )}
+            </div>
+            
+            <div className="flex items-center gap-2 ml-4">
+              <Badge className={getStatusColor(invitation.status)}>
+                {getStatusText(invitation.status)}
+              </Badge>
+            </div>
+          </div>
+
+          {/* Key Details */}
+          <div className="space-y-2 text-sm">
+            <div className="flex items-center gap-2 text-gray-600">
+              <Calendar className="h-4 w-4" />
+              <span>
+                {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum'}
+                {invitation.huntEndDate && 
+                  ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
+                }
+                {invitation.huntTime && ` kl. ${invitation.huntTime}`}
+              </span>
+            </div>
+            
+            {invitation.meetingPoint && (
+              <div className="flex items-center gap-2 text-gray-600">
+                <MapPin className="h-4 w-4" />
+                <span className="truncate">{invitation.meetingPoint}</span>
+              </div>
+            )}
+            
+            <div className="flex items-center gap-2 text-gray-600">
+              <Users className="h-4 w-4" />
+              <span>{totalRecipients} mottagare</span>
+            </div>
+          </div>
+
+          {/* RSVP Status */}
+          {totalRecipients > 0 && (invitation.status === "active" || invitation.status === "sent") && (
+            <div className="flex items-center gap-4 text-sm">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span>{rsvpCounts.accepted} ja</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                <span>{rsvpCounts.declined} nej</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                <span>{rsvpCounts.maybe} kanske</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                <span>{rsvpCounts.pending} väntar</span>
+              </div>
+            </div>
+          )}
+
+          {/* Phase-specific actions */}
+          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+            <span className="text-xs text-gray-500">
+              Skapad {formatDistanceToNow(new Date(invitation.createdAt), { 
+                addSuffix: true, 
+                locale: sv 
+              })}
+            </span>
+            
+            <div className="flex items-center gap-2">
+              {phase === "invite" && (
+                <>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => onEdit(invitation)}
+                  >
+                    <Edit className="h-4 w-4 mr-1" />
+                    Uppdatera
+                  </Button>
+                  
+                  {(invitation.status === "utkast" || invitation.status === "draft") && totalRecipients > 0 && (
+                    <Button 
+                      size="sm" 
+                      className="bg-orange-500 hover:bg-orange-600"
+                      onClick={() => onSend(invitation.id)}
+                    >
+                      <Send className="h-4 w-4 mr-1" />
+                      Skicka
+                    </Button>
+                  )}
+                </>
+              )}
+              
+              {phase === "plan" && (
+                <Link href={`/hunt-plan/${invitation.id}`}>
+                  <Button 
+                    size="sm" 
+                    className="bg-blue-500 hover:bg-blue-600"
+                  >
+                    <Map className="h-4 w-4 mr-1" />
+                    Planera
+                  </Button>
+                </Link>
+              )}
+              
+              {phase === "execute" && (
+                <Link href={`/hunt-execute/${invitation.id}`}>
+                  <Button 
+                    size="sm" 
+                    className="bg-green-500 hover:bg-green-600"
+                  >
+                    <Users className="h-4 w-4 mr-1" />
+                    Genomför
+                  </Button>
+                </Link>
+              )}
+              
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="text-red-600 hover:text-red-700"
+                onClick={() => onDelete(invitation.id)}
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
+};
+
+function getStatusColor(status: string) {
+  switch (status) {
+    case "draft": 
+    case "utkast": 
+      return "bg-gray-500";
+    case "sent": 
+    case "skickad": 
+      return "bg-blue-500";
+    case "active": 
+    case "aktiv": 
+      return "bg-green-500";
+    case "cancelled": 
+    case "avbruten": 
+      return "bg-red-500";
+    default: 
+      return "bg-gray-500";
+  }
+}
+
+function getStatusText(status: string) {
+  switch (status) {
+    case "draft": 
+    case "utkast": 
+      return "Utkast";
+    case "sent": 
+    case "skickad": 
+      return "Skickad";
+    case "active": 
+    case "aktiv": 
+      return "Aktiv";
+    case "cancelled": 
+    case "avbruten": 
+      return "Avbruten";
+    default: 
+      return status;
+  }
+}
+
 }
