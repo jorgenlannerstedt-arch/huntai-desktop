@@ -511,7 +511,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             {invitation.property && (
               <div className="flex items-center gap-2 text-gray-600 text-sm">
                 <MapPin className="h-4 w-4" />
-                <span>Jaktområde</span>
+                <span>{invitation.property.name}</span>
               </div>
             )}
           </div>
