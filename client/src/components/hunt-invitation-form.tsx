@@ -2032,18 +2032,18 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               {/* Manual entry */}
               <div className="flex gap-2">
                 <Input
+                  placeholder="Namn (valfritt)"
+                  value={currentName}
+                  onChange={(e) => setCurrentName(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                />
+                <Input
                   placeholder="E-postadress *"
                   type="email"
                   value={currentEmail}
                   onChange={(e) => setCurrentEmail(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
                   required
-                />
-                <Input
-                  placeholder="Namn (valfritt)"
-                  value={currentName}
-                  onChange={(e) => setCurrentName(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
                 />
                 <Button type="button" onClick={addRecipient} disabled={!currentEmail}>
                   <Plus className="h-4 w-4" />
