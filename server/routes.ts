@@ -3249,11 +3249,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
         
         if (updateData.allowedAnimals !== undefined) {
-          if (updateData.allowedAnimals === null || updateData.allowedAnimals === '') {
+          if (updateData.allowedAnimals === null || updateData.allowedAnimals === '' || !Array.isArray(updateData.allowedAnimals)) {
             setParts.push('allowed_animals = NULL');
           } else {
-            const animalsJson = JSON.stringify(updateData.allowedAnimals);
-            setParts.push(`allowed_animals = '${animalsJson.replace(/'/g, "''")}'::jsonb`);
+            // Convert array to PostgreSQL text array format
+            const animalsArray = updateData.allowedAnimals.map((animal: string) => `"${animal.replace(/"/g, '""')}"`).join(',');
+            setParts.push(`allowed_animals = '{${animalsArray}}'`);
           }
         }
         
