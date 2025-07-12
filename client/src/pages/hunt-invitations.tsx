@@ -295,7 +295,7 @@ export default function HuntInvitations() {
                   <div className="w-px h-12 bg-gray-300"></div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900">Planera</h2>
-                    <p className="text-sm text-gray-600">Planera jaktpass och uppdrag</p>
+                    <p className="text-sm text-gray-600">Planera jaktpass och deltagare</p>
                   </div>
                 </div>
                 
