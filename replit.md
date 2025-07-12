@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ UPDATED: Reduced line-height for hunt invitation titles using "leading-tight" class to fix excessive spacing in headings like "Sommargrisjakt Östergården"
 - July 12, 2025: ✓ UPDATED: Changed "Pass" button to "Passfördelning" in hunt invitations interface for better clarity of the pass assignment functionality
 - July 12, 2025: ✓ FIXED: Hunt invitation phase regression issue - resolved bug where editing hunt invitations would reset status to "utkast" (Phase 1) regardless of current phase, now preserves existing status when editing invitations (skickad stays skickad, aktiv stays aktiv), corrected "Sommargrisjakt Östergården" status from "utkast" to "skickad" (Phase 2) since it had recipients
 - July 12, 2025: ✓ FIXED: Critical hunt invitation saving issue - resolved database schema mismatch where allowedAnimals field was defined as PostgreSQL text array but being inserted as JSONB, fixed JSON field handling for animalQuotas and huntHosts with proper string conversion, hunt invitation drafts and RSVP deadline changes now save correctly without malformed array literal errors
