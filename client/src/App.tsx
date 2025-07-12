@@ -23,6 +23,7 @@ import PropertyDetail from "@/pages/property-detail";
 import GuestAccess from "@/pages/guest-access-simple";
 import QRTest from "@/pages/qr-test";
 import HuntInvitations from "@/pages/hunt-invitations";
+import HuntPassAssignment from "@/pages/hunt-pass-assignment";
 import HuntStart from "@/pages/hunt-start";
 import Statistics from "@/pages/statistics";
 
@@ -47,6 +48,7 @@ function Router() {
           <Route path="/create-property" component={CreateProperty} />
           <Route path="/property/:id" component={PropertyDetail} />
           <Route path="/hunt-invitations" component={HuntInvitations} />
+          <Route path="/hunt-pass-assignment/:id" component={HuntPassAssignment} />
           <Route path="/hunt-start" component={HuntStart} />
           <Route path="/statistics" component={Statistics} />
           <Route path="/qr-test" component={QRTest} />

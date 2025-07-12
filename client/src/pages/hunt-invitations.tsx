@@ -562,6 +562,16 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             </span>
             
             <div className="flex items-center gap-2">
+              {phase === "plan" && (
+                <Button 
+                  size="sm"
+                  className="bg-orange-500 text-white hover:bg-orange-600"
+                  onClick={() => window.location.href = `/hunt-pass-assignment/${invitation.id}`}
+                >
+                  <MapPin className="h-4 w-4 mr-1" />
+                  Pass
+                </Button>
+              )}
               <Button 
                 size="sm"
                 className="bg-black text-white hover:bg-gray-800"
