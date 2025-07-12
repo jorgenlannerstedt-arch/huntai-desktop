@@ -523,7 +523,27 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             
             <div className="flex items-center gap-2 text-gray-600">
               <Users className="h-4 w-4" />
-              <span>{totalRecipients} {phase === "execute" ? "deltagare" : "mottagare"}</span>
+              <div>
+                <span>{totalRecipients} {phase === "execute" ? "deltagare" : "mottagare"}</span>
+                {phase === "plan" && invitation.rsvpDeadline && (
+                  <div className="text-xs text-gray-500 mt-0.5">
+                    {(() => {
+                      const deadlineDate = new Date(invitation.rsvpDeadline);
+                      const today = new Date();
+                      const diffTime = deadlineDate.getTime() - today.getTime();
+                      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                      
+                      if (diffDays > 0) {
+                        return `${diffDays} dagar kvar att svara`;
+                      } else if (diffDays === 0) {
+                        return `Sista dagen att svara`;
+                      } else {
+                        return `Svarsdatum passerat`;
+                      }
+                    })()}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
