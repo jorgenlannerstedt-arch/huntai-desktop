@@ -19,10 +19,10 @@ function getStatusColor(status: string) {
   switch (status) {
     case "draft": 
     case "utkast": 
-      return "bg-gray-500";
+      return "bg-red-500";
     case "sent": 
     case "skickad": 
-      return "bg-gray-500";
+      return "bg-yellow-500";
     case "active": 
     case "aktiv": 
       return "bg-green-500";
@@ -253,11 +253,12 @@ export default function HuntInvitations() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Column 1: Bjud in (Phase 1) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-gray-200">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-gray-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-red-200">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="text-3xl font-bold text-black">
                     1
                   </div>
+                  <div className="w-px h-12 bg-gray-300"></div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900">Bjud in</h2>
                     <p className="text-sm text-gray-600">Skapa och skicka inbjudningar</p>
@@ -285,11 +286,12 @@ export default function HuntInvitations() {
               </div>
 
               {/* Column 2: Planera (Phase 2) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-gray-200">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-gray-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-yellow-200">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="text-3xl font-bold text-black">
                     2
                   </div>
+                  <div className="w-px h-12 bg-gray-300"></div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900">Planera</h2>
                     <p className="text-sm text-gray-600">Planera jaktpass och uppdrag</p>
@@ -318,10 +320,11 @@ export default function HuntInvitations() {
 
               {/* Column 3: Genomför (Phase 3) */}
               <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="text-3xl font-bold text-black">
                     3
                   </div>
+                  <div className="w-px h-12 bg-gray-300"></div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900">Genomför</h2>
                     <p className="text-sm text-gray-600">Aktiv jakt och koordination</p>
