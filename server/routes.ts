@@ -1707,7 +1707,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Fastighet hittades inte" });
       }
       
-      res.json(property);
+      // Get hunting areas for this property
+      const huntingAreas = await storage.getHuntingAreas(propertyId);
+      
+      // Format response with correct field names for the frontend
+      const formattedProperty = {
+        ...property,
+        boundaries: property.boundaryCoordinates, // Map to expected field name
+        huntingAreas: huntingAreas.map(area => ({
+          ...area,
+          coordinates: area.coordinates
+        }))
+      };
+      
+      res.json(formattedProperty);
     } catch (error) {
       console.error("Error fetching property:", error);
       res.status(500).json({ message: "Misslyckades att hämta fastighet" });
@@ -3108,9 +3121,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
       
-
+      // Format response with proper serialization
+      const serializedInvitation = {
+        ...invitation,
+        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : null,
+        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : null,
+        rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
+        createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
+        updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
+        // Include recipients in the response
+        recipients: invitation.recipients || [],
+      };
       
-      res.json(invitation);
+      res.json(serializedInvitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);
       res.status(500).json({ message: "Failed to fetch hunt invitation" });

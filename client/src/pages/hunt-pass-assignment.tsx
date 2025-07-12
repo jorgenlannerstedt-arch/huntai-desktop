@@ -64,7 +64,7 @@ export default function HuntPassAssignment() {
   });
 
   const { data: huntingStands = [] } = useQuery({
-    queryKey: ["/api/properties", invitation?.propertyId, "hunting-stands"],
+    queryKey: ["/api/properties", invitation?.propertyId, "stands"],
     enabled: !!invitation?.propertyId,
   });
 
@@ -128,6 +128,12 @@ export default function HuntPassAssignment() {
   }
 
   const acceptedHunters = invitation.recipients?.filter((r: any) => r.status === 'accepted') || [];
+
+  // Debug logging
+  console.log('Debug: hunt invitation data:', invitation);
+  console.log('Debug: property data:', property);
+  console.log('Debug: hunting stands data:', huntingStands);
+  console.log('Debug: accepted hunters:', acceptedHunters);
 
   return (
     <div className="min-h-screen bg-sage">
