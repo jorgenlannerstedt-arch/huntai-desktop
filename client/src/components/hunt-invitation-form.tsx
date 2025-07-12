@@ -246,6 +246,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       console.log("SAVE DRAFT - Current status:", currentStatus);
       console.log("SAVE DRAFT - Draft data status:", draftData.status);
+      console.log("SAVE DRAFT - Initial data:", initialData);
       
       console.log("=== DRAFT SAVE MUTATION START ===");
       console.log("Draft data:", draftData);
