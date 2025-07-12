@@ -487,7 +487,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             <div>
               <h3 className="text-lg font-semibold text-gray-900 leading-tight">{invitation.title}</h3>
               {invitation.description && (
-                <p className="text-gray-600 text-sm mt-1 line-clamp-2">{invitation.description}</p>
+                <p className="text-gray-600 text-sm mt-1">{invitation.description}</p>
               )}
               <div className="text-xs text-gray-500 mt-1">
                 {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
