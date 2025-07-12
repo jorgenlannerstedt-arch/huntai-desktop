@@ -493,10 +493,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               </Badge>
             </div>
             
-            {/* Description gets full width */}
-            {invitation.description && (
-              <p className="text-gray-600 text-sm">{invitation.description}</p>
-            )}
+
             
             <div className="text-xs text-gray-500">
               Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}

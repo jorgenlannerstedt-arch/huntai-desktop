@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ CLEANED UP: Removed description text from Phase cards - hunt invitation cards now show only title, status, creation date, property name, date/time, and participant count for cleaner interface
 - July 12, 2025: ✓ FIXED: Phase card title spacing issue - added padding between hunt invitation titles and status badges to prevent text like "Välkommen till Älgjakt på Bergvik!" from being too close to "Utkast" label
 - July 12, 2025: ✓ FIXED: WeHunt kod field removal completed - removed from form schema, database table, server routes, and storage layer, fixed SQL query error that was preventing hunt invitations from loading
 - July 12, 2025: ✓ FIXED: Landing page white bar issue completely resolved - removed bg-sage from App wrapper, added comprehensive CSS reset, set global background color to #efeddf, used fixed positioning for landing page to cover entire viewport, eliminated all white space gaps
