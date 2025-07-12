@@ -357,15 +357,15 @@ export default function HuntInvitations() {
             <div className="mt-12">
               <div className="mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 mb-2">Arkiv</h2>
-                <p className="text-gray-600">Tidigare jaktinbjudningar och deltagarhistorik</p>
+                <p className="text-gray-600">Slutförda jakter - flyttas hit automatiskt dagen efter sista jaktdag</p>
               </div>
               
               <div className="space-y-4">
                 {invitations.filter((inv: any) => 
-                  inv.status === 'completed' || inv.status === 'cancelled' || inv.status === 'avbruten'
+                  inv.status === 'completed'
                 ).length > 0 ? (
                   invitations.filter((inv: any) => 
-                    inv.status === 'completed' || inv.status === 'cancelled' || inv.status === 'avbruten'
+                    inv.status === 'completed'
                   ).map((invitation: any) => (
                     <div key={invitation.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4">
                       <div className="flex items-start justify-between">
@@ -400,8 +400,8 @@ export default function HuntInvitations() {
                         </div>
                         
                         <div className="flex items-center gap-2 ml-4">
-                          <Badge variant="outline" className="text-gray-500">
-                            {invitation.status === 'completed' ? 'Genomförd' : 'Avbruten'}
+                          <Badge variant="outline" className="text-green-600 border-green-600">
+                            Genomförd
                           </Badge>
                           <Button 
                             size="sm"
@@ -419,8 +419,8 @@ export default function HuntInvitations() {
                   <Card className="text-center py-8">
                     <CardContent>
                       <div className="text-gray-500">
-                        <p className="text-sm">Inga arkiverade inbjudningar ännu</p>
-                        <p className="text-xs mt-1">Slutförda och avbrutna jakter visas här</p>
+                        <p className="text-sm">Inga slutförda jakter ännu</p>
+                        <p className="text-xs mt-1">Jakter flyttas hit automatiskt dagen efter sista jaktdag</p>
                       </div>
                     </CardContent>
                   </Card>
