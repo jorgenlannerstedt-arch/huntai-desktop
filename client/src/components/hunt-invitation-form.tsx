@@ -240,8 +240,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const saveDraftMutation = useMutation({
     mutationFn: async (data: FormData & { headerImageUrl?: string; mapsUrl?: string; animalQuotas?: any }) => {
       // Preserve existing status if editing, otherwise set to "utkast"
+      // BUT: If current status is "utkast", make sure it stays "utkast" when saving
       const currentStatus = initialData?.status || "utkast";
       const draftData = { ...data, status: currentStatus };
+      
+      console.log("SAVE DRAFT - Current status:", currentStatus);
+      console.log("SAVE DRAFT - Draft data status:", draftData.status);
       
       console.log("=== DRAFT SAVE MUTATION START ===");
       console.log("Draft data:", draftData);

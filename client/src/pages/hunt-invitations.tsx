@@ -65,12 +65,7 @@ export default function HuntInvitations() {
     retry: false,
   });
 
-  // Debug: log all invitation statuses
-  useEffect(() => {
-    if (invitations.length > 0) {
-      console.log("All invitations with statuses:", invitations.map(inv => ({ id: inv.id, title: inv.title, status: inv.status })));
-    }
-  }, [invitations]);
+
 
   // Get hunt invitations background
   const { data: huntInvitationsBackground } = useQuery<{ imageUrl?: string }>({
