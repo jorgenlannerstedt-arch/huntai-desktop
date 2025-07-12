@@ -2094,23 +2094,28 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">
-                      {recipients.length} mottagare tillagda
+                      {initialData?.status === "active" ? 
+                        `${recipients.length} deltagare som har svarat` : 
+                        `${recipients.length} mottagare tillagda`
+                      }
                     </span>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setRecipients([])}
-                      className="text-red-600 hover:text-red-700"
-                    >
-                      <X className="h-4 w-4 mr-1" />
-                      Rensa alla
-                    </Button>
+                    {initialData?.status !== "active" && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setRecipients([])}
+                        className="text-red-600 hover:text-red-700"
+                      >
+                        <X className="h-4 w-4 mr-1" />
+                        Rensa alla
+                      </Button>
+                    )}
                   </div>
                   
                   <div className="space-y-2 max-h-64 overflow-y-auto">
                     {recipients.map((recipient, index) => (
-                      <div key={index} className="border rounded-lg p-3 bg-gray-50">
+                      <div key={index} className={`border rounded-lg p-3 ${initialData?.status === "active" ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
                             <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
@@ -2255,13 +2260,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               )}
 
               <p className="text-sm text-gray-600">
-                Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare.
+                {initialData?.status === "active" ? 
+                  "Lägg till nya deltagare till din aktiva jakt. De kommer att hamna i en separat sektion tills de svarar på inbjudan." :
+                  "Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare."
+                }
               </p>
               
               {/* New Recipients Section for Active Invitations */}
               {initialData?.status === "active" && newRecipients.length > 0 && (
-                <div className="mt-4 pt-4 border-t">
-                  <h4 className="text-sm font-medium text-gray-900 mb-3">Nya deltagare att skicka inbjudan till:</h4>
+                <div className="mt-4 pt-4 border-t border-green-200 bg-green-50 rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-green-800 mb-3 flex items-center gap-2">
+                    <Send className="h-4 w-4" />
+                    Nya deltagare att skicka inbjudan till ({newRecipients.length})
+                  </h4>
                   <div className="space-y-2">
                     {newRecipients.map((recipient, index) => (
                       <div key={index} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-md">
