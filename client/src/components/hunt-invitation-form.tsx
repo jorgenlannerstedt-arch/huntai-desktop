@@ -244,62 +244,41 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       const currentStatus = initialData?.status || "utkast";
       const draftData = { ...data, status: currentStatus };
       
-      console.log("SAVE DRAFT - Current status:", currentStatus);
-      console.log("SAVE DRAFT - Draft data status:", draftData.status);
-      console.log("SAVE DRAFT - Initial data:", initialData);
-      
-      console.log("=== DRAFT SAVE MUTATION START ===");
-      console.log("Draft data:", draftData);
-      console.log("Recipients to save with draft:", recipients);
-      console.log("Initial data ID:", initialData?.id);
+
       
       // Save the invitation first
       let invitation: any;
       if (initialData?.id) {
-        console.log("Updating existing invitation with ID:", initialData.id);
         const response = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
         invitation = await response.json();
-        console.log("Update response:", invitation);
       } else {
-        console.log("Creating new invitation");
         const response = await apiRequest("/api/hunt-invitations", "POST", draftData);
         invitation = await response.json();
-        console.log("Create response:", invitation);
-        console.log("Invitation ID:", invitation?.id);
       }
       
       // Now save recipients if we have an invitation ID
       const invitationId = invitation?.id || initialData?.id;
       if (invitationId) {
-        console.log("About to save recipients for invitation ID:", invitationId);
-        console.log("Recipients to save:", recipients);
-        console.log("New recipients to save:", newRecipients);
-        
         // In Phase 2/3, we need to save both existing recipients and new recipients
         const allRecipients = [...recipients, ...newRecipients];
-        console.log("All recipients combined:", allRecipients);
         
         try {
-          const recipientResponse = await apiRequest(`/api/hunt-invitations/${invitationId}/recipients`, "PUT", { recipients: allRecipients });
-          console.log("Recipients saved successfully for draft, response:", recipientResponse);
+          await apiRequest(`/api/hunt-invitations/${invitationId}/recipients`, "PUT", { recipients: allRecipients });
           
           // Clear new recipients after successful save
           setNewRecipients([]);
           
         } catch (error) {
           console.error("Error saving recipients for draft:", error);
-          throw error; // Re-throw so the mutation shows as failed
+          throw error;
         }
       } else {
-        console.error("No invitation ID found, cannot save recipients");
         throw new Error("No invitation ID found");
       }
       
-      console.log("=== DRAFT SAVE MUTATION END ===");
       return invitation;
     },
     onSuccess: (savedInvitation) => {
-      console.log("Draft save successful!", savedInvitation);
       toast({
         title: "Utkast sparat",
         description: "Ditt utkast har sparats framgångsrikt!",
@@ -308,12 +287,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       // Invalidate queries to refresh the data
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations", initialData?.id] });
-      
-      // Force a data refresh without calling onSuccess (which might close the form)
-      // onSuccess?.();
     },
     onError: (error) => {
-      console.error("Save draft error:", error);
       toast({
         title: "Fel",
         description: "Kunde inte spara utkast. Försök igen.",

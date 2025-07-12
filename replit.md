@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ FIXED: Hunt invitation save functionality completely restored - resolved JSON parsing issue where API responses weren't being parsed properly, recipients now save correctly with proper invitation ID extraction, empty time fields properly converted to null to prevent PostgreSQL errors, draft status preservation working correctly across all phases
 - July 12, 2025: ✓ IMPROVED: Reorganized Phase card layout to give description text more space - moved status badge to top right, added Jaktområde above date, description now uses full card width for better text flow
 - July 12, 2025: ✓ FIXED: Added property information to hunt invitations API - modified getHuntInvitations to include property name via LEFT JOIN with hunting_properties table, Jaktområde now displays in Phase cards underneath timestamp
 - July 12, 2025: ✓ FIXED: Jaktområde now displays actual property name (e.g., "Bergvik") instead of static "Jaktområde" text - corrected frontend display to show invitation.property.name

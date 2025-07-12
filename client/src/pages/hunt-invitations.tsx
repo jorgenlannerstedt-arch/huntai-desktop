@@ -584,6 +584,16 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
           {/* Phase-specific actions */}
           <div className="flex items-center justify-end pt-2 border-t border-gray-100">
             <div className="flex items-center gap-2">
+              {phase === "invite" && (
+                <Button 
+                  size="sm"
+                  variant="outline"
+                  className="text-red-600 border-red-600 hover:bg-red-50"
+                  onClick={() => onDelete(invitation.id)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              )}
               {phase === "plan" && (
                 <Button 
                   size="sm"
