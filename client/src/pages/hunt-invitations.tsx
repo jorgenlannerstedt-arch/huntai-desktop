@@ -483,7 +483,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             
             <div className="flex items-center gap-2 text-gray-600">
               <Users className="h-4 w-4" />
-              <span>{totalRecipients} mottagare</span>
+              <span>{totalRecipients} {phase === "execute" ? "deltagare" : "mottagare"}</span>
             </div>
           </div>
 
@@ -509,15 +509,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             </div>
           )}
 
-          {/* Phase 3 (execute) - Show RSVP participant count */}
-          {totalRecipients > 0 && phase === "execute" && (invitation.status === "active" || invitation.status === "aktiv") && (
-            <div className="flex items-center gap-2 text-sm">
-              <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                <span>{rsvpCounts.accepted} RSVP</span>
-              </div>
-            </div>
-          )}
+
 
           {/* Phase-specific actions */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-100">
