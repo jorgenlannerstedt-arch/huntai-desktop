@@ -3186,7 +3186,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         // Add animalQuotas to the raw SQL update
         if (updateData.animalQuotas !== undefined) {
-          setParts.push(`animal_quotas = '${JSON.stringify(updateData.animalQuotas)}'::jsonb`);
+          if (updateData.animalQuotas === null || updateData.animalQuotas === '') {
+            setParts.push('animal_quotas = NULL');
+          } else {
+            const quotasJson = Array.isArray(updateData.animalQuotas) ? JSON.stringify(updateData.animalQuotas) : updateData.animalQuotas;
+            setParts.push(`animal_quotas = '${quotasJson.replace(/'/g, "''")}'::jsonb`);
+          }
         }
         
         // Add radio fields to the raw SQL update
@@ -3209,7 +3214,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
         
         if (updateData.huntHosts !== undefined) {
-          setParts.push(`hunt_hosts = '${JSON.stringify(updateData.huntHosts)}'::jsonb`);
+          if (updateData.huntHosts === null || updateData.huntHosts === '') {
+            setParts.push('hunt_hosts = NULL');
+          } else {
+            const hostsJson = Array.isArray(updateData.huntHosts) ? JSON.stringify(updateData.huntHosts) : updateData.huntHosts;
+            setParts.push(`hunt_hosts = '${hostsJson.replace(/'/g, "''")}'::jsonb`);
+          }
         }
         
         if (updateData.headerImageUrl !== undefined) {
@@ -3238,8 +3248,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
         
         if (updateData.allowedAnimals !== undefined) {
-          const animals = updateData.allowedAnimals ? JSON.stringify(updateData.allowedAnimals) : null;
-          setParts.push(`allowed_animals = ${animals ? `'${animals}'` : 'NULL'}`);
+          if (updateData.allowedAnimals === null || updateData.allowedAnimals === '') {
+            setParts.push('allowed_animals = NULL');
+          } else {
+            const animalsJson = Array.isArray(updateData.allowedAnimals) ? JSON.stringify(updateData.allowedAnimals) : updateData.allowedAnimals;
+            setParts.push(`allowed_animals = '${animalsJson.replace(/'/g, "''")}'::jsonb`);
+          }
         }
         
         if (updateData.securityDetails !== undefined) {
