@@ -257,12 +257,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       let invitation: any;
       if (initialData?.id) {
         console.log("Updating existing invitation with ID:", initialData.id);
-        invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
+        const response = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
+        invitation = await response.json();
         console.log("Update response:", invitation);
       } else {
         console.log("Creating new invitation");
-        invitation = await apiRequest("/api/hunt-invitations", "POST", draftData);
+        const response = await apiRequest("/api/hunt-invitations", "POST", draftData);
+        invitation = await response.json();
         console.log("Create response:", invitation);
+        console.log("Invitation ID:", invitation?.id);
       }
       
       // Now save recipients if we have an invitation ID
