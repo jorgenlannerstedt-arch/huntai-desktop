@@ -17,7 +17,7 @@ export default function Landing() {
       className="min-h-screen flex items-center justify-center px-4 relative"
       style={{
         backgroundImage: backgroundUrl ? `url(${backgroundUrl})` : 'none',
-        backgroundColor: '#d9d6c4', // Match the sage background used throughout the app
+        backgroundColor: '#efeddf', // Updated background color
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
