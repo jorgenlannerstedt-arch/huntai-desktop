@@ -22,7 +22,7 @@ function getStatusColor(status: string) {
       return "bg-gray-500";
     case "sent": 
     case "skickad": 
-      return "bg-blue-500";
+      return "bg-gray-500";
     case "active": 
     case "aktiv": 
       return "bg-green-500";
