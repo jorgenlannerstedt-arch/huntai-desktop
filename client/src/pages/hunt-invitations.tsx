@@ -483,33 +483,41 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
       <CardContent className="p-4">
         <div className="space-y-3">
           {/* Header */}
-          <div className="flex items-start justify-between">
-            <div>
+          <div className="space-y-2">
+            <div className="flex items-start justify-between">
               <h3 className="text-lg font-semibold text-gray-900 leading-tight">{invitation.title}</h3>
-              {invitation.description && (
-                <p className="text-gray-600 text-sm mt-1">{invitation.description}</p>
-              )}
-              <div className="text-xs text-gray-500 mt-1">
-                {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
-                  <>Ändrad {formatDistanceToNow(new Date(invitation.updatedAt), { 
-                    addSuffix: true, 
-                    locale: sv 
-                  })}</>
-                ) : (
-                  <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
-                )}
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-2 ml-4">
               <Badge className={`${getStatusColor(invitation.status)} ${(invitation.status === 'active' || invitation.status === 'aktiv') ? 'pulse-green' : ''}`}>
                 {getStatusText(invitation.status)}
               </Badge>
+            </div>
+            
+            {/* Description gets full width */}
+            {invitation.description && (
+              <p className="text-gray-600 text-sm">{invitation.description}</p>
+            )}
+            
+            <div className="text-xs text-gray-500">
+              {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
+                <>Ändrad {formatDistanceToNow(new Date(invitation.updatedAt), { 
+                  addSuffix: true, 
+                  locale: sv 
+                })}</>
+              ) : (
+                <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
+              )}
             </div>
           </div>
 
           {/* Key Details */}
           <div className="space-y-2 text-sm">
+            {/* Jaktområde above date */}
+            {invitation.property && (
+              <div className="flex items-center gap-2 text-gray-600">
+                <MapPin className="h-4 w-4" />
+                <span>{invitation.property.name}</span>
+              </div>
+            )}
+            
             <div className="flex items-center gap-2 text-gray-600">
               <Calendar className="h-4 w-4" />
               <span>
