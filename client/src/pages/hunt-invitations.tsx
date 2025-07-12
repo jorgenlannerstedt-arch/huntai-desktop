@@ -582,7 +582,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
 
 
           {/* Phase-specific actions */}
-          <div className="flex items-center justify-end pt-2 border-t border-gray-100">
+          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
             <div className="flex items-center gap-2">
               {phase === "invite" && (
                 <Button 
@@ -594,6 +594,8 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                   <Trash2 className="h-4 w-4" />
                 </Button>
               )}
+            </div>
+            <div className="flex items-center gap-2">
               {phase === "plan" && (
                 <Button 
                   size="sm"
