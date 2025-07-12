@@ -839,17 +839,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const convertFormDataForServer = (data: any) => {
-
-    
+    // Handle date fields - convert to ISO strings or null
     const huntDateConverted = data.huntDate && typeof data.huntDate === 'string' && data.huntDate.trim() !== '' ? new Date(data.huntDate).toISOString() : null;
     const rsvpDeadlineConverted = data.rsvpDeadline && typeof data.rsvpDeadline === 'string' && data.rsvpDeadline.trim() !== '' ? new Date(data.rsvpDeadline).toISOString() : null;
     const huntEndDateConverted = data.huntEndDate && typeof data.huntEndDate === 'string' && data.huntEndDate.trim() !== '' ? new Date(data.huntEndDate).toISOString() : null;
     
-    // Force conversion regardless of validation - for debugging
-    const forcedHuntDate = data.huntDate ? new Date(data.huntDate).toISOString() : null;
-    const forcedRsvpDeadline = data.rsvpDeadline ? new Date(data.rsvpDeadline).toISOString() : null;
-    
-
+    // Handle time fields - convert empty strings to null
+    const huntTimeConverted = data.huntTime && typeof data.huntTime === 'string' && data.huntTime.trim() !== '' ? data.huntTime : null;
+    const endTimeConverted = data.endTime && typeof data.endTime === 'string' && data.endTime.trim() !== '' ? data.endTime : null;
     
     // Extract allowed animals from animalQuotas to ensure consistency
     const allowedAnimals = Object.keys(animalQuotas);
@@ -859,9 +856,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     
     const converted = {
       ...data,
-      huntDate: forcedHuntDate, // Use forced conversion for debugging
+      huntDate: huntDateConverted,
       huntEndDate: huntEndDateConverted,
-      rsvpDeadline: forcedRsvpDeadline, // Use forced conversion for debugging
+      rsvpDeadline: rsvpDeadlineConverted,
+      huntTime: huntTimeConverted,
+      endTime: endTimeConverted,
       allowedAnimals, // Sync with animalQuotas
       animalQuotas,
       huntHosts,
@@ -869,8 +868,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       ...(headerImage && { headerImageUrl: headerImage }),
       ...(mapsUrl && { mapsUrl }),
     };
-    
-
     
     return converted;
   };
