@@ -461,8 +461,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     if (!recipients.find(r => r.email === currentEmail) && !newRecipients.find(r => r.email === currentEmail)) {
       const newRecipient = { email: currentEmail, name: currentName || undefined, assignedStands: [] };
       
-      // If editing an active invitation, track as new recipient
-      if (initialData?.status === "active") {
+      // If editing an active invitation (Phase 2 or Phase 3), track as new recipient
+      if (initialData?.status === "active" || initialData?.status === "skickad") {
         setNewRecipients([...newRecipients, newRecipient]);
       } else {
         setRecipients([...recipients, newRecipient]);
@@ -2094,12 +2094,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 <div className="space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-medium">
-                      {initialData?.status === "active" ? 
+                      {(initialData?.status === "active" || initialData?.status === "skickad") ? 
                         `${recipients.length} deltagare som har svarat` : 
                         `${recipients.length} mottagare tillagda`
                       }
                     </span>
-                    {initialData?.status !== "active" && (
+                    {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
                       <Button
                         type="button"
                         variant="outline"
@@ -2115,7 +2115,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   
                   <div className="space-y-2 max-h-64 overflow-y-auto">
                     {recipients.map((recipient, index) => (
-                      <div key={index} className={`border rounded-lg p-3 ${initialData?.status === "active" ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
+                      <div key={index} className={`border rounded-lg p-3 ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
                             <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
@@ -2260,14 +2260,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               )}
 
               <p className="text-sm text-gray-600">
-                {initialData?.status === "active" ? 
+                {(initialData?.status === "active" || initialData?.status === "skickad") ? 
                   "Lägg till nya deltagare till din aktiva jakt. De kommer att hamna i en separat sektion tills de svarar på inbjudan." :
                   "Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare."
                 }
               </p>
               
               {/* New Recipients Section for Active Invitations */}
-              {initialData?.status === "active" && newRecipients.length > 0 && (
+              {(initialData?.status === "active" || initialData?.status === "skickad") && newRecipients.length > 0 && (
                 <div className="mt-4 pt-4 border-t border-green-200 bg-green-50 rounded-lg p-4">
                   <h4 className="text-sm font-medium text-green-800 mb-3 flex items-center gap-2">
                     <Send className="h-4 w-4" />
@@ -2330,7 +2330,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           </Card>
 
           <div className="flex justify-end gap-4">
-            {initialData?.status === "active" && (
+            {(initialData?.status === "active" || initialData?.status === "skickad") && (
               <Button 
                 type="button" 
                 variant="outline"
@@ -2341,14 +2341,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             )}
             <Button 
               type="button" 
-              variant={initialData?.status === "active" ? "default" : "outline"}
+              variant={(initialData?.status === "active" || initialData?.status === "skickad") ? "default" : "outline"}
               onClick={handleSaveDraft}
               disabled={saveDraftMutation.isPending}
-              className={initialData?.status === "active" ? "bg-black hover:bg-gray-800 text-white" : ""}
+              className={(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-black hover:bg-gray-800 text-white" : ""}
             >
-              {saveDraftMutation.isPending ? "Sparar..." : (initialData?.status === "active" ? "Spara" : "Spara utkast")}
+              {saveDraftMutation.isPending ? "Sparar..." : ((initialData?.status === "active" || initialData?.status === "skickad") ? "Spara" : "Spara utkast")}
             </Button>
-            {initialData?.status !== "active" && (
+            {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
               <Button 
                 type="button" 
                 onClick={handleSendNow}
