@@ -84,8 +84,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const csvInputRef = useRef<HTMLInputElement>(null);
 
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
-  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>>([]);
-  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>>([]);
+  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
+  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
   const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string; subtypes?: Record<string, { count: number; details: string }> }>>(() => {
@@ -137,8 +137,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     if (initialData?.recipients && Array.isArray(initialData.recipients)) {
       const formattedRecipients = initialData.recipients.map((r: any) => ({
         email: r.recipientEmail,
-        name: r.recipientName || undefined,
-        assignedStands: typeof r.assignedStands === 'string' ? JSON.parse(r.assignedStands) : (r.assignedStands || [])
+        name: r.recipientName || undefined
       }));
       setRecipients(formattedRecipients);
     }
@@ -452,7 +451,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
     
     if (!recipients.find(r => r.email === currentEmail) && !newRecipients.find(r => r.email === currentEmail)) {
-      const newRecipient = { email: currentEmail, name: currentName || undefined, assignedStands: [] };
+      const newRecipient = { email: currentEmail, name: currentName || undefined };
       
       // If editing an active invitation (Phase 2 or Phase 3), track as new recipient
       if (initialData?.status === "active" || initialData?.status === "skickad") {
@@ -473,115 +472,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
 
 
-  const removeStandFromRecipient = (recipientIndex: number, standIndex: number) => {
-    const updated = [...recipients];
-    updated[recipientIndex].assignedStands = updated[recipientIndex].assignedStands?.filter((_, i) => i !== standIndex) || [];
-    setRecipients(updated);
-  };
 
-  // Calculate number of hunt days
-  const getHuntDays = () => {
-    const huntDate = form.watch("huntDate");
-    const huntEndDate = form.watch("huntEndDate");
-    
-    if (!huntDate || !huntEndDate) return 1;
-    
-    const start = new Date(huntDate);
-    const end = new Date(huntEndDate);
-    const diffTime = Math.abs(end.getTime() - start.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-    
-    return diffDays;
-  };
-
-  const huntDays = getHuntDays();
-  const isMultiDay = huntDays > 1;
-
-  // Check for duplicate stand assignments per day
-  const getDuplicateStandWarnings = () => {
-    const warnings: string[] = [];
-
-    if (!isMultiDay) {
-      // Single day logic (existing)
-      const standAssignments: { [key: string]: string[] } = {};
-      
-      recipients.forEach((recipient) => {
-        recipient.assignedStands?.forEach((stand) => {
-          if (stand.standName) {
-            const standKey = stand.standName.toLowerCase().trim();
-            if (!standAssignments[standKey]) {
-              standAssignments[standKey] = [];
-            }
-            standAssignments[standKey].push(recipient.name || recipient.email);
-          }
-        });
-      });
-
-      Object.entries(standAssignments).forEach(([standName, assignedTo]) => {
-        if (assignedTo.length > 1) {
-          warnings.push(`Pass "${standName}" är tilldelat till: ${assignedTo.join(', ')}`);
-        }
-      });
-    } else {
-      // Multi-day logic - check duplicates per day
-      for (let day = 1; day <= huntDays; day++) {
-        const dayStandAssignments: { [key: string]: string[] } = {};
-        
-        recipients.forEach((recipient) => {
-          recipient.assignedStands?.forEach((stand) => {
-            if (stand.standName && stand.day === day) {
-              const standKey = stand.standName.toLowerCase().trim();
-              if (!dayStandAssignments[standKey]) {
-                dayStandAssignments[standKey] = [];
-              }
-              dayStandAssignments[standKey].push(recipient.name || recipient.email);
-            }
-          });
-        });
-
-        Object.entries(dayStandAssignments).forEach(([standName, assignedTo]) => {
-          if (assignedTo.length > 1) {
-            warnings.push(`Dag ${day} - Pass "${standName}" är tilldelat till: ${assignedTo.join(', ')}`);
-          }
-        });
-      }
-    }
-
-    return warnings;
-  };
-
-  const duplicateWarnings = getDuplicateStandWarnings();
-
-  const addStandToRecipient = (recipientIndex: number, day: number = 1) => {
-    const updated = [...recipients];
-    if (!updated[recipientIndex].assignedStands) {
-      updated[recipientIndex].assignedStands = [];
-    }
-    
-    const existingStands = updated[recipientIndex].assignedStands!;
-    const dayStands = existingStands.filter(s => s.day === day || (!s.day && day === 1));
-    const nextNumber = dayStands.length + 1;
-    
-    const standDescription = isMultiDay ? `Dag ${day}, Såt ${nextNumber}` : `Såt ${nextNumber}`;
-    
-    updated[recipientIndex].assignedStands = [
-      ...existingStands,
-      { standName: "", description: standDescription, day: day }
-    ];
-    setRecipients(updated);
-  };
-
-  const updateRecipientStand = (recipientIndex: number, standIndex: number, field: 'standName' | 'description' | 'day', value: string | number) => {
-    const updated = [...recipients];
-    if (!updated[recipientIndex].assignedStands) {
-      updated[recipientIndex].assignedStands = [];
-    }
-    updated[recipientIndex].assignedStands![standIndex] = {
-      ...updated[recipientIndex].assignedStands![standIndex],
-      [field]: value
-    };
-    setRecipients(updated);
-  };
 
   const parseCSV = (csvText: string): Array<{ email: string; name?: string }> => {
     const lines = csvText.split('\n').filter(line => line.trim());
@@ -623,8 +514,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
         const uniqueNewContacts = newContacts.filter(contact => !existingEmails.has(contact.email));
         
         const formattedContacts = uniqueNewContacts.map(contact => ({
-          ...contact,
-          assignedStands: []
+          ...contact
         }));
         setRecipients([...recipients, ...formattedContacts]);
         
@@ -2114,19 +2004,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             )}
                           </div>
                           <div className="flex items-center gap-2">
-                            {!isMultiDay && (
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                onClick={() => addStandToRecipient(index)}
-                                disabled={(recipient.assignedStands?.length || 0) >= 4}
-                                className="h-7 px-2 text-xs"
-                              >
-                                <Plus className="h-3 w-3 mr-1" />
-                                Pass
-                              </Button>
-                            )}
                             <Button
                               type="button"
                               variant="ghost"
@@ -2138,116 +2015,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             </Button>
                           </div>
                         </div>
-                        
-                        {/* Multi-day or single-day stand assignment view */}
-                        <div className="mt-2">
-                          {isMultiDay ? (
-                            // Multi-day view - horizontal layout
-                            <div className="grid grid-cols-2 gap-2">
-                              {Array.from({length: huntDays}, (_, dayIndex) => {
-                                const day = dayIndex + 1;
-                                const dayStands = recipient.assignedStands?.filter(s => s.day === day || (!s.day && day === 1)) || [];
-                                
-                                return (
-                                  <div key={day} className="border rounded p-2 bg-gray-50">
-                                    <div className="flex items-center justify-between mb-1">
-                                      <span className="text-xs font-medium text-gray-700">Dag {day}</span>
-                                      <Button
-                                        type="button"
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => addStandToRecipient(index, day)}
-                                        className="h-4 w-4 p-0 text-blue-600"
-                                      >
-                                        <Plus className="h-3 w-3" />
-                                      </Button>
-                                    </div>
-                                    {dayStands.length === 0 ? (
-                                      <span className="text-xs text-gray-400 italic block text-center py-1">Inga pass</span>
-                                    ) : (
-                                      <div className="space-y-1">
-                                        {dayStands.map((stand, standLocalIndex) => {
-                                          const globalIndex = recipient.assignedStands?.findIndex(s => s === stand) || 0;
-                                          return (
-                                            <div key={globalIndex} className="flex items-center gap-1 bg-white border rounded px-1 py-1">
-                                              <Input
-                                                placeholder="Pass..."
-                                                value={stand.standName || ""}
-                                                onChange={(e) => updateRecipientStand(index, globalIndex, 'standName', e.target.value)}
-                                                className="h-5 text-xs flex-1 px-1"
-                                              />
-                                              <Button
-                                                type="button"
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => removeStandFromRecipient(index, globalIndex)}
-                                                className="text-red-600 hover:text-red-700 h-5 w-5 p-0"
-                                              >
-                                                <X className="h-2 w-2" />
-                                              </Button>
-                                            </div>
-                                          );
-                                        })}
-                                      </div>
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          ) : (
-                            // Single day view (existing)
-                            recipient.assignedStands && recipient.assignedStands.length > 0 && (
-                              <div className="flex flex-wrap gap-1">
-                                {recipient.assignedStands.map((stand, standIndex) => (
-                                  <div key={standIndex} className="flex items-center gap-1 bg-white border rounded px-2 py-1">
-                                    <span className="text-xs text-gray-600">{stand.description}:</span>
-                                    <Input
-                                      placeholder="Torn24..."
-                                      value={stand.standName || ""}
-                                      onChange={(e) => updateRecipientStand(index, standIndex, 'standName', e.target.value)}
-                                      className="h-6 text-xs w-20 px-1"
-                                    />
-                                    <Button
-                                      type="button"
-                                      variant="ghost"
-                                      size="sm"
-                                      onClick={() => removeStandFromRecipient(index, standIndex)}
-                                      className="text-red-600 hover:text-red-700 h-6 w-6 p-0"
-                                    >
-                                      <X className="h-2 w-2" />
-                                    </Button>
-                                  </div>
-                                ))}
-                              </div>
-                            )
-                          )}
-                        </div>
+
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {duplicateWarnings.length > 0 && (
-                <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
-                  <div className="flex items-start">
-                    <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5 mr-2 flex-shrink-0" />
-                    <div>
-                      <h4 className="text-sm font-medium text-yellow-800 mb-1">
-                        Varning: Flera jägare har samma pass
-                      </h4>
-                      <ul className="text-sm text-yellow-700 space-y-1">
-                        {duplicateWarnings.map((warning, index) => (
-                          <li key={index}>{warning}</li>
-                        ))}
-                      </ul>
-                      <p className="text-xs text-yellow-600 mt-2">
-                        Detta kan vara avsiktligt om jägare delar pass, men kontrollera att det är korrekt.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+
 
               <p className="text-sm text-gray-600">
                 {(initialData?.status === "active" || initialData?.status === "skickad") ? 
