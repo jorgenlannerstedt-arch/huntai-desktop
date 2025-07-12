@@ -489,6 +489,16 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               {invitation.description && (
                 <p className="text-gray-600 text-sm mt-1 line-clamp-2">{invitation.description}</p>
               )}
+              <div className="text-xs text-gray-500 mt-1">
+                {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
+                  <>Ändrad {formatDistanceToNow(new Date(invitation.updatedAt), { 
+                    addSuffix: true, 
+                    locale: sv 
+                  })}</>
+                ) : (
+                  <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
+                )}
+              </div>
             </div>
             
             <div className="flex items-center gap-2 ml-4">
@@ -549,18 +559,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
 
 
           {/* Phase-specific actions */}
-          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-            <span className="text-xs text-gray-500">
-              {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
-                <>Ändrad {formatDistanceToNow(new Date(invitation.updatedAt), { 
-                  addSuffix: true, 
-                  locale: sv 
-                })}</>
-              ) : (
-                <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
-              )}
-            </span>
-            
+          <div className="flex items-center justify-end pt-2 border-t border-gray-100">
             <div className="flex items-center gap-2">
               {phase === "plan" && (
                 <Button 
