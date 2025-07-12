@@ -499,14 +499,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             )}
             
             <div className="text-xs text-gray-500">
-              {invitation.updatedAt && invitation.updatedAt !== invitation.createdAt ? (
-                <>Ändrad {formatDistanceToNow(new Date(invitation.updatedAt), { 
-                  addSuffix: true, 
-                  locale: sv 
-                })}</>
-              ) : (
-                <>Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}</>
-              )}
+              Skapad {new Date(invitation.createdAt).toLocaleDateString('sv-SE')}
             </div>
             
             {/* Jaktområde right after timestamp */}
