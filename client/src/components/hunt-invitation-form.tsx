@@ -83,6 +83,27 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const fileInputRef = useRef<HTMLInputElement>(null);
   const csvInputRef = useRef<HTMLInputElement>(null);
 
+  const deleteMutation = useMutation({
+    mutationFn: async (id: number) => {
+      return await apiRequest(`/api/hunt-invitations/${id}`, "DELETE");
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktinbjudan raderad",
+        description: "Jaktinbjudan har raderats framgångsrikt",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations"] });
+      onSuccess?.();
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Fel",
+        description: "Kunde inte radera jaktinbjudan",
+        variant: "destructive",
+      });
+    },
+  });
+
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
   const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
   const [newRecipients, setNewRecipients] = useState<Array<{ email: string; name?: string }>>([]);
@@ -2094,35 +2115,54 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          <div className="flex justify-end gap-4">
-            {(initialData?.status === "active" || initialData?.status === "skickad") && (
+          <div className="flex justify-between items-center gap-4">
+            <div className="flex items-center gap-2">
+              {initialData?.id && (initialData?.status === "utkast" || initialData?.status === "draft") && (
+                <Button 
+                  type="button" 
+                  variant="outline"
+                  onClick={() => {
+                    if (confirm('Är du säker på att du vill radera denna jaktinbjudan?')) {
+                      deleteMutation.mutate(initialData.id);
+                    }
+                  }}
+                  disabled={deleteMutation.isPending}
+                  className="text-red-600 border-red-600 hover:bg-red-50"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              )}
+            </div>
+            <div className="flex gap-4">
+              {(initialData?.status === "active" || initialData?.status === "skickad") && (
+                <Button 
+                  type="button" 
+                  variant="outline"
+                  onClick={() => window.location.href = '/hunt-invitations'}
+                >
+                  Avbryt
+                </Button>
+              )}
               <Button 
                 type="button" 
-                variant="outline"
-                onClick={() => window.location.href = '/hunt-invitations'}
+                variant={(initialData?.status === "active" || initialData?.status === "skickad") ? "default" : "outline"}
+                onClick={handleSaveDraft}
+                disabled={saveDraftMutation.isPending}
+                className={(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-black hover:bg-gray-800 text-white" : ""}
               >
-                Avbryt
+                {saveDraftMutation.isPending ? "Sparar..." : ((initialData?.status === "active" || initialData?.status === "skickad") ? "Spara" : "Spara utkast")}
               </Button>
-            )}
-            <Button 
-              type="button" 
-              variant={(initialData?.status === "active" || initialData?.status === "skickad") ? "default" : "outline"}
-              onClick={handleSaveDraft}
-              disabled={saveDraftMutation.isPending}
-              className={(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-black hover:bg-gray-800 text-white" : ""}
-            >
-              {saveDraftMutation.isPending ? "Sparar..." : ((initialData?.status === "active" || initialData?.status === "skickad") ? "Spara" : "Spara utkast")}
-            </Button>
-            {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
-              <Button 
-                type="button" 
-                onClick={handleSendNow}
-                disabled={sendInvitationMutation.isPending}
-                className="bg-orange-500 hover:bg-orange-600"
-              >
-                {sendInvitationMutation.isPending ? "Skickar..." : "Skicka nu"}
-              </Button>
-            )}
+              {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
+                <Button 
+                  type="button" 
+                  onClick={handleSendNow}
+                  disabled={sendInvitationMutation.isPending}
+                  className="bg-orange-500 hover:bg-orange-600"
+                >
+                  {sendInvitationMutation.isPending ? "Skickar..." : "Skicka nu"}
+                </Button>
+              )}
+            </div>
           </div>
         </form>
       </Form>
