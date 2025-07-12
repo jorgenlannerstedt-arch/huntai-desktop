@@ -253,9 +253,9 @@ export default function HuntInvitations() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Column 1: Bjud in (Phase 1) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-orange-200">
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-gray-200">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
+                  <div className="w-8 h-8 bg-gray-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
                     1
                   </div>
                   <div>
@@ -285,9 +285,9 @@ export default function HuntInvitations() {
               </div>
 
               {/* Column 2: Planera (Phase 2) */}
-              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-blue-200">
+              <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-gray-200">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
+                  <div className="w-8 h-8 bg-gray-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
                     2
                   </div>
                   <div>
@@ -375,7 +375,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             </div>
             
             <div className="flex items-center gap-2 ml-4">
-              <Badge className={getStatusColor(invitation.status)}>
+              <Badge className={`${getStatusColor(invitation.status)} ${(invitation.status === 'active' || invitation.status === 'aktiv') ? 'pulse-green' : ''}`}>
                 {getStatusText(invitation.status)}
               </Badge>
             </div>
