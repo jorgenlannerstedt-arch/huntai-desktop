@@ -251,7 +251,8 @@ export default function HuntInvitations() {
               </CardContent>
             </Card>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Column 1: Bjud in (Phase 1) */}
               <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-red-200">
                 <div className="flex items-center gap-4 mb-4">
@@ -351,6 +352,82 @@ export default function HuntInvitations() {
                 </div>
               </div>
             </div>
+
+            {/* Archive Section */}
+            <div className="mt-12">
+              <div className="mb-6">
+                <h2 className="text-2xl font-bold text-gray-900 mb-2">Arkiv</h2>
+                <p className="text-gray-600">Tidigare jaktinbjudningar och deltagarhistorik</p>
+              </div>
+              
+              <div className="space-y-4">
+                {invitations.filter((inv: any) => 
+                  inv.status === 'completed' || inv.status === 'cancelled' || inv.status === 'avbruten'
+                ).length > 0 ? (
+                  invitations.filter((inv: any) => 
+                    inv.status === 'completed' || inv.status === 'cancelled' || inv.status === 'avbruten'
+                  ).map((invitation: any) => (
+                    <div key={invitation.id} className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <h3 className="text-lg font-semibold text-gray-900">{invitation.title}</h3>
+                          {invitation.description && (
+                            <p className="text-gray-600 text-sm mt-1 line-clamp-2">{invitation.description}</p>
+                          )}
+                          
+                          <div className="mt-3 space-y-1 text-sm">
+                            <div className="flex items-center gap-2 text-gray-600">
+                              <Calendar className="h-4 w-4" />
+                              <span>
+                                {invitation.huntDate ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Inget datum'}
+                                {invitation.huntEndDate && 
+                                  ` - ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}`
+                                }
+                                {invitation.huntTime && ` kl. ${invitation.huntTime}`}
+                              </span>
+                            </div>
+                            
+                            <div className="flex items-center gap-2 text-gray-600">
+                              <Users className="h-4 w-4" />
+                              <span>{invitation.recipients.length} deltagare</span>
+                              {invitation.recipients.length > 0 && (
+                                <span className="text-xs ml-2">
+                                  ({getRsvpCounts(invitation.recipients).accepted} accepterade)
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center gap-2 ml-4">
+                          <Badge variant="outline" className="text-gray-500">
+                            {invitation.status === 'completed' ? 'Genomförd' : 'Avbruten'}
+                          </Badge>
+                          <Button 
+                            size="sm"
+                            className="bg-black text-white hover:bg-gray-800"
+                            onClick={() => handleEdit(invitation)}
+                          >
+                            <Eye className="h-4 w-4 mr-1" />
+                            Visa
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <Card className="text-center py-8">
+                    <CardContent>
+                      <div className="text-gray-500">
+                        <p className="text-sm">Inga arkiverade inbjudningar ännu</p>
+                        <p className="text-xs mt-1">Slutförda och avbrutna jakter visas här</p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            </div>
+            </>
           )}
         </div>
       </main>
