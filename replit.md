@@ -141,6 +141,10 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 12, 2025: ✓ FIXED: Landing page white bar issue completely resolved - removed bg-sage from App wrapper, added comprehensive CSS reset, set global background color to #efeddf, used fixed positioning for landing page to cover entire viewport, eliminated all white space gaps
+- July 12, 2025: ✓ COMPLETED: Hunt invitation delete functionality moved to form - repositioned delete button from Phase cards to inside invitation form in opposite corner from save/send buttons, added proper delete mutation with confirmation dialog, only shows for draft invitations
+- July 12, 2025: ✓ IMPROVED: Cleaned up Phase card timestamps - removed "Ändrad mindre än en minut sedan" text that was constantly changing, now only shows "Skapad" with creation date for cleaner interface
+- July 12, 2025: ✓ COMPLETED: Pass handling removal from hunt invitation form - completely separated pass assignment from invitation creation, removed all assignedStands references, CSV processing, and duplicate stand warnings, pass logic now exclusively in Phase 2 Passfördelning page
 - July 12, 2025: ✓ FIXED: Hunt invitation save functionality completely restored - resolved JSON parsing issue where API responses weren't being parsed properly, recipients now save correctly with proper invitation ID extraction, empty time fields properly converted to null to prevent PostgreSQL errors, draft status preservation working correctly across all phases
 - July 12, 2025: ✓ IMPROVED: Reorganized Phase card layout to give description text more space - moved status badge to top right, added Jaktområde above date, description now uses full card width for better text flow
 - July 12, 2025: ✓ FIXED: Added property information to hunt invitations API - modified getHuntInvitations to include property name via LEFT JOIN with hunting_properties table, Jaktområde now displays in Phase cards underneath timestamp
