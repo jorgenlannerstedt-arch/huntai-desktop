@@ -255,7 +255,7 @@ export default function HuntInvitations() {
               {/* Column 1: Bjud in (Phase 1) */}
               <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-orange-200">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
                     1
                   </div>
                   <div>
@@ -287,7 +287,7 @@ export default function HuntInvitations() {
               {/* Column 2: Planera (Phase 2) */}
               <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-blue-200">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
                     2
                   </div>
                   <div>
@@ -319,7 +319,7 @@ export default function HuntInvitations() {
               {/* Column 3: Genomför (Phase 3) */}
               <div className="bg-white rounded-lg p-4 shadow-sm border-2 border-green-200">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold">
+                  <div className="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm leading-none">
                     3
                   </div>
                   <div>
@@ -403,12 +403,12 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             
             <div className="flex items-center gap-2 text-gray-600">
               <Users className="h-4 w-4" />
-              <span>{totalRecipients} mottagare</span>
+              <span>{totalRecipients} {phase === "execute" ? "deltagare" : "mottagare"}</span>
             </div>
           </div>
 
-          {/* RSVP Status */}
-          {totalRecipients > 0 && (invitation.status === "active" || invitation.status === "sent") && (
+          {/* RSVP Status - Only show in phase 2 (plan) */}
+          {totalRecipients > 0 && phase === "plan" && (invitation.status === "sent" || invitation.status === "skickad") && (
             <div className="flex items-center gap-4 text-sm">
               <div className="flex items-center gap-1">
                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -425,6 +425,16 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               <div className="flex items-center gap-1">
                 <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
                 <span>{rsvpCounts.pending} väntar</span>
+              </div>
+            </div>
+          )}
+
+          {/* Phase 3 (execute) - Show only Yes count */}
+          {totalRecipients > 0 && phase === "execute" && (invitation.status === "active" || invitation.status === "aktiv") && (
+            <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span>{rsvpCounts.accepted} deltagare</span>
               </div>
             </div>
           )}
