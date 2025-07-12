@@ -1906,7 +1906,7 @@ export class DatabaseStorage implements IStorage {
         autoConnectAcceptedUsers: invitation.auto_connect_accepted_users as boolean,
         googleMapsAddress: invitation.google_maps_address as string,
         mapsUrl: invitation.maps_url as string,
-        wehuntCode: invitation.wehunt_code as string,
+
         createdAt: invitation.created_at as Date,
         updatedAt: invitation.updated_at as Date,
         status: invitation.status as string,

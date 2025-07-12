@@ -3291,11 +3291,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           setParts.push(`security_template = ${template ? `'${template}'` : 'NULL'}`);
         }
         
-        if (updateData.wehuntCode !== undefined) {
-          const code = updateData.wehuntCode ? updateData.wehuntCode.replace(/'/g, "''") : null;
-          setParts.push(`wehunt_code = ${code ? `'${code}'` : 'NULL'}`);
-        }
-        
         if (updateData.autoConnectAcceptedUsers !== undefined) {
           setParts.push(`auto_connect_accepted_users = ${updateData.autoConnectAcceptedUsers}`);
         }
@@ -3382,7 +3377,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           animalQuotas: updated.animal_quotas,
           securityDetails: updated.security_details,
           securityTemplate: updated.security_template,
-          wehuntCode: updated.wehunt_code,
           autoConnectAcceptedUsers: updated.auto_connect_accepted_users,
           huntLeaderName: updated.hunt_leader_name,
           huntLeaderPhone: updated.hunt_leader_phone,

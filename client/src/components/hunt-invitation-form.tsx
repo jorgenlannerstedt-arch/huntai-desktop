@@ -41,7 +41,7 @@ const huntInvitationSchema = z.object({
   })).optional(),
   securityDetails: z.string().optional(),
   securityTemplate: z.string().optional(),
-  wehuntCode: z.string().optional(),
+
   autoConnectAcceptedUsers: z.boolean().default(false),
   huntLeaderName: z.string().optional(),
   huntLeaderPhone: z.string().optional(),
@@ -224,7 +224,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       animalQuotas: initialData?.animalQuotas || {},
       securityDetails: initialData?.securityDetails || "",
       securityTemplate: initialData?.securityTemplate || "",
-      wehuntCode: initialData?.wehuntCode || "",
+
       autoConnectAcceptedUsers: initialData?.autoConnectAcceptedUsers || false,
       huntLeaderName: initialData?.huntLeaderName || "",
       huntLeaderPhone: initialData?.huntLeaderPhone || "",
@@ -1765,25 +1765,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="wehuntCode"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>WeHunt kod</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="T.ex. WH2024-ABC123"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      Ange WeHunt kod för att integrera med WeHunt appen för spårning och kommunikation.
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+
             </CardContent>
           </Card>
 
