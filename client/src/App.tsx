@@ -66,7 +66,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <HuntingModeProvider>
-          <div className="min-h-screen bg-sage">
+          <div className="min-h-screen">
             <Toaster />
             <Router />
           </div>

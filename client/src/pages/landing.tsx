@@ -14,7 +14,7 @@ export default function Landing() {
   
   return (
     <div 
-      className="h-screen w-full flex items-center justify-center px-4 relative overflow-hidden"
+      className="fixed inset-0 w-full h-full flex items-center justify-center px-4 overflow-hidden"
       style={{
         backgroundImage: backgroundUrl ? `url(${backgroundUrl})` : 'none',
         backgroundColor: '#efeddf', // Updated background color

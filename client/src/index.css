@@ -25,16 +25,23 @@
 @tailwind utilities;
 
 /* Ensure no white bars on landing page */
-body {
+* {
   margin: 0;
   padding: 0;
-  background-color: #efeddf;
+  box-sizing: border-box;
 }
 
-html {
+html, body {
   margin: 0;
   padding: 0;
   height: 100%;
+  background-color: #efeddf;
+  overflow-x: hidden;
+}
+
+#root {
+  height: 100%;
+  background-color: #efeddf;
 }
 
 /* Leaflet map cursor styles for boundary drawing */
