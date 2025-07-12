@@ -14,6 +14,45 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { Link } from "wouter";
 
+// Helper functions
+function getStatusColor(status: string) {
+  switch (status) {
+    case "draft": 
+    case "utkast": 
+      return "bg-gray-500";
+    case "sent": 
+    case "skickad": 
+      return "bg-blue-500";
+    case "active": 
+    case "aktiv": 
+      return "bg-green-500";
+    case "cancelled": 
+    case "avbruten": 
+      return "bg-red-500";
+    default: 
+      return "bg-gray-500";
+  }
+}
+
+function getStatusText(status: string) {
+  switch (status) {
+    case "draft": 
+    case "utkast": 
+      return "Utkast";
+    case "sent": 
+    case "skickad": 
+      return "Skickad";
+    case "active": 
+    case "aktiv": 
+      return "Aktiv";
+    case "cancelled": 
+    case "avbruten": 
+      return "Avbruten";
+    default: 
+      return status;
+  }
+}
+
 export default function HuntInvitations() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedInvitation, setSelectedInvitation] = useState<any>(null);
@@ -305,7 +344,8 @@ export default function HuntInvitations() {
       </main>
     </div>
   </div>
-);
+  );
+}
 
 // InvitationCard component for reusable invitation cards
 const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCounts }: any) => {
@@ -453,43 +493,3 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
     </Card>
   );
 };
-
-function getStatusColor(status: string) {
-  switch (status) {
-    case "draft": 
-    case "utkast": 
-      return "bg-gray-500";
-    case "sent": 
-    case "skickad": 
-      return "bg-blue-500";
-    case "active": 
-    case "aktiv": 
-      return "bg-green-500";
-    case "cancelled": 
-    case "avbruten": 
-      return "bg-red-500";
-    default: 
-      return "bg-gray-500";
-  }
-}
-
-function getStatusText(status: string) {
-  switch (status) {
-    case "draft": 
-    case "utkast": 
-      return "Utkast";
-    case "sent": 
-    case "skickad": 
-      return "Skickad";
-    case "active": 
-    case "aktiv": 
-      return "Aktiv";
-    case "cancelled": 
-    case "avbruten": 
-      return "Avbruten";
-    default: 
-      return status;
-  }
-}
-
-}
