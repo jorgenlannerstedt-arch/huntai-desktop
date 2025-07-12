@@ -454,8 +454,8 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                 size="sm"
                 onClick={() => onEdit(invitation)}
               >
-                <Edit className="h-4 w-4 mr-1" />
-                Redigera
+                <Eye className="h-4 w-4 mr-1" />
+                Visa
               </Button>
             </div>
           </div>
