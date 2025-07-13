@@ -196,6 +196,7 @@ export interface IStorage {
   deleteHuntInvitation(id: number): Promise<void>;
   addHuntInvitationRecipients(invitationId: number, recipients: InsertHuntInvitationRecipient[]): Promise<HuntInvitationRecipient[]>;
   updateRsvpStatus(recipientId: number, status: string, plusOnes?: number, specialRequests?: string): Promise<void>;
+  updateRecipientStands(recipientId: number, standIds: string[]): Promise<void>;
   updateHuntInvitationStatus(id: number, status: string): Promise<void>;
   getHuntInvitationRecipients(invitationId: number): Promise<HuntInvitationRecipient[]>;
   
@@ -1977,6 +1978,13 @@ export class DatabaseStorage implements IStorage {
         ...(plusOnes !== undefined && { plusOnes }),
         ...(specialRequests !== undefined && { specialRequests })
       })
+      .where(eq(huntInvitationRecipients.id, recipientId));
+  }
+
+  async updateRecipientStands(recipientId: number, standIds: string[]): Promise<void> {
+    await db
+      .update(huntInvitationRecipients)
+      .set({ assignedStands: standIds })
       .where(eq(huntInvitationRecipients.id, recipientId));
   }
 

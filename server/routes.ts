@@ -3612,6 +3612,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.post("/api/hunt-invitations/:id/assign-stands", isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      const { recipientId, standIds } = req.body;
+      
+      // Check if the user owns this invitation
+      const invitation = await storage.getHuntInvitation(invitationId);
+      if (!invitation || invitation.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Update the recipient's assigned stands
+      await storage.updateRecipientStands(recipientId, standIds);
+      
+      res.json({ message: "Pass tilldelade framgångsrikt" });
+    } catch (error) {
+      console.error("Error assigning stands:", error);
+      res.status(500).json({ message: "Misslyckades att tilldela pass" });
+    }
+  });
+
   app.put("/api/hunt-invitation-recipients/:id/rsvp", async (req, res) => {
     try {
       const recipientId = parseInt(req.params.id);

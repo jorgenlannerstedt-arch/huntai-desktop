@@ -121,11 +121,17 @@ export default function HuntPassAssignment() {
 
   const acceptedHunters = invitation.recipients?.filter((r: any) => r.status === 'accepted') || [];
 
+  // Debug logging
+  console.log('Debug: hunt invitation data:', invitation);
+  console.log('Debug: property data:', property);
+  console.log('Debug: hunting stands data:', huntingStands);
+  console.log('Debug: accepted hunters:', acceptedHunters);
+
   return (
     <div className="h-screen flex bg-gray-50">
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
-        {property && (
+        {property ? (
           <MapContainer
             center={property.centerLatitude && property.centerLongitude 
               ? [property.centerLatitude, property.centerLongitude] 
@@ -174,6 +180,13 @@ export default function HuntPassAssignment() {
               </Marker>
             ))}
           </MapContainer>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-gray-100">
+            <div className="text-center">
+              <MapPin className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+              <p className="text-gray-500">Laddar karta...</p>
+            </div>
+          </div>
         )}
         
         {/* Show sidebar toggle button when sidebar is hidden */}
