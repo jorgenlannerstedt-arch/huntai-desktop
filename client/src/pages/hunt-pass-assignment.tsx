@@ -93,6 +93,11 @@ export default function HuntPassAssignment() {
     enabled: !!invitation?.propertyId,
   });
 
+  const { data: huntingAreas = [], isLoading: isAreasLoading } = useQuery({
+    queryKey: ["/api/properties", invitation?.propertyId, "areas"],
+    enabled: !!invitation?.propertyId,
+  });
+
   // Use property data from invitation if available, otherwise use separate query
   // Handle case where property query returns array instead of single object
   const propertyData = invitation?.property || (Array.isArray(property) ? property[0] : property);
@@ -101,6 +106,7 @@ export default function HuntPassAssignment() {
   console.log("🔍 Debug - Current invitation data:", invitation);
   console.log("🔍 Debug - Current property data:", propertyData);
   console.log("🔍 Debug - Current hunting stands:", huntingStands);
+  console.log("🔍 Debug - Current hunting areas:", huntingAreas);
   console.log("🔍 Debug - Show boundaries:", showBoundaries);
   console.log("🔍 Debug - Show areas:", showAreas);
   console.log("🔍 Debug - Show stands:", showStands);
@@ -196,7 +202,7 @@ export default function HuntPassAssignment() {
               ? [propertyData.center_latitude, propertyData.center_longitude]
               : [59.290707, 18.388554]
           }
-          zoom={15}
+          zoom={13}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
         >
@@ -218,11 +224,11 @@ export default function HuntPassAssignment() {
             />
           )}
           
-          {/* Hunting areas */}
-          {showAreas && property?.huntingAreas && property.huntingAreas.map((area: any, index: number) => (
+          {/* Hunting areas from separate API call */}
+          {showAreas && huntingAreas && huntingAreas.map((area: any, index: number) => (
             <Polygon
               key={index}
-              positions={area.coordinates || area.boundary_coordinates}
+              positions={area.boundaryCoordinates || area.boundary_coordinates || area.coordinates}
               color="#16a34a"
               weight={2}
               fillOpacity={0.2}
