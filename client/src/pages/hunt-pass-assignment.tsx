@@ -651,14 +651,12 @@ export default function HuntPassAssignment() {
                       // Convert passFields to the format expected by the API
                       const passAssignments: {[recipientId: string]: {[dayIndex: string]: string[]}} = {};
                       
-                      passFields.forEach(field => {
-                        if (!passAssignments[field.recipientId]) {
-                          passAssignments[field.recipientId] = {};
-                        }
-                        if (!passAssignments[field.recipientId][field.dayIndex]) {
-                          passAssignments[field.recipientId][field.dayIndex] = [];
-                        }
-                        passAssignments[field.recipientId][field.dayIndex].push(field.standName);
+                      // passFields is structured as {hunterId: {dayIndex: [standNames]}}
+                      Object.entries(passFields).forEach(([hunterId, hunterData]) => {
+                        passAssignments[hunterId] = {};
+                        Object.entries(hunterData).forEach(([dayIndex, standNames]) => {
+                          passAssignments[hunterId][dayIndex] = standNames.filter(name => name.trim() !== '');
+                        });
                       });
                       
                       console.log('🔍 Frontend: Saving pass assignments:', passAssignments);
