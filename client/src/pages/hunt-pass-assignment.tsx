@@ -4,11 +4,12 @@ import { useParams, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X } from "lucide-react";
+import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // Fix Leaflet icon issue
@@ -50,6 +51,9 @@ export default function HuntPassAssignment() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [showSidebar, setShowSidebar] = useState(true);
+  const [showBoundaries, setShowBoundaries] = useState(true);
+  const [showAreas, setShowAreas] = useState(true);
+  const [showStands, setShowStands] = useState(true);
 
   // Clear any cached data on mount
   useEffect(() => {
@@ -110,6 +114,12 @@ export default function HuntPassAssignment() {
       longitude: s.longitude,
       hasValidCoords: !!(s.latitude && s.longitude)
     })));
+  }
+
+  // Debug boundary coordinates
+  if (propertyData?.boundaryCoordinates) {
+    console.log("Debug - boundary coordinates:", propertyData.boundaryCoordinates);
+    console.log("Debug - boundary length:", propertyData.boundaryCoordinates.length);
   }
 
   const assignStandMutation = useMutation({
@@ -195,7 +205,7 @@ export default function HuntPassAssignment() {
           />
           
           {/* Property boundaries */}
-          {propertyData?.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0 && (
+          {showBoundaries && propertyData?.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0 && (
             <Polygon
               positions={propertyData.boundaryCoordinates}
               color="#f97316"
@@ -205,7 +215,7 @@ export default function HuntPassAssignment() {
           )}
           
           {/* Hunting areas */}
-          {property?.huntingAreas && property.huntingAreas.map((area: any, index: number) => (
+          {showAreas && property?.huntingAreas && property.huntingAreas.map((area: any, index: number) => (
             <Polygon
               key={index}
               positions={area.coordinates}
@@ -216,7 +226,7 @@ export default function HuntPassAssignment() {
           ))}
           
           {/* Hunting stands */}
-          {huntingStands.filter((stand: any) => stand.latitude && stand.longitude).map((stand: any) => (
+          {showStands && huntingStands.filter((stand: any) => stand.latitude && stand.longitude).map((stand: any) => (
             <Marker
               key={stand.id}
               position={[stand.latitude, stand.longitude]}
@@ -263,10 +273,10 @@ export default function HuntPassAssignment() {
               <div className="flex justify-between items-start mb-4">
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-gray-900">
-                    Karta - {propertyData?.name || 'Jaktmark'}
+                    Passfördelning
                   </h3>
                   <p className="text-sm text-gray-600 mt-1">
-                    {invitation.title}
+                    {propertyData?.name || 'Jaktmark'}
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -291,6 +301,43 @@ export default function HuntPassAssignment() {
             </div>
 
             <div className="space-y-6">
+              {/* Layer toggles */}
+              <div>
+                <h4 className="text-sm font-semibold text-gray-900 mb-3">Lager</h4>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Mountain className="h-4 w-4 text-orange-500" />
+                      <span className="text-sm">Område</span>
+                    </div>
+                    <Switch
+                      checked={showBoundaries}
+                      onCheckedChange={setShowBoundaries}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-green-500" />
+                      <span className="text-sm">Såt</span>
+                    </div>
+                    <Switch
+                      checked={showAreas}
+                      onCheckedChange={setShowAreas}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Target className="h-4 w-4 text-green-600" />
+                      <span className="text-sm">Jaktpass</span>
+                    </div>
+                    <Switch
+                      checked={showStands}
+                      onCheckedChange={setShowStands}
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                   <Users className="h-4 w-4" />
@@ -309,12 +356,7 @@ export default function HuntPassAssignment() {
                         <div className="flex items-center justify-between">
                           <div>
                             <p className="font-medium text-gray-900">{hunter.recipientName}</p>
-                            <p className="text-sm text-gray-500">{hunter.recipientEmail}</p>
                           </div>
-                          <Badge variant="outline" className="text-green-600 border-green-600">
-                            <CheckCircle className="h-3 w-3 mr-1" />
-                            Accepterad
-                          </Badge>
                         </div>
                         
                         <div className="space-y-2">
