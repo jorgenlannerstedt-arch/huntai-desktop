@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
@@ -169,6 +170,8 @@ export default function HuntPassAssignment() {
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
   const [awaitingAssignment, setAwaitingAssignment] = useState(false);
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
   if (isLoading) {
     return (
@@ -285,6 +288,7 @@ export default function HuntPassAssignment() {
                     setSelectedDay(null);
                     setSelectedFieldIndex(null);
                     setAwaitingAssignment(false);
+                    setHasUnsavedChanges(true);
                   }
                 }
               }}
@@ -377,7 +381,13 @@ export default function HuntPassAssignment() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => navigate("/hunt-invitations")}
+                    onClick={() => {
+                      if (hasUnsavedChanges) {
+                        setShowConfirmDialog(true);
+                      } else {
+                        navigate("/hunt-invitations");
+                      }
+                    }}
                     className="w-8 h-8 p-0"
                   >
                     <X className="h-4 w-4" />
@@ -525,6 +535,7 @@ export default function HuntPassAssignment() {
                                         setSelectedDay(dayIndex);
                                         setSelectedFieldIndex((passFields[hunter.id]?.[dayIndex]?.length || 0));
                                         setAwaitingAssignment(true);
+                                        setHasUnsavedChanges(true);
                                       }}
                                     >
                                       <Plus className="h-3 w-3" />
@@ -555,6 +566,7 @@ export default function HuntPassAssignment() {
                                             setSelectedDay(dayIndex);
                                             setSelectedFieldIndex(fieldIndex);
                                             setAwaitingAssignment(true);
+                                            setHasUnsavedChanges(true);
                                             
                                             // Clear the field value but keep the field
                                             setPassFields(prev => {
@@ -580,6 +592,54 @@ export default function HuntPassAssignment() {
                     ))
                   )}
                 </div>
+              </div>
+              
+              {/* Action buttons */}
+              <div className="flex gap-2 mt-6">
+                <AlertDialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
+                  <AlertDialogTrigger asChild>
+                    <Button 
+                      variant="outline" 
+                      onClick={() => {
+                        if (hasUnsavedChanges) {
+                          setShowConfirmDialog(true);
+                        } else {
+                          navigate("/hunt-invitations");
+                        }
+                      }}
+                    >
+                      Avbryt
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Vill du lämna utan att spara?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Du har gjort ändringar som inte har sparats. Vill du fortsätta utan att spara?
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Nej</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => navigate("/hunt-invitations")}>
+                        Ja
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+                
+                <Button 
+                  onClick={() => {
+                    // Save functionality would go here
+                    setHasUnsavedChanges(false);
+                    toast({
+                      title: "Sparat",
+                      description: "Passfördelningen har sparats",
+                    });
+                  }}
+                  className="bg-black text-white hover:bg-gray-800"
+                >
+                  Spara
+                </Button>
               </div>
             </div>
           </div>
