@@ -1708,7 +1708,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Get hunting areas for this property
-      const huntingAreas = await storage.getHuntingAreas(propertyId);
+      const huntingAreas = await storage.getPropertyAreas(propertyId);
       
       // Format response with correct field names for the frontend
       const formattedProperty = {
