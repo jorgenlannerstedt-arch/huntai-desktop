@@ -54,10 +54,11 @@ export default function HuntPassAssignment() {
   // Clear any cached data on mount
   useEffect(() => {
     queryClient.removeQueries({ queryKey: ["/api/hunt-invitations"] });
-  }, [queryClient]);
+    queryClient.removeQueries({ queryKey: [`/api/hunt-invitations/${id}`] });
+  }, [queryClient, id]);
 
   const { data: invitation, isLoading } = useQuery({
-    queryKey: [`/api/hunt-invitations/${id}`, id],
+    queryKey: [`hunt-invitation-${id}`, id],
     enabled: !!id,
     staleTime: 0,
     refetchOnMount: true,
@@ -99,6 +100,17 @@ export default function HuntPassAssignment() {
   console.log("Debug - huntingStands data:", huntingStands);
   console.log("Debug - invitation.property:", invitation?.property);
   console.log("Debug - invitation.recipients:", invitation?.recipients);
+  
+  // Debug hunting stands coordinates
+  if (huntingStands && huntingStands.length > 0) {
+    console.log("Debug - hunting stands coordinates:", huntingStands.map((s: any) => ({
+      id: s.id,
+      name: s.name,
+      latitude: s.latitude,
+      longitude: s.longitude,
+      hasValidCoords: !!(s.latitude && s.longitude)
+    })));
+  }
 
   const assignStandMutation = useMutation({
     mutationFn: async ({ recipientId, standIds }: { recipientId: number; standIds: string[] }) => {
@@ -204,7 +216,7 @@ export default function HuntPassAssignment() {
           ))}
           
           {/* Hunting stands */}
-          {huntingStands.map((stand: any) => (
+          {huntingStands.filter((stand: any) => stand.latitude && stand.longitude).map((stand: any) => (
             <Marker
               key={stand.id}
               position={[stand.latitude, stand.longitude]}

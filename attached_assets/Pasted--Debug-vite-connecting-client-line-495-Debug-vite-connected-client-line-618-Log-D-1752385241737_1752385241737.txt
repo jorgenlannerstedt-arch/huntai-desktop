@@ -1,0 +1,166 @@
+[Debug] [vite] connecting... (client, line 495)
+[Debug] [vite] connected. (client, line 618)
+[Log] Debug - invitation data: – undefined (hunt-pass-assignment.tsx, line 99)
+[Log] Debug - invitation is array: – false (hunt-pass-assignment.tsx, line 100)
+[Log] Debug - query URL: – "/api/hunt-invitations/25" (hunt-pass-assignment.tsx, line 101)
+[Log] Debug - property data: – undefined (hunt-pass-assignment.tsx, line 102)
+[Log] Debug - huntingStands data: – [] (0) (hunt-pass-assignment.tsx, line 103)
+[Log] Debug - invitation.property: – undefined (hunt-pass-assignment.tsx, line 104)
+[Log] Debug - invitation.recipients: – undefined (hunt-pass-assignment.tsx, line 105)
+[Log] 🔍 Client: Fetching invitation with URL: – "/api/hunt-invitations/25" (hunt-pass-assignment.tsx, line 75)
+[Log] 📥 Client: API response: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 83)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] 📥 Client: Is array? – false (hunt-pass-assignment.tsx, line 84)
+[Log] 📥 Client: Property data: – {id: 47, ownerId: "43466662", name: "Bergvik", …} (hunt-pass-assignment.tsx, line 85)
+{id: 47, ownerId: "43466662", name: "Bergvik", description: "Importerat från WeHunt GPX - 2025-07-08", boundaryCoordinates: Array, …}Object
+[Log] 📥 Client: Recipients: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 86)
+[Object, Object]Array (2)
+[Log] Debug - invitation data: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 99)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] Debug - invitation is array: – false (hunt-pass-assignment.tsx, line 100)
+[Log] Debug - query URL: – "/api/hunt-invitations/25" (hunt-pass-assignment.tsx, line 101)
+[Log] Debug - property data: – undefined (hunt-pass-assignment.tsx, line 102)
+[Log] Debug - huntingStands data: – [] (0) (hunt-pass-assignment.tsx, line 103)
+[Log] Debug - invitation.property: – {id: 47, ownerId: "43466662", name: "Bergvik", …} (hunt-pass-assignment.tsx, line 104)
+{id: 47, ownerId: "43466662", name: "Bergvik", description: "Importerat från WeHunt GPX - 2025-07-08", boundaryCoordinates: Array, …}Object
+[Log] Debug - invitation.recipients: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 105)
+[Object, Object]Array (2)
+[Log] Debug: hunt invitation data: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 186)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] Debug: property data: – undefined (hunt-pass-assignment.tsx, line 187)
+[Log] Debug: hunting stands data: – [] (0) (hunt-pass-assignment.tsx, line 188)
+[Log] Debug: accepted hunters: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 189)
+[Object, Object]Array (2)
+[Log] Debug: propertyId from invitation: – 47 (hunt-pass-assignment.tsx, line 190)
+[Log] Debug: property loading enabled: – true (hunt-pass-assignment.tsx, line 191)
+[Log] Debug: isPropertyLoading: – true (hunt-pass-assignment.tsx, line 192)
+[Log] Debug: isStandsLoading: – true (hunt-pass-assignment.tsx, line 193)
+[Log] Debug - invitation data: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 99)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] Debug - invitation is array: – false (hunt-pass-assignment.tsx, line 100)
+[Log] Debug - query URL: – "/api/hunt-invitations/25" (hunt-pass-assignment.tsx, line 101)
+[Log] Debug - property data: – [Object] (1) (hunt-pass-assignment.tsx, line 102)
+[Object]Array (1)
+[Log] Debug - huntingStands data: – [Object] (1) (hunt-pass-assignment.tsx, line 103)
+[Object]Array (1)
+[Log] Debug - invitation.property: – {id: 47, ownerId: "43466662", name: "Bergvik", …} (hunt-pass-assignment.tsx, line 104)
+{id: 47, ownerId: "43466662", name: "Bergvik", description: "Importerat från WeHunt GPX - 2025-07-08", boundaryCoordinates: Array, …}Object
+[Log] Debug - invitation.recipients: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 105)
+[Object, Object]Array (2)
+[Log] Debug: hunt invitation data: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 186)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] Debug: property data: – [Object] (1) (hunt-pass-assignment.tsx, line 187)
+[Object]Array (1)
+[Log] Debug: hunting stands data: – [Object] (1) (hunt-pass-assignment.tsx, line 188)
+[Object]Array (1)
+[Log] Debug: accepted hunters: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 189)
+[Object, Object]Array (2)
+[Log] Debug: propertyId from invitation: – 47 (hunt-pass-assignment.tsx, line 190)
+[Log] Debug: property loading enabled: – true (hunt-pass-assignment.tsx, line 191)
+[Log] Debug: isPropertyLoading: – false (hunt-pass-assignment.tsx, line 192)
+[Log] Debug: isStandsLoading: – false (hunt-pass-assignment.tsx, line 193)
+[Error] Error: Invalid LatLng object: (undefined, undefined)
+	LatLng (chunk-JQURRHX6.js:941)
+	toLatLng (chunk-JQURRHX6.js:1000)
+	initialize (chunk-JQURRHX6.js:5004)
+	NewClass (chunk-JQURRHX6.js:185)
+	createMarker (react-leaflet.js:588)
+	useMutableLeafletElement (react-leaflet.js:215)
+	useLayer (react-leaflet.js:251)
+	ContainerComponent (react-leaflet.js:76)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	updateForwardRef (chunk-RPCDYKBN.js:14325)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] Debug - invitation data: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 99)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] Debug - invitation is array: – false (hunt-pass-assignment.tsx, line 100)
+[Log] Debug - query URL: – "/api/hunt-invitations/25" (hunt-pass-assignment.tsx, line 101)
+[Log] Debug - property data: – [Object] (1) (hunt-pass-assignment.tsx, line 102)
+[Object]Array (1)
+[Log] Debug - huntingStands data: – [Object] (1) (hunt-pass-assignment.tsx, line 103)
+[Object]Array (1)
+[Log] Debug - invitation.property: – {id: 47, ownerId: "43466662", name: "Bergvik", …} (hunt-pass-assignment.tsx, line 104)
+{id: 47, ownerId: "43466662", name: "Bergvik", description: "Importerat från WeHunt GPX - 2025-07-08", boundaryCoordinates: Array, …}Object
+[Log] Debug - invitation.recipients: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 105)
+[Object, Object]Array (2)
+[Log] Debug: hunt invitation data: – {id: 25, creatorId: "43466662", propertyId: 47, …} (hunt-pass-assignment.tsx, line 186)
+{id: 25, creatorId: "43466662", propertyId: 47, title: "Välkommen till Älgjakt på Bergvik!", description: "Välkomstmiddag på fredagen kl. 18:00 (Klädsel: Kav… därefter fortsätter vi med ytterligare ett såt.↵", …}Object
+[Log] Debug: property data: – [Object] (1) (hunt-pass-assignment.tsx, line 187)
+[Object]Array (1)
+[Log] Debug: hunting stands data: – [Object] (1) (hunt-pass-assignment.tsx, line 188)
+[Object]Array (1)
+[Log] Debug: accepted hunters: – [Object, Object] (2) (hunt-pass-assignment.tsx, line 189)
+[Object, Object]Array (2)
+[Log] Debug: propertyId from invitation: – 47 (hunt-pass-assignment.tsx, line 190)
+[Log] Debug: property loading enabled: – true (hunt-pass-assignment.tsx, line 191)
+[Log] Debug: isPropertyLoading: – false (hunt-pass-assignment.tsx, line 192)
+[Log] Debug: isStandsLoading: – false (hunt-pass-assignment.tsx, line 193)
+[Error] Error: Invalid LatLng object: (undefined, undefined)
+	LatLng (chunk-JQURRHX6.js:941)
+	toLatLng (chunk-JQURRHX6.js:1000)
+	initialize (chunk-JQURRHX6.js:5004)
+	NewClass (chunk-JQURRHX6.js:185)
+	createMarker (react-leaflet.js:588)
+	useMutableLeafletElement (react-leaflet.js:215)
+	useLayer (react-leaflet.js:251)
+	ContainerComponent (react-leaflet.js:76)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	updateForwardRef (chunk-RPCDYKBN.js:14325)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	recoverFromConcurrentError (chunk-RPCDYKBN.js:18736)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18879)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] The above error occurred in the <ForwardRef(ContainerComponent)> component:
+
+ContainerComponent@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-leaflet.js:76:45
+div
+MapContainerComponent@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-leaflet.js:545:40
+div
+div
+HuntPassAssignment@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/hunt-pass-assignment.tsx:61:27
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/App.tsx:46:49
+div
+HuntingModeProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/contexts/HuntingModeContext.tsx:29:47
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-U27FYV5Z.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:67:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+	logCapturedError (chunk-RPCDYKBN.js:14032)
+	(anonym funktion) (chunk-RPCDYKBN.js:14052)
+	callCallback (chunk-RPCDYKBN.js:11248)
+	commitUpdateQueue (chunk-RPCDYKBN.js:11265)
+	commitLayoutEffectOnFiber (chunk-RPCDYKBN.js:17093)
+	commitLayoutMountEffects_complete (chunk-RPCDYKBN.js:17980)
+	commitLayoutEffects_begin (chunk-RPCDYKBN.js:17969)
+	commitLayoutEffects (chunk-RPCDYKBN.js:17920)
+	commitRootImpl (chunk-RPCDYKBN.js:19353)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18895)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] Error: Invalid LatLng object: (undefined, undefined)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9129)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
