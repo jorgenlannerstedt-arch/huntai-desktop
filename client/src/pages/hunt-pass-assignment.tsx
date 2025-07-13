@@ -138,7 +138,7 @@ export default function HuntPassAssignment() {
         <MapContainer
           center={property?.centerLatitude && property?.centerLongitude 
             ? [property.centerLatitude, property.centerLongitude] 
-            : [59.3293, 18.0686]}
+            : [59.290707, 18.388554]}
           zoom={15}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
@@ -149,9 +149,9 @@ export default function HuntPassAssignment() {
           />
           
           {/* Property boundaries */}
-          {property?.boundaries && property.boundaries.length > 0 && (
+          {property?.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
             <Polygon
-              positions={property.boundaries}
+              positions={property.boundaryCoordinates}
               color="#f97316"
               weight={2}
               fillOpacity={0.1}

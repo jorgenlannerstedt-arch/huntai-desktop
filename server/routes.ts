@@ -3130,8 +3130,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
         createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
         updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
-        // Include recipients in the response
+        // Include recipients and property in the response
         recipients: invitation.recipients || [],
+        property: invitation.property || null,
       };
       
       res.json(serializedInvitation);
