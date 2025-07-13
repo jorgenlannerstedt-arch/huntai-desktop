@@ -55,6 +55,7 @@ export default function HuntPassAssignment() {
   const [showBoundaries, setShowBoundaries] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
+  const [showStandNames, setShowStandNames] = useState(true);
   const [standSearchTerm, setStandSearchTerm] = useState("");
 
   // Clear any cached data on mount
@@ -250,6 +251,37 @@ export default function HuntPassAssignment() {
               </Popup>
             </Marker>
           ))}
+          
+          {/* Hunting stand names */}
+          {showStands && showStandNames && huntingStands && huntingStands
+            .filter((stand: any) => stand.latitude && stand.longitude)
+            .filter((stand: any) => 
+              standSearchTerm === "" || 
+              stand.name.toLowerCase().includes(standSearchTerm.toLowerCase())
+            )
+            .map((stand: any) => (
+            <Marker
+              key={`name-${stand.id}`}
+              position={[stand.latitude + 0.0001, stand.longitude]}
+              icon={new L.DivIcon({
+                className: 'stand-name-label',
+                html: `<div style="
+                  background-color: rgba(255, 255, 255, 0.9);
+                  padding: 2px 4px;
+                  border-radius: 3px;
+                  font-size: 10px;
+                  font-weight: bold;
+                  color: #16a34a;
+                  text-align: center;
+                  white-space: nowrap;
+                  border: 1px solid #16a34a;
+                  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+                ">${stand.name}</div>`,
+                iconSize: [0, 0],
+                iconAnchor: [0, -10]
+              })}
+            />
+          ))}
         </MapContainer>
         
         {/* Loading overlay */}
@@ -352,7 +384,18 @@ export default function HuntPassAssignment() {
                     </Button>
                   </div>
                   {showStands && (
-                    <div className="mt-2 pl-6">
+                    <div className="mt-2 pl-6 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-gray-500">Visa namn</span>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => setShowStandNames(!showStandNames)}
+                          className="h-6 w-6 p-0"
+                        >
+                          {showStandNames ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
+                        </Button>
+                      </div>
                       <div className="relative">
                         <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                         <input
