@@ -547,7 +547,7 @@ export default function HuntPassAssignment() {
                                           <Button
                                             size="sm"
                                             variant="outline"
-                                            className="h-8 w-8 p-0 text-red-500 hover:text-red-700"
+                                            className="h-8 w-8 p-0 text-black hover:text-gray-700"
                                             onClick={() => {
                                               // Set up for replacement assignment before deleting
                                               setSelectedHunter(hunter.id);
