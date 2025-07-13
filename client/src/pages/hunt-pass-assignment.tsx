@@ -52,7 +52,7 @@ export default function HuntPassAssignment() {
   const [showSidebar, setShowSidebar] = useState(true);
 
   const { data: invitation, isLoading } = useQuery({
-    queryKey: ["/api/hunt-invitations", id],
+    queryKey: [`/api/hunt-invitations/${id}`],
     enabled: !!id,
   });
 
@@ -65,6 +65,9 @@ export default function HuntPassAssignment() {
     queryKey: ["/api/properties", invitation?.propertyId, "stands"],
     enabled: !!invitation?.propertyId,
   });
+
+  // Use property data from invitation if available, otherwise use separate query
+  const propertyData = property || invitation?.property;
 
   // Debug logging
   console.log("Debug - invitation data:", invitation);
@@ -81,7 +84,7 @@ export default function HuntPassAssignment() {
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations", id] });
+      queryClient.invalidateQueries({ queryKey: [`/api/hunt-invitations/${id}`] });
       toast({
         title: "Uppdaterat",
         description: "Jaktpass har tilldelats",
@@ -143,8 +146,8 @@ export default function HuntPassAssignment() {
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
         <MapContainer
-          center={property?.centerLatitude && property?.centerLongitude 
-            ? [property.centerLatitude, property.centerLongitude] 
+          center={propertyData?.centerLatitude && propertyData?.centerLongitude 
+            ? [propertyData.centerLatitude, propertyData.centerLongitude] 
             : [59.290707, 18.388554]}
           zoom={15}
           style={{ height: '100%', width: '100%' }}
@@ -156,9 +159,9 @@ export default function HuntPassAssignment() {
           />
           
           {/* Property boundaries */}
-          {property?.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+          {propertyData?.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0 && (
             <Polygon
-              positions={property.boundaryCoordinates}
+              positions={propertyData.boundaryCoordinates}
               color="#f97316"
               weight={2}
               fillOpacity={0.1}
@@ -224,7 +227,7 @@ export default function HuntPassAssignment() {
               <div className="flex justify-between items-start mb-4">
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-gray-900">
-                    Karta - {property?.name || 'Jaktmark'}
+                    Karta - {propertyData?.name || 'Jaktmark'}
                   </h3>
                   <p className="text-sm text-gray-600 mt-1">
                     {invitation.title}
