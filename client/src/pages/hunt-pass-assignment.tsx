@@ -172,6 +172,15 @@ export default function HuntPassAssignment() {
   const [awaitingAssignment, setAwaitingAssignment] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  
+  // Check if there are any actual pass assignments
+  const hasPassAssignments = () => {
+    return Object.values(passFields).some(hunterFields => 
+      Object.values(hunterFields).some(dayFields => 
+        dayFields.some(field => field.trim() !== '')
+      )
+    );
+  };
 
   if (isLoading) {
     return (
@@ -288,7 +297,8 @@ export default function HuntPassAssignment() {
                     setSelectedDay(null);
                     setSelectedFieldIndex(null);
                     setAwaitingAssignment(false);
-                    setHasUnsavedChanges(true);
+                    // Only mark as unsaved if there are actual assignments
+                    setHasUnsavedChanges(hasPassAssignments());
                   }
                 }
               }}
@@ -382,7 +392,7 @@ export default function HuntPassAssignment() {
                     variant="outline"
                     size="sm"
                     onClick={() => {
-                      if (hasUnsavedChanges) {
+                      if (hasPassAssignments()) {
                         setShowConfirmDialog(true);
                       } else {
                         navigate("/hunt-invitations");
@@ -535,7 +545,6 @@ export default function HuntPassAssignment() {
                                         setSelectedDay(dayIndex);
                                         setSelectedFieldIndex((passFields[hunter.id]?.[dayIndex]?.length || 0));
                                         setAwaitingAssignment(true);
-                                        setHasUnsavedChanges(true);
                                       }}
                                     >
                                       <Plus className="h-3 w-3" />
@@ -566,7 +575,6 @@ export default function HuntPassAssignment() {
                                             setSelectedDay(dayIndex);
                                             setSelectedFieldIndex(fieldIndex);
                                             setAwaitingAssignment(true);
-                                            setHasUnsavedChanges(true);
                                             
                                             // Clear the field value but keep the field
                                             setPassFields(prev => {
@@ -576,6 +584,8 @@ export default function HuntPassAssignment() {
                                               }
                                               return newFields;
                                             });
+                                            // Update unsaved changes after field is cleared
+                                            setTimeout(() => setHasUnsavedChanges(hasPassAssignments()), 0);
                                           }}
                                         >
                                           <Trash2 className="h-3 w-3" />
@@ -601,7 +611,7 @@ export default function HuntPassAssignment() {
                     <Button 
                       variant="outline" 
                       onClick={() => {
-                        if (hasUnsavedChanges) {
+                        if (hasPassAssignments()) {
                           setShowConfirmDialog(true);
                         } else {
                           navigate("/hunt-invitations");
@@ -636,8 +646,8 @@ export default function HuntPassAssignment() {
                       description: "Passfördelningen har sparats",
                     });
                   }}
-                  className={hasUnsavedChanges ? "bg-black text-white hover:bg-gray-800" : ""}
-                  variant={hasUnsavedChanges ? "default" : "outline"}
+                  className={hasPassAssignments() ? "bg-black text-white hover:bg-gray-800" : ""}
+                  variant={hasPassAssignments() ? "default" : "outline"}
                 >
                   Spara
                 </Button>
