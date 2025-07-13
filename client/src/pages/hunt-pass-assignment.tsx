@@ -91,12 +91,12 @@ export default function HuntPassAssignment() {
   });
 
   const { data: huntingStands = [], isLoading: isStandsLoading } = useQuery({
-    queryKey: ["/api/properties", invitation?.propertyId, "stands"],
+    queryKey: [`/api/properties/${invitation?.propertyId}/stands`],
     enabled: !!invitation?.propertyId,
   });
 
   const { data: huntingAreas = [], isLoading: isAreasLoading } = useQuery({
-    queryKey: ["/api/properties", invitation?.propertyId, "areas"],
+    queryKey: [`/api/properties/${invitation?.propertyId}/areas`],
     enabled: !!invitation?.propertyId,
   });
 
@@ -112,9 +112,13 @@ export default function HuntPassAssignment() {
   }
   if (huntingStands && huntingStands.length > 0) {
     console.log("✅ Hunting stands found:", huntingStands.length, "stands");
+  } else {
+    console.log("❌ No hunting stands found or empty array");
   }
   if (huntingAreas && huntingAreas.length > 0) {
     console.log("✅ Hunting areas found:", huntingAreas.length, "areas");
+  } else {
+    console.log("❌ No hunting areas found or empty array");
   }
 
   const assignStandMutation = useMutation({
@@ -228,7 +232,7 @@ export default function HuntPassAssignment() {
           ))}
           
           {/* Hunting stands */}
-          {showStands && huntingStands
+          {showStands && huntingStands && huntingStands
             .filter((stand: any) => stand.latitude && stand.longitude)
             .filter((stand: any) => 
               standSearchTerm === "" || 
@@ -411,54 +415,60 @@ export default function HuntPassAssignment() {
                             )}
                           </div>
                           
-                          {/* Pass assignment for each day and area */}
-                          {huntingAreas.map((area: any) => (
-                            <div key={area.id} className="border rounded p-2 space-y-2">
-                              <label className="text-xs font-medium text-gray-700">{area.name}</label>
-                              <div className="grid grid-cols-2 gap-2">
-                                <div>
-                                  <label className="text-xs text-gray-500">Dag 1</label>
-                                  <Select
-                                    onValueChange={(value) => {
-                                      // Handle day 1 assignment for this area
-                                      handleAssignStand(hunter.id, [value]);
-                                    }}
-                                  >
-                                    <SelectTrigger className="h-8 text-xs">
-                                      <SelectValue placeholder="Välj pass" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      {huntingStands.map((stand: any) => (
-                                        <SelectItem key={stand.id} value={stand.id.toString()}>
-                                          {stand.name}
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
-                                </div>
-                                <div>
-                                  <label className="text-xs text-gray-500">Dag 2</label>
-                                  <Select
-                                    onValueChange={(value) => {
-                                      // Handle day 2 assignment for this area
-                                      handleAssignStand(hunter.id, [value]);
-                                    }}
-                                  >
-                                    <SelectTrigger className="h-8 text-xs">
-                                      <SelectValue placeholder="Välj pass" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      {huntingStands.map((stand: any) => (
-                                        <SelectItem key={stand.id} value={stand.id.toString()}>
-                                          {stand.name}
-                                        </SelectItem>
-                                      ))}
-                                    </SelectContent>
-                                  </Select>
-                                </div>
+                          {/* Pass assignment - multiple hunts per day */}
+                          <div className="border rounded p-2 space-y-2">
+                            <label className="text-xs font-medium text-gray-700">Passfördelning</label>
+                            <div className="space-y-2">
+                              <div>
+                                <label className="text-xs text-gray-500">Dag 1 - Förmiddag</label>
+                                <input
+                                  type="text"
+                                  placeholder="T.ex. T1, Björkpasset"
+                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  onChange={(e) => {
+                                    // Handle morning hunt assignment
+                                    handleAssignStand(hunter.id, [e.target.value]);
+                                  }}
+                                />
+                              </div>
+                              <div>
+                                <label className="text-xs text-gray-500">Dag 1 - Eftermiddag</label>
+                                <input
+                                  type="text"
+                                  placeholder="T.ex. T2, Tallpasset"
+                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  onChange={(e) => {
+                                    // Handle afternoon hunt assignment
+                                    handleAssignStand(hunter.id, [e.target.value]);
+                                  }}
+                                />
+                              </div>
+                              <div>
+                                <label className="text-xs text-gray-500">Dag 2 - Förmiddag</label>
+                                <input
+                                  type="text"
+                                  placeholder="T.ex. T3, Granpasset"
+                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  onChange={(e) => {
+                                    // Handle day 2 morning hunt assignment
+                                    handleAssignStand(hunter.id, [e.target.value]);
+                                  }}
+                                />
+                              </div>
+                              <div>
+                                <label className="text-xs text-gray-500">Dag 2 - Eftermiddag</label>
+                                <input
+                                  type="text"
+                                  placeholder="T.ex. T4, Ekpasset"
+                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                  onChange={(e) => {
+                                    // Handle day 2 afternoon hunt assignment
+                                    handleAssignStand(hunter.id, [e.target.value]);
+                                  }}
+                                />
                               </div>
                             </div>
-                          ))}
+                          </div>
                         </div>
                       </div>
                     ))
