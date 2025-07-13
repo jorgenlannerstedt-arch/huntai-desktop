@@ -172,6 +172,7 @@ export default function HuntPassAssignment() {
   const [awaitingAssignment, setAwaitingAssignment] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
   
   // Check if there are any actual pass assignments
   const hasPassAssignments = () => {
@@ -180,6 +181,11 @@ export default function HuntPassAssignment() {
         dayFields.some(field => field.trim() !== '')
       )
     );
+  };
+  
+  // Check if current state differs from saved state
+  const hasUnsavedPassAssignments = () => {
+    return JSON.stringify(passFields) !== JSON.stringify(savedPassFields);
   };
 
   if (isLoading) {
@@ -394,7 +400,7 @@ export default function HuntPassAssignment() {
                     variant="outline"
                     size="sm"
                     onClick={() => {
-                      if (hasPassAssignments()) {
+                      if (hasUnsavedPassAssignments()) {
                         setShowConfirmDialog(true);
                       } else {
                         navigate("/hunt-invitations");
@@ -613,7 +619,7 @@ export default function HuntPassAssignment() {
                     <Button 
                       variant="outline" 
                       onClick={() => {
-                        if (hasPassAssignments()) {
+                        if (hasUnsavedPassAssignments()) {
                           setShowConfirmDialog(true);
                         } else {
                           navigate("/hunt-invitations");
@@ -642,14 +648,15 @@ export default function HuntPassAssignment() {
                 <Button 
                   onClick={() => {
                     // Save functionality would go here
+                    setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
                     setHasUnsavedChanges(false);
                     toast({
                       title: "Sparat",
                       description: "Passfördelningen har sparats",
                     });
                   }}
-                  className={hasPassAssignments() ? "bg-black text-white hover:bg-gray-800" : ""}
-                  variant={hasPassAssignments() ? "default" : "outline"}
+                  className={hasUnsavedPassAssignments() ? "bg-black text-white hover:bg-gray-800" : ""}
+                  variant={hasUnsavedPassAssignments() ? "default" : "outline"}
                 >
                   Spara
                 </Button>
