@@ -164,7 +164,10 @@ export default function HuntPassAssignment() {
   const huntDays = calculateHuntDays(invitation?.huntStartDate, invitation?.huntEndDate);
 
   // State for dynamic pass fields
-  const [passFields, setPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({})
+  const [passFields, setPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
+  const [selectedHunter, setSelectedHunter] = useState<number | null>(null);
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
 
   if (isLoading) {
     return (
@@ -261,10 +264,35 @@ export default function HuntPassAssignment() {
               key={stand.id}
               position={[stand.latitude, stand.longitude]}
               icon={huntingStandIcon}
+              eventHandlers={{
+                click: () => {
+                  if (selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
+                    setPassFields(prev => {
+                      const newFields = { ...prev };
+                      if (!newFields[selectedHunter]) {
+                        newFields[selectedHunter] = {};
+                      }
+                      if (!newFields[selectedHunter][selectedDay]) {
+                        newFields[selectedHunter][selectedDay] = [];
+                      }
+                      newFields[selectedHunter][selectedDay][selectedFieldIndex] = stand.name;
+                      return newFields;
+                    });
+                    
+                    // Clear selection after assigning
+                    setSelectedHunter(null);
+                    setSelectedDay(null);
+                    setSelectedFieldIndex(null);
+                  }
+                }
+              }}
             >
               <Popup>
                 <div className="font-semibold">{stand.name}</div>
                 {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                {selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null && (
+                  <div className="text-blue-600 mt-1 text-sm">Klicka för att tilldela detta pass</div>
+                )}
               </Popup>
             </Marker>
           ))}
@@ -497,31 +525,21 @@ export default function HuntPassAssignment() {
                                   {dayFields.map((field, fieldIndex) => (
                                     <div key={fieldIndex}>
                                       <label className="text-xs text-gray-500">Såt {fieldIndex + 1}</label>
-                                      <input
-                                        type="text"
-                                        placeholder="T.ex. T1, Björkpasset"
-                                        value={field}
-                                        className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                        onChange={(e) => {
-                                          const newValue = e.target.value;
-                                          setPassFields(prev => {
-                                            const newFields = { ...prev };
-                                            if (!newFields[hunter.id]) {
-                                              newFields[hunter.id] = {};
-                                            }
-                                            if (!newFields[hunter.id][dayIndex]) {
-                                              newFields[hunter.id][dayIndex] = [];
-                                            }
-                                            newFields[hunter.id][dayIndex][fieldIndex] = newValue;
-                                            return newFields;
-                                          });
-                                          
-                                          // Update the assignment
-                                          const allFields = (passFields[hunter.id] || {})[dayIndex] || [];
-                                          allFields[fieldIndex] = newValue;
-                                          handleAssignStand(hunter.id, allFields.filter(f => f.trim() !== ''));
-                                        }}
-                                      />
+                                      <div className="space-y-1">
+                                        <p className="text-xs text-gray-600 italic">Markera ett pass på kartan</p>
+                                        <input
+                                          type="text"
+                                          value={field}
+                                          readOnly
+                                          placeholder="Inget pass markerat"
+                                          className="w-full h-8 px-2 text-xs border border-gray-300 rounded bg-gray-50 cursor-pointer"
+                                          onClick={() => {
+                                            setSelectedHunter(hunter.id);
+                                            setSelectedDay(dayIndex);
+                                            setSelectedFieldIndex(fieldIndex);
+                                          }}
+                                        />
+                                      </div>
                                     </div>
                                   ))}
                                 </div>
