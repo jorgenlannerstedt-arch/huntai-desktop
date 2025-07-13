@@ -174,6 +174,31 @@ export default function HuntPassAssignment() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
   
+  // Load existing pass assignments when invitation data is loaded
+  useEffect(() => {
+    if (invitation?.recipients) {
+      const loadedPassFields: {[hunterId: number]: {[dayIndex: number]: string[]}} = {};
+      
+      invitation.recipients.forEach((recipient: any) => {
+        if (recipient.assignedStands && recipient.assignedStands.length > 0) {
+          loadedPassFields[recipient.id] = {};
+          
+          recipient.assignedStands.forEach((stand: any) => {
+            const dayIndex = (stand.day || 1) - 1; // Convert 1-based to 0-based
+            if (!loadedPassFields[recipient.id][dayIndex]) {
+              loadedPassFields[recipient.id][dayIndex] = [];
+            }
+            loadedPassFields[recipient.id][dayIndex].push(stand.standName);
+          });
+        }
+      });
+      
+      setPassFields(loadedPassFields);
+      setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
+      console.log('📋 Loaded existing pass assignments:', loadedPassFields);
+    }
+  }, [invitation]);
+  
   // Check if there are any actual pass assignments
   const hasPassAssignments = () => {
     return Object.values(passFields).some(hunterFields => 
