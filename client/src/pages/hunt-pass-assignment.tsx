@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain } from "lucide-react";
+import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // Fix Leaflet icon issue
@@ -54,6 +55,7 @@ export default function HuntPassAssignment() {
   const [showBoundaries, setShowBoundaries] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
+  const [standSearchTerm, setStandSearchTerm] = useState("");
 
   // Clear any cached data on mount
   useEffect(() => {
@@ -103,26 +105,16 @@ export default function HuntPassAssignment() {
   const propertyData = invitation?.property || (Array.isArray(property) ? property[0] : property);
 
   // Debug logging for troubleshooting
-  console.log("🔍 Debug - Current invitation data:", invitation);
-  console.log("🔍 Debug - Current property data:", propertyData);
-  console.log("🔍 Debug - Current hunting stands:", huntingStands);
-  console.log("🔍 Debug - Current hunting areas:", huntingAreas);
-  console.log("🔍 Debug - Show boundaries:", showBoundaries);
-  console.log("🔍 Debug - Show areas:", showAreas);
-  console.log("🔍 Debug - Show stands:", showStands);
-  
   if (propertyData?.boundaryCoordinates) {
-    console.log("✅ Boundary coordinates found (camelCase):", propertyData.boundaryCoordinates.length, "points");
+    console.log("✅ Boundary coordinates found:", propertyData.boundaryCoordinates.length, "points");
   } else if (propertyData?.boundary_coordinates) {
-    console.log("✅ Boundary coordinates found (snake_case):", propertyData.boundary_coordinates.length, "points");
-  } else {
-    console.log("❌ No boundary coordinates found");
-    console.log("❌ Property data keys:", propertyData ? Object.keys(propertyData) : 'no property data');
+    console.log("✅ Boundary coordinates found:", propertyData.boundary_coordinates.length, "points");
   }
   if (huntingStands && huntingStands.length > 0) {
     console.log("✅ Hunting stands found:", huntingStands.length, "stands");
-  } else {
-    console.log("❌ No hunting stands found");
+  }
+  if (huntingAreas && huntingAreas.length > 0) {
+    console.log("✅ Hunting areas found:", huntingAreas.length, "areas");
   }
 
   const assignStandMutation = useMutation({
@@ -236,7 +228,13 @@ export default function HuntPassAssignment() {
           ))}
           
           {/* Hunting stands */}
-          {showStands && huntingStands.filter((stand: any) => stand.latitude && stand.longitude).map((stand: any) => (
+          {showStands && huntingStands
+            .filter((stand: any) => stand.latitude && stand.longitude)
+            .filter((stand: any) => 
+              standSearchTerm === "" || 
+              stand.name.toLowerCase().includes(standSearchTerm.toLowerCase())
+            )
+            .map((stand: any) => (
             <Marker
               key={stand.id}
               position={[stand.latitude, stand.longitude]}
@@ -286,7 +284,7 @@ export default function HuntPassAssignment() {
                     Passfördelning
                   </h3>
                   <p className="text-sm text-gray-600 mt-1">
-                    {propertyData?.name || 'Jaktmark'}
+                    {invitation?.title || propertyData?.name || 'Jaktmark'}
                   </p>
                 </div>
                 <div className="flex gap-2">
@@ -320,31 +318,57 @@ export default function HuntPassAssignment() {
                       <Mountain className="h-4 w-4 text-orange-500" />
                       <span className="text-sm">Område</span>
                     </div>
-                    <Switch
-                      checked={showBoundaries}
-                      onCheckedChange={setShowBoundaries}
-                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowBoundaries(!showBoundaries)}
+                      className="h-8 w-8 p-0"
+                    >
+                      {showBoundaries ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                    </Button>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-green-500" />
                       <span className="text-sm">Såt</span>
                     </div>
-                    <Switch
-                      checked={showAreas}
-                      onCheckedChange={setShowAreas}
-                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowAreas(!showAreas)}
+                      className="h-8 w-8 p-0"
+                    >
+                      {showAreas ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                    </Button>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Target className="h-4 w-4 text-green-600" />
                       <span className="text-sm">Jaktpass</span>
                     </div>
-                    <Switch
-                      checked={showStands}
-                      onCheckedChange={setShowStands}
-                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowStands(!showStands)}
+                      className="h-8 w-8 p-0"
+                    >
+                      {showStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                    </Button>
                   </div>
+                  {showStands && (
+                    <div className="mt-2 pl-6">
+                      <div className="relative">
+                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <input
+                          type="text"
+                          placeholder="Sök pass..."
+                          value={standSearchTerm}
+                          onChange={(e) => setStandSearchTerm(e.target.value)}
+                          className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -364,8 +388,17 @@ export default function HuntPassAssignment() {
                     acceptedHunters.map((hunter: any) => (
                       <div key={hunter.id} className="border rounded-lg p-3 space-y-3">
                         <div className="flex items-center justify-between">
-                          <div>
-                            <p className="font-medium text-gray-900">{hunter.recipientName}</p>
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+                              {hunter.profilePicture ? (
+                                <img src={hunter.profilePicture} alt={hunter.recipientName} className="w-8 h-8 rounded-full object-cover" />
+                              ) : (
+                                <User className="h-4 w-4 text-gray-500" />
+                              )}
+                            </div>
+                            <div>
+                              <p className="font-bold text-sm text-gray-900">{hunter.recipientName}</p>
+                            </div>
                           </div>
                         </div>
                         
@@ -386,26 +419,54 @@ export default function HuntPassAssignment() {
                             )}
                           </div>
                           
-                          <Select
-                            onValueChange={(value) => {
-                              const currentStands = hunter.assignedStands || [];
-                              const newStands = currentStands.includes(value) 
-                                ? currentStands.filter((s: string) => s !== value)
-                                : [...currentStands, value];
-                              handleAssignStand(hunter.id, newStands);
-                            }}
-                          >
-                            <SelectTrigger className="h-8 text-xs">
-                              <SelectValue placeholder="Välj pass" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {huntingStands.map((stand: any) => (
-                                <SelectItem key={stand.id} value={stand.id.toString()}>
-                                  {stand.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
+                          {/* Pass assignment for each day and area */}
+                          {huntingAreas.map((area: any) => (
+                            <div key={area.id} className="border rounded p-2 space-y-2">
+                              <label className="text-xs font-medium text-gray-700">{area.name}</label>
+                              <div className="grid grid-cols-2 gap-2">
+                                <div>
+                                  <label className="text-xs text-gray-500">Dag 1</label>
+                                  <Select
+                                    onValueChange={(value) => {
+                                      // Handle day 1 assignment for this area
+                                      handleAssignStand(hunter.id, [value]);
+                                    }}
+                                  >
+                                    <SelectTrigger className="h-8 text-xs">
+                                      <SelectValue placeholder="Välj pass" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      {huntingStands.map((stand: any) => (
+                                        <SelectItem key={stand.id} value={stand.id.toString()}>
+                                          {stand.name}
+                                        </SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                                <div>
+                                  <label className="text-xs text-gray-500">Dag 2</label>
+                                  <Select
+                                    onValueChange={(value) => {
+                                      // Handle day 2 assignment for this area
+                                      handleAssignStand(hunter.id, [value]);
+                                    }}
+                                  >
+                                    <SelectTrigger className="h-8 text-xs">
+                                      <SelectValue placeholder="Välj pass" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      {huntingStands.map((stand: any) => (
+                                        <SelectItem key={stand.id} value={stand.id.toString()}>
+                                          {stand.name}
+                                        </SelectItem>
+                                      ))}
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     ))
