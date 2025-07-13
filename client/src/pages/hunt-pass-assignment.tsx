@@ -96,30 +96,12 @@ export default function HuntPassAssignment() {
   // Use property data from invitation if available, otherwise use separate query
   const propertyData = property || invitation?.property;
 
-  // Debug logging
-  console.log("Debug - invitation data:", invitation);
-  console.log("Debug - invitation is array:", Array.isArray(invitation));
-  console.log("Debug - query URL:", `/api/hunt-invitations/${id}`);
-  console.log("Debug - property data:", property);
-  console.log("Debug - huntingStands data:", huntingStands);
-  console.log("Debug - invitation.property:", invitation?.property);
-  console.log("Debug - invitation.recipients:", invitation?.recipients);
-  
-  // Debug hunting stands coordinates
-  if (huntingStands && huntingStands.length > 0) {
-    console.log("Debug - hunting stands coordinates:", huntingStands.map((s: any) => ({
-      id: s.id,
-      name: s.name,
-      latitude: s.latitude,
-      longitude: s.longitude,
-      hasValidCoords: !!(s.latitude && s.longitude)
-    })));
+  // Debug logging for troubleshooting
+  if (propertyData?.boundary_coordinates) {
+    console.log("✅ Boundary coordinates found:", propertyData.boundary_coordinates.length, "points");
   }
-
-  // Debug boundary coordinates
-  if (propertyData?.boundaryCoordinates) {
-    console.log("Debug - boundary coordinates:", propertyData.boundaryCoordinates);
-    console.log("Debug - boundary length:", propertyData.boundaryCoordinates.length);
+  if (huntingStands && huntingStands.length > 0) {
+    console.log("✅ Hunting stands found:", huntingStands.length, "stands");
   }
 
   const assignStandMutation = useMutation({
@@ -192,9 +174,13 @@ export default function HuntPassAssignment() {
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
         <MapContainer
-          center={propertyData?.centerLatitude && propertyData?.centerLongitude 
-            ? [propertyData.centerLatitude, propertyData.centerLongitude] 
-            : [59.290707, 18.388554]}
+          center={
+            (propertyData?.centerLatitude && propertyData?.centerLongitude) 
+              ? [propertyData.centerLatitude, propertyData.centerLongitude]
+              : (propertyData?.center_latitude && propertyData?.center_longitude)
+              ? [propertyData.center_latitude, propertyData.center_longitude]
+              : [59.290707, 18.388554]
+          }
           zoom={15}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
@@ -205,9 +191,9 @@ export default function HuntPassAssignment() {
           />
           
           {/* Property boundaries */}
-          {showBoundaries && propertyData?.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0 && (
+          {showBoundaries && (propertyData?.boundaryCoordinates || propertyData?.boundary_coordinates) && (propertyData.boundaryCoordinates?.length > 0 || propertyData.boundary_coordinates?.length > 0) && (
             <Polygon
-              positions={propertyData.boundaryCoordinates}
+              positions={propertyData.boundaryCoordinates || propertyData.boundary_coordinates}
               color="#f97316"
               weight={2}
               fillOpacity={0.1}
@@ -218,7 +204,7 @@ export default function HuntPassAssignment() {
           {showAreas && property?.huntingAreas && property.huntingAreas.map((area: any, index: number) => (
             <Polygon
               key={index}
-              positions={area.coordinates}
+              positions={area.coordinates || area.boundary_coordinates}
               color="#16a34a"
               weight={2}
               fillOpacity={0.2}
