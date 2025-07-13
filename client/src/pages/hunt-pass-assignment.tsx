@@ -55,7 +55,7 @@ export default function HuntPassAssignment() {
   const [showBoundaries, setShowBoundaries] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
-  const [showStandNames, setShowStandNames] = useState(true);
+  const [showStandNames, setShowStandNames] = useState(false);
   const [standSearchTerm, setStandSearchTerm] = useState("");
 
   // Clear any cached data on mount
@@ -267,18 +267,19 @@ export default function HuntPassAssignment() {
                 className: 'stand-name-label',
                 html: `<div style="
                   background-color: rgba(255, 255, 255, 0.9);
-                  padding: 2px 4px;
-                  border-radius: 3px;
-                  font-size: 10px;
+                  padding: 4px 8px;
+                  border-radius: 4px;
+                  font-size: 12px;
                   font-weight: bold;
                   color: #16a34a;
                   text-align: center;
                   white-space: nowrap;
                   border: 1px solid #16a34a;
-                  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+                  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                  min-width: 60px;
                 ">${stand.name}</div>`,
                 iconSize: [0, 0],
-                iconAnchor: [0, -10]
+                iconAnchor: [0, -15]
               })}
             />
           ))}
