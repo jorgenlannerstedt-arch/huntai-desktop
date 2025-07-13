@@ -613,7 +613,7 @@ export default function HuntPassAssignment() {
               </div>
               
               {/* Action buttons */}
-              <div className="flex gap-2 mt-6 justify-end">
+              <div className="flex gap-2 mt-6 justify-end mb-4">
                 <AlertDialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
                   <AlertDialogTrigger asChild>
                     <Button 
@@ -653,6 +653,7 @@ export default function HuntPassAssignment() {
                     toast({
                       title: "Sparat",
                       description: "Passfördelningen har sparats",
+                      duration: 2000,
                     });
                   }}
                   className={hasUnsavedPassAssignments() ? "bg-black text-white hover:bg-gray-800" : ""}
