@@ -97,11 +97,22 @@ export default function HuntPassAssignment() {
   const propertyData = property || invitation?.property;
 
   // Debug logging for troubleshooting
+  console.log("🔍 Debug - Current invitation data:", invitation);
+  console.log("🔍 Debug - Current property data:", propertyData);
+  console.log("🔍 Debug - Current hunting stands:", huntingStands);
+  console.log("🔍 Debug - Show boundaries:", showBoundaries);
+  console.log("🔍 Debug - Show areas:", showAreas);
+  console.log("🔍 Debug - Show stands:", showStands);
+  
   if (propertyData?.boundary_coordinates) {
     console.log("✅ Boundary coordinates found:", propertyData.boundary_coordinates.length, "points");
+  } else {
+    console.log("❌ No boundary coordinates found");
   }
   if (huntingStands && huntingStands.length > 0) {
     console.log("✅ Hunting stands found:", huntingStands.length, "stands");
+  } else {
+    console.log("❌ No hunting stands found");
   }
 
   const assignStandMutation = useMutation({
