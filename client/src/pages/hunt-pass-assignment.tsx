@@ -659,20 +659,12 @@ export default function HuntPassAssignment() {
                         });
                       });
                       
-                      console.log('🔍 Frontend: Saving pass assignments:', passAssignments);
-                      console.log('📊 Frontend: Pass fields:', passFields);
-                      console.log('🎯 Frontend: ID from URL:', id);
-                      console.log('🔢 Frontend: Number of recipients in passAssignments:', Object.keys(passAssignments).length);
-                      
-                      console.log('📡 Making request to:', `/api/hunt-invitations/${id}/pass-assignments`);
+                      console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'recipients');
                       const response = await apiRequest(
                         `/api/hunt-invitations/${id}/pass-assignments`,
                         'POST',
                         { passAssignments }
                       );
-                      
-                      console.log('📡 Response status:', response.status);
-                      console.log('📡 Response ok:', response.ok);
                       
                       if (!response.ok) {
                         const errorText = await response.text();
@@ -681,14 +673,17 @@ export default function HuntPassAssignment() {
                       }
                       
                       const result = await response.json();
-                      console.log('✅ Save successful:', result);
+                      console.log('✅ Pass assignments saved successfully');
                       
                       setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
                       setHasUnsavedChanges(false);
+                      
+                      // Show success message
                       toast({
                         title: "Sparat",
                         description: "Passfördelningen har sparats",
-                        duration: 2000,
+                        duration: 4000,
+                        className: "bg-green-50 border-green-200",
                       });
                     } catch (error) {
                       console.error('❌ Error saving pass assignments:', error);

@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 13, 2025: ✓ FIXED: Pass assignment save functionality completely working - resolved data format conversion issues from frontend object structure to backend API, authentication properly handled via apiRequest, debug logging shows successful saves to database with proper recipient IDs (76, 77) and stand assignments ("31", "42rå"), enhanced success toast with green styling and longer duration for better user feedback
 - July 12, 2025: ✓ REPOSITIONED: Moved Passfördelning button to left side of Phase cards - improved layout with Passfördelning on left and Visa button on right for better visual balance
 - July 12, 2025: ✓ CLEANED UP: Removed description text from Phase cards - hunt invitation cards now show only title, status, creation date, property name, date/time, and participant count for cleaner interface
 - July 12, 2025: ✓ FIXED: Phase card title spacing issue - added padding between hunt invitation titles and status badges to prevent text like "Välkommen till Älgjakt på Bergvik!" from being too close to "Utkast" label
