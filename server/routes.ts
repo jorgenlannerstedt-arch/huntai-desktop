@@ -3116,11 +3116,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/hunt-invitations/:id", isAuthenticated, async (req: any, res) => {
     try {
       const invitationId = parseInt(req.params.id);
+      console.log("🔍 Server: Fetching hunt invitation ID:", invitationId);
       const invitation = await storage.getHuntInvitation(invitationId);
       
       if (!invitation) {
+        console.log("❌ Server: Hunt invitation not found for ID:", invitationId);
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
+      
+      console.log("✅ Server: Found invitation, property:", invitation.property?.name, "recipients:", invitation.recipients?.length);
       
       // Format response with proper serialization
       const serializedInvitation = {
@@ -3135,6 +3139,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         property: invitation.property || null,
       };
       
+      console.log("📤 Server: Sending serialized invitation with property:", serializedInvitation.property?.name);
       res.json(serializedInvitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);

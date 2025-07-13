@@ -57,20 +57,23 @@ export default function HuntPassAssignment() {
   }, [queryClient]);
 
   const { data: invitation, isLoading } = useQuery({
-    queryKey: [`/api/hunt-invitations/${id}`],
+    queryKey: [`/api/hunt-invitations/${id}`, id],
     enabled: !!id,
     staleTime: 0,
     refetchOnMount: true,
     queryFn: async () => {
-      console.log("Fetching invitation with URL:", `/api/hunt-invitations/${id}`);
-      const response = await fetch(`/api/hunt-invitations/${id}`, {
+      console.log("🔍 Client: Fetching invitation with URL:", `/api/hunt-invitations/${id}`);
+      const response = await fetch(`/api/hunt-invitations/${id}?t=${Date.now()}`, {
         credentials: "include",
       });
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       const data = await response.json();
-      console.log("API response:", data);
+      console.log("📥 Client: API response:", data);
+      console.log("📥 Client: Is array?", Array.isArray(data));
+      console.log("📥 Client: Property data:", data.property);
+      console.log("📥 Client: Recipients:", data.recipients);
       return data;
     },
   });
