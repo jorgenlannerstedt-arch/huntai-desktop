@@ -278,8 +278,11 @@ export default function HuntPassAssignment() {
               position={[stand.latitude, stand.longitude]}
               icon={huntingStandIcon}
               eventHandlers={{
-                click: () => {
+                click: (e) => {
                   if (awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
+                    // Prevent popup from opening when assigning pass
+                    e.target.closePopup();
+                    
                     setPassFields(prev => {
                       const newFields = { ...prev };
                       if (!newFields[selectedHunter]) {
@@ -303,10 +306,12 @@ export default function HuntPassAssignment() {
                 }
               }}
             >
-              <Popup>
-                <div className="font-semibold">{stand.name}</div>
-                {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-              </Popup>
+              {!awaitingAssignment && (
+                <Popup>
+                  <div className="font-semibold">{stand.name}</div>
+                  {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                </Popup>
+              )}
             </Marker>
           ))}
           
