@@ -487,9 +487,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
           {/* Header */}
           <div className="space-y-2">
             <div className="flex items-start justify-between">
-              <h3 className="text-lg font-semibold text-gray-900 leading-tight pr-4">
-                {phase === 'execute' ? invitation.title : 'Jaktinbjudan'}
-              </h3>
+              <h3 className="text-lg font-semibold text-gray-900 leading-tight pr-4">{invitation.title}</h3>
               <Badge className={`${getStatusColor(invitation.status)} ${(invitation.status === 'active' || invitation.status === 'aktiv') ? 'pulse-green' : ''} flex-shrink-0`}>
                 {getStatusText(invitation.status)}
               </Badge>
