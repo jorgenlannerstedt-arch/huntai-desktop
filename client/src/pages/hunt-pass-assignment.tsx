@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -51,9 +51,28 @@ export default function HuntPassAssignment() {
   const queryClient = useQueryClient();
   const [showSidebar, setShowSidebar] = useState(true);
 
+  // Clear any cached data on mount
+  useEffect(() => {
+    queryClient.removeQueries({ queryKey: ["/api/hunt-invitations"] });
+  }, [queryClient]);
+
   const { data: invitation, isLoading } = useQuery({
     queryKey: [`/api/hunt-invitations/${id}`],
     enabled: !!id,
+    staleTime: 0,
+    refetchOnMount: true,
+    queryFn: async () => {
+      console.log("Fetching invitation with URL:", `/api/hunt-invitations/${id}`);
+      const response = await fetch(`/api/hunt-invitations/${id}`, {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data = await response.json();
+      console.log("API response:", data);
+      return data;
+    },
   });
 
   const { data: property, isLoading: isPropertyLoading } = useQuery({
@@ -71,6 +90,8 @@ export default function HuntPassAssignment() {
 
   // Debug logging
   console.log("Debug - invitation data:", invitation);
+  console.log("Debug - invitation is array:", Array.isArray(invitation));
+  console.log("Debug - query URL:", `/api/hunt-invitations/${id}`);
   console.log("Debug - property data:", property);
   console.log("Debug - huntingStands data:", huntingStands);
   console.log("Debug - invitation.property:", invitation?.property);
