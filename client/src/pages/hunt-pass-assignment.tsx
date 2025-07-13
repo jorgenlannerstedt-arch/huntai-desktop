@@ -163,6 +163,9 @@ export default function HuntPassAssignment() {
 
   const huntDays = calculateHuntDays(invitation?.huntStartDate, invitation?.huntEndDate);
 
+  // State for dynamic pass fields
+  const [passFields, setPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({})
+
   if (isLoading) {
     return (
       <div className="h-screen flex items-center justify-center bg-gray-50">
@@ -458,107 +461,72 @@ export default function HuntPassAssignment() {
                           </div>
                         </div>
                         
-                        <div className="space-y-2">
-                          <label className="text-sm font-medium text-gray-700">Tilldelade pass:</label>
-                          <div className="flex flex-wrap gap-1">
-                            {hunter.assignedStands && hunter.assignedStands.length > 0 ? (
-                              hunter.assignedStands.map((standId: string) => {
-                                const stand = huntingStands.find((s: any) => s.id === parseInt(standId));
-                                return (
-                                  <Badge key={standId} variant="secondary" className="text-xs">
-                                    {stand?.name || standId}
-                                  </Badge>
-                                );
-                              })
-                            ) : (
-                              <span className="text-xs text-gray-500">Inga pass tilldelade</span>
-                            )}
-                          </div>
-                          
-                          {/* Pass assignment - dynamic based on hunt days */}
-                          <div className="border rounded p-2 space-y-2">
-                            <label className="text-xs font-medium text-gray-700">Tilldelade pass</label>
-                            <div className="space-y-2">
-                              {huntDays === 1 ? (
-                                <div className="space-y-2">
+                        {/* Pass assignment - dynamic based on hunt days */}
+                        <div className="border rounded p-2 space-y-2">
+                          <div className="space-y-2">
+                            {Array.from({ length: huntDays }, (_, dayIndex) => {
+                              const hunterFields = passFields[hunter.id] || {};
+                              const dayFields = hunterFields[dayIndex] || [];
+                              
+                              return (
+                                <div key={dayIndex} className="space-y-2">
                                   <div className="flex items-center justify-between">
-                                    <span className="text-xs font-bold text-gray-700">Dag 1</span>
+                                    <span className="text-xs font-bold text-gray-700">Dag {dayIndex + 1}</span>
                                     <Button
                                       size="sm"
                                       variant="outline"
                                       className="h-6 w-6 p-0"
                                       onClick={() => {
-                                        // Add pass functionality
+                                        setPassFields(prev => {
+                                          const newFields = { ...prev };
+                                          if (!newFields[hunter.id]) {
+                                            newFields[hunter.id] = {};
+                                          }
+                                          if (!newFields[hunter.id][dayIndex]) {
+                                            newFields[hunter.id][dayIndex] = [];
+                                          }
+                                          newFields[hunter.id][dayIndex].push('');
+                                          return newFields;
+                                        });
                                       }}
                                     >
                                       <Plus className="h-3 w-3" />
                                     </Button>
                                   </div>
-                                  <div>
-                                    <label className="text-xs text-gray-500">Förmiddag</label>
-                                    <input
-                                      type="text"
-                                      placeholder="T.ex. T1, Björkpasset"
-                                      className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                      onChange={(e) => {
-                                        handleAssignStand(hunter.id, [e.target.value]);
-                                      }}
-                                    />
-                                  </div>
-                                  <div>
-                                    <label className="text-xs text-gray-500">Eftermiddag</label>
-                                    <input
-                                      type="text"
-                                      placeholder="T.ex. T2, Tallpasset"
-                                      className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                      onChange={(e) => {
-                                        handleAssignStand(hunter.id, [e.target.value]);
-                                      }}
-                                    />
-                                  </div>
-                                </div>
-                              ) : (
-                                Array.from({ length: huntDays }, (_, dayIndex) => (
-                                  <div key={dayIndex} className="space-y-2">
-                                    <div className="flex items-center justify-between">
-                                      <span className="text-xs font-bold text-gray-700">Dag {dayIndex + 1}</span>
-                                      <Button
-                                        size="sm"
-                                        variant="outline"
-                                        className="h-6 w-6 p-0"
-                                        onClick={() => {
-                                          // Add pass functionality
-                                        }}
-                                      >
-                                        <Plus className="h-3 w-3" />
-                                      </Button>
-                                    </div>
-                                    <div>
-                                      <label className="text-xs text-gray-500">Förmiddag</label>
+                                  
+                                  {dayFields.map((field, fieldIndex) => (
+                                    <div key={fieldIndex}>
+                                      <label className="text-xs text-gray-500">Såt {fieldIndex + 1}</label>
                                       <input
                                         type="text"
                                         placeholder="T.ex. T1, Björkpasset"
+                                        value={field}
                                         className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                                         onChange={(e) => {
-                                          handleAssignStand(hunter.id, [e.target.value]);
+                                          const newValue = e.target.value;
+                                          setPassFields(prev => {
+                                            const newFields = { ...prev };
+                                            if (!newFields[hunter.id]) {
+                                              newFields[hunter.id] = {};
+                                            }
+                                            if (!newFields[hunter.id][dayIndex]) {
+                                              newFields[hunter.id][dayIndex] = [];
+                                            }
+                                            newFields[hunter.id][dayIndex][fieldIndex] = newValue;
+                                            return newFields;
+                                          });
+                                          
+                                          // Update the assignment
+                                          const allFields = (passFields[hunter.id] || {})[dayIndex] || [];
+                                          allFields[fieldIndex] = newValue;
+                                          handleAssignStand(hunter.id, allFields.filter(f => f.trim() !== ''));
                                         }}
                                       />
                                     </div>
-                                    <div>
-                                      <label className="text-xs text-gray-500">Eftermiddag</label>
-                                      <input
-                                        type="text"
-                                        placeholder="T.ex. T2, Tallpasset"
-                                        className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                        onChange={(e) => {
-                                          handleAssignStand(hunter.id, [e.target.value]);
-                                        }}
-                                      />
-                                    </div>
-                                  </div>
-                                ))
-                              )}
-                            </div>
+                                  ))}
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
