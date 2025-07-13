@@ -661,6 +661,9 @@ export default function HuntPassAssignment() {
                         passAssignments[field.recipientId][field.dayIndex].push(field.standName);
                       });
                       
+                      console.log('🔍 Frontend: Saving pass assignments:', passAssignments);
+                      console.log('📊 Frontend: Pass fields:', passFields);
+                      
                       const response = await fetch(`/api/hunt-invitations/${invitationId}/pass-assignments`, {
                         method: 'POST',
                         headers: {
@@ -670,8 +673,13 @@ export default function HuntPassAssignment() {
                       });
                       
                       if (!response.ok) {
-                        throw new Error('Failed to save pass assignments');
+                        const errorData = await response.json();
+                        console.error('❌ Server error:', errorData);
+                        throw new Error(`Server error: ${errorData.message || 'Unknown error'}`);
                       }
+                      
+                      const result = await response.json();
+                      console.log('✅ Save successful:', result);
                       
                       setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
                       setHasUnsavedChanges(false);
@@ -681,7 +689,7 @@ export default function HuntPassAssignment() {
                         duration: 2000,
                       });
                     } catch (error) {
-                      console.error('Error saving pass assignments:', error);
+                      console.error('❌ Error saving pass assignments:', error);
                       toast({
                         title: "Fel",
                         description: "Kunde inte spara passfördelningen",

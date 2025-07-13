@@ -3647,16 +3647,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const { passAssignments } = req.body;
       
+      console.log('🔍 Saving pass assignments for invitation:', invitationId);
+      console.log('📊 Pass assignments data:', JSON.stringify(passAssignments, null, 2));
+      
       // Verify user owns this invitation
       const invitation = await storage.getHuntInvitation(invitationId);
       if (!invitation || invitation.creatorId !== userId) {
+        console.log('❌ Access denied - user:', userId, 'invitation creator:', invitation?.creatorId);
         return res.status(403).json({ message: "Access denied" });
       }
+      
+      console.log('✅ Access granted, processing', Object.keys(passAssignments).length, 'recipients');
       
       // Update each recipient's assigned stands
       for (const [recipientId, assignments] of Object.entries(passAssignments)) {
         const recipientIdNum = parseInt(recipientId);
         const assignedStands = [];
+        
+        console.log('📝 Processing recipient:', recipientIdNum, 'with assignments:', assignments);
         
         // Convert the day-based assignments to the expected format
         for (const [dayIndex, stands] of Object.entries(assignments as {[key: string]: string[]})) {
@@ -3673,15 +3681,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
           });
         }
         
+        console.log('💾 Saving assigned stands for recipient', recipientIdNum, ':', assignedStands);
+        
         // Update the recipient's assigned stands
         await db.update(huntInvitationRecipients)
           .set({ assignedStands: assignedStands })
           .where(eq(huntInvitationRecipients.id, recipientIdNum));
       }
       
+      console.log('✅ Pass assignments saved successfully');
       res.json({ success: true });
     } catch (error) {
-      console.error("Error saving pass assignments:", error);
+      console.error("❌ Error saving pass assignments:", error);
       res.status(500).json({ message: "Misslyckades att spara passfördelning" });
     }
   });
