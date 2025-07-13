@@ -66,6 +66,13 @@ export default function HuntPassAssignment() {
     enabled: !!invitation?.propertyId,
   });
 
+  // Debug logging
+  console.log("Debug - invitation data:", invitation);
+  console.log("Debug - property data:", property);
+  console.log("Debug - huntingStands data:", huntingStands);
+  console.log("Debug - invitation.property:", invitation?.property);
+  console.log("Debug - invitation.recipients:", invitation?.recipients);
+
   const assignStandMutation = useMutation({
     mutationFn: async ({ recipientId, standIds }: { recipientId: number; standIds: string[] }) => {
       return await apiRequest(`/api/hunt-invitations/${id}/assign-stands`, "POST", {
