@@ -3640,6 +3640,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Save pass assignments for hunt invitation
+  app.post('/api/hunt-invitations/:id/pass-assignments', isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.id);
+      const userId = req.user.claims.sub;
+      const { passAssignments } = req.body;
+      
+      // Verify user owns this invitation
+      const invitation = await storage.getHuntInvitation(invitationId);
+      if (!invitation || invitation.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Update each recipient's assigned stands
+      for (const [recipientId, assignments] of Object.entries(passAssignments)) {
+        const recipientIdNum = parseInt(recipientId);
+        const assignedStands = [];
+        
+        // Convert the day-based assignments to the expected format
+        for (const [dayIndex, stands] of Object.entries(assignments as {[key: string]: string[]})) {
+          const dayNum = parseInt(dayIndex);
+          stands.forEach((standName, index) => {
+            if (standName.trim()) {
+              assignedStands.push({
+                standName: standName.trim(),
+                day: dayNum + 1, // Convert 0-based to 1-based
+                satNumber: index + 1,
+                description: ''
+              });
+            }
+          });
+        }
+        
+        // Update the recipient's assigned stands
+        await db.update(huntInvitationRecipients)
+          .set({ assignedStands: assignedStands })
+          .where(eq(huntInvitationRecipients.id, recipientIdNum));
+      }
+      
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error saving pass assignments:", error);
+      res.status(500).json({ message: "Misslyckades att spara passfördelning" });
+    }
+  });
+
   app.put("/api/hunt-invitation-recipients/:id/rsvp", async (req, res) => {
     try {
       const recipientId = parseInt(req.params.id);

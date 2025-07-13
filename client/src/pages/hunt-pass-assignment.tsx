@@ -646,15 +646,49 @@ export default function HuntPassAssignment() {
                 </AlertDialog>
                 
                 <Button 
-                  onClick={() => {
-                    // Save functionality would go here
-                    setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
-                    setHasUnsavedChanges(false);
-                    toast({
-                      title: "Sparat",
-                      description: "Passfördelningen har sparats",
-                      duration: 2000,
-                    });
+                  onClick={async () => {
+                    try {
+                      // Convert passFields to the format expected by the API
+                      const passAssignments: {[recipientId: string]: {[dayIndex: string]: string[]}} = {};
+                      
+                      passFields.forEach(field => {
+                        if (!passAssignments[field.recipientId]) {
+                          passAssignments[field.recipientId] = {};
+                        }
+                        if (!passAssignments[field.recipientId][field.dayIndex]) {
+                          passAssignments[field.recipientId][field.dayIndex] = [];
+                        }
+                        passAssignments[field.recipientId][field.dayIndex].push(field.standName);
+                      });
+                      
+                      const response = await fetch(`/api/hunt-invitations/${invitationId}/pass-assignments`, {
+                        method: 'POST',
+                        headers: {
+                          'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ passAssignments }),
+                      });
+                      
+                      if (!response.ok) {
+                        throw new Error('Failed to save pass assignments');
+                      }
+                      
+                      setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
+                      setHasUnsavedChanges(false);
+                      toast({
+                        title: "Sparat",
+                        description: "Passfördelningen har sparats",
+                        duration: 2000,
+                      });
+                    } catch (error) {
+                      console.error('Error saving pass assignments:', error);
+                      toast({
+                        title: "Fel",
+                        description: "Kunde inte spara passfördelningen",
+                        duration: 2000,
+                        variant: "destructive",
+                      });
+                    }
                   }}
                   className={hasUnsavedPassAssignments() ? "bg-black text-white hover:bg-gray-800" : ""}
                   variant={hasUnsavedPassAssignments() ? "default" : "outline"}
