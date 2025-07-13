@@ -595,7 +595,7 @@ export default function HuntPassAssignment() {
               </div>
               
               {/* Action buttons */}
-              <div className="flex gap-2 mt-6">
+              <div className="flex gap-2 mt-6 justify-end">
                 <AlertDialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
                   <AlertDialogTrigger asChild>
                     <Button 
@@ -636,7 +636,8 @@ export default function HuntPassAssignment() {
                       description: "Passfördelningen har sparats",
                     });
                   }}
-                  className="bg-black text-white hover:bg-gray-800"
+                  className={hasUnsavedChanges ? "bg-black text-white hover:bg-gray-800" : ""}
+                  variant={hasUnsavedChanges ? "default" : "outline"}
                 >
                   Spara
                 </Button>
