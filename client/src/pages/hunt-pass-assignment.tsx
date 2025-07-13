@@ -278,6 +278,7 @@ export default function HuntPassAssignment() {
                   box-shadow: 0 1px 2px rgba(0,0,0,0.2);
                   width: auto;
                   display: inline-block;
+                  transform: translateX(-50%);
                 ">${stand.name}</div>`,
                 iconSize: [0, 0],
                 iconAnchor: [0, 22]
