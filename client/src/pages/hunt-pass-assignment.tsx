@@ -291,14 +291,6 @@ export default function HuntPassAssignment() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => setShowSidebar(false)}
-                    className="w-8 h-8 p-0"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
                     onClick={() => navigate("/hunt-invitations")}
                     className="w-8 h-8 p-0"
                   >
