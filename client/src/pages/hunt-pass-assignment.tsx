@@ -664,19 +664,11 @@ export default function HuntPassAssignment() {
                       console.log('🔍 Frontend: Saving pass assignments:', passAssignments);
                       console.log('📊 Frontend: Pass fields:', passFields);
                       
-                      const response = await fetch(`/api/hunt-invitations/${invitationId}/pass-assignments`, {
-                        method: 'POST',
-                        headers: {
-                          'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({ passAssignments }),
-                      });
-                      
-                      if (!response.ok) {
-                        const errorData = await response.json();
-                        console.error('❌ Server error:', errorData);
-                        throw new Error(`Server error: ${errorData.message || 'Unknown error'}`);
-                      }
+                      const response = await apiRequest(
+                        `/api/hunt-invitations/${invitationId}/pass-assignments`,
+                        'POST',
+                        { passAssignments }
+                      );
                       
                       const result = await response.json();
                       console.log('✅ Save successful:', result);
