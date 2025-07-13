@@ -174,6 +174,9 @@ export default function HuntPassAssignment() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
   
+  // Determine current phase based on invitation status
+  const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
+  
   // Load existing pass assignments when invitation data is loaded
   useEffect(() => {
     if (invitation?.recipients) {
@@ -414,11 +417,16 @@ export default function HuntPassAssignment() {
               <div className="flex justify-between items-start mb-4">
                 <div className="flex-1">
                   <h3 className="text-lg font-bold text-gray-900">
-                    Passfördelning
+                    {currentPhase === 'execute' ? 'Redigera pass' : 'Passfördelning'}
                   </h3>
                   <p className="text-sm text-gray-600 mt-1">
                     {invitation?.title || propertyData?.name || 'Jaktmark'}
                   </p>
+                  {currentPhase === 'execute' && (
+                    <p className="text-xs text-orange-600 mt-1">
+                      Redigera individuella pass för deltagare
+                    </p>
+                  )}
                 </div>
                 <div className="flex gap-2">
                   <Button
@@ -584,7 +592,9 @@ export default function HuntPassAssignment() {
                                     </Button>
                                   </div>
                                   {awaitingAssignment && selectedHunter === hunter.id && selectedDay === dayIndex && (
-                                    <p className="text-xs text-gray-600 italic">Markera ett pass på kartan</p>
+                                    <p className="text-xs text-gray-600 italic">
+                                      {currentPhase === 'execute' ? 'Markera nytt pass på kartan' : 'Markera ett pass på kartan'}
+                                    </p>
                                   )}
                                   
                                   {dayFields.map((field, fieldIndex) => (
