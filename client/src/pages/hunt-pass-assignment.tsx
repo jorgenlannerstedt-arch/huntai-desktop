@@ -94,7 +94,8 @@ export default function HuntPassAssignment() {
   });
 
   // Use property data from invitation if available, otherwise use separate query
-  const propertyData = property || invitation?.property;
+  // Handle case where property query returns array instead of single object
+  const propertyData = invitation?.property || (Array.isArray(property) ? property[0] : property);
 
   // Debug logging for troubleshooting
   console.log("🔍 Debug - Current invitation data:", invitation);
@@ -104,10 +105,13 @@ export default function HuntPassAssignment() {
   console.log("🔍 Debug - Show areas:", showAreas);
   console.log("🔍 Debug - Show stands:", showStands);
   
-  if (propertyData?.boundary_coordinates) {
-    console.log("✅ Boundary coordinates found:", propertyData.boundary_coordinates.length, "points");
+  if (propertyData?.boundaryCoordinates) {
+    console.log("✅ Boundary coordinates found (camelCase):", propertyData.boundaryCoordinates.length, "points");
+  } else if (propertyData?.boundary_coordinates) {
+    console.log("✅ Boundary coordinates found (snake_case):", propertyData.boundary_coordinates.length, "points");
   } else {
     console.log("❌ No boundary coordinates found");
+    console.log("❌ Property data keys:", propertyData ? Object.keys(propertyData) : 'no property data');
   }
   if (huntingStands && huntingStands.length > 0) {
     console.log("✅ Hunting stands found:", huntingStands.length, "stands");
@@ -202,7 +206,10 @@ export default function HuntPassAssignment() {
           />
           
           {/* Property boundaries */}
-          {showBoundaries && (propertyData?.boundaryCoordinates || propertyData?.boundary_coordinates) && (propertyData.boundaryCoordinates?.length > 0 || propertyData.boundary_coordinates?.length > 0) && (
+          {showBoundaries && propertyData && (
+            (propertyData.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0) || 
+            (propertyData.boundary_coordinates && propertyData.boundary_coordinates.length > 0)
+          ) && (
             <Polygon
               positions={propertyData.boundaryCoordinates || propertyData.boundary_coordinates}
               color="#f97316"
