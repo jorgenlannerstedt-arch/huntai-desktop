@@ -530,7 +530,9 @@ export default function HuntPassAssignment() {
                                       <Plus className="h-3 w-3" />
                                     </Button>
                                   </div>
-                                  <p className="text-xs text-gray-600 italic">Markera ett pass på kartan</p>
+                                  {awaitingAssignment && selectedHunter === hunter.id && selectedDay === dayIndex && (
+                                    <p className="text-xs text-gray-600 italic">Markera ett pass på kartan</p>
+                                  )}
                                   
                                   {dayFields.map((field, fieldIndex) => (
                                     <div key={fieldIndex}>
