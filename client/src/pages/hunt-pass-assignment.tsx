@@ -267,8 +267,8 @@ export default function HuntPassAssignment() {
                 className: 'stand-name-label',
                 html: `<div style="
                   background-color: rgba(255, 255, 255, 0.9);
-                  padding: 2px 6px;
-                  border-radius: 3px;
+                  padding: 1px 3px;
+                  border-radius: 2px;
                   font-size: 10px;
                   font-weight: bold;
                   color: #16a34a;
