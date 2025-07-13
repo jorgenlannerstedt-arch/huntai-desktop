@@ -56,12 +56,12 @@ export default function HuntPassAssignment() {
     enabled: !!id,
   });
 
-  const { data: property } = useQuery({
+  const { data: property, isLoading: isPropertyLoading } = useQuery({
     queryKey: ["/api/properties", invitation?.propertyId],
     enabled: !!invitation?.propertyId,
   });
 
-  const { data: huntingStands = [] } = useQuery({
+  const { data: huntingStands = [], isLoading: isStandsLoading } = useQuery({
     queryKey: ["/api/properties", invitation?.propertyId, "stands"],
     enabled: !!invitation?.propertyId,
   });
@@ -126,65 +126,70 @@ export default function HuntPassAssignment() {
   console.log('Debug: property data:', property);
   console.log('Debug: hunting stands data:', huntingStands);
   console.log('Debug: accepted hunters:', acceptedHunters);
+  console.log('Debug: propertyId from invitation:', invitation?.propertyId);
+  console.log('Debug: property loading enabled:', !!invitation?.propertyId);
+  console.log('Debug: isPropertyLoading:', isPropertyLoading);
+  console.log('Debug: isStandsLoading:', isStandsLoading);
 
   return (
     <div className="h-screen flex bg-gray-50">
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
-        {property ? (
-          <MapContainer
-            center={property.centerLatitude && property.centerLongitude 
-              ? [property.centerLatitude, property.centerLongitude] 
-              : [59.3293, 18.0686]}
-            zoom={15}
-            style={{ height: '100%', width: '100%' }}
-            className="z-0"
-          >
-            <TileLayer
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        <MapContainer
+          center={property?.centerLatitude && property?.centerLongitude 
+            ? [property.centerLatitude, property.centerLongitude] 
+            : [59.3293, 18.0686]}
+          zoom={15}
+          style={{ height: '100%', width: '100%' }}
+          className="z-0"
+        >
+          <TileLayer
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          />
+          
+          {/* Property boundaries */}
+          {property?.boundaries && property.boundaries.length > 0 && (
+            <Polygon
+              positions={property.boundaries}
+              color="#f97316"
+              weight={2}
+              fillOpacity={0.1}
             />
-            
-            {/* Property boundaries */}
-            {property.boundaries && property.boundaries.length > 0 && (
-              <Polygon
-                positions={property.boundaries}
-                color="#f97316"
-                weight={2}
-                fillOpacity={0.1}
-              />
-            )}
-            
-            {/* Hunting areas */}
-            {property.huntingAreas && property.huntingAreas.map((area: any, index: number) => (
-              <Polygon
-                key={index}
-                positions={area.coordinates}
-                color="#16a34a"
-                weight={2}
-                fillOpacity={0.2}
-              />
-            ))}
-            
-            {/* Hunting stands */}
-            {huntingStands.map((stand: any) => (
-              <Marker
-                key={stand.id}
-                position={[stand.latitude, stand.longitude]}
-                icon={huntingStandIcon}
-              >
-                <Popup>
-                  <div className="font-semibold">{stand.name}</div>
-                  {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-                </Popup>
-              </Marker>
-            ))}
-          </MapContainer>
-        ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gray-100">
+          )}
+          
+          {/* Hunting areas */}
+          {property?.huntingAreas && property.huntingAreas.map((area: any, index: number) => (
+            <Polygon
+              key={index}
+              positions={area.coordinates}
+              color="#16a34a"
+              weight={2}
+              fillOpacity={0.2}
+            />
+          ))}
+          
+          {/* Hunting stands */}
+          {huntingStands.map((stand: any) => (
+            <Marker
+              key={stand.id}
+              position={[stand.latitude, stand.longitude]}
+              icon={huntingStandIcon}
+            >
+              <Popup>
+                <div className="font-semibold">{stand.name}</div>
+                {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+        
+        {/* Loading overlay */}
+        {isPropertyLoading && (
+          <div className="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-10">
             <div className="text-center">
-              <MapPin className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">Laddar karta...</p>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto"></div>
+              <p className="mt-4 text-gray-600">Laddar karta...</p>
             </div>
           </div>
         )}
