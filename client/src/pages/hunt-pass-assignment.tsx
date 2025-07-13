@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus } from "lucide-react";
+import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // Fix Leaflet icon issue
@@ -168,6 +168,7 @@ export default function HuntPassAssignment() {
   const [selectedHunter, setSelectedHunter] = useState<number | null>(null);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
+  const [awaitingAssignment, setAwaitingAssignment] = useState(false);
 
   if (isLoading) {
     return (
@@ -266,7 +267,7 @@ export default function HuntPassAssignment() {
               icon={huntingStandIcon}
               eventHandlers={{
                 click: () => {
-                  if (selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
+                  if (awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
                     setPassFields(prev => {
                       const newFields = { ...prev };
                       if (!newFields[selectedHunter]) {
@@ -283,6 +284,7 @@ export default function HuntPassAssignment() {
                     setSelectedHunter(null);
                     setSelectedDay(null);
                     setSelectedFieldIndex(null);
+                    setAwaitingAssignment(false);
                   }
                 }
               }}
@@ -290,7 +292,7 @@ export default function HuntPassAssignment() {
               <Popup>
                 <div className="font-semibold">{stand.name}</div>
                 {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-                {selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null && (
+                {awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null && (
                   <div className="text-blue-600 mt-1 text-sm">Klicka för att tilldela detta pass</div>
                 )}
               </Popup>
@@ -513,9 +515,16 @@ export default function HuntPassAssignment() {
                                           if (!newFields[hunter.id][dayIndex]) {
                                             newFields[hunter.id][dayIndex] = [];
                                           }
+                                          const newIndex = newFields[hunter.id][dayIndex].length;
                                           newFields[hunter.id][dayIndex].push('');
                                           return newFields;
                                         });
+                                        
+                                        // Set up for next click assignment
+                                        setSelectedHunter(hunter.id);
+                                        setSelectedDay(dayIndex);
+                                        setSelectedFieldIndex((passFields[hunter.id]?.[dayIndex]?.length || 0));
+                                        setAwaitingAssignment(true);
                                       }}
                                     >
                                       <Plus className="h-3 w-3" />
@@ -527,18 +536,38 @@ export default function HuntPassAssignment() {
                                       <label className="text-xs text-gray-500">Såt {fieldIndex + 1}</label>
                                       <div className="space-y-1">
                                         <p className="text-xs text-gray-600 italic">Markera ett pass på kartan</p>
-                                        <input
-                                          type="text"
-                                          value={field}
-                                          readOnly
-                                          placeholder="Inget pass markerat"
-                                          className="w-full h-8 px-2 text-xs border border-gray-300 rounded bg-gray-50 cursor-pointer"
-                                          onClick={() => {
-                                            setSelectedHunter(hunter.id);
-                                            setSelectedDay(dayIndex);
-                                            setSelectedFieldIndex(fieldIndex);
-                                          }}
-                                        />
+                                        <div className="flex items-center gap-2">
+                                          <input
+                                            type="text"
+                                            value={field}
+                                            readOnly
+                                            placeholder="Inget pass markerat"
+                                            className="flex-1 h-8 px-2 text-xs border border-gray-300 rounded bg-gray-50"
+                                          />
+                                          <Button
+                                            size="sm"
+                                            variant="outline"
+                                            className="h-8 w-8 p-0 text-red-500 hover:text-red-700"
+                                            onClick={() => {
+                                              // Set up for replacement assignment before deleting
+                                              setSelectedHunter(hunter.id);
+                                              setSelectedDay(dayIndex);
+                                              setSelectedFieldIndex(fieldIndex);
+                                              setAwaitingAssignment(true);
+                                              
+                                              // Clear the field value but keep the field
+                                              setPassFields(prev => {
+                                                const newFields = { ...prev };
+                                                if (newFields[hunter.id] && newFields[hunter.id][dayIndex]) {
+                                                  newFields[hunter.id][dayIndex][fieldIndex] = '';
+                                                }
+                                                return newFields;
+                                              });
+                                            }}
+                                          >
+                                            <Trash2 className="h-3 w-3" />
+                                          </Button>
+                                        </div>
                                       </div>
                                     </div>
                                   ))}
