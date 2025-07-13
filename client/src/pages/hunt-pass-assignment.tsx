@@ -262,7 +262,7 @@ export default function HuntPassAssignment() {
             .map((stand: any) => (
             <Marker
               key={`name-${stand.id}`}
-              position={[stand.latitude, stand.longitude]}
+              position={[stand.latitude - 0.00015, stand.longitude]}
               icon={new L.DivIcon({
                 className: 'stand-name-label',
                 html: `<div style="
@@ -281,7 +281,7 @@ export default function HuntPassAssignment() {
                   transform: translateX(-50%);
                 ">${stand.name}</div>`,
                 iconSize: [0, 0],
-                iconAnchor: [0, 22]
+                iconAnchor: [0, 0]
               })}
             />
           ))}
