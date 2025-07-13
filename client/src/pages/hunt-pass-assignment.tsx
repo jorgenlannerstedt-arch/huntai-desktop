@@ -306,9 +306,6 @@ export default function HuntPassAssignment() {
               <Popup>
                 <div className="font-semibold">{stand.name}</div>
                 {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-                {awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null && (
-                  <div className="text-blue-600 mt-1 text-sm">Klicka för att tilldela detta pass</div>
-                )}
               </Popup>
             </Marker>
           ))}
