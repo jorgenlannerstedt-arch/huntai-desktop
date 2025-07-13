@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search } from "lucide-react";
+import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // Fix Leaflet icon issue
@@ -148,6 +148,20 @@ export default function HuntPassAssignment() {
   const handleAssignStand = (recipientId: number, standIds: string[]) => {
     assignStandMutation.mutate({ recipientId, standIds });
   };
+
+  // Calculate number of hunt days
+  const calculateHuntDays = (huntStartDate: string, huntEndDate: string) => {
+    if (!huntStartDate || !huntEndDate) return 1;
+    
+    const start = new Date(huntStartDate);
+    const end = new Date(huntEndDate);
+    const timeDiff = end.getTime() - start.getTime();
+    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+    
+    return Math.max(1, daysDiff);
+  };
+
+  const huntDays = calculateHuntDays(invitation?.huntStartDate, invitation?.huntEndDate);
 
   if (isLoading) {
     return (
@@ -461,58 +475,89 @@ export default function HuntPassAssignment() {
                             )}
                           </div>
                           
-                          {/* Pass assignment - multiple hunts per day */}
+                          {/* Pass assignment - dynamic based on hunt days */}
                           <div className="border rounded p-2 space-y-2">
-                            <label className="text-xs font-medium text-gray-700">Passfördelning</label>
+                            <label className="text-xs font-medium text-gray-700">Tilldelade pass</label>
                             <div className="space-y-2">
-                              <div>
-                                <label className="text-xs text-gray-500">Dag 1 - Förmiddag</label>
-                                <input
-                                  type="text"
-                                  placeholder="T.ex. T1, Björkpasset"
-                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                  onChange={(e) => {
-                                    // Handle morning hunt assignment
-                                    handleAssignStand(hunter.id, [e.target.value]);
-                                  }}
-                                />
-                              </div>
-                              <div>
-                                <label className="text-xs text-gray-500">Dag 1 - Eftermiddag</label>
-                                <input
-                                  type="text"
-                                  placeholder="T.ex. T2, Tallpasset"
-                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                  onChange={(e) => {
-                                    // Handle afternoon hunt assignment
-                                    handleAssignStand(hunter.id, [e.target.value]);
-                                  }}
-                                />
-                              </div>
-                              <div>
-                                <label className="text-xs text-gray-500">Dag 2 - Förmiddag</label>
-                                <input
-                                  type="text"
-                                  placeholder="T.ex. T3, Granpasset"
-                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                  onChange={(e) => {
-                                    // Handle day 2 morning hunt assignment
-                                    handleAssignStand(hunter.id, [e.target.value]);
-                                  }}
-                                />
-                              </div>
-                              <div>
-                                <label className="text-xs text-gray-500">Dag 2 - Eftermiddag</label>
-                                <input
-                                  type="text"
-                                  placeholder="T.ex. T4, Ekpasset"
-                                  className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                  onChange={(e) => {
-                                    // Handle day 2 afternoon hunt assignment
-                                    handleAssignStand(hunter.id, [e.target.value]);
-                                  }}
-                                />
-                              </div>
+                              {huntDays === 1 ? (
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-xs font-bold text-gray-700">Dag 1</span>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="h-6 w-6 p-0"
+                                      onClick={() => {
+                                        // Add pass functionality
+                                      }}
+                                    >
+                                      <Plus className="h-3 w-3" />
+                                    </Button>
+                                  </div>
+                                  <div>
+                                    <label className="text-xs text-gray-500">Förmiddag</label>
+                                    <input
+                                      type="text"
+                                      placeholder="T.ex. T1, Björkpasset"
+                                      className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                      onChange={(e) => {
+                                        handleAssignStand(hunter.id, [e.target.value]);
+                                      }}
+                                    />
+                                  </div>
+                                  <div>
+                                    <label className="text-xs text-gray-500">Eftermiddag</label>
+                                    <input
+                                      type="text"
+                                      placeholder="T.ex. T2, Tallpasset"
+                                      className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                      onChange={(e) => {
+                                        handleAssignStand(hunter.id, [e.target.value]);
+                                      }}
+                                    />
+                                  </div>
+                                </div>
+                              ) : (
+                                Array.from({ length: huntDays }, (_, dayIndex) => (
+                                  <div key={dayIndex} className="space-y-2">
+                                    <div className="flex items-center justify-between">
+                                      <span className="text-xs font-bold text-gray-700">Dag {dayIndex + 1}</span>
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="h-6 w-6 p-0"
+                                        onClick={() => {
+                                          // Add pass functionality
+                                        }}
+                                      >
+                                        <Plus className="h-3 w-3" />
+                                      </Button>
+                                    </div>
+                                    <div>
+                                      <label className="text-xs text-gray-500">Förmiddag</label>
+                                      <input
+                                        type="text"
+                                        placeholder="T.ex. T1, Björkpasset"
+                                        className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        onChange={(e) => {
+                                          handleAssignStand(hunter.id, [e.target.value]);
+                                        }}
+                                      />
+                                    </div>
+                                    <div>
+                                      <label className="text-xs text-gray-500">Eftermiddag</label>
+                                      <input
+                                        type="text"
+                                        placeholder="T.ex. T2, Tallpasset"
+                                        className="w-full h-8 px-2 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                        onChange={(e) => {
+                                          handleAssignStand(hunter.id, [e.target.value]);
+                                        }}
+                                      />
+                                    </div>
+                                  </div>
+                                ))
+                              )}
                             </div>
                           </div>
                         </div>
