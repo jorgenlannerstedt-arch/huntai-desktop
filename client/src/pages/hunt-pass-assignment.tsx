@@ -661,12 +661,24 @@ export default function HuntPassAssignment() {
                       
                       console.log('🔍 Frontend: Saving pass assignments:', passAssignments);
                       console.log('📊 Frontend: Pass fields:', passFields);
+                      console.log('🎯 Frontend: ID from URL:', id);
+                      console.log('🔢 Frontend: Number of recipients in passAssignments:', Object.keys(passAssignments).length);
                       
+                      console.log('📡 Making request to:', `/api/hunt-invitations/${id}/pass-assignments`);
                       const response = await apiRequest(
-                        `/api/hunt-invitations/${invitationId}/pass-assignments`,
+                        `/api/hunt-invitations/${id}/pass-assignments`,
                         'POST',
                         { passAssignments }
                       );
+                      
+                      console.log('📡 Response status:', response.status);
+                      console.log('📡 Response ok:', response.ok);
+                      
+                      if (!response.ok) {
+                        const errorText = await response.text();
+                        console.error('❌ Response error:', errorText);
+                        throw new Error(`HTTP ${response.status}: ${errorText}`);
+                      }
                       
                       const result = await response.json();
                       console.log('✅ Save successful:', result);
@@ -680,10 +692,12 @@ export default function HuntPassAssignment() {
                       });
                     } catch (error) {
                       console.error('❌ Error saving pass assignments:', error);
+                      console.error('❌ Error details:', error.message);
+                      console.error('❌ Error stack:', error.stack);
                       toast({
                         title: "Fel",
-                        description: "Kunde inte spara passfördelningen",
-                        duration: 2000,
+                        description: `Kunde inte spara passfördelningen: ${error.message}`,
+                        duration: 4000,
                         variant: "destructive",
                       });
                     }
