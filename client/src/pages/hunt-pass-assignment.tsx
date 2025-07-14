@@ -116,13 +116,21 @@ const findAssignedHunter = (standName: string, passFields: any, recipients: any[
 };
 
 // Helper function to find which area number this pass belongs to
-const findPassAreaNumber = (standName: string, huntingAreas: any[]): number => {
-  // For now, we'll use a simple numbering system based on the order in the array
-  // In a real implementation, this would be based on actual area assignments
-  const areaIndex = huntingAreas.findIndex(area => 
-    area.name && standName.toLowerCase().includes(area.name.toLowerCase())
-  );
-  return areaIndex >= 0 ? areaIndex + 1 : 1;
+const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: any, hunterId: string): number => {
+  // Find which day/såt this pass was assigned to for this hunter
+  const hunterData = passFields[hunterId];
+  if (!hunterData) return 1;
+  
+  for (const [dayIndex, standNames] of Object.entries(hunterData)) {
+    const standIndex = (standNames as string[]).indexOf(standName);
+    if (standIndex >= 0) {
+      // Return the såt number (standIndex + 1)
+      return standIndex + 1;
+    }
+  }
+  
+  // Fallback to simple numbering
+  return 1;
 };
 
 export default function HuntPassAssignment() {
@@ -387,7 +395,13 @@ export default function HuntPassAssignment() {
             .map((stand: any) => {
               // Check if this pass is assigned to any hunter
               const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
-              const areaNumber = findPassAreaNumber(stand.name, huntingAreas);
+              let areaNumber = 1;
+              
+              if (assignedHunter) {
+                // Find which hunter this is assigned to and get the proper area number
+                const hunterId = assignedHunter.id.toString();
+                areaNumber = findPassAreaNumber(stand.name, huntingAreas, passFields, hunterId);
+              }
               
               // Choose icon based on assignment status
               const icon = assignedHunter 
@@ -395,51 +409,79 @@ export default function HuntPassAssignment() {
                 : huntingStandIcon;
 
               return (
-                <Marker
-                  key={stand.id}
-                  position={[stand.latitude, stand.longitude]}
-                  icon={icon}
-                  eventHandlers={{
-                    click: (e) => {
-                      if (awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
-                        // Prevent popup from opening when assigning pass
-                        e.target.closePopup();
-                        
-                        setPassFields(prev => {
-                          const newFields = { ...prev };
-                          if (!newFields[selectedHunter]) {
-                            newFields[selectedHunter] = {};
-                          }
-                          if (!newFields[selectedHunter][selectedDay]) {
-                            newFields[selectedHunter][selectedDay] = [];
-                          }
-                          newFields[selectedHunter][selectedDay][selectedFieldIndex] = stand.name;
-                          return newFields;
-                        });
-                        
-                        // Clear selection after assigning
-                        setSelectedHunter(null);
-                        setSelectedDay(null);
-                        setSelectedFieldIndex(null);
-                        setAwaitingAssignment(false);
-                        // Only mark as unsaved if there are actual assignments
-                        setHasUnsavedChanges(hasPassAssignments());
+                <div key={stand.id}>
+                  <Marker
+                    position={[stand.latitude, stand.longitude]}
+                    icon={icon}
+                    eventHandlers={{
+                      click: (e) => {
+                        if (awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
+                          // Prevent popup from opening when assigning pass
+                          e.target.closePopup();
+                          
+                          setPassFields(prev => {
+                            const newFields = { ...prev };
+                            if (!newFields[selectedHunter]) {
+                              newFields[selectedHunter] = {};
+                            }
+                            if (!newFields[selectedHunter][selectedDay]) {
+                              newFields[selectedHunter][selectedDay] = [];
+                            }
+                            newFields[selectedHunter][selectedDay][selectedFieldIndex] = stand.name;
+                            return newFields;
+                          });
+                          
+                          // Clear selection after assigning
+                          setSelectedHunter(null);
+                          setSelectedDay(null);
+                          setSelectedFieldIndex(null);
+                          setAwaitingAssignment(false);
+                          // Only mark as unsaved if there are actual assignments
+                          setHasUnsavedChanges(hasPassAssignments());
+                        }
                       }
-                    }
-                  }}
-                >
-                  {!awaitingAssignment && (
-                    <Popup>
-                      <div className="font-semibold">{stand.name}</div>
-                      {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
-                      {assignedHunter && (
-                        <div className="text-xs text-orange-600 mt-1">
-                          Tilldelad: {assignedHunter.name} (Såt {areaNumber})
-                        </div>
-                      )}
-                    </Popup>
+                    }}
+                  >
+                    {!awaitingAssignment && (
+                      <Popup>
+                        <div className="font-semibold">{stand.name}</div>
+                        {stand.description && <div className="text-sm text-gray-600">{stand.description}</div>}
+                        {assignedHunter && (
+                          <div className="text-xs text-orange-600 mt-1">
+                            Tilldelad: {assignedHunter.name} (Såt {areaNumber})
+                          </div>
+                        )}
+                      </Popup>
+                    )}
+                  </Marker>
+                  
+                  {/* Add label below assigned passes */}
+                  {assignedHunter && (
+                    <Marker
+                      position={[stand.latitude + 0.0002, stand.longitude]}
+                      icon={new L.DivIcon({
+                        className: 'assigned-pass-label',
+                        html: `<div style="
+                          background-color: rgba(249, 115, 22, 0.9);
+                          padding: 1px 4px;
+                          border-radius: 2px;
+                          font-size: 8px;
+                          font-weight: bold;
+                          color: white;
+                          text-align: center;
+                          white-space: nowrap;
+                          border: 1px solid #f97316;
+                          box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+                          width: auto;
+                          display: inline-block;
+                          transform: translateX(-50%);
+                        ">${getHunterInitials(assignedHunter.name)}</div>`,
+                        iconSize: [0, 0],
+                        iconAnchor: [0, 0]
+                      })}
+                    />
                   )}
-                </Marker>
+                </div>
               );
             })}
           
@@ -453,7 +495,13 @@ export default function HuntPassAssignment() {
             .map((stand: any) => {
               // Check if this pass is assigned to any hunter
               const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
-              const areaNumber = findPassAreaNumber(stand.name, huntingAreas);
+              let areaNumber = 1;
+              
+              if (assignedHunter) {
+                // Find which hunter this is assigned to and get the proper area number
+                const hunterId = assignedHunter.id.toString();
+                areaNumber = findPassAreaNumber(stand.name, huntingAreas, passFields, hunterId);
+              }
               
               // Choose colors based on assignment status
               const backgroundColor = assignedHunter ? 'rgba(249, 115, 22, 0.9)' : 'rgba(255, 255, 255, 0.9)';
