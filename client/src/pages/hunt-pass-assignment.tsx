@@ -259,6 +259,7 @@ export default function HuntPassAssignment() {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
+  const [hunterPassVisibility, setHunterPassVisibility] = useState<{[hunterId: string]: boolean}>({});
   
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
@@ -401,6 +402,11 @@ export default function HuntPassAssignment() {
                 // Find which hunter this is assigned to and get the proper area number
                 const hunterId = assignedHunter.id.toString();
                 areaNumber = findPassAreaNumber(stand.name, huntingAreas, passFields, hunterId);
+                
+                // Check if this hunter's passes should be hidden
+                if (hunterPassVisibility[hunterId] === false) {
+                  return null; // Don't render this stand if hunter's passes are hidden
+                }
               }
               
               // Choose icon based on assignment status
@@ -454,33 +460,7 @@ export default function HuntPassAssignment() {
                       </Popup>
                     )}
                   </Marker>
-                  
-                  {/* Add label below assigned passes */}
-                  {assignedHunter && (
-                    <Marker
-                      position={[stand.latitude + 0.0002, stand.longitude]}
-                      icon={new L.DivIcon({
-                        className: 'assigned-pass-label',
-                        html: `<div style="
-                          background-color: rgba(249, 115, 22, 0.9);
-                          padding: 1px 4px;
-                          border-radius: 2px;
-                          font-size: 8px;
-                          font-weight: bold;
-                          color: white;
-                          text-align: center;
-                          white-space: nowrap;
-                          border: 1px solid #f97316;
-                          box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-                          width: auto;
-                          display: inline-block;
-                          transform: translateX(-50%);
-                        ">${getHunterInitials(assignedHunter.name)}</div>`,
-                        iconSize: [0, 0],
-                        iconAnchor: [0, 0]
-                      })}
-                    />
-                  )}
+
                 </div>
               );
             })}
@@ -492,54 +472,32 @@ export default function HuntPassAssignment() {
               standSearchTerm === "" || 
               stand.name.toLowerCase().includes(standSearchTerm.toLowerCase())
             )
-            .map((stand: any) => {
-              // Check if this pass is assigned to any hunter
-              const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
-              let areaNumber = 1;
-              
-              if (assignedHunter) {
-                // Find which hunter this is assigned to and get the proper area number
-                const hunterId = assignedHunter.id.toString();
-                areaNumber = findPassAreaNumber(stand.name, huntingAreas, passFields, hunterId);
-              }
-              
-              // Choose colors based on assignment status
-              const backgroundColor = assignedHunter ? 'rgba(249, 115, 22, 0.9)' : 'rgba(255, 255, 255, 0.9)';
-              const textColor = assignedHunter ? '#ffffff' : '#16a34a';
-              const borderColor = assignedHunter ? '#f97316' : '#16a34a';
-              
-              // Build label text
-              const labelText = assignedHunter 
-                ? `${stand.name} (${getHunterInitials(assignedHunter.name)}) - Såt ${areaNumber}`
-                : stand.name;
-
-              return (
-                <Marker
-                  key={`name-${stand.id}`}
-                  position={[stand.latitude - 0.00015, stand.longitude]}
-                  icon={new L.DivIcon({
-                    className: 'stand-name-label',
-                    html: `<div style="
-                      background-color: ${backgroundColor};
-                      padding: 1px 3px;
-                      border-radius: 2px;
-                      font-size: 10px;
-                      font-weight: bold;
-                      color: ${textColor};
-                      text-align: center;
-                      white-space: nowrap;
-                      border: 1px solid ${borderColor};
-                      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-                      width: auto;
-                      display: inline-block;
-                      transform: translateX(-50%);
-                    ">${labelText}</div>`,
-                    iconSize: [0, 0],
-                    iconAnchor: [0, 0]
-                  })}
-                />
-              );
-            })}
+            .map((stand: any) => (
+              <Marker
+                key={`name-${stand.id}`}
+                position={[stand.latitude - 0.00015, stand.longitude]}
+                icon={new L.DivIcon({
+                  className: 'stand-name-label',
+                  html: `<div style="
+                    background-color: rgba(255, 255, 255, 0.9);
+                    padding: 1px 3px;
+                    border-radius: 2px;
+                    font-size: 10px;
+                    font-weight: bold;
+                    color: #16a34a;
+                    text-align: center;
+                    white-space: nowrap;
+                    border: 1px solid #16a34a;
+                    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+                    width: auto;
+                    display: inline-block;
+                    transform: translateX(-50%);
+                  ">${stand.name}</div>`,
+                  iconSize: [0, 0],
+                  iconAnchor: [0, 0]
+                })}
+              />
+            ))}
         </MapContainer>
         
         {/* Loading overlay */}
@@ -708,6 +666,23 @@ export default function HuntPassAssignment() {
                               <p className="font-bold text-sm text-gray-900">{hunter.recipientName}</p>
                             </div>
                           </div>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              const hunterId = hunter.id.toString();
+                              setHunterPassVisibility(prev => ({
+                                ...prev,
+                                [hunterId]: prev[hunterId] === false ? true : false
+                              }));
+                            }}
+                            className="h-8 w-8 p-0"
+                          >
+                            {hunterPassVisibility[hunter.id.toString()] === false ? 
+                              <EyeOff className="h-4 w-4" /> : 
+                              <Eye className="h-4 w-4" />
+                            }
+                          </Button>
                         </div>
                         
                         {/* Pass assignment - dynamic based on hunt days */}
