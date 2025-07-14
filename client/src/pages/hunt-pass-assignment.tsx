@@ -48,13 +48,13 @@ const huntingStandIcon = new L.DivIcon({
 });
 
 // Custom hunting stand icon - assigned (orange)
-const createAssignedStandIcon = (initials: string, areaNumber: number) => {
+const createAssignedStandIcon = (areaNumber: number) => {
   return new L.DivIcon({
     className: 'hunting-stand-icon-assigned',
     html: `<div style="
       background-color: #f97316; 
-      width: 20px; 
-      height: 20px; 
+      width: 16px; 
+      height: 16px; 
       border-radius: 50%; 
       border: 2px solid white; 
       box-shadow: 0 2px 4px rgba(0,0,0,0.3);
@@ -64,12 +64,11 @@ const createAssignedStandIcon = (initials: string, areaNumber: number) => {
       position: relative;
     ">
       <div style="
-        color: white; 
-        font-size: 8px; 
-        font-weight: bold;
-        text-align: center;
-        line-height: 1;
-      ">${initials}</div>
+        width: 4px; 
+        height: 4px; 
+        background-color: white; 
+        border-radius: 50%;
+      "></div>
       <div style="
         position: absolute;
         top: -8px;
@@ -87,19 +86,9 @@ const createAssignedStandIcon = (initials: string, areaNumber: number) => {
         border: 1px solid white;
       ">${areaNumber}</div>
     </div>`,
-    iconSize: [20, 20],
-    iconAnchor: [10, 10]
+    iconSize: [16, 16],
+    iconAnchor: [8, 8]
   });
-};
-
-// Helper function to get hunter initials from name
-const getHunterInitials = (name: string): string => {
-  if (!name) return "?";
-  const parts = name.trim().split(' ');
-  if (parts.length >= 2) {
-    return (parts[0][0] + parts[1][0]).toUpperCase();
-  }
-  return name.substring(0, 2).toUpperCase();
 };
 
 // Helper function to find which hunter is assigned to a specific pass
@@ -411,7 +400,7 @@ export default function HuntPassAssignment() {
               
               // Choose icon based on assignment status
               const icon = assignedHunter 
-                ? createAssignedStandIcon(getHunterInitials(assignedHunter.name), areaNumber)
+                ? createAssignedStandIcon(areaNumber)
                 : huntingStandIcon;
 
               return (
