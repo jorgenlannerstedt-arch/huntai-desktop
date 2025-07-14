@@ -49,7 +49,7 @@ const huntingStandIcon = new L.DivIcon({
 
 // Custom hunting stand icon - assigned (orange)
 const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false) => {
-  const flashAnimation = isFlashing ? 'animation: flash 0.5s ease-in-out 2;' : '';
+  const flashAnimation = isFlashing ? 'animation: flash 0.5s ease-in-out 3;' : '';
   
   return new L.DivIcon({
     className: 'hunting-stand-icon-assigned',
@@ -306,10 +306,10 @@ export default function HuntPassAssignment() {
   // Function to flash a hunter's passes
   const flashHunterPasses = (hunterId: string) => {
     setFlashingHunter(hunterId);
-    // Stop flashing after 1 second (2 flashes at 0.5s each)
+    // Stop flashing after 1.5 seconds (3 flashes at 0.5s each)
     setTimeout(() => {
       setFlashingHunter(null);
-    }, 1000);
+    }, 1500);
   };
 
   if (isLoading) {
