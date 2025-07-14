@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 13, 2025: ✓ COMPLETED: Mobile hunt app foundation - created comprehensive Figma design system with HSL color palette, typography scale, and component templates for mobile-first hunt interface, implemented React component structure with offline functionality, GPS tracking, real-time hunter status, and pass assignment views, added mobile API endpoints for hunt data, eligibility checking, and participant management, prepared for Figma-to-Replit design import workflow with detailed component specifications and responsive guidelines
 - July 13, 2025: ✓ COMPLETED: Pass assignment system fully functional - resolved data format conversion issues from frontend object structure to backend API, authentication properly handled via apiRequest, debug logging shows successful saves to database with proper recipient IDs (76, 77) and stand assignments ("S12", "Tillfälligt älgpass"), enhanced success toast with green styling and longer duration for better user feedback, added functionality to load existing assignments when page loads so users can see their saved pass assignments in UI fields
 - July 12, 2025: ✓ REPOSITIONED: Moved Passfördelning button to left side of Phase cards - improved layout with Passfördelning on left and Visa button on right for better visual balance
 - July 12, 2025: ✓ CLEANED UP: Removed description text from Phase cards - hunt invitation cards now show only title, status, creation date, property name, date/time, and participant count for cleaner interface

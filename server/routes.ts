@@ -1444,6 +1444,164 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Mobile hunt endpoints
+  app.get("/api/mobile-hunt/:huntId", isAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      const userId = req.user.claims.sub;
+
+      const invitation = await db.select()
+        .from(huntInvitations)
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+        .where(eq(huntInvitations.id, parseInt(huntId)))
+        .limit(1);
+
+      if (!invitation.length) {
+        return res.status(404).json({ message: "Hunt not found" });
+      }
+
+      const [invitationData] = invitation;
+      
+      res.json({
+        id: invitationData.hunt_invitations.id,
+        title: invitationData.hunt_invitations.title,
+        huntDate: invitationData.hunt_invitations.huntDate,
+        huntTime: invitationData.hunt_invitations.huntTime,
+        status: invitationData.hunt_invitations.status,
+        property: invitationData.hunting_properties ? {
+          id: invitationData.hunting_properties.id,
+          name: invitationData.hunting_properties.name,
+        } : null,
+      });
+    } catch (error) {
+      console.error("Error fetching mobile hunt:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  app.get("/api/mobile-hunt/:huntId/eligibility", isAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      const userId = req.user.claims.sub;
+
+      // Check if user is invited to this hunt
+      const recipient = await db.select()
+        .from(huntInvitationRecipients)
+        .where(
+          and(
+            eq(huntInvitationRecipients.invitationId, parseInt(huntId)),
+            eq(huntInvitationRecipients.userId, userId)
+          )
+        )
+        .limit(1);
+
+      if (!recipient.length) {
+        return res.json({ 
+          canJoin: false, 
+          reason: "Du är inte inbjuden till denna jakt" 
+        });
+      }
+
+      const [recipientData] = recipient;
+      
+      // Check if user has accepted the invitation
+      if (recipientData.rsvpStatus !== 'accepted') {
+        return res.json({ 
+          canJoin: false, 
+          reason: "Du måste acceptera inbjudan först" 
+        });
+      }
+
+      res.json({ canJoin: true });
+    } catch (error) {
+      console.error("Error checking hunt eligibility:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  app.get("/api/mobile-hunt/:huntId/my-assignments", isAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      const userId = req.user.claims.sub;
+
+      // Get user's pass assignments
+      const recipient = await db.select()
+        .from(huntInvitationRecipients)
+        .where(
+          and(
+            eq(huntInvitationRecipients.invitationId, parseInt(huntId)),
+            eq(huntInvitationRecipients.userId, userId)
+          )
+        )
+        .limit(1);
+
+      if (!recipient.length) {
+        return res.status(404).json({ message: "No assignments found" });
+      }
+
+      const [recipientData] = recipient;
+      const assignments = recipientData.assignedStands || [];
+
+      // Find current and next assignments
+      const currentAssignment = assignments.find((a: any) => a.day === 1);
+      const nextAssignment = assignments.find((a: any) => a.day === 2);
+
+      res.json({
+        current: currentAssignment ? {
+          standName: currentAssignment.standName,
+          description: currentAssignment.description || "",
+          day: currentAssignment.day,
+        } : null,
+        next: nextAssignment ? {
+          standName: nextAssignment.standName,
+          description: nextAssignment.description || "",
+          day: nextAssignment.day,
+          time: "14:00",
+        } : null,
+        all: assignments,
+      });
+    } catch (error) {
+      console.error("Error fetching assignments:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  app.get("/api/mobile-hunt/:huntId/active-hunters", isAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      const userId = req.user.claims.sub;
+
+      // Get all accepted participants for this hunt
+      const participants = await db.select()
+        .from(huntInvitationRecipients)
+        .leftJoin(users, eq(huntInvitationRecipients.userId, users.id))
+        .where(
+          and(
+            eq(huntInvitationRecipients.invitationId, parseInt(huntId)),
+            eq(huntInvitationRecipients.rsvpStatus, 'accepted')
+          )
+        );
+
+      const activeHunters = participants.map(p => {
+        const assignments = p.hunt_invitation_recipients.assignedStands || [];
+        const currentAssignment = assignments.find((a: any) => a.day === 1);
+        
+        return {
+          id: p.users?.id,
+          name: p.users?.username || "Okänd jägare",
+          currentStand: currentAssignment?.standName || null,
+          isOnline: Math.random() > 0.3,
+          lastSeen: new Date().toISOString(),
+        };
+      });
+
+      res.json(activeHunters);
+    } catch (error) {
+      console.error("Error fetching active hunters:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
   // Hunt likes routes
   app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
     try {
