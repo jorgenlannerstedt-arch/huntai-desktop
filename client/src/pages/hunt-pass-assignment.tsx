@@ -48,7 +48,9 @@ const huntingStandIcon = new L.DivIcon({
 });
 
 // Custom hunting stand icon - assigned (orange)
-const createAssignedStandIcon = (areaNumber: number) => {
+const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false) => {
+  const flashAnimation = isFlashing ? 'animation: flash 0.5s ease-in-out 2;' : '';
+  
   return new L.DivIcon({
     className: 'hunting-stand-icon-assigned',
     html: `<div style="
@@ -62,6 +64,7 @@ const createAssignedStandIcon = (areaNumber: number) => {
       align-items: center;
       justify-content: center;
       position: relative;
+      ${flashAnimation}
     ">
       <div style="
         width: 4px; 
@@ -85,7 +88,14 @@ const createAssignedStandIcon = (areaNumber: number) => {
         justify-content: center;
         border: 1px solid white;
       ">${areaNumber}</div>
-    </div>`,
+    </div>
+    <style>
+      @keyframes flash {
+        0% { opacity: 1; }
+        50% { opacity: 0.3; }
+        100% { opacity: 1; }
+      }
+    </style>`,
     iconSize: [16, 16],
     iconAnchor: [8, 8]
   });
@@ -249,6 +259,7 @@ export default function HuntPassAssignment() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
   const [hunterPassVisibility, setHunterPassVisibility] = useState<{[hunterId: string]: boolean}>({});
+  const [flashingHunter, setFlashingHunter] = useState<string | null>(null);
   
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
@@ -290,6 +301,15 @@ export default function HuntPassAssignment() {
   // Check if current state differs from saved state
   const hasUnsavedPassAssignments = () => {
     return JSON.stringify(passFields) !== JSON.stringify(savedPassFields);
+  };
+
+  // Function to flash a hunter's passes
+  const flashHunterPasses = (hunterId: string) => {
+    setFlashingHunter(hunterId);
+    // Stop flashing after 1 second (2 flashes at 0.5s each)
+    setTimeout(() => {
+      setFlashingHunter(null);
+    }, 1000);
   };
 
   if (isLoading) {
@@ -400,7 +420,7 @@ export default function HuntPassAssignment() {
               
               // Choose icon based on assignment status
               const icon = assignedHunter 
-                ? createAssignedStandIcon(areaNumber)
+                ? createAssignedStandIcon(areaNumber, flashingHunter === assignedHunter.id.toString())
                 : huntingStandIcon;
 
               return (
@@ -644,7 +664,10 @@ export default function HuntPassAssignment() {
                       <div key={hunter.id} className="border rounded-lg p-3 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+                            <div 
+                              className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors"
+                              onClick={() => flashHunterPasses(hunter.id.toString())}
+                            >
                               {hunter.profilePicture ? (
                                 <img src={hunter.profilePicture} alt={hunter.recipientName} className="w-8 h-8 rounded-full object-cover" />
                               ) : (
@@ -652,7 +675,12 @@ export default function HuntPassAssignment() {
                               )}
                             </div>
                             <div>
-                              <p className="font-bold text-sm text-gray-900">{hunter.recipientName}</p>
+                              <p 
+                                className="font-bold text-sm text-gray-900 cursor-pointer hover:text-orange-600 transition-colors"
+                                onClick={() => flashHunterPasses(hunter.id.toString())}
+                              >
+                                {hunter.recipientName}
+                              </p>
                             </div>
                           </div>
                           <Button
