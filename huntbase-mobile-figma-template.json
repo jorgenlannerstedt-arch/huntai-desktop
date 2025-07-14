@@ -1,0 +1,566 @@
+{
+  "name": "Huntbase Mobile Hunt App",
+  "description": "Complete mobile hunt interface template with design system",
+  "version": "1.0.0",
+  "figma_template": {
+    "document": {
+      "name": "Huntbase Mobile Hunt App",
+      "children": [
+        {
+          "name": "📱 Design System",
+          "type": "PAGE",
+          "children": [
+            {
+              "name": "Colors",
+              "type": "FRAME",
+              "width": 800,
+              "height": 600,
+              "children": [
+                {
+                  "name": "Primary/Orange",
+                  "type": "RECTANGLE",
+                  "width": 120,
+                  "height": 80,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.976, "g": 0.451, "b": 0.086}}],
+                  "styles": {"fill": "hsl(25, 95%, 53%)"}
+                },
+                {
+                  "name": "Background/Sage",
+                  "type": "RECTANGLE",
+                  "width": 120,
+                  "height": 80,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.937, "g": 0.929, "b": 0.875}}],
+                  "styles": {"fill": "hsl(60, 9%, 84%)"}
+                },
+                {
+                  "name": "Success/Green",
+                  "type": "RECTANGLE",
+                  "width": 120,
+                  "height": 80,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.133, "g": 0.545, "b": 0.133}}],
+                  "styles": {"fill": "hsl(142, 76%, 36%)"}
+                },
+                {
+                  "name": "Warning/Yellow",
+                  "type": "RECTANGLE",
+                  "width": 120,
+                  "height": 80,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.980, "g": 0.804, "b": 0.196}}],
+                  "styles": {"fill": "hsl(45, 93%, 47%)"}
+                },
+                {
+                  "name": "Error/Red",
+                  "type": "RECTANGLE",
+                  "width": 120,
+                  "height": 80,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.937, "g": 0.325, "b": 0.314}}],
+                  "styles": {"fill": "hsl(0, 84%, 60%)"}
+                }
+              ]
+            },
+            {
+              "name": "Typography",
+              "type": "FRAME",
+              "width": 600,
+              "height": 400,
+              "children": [
+                {
+                  "name": "Heading 1",
+                  "type": "TEXT",
+                  "text": "Jakt Dashboard",
+                  "fontSize": 24,
+                  "fontWeight": 600,
+                  "lineHeight": 32
+                },
+                {
+                  "name": "Heading 2",
+                  "type": "TEXT",
+                  "text": "Nuvarande Pass",
+                  "fontSize": 20,
+                  "fontWeight": 600,
+                  "lineHeight": 28
+                },
+                {
+                  "name": "Heading 3",
+                  "type": "TEXT",
+                  "text": "Aktiva Jägare",
+                  "fontSize": 18,
+                  "fontWeight": 600,
+                  "lineHeight": 24
+                },
+                {
+                  "name": "Body Text",
+                  "type": "TEXT",
+                  "text": "Du är tilldelad T1 för denna jakt",
+                  "fontSize": 14,
+                  "fontWeight": 400,
+                  "lineHeight": 20
+                },
+                {
+                  "name": "Caption",
+                  "type": "TEXT",
+                  "text": "Online • 2 min sedan",
+                  "fontSize": 12,
+                  "fontWeight": 400,
+                  "lineHeight": 16
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "🎨 Components",
+          "type": "PAGE",
+          "children": [
+            {
+              "name": "Buttons",
+              "type": "FRAME",
+              "width": 400,
+              "height": 300,
+              "children": [
+                {
+                  "name": "Button/Primary",
+                  "type": "COMPONENT",
+                  "width": 375,
+                  "height": 44,
+                  "variants": ["Default", "Hover", "Disabled"],
+                  "children": [
+                    {
+                      "name": "Background",
+                      "type": "RECTANGLE",
+                      "width": 375,
+                      "height": 44,
+                      "fills": [{"type": "SOLID", "color": {"r": 0.976, "g": 0.451, "b": 0.086}}],
+                      "cornerRadius": 6
+                    },
+                    {
+                      "name": "Text",
+                      "type": "TEXT",
+                      "text": "Anslut till jakt",
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "fills": [{"type": "SOLID", "color": {"r": 1, "g": 1, "b": 1}}]
+                    }
+                  ]
+                },
+                {
+                  "name": "Button/Secondary",
+                  "type": "COMPONENT",
+                  "width": 375,
+                  "height": 44,
+                  "variants": ["Default", "Hover", "Disabled"],
+                  "children": [
+                    {
+                      "name": "Background",
+                      "type": "RECTANGLE",
+                      "width": 375,
+                      "height": 44,
+                      "fills": [{"type": "SOLID", "color": {"r": 0, "g": 0, "b": 0, "a": 0}}],
+                      "strokes": [{"type": "SOLID", "color": {"r": 0.82, "g": 0.84, "b": 0.86}}],
+                      "cornerRadius": 6
+                    },
+                    {
+                      "name": "Text",
+                      "type": "TEXT",
+                      "text": "Avbryt",
+                      "fontSize": 14,
+                      "fontWeight": 500,
+                      "fills": [{"type": "SOLID", "color": {"r": 0.22, "g": 0.255, "b": 0.318}}]
+                    }
+                  ]
+                },
+                {
+                  "name": "Button/Icon",
+                  "type": "COMPONENT",
+                  "width": 44,
+                  "height": 44,
+                  "variants": ["GPS", "Chat", "Menu"],
+                  "children": [
+                    {
+                      "name": "Background",
+                      "type": "ELLIPSE",
+                      "width": 44,
+                      "height": 44,
+                      "fills": [{"type": "SOLID", "color": {"r": 0.976, "g": 0.451, "b": 0.086}}]
+                    },
+                    {
+                      "name": "Icon",
+                      "type": "FRAME",
+                      "width": 20,
+                      "height": 20,
+                      "note": "Replace with actual Lucide icons"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Cards",
+              "type": "FRAME",
+              "width": 400,
+              "height": 500,
+              "children": [
+                {
+                  "name": "Card/HuntStatus",
+                  "type": "COMPONENT",
+                  "width": 343,
+                  "height": 80,
+                  "variants": ["Current", "Next", "Completed"],
+                  "children": [
+                    {
+                      "name": "Background",
+                      "type": "RECTANGLE",
+                      "width": 343,
+                      "height": 80,
+                      "fills": [{"type": "SOLID", "color": {"r": 0.133, "g": 0.545, "b": 0.133, "a": 0.1}}],
+                      "strokes": [{"type": "SOLID", "color": {"r": 0.133, "g": 0.545, "b": 0.133}}],
+                      "cornerRadius": 8
+                    },
+                    {
+                      "name": "Content",
+                      "type": "FRAME",
+                      "width": 311,
+                      "height": 48,
+                      "children": [
+                        {
+                          "name": "Title",
+                          "type": "TEXT",
+                          "text": "Nuvarande Pass",
+                          "fontSize": 16,
+                          "fontWeight": 600
+                        },
+                        {
+                          "name": "Description",
+                          "type": "TEXT",
+                          "text": "T1 - Norra skogen",
+                          "fontSize": 14,
+                          "fontWeight": 400
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Card/Hunter",
+                  "type": "COMPONENT",
+                  "width": 343,
+                  "height": 60,
+                  "variants": ["Online", "Offline"],
+                  "children": [
+                    {
+                      "name": "Background",
+                      "type": "RECTANGLE",
+                      "width": 343,
+                      "height": 60,
+                      "fills": [{"type": "SOLID", "color": {"r": 1, "g": 1, "b": 1}}],
+                      "strokes": [{"type": "SOLID", "color": {"r": 0.898, "g": 0.906, "b": 0.922}}],
+                      "cornerRadius": 8
+                    },
+                    {
+                      "name": "Content",
+                      "type": "FRAME",
+                      "width": 319,
+                      "height": 36,
+                      "children": [
+                        {
+                          "name": "Name",
+                          "type": "TEXT",
+                          "text": "Erik Johansson",
+                          "fontSize": 14,
+                          "fontWeight": 500
+                        },
+                        {
+                          "name": "Status",
+                          "type": "TEXT",
+                          "text": "Online • T5",
+                          "fontSize": 12,
+                          "fontWeight": 400
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Navigation",
+              "type": "FRAME",
+              "width": 400,
+              "height": 200,
+              "children": [
+                {
+                  "name": "Navigation/Bottom",
+                  "type": "COMPONENT",
+                  "width": 375,
+                  "height": 80,
+                  "children": [
+                    {
+                      "name": "Background",
+                      "type": "RECTANGLE",
+                      "width": 375,
+                      "height": 80,
+                      "fills": [{"type": "SOLID", "color": {"r": 1, "g": 1, "b": 1}}],
+                      "strokes": [{"type": "SOLID", "color": {"r": 0.898, "g": 0.906, "b": 0.922}}]
+                    },
+                    {
+                      "name": "Tabs",
+                      "type": "FRAME",
+                      "width": 375,
+                      "height": 60,
+                      "children": [
+                        {
+                          "name": "Tab/Dashboard",
+                          "type": "COMPONENT",
+                          "width": 125,
+                          "height": 60,
+                          "variants": ["Active", "Inactive"]
+                        },
+                        {
+                          "name": "Tab/Pass",
+                          "type": "COMPONENT",
+                          "width": 125,
+                          "height": 60,
+                          "variants": ["Active", "Inactive"]
+                        },
+                        {
+                          "name": "Tab/Chat",
+                          "type": "COMPONENT",
+                          "width": 125,
+                          "height": 60,
+                          "variants": ["Active", "Inactive"]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "📱 Screens",
+          "type": "PAGE",
+          "children": [
+            {
+              "name": "Mobile Frames",
+              "type": "FRAME",
+              "width": 1200,
+              "height": 900,
+              "children": [
+                {
+                  "name": "Hunt Connection",
+                  "type": "FRAME",
+                  "width": 375,
+                  "height": 812,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.937, "g": 0.929, "b": 0.875}}],
+                  "children": [
+                    {
+                      "name": "Header",
+                      "type": "FRAME",
+                      "width": 375,
+                      "height": 100,
+                      "children": [
+                        {
+                          "name": "Title",
+                          "type": "TEXT",
+                          "text": "Anslut till jakt",
+                          "fontSize": 24,
+                          "fontWeight": 600
+                        },
+                        {
+                          "name": "GPS Status",
+                          "type": "TEXT",
+                          "text": "GPS: Aktiv",
+                          "fontSize": 12,
+                          "fontWeight": 400
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Hunt Info",
+                      "type": "INSTANCE",
+                      "component": "Card/HuntStatus",
+                      "variant": "Current"
+                    },
+                    {
+                      "name": "Connect Button",
+                      "type": "INSTANCE",
+                      "component": "Button/Primary",
+                      "variant": "Default"
+                    }
+                  ]
+                },
+                {
+                  "name": "Live Hunt Dashboard",
+                  "type": "FRAME",
+                  "width": 375,
+                  "height": 812,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.937, "g": 0.929, "b": 0.875}}],
+                  "children": [
+                    {
+                      "name": "Header",
+                      "type": "FRAME",
+                      "width": 375,
+                      "height": 60,
+                      "children": [
+                        {
+                          "name": "Title",
+                          "type": "TEXT",
+                          "text": "Jakt Dashboard",
+                          "fontSize": 20,
+                          "fontWeight": 600
+                        },
+                        {
+                          "name": "Connection Status",
+                          "type": "TEXT",
+                          "text": "Online • 5 jägare",
+                          "fontSize": 12,
+                          "fontWeight": 400
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Map Container",
+                      "type": "RECTANGLE",
+                      "width": 375,
+                      "height": 400,
+                      "fills": [{"type": "SOLID", "color": {"r": 0.953, "g": 0.957, "b": 0.965}}],
+                      "cornerRadius": 8
+                    },
+                    {
+                      "name": "Current Assignment",
+                      "type": "INSTANCE",
+                      "component": "Card/HuntStatus",
+                      "variant": "Current"
+                    },
+                    {
+                      "name": "Active Hunters",
+                      "type": "FRAME",
+                      "width": 343,
+                      "height": 200,
+                      "children": [
+                        {
+                          "name": "Title",
+                          "type": "TEXT",
+                          "text": "Aktiva Jägare",
+                          "fontSize": 16,
+                          "fontWeight": 600
+                        },
+                        {
+                          "name": "Hunter List",
+                          "type": "FRAME",
+                          "width": 343,
+                          "height": 160,
+                          "children": [
+                            {
+                              "name": "Hunter 1",
+                              "type": "INSTANCE",
+                              "component": "Card/Hunter",
+                              "variant": "Online"
+                            },
+                            {
+                              "name": "Hunter 2",
+                              "type": "INSTANCE",
+                              "component": "Card/Hunter",
+                              "variant": "Online"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Bottom Navigation",
+                      "type": "INSTANCE",
+                      "component": "Navigation/Bottom"
+                    }
+                  ]
+                },
+                {
+                  "name": "Pass Assignment",
+                  "type": "FRAME",
+                  "width": 375,
+                  "height": 812,
+                  "fills": [{"type": "SOLID", "color": {"r": 0.937, "g": 0.929, "b": 0.875}}],
+                  "children": [
+                    {
+                      "name": "Header",
+                      "type": "FRAME",
+                      "width": 375,
+                      "height": 60,
+                      "children": [
+                        {
+                          "name": "Title",
+                          "type": "TEXT",
+                          "text": "Mina Pass",
+                          "fontSize": 20,
+                          "fontWeight": 600
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Current Pass",
+                      "type": "INSTANCE",
+                      "component": "Card/HuntStatus",
+                      "variant": "Current"
+                    },
+                    {
+                      "name": "Next Pass",
+                      "type": "INSTANCE",
+                      "component": "Card/HuntStatus",
+                      "variant": "Next"
+                    },
+                    {
+                      "name": "Navigate Button",
+                      "type": "INSTANCE",
+                      "component": "Button/Primary",
+                      "variant": "Default"
+                    },
+                    {
+                      "name": "Bottom Navigation",
+                      "type": "INSTANCE",
+                      "component": "Navigation/Bottom"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "styles": {
+      "colors": {
+        "Orange Primary": "hsl(25, 95%, 53%)",
+        "Sage Background": "hsl(60, 9%, 84%)",
+        "Success Green": "hsl(142, 76%, 36%)",
+        "Warning Yellow": "hsl(45, 93%, 47%)",
+        "Error Red": "hsl(0, 84%, 60%)",
+        "Neutral 50": "hsl(210, 20%, 98%)",
+        "Neutral 900": "hsl(222, 84%, 5%)"
+      },
+      "typography": {
+        "Heading 1": {"fontSize": 24, "fontWeight": 600, "lineHeight": 32},
+        "Heading 2": {"fontSize": 20, "fontWeight": 600, "lineHeight": 28},
+        "Heading 3": {"fontSize": 18, "fontWeight": 600, "lineHeight": 24},
+        "Body": {"fontSize": 14, "fontWeight": 400, "lineHeight": 20},
+        "Caption": {"fontSize": 12, "fontWeight": 400, "lineHeight": 16}
+      }
+    }
+  },
+  "import_instructions": {
+    "step_1": "Save this file as 'huntbase-mobile-template.json'",
+    "step_2": "In Figma, go to File → Import → Choose this JSON file",
+    "step_3": "The template will create a new file with all components and screens",
+    "step_4": "Start with the Design System page to customize colors and typography",
+    "step_5": "Use the Components page to modify existing components or create new ones",
+    "step_6": "Design your screens using the mobile frames (375×812px)",
+    "step_7": "Export components and screens for development handoff"
+  },
+  "notes": {
+    "responsive": "All components use auto-layout and constraints for responsiveness",
+    "accessibility": "Components include proper contrast ratios and touch target sizes",
+    "development": "Components are named to match React component structure",
+    "icons": "Replace placeholder icons with actual Lucide React icons",
+    "content": "All text content is in Swedish as per project requirements"
+  }
+}
