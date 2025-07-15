@@ -35,6 +35,20 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         </p>
       </div>
 
+      {/* ELLER text overlay - positioned to match SVG text "Eller" */}
+      <div className="absolute" style={{
+        left: '45.4%',      // Centered positioning to match SVG (x="177.24" in 390px width)
+        top: '49%',         // Positioned between buttons (y="414.364" in 844px height)
+        fontSize: '12px',   // Exact font size from SVG
+        fontFamily: 'Inter, sans-serif',  // Font family from SVG
+        color: 'black',     // Color from SVG
+        fontWeight: 'normal', // Regular weight
+        textAlign: 'center', // Center aligned
+        pointerEvents: 'none' // Don't interfere with buttons
+      }}>
+        ELLER
+      </div>
+
       {/* Invisible clickable areas positioned over the SVG buttons */}
       <div className="absolute inset-0">
         {/* Create Account Button - positioned over Create_account frame in SVG (x="38" y="422" width="317" height="53") */}
