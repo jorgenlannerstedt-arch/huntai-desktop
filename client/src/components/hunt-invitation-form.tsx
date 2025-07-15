@@ -2038,9 +2038,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                               variant="ghost"
                               size="sm"
                               onClick={() => removeRecipient(recipient.email)}
-                              className="text-red-600 hover:text-red-700 h-7 px-2"
+                              className="text-red-600 hover:text-red-700 h-8 w-8 p-0"
                             >
-                              <X className="h-5 w-5" />
+                              <X className="h-6 w-6" />
                             </Button>
                           </div>
                         </div>
@@ -2111,8 +2111,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             size="sm"
                             variant="outline"
                             onClick={() => removeRecipient(recipient.email)}
+                            className="h-8 w-8 p-0"
                           >
-                            <X className="h-5 w-5" />
+                            <X className="h-6 w-6" />
                           </Button>
                         </div>
                       </div>
