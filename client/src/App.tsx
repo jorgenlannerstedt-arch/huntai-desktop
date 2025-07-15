@@ -27,6 +27,7 @@ import HuntPassAssignment from "@/pages/hunt-pass-assignment";
 import MobileHunt from "@/pages/mobile-hunt";
 import HuntStart from "@/pages/hunt-start";
 import Statistics from "@/pages/statistics";
+import MobileApp from "@/pages/mobile-app";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -34,6 +35,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
+      <Route path="/mobile" component={MobileApp} />
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (
