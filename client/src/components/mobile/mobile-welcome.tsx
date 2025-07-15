@@ -161,7 +161,7 @@ export default function MobileWelcome() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
-          backgroundImage: `url(${welcomeImage})`,
+          backgroundImage: `url(${welcomeImage}?v=${Date.now()})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
