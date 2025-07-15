@@ -20,6 +20,7 @@ import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 const huntInvitationSchema = z.object({
   title: z.string().min(1, "Rubrik krävs"),
   description: z.string().optional(),
+  huntForareDescription: z.string().optional(),
   huntHosts: z.array(z.object({
     name: z.string().min(1, "Namn krävs"),
     phone: z.string().optional(),
@@ -214,6 +215,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     defaultValues: {
       title: initialData?.title || "",
       description: initialData?.description || "",
+      huntForareDescription: initialData?.huntForareDescription || "",
       huntDate: formatDateForInput(initialData?.huntDate),
       huntEndDate: formatDateForInput(initialData?.huntEndDate),
       huntTime: initialData?.huntTime || "",
@@ -910,10 +912,28 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Beskrivning</FormLabel>
+                    <FormLabel>Beskrivning för Skyttar</FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Beskriv jakten, vad deltagarna kan förvänta sig..." 
+                        placeholder="Beskriv jakten, vad skyttarna kan förvänta sig..." 
+                        className="min-h-[100px]"
+                        {...field} 
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="huntForareDescription"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Beskrivning för Hundförare och Drev</FormLabel>
+                    <FormControl>
+                      <Textarea 
+                        placeholder="Beskriv vad hundförare och drev kan förvänta sig..." 
                         className="min-h-[100px]"
                         {...field} 
                       />

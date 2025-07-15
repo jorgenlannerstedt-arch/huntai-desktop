@@ -977,6 +977,7 @@ export const huntInvitations = pgTable("hunt_invitations", {
   propertyId: integer("property_id").references(() => huntingProperties.id),
   title: varchar("title").notNull(),
   description: text("description"),
+  huntForareDescription: text("hunt_forare_description"), // Description for Hundförare och Drev
   huntHosts: jsonb("hunt_hosts"), // [{ name: string, phone?: string, email?: string, isPrimaryContact: boolean }]
   headerImageUrl: varchar("header_image_url"),
   huntDate: timestamp("hunt_date"),

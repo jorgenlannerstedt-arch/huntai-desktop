@@ -3454,6 +3454,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
           setParts.push(`description = ${desc ? `'${desc}'` : 'NULL'}`);
         }
         
+        if (updateData.huntForareDescription !== undefined) {
+          const forareDes = updateData.huntForareDescription ? updateData.huntForareDescription.replace(/'/g, "''") : null;
+          setParts.push(`hunt_forare_description = ${forareDes ? `'${forareDes}'` : 'NULL'}`);
+        }
+        
         if (updateData.huntHosts !== undefined) {
           if (updateData.huntHosts === null || updateData.huntHosts === '') {
             setParts.push('hunt_hosts = NULL');
@@ -3764,12 +3769,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
                   ${invitation.meetingPoint ? `<p><strong>📍 Samlingsplats:</strong> ${invitation.meetingPoint}</p>` : ''}
                 </div>
                 
-                ${invitation.description ? `
-                <div class="detail-box">
-                  <p><strong>📝 Beskrivning:</strong></p>
-                  <p>${invitation.description}</p>
-                </div>
-                ` : ''}
+                ${(() => {
+                  // Use role-specific description based on recipient role
+                  let description = '';
+                  if (recipient.recipientRole === 'Skytt') {
+                    description = invitation.description || '';
+                  } else if (recipient.recipientRole === 'Hundförare' || recipient.recipientRole === 'Drev') {
+                    description = invitation.huntForareDescription || invitation.description || '';
+                  } else {
+                    description = invitation.description || '';
+                  }
+                  
+                  return description ? `
+                  <div class="detail-box">
+                    <p><strong>📝 Beskrivning:</strong></p>
+                    <p>${description}</p>
+                  </div>
+                  ` : '';
+                })()}
                 
                 ${invitation.property ? `
                 <div class="detail-box">
