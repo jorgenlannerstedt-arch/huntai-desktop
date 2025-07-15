@@ -240,11 +240,17 @@ export default function HuntPassAssignment() {
   });
 
   // Get weather data for hunt date
-  const { data: weatherData } = useQuery({
-    queryKey: ["/api/weather", invitation?.propertyId, invitation?.huntDate],
+  const { data: weatherData, error: weatherError } = useQuery({
+    queryKey: [`/api/weather/${invitation?.propertyId}/${invitation?.huntDate}`],
     enabled: !!invitation?.propertyId && !!invitation?.huntDate,
     staleTime: 1000 * 60 * 30, // 30 minutes
   });
+
+  // Debug weather data
+  console.log("🌤️ Weather data:", weatherData);
+  console.log("🌤️ Weather error:", weatherError);
+  console.log("🌤️ Property ID:", invitation?.propertyId);
+  console.log("🌤️ Hunt date:", invitation?.huntDate);
 
   // Use property data from invitation if available, otherwise use separate query
   // Handle case where property query returns array instead of single object

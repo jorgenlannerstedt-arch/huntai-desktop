@@ -149,6 +149,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/weather/:propertyId/:huntDate", isAuthenticated, async (req: any, res) => {
     try {
       const { propertyId, huntDate } = req.params;
+      console.log("🌤️ Weather API called with propertyId:", propertyId, "huntDate:", huntDate);
+      console.log("🌤️ User authenticated:", !!req.user);
       
       if (!propertyId || !huntDate) {
         return res.status(400).json({ message: "Property ID and hunt date are required" });
@@ -157,8 +159,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get property coordinates
       const property = await storage.getProperty(parseInt(propertyId));
       if (!property) {
+        console.log("🌤️ Property not found for ID:", propertyId);
         return res.status(404).json({ message: "Property not found" });
       }
+      
+      console.log("🌤️ Property found:", property.name);
       
       // Calculate center coordinates from boundary
       let centerLat = 59.3293; // Default to Stockholm
@@ -171,15 +176,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         centerLon = lonSum / property.boundaryCoordinates.length;
       }
       
+      console.log("🌤️ Using coordinates:", centerLat, centerLon);
+      
       const weatherData = await getWeatherData(centerLat, centerLon, huntDate);
       
       if (!weatherData) {
+        console.log("🌤️ Weather service returned null");
         return res.status(500).json({ message: "Failed to fetch weather data" });
       }
       
+      console.log("🌤️ Weather data fetched successfully:", weatherData);
       res.json(weatherData);
     } catch (error) {
-      console.error("Error fetching weather data:", error);
+      console.error("🌤️ Error fetching weather data:", error);
       res.status(500).json({ message: "Failed to fetch weather data" });
     }
   });
