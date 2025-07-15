@@ -56,6 +56,7 @@ const huntInvitationSchema = z.object({
   showParticipantsToAll: z.boolean().default(true),
   radioType: z.string().optional(),
   radioFrequency: z.string().optional(),
+  sendReminderOneWeekBefore: z.boolean().default(false),
 });
 
 type FormData = z.infer<typeof huntInvitationSchema>;
@@ -242,6 +243,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       propertyId: initialData?.propertyId || undefined,
       radioType: RADIO_TYPE_REVERSE_MAP[initialData?.radioType as keyof typeof RADIO_TYPE_REVERSE_MAP] || "öppen_kanal",
       radioFrequency: initialData?.radioFrequency || "",
+      sendReminderOneWeekBefore: initialData?.sendReminderOneWeekBefore || false,
     },
   });
 
@@ -1918,6 +1920,27 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <FormLabel>Visa deltagare för alla</FormLabel>
                       <FormDescription>
                         Låt alla deltagare se vem som har svarat på inbjudan
+                      </FormDescription>
+                    </div>
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="sendReminderOneWeekBefore"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>Skicka påminnelse till obesvarande 1 vecka innan jakten</FormLabel>
+                      <FormDescription>
+                        Automatisk påminnelse skickas till deltagare som inte svarat
                       </FormDescription>
                     </div>
                   </FormItem>

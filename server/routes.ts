@@ -3517,6 +3517,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           setParts.push(`auto_connect_accepted_users = ${updateData.autoConnectAcceptedUsers}`);
         }
         
+        if (updateData.sendReminderOneWeekBefore !== undefined) {
+          setParts.push(`send_reminder_one_week_before = ${updateData.sendReminderOneWeekBefore}`);
+        }
+        
         if (updateData.huntLeaderName !== undefined) {
           const name = updateData.huntLeaderName ? updateData.huntLeaderName.replace(/'/g, "''") : null;
           setParts.push(`hunt_leader_name = ${name ? `'${name}'` : 'NULL'}`);
