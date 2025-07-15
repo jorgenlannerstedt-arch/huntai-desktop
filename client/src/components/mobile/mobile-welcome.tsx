@@ -16,6 +16,25 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         className="w-full h-full object-cover"
       />
       
+      {/* Description text overlay - positioned to match SVG text "Huntbase text" */}
+      <div className="absolute" style={{
+        left: '13%',        // Approximate positioning to match SVG text area
+        top: '25%',         // Positioned above the buttons
+        width: '74%',       // Text width to match SVG layout
+        height: '20%',      // Height for text area
+        fontSize: '15px',   // Exact font size from SVG
+        fontFamily: 'Inter, sans-serif',  // Font family from SVG
+        color: 'black',     // Color from SVG
+        fontWeight: 'normal', // Regular weight
+        lineHeight: '1.2',  // Line height for readability
+        textAlign: 'left',  // Left aligned like SVG
+        pointerEvents: 'none' // Don't interfere with buttons
+      }}>
+        <p className="m-0">
+          Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+        </p>
+      </div>
+
       {/* Invisible clickable areas positioned over the SVG buttons */}
       <div className="absolute inset-0">
         {/* Create Account Button - positioned over Create_account frame in SVG (x="38" y="422" width="317" height="53") */}
