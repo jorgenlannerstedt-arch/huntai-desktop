@@ -1940,6 +1940,9 @@ export class DatabaseStorage implements IStorage {
       .from(huntInvitationRecipients)
       .where(eq(huntInvitationRecipients.invitationId, id));
 
+    console.log("🔍 Storage: Raw invitation data:", invitation.invitation);
+    console.log("🔍 Storage: huntDate from DB:", invitation.invitation.huntDate, "Type:", typeof invitation.invitation.huntDate);
+
     return {
       ...invitation.invitation,
       recipients,

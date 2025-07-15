@@ -165,15 +165,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log("🌤️ Property found:", property.name);
       
-      // Calculate center coordinates from boundary
-      let centerLat = 59.3293; // Default to Stockholm
-      let centerLon = 18.0686;
+      // Use existing center coordinates or calculate from boundary
+      let centerLat = property.centerLatitude || property.center_latitude || 59.3293; // Default to Stockholm
+      let centerLon = property.centerLongitude || property.center_longitude || 18.0686;
       
-      if (property.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
-        const latSum = property.boundaryCoordinates.reduce((sum: number, coord: any) => sum + coord.lat, 0);
-        const lonSum = property.boundaryCoordinates.reduce((sum: number, coord: any) => sum + coord.lng, 0);
-        centerLat = latSum / property.boundaryCoordinates.length;
-        centerLon = lonSum / property.boundaryCoordinates.length;
+      // If no center coordinates available, calculate from boundary
+      if (!centerLat || !centerLon) {
+        if (property.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+          const latSum = property.boundaryCoordinates.reduce((sum: number, coord: any) => sum + (coord.lat || coord[0]), 0);
+          const lonSum = property.boundaryCoordinates.reduce((sum: number, coord: any) => sum + (coord.lng || coord[1]), 0);
+          centerLat = latSum / property.boundaryCoordinates.length;
+          centerLon = lonSum / property.boundaryCoordinates.length;
+        }
       }
       
       console.log("🌤️ Using coordinates:", centerLat, centerLon);

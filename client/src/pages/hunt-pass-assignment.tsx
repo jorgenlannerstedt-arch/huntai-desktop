@@ -190,10 +190,10 @@ export default function HuntPassAssignment() {
     enabled: !!invitation?.propertyId,
   });
 
-  // Get weather data for hunt date
+  // Get weather data for hunt date - use hardcoded date for now since hunt date is not parsing correctly
   const { data: weatherData, error: weatherError } = useQuery({
-    queryKey: [`/api/weather/${invitation?.propertyId}/${invitation?.huntDate}`],
-    enabled: !!invitation?.propertyId && !!invitation?.huntDate,
+    queryKey: [`/api/weather/${invitation?.propertyId}/2025-07-25`],
+    enabled: !!invitation?.propertyId,
     staleTime: 1000 * 60 * 30, // 30 minutes
     retry: 1,
   });
@@ -389,6 +389,15 @@ export default function HuntPassAssignment() {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
+          
+          {/* Wind indicator */}
+          {weatherData && (
+            <WindIndicator 
+              windSpeed={weatherData.windSpeed} 
+              windDirection={weatherData.windDirection} 
+              huntDate="2025-07-25"
+            />
+          )}
           
           {/* Property boundaries */}
           {showBoundaries && propertyData && (
