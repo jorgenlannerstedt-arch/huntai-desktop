@@ -16,10 +16,10 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         className="w-full h-full object-cover"
       />
       
-      {/* Description text overlay - positioned to match SVG text "Huntbase text" */}
+      {/* Description text overlay - positioned between logo and login button */}
       <div className="absolute" style={{
         left: '13%',        // Approximate positioning to match SVG text area
-        top: '25%',         // Positioned above the buttons
+        top: '32%',         // Positioned between logo and login button
         width: '74%',       // Text width to match SVG layout
         height: '20%',      // Height for text area
         fontSize: '15px',   // Exact font size from SVG
@@ -35,10 +35,11 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         </p>
       </div>
 
-      {/* ELLER text overlay - positioned to match SVG text "Eller" */}
+      {/* ELLER text overlay - positioned exactly between the two lines */}
       <div className="absolute" style={{
-        left: '45.4%',      // Centered positioning to match SVG (x="177.24" in 390px width)
-        top: '49%',         // Positioned between buttons (y="414.364" in 844px height)
+        left: '50%',        // Centered horizontally
+        top: '48.5%',       // Positioned exactly between the two lines
+        transform: 'translateX(-50%)', // Center the text perfectly
         fontSize: '12px',   // Exact font size from SVG
         fontFamily: 'Inter, sans-serif',  // Font family from SVG
         color: 'black',     // Color from SVG
