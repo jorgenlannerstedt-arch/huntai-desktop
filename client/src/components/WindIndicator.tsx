@@ -6,6 +6,29 @@ interface WindIndicatorProps {
   huntDate: string;
 }
 
+// Add wind flow animation styles
+const windFlowStyles = `
+  @keyframes windFlow {
+    0% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scaleY(0.7);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+  
+  .wind-arrow {
+    animation: windFlow 3s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+`;
+
 const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection, huntDate }) => {
   // Convert wind direction to compass direction
   const getCompassDirection = (degrees: number) => {
@@ -24,7 +47,9 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
   };
 
   return (
-    <div className="absolute top-4 right-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-600">
+    <>
+      <style>{windFlowStyles}</style>
+      <div className="absolute top-4 right-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-600">
       <div className="flex flex-col items-center gap-2">
         {/* Compass with wind direction arrow */}
         <div className="relative w-16 h-16">
@@ -46,7 +71,7 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
             style={{ transform: `rotate(${windDirection + 180}deg)` }}
           >
             <svg width="64" height="64" viewBox="0 0 64 64" className="absolute">
-              {/* Arrow line from center to edge - much longer arrow */}
+              {/* Arrow line from center to edge - animated length */}
               <line 
                 x1="32" 
                 y1="32" 
@@ -54,11 +79,13 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
                 y2="6" 
                 stroke="#2563eb" 
                 strokeWidth="2"
+                className="wind-arrow"
               />
-              {/* Arrow head - larger and more defined */}
+              {/* Arrow head - animated with line */}
               <polygon 
                 points="32,6 28,12 36,12" 
                 fill="#2563eb"
+                className="wind-arrow"
               />
             </svg>
           </div>
@@ -75,6 +102,7 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
         </div>
       </div>
     </div>
+    </>
   );
 };
 
