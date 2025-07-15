@@ -296,7 +296,6 @@ export default function PropertyDetailPage() {
   const [showMapEditor, setShowMapEditor] = useState(false);
   const [editingPropertyName, setEditingPropertyName] = useState(false);
   const [newPropertyName, setNewPropertyName] = useState("");
-  const [showDuplicatePassDialog, setShowDuplicatePassDialog] = useState(false);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -420,60 +419,6 @@ export default function PropertyDetailPage() {
     const species = hunts.map((hunt: Hunt) => hunt.species).filter(Boolean);
     return [...new Set(species)];
   };
-
-  // Function to detect duplicate pass names
-  const getDuplicatePasses = () => {
-    if (!huntingStands || !Array.isArray(huntingStands)) return [];
-    
-    const passNames = huntingStands.map(stand => stand.name);
-    const duplicates = [];
-    const seen = new Set();
-    
-    for (const stand of huntingStands) {
-      if (seen.has(stand.name)) {
-        // Find all passes with this name
-        const duplicateGroup = huntingStands.filter(s => s.name === stand.name);
-        if (!duplicates.some(group => group[0].name === stand.name)) {
-          duplicates.push(duplicateGroup);
-        }
-      } else {
-        seen.add(stand.name);
-      }
-    }
-    
-    return duplicates;
-  };
-
-  const duplicatePasses = getDuplicatePasses();
-
-  // Mutation to rename a pass
-  const renamePassMutation = useMutation({
-    mutationFn: async ({ standId, newName }: { standId: number; newName: string }) => {
-      const response = await fetch(`/api/properties/${params?.id}/stands/${standId}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: newName })
-      });
-      if (!response.ok) {
-        throw new Error('Failed to rename pass');
-      }
-      return response.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-      toast({
-        title: "Pass omdöpt",
-        description: "Passet har döpts om framgångsrikt.",
-      });
-    },
-    onError: (error: any) => {
-      toast({
-        title: "Fel",
-        description: error.message || "Kunde inte döpa om passet",
-        variant: "destructive",
-      });
-    },
-  });
 
   const getStatisticsData = () => {
     if (!hunts || !Array.isArray(hunts)) return [];
@@ -1213,29 +1158,6 @@ export default function PropertyDetailPage() {
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
-              </div>
-            )}
-            
-            {/* Duplicate Pass Warning */}
-            {duplicatePasses.length > 0 && (
-              <div className="bg-orange-50 border border-orange-200 rounded-lg p-3 space-y-2">
-                <div className="flex items-center gap-2">
-                  <Target className="h-4 w-4 text-orange-600" />
-                  <span className="font-medium text-orange-800 text-sm">
-                    Dubbletter upptäckta ({duplicatePasses.length} grupper)
-                  </span>
-                </div>
-                <p className="text-xs text-orange-700">
-                  Vissa jaktpass har samma namn. Detta kan orsaka problem vid navigering.
-                </p>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setShowDuplicatePassDialog(true)}
-                  className="w-full text-orange-800 border-orange-300 hover:bg-orange-100"
-                >
-                  Åtgärda dubbletter
-                </Button>
               </div>
             )}
             
@@ -2178,116 +2100,6 @@ export default function PropertyDetailPage() {
                 >
                   <Trash2 className="h-4 w-4 mr-2" />
                   Radera
-                </Button>
-              </div>
-            </div>
-          </DialogContent>
-        </Dialog>
-
-        {/* Duplicate Pass Resolution Dialog */}
-        <Dialog open={showDuplicatePassDialog} onOpenChange={setShowDuplicatePassDialog}>
-          <DialogContent className="max-w-2xl max-h-[80vh] overflow-hidden flex flex-col">
-            <DialogHeader className="flex-shrink-0">
-              <DialogTitle>Åtgärda duplicerade jaktpass</DialogTitle>
-            </DialogHeader>
-            <div className="space-y-4 overflow-y-auto flex-1 pr-2">
-              <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
-                <div className="flex items-center gap-2 mb-2">
-                  <Target className="h-4 w-4 text-orange-600" />
-                  <span className="font-medium text-orange-800 text-sm">
-                    {duplicatePasses.length} grupper med duplicerade pass
-                  </span>
-                </div>
-                <p className="text-sm text-orange-700">
-                  Pass med samma namn kan orsaka förvirring under jakt. Ge varje pass ett unikt namn.
-                </p>
-              </div>
-              
-              {duplicatePasses.map((group, groupIndex) => (
-                <div key={groupIndex} className="space-y-3 border border-gray-200 rounded-lg p-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center">
-                      <span className="text-red-600 font-bold text-xs">{group.length}</span>
-                    </div>
-                    <span className="font-medium text-gray-800">
-                      Pass med namn "{group[0].name}"
-                    </span>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    {group.map((pass, passIndex) => (
-                      <div key={pass.id} className="flex items-center gap-3 p-2 bg-gray-50 rounded">
-                        <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                          <Target className="h-4 w-4 text-green-600" />
-                        </div>
-                        <div className="flex-1">
-                          <div className="text-sm font-medium">{pass.name}</div>
-                          <div className="text-xs text-gray-500">
-                            Position: {pass.latitude?.toFixed(4)}, {pass.longitude?.toFixed(4)}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Input
-                            placeholder={`${pass.name} ${passIndex + 1}`}
-                            className="w-32 text-sm"
-                            onBlur={(e) => {
-                              const newName = e.target.value.trim();
-                              if (newName && newName !== pass.name) {
-                                renamePassMutation.mutate({
-                                  standId: pass.id,
-                                  newName
-                                });
-                              }
-                            }}
-                          />
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => {
-                              const newName = `${pass.name} ${passIndex + 1}`;
-                              renamePassMutation.mutate({
-                                standId: pass.id,
-                                newName
-                              });
-                            }}
-                            disabled={renamePassMutation.isPending}
-                          >
-                            Auto
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              
-              <div className="flex justify-end gap-2 pt-4 border-t">
-                <Button
-                  variant="outline"
-                  onClick={() => setShowDuplicatePassDialog(false)}
-                >
-                  Stäng
-                </Button>
-                <Button
-                  onClick={async () => {
-                    // Auto-rename all duplicates
-                    for (const group of duplicatePasses) {
-                      for (let i = 0; i < group.length; i++) {
-                        const pass = group[i];
-                        const newName = i === 0 ? pass.name : `${pass.name} ${i + 1}`;
-                        if (newName !== pass.name) {
-                          await renamePassMutation.mutateAsync({
-                            standId: pass.id,
-                            newName
-                          });
-                        }
-                      }
-                    }
-                    setShowDuplicatePassDialog(false);
-                  }}
-                  disabled={renamePassMutation.isPending}
-                >
-                  Åtgärda alla automatiskt
                 </Button>
               </div>
             </div>
