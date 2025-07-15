@@ -38,7 +38,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
       {/* ELLER text overlay - positioned exactly between the two lines */}
       <div className="absolute" style={{
         left: '50%',        // Centered horizontally
-        top: '47.56%',      // Restored to previous position
+        top: '49.93%',      // Moved down 20px from previous position
         transform: 'translateX(-50%)', // Center the text perfectly
         fontSize: '12px',   // Exact font size from SVG
         fontFamily: 'Inter, sans-serif',  // Font family from SVG
@@ -73,7 +73,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors"
           style={{
             left: '9.74%',    // 38/390 * 100% - exact positioning from Create_account frame
-            top: '50%',       // Restored to previous position
+            top: '52.37%',    // Moved down 20px from previous position
             width: '81.28%',  // 317/390 * 100% - exact width from Create_account frame
             height: '6.28%'   // 53/844 * 100% - exact height from Create_account frame
           }}
@@ -86,7 +86,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors"
           style={{
             left: '8.72%',    // 34/390 * 100% - exact positioning from SVG
-            top: '37.09%',    // Restored to previous position
+            top: '39.46%',    // Moved down 20px from previous position
             width: '82.31%',  // 321/390 * 100% - exact width from SVG
             height: '7.35%'   // 62/844 * 100% - exact height from SVG
           }}
