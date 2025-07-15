@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Target, Clock } from "lucide-react";
-import welcomeImage from "@assets/Welcome_1752592853558.png";
+// SVG background will be inline for better performance and customization
 
 interface LocationAwareHunt {
   id: number;
@@ -157,15 +157,48 @@ export default function MobileWelcome() {
   // Default welcome screen for non-authenticated users
   return (
     <div className="min-h-screen bg-[#efeddf] flex flex-col relative">
-      {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ 
-          backgroundImage: `url(${welcomeImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      />
+      {/* Background SVG */}
+      <div className="absolute inset-0 bg-[#efeddf]">
+        <svg
+          className="absolute bottom-0 right-0 w-full h-full"
+          viewBox="0 0 375 812"
+          preserveAspectRatio="xMaxYMax slice"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#efeddf" />
+              <stop offset="100%" stopColor="#e8e5d5" />
+            </linearGradient>
+          </defs>
+          <rect width="375" height="812" fill="url(#backgroundGradient)" />
+          
+          {/* Hunter silhouette */}
+          <g transform="translate(250, 450)">
+            <path
+              d="M50 120 L48 100 L52 100 L50 120 M45 95 L55 95 L53 90 L47 90 Z M40 140 L35 160 L45 160 L50 140 M50 140 L65 160 L70 160 L60 140 M30 80 L35 75 L40 80 L45 85 L50 90 L55 85 L60 80 L65 75 L70 80 L65 85 L60 90 L55 95 L50 100 L45 95 L40 90 L35 85 Z"
+              fill="#8B7355"
+              opacity="0.6"
+            />
+          </g>
+          
+          {/* Dog silhouette */}
+          <g transform="translate(200, 520)">
+            <ellipse cx="20" cy="10" rx="15" ry="8" fill="#6B5B47" opacity="0.6" />
+            <circle cx="30" cy="5" r="5" fill="#6B5B47" opacity="0.6" />
+            <path d="M5 8 L0 12 L5 12 Z M35 8 L40 12 L35 12 Z" fill="#6B5B47" opacity="0.6" />
+          </g>
+          
+          {/* Decorative elements */}
+          <g opacity="0.3">
+            <circle cx="80" cy="200" r="2" fill="#8B7355" />
+            <circle cx="120" cy="180" r="1.5" fill="#8B7355" />
+            <circle cx="300" cy="220" r="1" fill="#8B7355" />
+            <circle cx="320" cy="250" r="2" fill="#8B7355" />
+            <circle cx="60" cy="300" r="1" fill="#8B7355" />
+          </g>
+        </svg>
+      </div>
       
       {/* Content Overlay */}
       <div className="relative z-10 flex-1 flex flex-col">
