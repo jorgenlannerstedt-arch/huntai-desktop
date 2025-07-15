@@ -24,7 +24,7 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
   };
 
   return (
-    <div className="absolute top-4 right-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-200">
+    <div className="absolute top-4 right-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-600">
       <div className="flex flex-col items-center gap-2">
         {/* Compass with wind direction arrow */}
         <div className="relative w-16 h-16">
@@ -46,18 +46,18 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
             style={{ transform: `rotate(${windDirection}deg)` }}
           >
             <svg width="32" height="32" viewBox="0 0 32 32" className="absolute">
-              {/* Arrow line from center to edge */}
+              {/* Arrow line from center to edge - longer arrow */}
               <line 
                 x1="16" 
                 y1="16" 
                 x2="16" 
-                y2="4" 
+                y2="2" 
                 stroke="#2563eb" 
                 strokeWidth="2"
               />
-              {/* Arrow head */}
+              {/* Arrow head - larger and more defined */}
               <polygon 
-                points="16,2 14,6 18,6" 
+                points="16,2 13,7 19,7" 
                 fill="#2563eb"
               />
             </svg>
