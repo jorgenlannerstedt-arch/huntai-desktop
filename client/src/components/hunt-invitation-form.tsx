@@ -1932,7 +1932,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   required
                 />
                 <Select value={currentRole} onValueChange={setCurrentRole}>
-                  <SelectTrigger className="w-32">
+                  <SelectTrigger className="w-40">
                     <SelectValue placeholder="Roll" />
                   </SelectTrigger>
                   <SelectContent>
