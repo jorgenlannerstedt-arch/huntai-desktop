@@ -71,7 +71,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors"
           style={{
             left: '8.72%',    // 34/390 * 100% - exact positioning from SVG
-            top: '36.85%',    // Moved up 5px from original position
+            top: '37.09%',    // Moved down 2px from previous position
             width: '82.31%',  // 321/390 * 100% - exact width from SVG
             height: '7.35%'   // 62/844 * 100% - exact height from SVG
           }}
