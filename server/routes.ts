@@ -145,6 +145,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Weather data endpoint
+  app.get("/api/weather/:propertyId/:huntDate", isAuthenticated, async (req: any, res) => {
+    try {
+      const { propertyId, huntDate } = req.params;
+      
+      if (!propertyId || !huntDate) {
+        return res.status(400).json({ message: "Property ID and hunt date are required" });
+      }
+      
+      // Get property coordinates
+      const property = await storage.getProperty(parseInt(propertyId));
+      if (!property) {
+        return res.status(404).json({ message: "Property not found" });
+      }
+      
+      // Calculate center coordinates from boundary
+      let centerLat = 59.3293; // Default to Stockholm
+      let centerLon = 18.0686;
+      
+      if (property.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+        const latSum = property.boundaryCoordinates.reduce((sum: number, coord: any) => sum + coord.lat, 0);
+        const lonSum = property.boundaryCoordinates.reduce((sum: number, coord: any) => sum + coord.lng, 0);
+        centerLat = latSum / property.boundaryCoordinates.length;
+        centerLon = lonSum / property.boundaryCoordinates.length;
+      }
+      
+      const weatherData = await getWeatherData(centerLat, centerLon, huntDate);
+      
+      if (!weatherData) {
+        return res.status(500).json({ message: "Failed to fetch weather data" });
+      }
+      
+      res.json(weatherData);
+    } catch (error) {
+      console.error("Error fetching weather data:", error);
+      res.status(500).json({ message: "Failed to fetch weather data" });
+    }
+  });
+
   // Animal classification endpoint using ChatGPT
   app.post("/api/classify-animal", isAuthenticated, async (req: any, res) => {
     try {

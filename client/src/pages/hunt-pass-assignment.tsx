@@ -11,7 +11,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2 } from "lucide-react";
+import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2, Wind } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 // Fix Leaflet icon issue
@@ -101,6 +101,58 @@ const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false
   });
 };
 
+// Wind indicator component
+const WindIndicator = ({ windSpeed, windDirection, huntDate }: { windSpeed: number; windDirection: number; huntDate: string }) => {
+  const formatWindSpeed = (speed: number) => {
+    return `${speed.toFixed(1)} m/s`;
+  };
+  
+  const getWindDirectionText = (degrees: number) => {
+    const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    const index = Math.round(degrees / 45) % 8;
+    return directions[index];
+  };
+
+  return (
+    <div className="absolute top-4 right-4 z-[1000] bg-white/90 backdrop-blur-sm rounded-lg p-3 border border-gray-200 shadow-lg">
+      <div className="flex items-center gap-3">
+        <div className="relative">
+          <div 
+            className="w-8 h-8 flex items-center justify-center"
+            style={{ transform: `rotate(${windDirection}deg)` }}
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path 
+                d="M12 2 L16 8 L12 6 L8 8 Z" 
+                fill="#374151" 
+                stroke="#374151" 
+                strokeWidth="1"
+              />
+              <line 
+                x1="12" 
+                y1="6" 
+                x2="12" 
+                y2="20" 
+                stroke="#374151" 
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+          <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 text-xs font-semibold text-gray-700">
+            {getWindDirectionText(windDirection)}
+          </div>
+        </div>
+        <div className="text-sm">
+          <div className="font-semibold text-gray-900">{formatWindSpeed(windSpeed)}</div>
+          <div className="text-xs text-gray-600">
+            {new Date(huntDate).toLocaleDateString('sv-SE', { month: 'short', day: 'numeric' })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // Helper function to find which hunter is assigned to a specific pass
 const findAssignedHunter = (standName: string, passFields: any, recipients: any[]) => {
   for (const [hunterId, hunterData] of Object.entries(passFields)) {
@@ -185,6 +237,13 @@ export default function HuntPassAssignment() {
   const { data: huntingAreas = [], isLoading: isAreasLoading } = useQuery({
     queryKey: [`/api/properties/${invitation?.propertyId}/areas`],
     enabled: !!invitation?.propertyId,
+  });
+
+  // Get weather data for hunt date
+  const { data: weatherData } = useQuery({
+    queryKey: ["/api/weather", invitation?.propertyId, invitation?.huntDate],
+    enabled: !!invitation?.propertyId && !!invitation?.huntDate,
+    staleTime: 1000 * 60 * 30, // 30 minutes
   });
 
   // Use property data from invitation if available, otherwise use separate query
@@ -508,6 +567,15 @@ export default function HuntPassAssignment() {
               />
             ))}
         </MapContainer>
+        
+        {/* Wind indicator */}
+        {weatherData && invitation?.huntDate && (
+          <WindIndicator 
+            windSpeed={weatherData.windSpeed} 
+            windDirection={weatherData.windDirection} 
+            huntDate={invitation.huntDate}
+          />
+        )}
         
         {/* Loading overlay */}
         {isPropertyLoading && (
