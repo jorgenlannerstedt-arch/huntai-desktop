@@ -25,7 +25,7 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
   };
 
   return (
-    <div className="absolute top-4 left-4 z-10 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-200">
+    <div className="absolute top-4 left-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-200">
       <div className="flex items-center gap-2 mb-1">
         <Wind 
           className="h-4 w-4 text-blue-600" 

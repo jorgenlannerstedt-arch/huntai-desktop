@@ -373,6 +373,15 @@ export default function HuntPassAssignment() {
     <div className="h-screen flex bg-gray-50">
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
+        {/* Wind indicator - positioned outside MapContainer */}
+        {weatherData && (
+          <WindIndicator 
+            windSpeed={weatherData.windSpeed} 
+            windDirection={weatherData.windDirection} 
+            huntDate="2025-07-25"
+          />
+        )}
+        
         <MapContainer
           center={
             (propertyData?.centerLatitude && propertyData?.centerLongitude) 
@@ -389,15 +398,6 @@ export default function HuntPassAssignment() {
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
-          
-          {/* Wind indicator */}
-          {weatherData && (
-            <WindIndicator 
-              windSpeed={weatherData.windSpeed} 
-              windDirection={weatherData.windDirection} 
-              huntDate="2025-07-25"
-            />
-          )}
           
           {/* Property boundaries */}
           {showBoundaries && propertyData && (
