@@ -1923,6 +1923,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   onChange={(e) => setCurrentName(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
                 />
+                <Input
+                  placeholder="E-postadress *"
+                  type="email"
+                  value={currentEmail}
+                  onChange={(e) => setCurrentEmail(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                  required
+                />
                 <Select value={currentRole} onValueChange={setCurrentRole}>
                   <SelectTrigger className="w-32">
                     <SelectValue placeholder="Roll" />
@@ -1933,14 +1941,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     <SelectItem value="Drev">Drev</SelectItem>
                   </SelectContent>
                 </Select>
-                <Input
-                  placeholder="E-postadress *"
-                  type="email"
-                  value={currentEmail}
-                  onChange={(e) => setCurrentEmail(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
-                  required
-                />
                 <Button type="button" onClick={addRecipient} disabled={!currentEmail}>
                   <Plus className="h-4 w-4" />
                 </Button>
