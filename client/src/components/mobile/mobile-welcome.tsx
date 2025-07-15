@@ -1,5 +1,4 @@
 import React from 'react';
-import { Button } from "@/components/ui/button";
 import welcomeSvg from "@assets/Welcome.svg";
 
 interface MobileWelcomeProps {
@@ -9,32 +8,41 @@ interface MobileWelcomeProps {
 
 export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) {
   return (
-    <div 
-      className="h-screen w-full flex flex-col justify-center items-center bg-cover bg-center bg-no-repeat"
-      style={{
-        backgroundImage: `url(${welcomeSvg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}
-    >
-      {/* Main content container positioned to match SVG layout */}
-      <div className="absolute bottom-0 left-0 right-0 px-8 pb-20">
-        {/* Create Account Button - Black button from SVG */}
-        <Button
+    <div className="h-screen w-full relative overflow-hidden">
+      {/* SVG Background */}
+      <img 
+        src={welcomeSvg} 
+        alt="Huntbase Welcome" 
+        className="w-full h-full object-cover"
+      />
+      
+      {/* Invisible clickable areas positioned over the SVG buttons */}
+      <div className="absolute inset-0">
+        {/* Create Account Button - positioned over black rectangle in SVG (x="34" y="316" width="321" height="62") */}
+        <button
           onClick={onCreateAccount}
-          className="w-full h-16 bg-black text-white text-lg font-medium rounded-md mb-4 hover:bg-gray-800 transition-colors"
-        >
-          Skapa konto
-        </Button>
+          className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors"
+          style={{
+            left: '8.7%',    // 34/390 * 100%
+            top: '37.4%',    // 316/844 * 100%
+            width: '82.3%',  // 321/390 * 100%
+            height: '7.3%'   // 62/844 * 100%
+          }}
+          aria-label="Skapa konto"
+        />
         
-        {/* Login Button - Text button as shown in SVG */}
-        <Button
+        {/* Login Button - positioned over "Logga in på Huntbase" text area */}
+        <button
           onClick={onLogin}
-          variant="ghost"
-          className="w-full h-16 text-gray-600 text-lg font-medium hover:text-gray-800 transition-colors"
-        >
-          Logga in på Huntbase
-        </Button>
+          className="absolute bg-transparent border-0 cursor-pointer hover:bg-gray-100 hover:bg-opacity-10 transition-colors"
+          style={{
+            left: '20%',     // Approximate center position
+            top: '45%',      // Below the black button
+            width: '60%',    // Wide enough for text
+            height: '6%'     // Height for text area
+          }}
+          aria-label="Logga in på Huntbase"
+        />
       </div>
     </div>
   );
