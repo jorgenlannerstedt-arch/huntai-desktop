@@ -1495,7 +1495,87 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Function to calculate distance between two coordinates using Haversine formula
+  function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371; // Earth's radius in kilometers
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+
   // Mobile hunt endpoints
+  app.get("/api/mobile/nearby-hunts", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { lat, lng } = req.query;
+
+      if (!lat || !lng) {
+        return res.json([]);
+      }
+
+      const userLat = parseFloat(lat);
+      const userLng = parseFloat(lng);
+
+      // Get hunt invitations for the user within reasonable distance
+      const nearbyHunts = await db.select({
+        id: huntInvitations.id,
+        title: huntInvitations.title,
+        huntDate: huntInvitations.huntDate,
+        huntTime: huntInvitations.huntTime,
+        status: huntInvitations.status,
+        propertyId: huntInvitations.propertyId,
+        propertyName: huntingProperties.name,
+        latitude: huntingProperties.latitude,
+        longitude: huntingProperties.longitude,
+        recipientStatus: huntInvitationRecipients.status,
+      })
+        .from(huntInvitationRecipients)
+        .innerJoin(huntInvitations, eq(huntInvitationRecipients.invitationId, huntInvitations.id))
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+        .where(
+          and(
+            eq(huntInvitationRecipients.userId, userId),
+            or(
+              eq(huntInvitations.status, 'active'),
+              eq(huntInvitations.status, 'skickad')
+            ),
+            not(eq(huntInvitationRecipients.status, 'declined'))
+          )
+        );
+
+      // Calculate distances and filter by proximity (within 50km)
+      const huntsWithDistance = nearbyHunts
+        .filter(hunt => hunt.latitude && hunt.longitude)
+        .map(hunt => {
+          const distance = calculateDistance(
+            userLat, userLng,
+            hunt.latitude, hunt.longitude
+          );
+          return {
+            id: hunt.id,
+            title: hunt.title,
+            huntDate: hunt.huntDate,
+            huntTime: hunt.huntTime,
+            status: hunt.status,
+            propertyName: hunt.propertyName,
+            distance: distance,
+            recipientStatus: hunt.recipientStatus,
+          };
+        })
+        .filter(hunt => hunt.distance <= 50) // Within 50km
+        .sort((a, b) => a.distance - b.distance); // Sort by distance
+
+      res.json(huntsWithDistance);
+    } catch (error) {
+      console.error("Error fetching nearby hunts:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
   app.get("/api/mobile-hunt/:huntId", isAuthenticated, async (req: any, res) => {
     try {
       const { huntId } = req.params;
@@ -1528,6 +1608,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error fetching mobile hunt:", error);
       res.status(500).json({ message: "Server error" });
     }
+  });
+
+  // Mobile authentication routes
+  app.get("/auth/login", (req: any, res) => {
+    const redirectUrl = req.query.redirect === 'mobile' ? '/mobile' : '/';
+    res.redirect(`/auth/replit?redirect=${encodeURIComponent(redirectUrl)}`);
+  });
+
+  app.get("/auth/signup", (req: any, res) => {
+    const redirectUrl = req.query.redirect === 'mobile' ? '/mobile' : '/';
+    res.redirect(`/auth/replit?redirect=${encodeURIComponent(redirectUrl)}`);
   });
 
   app.get("/api/mobile-hunt/:huntId/eligibility", isAuthenticated, async (req: any, res) => {
