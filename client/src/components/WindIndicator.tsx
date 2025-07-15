@@ -40,10 +40,10 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
           {/* Center circle */}
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-blue-600 rounded-full z-10"></div>
           
-          {/* Wind direction arrow */}
+          {/* Wind direction arrow - pointing where wind flows (add 180° to meteorological direction) */}
           <div 
             className="absolute inset-0 flex items-center justify-center"
-            style={{ transform: `rotate(${windDirection}deg)` }}
+            style={{ transform: `rotate(${windDirection + 180}deg)` }}
           >
             <svg width="64" height="64" viewBox="0 0 64 64" className="absolute">
               {/* Arrow line from center to edge - much longer arrow */}
