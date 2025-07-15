@@ -202,6 +202,8 @@ export default function HuntPassAssignment() {
   console.log("🌤️ Weather error:", weatherError);
   console.log("🌤️ Property ID:", invitation?.propertyId);
   console.log("🌤️ Hunt date:", invitation?.huntDate);
+  console.log("🌤️ Hunt start date:", invitation?.huntStartDate);
+  console.log("🌤️ Full invitation data:", invitation);
 
   // Use property data from invitation if available, otherwise use separate query
   // Handle case where property query returns array instead of single object
