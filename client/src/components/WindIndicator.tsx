@@ -45,19 +45,19 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
             className="absolute inset-0 flex items-center justify-center"
             style={{ transform: `rotate(${windDirection}deg)` }}
           >
-            <svg width="32" height="32" viewBox="0 0 32 32" className="absolute">
-              {/* Arrow line from center to edge - longer arrow */}
+            <svg width="64" height="64" viewBox="0 0 64 64" className="absolute">
+              {/* Arrow line from center to edge - much longer arrow */}
               <line 
-                x1="16" 
-                y1="16" 
-                x2="16" 
-                y2="2" 
+                x1="32" 
+                y1="32" 
+                x2="32" 
+                y2="6" 
                 stroke="#2563eb" 
                 strokeWidth="2"
               />
               {/* Arrow head - larger and more defined */}
               <polygon 
-                points="16,2 13,7 19,7" 
+                points="32,6 28,12 36,12" 
                 fill="#2563eb"
               />
             </svg>
