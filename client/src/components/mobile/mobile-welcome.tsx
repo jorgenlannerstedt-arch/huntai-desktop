@@ -3,11 +3,10 @@ import { Button } from "@/components/ui/button";
 import welcomeSvg from "@assets/Welcome.svg";
 
 interface MobileWelcomeProps {
-  onCreateAccount: () => void;
   onLogin: () => void;
 }
 
-export function MobileWelcome({ onCreateAccount, onLogin }: MobileWelcomeProps) {
+export function MobileWelcome({ onLogin }: MobileWelcomeProps) {
   return (
     <div 
       className="h-screen w-full flex flex-col justify-center items-center bg-cover bg-center bg-no-repeat"
@@ -19,14 +18,6 @@ export function MobileWelcome({ onCreateAccount, onLogin }: MobileWelcomeProps) 
     >
       {/* Main content container positioned to match SVG layout */}
       <div className="absolute bottom-0 left-0 right-0 px-8 pb-20">
-        {/* Create Account Button - Black button from SVG */}
-        <Button
-          onClick={onCreateAccount}
-          className="w-full h-16 bg-black text-white text-lg font-medium rounded-md mb-4 hover:bg-gray-800 transition-colors"
-        >
-          Skapa konto
-        </Button>
-        
         {/* Login Button - Text button as shown in SVG */}
         <Button
           onClick={onLogin}
