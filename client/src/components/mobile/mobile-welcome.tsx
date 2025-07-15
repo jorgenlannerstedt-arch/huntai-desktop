@@ -50,6 +50,21 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         ELLER
       </div>
 
+      {/* Copyright text overlay - positioned at bottom */}
+      <div className="absolute" style={{
+        left: '16.9%',      // Positioned to match SVG (x="66.0205" in 390px width)
+        top: '97.3%',       // Positioned at bottom (y="821.636" in 844px height)
+        fontSize: '10px',   // Inter Regular 10px
+        fontFamily: 'Inter, sans-serif',  // Font family from SVG
+        color: 'black',     // Color from SVG
+        opacity: 0.5,       // Match SVG opacity
+        fontWeight: 'normal', // Regular weight
+        textAlign: 'left',  // Left aligned
+        pointerEvents: 'none' // Don't interfere with buttons
+      }}>
+        Copyright Huntbase 2025 – Alla rättigheter förbehålles
+      </div>
+
       {/* Invisible clickable areas positioned over the SVG buttons */}
       <div className="absolute inset-0">
         {/* Create Account Button - positioned over Create_account frame in SVG (x="38" y="422" width="317" height="53") */}
