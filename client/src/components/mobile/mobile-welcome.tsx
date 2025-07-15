@@ -23,25 +23,12 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           onClick={onCreateAccount}
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors"
           style={{
-            left: '8.7%',    // 34/390 * 100%
-            top: '37.4%',    // 316/844 * 100%
-            width: '82.3%',  // 321/390 * 100%
-            height: '7.3%'   // 62/844 * 100%
+            left: '8.72%',    // 34/390 * 100% - exact positioning from SVG
+            top: '37.44%',    // 316/844 * 100% - exact positioning from SVG
+            width: '82.31%',  // 321/390 * 100% - exact width from SVG
+            height: '7.35%'   // 62/844 * 100% - exact height from SVG
           }}
           aria-label="Skapa konto"
-        />
-        
-        {/* Create Account Text Button - positioned specifically over the "Skapa konto" text within the black button */}
-        <button
-          onClick={onCreateAccount}
-          className="absolute bg-transparent border-0 cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors"
-          style={{
-            left: '25%',     // Centered within black button
-            top: '38.5%',    // Centered vertically within black button
-            width: '50%',    // Width for text area
-            height: '5%'     // Height for text area
-          }}
-          aria-label="Skapa konto text"
         />
         
         {/* Login Button - positioned over "Logga in på Huntbase" text area */}
