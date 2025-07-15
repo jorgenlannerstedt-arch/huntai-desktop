@@ -31,25 +31,37 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
           {/* Compass circle */}
           <div className="absolute inset-0 rounded-full border-2 border-gray-300 bg-gray-50">
             {/* Cardinal directions */}
-            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-gray-700">N</div>
-            <div className="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 text-xs font-bold text-gray-700">E</div>
-            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 text-xs font-bold text-gray-700">S</div>
-            <div className="absolute left-0 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-gray-700">W</div>
+            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold text-gray-700">N</div>
+            <div className="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 text-[10px] font-bold text-gray-700">E</div>
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 text-[10px] font-bold text-gray-700">S</div>
+            <div className="absolute left-0 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-[10px] font-bold text-gray-700">W</div>
           </div>
+          
+          {/* Center circle */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-blue-600 rounded-full z-10"></div>
           
           {/* Wind direction arrow */}
           <div 
             className="absolute inset-0 flex items-center justify-center"
             style={{ transform: `rotate(${windDirection}deg)` }}
           >
-            <div className="w-0.5 h-6 bg-blue-600 relative">
+            <svg width="32" height="32" viewBox="0 0 32 32" className="absolute">
+              {/* Arrow line from center to edge */}
+              <line 
+                x1="16" 
+                y1="16" 
+                x2="16" 
+                y2="4" 
+                stroke="#2563eb" 
+                strokeWidth="2"
+              />
               {/* Arrow head */}
-              <div className="absolute -top-1 -left-1 w-0 h-0 border-l-2 border-r-2 border-b-3 border-l-transparent border-r-transparent border-b-blue-600"></div>
-            </div>
+              <polygon 
+                points="16,2 14,6 18,6" 
+                fill="#2563eb"
+              />
+            </svg>
           </div>
-          
-          {/* Center dot */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-blue-600 rounded-full"></div>
         </div>
         
         {/* Wind speed and info */}
