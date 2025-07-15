@@ -123,17 +123,19 @@ const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: 
   const hunterData = passFields[hunterId];
   if (!hunterData) return 1;
   
-  // Debug logging
-  console.log('🔍 findPassAreaNumber for', standName, 'hunter', hunterId, 'data:', hunterData);
+  // The data structure is: passFields[hunterId][dayIndex] = array of stand names
+  // Each position in the array represents a different "Såt" (area)
+  // We need to find which position (field index) contains this stand name
   
   for (const [dayIndex, standNames] of Object.entries(hunterData)) {
-    const standIndex = (standNames as string[]).indexOf(standName);
-    console.log('🔍 Day', dayIndex, 'stands:', standNames, 'searching for:', standName, 'found at index:', standIndex);
-    if (standIndex >= 0) {
-      // The standIndex represents which field this pass is in (0 = Såt 1, 1 = Såt 2, etc.)
-      // Return the field number (standIndex + 1)
-      console.log('🔍 Returning area number:', standIndex + 1);
-      return standIndex + 1;
+    const standArray = standNames as string[];
+    
+    // Check each field/såt position to see if it contains this stand
+    for (let fieldIndex = 0; fieldIndex < standArray.length; fieldIndex++) {
+      if (standArray[fieldIndex] === standName) {
+        // Return the field number (fieldIndex + 1 = Såt 1, Såt 2, etc.)
+        return fieldIndex + 1;
+      }
     }
   }
   
