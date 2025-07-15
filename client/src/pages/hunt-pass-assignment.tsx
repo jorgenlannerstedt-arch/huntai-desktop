@@ -195,6 +195,7 @@ export default function HuntPassAssignment() {
     queryKey: [`/api/weather/${invitation?.propertyId}/${invitation?.huntDate}`],
     enabled: !!invitation?.propertyId && !!invitation?.huntDate,
     staleTime: 1000 * 60 * 30, // 30 minutes
+    retry: 1,
   });
 
   // Debug weather data
