@@ -38,7 +38,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
       {/* ELLER text overlay - positioned exactly between the two lines */}
       <div className="absolute" style={{
         left: '50%',        // Centered horizontally
-        top: '52%',         // Moved down to create more space under description
+        top: '48.44%',      // Moved up 30px from previous position
         transform: 'translateX(-50%)', // Center the text perfectly
         fontSize: '12px',   // Exact font size from SVG
         fontFamily: 'Inter, sans-serif',  // Font family from SVG
