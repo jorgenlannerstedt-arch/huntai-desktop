@@ -463,10 +463,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const addRecipient = () => {
-    if (!currentEmail) {
+    if (!currentName || !currentEmail) {
       toast({
-        title: "E-postadress krävs",
-        description: "Du måste ange en e-postadress för att lägga till en mottagare.",
+        title: "Namn och e-postadress krävs",
+        description: "Du måste ange både namn och e-postadress för att lägga till en mottagare.",
         variant: "destructive",
       });
       return;
@@ -508,13 +508,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       // Handle both comma and semicolon separators
       const parts = line.split(/[,;]/).map(part => part.trim().replace(/"/g, ''));
       
-      if (parts.length >= 1) {
+      if (parts.length >= 2) {
         const email = parts[0];
-        const name = parts[1] || undefined;
+        const name = parts[1];
         const role = parts[2] || "Skytt"; // Default role if not provided
         
-        // Basic email validation
-        if (email.includes('@') && email.includes('.')) {
+        // Basic email validation and name requirement
+        if (email.includes('@') && email.includes('.') && name && name.trim()) {
           contacts.push({ email, name, role });
         }
       }
@@ -1918,10 +1918,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               {/* Manual entry */}
               <div className="flex gap-2">
                 <Input
-                  placeholder="Namn"
+                  placeholder="Namn *"
                   value={currentName}
                   onChange={(e) => setCurrentName(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                  required
                 />
                 <Input
                   placeholder="E-postadress *"
@@ -1941,7 +1942,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     <SelectItem value="Drev">Drev</SelectItem>
                   </SelectContent>
                 </Select>
-                <Button type="button" onClick={addRecipient} disabled={!currentEmail}>
+                <Button type="button" onClick={addRecipient} disabled={!currentName || !currentEmail}>
                   <Plus className="h-4 w-4" />
                 </Button>
               </div>
@@ -1974,7 +1975,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 </div>
                 
                 <p className="text-xs text-gray-600 mt-2">
-                  CSV-format: email,namn,roll (en kontakt per rad). Namn och roll är valfritt.
+                  CSV-format: email,namn,roll (en kontakt per rad). Roll är valfritt.
                 </p>
                 
                 <input
