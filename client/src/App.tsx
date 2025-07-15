@@ -51,6 +51,7 @@ function Router() {
           <Route path="/hunt-invitations" component={HuntInvitations} />
           <Route path="/hunt-pass-assignment/:id" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
+        <Route path="/mobile-hunt/:huntId/:page" component={MobileHunt} />
           <Route path="/hunt-start" component={HuntStart} />
           <Route path="/statistics" component={Statistics} />
           <Route path="/qr-test" component={QRTest} />
