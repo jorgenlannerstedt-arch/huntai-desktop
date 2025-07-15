@@ -3331,6 +3331,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       console.log("✅ Server: Found invitation, property:", invitation.property?.name, "recipients:", invitation.recipients?.length);
+      console.log("🔍 Server: huntDate from DB:", invitation.huntDate, "Type:", typeof invitation.huntDate);
+      console.log("🔍 Server: huntDate as Date:", new Date(invitation.huntDate), "Valid?", !isNaN(new Date(invitation.huntDate).getTime()));
       
       // Format response with proper serialization
       const serializedInvitation = {
