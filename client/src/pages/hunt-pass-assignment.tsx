@@ -123,10 +123,16 @@ const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: 
   const hunterData = passFields[hunterId];
   if (!hunterData) return 1;
   
+  // Debug logging
+  console.log('🔍 findPassAreaNumber for', standName, 'hunter', hunterId, 'data:', hunterData);
+  
   for (const [dayIndex, standNames] of Object.entries(hunterData)) {
     const standIndex = (standNames as string[]).indexOf(standName);
+    console.log('🔍 Day', dayIndex, 'stands:', standNames, 'searching for:', standName, 'found at index:', standIndex);
     if (standIndex >= 0) {
-      // Return the såt number (standIndex + 1)
+      // The standIndex represents which field this pass is in (0 = Såt 1, 1 = Såt 2, etc.)
+      // Return the field number (standIndex + 1)
+      console.log('🔍 Returning area number:', standIndex + 1);
       return standIndex + 1;
     }
   }
