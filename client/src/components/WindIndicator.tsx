@@ -1,5 +1,4 @@
 import React from 'react';
-import { Wind } from 'lucide-react';
 
 interface WindIndicatorProps {
   windSpeed: number;
@@ -25,20 +24,43 @@ const WindIndicator: React.FC<WindIndicatorProps> = ({ windSpeed, windDirection,
   };
 
   return (
-    <div className="absolute top-4 left-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-200">
-      <div className="flex items-center gap-2 mb-1">
-        <Wind 
-          className="h-4 w-4 text-blue-600" 
-          style={{ transform: `rotate(${windDirection}deg)` }}
-        />
-        <span className="text-sm font-medium text-gray-900">
-          {windSpeed.toFixed(1)} m/s
-        </span>
-      </div>
-      <div className="flex items-center gap-1 text-xs text-gray-600">
-        <span>{getCompassDirection(windDirection)}</span>
-        <span>•</span>
-        <span>{formatDate(huntDate)}</span>
+    <div className="absolute top-4 right-4 z-50 bg-white bg-opacity-90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-200">
+      <div className="flex flex-col items-center gap-2">
+        {/* Compass with wind direction arrow */}
+        <div className="relative w-16 h-16">
+          {/* Compass circle */}
+          <div className="absolute inset-0 rounded-full border-2 border-gray-300 bg-gray-50">
+            {/* Cardinal directions */}
+            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-gray-700">N</div>
+            <div className="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 text-xs font-bold text-gray-700">E</div>
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 text-xs font-bold text-gray-700">S</div>
+            <div className="absolute left-0 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-gray-700">W</div>
+          </div>
+          
+          {/* Wind direction arrow */}
+          <div 
+            className="absolute inset-0 flex items-center justify-center"
+            style={{ transform: `rotate(${windDirection}deg)` }}
+          >
+            <div className="w-0.5 h-6 bg-blue-600 relative">
+              {/* Arrow head */}
+              <div className="absolute -top-1 -left-1 w-0 h-0 border-l-2 border-r-2 border-b-3 border-l-transparent border-r-transparent border-b-blue-600"></div>
+            </div>
+          </div>
+          
+          {/* Center dot */}
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-blue-600 rounded-full"></div>
+        </div>
+        
+        {/* Wind speed and info */}
+        <div className="text-center">
+          <div className="text-sm font-medium text-gray-900">
+            {windSpeed.toFixed(1)} m/s
+          </div>
+          <div className="text-xs text-gray-600">
+            {getCompassDirection(windDirection)} • {formatDate(huntDate)}
+          </div>
+        </div>
       </div>
     </div>
   );

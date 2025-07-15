@@ -373,7 +373,7 @@ export default function HuntPassAssignment() {
     <div className="h-screen flex bg-gray-50">
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
-        {/* Wind indicator - positioned outside MapContainer */}
+        {/* Wind indicator - positioned on right side */}
         {weatherData && (
           <WindIndicator 
             windSpeed={weatherData.windSpeed} 
