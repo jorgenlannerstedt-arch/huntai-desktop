@@ -2011,7 +2011,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   </div>
                   
                   <div className="space-y-2 max-h-64 overflow-y-auto">
-                    {recipients.map((recipient, index) => (
+                    {recipients
+                      .sort((a, b) => {
+                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
+                        const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
+                        const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
+                        return roleA - roleB;
+                      })
+                      .map((recipient, index) => (
                       <div key={index} className={`border rounded-lg p-3 ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
@@ -2033,7 +2040,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                               onClick={() => removeRecipient(recipient.email)}
                               className="text-red-600 hover:text-red-700 h-7 px-2"
                             >
-                              <X className="h-3 w-3" />
+                              <X className="h-5 w-5" />
                             </Button>
                           </div>
                         </div>
@@ -2061,7 +2068,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     Nya deltagare att skicka inbjudan till ({newRecipients.length})
                   </h4>
                   <div className="space-y-2">
-                    {newRecipients.map((recipient, index) => (
+                    {newRecipients
+                      .sort((a, b) => {
+                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
+                        const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
+                        const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
+                        return roleA - roleB;
+                      })
+                      .map((recipient, index) => (
                       <div key={index} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-md">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
@@ -2098,7 +2112,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             variant="outline"
                             onClick={() => removeRecipient(recipient.email)}
                           >
-                            <X className="h-4 w-4" />
+                            <X className="h-5 w-5" />
                           </Button>
                         </div>
                       </div>

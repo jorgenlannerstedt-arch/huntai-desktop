@@ -709,7 +709,14 @@ export default function HuntPassAssignment() {
                       <p className="text-sm">Inga accepterade deltagare ännu</p>
                     </div>
                   ) : (
-                    acceptedHunters.map((hunter: any) => (
+                    acceptedHunters
+                      .sort((a: any, b: any) => {
+                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
+                        const roleA = roleOrder[a.recipientRole as keyof typeof roleOrder] || 4;
+                        const roleB = roleOrder[b.recipientRole as keyof typeof roleOrder] || 4;
+                        return roleA - roleB;
+                      })
+                      .map((hunter: any) => (
                       <div key={hunter.id} className="border rounded-lg p-3 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
