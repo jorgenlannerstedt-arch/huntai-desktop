@@ -451,3 +451,4 @@ SESSION_SECRET=...
 
 Preferred communication style: Simple, everyday language.
 Background preferences: No SVG illustrations or fallbacks - use custom uploaded images only for backgrounds.
+Text handling workflow: When user describes text that needs to be changed to another font, remove the original text from the SVG file and implement it as a React component overlay with proper styling. This approach provides better control over typography and prevents visual conflicts between SVG text and React components.
