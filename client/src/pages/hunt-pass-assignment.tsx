@@ -518,32 +518,45 @@ export default function HuntPassAssignment() {
               standSearchTerm === "" || 
               stand.name.toLowerCase().includes(standSearchTerm.toLowerCase())
             )
-            .map((stand: any) => (
-              <Marker
-                key={`name-${stand.id}`}
-                position={[stand.latitude - 0.00015, stand.longitude]}
-                icon={new L.DivIcon({
-                  className: 'stand-name-label',
-                  html: `<div style="
-                    background-color: rgba(255, 255, 255, 0.9);
-                    padding: 1px 3px;
-                    border-radius: 2px;
-                    font-size: 10px;
-                    font-weight: bold;
-                    color: #16a34a;
-                    text-align: center;
-                    white-space: nowrap;
-                    border: 1px solid #16a34a;
-                    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
-                    width: auto;
-                    display: inline-block;
-                    transform: translateX(-50%);
-                  ">${stand.name}</div>`,
-                  iconSize: [0, 0],
-                  iconAnchor: [0, 0]
-                })}
-              />
-            ))}
+            .map((stand: any) => {
+              // Apply same visibility logic as main markers
+              const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
+              
+              if (assignedHunter) {
+                const hunterId = assignedHunter.id.toString();
+                // Check if this hunter's passes should be hidden
+                if (hunterPassVisibility[hunterId] === false) {
+                  return null; // Don't render this stand name if hunter's passes are hidden
+                }
+              }
+              
+              return (
+                <Marker
+                  key={`name-${stand.id}`}
+                  position={[stand.latitude - 0.00015, stand.longitude]}
+                  icon={new L.DivIcon({
+                    className: 'stand-name-label',
+                    html: `<div style="
+                      background-color: rgba(255, 255, 255, 0.9);
+                      padding: 1px 3px;
+                      border-radius: 2px;
+                      font-size: 10px;
+                      font-weight: bold;
+                      color: #16a34a;
+                      text-align: center;
+                      white-space: nowrap;
+                      border: 1px solid #16a34a;
+                      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+                      width: auto;
+                      display: inline-block;
+                      transform: translateX(-50%);
+                    ">${stand.name}</div>`,
+                    iconSize: [0, 0],
+                    iconAnchor: [0, 0]
+                  })}
+                />
+              );
+            })}
         </MapContainer>
         
         {/* Wind indicator */}
