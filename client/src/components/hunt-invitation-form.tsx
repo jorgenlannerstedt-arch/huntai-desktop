@@ -244,7 +244,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       propertyId: initialData?.propertyId || undefined,
       radioType: RADIO_TYPE_REVERSE_MAP[initialData?.radioType as keyof typeof RADIO_TYPE_REVERSE_MAP] || "öppen_kanal",
       radioFrequency: initialData?.radioFrequency || "",
-      sendReminderOneWeekBefore: initialData?.sendReminderOneWeekBefore || false,
+      sendReminderOneWeekBefore: initialData?.sendReminderOneWeekBefore === true ? true : false,
     },
   });
 
@@ -1572,16 +1572,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 Radio
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <FormField
                 control={form.control}
                 name="radioType"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Typ av radiokommunikation</FormLabel>
+                    <FormLabel className="text-sm font-medium">Typ av radiokommunikation</FormLabel>
                     <FormControl>
                       <Select onValueChange={field.onChange} value={field.value}>
-                        <SelectTrigger>
+                        <SelectTrigger className="bg-white border-gray-300 hover:border-gray-400 focus:border-blue-500">
                           <SelectValue placeholder="Välj radiotyp" />
                         </SelectTrigger>
                         <SelectContent>
@@ -1591,7 +1591,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                         </SelectContent>
                       </Select>
                     </FormControl>
-                    <FormDescription>
+                    <FormDescription className="text-xs text-gray-600">
                       Välj typ av radiokommunikation för jakten.
                     </FormDescription>
                     <FormMessage />
@@ -1605,16 +1605,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   name="radioFrequency"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>
+                      <FormLabel className="text-sm font-medium">
                         {radioType === "pilotton" ? "Pilottonkanal och frekvens" : "Radiokanal"}
                       </FormLabel>
                       <FormControl>
                         <Input
+                          className="bg-white border-gray-300 hover:border-gray-400 focus:border-blue-500"
                           placeholder={radioType === "pilotton" ? "Kanal 2, 155.500 MHz" : "Kanal 1"}
                           {...field}
                         />
                       </FormControl>
-                      <FormDescription>
+                      <FormDescription className="text-xs text-gray-600">
                         {radioType === "pilotton" 
                           ? "Ange både kanal och frekvens för pilotton"
                           : "Ange vilken kanal som ska användas för jakten"
@@ -1629,10 +1630,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               {radioType === "pilotton" && (
                 <div className="space-y-4">
                   <div>
-                    <h4 className="text-sm font-medium mb-3">Pilottoninstruktioner för vanliga radioapparater</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <h4 className="text-sm font-medium mb-4 text-gray-700">Pilottoninstruktioner för vanliga radioapparater</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Motorola TLKR Series */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-sm">Motorola TLKR T80/T92</span>
                           <a 
@@ -1648,14 +1649,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       </div>
 
                       {/* Baofeng UV-5R */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-sm">Baofeng UV-5R</span>
                           <a 
                             href="https://www.miklor.com/uv5r/pdf/UV-5R_Manual.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:text-blue-800 text-xs"
+                            className="text-blue-600 hover:text-blue-800 text-xs transition-colors"
                           >
                             Instruktioner →
                           </a>
@@ -1664,14 +1665,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       </div>
 
                       {/* Midland G7 Pro */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-sm">Midland G7 Pro</span>
                           <a 
                             href="https://www.midlandeurope.com/download/g7-pro-manual/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:text-blue-800 text-xs"
+                            className="text-blue-600 hover:text-blue-800 text-xs transition-colors"
                           >
                             Instruktioner →
                           </a>
@@ -1680,14 +1681,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       </div>
 
                       {/* Kenwood TH-D75A */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-sm">Kenwood TH-D75A</span>
                           <a 
                             href="https://www.kenwood.com/i/products/info/amateur/th-d75/pdf/th-d75_instruction_manual_e.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:text-blue-800 text-xs"
+                            className="text-blue-600 hover:text-blue-800 text-xs transition-colors"
                           >
                             Instruktioner →
                           </a>
@@ -1696,14 +1697,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       </div>
 
                       {/* Yaesu FT-4XE */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-sm">Yaesu FT-4XE</span>
                           <a 
                             href="https://www.yaesu.com/downloadFile.cfm?FileID=16129&FileCatID=158"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:text-blue-800 text-xs"
+                            className="text-blue-600 hover:text-blue-800 text-xs transition-colors"
                           >
                             Instruktioner →
                           </a>
@@ -1712,14 +1713,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       </div>
 
                       {/* Icom IC-F29DR */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-md">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg hover:bg-gray-100 transition-colors">
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-medium text-sm">Icom IC-F29DR</span>
                           <a 
                             href="https://www.icom.co.jp/world/support/download/manual/pdf/IC-F29DR_F29DT_E_1.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-blue-600 hover:text-blue-800 text-xs"
+                            className="text-blue-600 hover:text-blue-800 text-xs transition-colors"
                           >
                             Instruktioner →
                           </a>
@@ -1729,16 +1730,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     </div>
                   </div>
 
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                     <h5 className="text-sm font-medium text-blue-900 mb-2">Vanliga pilottonfrekvenser i Sverige</h5>
                     <p className="text-sm text-blue-800">67.0, 71.9, 74.4, 77.0, 79.7, 82.5, 88.5, 94.8, 100.0, 103.5 Hz</p>
-                    <p className="text-xs text-blue-600 mt-1">Välj samma frekvens för alla deltagare i jakten</p>
+                    <p className="text-xs text-blue-600 mt-2">Välj samma frekvens för alla deltagare i jakten</p>
                   </div>
                 </div>
               )}
 
               {radioType === "öppen_kanal" && (
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-sm text-blue-800">
                     <strong>Öppen kanal:</strong> All kommunikation sker på samma kanal. 
                     Håll kommunikationen kort och tydlig. Vänta på paus innan du sänder.
@@ -1931,17 +1932,20 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 control={form.control}
                 name="sendReminderOneWeekBefore"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 p-4 border border-gray-200 rounded-lg bg-gray-50">
                     <FormControl>
                       <Checkbox
                         checked={field.value}
                         onCheckedChange={field.onChange}
+                        className="mt-1 border-gray-400 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
                       />
                     </FormControl>
                     <div className="space-y-1 leading-none">
-                      <FormLabel>Skicka påminnelse till obesvarande 1 vecka innan jakten</FormLabel>
-                      <FormDescription>
-                        Automatisk påminnelse skickas till deltagare som inte svarat
+                      <FormLabel className="text-sm font-medium cursor-pointer">
+                        Skicka påminnelse till obesvarande 1 vecka innan jakten
+                      </FormLabel>
+                      <FormDescription className="text-xs text-gray-600">
+                        Automatisk påminnelse skickas till deltagare som inte svarat på inbjudan
                       </FormDescription>
                     </div>
                   </FormItem>
