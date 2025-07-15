@@ -3685,6 +3685,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const recipientsToInsert = recipients.map((r: any) => ({
           recipientEmail: r.email,
           recipientName: r.name || null,
+          recipientRole: r.role || 'Skytt',
           assignedStands: r.assignedStands && r.assignedStands.length > 0 ? r.assignedStands : null,
           status: 'pending'
         }));

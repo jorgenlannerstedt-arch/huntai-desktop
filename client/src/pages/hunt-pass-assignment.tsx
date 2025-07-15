@@ -724,12 +724,17 @@ export default function HuntPassAssignment() {
                               )}
                             </div>
                             <div>
-                              <p 
-                                className="font-bold text-sm text-gray-900 cursor-pointer hover:text-orange-600 transition-colors"
-                                onClick={() => flashHunterPasses(hunter.id.toString())}
-                              >
-                                {hunter.recipientName}
-                              </p>
+                              <div className="flex items-center gap-2">
+                                <p 
+                                  className="font-bold text-sm text-gray-900 cursor-pointer hover:text-orange-600 transition-colors"
+                                  onClick={() => flashHunterPasses(hunter.id.toString())}
+                                >
+                                  {hunter.recipientName}
+                                </p>
+                                <Badge variant="secondary" className="text-xs">
+                                  {hunter.recipientRole || "Skytt"}
+                                </Badge>
+                              </div>
                             </div>
                           </div>
                           <Button

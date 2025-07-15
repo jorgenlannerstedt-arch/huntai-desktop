@@ -105,10 +105,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   });
 
   const [headerImage, setHeaderImage] = useState<string | null>(initialData?.headerImageUrl || null);
-  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string }>>([]);
-  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; name?: string }>>([]);
+  const [recipients, setRecipients] = useState<Array<{ email: string; name?: string; role?: string }>>([]);
+  const [newRecipients, setNewRecipients] = useState<Array<{ email: string; name?: string; role?: string }>>([]);
   const [currentEmail, setCurrentEmail] = useState("");
   const [currentName, setCurrentName] = useState("");
+  const [currentRole, setCurrentRole] = useState("Skytt");
   const [animalQuotas, setAnimalQuotas] = useState<Record<string, { count: number; details: string; subtypes?: Record<string, { count: number; details: string }> }>>(() => {
 
     const quotas = initialData?.animalQuotas || {};
@@ -472,7 +473,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     }
     
     if (!recipients.find(r => r.email === currentEmail) && !newRecipients.find(r => r.email === currentEmail)) {
-      const newRecipient = { email: currentEmail, name: currentName || undefined };
+      const newRecipient = { email: currentEmail, name: currentName || undefined, role: currentRole };
       
       // If editing an active invitation (Phase 2 or Phase 3), track as new recipient
       if (initialData?.status === "active" || initialData?.status === "skickad") {
@@ -483,6 +484,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       setCurrentEmail("");
       setCurrentName("");
+      setCurrentRole("Skytt");
     }
   };
 
@@ -495,9 +497,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
 
 
-  const parseCSV = (csvText: string): Array<{ email: string; name?: string }> => {
+  const parseCSV = (csvText: string): Array<{ email: string; name?: string; role?: string }> => {
     const lines = csvText.split('\n').filter(line => line.trim());
-    const contacts: Array<{ email: string; name?: string }> = [];
+    const contacts: Array<{ email: string; name?: string; role?: string }> = [];
     
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i].trim();
@@ -509,10 +511,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       if (parts.length >= 1) {
         const email = parts[0];
         const name = parts[1] || undefined;
+        const role = parts[2] || "Skytt"; // Default role if not provided
         
         // Basic email validation
         if (email.includes('@') && email.includes('.')) {
-          contacts.push({ email, name });
+          contacts.push({ email, name, role });
         }
       }
     }
@@ -560,7 +563,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const downloadSampleCSV = () => {
-    const sampleData = "email,namn\njohn.doe@example.com,John Doe\njane.smith@example.com,Jane Smith\ntest.user@example.com,Test User";
+    const sampleData = "email,namn,roll\njohn.doe@example.com,John Doe,Skytt\njane.smith@example.com,Jane Smith,Hundförare\ntest.user@example.com,Test User,Drev";
     const blob = new Blob([sampleData], { type: 'text/csv' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1920,6 +1923,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   onChange={(e) => setCurrentName(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
                 />
+                <Select value={currentRole} onValueChange={setCurrentRole}>
+                  <SelectTrigger className="w-32">
+                    <SelectValue placeholder="Roll" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Skytt">Skytt</SelectItem>
+                    <SelectItem value="Hundförare">Hundförare</SelectItem>
+                    <SelectItem value="Drev">Drev</SelectItem>
+                  </SelectContent>
+                </Select>
                 <Input
                   placeholder="E-postadress *"
                   type="email"
@@ -1961,7 +1974,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 </div>
                 
                 <p className="text-xs text-gray-600 mt-2">
-                  CSV-format: email,namn (en kontakt per rad). Namn är valfritt.
+                  CSV-format: email,namn,roll (en kontakt per rad). Namn och roll är valfritt.
                 </p>
                 
                 <input
@@ -2001,7 +2014,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <div key={index} className={`border rounded-lg p-3 ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex-1">
-                            <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
+                            <div className="flex items-center gap-2">
+                              <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
+                              <Badge variant="secondary" className="text-xs">
+                                {recipient.role || "Skytt"}
+                              </Badge>
+                            </div>
                             {recipient.name && (
                               <div className="text-xs text-gray-600">{recipient.email}</div>
                             )}
@@ -2049,7 +2067,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             <Send className="h-4 w-4 text-green-600" />
                           </div>
                           <div>
-                            <p className="font-medium text-sm">{recipient.name || recipient.email}</p>
+                            <div className="flex items-center gap-2">
+                              <p className="font-medium text-sm">{recipient.name || recipient.email}</p>
+                              <Badge variant="secondary" className="text-xs">
+                                {recipient.role || "Skytt"}
+                              </Badge>
+                            </div>
                             {recipient.name && (
                               <p className="text-xs text-gray-600">{recipient.email}</p>
                             )}
