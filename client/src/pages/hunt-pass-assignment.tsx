@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ChevronDown, ChevronUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
@@ -146,6 +146,7 @@ export default function HuntPassAssignment() {
   const [showStands, setShowStands] = useState(true);
   const [showStandNames, setShowStandNames] = useState(false);
   const [standSearchTerm, setStandSearchTerm] = useState("");
+  const [showParticipants, setShowParticipants] = useState(true);
 
   // Clear any cached data on mount
   useEffect(() => {
@@ -685,12 +686,23 @@ export default function HuntPassAssignment() {
               </div>
 
               <div>
-                <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                  <Users className="h-4 w-4" />
-                  Deltagare ({acceptedHunters.length})
-                </h4>
+                <div 
+                  className="flex items-center justify-between cursor-pointer mb-3"
+                  onClick={() => setShowParticipants(!showParticipants)}
+                >
+                  <h4 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
+                    <Users className="h-4 w-4" />
+                    Skyttar ({acceptedHunters.length})
+                  </h4>
+                  {showParticipants ? (
+                    <ChevronUp className="h-4 w-4 text-gray-500" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 text-gray-500" />
+                  )}
+                </div>
                 
-                <div className="space-y-3">
+                {showParticipants && (
+                  <div className="space-y-3">
                   {acceptedHunters.length === 0 ? (
                     <div className="text-center py-8 text-gray-500">
                       <Users className="h-12 w-12 mx-auto mb-2 text-gray-400" />
@@ -831,7 +843,8 @@ export default function HuntPassAssignment() {
                       </div>
                     ))
                   )}
-                </div>
+                  </div>
+                )}
               </div>
               
               {/* Action buttons */}
