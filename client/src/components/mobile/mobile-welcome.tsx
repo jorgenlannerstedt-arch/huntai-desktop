@@ -19,7 +19,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
       {/* Description text overlay - positioned between logo and login button */}
       <div className="absolute" style={{
         left: '13%',        // Approximate positioning to match SVG text area
-        top: '26.66%',      // Moved up 30px from original position
+        top: '23.10%',      // Moved up 60px total from original position
         width: '74%',       // Text width to match SVG layout
         height: '20%',      // Height for text area
         fontSize: '15px',   // Exact font size from SVG
