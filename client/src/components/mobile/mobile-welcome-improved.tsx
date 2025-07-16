@@ -55,7 +55,8 @@ export default function MobileWelcomeImproved({
               fontFamily: 'Rockwell, serif',
               fontSize: '16px',
               maxWidth: '320px',
-              height: '52px'
+              height: '52px',
+              paddingTop: '1px'
             }}
           >
             Logga in på Huntbase
