@@ -18,11 +18,11 @@ export default function MobileApp() {
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
   useEffect(() => {
-    // Only show mobile app on mobile devices
-    if (!isMobileDevice()) {
-      window.location.href = '/';
-      return;
-    }
+    // Temporarily disable mobile device check for development
+    // if (!isMobileDevice()) {
+    //   window.location.href = '/';
+    //   return;
+    // }
 
     // Enable offline functionality
     enableOfflineMode();
