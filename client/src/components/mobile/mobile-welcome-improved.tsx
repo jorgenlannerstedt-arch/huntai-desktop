@@ -71,7 +71,7 @@ export default function MobileWelcomeImproved({
           {/* Create account button */}
           <button
             onClick={onCreateAccount}
-            className="w-full bg-white text-black font-bold rounded-md border-2 border-black mobile-touch-target transition-colors hover:bg-gray-100 active:bg-gray-200 flex items-center justify-center"
+            className="w-full bg-transparent text-black font-bold rounded-md border-2 border-black mobile-touch-target transition-colors hover:bg-black hover:text-white active:bg-gray-800 flex items-center justify-center"
             style={{
               fontFamily: 'Rockwell, serif',
               fontSize: '16px',
