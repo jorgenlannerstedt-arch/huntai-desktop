@@ -24,8 +24,8 @@ export default function MobileWelcomeImproved({
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
-        {/* Logo at the top */}
-        <div className="flex justify-center pt-12 pb-8">
+        {/* Logo at the top with consistent positioning */}
+        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '32px' }}>
           <img 
             src={HuntbaseLogoVertical} 
             alt="Huntbase Logo" 
