@@ -34,17 +34,18 @@ export default function MobileWelcomeImproved({
         </div>
         
         {/* Main content positioned closer to logo */}
-        <div className="flex flex-col items-center px-4 max-w-md mx-auto w-full" style={{ paddingTop: '40px' }}>
+        <div className="flex flex-col items-center px-4 max-w-lg mx-auto w-full" style={{ paddingTop: '40px' }}>
           
           {/* Description text */}
-          <div className="mb-8 px-4">
+          <div className="mb-8 px-2">
             <p className="text-black text-center leading-relaxed mobile-text-safe"
                style={{ 
-                 fontSize: 'clamp(16px, 4vw, 18px)',
+                 fontSize: 'clamp(14px, 3.5vw, 16px)',
                  fontFamily: 'Inter, sans-serif',
-                 lineHeight: '1.6'
+                 lineHeight: '1.5'
                }}>
-              Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+              Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare.<br />
+              Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark.
             </p>
           </div>
           
