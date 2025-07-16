@@ -72,7 +72,7 @@ export default function MobileCreateAccount({
                 margin: '0 auto'
               }}
             >
-              <Mail className="w-5 h-5 mr-3" style={{ marginTop: '-4px' }} />
+              <Mail className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
               Fortsätt med Email
             </button>
 
@@ -91,7 +91,7 @@ export default function MobileCreateAccount({
                 margin: '0 auto'
               }}
             >
-              <img src={googleIcon} alt="Google" className="w-5 h-5 mr-3" style={{ marginTop: '-4px' }} />
+              <img src={googleIcon} alt="Google" className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
               Fortsätt med Google
             </button>
 
@@ -110,7 +110,7 @@ export default function MobileCreateAccount({
                 margin: '0 auto'
               }}
             >
-              <img src={appleIcon} alt="Apple" className="w-5 h-5 mr-3" style={{ marginTop: '-4px' }} />
+              <img src={appleIcon} alt="Apple" className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
               Fortsätt med Apple
             </button>
           </div>
@@ -121,53 +121,53 @@ export default function MobileCreateAccount({
               fontFamily: 'Rockwell, serif',
               fontSize: '10px',
               fontWeight: 'normal',
-              lineHeight: '1',
               maxWidth: '320px',
               margin: '0 auto',
-              color: '#666',
-              height: 'auto'
+              color: '#666'
             }}>
-              Genom att fortsätta godkänner du vårt{' '}
-              <button 
-                onClick={() => console.log('User agreement clicked')}
-                style={{ 
-                  fontFamily: 'Rockwell, serif',
-                  fontSize: '10px',
-                  fontWeight: 'normal',
-                  lineHeight: '1',
-                  textDecoration: 'underline',
-                  color: '#666',
-                  padding: '0',
-                  margin: '0',
-                  border: 'none',
-                  background: 'none',
-                  cursor: 'pointer',
-                  display: 'inline'
-                }}
-              >
-                Användaravtal
-              </button>
-              {' '}och bekräftar att du förstår vår{' '}
-              <button 
-                onClick={() => console.log('Privacy policy clicked')}
-                style={{ 
-                  fontFamily: 'Rockwell, serif',
-                  fontSize: '10px',
-                  fontWeight: 'normal',
-                  lineHeight: '1',
-                  textDecoration: 'underline',
-                  color: '#666',
-                  padding: '0',
-                  margin: '0',
-                  border: 'none',
-                  background: 'none',
-                  cursor: 'pointer',
-                  display: 'inline'
-                }}
-              >
-                Integritetspolicy
-              </button>
-              .
+              <div style={{ lineHeight: '1', marginBottom: '2px' }}>
+                Genom att fortsätta godkänner du vårt{' '}
+                <button 
+                  onClick={() => console.log('User agreement clicked')}
+                  style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    textDecoration: 'underline',
+                    color: '#666',
+                    padding: '0',
+                    margin: '0',
+                    border: 'none',
+                    background: 'none',
+                    cursor: 'pointer',
+                    display: 'inline'
+                  }}
+                >
+                  Användaravtal
+                </button>
+              </div>
+              <div style={{ lineHeight: '1' }}>
+                och bekräftar att du förstår vår{' '}
+                <button 
+                  onClick={() => console.log('Privacy policy clicked')}
+                  style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    textDecoration: 'underline',
+                    color: '#666',
+                    padding: '0',
+                    margin: '0',
+                    border: 'none',
+                    background: 'none',
+                    cursor: 'pointer',
+                    display: 'inline'
+                  }}
+                >
+                  Integritetspolicy
+                </button>
+                .
+              </div>
             </div>
           </div>
         </div>
