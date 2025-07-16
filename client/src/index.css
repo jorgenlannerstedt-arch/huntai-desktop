@@ -39,6 +39,46 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Mobile-specific responsive styles */
+@media (max-width: 768px) {
+  html, body {
+    /* Prevent horizontal scrolling on mobile */
+    overflow-x: hidden;
+    /* Ensure proper mobile viewport behavior */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  /* Ensure text doesn't get cut off on very small screens */
+  .mobile-text-safe {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+  }
+  
+  /* Ensure minimum touch targets for mobile */
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Extra small screens (phones in portrait) */
+@media (max-width: 480px) {
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  
+  /* Ensure very small screens don't cut off content */
+  .mobile-safe-margins {
+    margin-left: 4px;
+    margin-right: 4px;
+  }
+}
+
 #root {
   height: 100%;
   background-color: #efeddf;
