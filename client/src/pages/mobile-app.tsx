@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { MobileWelcome } from '@/components/mobile/mobile-welcome';
 import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
+import MobileLogin from '@/components/mobile/mobile-login';
 import { 
   useMobileAuth, 
   isMobileDevice, 
@@ -13,7 +14,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'guest' | 'authenticated' | 'loading'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'guest' | 'authenticated' | 'loading'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
@@ -60,7 +61,7 @@ export default function MobileApp() {
   };
 
   const handleLogin = () => {
-    initiateWebAuthentication();
+    setCurrentScreen('login');
   };
 
   const handleContinueEmail = () => {
@@ -82,6 +83,28 @@ export default function MobileApp() {
 
   const handleBackToWelcome = () => {
     setCurrentScreen('welcome');
+  };
+
+  const handleLoginBack = () => {
+    setCurrentScreen('welcome');
+  };
+
+  const handleLoginEmail = () => {
+    console.log('Login with Email clicked');
+  };
+
+  const handleLoginPassword = () => {
+    console.log('Login with Password clicked');
+  };
+
+  const handleLoginOK = () => {
+    // For now, simulate successful login
+    initiateWebAuthentication();
+  };
+
+  const handleForgotPassword = () => {
+    console.log('Forgot password clicked');
+    // TODO: Implement password recovery
   };
 
   useEffect(() => {
@@ -121,6 +144,19 @@ export default function MobileApp() {
         onContinueGoogle={handleContinueGoogle}
         onContinueApple={handleContinueApple}
         onBack={handleBackToWelcome}
+      />
+    );
+  }
+
+  // Login screen
+  if (currentScreen === 'login') {
+    return (
+      <MobileLogin
+        onBack={handleLoginBack}
+        onContinueEmail={handleLoginEmail}
+        onContinuePassword={handleLoginPassword}
+        onLoginOK={handleLoginOK}
+        onForgotPassword={handleForgotPassword}
       />
     );
   }
