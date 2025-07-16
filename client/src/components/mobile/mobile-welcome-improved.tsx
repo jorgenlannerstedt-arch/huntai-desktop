@@ -24,16 +24,17 @@ export default function MobileWelcomeImproved({
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
+        {/* Logo at the top */}
+        <div className="flex justify-center pt-12 pb-8">
+          <img 
+            src={HuntbaseLogoVertical} 
+            alt="Huntbase Logo" 
+            className="w-32 h-auto"
+          />
+        </div>
+        
         {/* Main content positioned 180px from top */}
         <div className="flex flex-col items-center px-4 max-w-md mx-auto w-full" style={{ paddingTop: '180px' }}>
-          {/* Logo at the top */}
-          <div className="flex justify-center pb-6">
-            <img 
-              src={HuntbaseLogoVertical} 
-              alt="Huntbase Logo" 
-              className="w-24 h-auto"
-            />
-          </div>
           
           {/* Description text */}
           <div className="mb-8 px-2">
