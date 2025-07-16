@@ -518,4 +518,25 @@ h1, h2, h3, h4, h5, h6,
   .focus\:ring-forest:focus {
     --tw-ring-color: hsl(var(--forest));
   }
+  
+  /* Mobile-specific styles for improved components */
+  .mobile-text-safe {
+    word-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.5;
+  }
+  
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+  }
+  
+  /* Ensure buttons don't get too compressed on small screens */
+  @media (max-width: 390px) {
+    .mobile-touch-target {
+      min-height: 48px;
+      font-size: 15px;
+    }
+  }
 }

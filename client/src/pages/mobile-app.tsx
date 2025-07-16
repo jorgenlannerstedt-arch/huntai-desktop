@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MobileWelcome } from '@/components/mobile/mobile-welcome';
+import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import { 
   useMobileAuth, 
@@ -105,7 +106,7 @@ export default function MobileApp() {
   // Welcome screen for new users
   if (currentScreen === 'welcome') {
     return (
-      <MobileWelcome 
+      <MobileWelcomeImproved 
         onCreateAccount={handleCreateAccount}
         onLogin={handleLogin}
       />
