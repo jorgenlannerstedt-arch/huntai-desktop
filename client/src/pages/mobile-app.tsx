@@ -115,7 +115,9 @@ export default function MobileApp() {
   };
 
   useEffect(() => {
-    if (!isLoading && isAuthenticated && user) {
+    // Disable authentication override during development
+    // Enable this when ready for production
+    if (false && !isLoading && isAuthenticated && user) {
       cacheEssentialData(user);
       setCurrentScreen('authenticated');
     }
