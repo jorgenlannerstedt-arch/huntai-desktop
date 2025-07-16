@@ -26,10 +26,10 @@ export default function MobileWelcomeImproved({
         {/* Main content area */}
         <div className="flex-1 flex flex-col justify-center items-center px-4 max-w-md mx-auto w-full">
           {/* Huntbase logo space */}
-          <div className="h-32 mb-8" />
+          <div className="h-32" />
           
-          {/* Description text */}
-          <div className="mb-12 px-2">
+          {/* Description text - moved closer to logo with 25px spacing */}
+          <div className="mb-12 px-2" style={{ marginTop: '25px' }}>
             <p className="text-black text-center leading-relaxed mobile-text-safe"
                style={{ 
                  fontSize: 'clamp(14px, 3.8vw, 16px)',
