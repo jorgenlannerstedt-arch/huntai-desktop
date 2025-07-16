@@ -1,5 +1,5 @@
 import React from 'react';
-import WelcomeSvg from '@assets/Welcome.svg';
+import WelcomeBackgroundSvg from '@assets/welcome-background.svg';
 
 interface MobileWelcomeImprovedProps {
   onCreateAccount: () => void;
@@ -12,11 +12,11 @@ export default function MobileWelcomeImproved({
 }: MobileWelcomeImprovedProps) {
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
-      {/* Background image without buttons */}
+      {/* Clean background image without button elements */}
       <div className="absolute inset-0">
         <img 
-          src={WelcomeSvg} 
-          alt="Huntbase Welcome" 
+          src={WelcomeBackgroundSvg} 
+          alt="Huntbase Welcome Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
