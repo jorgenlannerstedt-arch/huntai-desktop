@@ -1,5 +1,6 @@
 import React from 'react';
-import WelcomeBackgroundSvg from '@assets/welcome-background.svg';
+import MobSplashBg from '@assets/Figma/mobsplash.jpg';
+import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileWelcomeImprovedProps {
   onCreateAccount: () => void;
@@ -12,24 +13,30 @@ export default function MobileWelcomeImproved({
 }: MobileWelcomeImprovedProps) {
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
-      {/* Clean background image without button elements */}
+      {/* Background image */}
       <div className="absolute inset-0">
         <img 
-          src={WelcomeBackgroundSvg} 
-          alt="Huntbase Welcome Background" 
+          src={MobSplashBg} 
+          alt="Huntbase Mobile Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
+        {/* Logo at the top */}
+        <div className="flex justify-center pt-12 pb-8">
+          <img 
+            src={HuntbaseLogoVertical} 
+            alt="Huntbase Logo" 
+            className="w-32 h-auto"
+          />
+        </div>
+        
         {/* Main content area */}
         <div className="flex-1 flex flex-col justify-center items-center px-4 max-w-md mx-auto w-full">
-          {/* Huntbase logo space */}
-          <div className="h-32" />
-          
-          {/* Description text - moved closer to logo with 25px spacing */}
-          <div className="mb-12 px-2" style={{ marginTop: '25px' }}>
+          {/* Description text */}
+          <div className="mb-12 px-2">
             <p className="text-black text-center leading-relaxed mobile-text-safe"
                style={{ 
                  fontSize: 'clamp(14px, 3.8vw, 16px)',
