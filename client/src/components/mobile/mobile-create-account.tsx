@@ -67,7 +67,7 @@ export default function MobileCreateAccount({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '8px',
-                paddingLeft: '24px',
+                paddingLeft: '14px',
                 paddingRight: '16px',
                 margin: '0 auto'
               }}
@@ -86,7 +86,7 @@ export default function MobileCreateAccount({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '8px',
-                paddingLeft: '24px',
+                paddingLeft: '14px',
                 paddingRight: '16px',
                 margin: '0 auto'
               }}
@@ -105,7 +105,7 @@ export default function MobileCreateAccount({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '8px',
-                paddingLeft: '24px',
+                paddingLeft: '14px',
                 paddingRight: '16px',
                 margin: '0 auto'
               }}
@@ -117,52 +117,57 @@ export default function MobileCreateAccount({
 
           {/* Legal text */}
           <div className="px-4 text-center mb-6">
-            <div className="text-gray-600"
-                 style={{ 
-                   fontFamily: 'Rockwell, serif',
-                   fontSize: '10px',
-                   fontWeight: 'normal',
-                   lineHeight: '10px',
-                   maxWidth: '320px',
-                   margin: '0 auto'
-                 }}>
-              <span>Genom att fortsätta godkänner du vårt </span>
+            <div style={{ 
+              fontFamily: 'Rockwell, serif',
+              fontSize: '10px',
+              fontWeight: 'normal',
+              lineHeight: '1',
+              maxWidth: '320px',
+              margin: '0 auto',
+              color: '#666',
+              height: 'auto'
+            }}>
+              Genom att fortsätta godkänner du vårt{' '}
               <button 
                 onClick={() => console.log('User agreement clicked')}
-                className="text-gray-600 underline hover:text-gray-800 inline"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
                   fontSize: '10px',
                   fontWeight: 'normal',
-                  lineHeight: '10px',
+                  lineHeight: '1',
+                  textDecoration: 'underline',
+                  color: '#666',
                   padding: '0',
                   margin: '0',
                   border: 'none',
                   background: 'none',
-                  verticalAlign: 'baseline'
+                  cursor: 'pointer',
+                  display: 'inline'
                 }}
               >
                 Användaravtal
               </button>
-              <span> och bekräftar att du förstår vår </span>
+              {' '}och bekräftar att du förstår vår{' '}
               <button 
                 onClick={() => console.log('Privacy policy clicked')}
-                className="text-gray-600 underline hover:text-gray-800 inline"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
                   fontSize: '10px',
                   fontWeight: 'normal',
-                  lineHeight: '10px',
+                  lineHeight: '1',
+                  textDecoration: 'underline',
+                  color: '#666',
                   padding: '0',
                   margin: '0',
                   border: 'none',
                   background: 'none',
-                  verticalAlign: 'baseline'
+                  cursor: 'pointer',
+                  display: 'inline'
                 }}
               >
                 Integritetspolicy
               </button>
-              <span>.</span>
+              .
             </div>
           </div>
         </div>
