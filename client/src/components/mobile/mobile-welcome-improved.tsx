@@ -24,8 +24,8 @@ export default function MobileWelcomeImproved({
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
-        {/* Upper 1/3 contains all main content */}
-        <div className="h-1/3 flex flex-col justify-center items-center px-4 max-w-md mx-auto w-full">
+        {/* Main content positioned 180px from top */}
+        <div className="flex flex-col items-center px-4 max-w-md mx-auto w-full" style={{ paddingTop: '180px' }}>
           {/* Logo at the top */}
           <div className="flex justify-center pb-6">
             <img 
