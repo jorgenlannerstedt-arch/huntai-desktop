@@ -123,51 +123,44 @@ export default function MobileCreateAccount({
               fontWeight: 'normal',
               maxWidth: '320px',
               margin: '0 auto',
-              color: '#666'
+              color: '#666',
+              height: '20px',
+              overflow: 'hidden'
             }}>
-              <div style={{ lineHeight: '1', marginBottom: '2px' }}>
+              <span style={{ 
+                display: 'block',
+                lineHeight: '10px',
+                height: '10px',
+                marginBottom: '0px'
+              }}>
                 Genom att fortsätta godkänner du vårt{' '}
-                <button 
+                <span 
                   onClick={() => console.log('User agreement clicked')}
                   style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '10px',
-                    fontWeight: 'normal',
                     textDecoration: 'underline',
-                    color: '#666',
-                    padding: '0',
-                    margin: '0',
-                    border: 'none',
-                    background: 'none',
-                    cursor: 'pointer',
-                    display: 'inline'
+                    cursor: 'pointer'
                   }}
                 >
                   Användaravtal
-                </button>
-              </div>
-              <div style={{ lineHeight: '1' }}>
+                </span>
+              </span>
+              <span style={{ 
+                display: 'block',
+                lineHeight: '10px',
+                height: '10px'
+              }}>
                 och bekräftar att du förstår vår{' '}
-                <button 
+                <span 
                   onClick={() => console.log('Privacy policy clicked')}
                   style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '10px',
-                    fontWeight: 'normal',
                     textDecoration: 'underline',
-                    color: '#666',
-                    padding: '0',
-                    margin: '0',
-                    border: 'none',
-                    background: 'none',
-                    cursor: 'pointer',
-                    display: 'inline'
+                    cursor: 'pointer'
                   }}
                 >
                   Integritetspolicy
-                </button>
+                </span>
                 .
-              </div>
+              </span>
             </div>
           </div>
         </div>
