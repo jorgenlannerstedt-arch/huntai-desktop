@@ -453,3 +453,7 @@ Preferred communication style: Simple, everyday language.
 Background preferences: No SVG illustrations or fallbacks - use custom uploaded images only for backgrounds.
 Text handling workflow: When user describes text that needs to be changed to another font, remove the original text from the SVG file and implement it as a React component overlay with proper styling. This approach provides better control over typography and prevents visual conflicts between SVG text and React components.
 Design workflow: Import individual assets from Figma and build layouts in Replit for better positioning control - background images separate from interactive elements. This approach provides better responsive design and maintainability than trying to position elements over complete Figma screens.
+
+## Mobile UI Standards
+
+**Button Text Alignment:** Mobile buttons using Rockwell serif font require `paddingTop: '4px'` for proper text centering within 52px height buttons. This alignment has been tested and confirmed for optimal visual balance on mobile devices.
