@@ -1,110 +1,173 @@
-import React from 'react';
-import CreateAccountSvg from '@assets/Create Account.svg';
+import React, { useState, useEffect } from 'react';
+import { Mail } from 'lucide-react';
+import googleIcon from '@assets/Figma/google-color-svgrepo-com.svg';
+import appleIcon from '@assets/Figma/apple-logo-svgrepo-com.svg';
 
 interface MobileCreateAccountProps {
+  onBack: () => void;
   onContinueEmail: () => void;
   onContinueGoogle: () => void;
   onContinueApple: () => void;
-  onBack: () => void;
 }
 
-export default function MobileCreateAccount({ 
-  onContinueEmail, 
-  onContinueGoogle, 
-  onContinueApple, 
-  onBack 
+export default function MobileCreateAccount({
+  onBack,
+  onContinueEmail,
+  onContinueGoogle,
+  onContinueApple
 }: MobileCreateAccountProps) {
+  const [backgroundImage, setBackgroundImage] = useState<string>('');
+  const [logo, setLogo] = useState<string>('');
+
+  useEffect(() => {
+    // Fetch background image
+    fetch('/api/landing-background')
+      .then(res => res.json())
+      .then(data => {
+        if (data.imageUrl) {
+          setBackgroundImage(data.imageUrl);
+        }
+      })
+      .catch(err => console.error('Error loading background:', err));
+
+    // Fetch logo
+    fetch('/api/logo-standing')
+      .then(res => res.json())
+      .then(data => {
+        if (data.logoUrl) {
+          setLogo(data.logoUrl);
+        }
+      })
+      .catch(err => console.error('Error loading logo:', err));
+  }, []);
+
   return (
-    <div className="fixed inset-0 bg-white overflow-hidden">
-      {/* SVG Background */}
-      <img 
-        src={CreateAccountSvg} 
-        alt="Create Account" 
-        className="w-full h-full object-cover min-h-screen"
-      />
-      
-      {/* Copyright text overlay - positioned at bottom (x="66.0205" y="821.636") */}
-      <div 
-        className="absolute mobile-text-safe"
-        style={{
-          left: 'max(8px, 16.93%)',     // 66.0205/390 * 100% = 16.93%
-          bottom: '2.65%',              // (844-821.636)/844 * 100% = 2.65%
-          maxWidth: '70%',              // Prevent text from overflowing
-          fontSize: 'clamp(9px, 2.5vw, 11px)',
-          fontFamily: 'Inter, sans-serif',
-          color: 'rgba(0, 0, 0, 0.5)',
-          lineHeight: '1.2',
-          textAlign: 'left',
-          pointerEvents: 'none'
-        }}
-      >
-        Copyright Huntbase 2025 – Alla rättigheter förbehålles
+    <div 
+      className="min-h-screen flex flex-col items-center justify-center relative"
+      style={{
+        backgroundImage: backgroundImage ? `url(${backgroundImage})` : 'none',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
+    >
+      {/* Logo - slightly smaller than welcome screen */}
+      <div className="flex flex-col items-center mb-8">
+        {logo && (
+          <img 
+            src={logo} 
+            alt="Huntbase Logo"
+            className="w-32 h-auto"
+          />
+        )}
       </div>
       
-      {/* Invisible clickable areas positioned over the SVG buttons */}
-      <div className="absolute inset-0">
-        {/* Continue with Email Button - positioned over Email box (x="34" y="250" width="321" height="62") */}
-        <button
-          onClick={onContinueEmail}
-          className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
-          style={{
-            left: 'max(8px, 8.72%)',    // 34/390 * 100% = 8.72%
-            top: '29.62%',              // 250/844 * 100% = 29.62%
-            width: 'min(82.31%, calc(100vw - 16px))', // 321/390 * 100% = 82.31%
-            height: 'max(44px, 7.35%)', // 62/844 * 100% = 7.35%
-            minHeight: '44px',
-            maxWidth: '320px',
-            touchAction: 'manipulation'
-          }}
-          aria-label="Continue with Email"
-        />
+      {/* Main content */}
+      <div className="flex flex-col items-center px-4 max-w-lg mx-auto w-full">
         
-        {/* Continue with Google Button - positioned over Booble box (x="34" y="329" width="321" height="62") */}
-        <button
-          onClick={onContinueGoogle}
-          className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
-          style={{
-            left: 'max(8px, 8.72%)',    // 34/390 * 100% = 8.72%
-            top: '38.98%',              // 329/844 * 100% = 38.98%
-            width: 'min(82.31%, calc(100vw - 16px))', // 321/390 * 100% = 82.31%
-            height: 'max(44px, 7.35%)', // 62/844 * 100% = 7.35%
-            minHeight: '44px',
-            maxWidth: '320px',
-            touchAction: 'manipulation'
-          }}
-          aria-label="Continue with Google"
-        />
-        
-        {/* Continue with Apple Button - positioned over Apple box (x="34" y="405" width="321" height="62") */}
-        <button
-          onClick={onContinueApple}
-          className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
-          style={{
-            left: 'max(8px, 8.72%)',    // 34/390 * 100% = 8.72%
-            top: '47.99%',              // 405/844 * 100% = 47.99%
-            width: 'min(82.31%, calc(100vw - 16px))', // 321/390 * 100% = 82.31%
-            height: 'max(44px, 7.35%)', // 62/844 * 100% = 7.35%
-            minHeight: '44px',
-            maxWidth: '320px',
-            touchAction: 'manipulation'
-          }}
-          aria-label="Continue with Apple"
-        />
-        
-        {/* Back Button - positioned in top left corner */}
-        <button
-          onClick={onBack}
-          className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
-          style={{
-            left: '16px',
-            top: '16px',
-            width: '44px',
-            height: '44px',
-            minHeight: '44px',
-            touchAction: 'manipulation'
-          }}
-          aria-label="Go back"
-        />
+        {/* Title */}
+        <div className="mb-8">
+          <h1 className="text-gray-700 text-center"
+             style={{ 
+               fontFamily: 'Rockwell, serif',
+               fontSize: '20px',
+               fontWeight: 'normal'
+             }}>
+            Skapa ditt konto
+          </h1>
+        </div>
+
+        {/* Authentication buttons */}
+        <div className="w-full space-y-4 mb-8">
+          {/* Email button */}
+          <button
+            onClick={onContinueEmail}
+            className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start px-4 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px',
+              margin: '0 auto'
+            }}
+          >
+            <Mail className="w-5 h-5 mr-3" />
+            Fortsätt med Email
+          </button>
+
+          {/* Google button */}
+          <button
+            onClick={onContinueGoogle}
+            className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start px-4 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px',
+              margin: '0 auto'
+            }}
+          >
+            <img src={googleIcon} alt="Google" className="w-5 h-5 mr-3" />
+            Fortsätt med Google
+          </button>
+
+          {/* Apple button */}
+          <button
+            onClick={onContinueApple}
+            className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start px-4 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+            style={{
+              fontFamily: 'Rockwell, serif',
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px',
+              paddingTop: '4px',
+              margin: '0 auto'
+            }}
+          >
+            <img src={appleIcon} alt="Apple" className="w-5 h-5 mr-3" />
+            Fortsätt med Apple
+          </button>
+        </div>
+
+        {/* Legal text */}
+        <div className="px-4 text-center">
+          <p className="text-gray-600"
+             style={{ 
+               fontFamily: 'Rockwell, serif',
+               fontSize: '10px',
+               fontWeight: 'normal',
+               lineHeight: '1.4',
+               maxWidth: '320px'
+             }}>
+            Genom att fortsätta godkänner du vårt{' '}
+            <button 
+              onClick={() => console.log('User agreement clicked')}
+              className="text-gray-600 underline hover:text-gray-800"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                fontSize: '10px',
+                fontWeight: 'normal'
+              }}
+            >
+              Användaravtal
+            </button>
+            {' '}och bekräftar att du förstår vår{' '}
+            <button 
+              onClick={() => console.log('Privacy policy clicked')}
+              className="text-gray-600 underline hover:text-gray-800"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                fontSize: '10px',
+                fontWeight: 'normal'
+              }}
+            >
+              Integritetspolicy
+            </button>
+            .
+          </p>
+        </div>
       </div>
     </div>
   );
