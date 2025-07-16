@@ -116,7 +116,7 @@ export default function MobileCreateAccount({
                  fontFamily: 'Rockwell, serif',
                  fontSize: '10px',
                  fontWeight: 'normal',
-                 lineHeight: '1.2',
+                 lineHeight: '1.0',
                  maxWidth: '320px'
                }}>
               Genom att fortsätta godkänner du vårt{' '}
