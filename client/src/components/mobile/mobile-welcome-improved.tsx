@@ -24,22 +24,22 @@ export default function MobileWelcomeImproved({
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
-        {/* Logo at the top */}
-        <div className="flex justify-center pt-12 pb-8">
-          <img 
-            src={HuntbaseLogoVertical} 
-            alt="Huntbase Logo" 
-            className="w-32 h-auto"
-          />
-        </div>
-        
-        {/* Main content area */}
-        <div className="flex-1 flex flex-col justify-center items-center px-4 max-w-md mx-auto w-full">
+        {/* Upper 1/3 contains all main content */}
+        <div className="h-1/3 flex flex-col justify-center items-center px-4 max-w-md mx-auto w-full">
+          {/* Logo at the top */}
+          <div className="flex justify-center pb-6">
+            <img 
+              src={HuntbaseLogoVertical} 
+              alt="Huntbase Logo" 
+              className="w-24 h-auto"
+            />
+          </div>
+          
           {/* Description text */}
-          <div className="mb-12 px-2">
+          <div className="mb-8 px-2">
             <p className="text-black text-center leading-relaxed mobile-text-safe"
                style={{ 
-                 fontSize: 'clamp(14px, 3.8vw, 16px)',
+                 fontSize: 'clamp(13px, 3.5vw, 15px)',
                  fontFamily: 'Inter, sans-serif'
                }}>
               Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. 
@@ -51,36 +51,39 @@ export default function MobileWelcomeImproved({
           {/* Login button */}
           <button
             onClick={onLogin}
-            className="w-full bg-black text-white font-bold py-4 px-6 rounded-md mb-6 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
+            className="w-full bg-black text-white font-bold py-3 px-6 rounded-md mb-4 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
             style={{
               fontFamily: 'Rockwell, serif',
-              fontSize: '16px',
-              maxWidth: '320px'
+              fontSize: '15px',
+              maxWidth: '280px'
             }}
           >
             Logga in på Huntbase
           </button>
           
           {/* Divider */}
-          <div className="flex items-center w-full mb-6 max-w-80">
+          <div className="flex items-center w-full mb-4 max-w-70">
             <div className="flex-1 border-t border-black"></div>
-            <span className="px-4 text-black text-sm">ELLER</span>
+            <span className="px-3 text-black text-sm">ELLER</span>
             <div className="flex-1 border-t border-black"></div>
           </div>
           
           {/* Create account button */}
           <button
             onClick={onCreateAccount}
-            className="w-full bg-transparent border-2 border-black text-black font-normal py-4 px-6 rounded-md mobile-touch-target transition-colors hover:bg-black hover:text-white active:bg-gray-800"
+            className="w-full bg-transparent border-2 border-black text-black font-normal py-3 px-6 rounded-md mobile-touch-target transition-colors hover:bg-black hover:text-white active:bg-gray-800"
             style={{
               fontFamily: 'Rockwell, serif',
-              fontSize: '16px',
-              maxWidth: '320px'
+              fontSize: '15px',
+              maxWidth: '280px'
             }}
           >
             Skapa ett konto
           </button>
         </div>
+        
+        {/* Middle 2/3 empty space */}
+        <div className="flex-1"></div>
         
         {/* Copyright footer */}
         <div className="pb-6 px-4 text-center">
