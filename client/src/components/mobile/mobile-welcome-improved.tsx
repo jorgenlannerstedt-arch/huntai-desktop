@@ -56,7 +56,7 @@ export default function MobileWelcomeImproved({
               fontSize: '16px',
               maxWidth: '320px',
               height: '52px',
-              paddingTop: '3px'
+              paddingTop: '4px'
             }}
           >
             Logga in på Huntbase
