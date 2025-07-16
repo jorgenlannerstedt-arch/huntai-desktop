@@ -60,51 +60,57 @@ export default function MobileCreateAccount({
             {/* Email button */}
             <button
               onClick={onContinueEmail}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start px-4 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
               style={{
                 fontFamily: 'Rockwell, serif',
                 fontSize: '16px',
                 maxWidth: '320px',
                 height: '52px',
-                paddingTop: '4px',
+                paddingTop: '8px',
+                paddingLeft: '16px',
+                paddingRight: '16px',
                 margin: '0 auto'
               }}
             >
-              <Mail className="w-5 h-5 mr-3" />
+              <Mail className="w-5 h-5 mr-3" style={{ marginTop: '-4px' }} />
               Fortsätt med Email
             </button>
 
             {/* Google button */}
             <button
               onClick={onContinueGoogle}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start px-4 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
               style={{
                 fontFamily: 'Rockwell, serif',
                 fontSize: '16px',
                 maxWidth: '320px',
                 height: '52px',
-                paddingTop: '4px',
+                paddingTop: '8px',
+                paddingLeft: '16px',
+                paddingRight: '16px',
                 margin: '0 auto'
               }}
             >
-              <img src={googleIcon} alt="Google" className="w-5 h-5 mr-3" />
+              <img src={googleIcon} alt="Google" className="w-5 h-5 mr-3" style={{ marginTop: '-4px' }} />
               Fortsätt med Google
             </button>
 
             {/* Apple button */}
             <button
               onClick={onContinueApple}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start px-4 mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
               style={{
                 fontFamily: 'Rockwell, serif',
                 fontSize: '16px',
                 maxWidth: '320px',
                 height: '52px',
-                paddingTop: '4px',
+                paddingTop: '8px',
+                paddingLeft: '16px',
+                paddingRight: '16px',
                 margin: '0 auto'
               }}
             >
-              <img src={appleIcon} alt="Apple" className="w-5 h-5 mr-3" />
+              <img src={appleIcon} alt="Apple" className="w-5 h-5 mr-3" style={{ marginTop: '-4px' }} />
               Fortsätt med Apple
             </button>
           </div>
@@ -116,7 +122,7 @@ export default function MobileCreateAccount({
                  fontFamily: 'Rockwell, serif',
                  fontSize: '10px',
                  fontWeight: 'normal',
-                 lineHeight: '1.0',
+                 lineHeight: '12px',
                  maxWidth: '320px'
                }}>
               Genom att fortsätta godkänner du vårt{' '}
