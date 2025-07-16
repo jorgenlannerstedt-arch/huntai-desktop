@@ -38,10 +38,9 @@ export default function MobileWelcomeImproved({
           
           {/* Description text */}
           <div className="mb-8 px-2">
-            <p className="text-black text-center leading-relaxed mobile-text-safe"
+            <p className="text-gray-600 text-center mobile-text-safe"
                style={{ 
                  fontSize: 'clamp(14px, 3.5vw, 16px)',
-                 fontFamily: 'Inter, sans-serif',
                  lineHeight: '1.5'
                }}>
               Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare.<br />
