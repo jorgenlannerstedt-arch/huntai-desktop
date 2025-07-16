@@ -83,10 +83,10 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           onClick={onCreateAccount}
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-black hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
           style={{
-            left: 'max(8px, 9.74%)',    // Responsive left positioning with minimum margin
-            top: '54.5%',               // Moved down to create more space under description
-            width: 'min(81.28%, calc(100vw - 16px))', // Responsive width with maximum constraints
-            height: 'max(44px, 6.28%)', // Minimum touch target height
+            left: 'max(8px, 9.74%)',    // 38/390 * 100% = 9.74%
+            top: '50%',                 // 422/844 * 100% = 50%
+            width: 'min(81.28%, calc(100vw - 16px))', // 317/390 * 100% = 81.28%
+            height: 'max(44px, 6.28%)', // 53/844 * 100% = 6.28%
             minHeight: '44px',          // Ensure minimum touch target for accessibility
             maxWidth: '320px',          // Prevent button from becoming too wide
             touchAction: 'manipulation' // Prevent double-tap zoom on mobile
@@ -99,10 +99,10 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           onClick={onLogin}
           className="absolute bg-transparent border-0 cursor-pointer hover:bg-white hover:bg-opacity-10 transition-colors rounded-md mobile-touch-target"
           style={{
-            left: 'max(8px, 8.72%)',    // Responsive left positioning with minimum margin
-            top: '45%',                 // Moved down to create more space under description
-            width: 'min(82.31%, calc(100vw - 16px))', // Responsive width with maximum constraints
-            height: 'max(48px, 7.35%)', // Minimum touch target height
+            left: 'max(8px, 8.72%)',    // 34/390 * 100% = 8.72%
+            top: '37.44%',              // 316/844 * 100% = 37.44%
+            width: 'min(82.31%, calc(100vw - 16px))', // 321/390 * 100% = 82.31%
+            height: 'max(48px, 7.35%)', // 62/844 * 100% = 7.35%
             minHeight: '48px',          // Ensure minimum touch target for accessibility
             maxWidth: '320px',          // Prevent button from becoming too wide
             touchAction: 'manipulation' // Prevent double-tap zoom on mobile
