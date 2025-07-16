@@ -37,11 +37,12 @@ export default function MobileWelcomeImproved({
         <div className="flex flex-col items-center px-4 max-w-md mx-auto w-full" style={{ paddingTop: '180px' }}>
           
           {/* Description text */}
-          <div className="mb-8 px-2">
+          <div className="mb-12 px-4">
             <p className="text-black text-center leading-relaxed mobile-text-safe"
                style={{ 
-                 fontSize: 'clamp(13px, 3.5vw, 15px)',
-                 fontFamily: 'Inter, sans-serif'
+                 fontSize: 'clamp(16px, 4vw, 18px)',
+                 fontFamily: 'Inter, sans-serif',
+                 lineHeight: '1.6'
                }}>
               Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. 
               Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din 
@@ -52,34 +53,36 @@ export default function MobileWelcomeImproved({
           {/* Login button */}
           <button
             onClick={onLogin}
-            className="w-full bg-black text-white font-bold py-3 px-6 rounded-md mb-4 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
+            className="w-full bg-black text-white font-bold rounded-md mb-6 mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 flex items-center justify-center"
             style={{
               fontFamily: 'Rockwell, serif',
-              fontSize: '15px',
-              maxWidth: '280px'
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px'
             }}
           >
             Logga in på Huntbase
           </button>
           
           {/* Divider */}
-          <div className="flex items-center w-full mb-4 max-w-70">
+          <div className="flex items-center w-full mb-6 max-w-80">
             <div className="flex-1 border-t border-black"></div>
-            <span className="px-3 text-black text-sm">ELLER</span>
+            <span className="px-4 text-black" style={{ fontSize: '14px', fontFamily: 'Inter, sans-serif' }}>ELLER</span>
             <div className="flex-1 border-t border-black"></div>
           </div>
           
           {/* Create account button */}
           <button
             onClick={onCreateAccount}
-            className="w-full bg-transparent border-2 border-black text-black font-normal py-3 px-6 rounded-md mobile-touch-target transition-colors hover:bg-black hover:text-white active:bg-gray-800"
+            className="w-full bg-white text-black font-bold rounded-md border-2 border-black mobile-touch-target transition-colors hover:bg-gray-100 active:bg-gray-200 flex items-center justify-center"
             style={{
               fontFamily: 'Rockwell, serif',
-              fontSize: '15px',
-              maxWidth: '280px'
+              fontSize: '16px',
+              maxWidth: '320px',
+              height: '52px'
             }}
           >
-            Skapa ett konto
+            Skapa konto
           </button>
         </div>
         
