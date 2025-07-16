@@ -44,7 +44,7 @@ export default function MobileCreateAccount({
         <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
           
           {/* Title */}
-          <div className="mb-8">
+          <div className="mb-4">
             <h1 className="text-gray-700 text-center"
                style={{ 
                  fontFamily: 'Rockwell, serif',
@@ -67,7 +67,7 @@ export default function MobileCreateAccount({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '8px',
-                paddingLeft: '16px',
+                paddingLeft: '24px',
                 paddingRight: '16px',
                 margin: '0 auto'
               }}
@@ -86,7 +86,7 @@ export default function MobileCreateAccount({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '8px',
-                paddingLeft: '16px',
+                paddingLeft: '24px',
                 paddingRight: '16px',
                 margin: '0 auto'
               }}
@@ -105,7 +105,7 @@ export default function MobileCreateAccount({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '8px',
-                paddingLeft: '16px',
+                paddingLeft: '24px',
                 paddingRight: '16px',
                 margin: '0 auto'
               }}
@@ -122,7 +122,7 @@ export default function MobileCreateAccount({
                  fontFamily: 'Rockwell, serif',
                  fontSize: '10px',
                  fontWeight: 'normal',
-                 lineHeight: '12px',
+                 lineHeight: '10px',
                  maxWidth: '320px'
                }}>
               Genom att fortsätta godkänner du vårt{' '}
