@@ -25,28 +25,26 @@ export default function MobileWelcomeImproved({
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Logo at the top with consistent positioning */}
-        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '32px' }}>
+        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
             src={HuntbaseLogoVertical} 
             alt="Huntbase Logo" 
-            className="w-32 h-auto"
+            className="w-40 h-auto"
           />
         </div>
         
-        {/* Main content positioned 180px from top */}
-        <div className="flex flex-col items-center px-4 max-w-md mx-auto w-full" style={{ paddingTop: '180px' }}>
+        {/* Main content positioned closer to logo */}
+        <div className="flex flex-col items-center px-4 max-w-md mx-auto w-full" style={{ paddingTop: '40px' }}>
           
           {/* Description text */}
-          <div className="mb-12 px-4">
+          <div className="mb-8 px-4">
             <p className="text-black text-center leading-relaxed mobile-text-safe"
                style={{ 
                  fontSize: 'clamp(16px, 4vw, 18px)',
                  fontFamily: 'Inter, sans-serif',
                  lineHeight: '1.6'
                }}>
-              Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. 
-              Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din 
-              jaktmark med statistik och analyser.
+              Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
             </p>
           </div>
           
