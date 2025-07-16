@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail } from 'lucide-react';
+import { Mail, ChevronLeft } from 'lucide-react';
 import googleIcon from '@assets/Figma/google-color-svgrepo-com.svg';
 import appleIcon from '@assets/Figma/apple-logo-svgrepo-com.svg';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
@@ -31,6 +31,17 @@ export default function MobileCreateAccount({
       
       {/* Content overlay with proper React components */}
       <div className="relative z-10 flex flex-col h-full">
+        {/* Back button */}
+        <div className="absolute top-4 left-4 z-20">
+          <button
+            onClick={onBack}
+            className="p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
+            style={{ marginTop: '16px' }}
+          >
+            <ChevronLeft className="w-6 h-6 text-gray-700" />
+          </button>
+        </div>
+        
         {/* Logo at the top - slightly smaller than welcome screen */}
         <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
