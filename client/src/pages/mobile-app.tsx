@@ -38,6 +38,13 @@ export default function MobileApp() {
   }, []);
 
   const initializeApp = async () => {
+    // For development: Always show welcome screen to test prototypes
+    // Remove this condition when ready for production
+    if (true) {
+      setCurrentScreen('welcome');
+      return;
+    }
+
     // Check if user is already authenticated
     if (isAuthenticated) {
       setCurrentScreen('authenticated');
