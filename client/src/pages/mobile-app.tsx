@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MobileWelcome } from '@/components/mobile/mobile-welcome';
+import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import { 
   useMobileAuth, 
   isMobileDevice, 
@@ -11,7 +12,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'guest' | 'authenticated' | 'loading'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'guest' | 'authenticated' | 'loading'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
@@ -54,13 +55,32 @@ export default function MobileApp() {
   };
 
   const handleCreateAccount = () => {
-    // For now, redirect to web authentication
-    // Later this will be replaced with account creation screen
-    initiateWebAuthentication();
+    setCurrentScreen('create-account');
   };
 
   const handleLogin = () => {
     initiateWebAuthentication();
+  };
+
+  const handleContinueEmail = () => {
+    // This will be implemented when the email registration screen is imported
+    console.log('Continue with Email clicked');
+  };
+
+  const handleContinueGoogle = () => {
+    // Google OAuth authentication
+    console.log('Continue with Google clicked');
+    // TODO: Implement Google OAuth
+  };
+
+  const handleContinueApple = () => {
+    // Apple Sign In authentication
+    console.log('Continue with Apple clicked');
+    // TODO: Implement Apple Sign In
+  };
+
+  const handleBackToWelcome = () => {
+    setCurrentScreen('welcome');
   };
 
   useEffect(() => {
@@ -88,6 +108,18 @@ export default function MobileApp() {
       <MobileWelcome 
         onCreateAccount={handleCreateAccount}
         onLogin={handleLogin}
+      />
+    );
+  }
+
+  // Create account screen with authentication options
+  if (currentScreen === 'create-account') {
+    return (
+      <MobileCreateAccount
+        onContinueEmail={handleContinueEmail}
+        onContinueGoogle={handleContinueGoogle}
+        onContinueApple={handleContinueApple}
+        onBack={handleBackToWelcome}
       />
     );
   }
