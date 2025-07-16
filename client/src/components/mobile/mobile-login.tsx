@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Mail, Lock } from 'lucide-react';
 import MobSplashBg from '@assets/Figma/mobsplash.jpg';
 import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
@@ -18,6 +18,8 @@ export default function MobileLogin({
   onLoginOK,
   onForgotPassword
 }: MobileLoginProps) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
       {/* Background image */}
@@ -68,45 +70,49 @@ export default function MobileLogin({
             </h1>
           </div>
 
-          {/* Authentication buttons */}
+          {/* Authentication form */}
           <div className="w-full space-y-4 mb-8">
-            {/* Email button */}
-            <button
-              onClick={onContinueEmail}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '8px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
-              }}
-            >
-              <Mail className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
-              Email
-            </button>
+            {/* Email input field */}
+            <div className="relative" style={{ maxWidth: '320px', margin: '0 auto' }}>
+              <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
+                <Mail className="w-5 h-5 text-gray-400" />
+              </div>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email"
+                className="w-full bg-white text-black rounded-md pl-12 pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '16px',
+                  height: '52px',
+                  paddingTop: '4px',
+                  border: '1px solid #e5e7eb'
+                }}
+              />
+            </div>
 
-            {/* Password button */}
-            <button
-              onClick={onContinuePassword}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '8px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
-              }}
-            >
-              <Lock className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
-              Lösenord
-            </button>
+            {/* Password input field */}
+            <div className="relative" style={{ maxWidth: '320px', margin: '0 auto' }}>
+              <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
+                <Lock className="w-5 h-5 text-gray-400" />
+              </div>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Lösenord"
+                className="w-full bg-white text-black rounded-md pl-12 pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '16px',
+                  height: '52px',
+                  paddingTop: '4px',
+                  border: '1px solid #e5e7eb'
+                }}
+              />
+            </div>
 
             {/* OK button */}
             <button
@@ -123,6 +129,53 @@ export default function MobileLogin({
             >
               OK
             </button>
+
+            {/* Legal text under OK button */}
+            <div className="px-4 text-center" style={{ maxWidth: '320px', margin: '0 auto' }}>
+              <div style={{ 
+                fontFamily: 'Rockwell, serif',
+                fontSize: '10px',
+                fontWeight: 'normal',
+                color: '#666',
+                height: '24px',
+                overflow: 'hidden'
+              }}>
+                <span style={{ 
+                  display: 'block',
+                  lineHeight: '12px',
+                  height: '12px',
+                  marginBottom: '0px'
+                }}>
+                  Genom att fortsätta godkänner du vårt{' '}
+                  <span 
+                    onClick={() => console.log('User agreement clicked')}
+                    style={{ 
+                      textDecoration: 'underline',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Användaravtal
+                  </span>
+                </span>
+                <span style={{ 
+                  display: 'block',
+                  lineHeight: '12px',
+                  height: '12px'
+                }}>
+                  och bekräftar att du förstår vår{' '}
+                  <span 
+                    onClick={() => console.log('Privacy policy clicked')}
+                    style={{ 
+                      textDecoration: 'underline',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Integritetspolicy
+                  </span>
+                  .
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Forgot password link */}
@@ -139,55 +192,6 @@ export default function MobileLogin({
             >
               Glömt ditt lösenord?
             </button>
-          </div>
-
-          {/* Legal text */}
-          <div className="px-4 text-center mb-6">
-            <div style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '10px',
-              fontWeight: 'normal',
-              maxWidth: '320px',
-              margin: '0 auto',
-              color: '#666',
-              height: '24px',
-              overflow: 'hidden'
-            }}>
-              <span style={{ 
-                display: 'block',
-                lineHeight: '12px',
-                height: '12px',
-                marginBottom: '0px'
-              }}>
-                Genom att fortsätta godkänner du vårt{' '}
-                <span 
-                  onClick={() => console.log('User agreement clicked')}
-                  style={{ 
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Användaravtal
-                </span>
-              </span>
-              <span style={{ 
-                display: 'block',
-                lineHeight: '12px',
-                height: '12px'
-              }}>
-                och bekräftar att du förstår vår{' '}
-                <span 
-                  onClick={() => console.log('Privacy policy clicked')}
-                  style={{ 
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Integritetspolicy
-                </span>
-                .
-              </span>
-            </div>
           </div>
         </div>
         
