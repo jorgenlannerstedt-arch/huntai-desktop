@@ -117,40 +117,53 @@ export default function MobileCreateAccount({
 
           {/* Legal text */}
           <div className="px-4 text-center mb-6">
-            <p className="text-gray-600"
-               style={{ 
-                 fontFamily: 'Rockwell, serif',
-                 fontSize: '10px',
-                 fontWeight: 'normal',
-                 lineHeight: '10px',
-                 maxWidth: '320px'
-               }}>
-              Genom att fortsätta godkänner du vårt{' '}
+            <div className="text-gray-600"
+                 style={{ 
+                   fontFamily: 'Rockwell, serif',
+                   fontSize: '10px',
+                   fontWeight: 'normal',
+                   lineHeight: '10px',
+                   maxWidth: '320px',
+                   margin: '0 auto'
+                 }}>
+              <span>Genom att fortsätta godkänner du vårt </span>
               <button 
                 onClick={() => console.log('User agreement clicked')}
-                className="text-gray-600 underline hover:text-gray-800"
+                className="text-gray-600 underline hover:text-gray-800 inline"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
                   fontSize: '10px',
-                  fontWeight: 'normal'
+                  fontWeight: 'normal',
+                  lineHeight: '10px',
+                  padding: '0',
+                  margin: '0',
+                  border: 'none',
+                  background: 'none',
+                  verticalAlign: 'baseline'
                 }}
               >
                 Användaravtal
               </button>
-              {' '}och bekräftar att du förstår vår{' '}
+              <span> och bekräftar att du förstår vår </span>
               <button 
                 onClick={() => console.log('Privacy policy clicked')}
-                className="text-gray-600 underline hover:text-gray-800"
+                className="text-gray-600 underline hover:text-gray-800 inline"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
                   fontSize: '10px',
-                  fontWeight: 'normal'
+                  fontWeight: 'normal',
+                  lineHeight: '10px',
+                  padding: '0',
+                  margin: '0',
+                  border: 'none',
+                  background: 'none',
+                  verticalAlign: 'baseline'
                 }}
               >
                 Integritetspolicy
               </button>
-              .
-            </p>
+              <span>.</span>
+            </div>
           </div>
         </div>
         
