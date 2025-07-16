@@ -124,13 +124,13 @@ export default function MobileCreateAccount({
               maxWidth: '320px',
               margin: '0 auto',
               color: '#666',
-              height: '20px',
+              height: '24px',
               overflow: 'hidden'
             }}>
               <span style={{ 
                 display: 'block',
-                lineHeight: '10px',
-                height: '10px',
+                lineHeight: '12px',
+                height: '12px',
                 marginBottom: '0px'
               }}>
                 Genom att fortsätta godkänner du vårt{' '}
@@ -146,8 +146,8 @@ export default function MobileCreateAccount({
               </span>
               <span style={{ 
                 display: 'block',
-                lineHeight: '10px',
-                height: '10px'
+                lineHeight: '12px',
+                height: '12px'
               }}>
                 och bekräftar att du förstår vår{' '}
                 <span 
