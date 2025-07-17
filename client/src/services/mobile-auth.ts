@@ -290,7 +290,7 @@ export const useMobileAuth = (): MobileAuthState => {
     queryKey: ['/api/auth/user'],
     retry: false,
     staleTime: 5 * 60 * 1000, // 5 minutes
-    enabled: !isMobileBrowser(), // Only check if not in mobile browser mode
+    enabled: false, // Disable server auth check for mobile app - we use offline auth
   });
   
   const offlineData = getOfflineData();
@@ -298,7 +298,7 @@ export const useMobileAuth = (): MobileAuthState => {
   return {
     isAuthenticated: !!user || offlineData.isValid,
     user: user || offlineData.user,
-    isLoading,
+    isLoading: false, // Never loading since we don't fetch from server
     canAccessOffline: offlineData.isValid,
     guestAccessToken: localStorage.getItem('guest_invitation_token') || undefined
   };

@@ -48,39 +48,50 @@ export default function MobileApp() {
 
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {
+      console.log('User already authenticated offline, showing authenticated screen');
       setCurrentScreen('authenticated');
       return;
     }
 
+    console.log('Initializing app...');
     initializeApp();
   }, []);
 
   const initializeApp = async () => {
+    console.log('initializeApp called');
+    
     // Development mode: Check for ?dev=true in URL to show prototypes
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
     
+    console.log('isDevelopmentMode:', isDevelopmentMode);
+    
     if (isDevelopmentMode) {
+      console.log('Setting screen to welcome (development mode)');
       setCurrentScreen('welcome');
       return;
     }
 
     // Check if user is already authenticated
     if (isAuthenticated && user) {
+      console.log('User already authenticated, caching data and setting authenticated screen');
       await cacheEssentialData(user);
       setCurrentScreen('authenticated');
       return;
     }
 
     // Check for guest access (invitation token)
+    console.log('Checking guest access...');
     const guestAccess = await checkGuestAccess();
     if (guestAccess.canAccess) {
+      console.log('Guest access granted, setting guest screen');
       setGuestHuntData(guestAccess.huntData);
       setCurrentScreen('guest');
       return;
     }
 
     // Show welcome screen for new users
+    console.log('Setting screen to welcome (default)');
     setCurrentScreen('welcome');
   };
 
@@ -236,22 +247,24 @@ export default function MobileApp() {
     setCurrentScreen('auth-error');
   };
 
+  // Second useEffect to handle authentication state changes after initial load
   useEffect(() => {
-    // Check for development mode first
+    // Skip if we're still loading or in development mode
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
     
-    if (isDevelopmentMode) {
-      // In development mode, don't auto-authenticate
+    if (isDevelopmentMode || isLoading) {
       return;
     }
 
     // Handle authentication state changes
-    if (!isLoading && isAuthenticated && user) {
+    if (isAuthenticated && user) {
+      console.log('User authenticated via auth service, caching data');
       cacheEssentialData(user);
       setCurrentScreen('authenticated');
-    } else if (!isLoading && !isAuthenticated && currentScreen === 'authenticated') {
+    } else if (!isAuthenticated && currentScreen === 'authenticated') {
       // User was logged out, return to welcome screen
+      console.log('User logged out, returning to welcome screen');
       setCurrentScreen('welcome');
     }
   }, [isAuthenticated, user, isLoading, currentScreen]);
