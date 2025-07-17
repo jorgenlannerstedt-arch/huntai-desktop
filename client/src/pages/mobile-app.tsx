@@ -71,26 +71,27 @@ export default function MobileApp() {
   };
 
   const handleLogin = () => {
-    console.log('Login clicked - redirecting directly to authentication');
-    // Direct authentication without extra screen
-    window.location.href = '/api/login';
+    console.log('Login clicked - initiating browser-based authentication (Figma-style)');
+    // Use browser-based authentication that works offline
+    initiateWebAuthentication();
   };
 
   const handleContinueEmail = () => {
-    console.log('Create account with Email clicked - redirecting to authentication');
-    // Use the existing Replit Auth login endpoint for account creation
-    // The system will handle new account creation automatically
-    window.location.href = '/api/login';
+    console.log('Create account with Email clicked - initiating browser-based authentication');
+    // Use browser-based authentication that works offline
+    initiateWebAuthentication();
   };
 
   const handleContinueGoogle = () => {
-    console.log('Create account with Google clicked - redirecting to authentication');
-    window.location.href = '/api/login';
+    console.log('Create account with Google clicked - initiating browser-based authentication');
+    // Use browser-based authentication that works offline
+    initiateWebAuthentication();
   };
 
   const handleContinueApple = () => {
-    console.log('Create account with Apple clicked - redirecting to authentication');
-    window.location.href = '/api/login';
+    console.log('Create account with Apple clicked - initiating browser-based authentication');
+    // Use browser-based authentication that works offline
+    initiateWebAuthentication();
   };
 
   const handleBackToWelcome = () => {
@@ -190,7 +191,7 @@ export default function MobileApp() {
             
             <div className="space-y-4">
               <button
-                onClick={() => window.location.href = '/api/login'}
+                onClick={() => initiateWebAuthentication()}
                 className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800"
                 style={{
                   fontFamily: 'Rockwell, serif',
