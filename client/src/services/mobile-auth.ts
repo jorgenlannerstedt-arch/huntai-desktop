@@ -67,8 +67,8 @@ export const initiateHybridAuthentication = async (method: 'email' | 'google' | 
 };
 
 // Offline-first authentication for remote hunting locations
-export const initiateOfflineAuthentication = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
-  return await initiateHybridAuthentication('email', { email, password });
+export const initiateOfflineAuthentication = async (emailOrPhone: string, password: string): Promise<{ success: boolean; error?: string }> => {
+  return await initiateHybridAuthentication('email', { email: emailOrPhone, password });
 };
 
 // Handle offline fallback for all authentication methods

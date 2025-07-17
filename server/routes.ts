@@ -43,12 +43,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { email, password } = req.body;
       
       if (!email || !password) {
-        return res.status(400).json({ message: "Email och lösenord krävs" });
+        return res.status(400).json({ message: "E-post/telefon och lösenord krävs" });
       }
 
       // For demo purposes, accept any email/password combination
-      // Try to find existing user by email, otherwise create demo user
-      let user = await storage.getUserByEmail(email);
+      // Try to find existing user by email or phone, otherwise create demo user
+      let user = await storage.getUserByEmailOrPhone(email);
       
       if (!user) {
         // Create demo user for any email that doesn't exist

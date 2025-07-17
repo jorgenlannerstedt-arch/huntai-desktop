@@ -16,6 +16,7 @@ export default function MobileCreateAccount({
     firstName: '',
     lastName: '',
     email: '',
+    phone: '',
     password: '',
     confirmPassword: ''
   });
@@ -28,6 +29,12 @@ export default function MobileCreateAccount({
   const isEmailValid = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(formData.email);
+  };
+
+  const isPhoneValid = () => {
+    // Swedish phone number validation (10 digits, starting with 0)
+    const phoneRegex = /^0\d{9}$/;
+    return phoneRegex.test(formData.phone.replace(/\s/g, ''));
   };
 
   const isPasswordValid = () => {
@@ -168,6 +175,32 @@ export default function MobileCreateAccount({
                   placeholder="din@email.com"
                 />
                 {isEmailValid() && (
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <Check className="w-5 h-5 text-green-500" />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Phone field */}
+            <div>
+              <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                Telefonnummer *
+              </label>
+              <div className="relative">
+                <input
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => handleInputChange('phone', e.target.value)}
+                  className="w-full bg-white/90 text-black rounded-md px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '16px',
+                    height: '48px'
+                  }}
+                  placeholder="0701234567"
+                />
+                {isPhoneValid() && (
                   <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                     <Check className="w-5 h-5 text-green-500" />
                   </div>

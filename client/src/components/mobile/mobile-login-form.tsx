@@ -5,7 +5,7 @@ import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileLoginFormProps {
   onBack: () => void;
-  onLogin: (email: string, password: string) => Promise<void>;
+  onLogin: (emailOrPhone: string, password: string) => Promise<void>;
   onForgotPassword: () => void;
   isLoading: boolean;
   error?: string;
@@ -18,14 +18,14 @@ export default function MobileLoginForm({
   isLoading,
   error
 }: MobileLoginFormProps) {
-  const [email, setEmail] = useState('');
+  const [emailOrPhone, setEmailOrPhone] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !password) return;
-    await onLogin(email, password);
+    if (!emailOrPhone || !password) return;
+    await onLogin(emailOrPhone, password);
   };
 
   return (
@@ -90,16 +90,16 @@ export default function MobileLoginForm({
 
           {/* Login form */}
           <form onSubmit={handleSubmit} className="w-full space-y-4 mb-8">
-            {/* Email input */}
+            {/* Email or Phone input */}
             <div className="relative" style={{ maxWidth: '320px', margin: '0 auto' }}>
               <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
                 <Mail className="w-5 h-5 text-black" />
               </div>
               <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
+                type="text"
+                value={emailOrPhone}
+                onChange={(e) => setEmailOrPhone(e.target.value)}
+                placeholder="E-post eller telefonnummer"
                 required
                 className="w-full bg-white text-black rounded-md pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                 style={{
@@ -150,7 +150,7 @@ export default function MobileLoginForm({
             {/* Login button */}
             <button
               type="submit"
-              disabled={isLoading || !email || !password}
+              disabled={isLoading || !emailOrPhone || !password}
               className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 disabled:bg-gray-400 disabled:cursor-not-allowed"
               style={{
                 fontFamily: 'Rockwell, serif',

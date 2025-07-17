@@ -105,12 +105,12 @@ export default function MobileApp() {
     setAuthError('');
   };
 
-  const handleOfflineLogin = async (email: string, password: string) => {
+  const handleOfflineLogin = async (emailOrPhone: string, password: string) => {
     setIsLoggingIn(true);
     setAuthError('');
     
     try {
-      const result = await initiateOfflineAuthentication(email, password);
+      const result = await initiateOfflineAuthentication(emailOrPhone, password);
       if (result.success) {
         setCurrentScreen('authenticated');
         // Cache user data for offline use

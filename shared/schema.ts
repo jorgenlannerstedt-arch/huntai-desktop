@@ -35,6 +35,7 @@ export const sessions = pgTable(
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().notNull(),
   email: varchar("email").unique(),
+  phone: varchar("phone").unique(), // Phone number for authentication
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   username: varchar("username").unique(), // Unique username for hunters

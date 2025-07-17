@@ -30,7 +30,7 @@ export default function HuntVerificationDialog({
               <AlertTriangle className="w-5 h-5 text-orange-600" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-black">E-post stämmer inte överens</h2>
+              <h2 className="text-lg font-semibold text-black">E-post eller telefon hittas inte</h2>
             </div>
           </div>
           <button
@@ -45,7 +45,7 @@ export default function HuntVerificationDialog({
         <div className="p-6">
           <div className="mb-6">
             <p className="text-gray-700 mb-3">
-              Din e-post <span className="font-medium">{userEmail}</span> stämmer inte överens med jaktinbjudan för:
+              Din e-post eller telefon <span className="font-medium">{userEmail}</span> hittas inte i jaktinbjudan för:
             </p>
             <div className="bg-gray-50 p-3 rounded-lg">
               <p className="font-medium text-black">{huntTitle}</p>
