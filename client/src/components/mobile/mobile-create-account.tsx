@@ -1,30 +1,56 @@
-import React from 'react';
-import { Mail, ChevronLeft } from 'lucide-react';
-import googleIcon from '@assets/Figma/google-color-svgrepo-com.svg';
-import appleIcon from '@assets/Figma/apple-logo-svgrepo-com.svg';
-import MobSplashBg from '@assets/Figma/mobsplash.jpg';
+import React, { useState } from 'react';
+import { Mail, ChevronLeft, Check } from 'lucide-react';
+import CreateAccountBg from '@assets/Figma/create_account.jpg';
 import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileCreateAccountProps {
   onBack: () => void;
   onContinueEmail: () => void;
-  onContinueGoogle: () => void;
-  onContinueApple: () => void;
 }
 
 export default function MobileCreateAccount({
   onBack,
-  onContinueEmail,
-  onContinueGoogle,
-  onContinueApple
+  onContinueEmail
 }: MobileCreateAccountProps) {
+  const [formData, setFormData] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+    confirmPassword: ''
+  });
+
+  const isFieldValid = (field: string) => {
+    const value = formData[field as keyof typeof formData];
+    return value.trim().length > 0;
+  };
+
+  const isEmailValid = () => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(formData.email);
+  };
+
+  const isPasswordValid = () => {
+    return formData.password.length >= 6;
+  };
+
+  const isConfirmPasswordValid = () => {
+    return formData.confirmPassword === formData.password && formData.password.length > 0;
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
       {/* Background image */}
       <div className="absolute inset-0">
         <img 
-          src={MobSplashBg} 
-          alt="Huntbase Mobile Background" 
+          src={CreateAccountBg} 
+          alt="Create Account Background" 
           className="w-full h-full object-cover min-h-screen"
         />
       </div>
@@ -38,25 +64,25 @@ export default function MobileCreateAccount({
             className="p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
             style={{ marginTop: '16px' }}
           >
-            <ChevronLeft className="w-6 h-6 text-gray-700" />
+            <ChevronLeft className="w-6 h-6 text-white" />
           </button>
         </div>
         
-        {/* Logo at the top - slightly smaller than welcome screen */}
-        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
-          <img 
-            src={HuntbaseLogoVertical} 
-            alt="Huntbase Logo"
-            className="w-32 h-auto"
-          />
-        </div>
-        
-        {/* Main content positioned closer to logo */}
-        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
-          
-          {/* Title */}
+        {/* Main content area */}
+        <div className="flex-1 flex flex-col items-center justify-start pt-20 px-4">
+          {/* Logo */}
           <div className="mb-4">
-            <h1 className="text-gray-700 text-center"
+            <img 
+              src={HuntbaseLogoVertical} 
+              alt="Huntbase Logo" 
+              className="mx-auto"
+              style={{ height: '80px', width: 'auto' }}
+            />
+          </div>
+
+          {/* Title close to logo */}
+          <div className="mb-8">
+            <h1 className="text-white text-center"
                style={{ 
                  fontFamily: 'Rockwell, serif',
                  fontSize: '20px',
@@ -66,89 +92,173 @@ export default function MobileCreateAccount({
             </h1>
           </div>
 
-          {/* Authentication button */}
-          <div className="w-full mb-8">
-            {/* Email button */}
-            <button
-              onClick={onContinueEmail}
-              className="w-full bg-black text-white font-bold rounded-md flex items-center justify-center mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '4px',
-                margin: '0 auto',
-                display: 'block'
-              }}
-            >
-              <Mail className="w-5 h-5 mr-2" />
-              Skapa konto
-            </button>
+          {/* Form container */}
+          <div className="w-full max-w-sm space-y-4">
+            {/* Name fields row */}
+            <div className="flex space-x-3">
+              {/* First Name */}
+              <div className="flex-1">
+                <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Förnamn
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={formData.firstName}
+                    onChange={(e) => handleInputChange('firstName', e.target.value)}
+                    className="w-full bg-white/90 text-black rounded-md px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    style={{
+                      fontFamily: 'Rockwell, serif',
+                      fontSize: '16px',
+                      height: '48px'
+                    }}
+                    placeholder="Förnamn"
+                  />
+                  {isFieldValid('firstName') && (
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                      <Check className="w-5 h-5 text-green-500" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Last Name */}
+              <div className="flex-1">
+                <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Efternamn
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={formData.lastName}
+                    onChange={(e) => handleInputChange('lastName', e.target.value)}
+                    className="w-full bg-white/90 text-black rounded-md px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-white/50"
+                    style={{
+                      fontFamily: 'Rockwell, serif',
+                      fontSize: '16px',
+                      height: '48px'
+                    }}
+                    placeholder="Efternamn"
+                  />
+                  {isFieldValid('lastName') && (
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                      <Check className="w-5 h-5 text-green-500" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Email field */}
+            <div>
+              <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                E-postadress
+              </label>
+              <div className="relative">
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange('email', e.target.value)}
+                  className="w-full bg-white/90 text-black rounded-md px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '16px',
+                    height: '48px'
+                  }}
+                  placeholder="din@email.com"
+                />
+                {isEmailValid() && (
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <Check className="w-5 h-5 text-green-500" />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Password field */}
+            <div>
+              <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                Lösenord
+              </label>
+              <div className="relative">
+                <input
+                  type="password"
+                  value={formData.password}
+                  onChange={(e) => handleInputChange('password', e.target.value)}
+                  className="w-full bg-white/90 text-black rounded-md px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '16px',
+                    height: '48px'
+                  }}
+                  placeholder="Minst 6 tecken"
+                />
+                {isPasswordValid() && (
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <Check className="w-5 h-5 text-green-500" />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Confirm Password field */}
+            <div>
+              <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                Bekräfta lösenord
+              </label>
+              <div className="relative">
+                <input
+                  type="password"
+                  value={formData.confirmPassword}
+                  onChange={(e) => handleInputChange('confirmPassword', e.target.value)}
+                  className="w-full bg-white/90 text-black rounded-md px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '16px',
+                    height: '48px'
+                  }}
+                  placeholder="Upprepa lösenord"
+                />
+                {isConfirmPasswordValid() && (
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <Check className="w-5 h-5 text-green-500" />
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Create Account button */}
+            <div className="pt-4">
+              <button
+                onClick={onContinueEmail}
+                className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '16px',
+                  height: '52px',
+                  paddingTop: '4px'
+                }}
+              >
+                Skapa konto
+              </button>
+            </div>
           </div>
 
           {/* Legal text */}
-          <div className="px-4 text-center mb-6">
+          <div className="px-4 text-center mt-6 max-w-sm">
             <div style={{ 
               fontFamily: 'Rockwell, serif',
               fontSize: '10px',
               fontWeight: 'normal',
-              maxWidth: '320px',
-              margin: '0 auto',
-              color: '#666',
-              height: '24px',
-              overflow: 'hidden'
+              color: 'rgba(255, 255, 255, 0.8)',
+              lineHeight: '1.4'
             }}>
-              <span style={{ 
-                display: 'block',
-                lineHeight: '12px',
-                height: '12px',
-                marginBottom: '0px'
-              }}>
-                Genom att fortsätta godkänner du vårt{' '}
-                <span 
-                  onClick={() => console.log('User agreement clicked')}
-                  style={{ 
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Användaravtal
-                </span>
-              </span>
-              <span style={{ 
-                display: 'block',
-                lineHeight: '12px',
-                height: '12px'
-              }}>
-                och bekräftar att du förstår vår{' '}
-                <span 
-                  onClick={() => console.log('Privacy policy clicked')}
-                  style={{ 
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Integritetspolicy
-                </span>
-                .
-              </span>
+              Genom att registrera dig accepterar du våra{' '}
+              <span style={{ textDecoration: 'underline' }}>användarvillkor</span>
+              {' '}och{' '}
+              <span style={{ textDecoration: 'underline' }}>integritetspolicy</span>
             </div>
           </div>
-        </div>
-        
-        {/* Middle 2/3 empty space */}
-        <div className="flex-1"></div>
-        
-        {/* Copyright footer */}
-        <div className="pb-6 px-4 text-center">
-          <p className="text-black opacity-50 mobile-text-safe"
-             style={{ 
-               fontSize: 'clamp(9px, 2.5vw, 11px)',
-               fontFamily: 'Inter, sans-serif'
-             }}>
-            © 2025 Huntbase
-          </p>
         </div>
       </div>
     </div>
