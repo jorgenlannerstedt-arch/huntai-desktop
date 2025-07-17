@@ -66,63 +66,24 @@ export default function MobileCreateAccount({
             </h1>
           </div>
 
-          {/* Authentication buttons */}
-          <div className="w-full space-y-4 mb-8">
+          {/* Authentication button */}
+          <div className="w-full mb-8">
             {/* Email button */}
             <button
               onClick={onContinueEmail}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+              className="w-full bg-black text-white font-bold rounded-md flex items-center justify-center mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
               style={{
                 fontFamily: 'Rockwell, serif',
                 fontSize: '16px',
                 maxWidth: '320px',
                 height: '52px',
-                paddingTop: '8px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
+                paddingTop: '4px',
+                margin: '0 auto',
+                display: 'block'
               }}
             >
-              <Mail className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
-              Fortsätt med Email
-            </button>
-
-            {/* Google button */}
-            <button
-              onClick={onContinueGoogle}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '8px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
-              }}
-            >
-              <img src={googleIcon} alt="Google" className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
-              Fortsätt med Google
-            </button>
-
-            {/* Apple button */}
-            <button
-              onClick={onContinueApple}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '8px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
-              }}
-            >
-              <img src={appleIcon} alt="Apple" className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
-              Fortsätt med Apple
+              <Mail className="w-5 h-5 mr-2" />
+              Skapa konto
             </button>
           </div>
 

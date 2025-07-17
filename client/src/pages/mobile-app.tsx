@@ -256,8 +256,6 @@ export default function MobileApp() {
       <MobileLoginForm
         onBack={handleBackToWelcome}
         onLogin={handleOfflineLogin}
-        onGoogleLogin={handleContinueGoogle}
-        onAppleLogin={handleContinueApple}
         isLoading={isLoggingIn}
         error={authError}
       />
