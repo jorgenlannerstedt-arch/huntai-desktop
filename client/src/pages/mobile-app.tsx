@@ -38,6 +38,15 @@ export default function MobileApp() {
   }, []);
 
   const initializeApp = async () => {
+    // Development mode: Check for ?dev=true in URL to show prototypes
+    const urlParams = new URLSearchParams(window.location.search);
+    const isDevelopmentMode = urlParams.get('dev') === 'true';
+    
+    if (isDevelopmentMode) {
+      setCurrentScreen('welcome');
+      return;
+    }
+
     // Check if user is already authenticated
     if (isAuthenticated && user) {
       await cacheEssentialData(user);
@@ -106,6 +115,15 @@ export default function MobileApp() {
   };
 
   useEffect(() => {
+    // Check for development mode first
+    const urlParams = new URLSearchParams(window.location.search);
+    const isDevelopmentMode = urlParams.get('dev') === 'true';
+    
+    if (isDevelopmentMode) {
+      // In development mode, don't auto-authenticate
+      return;
+    }
+
     // Handle authentication state changes
     if (!isLoading && isAuthenticated && user) {
       cacheEssentialData(user);
@@ -208,18 +226,34 @@ export default function MobileApp() {
                   Mobila jaktfunktioner kommer att visas här
                 </p>
               </div>
-              <button
-                onClick={() => window.location.href = '/api/logout'}
-                className="text-red-600 hover:text-red-800 transition-colors text-sm"
-                style={{
-                  fontFamily: 'Rockwell, serif',
-                  fontSize: '12px',
-                  fontWeight: 'normal',
-                  textDecoration: 'underline'
-                }}
-              >
-                Logga ut
-              </button>
+              
+              <div className="flex flex-col space-y-2">
+                <button
+                  onClick={() => window.location.href = '/mobile?dev=true'}
+                  className="text-blue-600 hover:text-blue-800 transition-colors text-sm"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '12px',
+                    fontWeight: 'normal',
+                    textDecoration: 'underline'
+                  }}
+                >
+                  Visa prototyper (utveckling)
+                </button>
+                
+                <button
+                  onClick={() => window.location.href = '/api/logout'}
+                  className="text-red-600 hover:text-red-800 transition-colors text-sm"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '12px',
+                    fontWeight: 'normal',
+                    textDecoration: 'underline'
+                  }}
+                >
+                  Logga ut
+                </button>
+              </div>
             </div>
           )}
         </div>
