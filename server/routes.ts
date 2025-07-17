@@ -46,12 +46,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Email och lösenord krävs" });
       }
 
-      // For now, we'll use a simple email validation approach
-      // In production, this would integrate with your actual authentication system
-      const user = await storage.getUserByEmail(email);
+      // For demo purposes, accept any email/password combination
+      // Try to find existing user by email, otherwise create demo user
+      let user = await storage.getUserByEmail(email);
       
       if (!user) {
-        return res.status(401).json({ message: "Ogiltiga inloggningsuppgifter" });
+        // Create demo user for any email that doesn't exist
+        const [firstName, lastName] = email.split('@')[0].split('.').map(name => 
+          name.charAt(0).toUpperCase() + name.slice(1)
+        );
+        
+        user = {
+          id: "demo-" + Date.now(),
+          email: email,
+          firstName: firstName || "Demo",
+          lastName: lastName || "User",
+          profileImageUrl: null,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        };
       }
 
       // Create mobile auth session data
