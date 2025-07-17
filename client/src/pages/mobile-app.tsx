@@ -98,20 +98,17 @@ export default function MobileApp() {
 
   const handleLoginEmail = () => {
     console.log('Login with Email clicked');
+    // TODO: Implement email/password login flow
   };
 
-  const handleLoginPassword = () => {
-    console.log('Login with Password clicked');
+  const handleLoginGoogle = () => {
+    console.log('Login with Google clicked');
+    // TODO: Implement Google OAuth login
   };
 
-  const handleLoginOK = () => {
-    // For now, simulate successful login
-    initiateWebAuthentication();
-  };
-
-  const handleForgotPassword = () => {
-    console.log('Forgot password clicked');
-    // TODO: Implement password recovery
+  const handleLoginApple = () => {
+    console.log('Login with Apple clicked');
+    // TODO: Implement Apple Sign In login
   };
 
   useEffect(() => {
@@ -163,9 +160,8 @@ export default function MobileApp() {
       <MobileLogin
         onBack={handleLoginBack}
         onContinueEmail={handleLoginEmail}
-        onContinuePassword={handleLoginPassword}
-        onLoginOK={handleLoginOK}
-        onForgotPassword={handleForgotPassword}
+        onContinueGoogle={handleLoginGoogle}
+        onContinueApple={handleLoginApple}
       />
     );
   }
