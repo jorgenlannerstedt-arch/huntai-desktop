@@ -6,6 +6,7 @@ import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 interface MobileLoginFormProps {
   onBack: () => void;
   onLogin: (email: string, password: string) => Promise<void>;
+  onForgotPassword: () => void;
   isLoading: boolean;
   error?: string;
 }
@@ -13,6 +14,7 @@ interface MobileLoginFormProps {
 export default function MobileLoginForm({
   onBack,
   onLogin,
+  onForgotPassword,
   isLoading,
   error
 }: MobileLoginFormProps) {
@@ -168,7 +170,7 @@ export default function MobileLoginForm({
           <div className="text-center mb-6">
             <button
               type="button"
-              onClick={() => console.log('Forgot password clicked')}
+              onClick={onForgotPassword}
               className="text-gray-600 hover:text-gray-800 transition-colors"
               style={{ 
                 fontFamily: 'Rockwell, serif',

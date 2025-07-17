@@ -3,6 +3,7 @@ import { MobileWelcome } from '@/components/mobile/mobile-welcome';
 import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import MobileLoginForm from '@/components/mobile/mobile-login-form';
+import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery';
 import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
 
 import { 
@@ -18,12 +19,15 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [oauthMethod, setOauthMethod] = useState<'google' | 'apple' | null>(null);
   const [userEmail, setUserEmail] = useState<string>('');
+  const [passwordRecoveryLoading, setPasswordRecoveryLoading] = useState(false);
+  const [passwordRecoveryError, setPasswordRecoveryError] = useState<string>('');
+  const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
   useEffect(() => {
@@ -191,6 +195,36 @@ export default function MobileApp() {
     setCurrentScreen('create-account');
   };
 
+  const handlePasswordRecovery = () => {
+    setCurrentScreen('password-recovery');
+    setPasswordRecoveryError('');
+    setPasswordRecoverySuccess(false);
+  };
+
+  const handleSendPasswordRecovery = async (email: string) => {
+    setPasswordRecoveryLoading(true);
+    setPasswordRecoveryError('');
+    
+    try {
+      const response = await fetch('/api/auth/password-recovery', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      
+      if (response.ok) {
+        setPasswordRecoverySuccess(true);
+      } else {
+        const error = await response.json();
+        setPasswordRecoveryError(error.message || 'Kunde inte skicka återställningslänk');
+      }
+    } catch (error) {
+      setPasswordRecoveryError('Ett oväntat fel inträffade. Försök igen.');
+    } finally {
+      setPasswordRecoveryLoading(false);
+    }
+  };
+
   const handleAuthError = () => {
     console.log('Authentication error - showing fallback screen');
     setCurrentScreen('auth-error');
@@ -256,8 +290,22 @@ export default function MobileApp() {
       <MobileLoginForm
         onBack={handleBackToWelcome}
         onLogin={handleOfflineLogin}
+        onForgotPassword={handlePasswordRecovery}
         isLoading={isLoggingIn}
         error={authError}
+      />
+    );
+  }
+
+  // Password recovery screen
+  if (currentScreen === 'password-recovery') {
+    return (
+      <MobilePasswordRecovery
+        onBack={() => setCurrentScreen('login')}
+        onSendRecovery={handleSendPasswordRecovery}
+        isLoading={passwordRecoveryLoading}
+        error={passwordRecoveryError}
+        success={passwordRecoverySuccess}
       />
     );
   }

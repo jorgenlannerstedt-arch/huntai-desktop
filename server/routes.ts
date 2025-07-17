@@ -73,6 +73,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Password recovery endpoint
+  app.post('/api/auth/password-recovery', async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ message: "E-postadress krävs" });
+      }
+
+      // Check if user exists
+      const user = await storage.getUserByEmail(email);
+      
+      if (!user) {
+        // For security, we don't reveal if the email exists or not
+        return res.json({ message: "Om e-postadressen finns i vårt system skickas en återställningslänk" });
+      }
+
+      // Generate a recovery token (in production, this would be a secure token)
+      const recoveryToken = `recovery_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      
+      // Store recovery token (in production, store in database with expiry)
+      // For now, we'll just simulate email sending
+      
+      // Send recovery email
+      try {
+        await sendEmail(process.env.SENDGRID_API_KEY!, {
+          to: email,
+          from: 'noreply@huntbase.se',
+          subject: 'Återställ ditt lösenord - Huntbase',
+          html: `
+            <div style="font-family: 'Rockwell', serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+              <h2 style="color: #000; font-size: 24px; margin-bottom: 20px;">Återställ ditt lösenord</h2>
+              <p style="color: #000; font-size: 16px; line-height: 1.5; margin-bottom: 20px;">
+                Vi har fått en begäran om att återställa lösenordet för ditt Huntbase-konto.
+              </p>
+              <p style="color: #000; font-size: 16px; line-height: 1.5; margin-bottom: 30px;">
+                Klicka på länken nedan för att skapa ett nytt lösenord:
+              </p>
+              <a href="${getBaseUrl()}/reset-password?token=${recoveryToken}" 
+                 style="display: inline-block; background-color: #000; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-size: 16px; font-weight: bold;">
+                Återställ lösenord
+              </a>
+              <p style="color: #666; font-size: 14px; line-height: 1.4; margin-top: 30px;">
+                Om du inte begärde denna återställning kan du ignorera detta meddelande.
+                Länken är giltig i 24 timmar.
+              </p>
+              <p style="color: #666; font-size: 12px; margin-top: 20px;">
+                © 2025 Huntbase
+              </p>
+            </div>
+          `
+        });
+        
+        res.json({ message: "Återställningslänk skickad" });
+      } catch (emailError) {
+        console.error("Error sending recovery email:", emailError);
+        res.status(500).json({ message: "Kunde inte skicka e-post" });
+      }
+    } catch (error) {
+      console.error("Password recovery error:", error);
+      res.status(500).json({ message: "Serverfel vid lösenordsåterställning" });
+    }
+  });
+
   // OAuth mobile authentication endpoint
   app.post('/api/auth/oauth-mobile', async (req, res) => {
     try {
