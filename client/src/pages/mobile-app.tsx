@@ -3,6 +3,7 @@ import { MobileWelcome } from '@/components/mobile/mobile-welcome';
 import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import MobileLoginForm from '@/components/mobile/mobile-login-form';
+import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
 
 import { 
   useMobileAuth, 
@@ -17,10 +18,12 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'auth-error' | 'guest' | 'authenticated' | 'loading'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [oauthMethod, setOauthMethod] = useState<'google' | 'apple' | null>(null);
+  const [userEmail, setUserEmail] = useState<string>('');
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
   useEffect(() => {
@@ -110,20 +113,82 @@ export default function MobileApp() {
     setAuthError('');
   };
 
-  const handleContinueGoogle = () => {
-    console.log('Create account with Google clicked - showing offline-first login form');
-    setCurrentScreen('login');
-    setAuthError('');
+  const handleContinueGoogle = async () => {
+    try {
+      setIsLoggingIn(true);
+      setAuthError('');
+      
+      // Simulate Google authentication with offline credentials check
+      const response = await fetch('/api/auth/oauth-mobile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ method: 'google' })
+      });
+      
+      if (response.ok) {
+        const authData = await response.json();
+        setUserEmail(authData.email);
+        setOauthMethod('google');
+        
+        // Check if user needs to set up offline credentials
+        if (!authData.hasOfflineCredentials) {
+          setCurrentScreen('offline-setup');
+        } else {
+          setCurrentScreen('authenticated');
+        }
+      } else {
+        setAuthError('Google-inloggning misslyckades');
+      }
+    } catch (error) {
+      setAuthError('Google-inloggning misslyckades');
+    } finally {
+      setIsLoggingIn(false);
+    }
   };
 
-  const handleContinueApple = () => {
-    console.log('Create account with Apple clicked - showing offline-first login form');
-    setCurrentScreen('login');
-    setAuthError('');
+  const handleContinueApple = async () => {
+    try {
+      setIsLoggingIn(true);
+      setAuthError('');
+      
+      // Simulate Apple authentication with offline credentials check
+      const response = await fetch('/api/auth/oauth-mobile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ method: 'apple' })
+      });
+      
+      if (response.ok) {
+        const authData = await response.json();
+        setUserEmail(authData.email);
+        setOauthMethod('apple');
+        
+        // Check if user needs to set up offline credentials
+        if (!authData.hasOfflineCredentials) {
+          setCurrentScreen('offline-setup');
+        } else {
+          setCurrentScreen('authenticated');
+        }
+      } else {
+        setAuthError('Apple-inloggning misslyckades');
+      }
+    } catch (error) {
+      setAuthError('Apple-inloggning misslyckades');
+    } finally {
+      setIsLoggingIn(false);
+    }
   };
 
   const handleBackToWelcome = () => {
     setCurrentScreen('welcome');
+  };
+
+  const handleOfflineSetupComplete = () => {
+    setCurrentScreen('authenticated');
+  };
+
+  const handleOfflineSetupBack = () => {
+    setCurrentScreen('create-account');
   };
 
   const handleAuthError = () => {
@@ -193,6 +258,18 @@ export default function MobileApp() {
         onLogin={handleOfflineLogin}
         isLoading={isLoggingIn}
         error={authError}
+      />
+    );
+  }
+
+  // Offline credentials setup for Google/Apple users
+  if (currentScreen === 'offline-setup') {
+    return (
+      <OfflineCredentialsSetup
+        onBack={handleOfflineSetupBack}
+        onComplete={handleOfflineSetupComplete}
+        userEmail={userEmail}
+        authMethod={oauthMethod!}
       />
     );
   }

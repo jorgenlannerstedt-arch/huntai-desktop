@@ -19,45 +19,83 @@ export const isMobileBrowser = (): boolean => {
   return isMobileDevice() && !window.matchMedia('(display-mode: standalone)').matches;
 };
 
-// Offline-first authentication for remote hunting locations
-export const initiateOfflineAuthentication = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+// Hybrid authentication strategy: Works for all signup methods (Email, Google, Apple)
+export const initiateHybridAuthentication = async (method: 'email' | 'google' | 'apple', credentials?: { email: string, password: string }): Promise<{ success: boolean; error?: string; needsOfflineSetup?: boolean }> => {
   try {
-    // Try online authentication first if connectivity is available
-    const response = await fetch('/api/auth/mobile-login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-      signal: AbortSignal.timeout(5000) // 5 second timeout
-    });
+    let authResponse;
     
-    if (response.ok) {
-      const authData = await response.json();
+    if (method === 'email' && credentials) {
+      // Email/password authentication
+      authResponse = await fetch('/api/auth/mobile-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+        signal: AbortSignal.timeout(5000)
+      });
+    } else {
+      // Google/Apple OAuth authentication
+      authResponse = await fetch('/api/auth/oauth-mobile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ method }),
+        signal: AbortSignal.timeout(5000)
+      });
+    }
+    
+    if (authResponse.ok) {
+      const authData = await authResponse.json();
+      
       // Store authentication data for offline use
       localStorage.setItem('mobile_auth_data', JSON.stringify(authData));
       localStorage.setItem('mobile_auth_timestamp', Date.now().toString());
+      localStorage.setItem('mobile_auth_method', method);
+      
+      // For Google/Apple users, check if they need to set up offline credentials
+      if (method !== 'email' && !authData.hasOfflineCredentials) {
+        return { success: true, needsOfflineSetup: true };
+      }
+      
       return { success: true };
     } else {
-      const error = await response.json();
+      const error = await authResponse.json();
       return { success: false, error: error.message || 'Inloggning misslyckades' };
     }
   } catch (error) {
-    // If online auth fails, check for cached credentials
-    const cachedAuth = localStorage.getItem('mobile_auth_data');
-    const cachedTimestamp = localStorage.getItem('mobile_auth_timestamp');
+    // Offline fallback: Check for cached credentials
+    return await handleOfflineFallback(method, credentials);
+  }
+};
+
+// Offline-first authentication for remote hunting locations
+export const initiateOfflineAuthentication = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+  return await initiateHybridAuthentication('email', { email, password });
+};
+
+// Handle offline fallback for all authentication methods
+const handleOfflineFallback = async (method: 'email' | 'google' | 'apple', credentials?: { email: string, password: string }): Promise<{ success: boolean; error?: string }> => {
+  const cachedAuth = localStorage.getItem('mobile_auth_data');
+  const cachedTimestamp = localStorage.getItem('mobile_auth_timestamp');
+  const cachedMethod = localStorage.getItem('mobile_auth_method');
+  
+  if (cachedAuth && cachedTimestamp && cachedMethod) {
+    const authData = JSON.parse(cachedAuth);
+    const timestamp = parseInt(cachedTimestamp);
+    const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
     
-    if (cachedAuth && cachedTimestamp) {
-      const authData = JSON.parse(cachedAuth);
-      const timestamp = parseInt(cachedTimestamp);
-      const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
-      
-      // Check if credentials match cached data and are still valid
-      if (authData.email === email && timestamp > oneWeekAgo) {
+    // Check if cached credentials are still valid
+    if (timestamp > oneWeekAgo) {
+      // For email authentication, verify email matches
+      if (method === 'email' && credentials && authData.email === credentials.email) {
+        return { success: true };
+      }
+      // For OAuth methods, user can access with cached session
+      else if (method !== 'email' && cachedMethod === method) {
         return { success: true };
       }
     }
-    
-    return { success: false, error: 'Ingen internetanslutning och inga cachade autentiseringsuppgifter' };
   }
+  
+  return { success: false, error: 'Ingen internetanslutning och inga cachade autentiseringsuppgifter' };
 };
 
 // Guest access with offline token validation
@@ -155,6 +193,36 @@ export const checkGuestAccess = async (invitationToken?: string): Promise<{ canA
     }
     
     return { canAccess: false };
+  }
+};
+
+// Setup offline credentials for Google/Apple users
+export const setupOfflineCredentials = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+  try {
+    const response = await fetch('/api/auth/setup-offline', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+      signal: AbortSignal.timeout(5000)
+    });
+    
+    if (response.ok) {
+      const authData = await response.json();
+      
+      // Update cached auth data with offline credentials
+      const cachedAuth = localStorage.getItem('mobile_auth_data');
+      if (cachedAuth) {
+        const updatedAuthData = { ...JSON.parse(cachedAuth), hasOfflineCredentials: true };
+        localStorage.setItem('mobile_auth_data', JSON.stringify(updatedAuthData));
+      }
+      
+      return { success: true };
+    } else {
+      const error = await response.json();
+      return { success: false, error: error.message || 'Kunde inte konfigurera offline-åtkomst' };
+    }
+  } catch (error) {
+    return { success: false, error: 'Anslutningsfel vid konfiguration av offline-åtkomst' };
   }
 };
 

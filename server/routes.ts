@@ -62,13 +62,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
         lastName: user.lastName,
         profileImageUrl: user.profileImageUrl,
         authenticated: true,
-        timestamp: Date.now()
+        timestamp: Date.now(),
+        hasOfflineCredentials: true
       };
 
       res.json(authData);
     } catch (error) {
       console.error("Mobile login error:", error);
       res.status(500).json({ message: "Serverfel vid inloggning" });
+    }
+  });
+
+  // OAuth mobile authentication endpoint
+  app.post('/api/auth/oauth-mobile', async (req, res) => {
+    try {
+      const { method } = req.body;
+      
+      if (!method || !['google', 'apple'].includes(method)) {
+        return res.status(400).json({ message: "Ogiltig autentiseringsmetod" });
+      }
+
+      // In production, this would handle OAuth flow
+      // For now, we'll simulate OAuth success and check for offline credentials
+      
+      // Mock user data - in production, get from OAuth provider
+      const mockUser = {
+        id: 'oauth-user-' + Date.now(),
+        email: 'user@example.com',
+        firstName: 'OAuth',
+        lastName: 'User',
+        profileImageUrl: null,
+        authenticated: true,
+        timestamp: Date.now(),
+        hasOfflineCredentials: false // OAuth users need to set this up
+      };
+
+      res.json(mockUser);
+    } catch (error) {
+      console.error("OAuth mobile login error:", error);
+      res.status(500).json({ message: "Serverfel vid OAuth-inloggning" });
+    }
+  });
+
+  // Setup offline credentials for Google/Apple users
+  app.post('/api/auth/setup-offline', async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email och lösenord krävs" });
+      }
+
+      if (password.length < 6) {
+        return res.status(400).json({ message: "Lösenordet måste vara minst 6 tecken" });
+      }
+
+      // In production, this would securely store the offline credentials
+      // For now, we'll just acknowledge the setup
+      
+      const authData = {
+        success: true,
+        message: "Offline-åtkomst konfigurerad",
+        hasOfflineCredentials: true
+      };
+
+      res.json(authData);
+    } catch (error) {
+      console.error("Setup offline credentials error:", error);
+      res.status(500).json({ message: "Serverfel vid konfiguration av offline-åtkomst" });
     }
   });
 
