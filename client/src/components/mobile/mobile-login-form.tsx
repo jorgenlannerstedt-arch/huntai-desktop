@@ -164,6 +164,25 @@ export default function MobileLoginForm({
             </button>
           </form>
 
+          {/* Forgot password link */}
+          <div className="text-center mb-6">
+            <button
+              type="button"
+              onClick={() => console.log('Forgot password clicked')}
+              className="text-gray-600 hover:text-gray-800 transition-colors"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                fontSize: '14px',
+                textDecoration: 'underline',
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer'
+              }}
+            >
+              Glömt lösenord?
+            </button>
+          </div>
+
           {/* Offline mode info */}
           <div className="text-center mb-6">
             <p className="text-gray-600 text-sm" style={{ 
