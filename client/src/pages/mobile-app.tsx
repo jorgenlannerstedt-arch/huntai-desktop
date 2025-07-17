@@ -38,15 +38,9 @@ export default function MobileApp() {
   }, []);
 
   const initializeApp = async () => {
-    // For development: Always show welcome screen to test prototypes
-    // Remove this condition when ready for production
-    if (true) {
-      setCurrentScreen('welcome');
-      return;
-    }
-
     // Check if user is already authenticated
-    if (isAuthenticated) {
+    if (isAuthenticated && user) {
+      await cacheEssentialData(user);
       setCurrentScreen('authenticated');
       return;
     }
@@ -112,13 +106,15 @@ export default function MobileApp() {
   };
 
   useEffect(() => {
-    // Disable authentication override during development
-    // Enable this when ready for production
-    if (false && !isLoading && isAuthenticated && user) {
+    // Handle authentication state changes
+    if (!isLoading && isAuthenticated && user) {
       cacheEssentialData(user);
       setCurrentScreen('authenticated');
+    } else if (!isLoading && !isAuthenticated && currentScreen === 'authenticated') {
+      // User was logged out, return to welcome screen
+      setCurrentScreen('welcome');
     }
-  }, [isAuthenticated, user, isLoading]);
+  }, [isAuthenticated, user, isLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {
@@ -197,21 +193,33 @@ export default function MobileApp() {
     return (
       <div className="h-screen w-full bg-gray-100 flex items-center justify-center">
         <div className="text-center p-8">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Inloggad!</h1>
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">Välkommen tillbaka!</h1>
           {user && (
             <div className="bg-white rounded-lg p-6 shadow-lg">
               <h2 className="text-xl font-semibold mb-2">Hej {user.firstName || 'Jägare'}!</h2>
-              <p className="text-gray-600 mb-4">Du är nu inloggad i Huntbase Mobile</p>
+              <p className="text-gray-600 mb-4">Du är inloggad och redo för jakt</p>
               {canAccessOffline && (
                 <p className="text-sm text-green-600 mb-4">
                   ✓ Offline-läge aktiverat
                 </p>
               )}
-              <div className="bg-gray-50 p-4 rounded-lg">
+              <div className="bg-gray-50 p-4 rounded-lg mb-4">
                 <p className="text-sm text-gray-600">
                   Mobila jaktfunktioner kommer att visas här
                 </p>
               </div>
+              <button
+                onClick={() => window.location.href = '/api/logout'}
+                className="text-red-600 hover:text-red-800 transition-colors text-sm"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '12px',
+                  fontWeight: 'normal',
+                  textDecoration: 'underline'
+                }}
+              >
+                Logga ut
+              </button>
             </div>
           )}
         </div>
