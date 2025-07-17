@@ -7,16 +7,12 @@ import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileLoginProps {
   onBack: () => void;
-  onContinueEmail: () => void;
-  onContinueGoogle: () => void;
-  onContinueApple: () => void;
+  onUnifiedLogin: () => void;
 }
 
 export default function MobileLogin({
   onBack,
-  onContinueEmail,
-  onContinueGoogle,
-  onContinueApple
+  onUnifiedLogin
 }: MobileLoginProps) {
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
@@ -66,74 +62,35 @@ export default function MobileLogin({
             </h1>
           </div>
 
-          {/* Authentication buttons */}
+          {/* Unified login button */}
           <div className="w-full space-y-4 mb-8">
-            {/* Email button */}
             <button
-              onClick={onContinueEmail}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
+              onClick={onUnifiedLogin}
+              className="w-full bg-black text-white font-bold rounded-md flex items-center justify-center mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
               style={{
                 fontFamily: 'Rockwell, serif',
                 fontSize: '16px',
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '4px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
                 margin: '0 auto'
               }}
             >
-              <Mail className="w-5 h-5 mr-5" style={{ marginTop: '-4px' }} />
-              Fortsätt med E-post
+              Logga in
             </button>
-
-            {/* Google button */}
-            <button
-              onClick={onContinueGoogle}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
-              style={{
+            
+            {/* Help text */}
+            <div className="text-center">
+              <p className="text-gray-600 text-sm" style={{ 
                 fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
+                fontSize: '12px',
                 maxWidth: '320px',
-                height: '52px',
-                paddingTop: '4px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
-              }}
-            >
-              <img 
-                src={googleIcon} 
-                alt="Google" 
-                className="w-5 h-5 mr-5"
-                style={{ marginTop: '-4px' }}
-              />
-              Fortsätt med Google
-            </button>
-
-            {/* Apple button */}
-            <button
-              onClick={onContinueApple}
-              className="w-full bg-white text-black font-bold rounded-md flex items-center justify-start mobile-touch-target transition-colors hover:bg-gray-50 active:bg-gray-100"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '4px',
-                paddingLeft: '14px',
-                paddingRight: '16px',
-                margin: '0 auto'
-              }}
-            >
-              <img 
-                src={appleIcon} 
-                alt="Apple" 
-                className="w-5 h-5 mr-5"
-                style={{ marginTop: '-4px' }}
-              />
-              Fortsätt med Apple
-            </button>
+                margin: '0 auto',
+                lineHeight: '1.4'
+              }}>
+                Fungerar med alla konton (e-post, Google, Apple)
+              </p>
+            </div>
           </div>
 
           {/* Legal text */}

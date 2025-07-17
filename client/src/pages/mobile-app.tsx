@@ -75,20 +75,20 @@ export default function MobileApp() {
   };
 
   const handleContinueEmail = () => {
-    // This will be implemented when the email registration screen is imported
-    console.log('Continue with Email clicked');
+    console.log('Create account with Email clicked - redirecting to authentication');
+    // Use the existing Replit Auth login endpoint for account creation
+    // The system will handle new account creation automatically
+    window.location.href = '/api/login';
   };
 
   const handleContinueGoogle = () => {
-    // Google OAuth authentication
-    console.log('Continue with Google clicked');
-    // TODO: Implement Google OAuth
+    console.log('Create account with Google clicked - redirecting to authentication');
+    window.location.href = '/api/login';
   };
 
   const handleContinueApple = () => {
-    // Apple Sign In authentication
-    console.log('Continue with Apple clicked');
-    // TODO: Implement Apple Sign In
+    console.log('Create account with Apple clicked - redirecting to authentication');
+    window.location.href = '/api/login';
   };
 
   const handleBackToWelcome = () => {
@@ -99,19 +99,11 @@ export default function MobileApp() {
     setCurrentScreen('welcome');
   };
 
-  const handleLoginEmail = () => {
-    console.log('Login with Email clicked');
-    // TODO: Implement email/password login flow
-  };
-
-  const handleLoginGoogle = () => {
-    console.log('Login with Google clicked');
-    // TODO: Implement Google OAuth login
-  };
-
-  const handleLoginApple = () => {
-    console.log('Login with Apple clicked');
-    // TODO: Implement Apple Sign In login
+  const handleUnifiedLogin = () => {
+    console.log('Unified login clicked - redirecting to authentication');
+    // Use the existing Replit Auth login endpoint
+    // This handles all authentication methods (email, Google, Apple) automatically
+    window.location.href = '/api/login';
   };
 
   useEffect(() => {
@@ -173,9 +165,7 @@ export default function MobileApp() {
     return (
       <MobileLogin
         onBack={handleLoginBack}
-        onContinueEmail={handleLoginEmail}
-        onContinueGoogle={handleLoginGoogle}
-        onContinueApple={handleLoginApple}
+        onUnifiedLogin={handleUnifiedLogin}
       />
     );
   }
