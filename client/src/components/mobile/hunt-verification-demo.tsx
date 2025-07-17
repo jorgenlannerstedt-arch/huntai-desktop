@@ -47,50 +47,23 @@ export default function HuntVerificationDemo({ user }: HuntVerificationDemoProps
   }, []);
 
   const handleVerifyHuntAccess = async () => {
-    if (!currentLocation) {
-      toast({
-        title: "Platsfel",
-        description: "Kunde inte hämta din position",
-        variant: "destructive",
-      });
-      return;
-    }
-
     setIsLoading(true);
-    try {
-      const result = await HuntVerificationService.verifyHuntAccess(
-        currentLocation.latitude,
-        currentLocation.longitude,
-        user.email,
-        userName
-      );
-
-      setVerificationResult(result);
-
-      if (result.isAuthorized) {
-        toast({
-          title: "Åtkomst beviljad",
-          description: `Välkommen till ${result.huntTitle}`,
-          variant: "default",
-        });
-      } else if (result.mismatchReason === 'email') {
-        setShowDialog(true);
-      } else {
-        toast({
-          title: "Ingen jakt hittades",
-          description: "Inga aktiva jakter i närheten",
-          variant: "destructive",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: "Fel",
-        description: "Kunde inte verifiera jaktåtkomst",
-        variant: "destructive",
-      });
-    } finally {
+    
+    // Temporary bypass - simulate finding hunt with email mismatch
+    setTimeout(() => {
+      const demoResult = {
+        isAuthorized: false,
+        huntId: 1,
+        huntTitle: "Morgonjakten vid Bergvik",
+        huntDate: "2025-01-20T06:00:00Z",
+        userEmail: user.email,
+        mismatchReason: 'email'
+      };
+      
+      setVerificationResult(demoResult);
+      setShowDialog(true);
       setIsLoading(false);
-    }
+    }, 1000);
   };
 
   const handleQRScan = () => {
@@ -104,28 +77,15 @@ export default function HuntVerificationDemo({ user }: HuntVerificationDemoProps
     setShowDialog(false);
     setIsLoading(true);
 
-    try {
-      await HuntVerificationService.sendManualAccessRequest({
-        huntId: verificationResult.huntId,
-        userEmail: user.email,
-        userName: userName,
-        message: `Begär åtkomst till jakt - email mismatch`
-      });
-
+    // Temporary bypass - simulate successful request
+    setTimeout(() => {
       toast({
         title: "Förfrågan skickad",
         description: "Jaktledaren har fått din förfrågan",
         variant: "default",
       });
-    } catch (error) {
-      toast({
-        title: "Fel",
-        description: "Kunde inte skicka förfrågan",
-        variant: "destructive",
-      });
-    } finally {
       setIsLoading(false);
-    }
+    }, 1000);
   };
 
   const handleQRScanSuccess = async (qrCode: string) => {
@@ -134,14 +94,8 @@ export default function HuntVerificationDemo({ user }: HuntVerificationDemoProps
     setShowQRScanner(false);
     setIsLoading(true);
 
-    try {
-      await HuntVerificationService.requestQRAccess({
-        huntId: verificationResult.huntId,
-        userEmail: user.email,
-        userName: userName,
-        qrCode
-      });
-
+    // Temporary bypass - simulate successful QR scan
+    setTimeout(() => {
       toast({
         title: "QR-kod accepterad",
         description: "Åtkomst beviljad via QR-kod",
@@ -152,15 +106,8 @@ export default function HuntVerificationDemo({ user }: HuntVerificationDemoProps
         ...verificationResult,
         isAuthorized: true
       });
-    } catch (error) {
-      toast({
-        title: "Fel",
-        description: "Ogiltig QR-kod",
-        variant: "destructive",
-      });
-    } finally {
       setIsLoading(false);
-    }
+    }, 1000);
   };
 
   const handleQRScanError = (error: string) => {
