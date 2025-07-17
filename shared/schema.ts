@@ -1018,6 +1018,7 @@ export const huntInvitationRecipients = pgTable("hunt_invitation_recipients", {
   invitationId: integer("invitation_id").notNull().references(() => huntInvitations.id, { onDelete: "cascade" }),
   recipientEmail: varchar("recipient_email").notNull(),
   recipientName: varchar("recipient_name"),
+  recipientPhone: varchar("recipient_phone"), // Phone number field
   recipientRole: varchar("recipient_role").default("Skytt"), // Skytt, Hundförare, Drev
   userId: varchar("user_id").references(() => users.id), // If recipient is a registered user
   assignedStands: jsonb("assigned_stands"), // Array of {standName: string, description: string, day?: number}
