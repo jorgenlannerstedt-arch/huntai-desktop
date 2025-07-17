@@ -28,6 +28,7 @@ import MobileHunt from "@/pages/mobile-hunt";
 import HuntStart from "@/pages/hunt-start";
 import Statistics from "@/pages/statistics";
 import MobileApp from "@/pages/mobile-app";
+import MobileShowcase from "@/pages/mobile-showcase";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -36,6 +37,7 @@ function Router() {
     <Switch>
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route path="/mobile" component={MobileApp} />
+      <Route path="/mobile-showcase" component={MobileShowcase} />
       {isLoading || !isAuthenticated ? (
         <Route path="/" component={Landing} />
       ) : (
