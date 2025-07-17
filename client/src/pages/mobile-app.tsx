@@ -296,8 +296,6 @@ export default function MobileApp() {
     return (
       <MobileCreateAccount
         onContinueEmail={handleContinueEmail}
-        onContinueGoogle={handleContinueGoogle}
-        onContinueApple={handleContinueApple}
         onBack={handleBackToWelcome}
       />
     );
@@ -329,17 +327,7 @@ export default function MobileApp() {
     );
   }
 
-  // Offline credentials setup for Google/Apple users
-  if (currentScreen === 'offline-setup') {
-    return (
-      <OfflineCredentialsSetup
-        onBack={handleOfflineSetupBack}
-        onComplete={handleOfflineSetupComplete}
-        userEmail={userEmail}
-        authMethod={oauthMethod!}
-      />
-    );
-  }
+
 
   // Authentication error fallback screen
   if (currentScreen === 'auth-error') {
