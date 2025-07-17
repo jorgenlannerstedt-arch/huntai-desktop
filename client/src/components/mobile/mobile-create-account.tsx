@@ -64,7 +64,7 @@ export default function MobileCreateAccount({
             className="p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
             style={{ marginTop: '16px' }}
           >
-            <ChevronLeft className="w-6 h-6 text-white" />
+            <ChevronLeft className="w-6 h-6 text-black" />
           </button>
         </div>
         
@@ -98,7 +98,7 @@ export default function MobileCreateAccount({
             <div className="flex space-x-3">
               {/* First Name */}
               <div className="flex-1">
-                <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                   Förnamn
                 </label>
                 <div className="relative">
@@ -124,7 +124,7 @@ export default function MobileCreateAccount({
 
               {/* Last Name */}
               <div className="flex-1">
-                <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                   Efternamn
                 </label>
                 <div className="relative">
@@ -151,7 +151,7 @@ export default function MobileCreateAccount({
 
             {/* Email field */}
             <div>
-              <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+              <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                 E-postadress
               </label>
               <div className="relative">
@@ -177,7 +177,7 @@ export default function MobileCreateAccount({
 
             {/* Password field */}
             <div>
-              <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+              <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                 Lösenord
               </label>
               <div className="relative">
@@ -203,7 +203,7 @@ export default function MobileCreateAccount({
 
             {/* Confirm Password field */}
             <div>
-              <label className="block text-white text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+              <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                 Bekräfta lösenord
               </label>
               <div className="relative">
@@ -259,17 +259,17 @@ export default function MobileCreateAccount({
               <span style={{ textDecoration: 'underline' }}>integritetspolicy</span>
             </div>
           </div>
+        </div>
 
-          {/* Copyright */}
-          <div className="text-center mt-4">
-            <div style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '10px',
-              fontWeight: 'normal',
-              color: 'black'
-            }}>
-              © 2025 Huntbase
-            </div>
+        {/* Copyright at very bottom */}
+        <div className="absolute bottom-4 left-0 right-0 text-center">
+          <div style={{ 
+            fontFamily: 'Rockwell, serif',
+            fontSize: '10px',
+            fontWeight: 'normal',
+            color: 'black'
+          }}>
+            © 2025 Huntbase
           </div>
         </div>
       </div>
