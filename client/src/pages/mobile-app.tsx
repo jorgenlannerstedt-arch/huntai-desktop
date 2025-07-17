@@ -21,6 +21,11 @@ import {
 
 export default function MobileApp() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification'>('loading');
+  
+  // Debug logging for screen changes
+  useEffect(() => {
+    console.log('Current screen changed to:', currentScreen);
+  }, [currentScreen]);
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -446,6 +451,7 @@ export default function MobileApp() {
 
   // Authenticated user screen
   if (currentScreen === 'authenticated') {
+    console.log('Rendering authenticated screen, current screen:', currentScreen);
     return (
       <div className="h-screen w-full bg-gray-100 flex items-center justify-center">
         <div className="text-center p-8">
@@ -467,7 +473,10 @@ export default function MobileApp() {
               
               <div className="flex flex-col space-y-2">
                 <button
-                  onClick={() => setCurrentScreen('hunt-verification')}
+                  onClick={() => {
+                    console.log('Clicking hunt verification button');
+                    setCurrentScreen('hunt-verification');
+                  }}
                   className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors mb-2"
                   style={{
                     fontFamily: 'Rockwell, serif',
@@ -481,7 +490,10 @@ export default function MobileApp() {
                 </button>
                 
                 <button
-                  onClick={() => window.location.href = '/mobile?dev=true'}
+                  onClick={() => {
+                    console.log('Clicking development button');
+                    window.location.href = '/mobile?dev=true';
+                  }}
                   className="text-blue-600 hover:text-blue-800 transition-colors text-sm"
                   style={{
                     fontFamily: 'Rockwell, serif',
