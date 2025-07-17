@@ -73,7 +73,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
           maxWidth: '70%'     // Prevent text from extending too far
         }}
       >
-        Copyright Huntbase 2025 – Alla rättigheter förbehålles
+        © 2025 Huntbase
       </div>
 
       {/* Invisible clickable areas positioned over the SVG buttons */}

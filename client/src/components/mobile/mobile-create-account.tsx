@@ -186,7 +186,7 @@ export default function MobileCreateAccount({
                fontSize: 'clamp(9px, 2.5vw, 11px)',
                fontFamily: 'Inter, sans-serif'
              }}>
-            Copyright Huntbase 2025 – Alla rättigheter förbehålles
+            © 2025 Huntbase
           </p>
         </div>
       </div>
