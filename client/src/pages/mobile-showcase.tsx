@@ -133,7 +133,14 @@ export default function MobileShowcase() {
         )}
 
         {currentScreen === 'hunt-verification' && (
-          <HuntVerificationDemo />
+          <HuntVerificationDemo 
+            user={{
+              id: 'demo-user',
+              email: 'demo@huntbase.se',
+              firstName: 'Demo',
+              lastName: 'Användare'
+            }}
+          />
         )}
       </div>
     </div>
