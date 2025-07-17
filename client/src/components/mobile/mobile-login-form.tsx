@@ -183,67 +183,7 @@ export default function MobileLoginForm({
             </button>
           </div>
 
-          {/* Offline mode info */}
-          <div className="text-center mb-6">
-            <p className="text-gray-600 text-sm" style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '11px',
-              maxWidth: '320px',
-              margin: '0 auto',
-              lineHeight: '1.4'
-            }}>
-              Fungerar offline efter första inloggningen
-            </p>
-          </div>
-          
-          {/* Legal text */}
-          <div className="px-4 text-center mb-6">
-            <div style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '10px',
-              fontWeight: 'normal',
-              maxWidth: '320px',
-              margin: '0 auto',
-              color: '#666',
-              height: '24px',
-              overflow: 'hidden'
-            }}>
-              <span style={{ 
-                display: 'block',
-                lineHeight: '12px',
-                height: '12px',
-                marginBottom: '0px'
-              }}>
-                Genom att fortsätta godkänner du vårt{' '}
-                <span 
-                  onClick={() => console.log('User agreement clicked')}
-                  style={{ 
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Användaravtal
-                </span>
-              </span>
-              <span style={{ 
-                display: 'block',
-                lineHeight: '12px',
-                height: '12px'
-              }}>
-                och bekräftar att du förstår vår{' '}
-                <span 
-                  onClick={() => console.log('Privacy policy clicked')}
-                  style={{ 
-                    textDecoration: 'underline',
-                    cursor: 'pointer'
-                  }}
-                >
-                  Integritetspolicy
-                </span>
-                .
-              </span>
-            </div>
-          </div>
+
         </div>
         
         {/* Copyright text at the bottom */}
