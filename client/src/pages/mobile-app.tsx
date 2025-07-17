@@ -5,6 +5,7 @@ import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import MobileLoginForm from '@/components/mobile/mobile-login-form';
 import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery';
 import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
+import HuntVerificationDemo from '@/components/mobile/hunt-verification-demo';
 
 import { 
   useMobileAuth, 
@@ -19,7 +20,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -414,6 +415,35 @@ export default function MobileApp() {
     );
   }
 
+  // Hunt verification demo screen
+  if (currentScreen === 'hunt-verification') {
+    const demoUser = {
+      id: "43466662",
+      email: "jorgen.lannerstedt@gmail.com",
+      firstName: "Jörgen",
+      lastName: "Lannerstedt"
+    };
+
+    return (
+      <div className="h-screen w-full bg-gray-50 overflow-auto">
+        <div className="sticky top-0 bg-white shadow-sm z-10 px-4 py-3">
+          <div className="flex items-center justify-between">
+            <button 
+              onClick={() => setCurrentScreen('authenticated')}
+              className="text-blue-600 hover:text-blue-800"
+            >
+              ← Tillbaka
+            </button>
+            <h1 className="text-lg font-semibold text-black">Jaktverifiering</h1>
+            <div className="w-16"></div>
+          </div>
+        </div>
+        
+        <HuntVerificationDemo user={demoUser} />
+      </div>
+    );
+  }
+
   // Authenticated user screen
   if (currentScreen === 'authenticated') {
     return (
@@ -436,6 +466,20 @@ export default function MobileApp() {
               </div>
               
               <div className="flex flex-col space-y-2">
+                <button
+                  onClick={() => setCurrentScreen('hunt-verification')}
+                  className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors mb-2"
+                  style={{
+                    fontFamily: 'Rockwell, serif',
+                    fontSize: '16px',
+                    fontWeight: 'normal',
+                    paddingTop: '16px',
+                    paddingBottom: '12px'
+                  }}
+                >
+                  Testa jaktverifiering
+                </button>
+                
                 <button
                   onClick={() => window.location.href = '/mobile?dev=true'}
                   className="text-blue-600 hover:text-blue-800 transition-colors text-sm"

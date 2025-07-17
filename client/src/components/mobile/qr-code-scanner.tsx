@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, Camera, FlashOff, FlashOn } from 'lucide-react';
+import { X, Camera, Flashlight, FlashlightOff } from 'lucide-react';
 import { HuntVerificationService } from '@/services/hunt-verification';
 
 interface QRCodeScannerProps {
@@ -129,9 +129,9 @@ export default function QRCodeScanner({
           className="p-2 hover:bg-gray-700 rounded-full transition-colors"
         >
           {flashEnabled ? (
-            <FlashOn className="w-6 h-6 text-yellow-400" />
+            <Flashlight className="w-6 h-6 text-yellow-400" />
           ) : (
-            <FlashOff className="w-6 h-6" />
+            <FlashlightOff className="w-6 h-6" />
           )}
         </button>
       </div>
