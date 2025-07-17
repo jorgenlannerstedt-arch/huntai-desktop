@@ -8,7 +8,7 @@ import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery
 import HuntVerificationDemo from '@/components/mobile/hunt-verification-demo';
 
 export default function MobileShowcase() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'hunt-verification' | 'authenticated'>('welcome');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'hunt-verification'>('welcome');
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -40,12 +40,6 @@ export default function MobileShowcase() {
               className={`px-3 py-1 rounded text-sm ${currentScreen === 'password-recovery' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
             >
               Password Recovery
-            </button>
-            <button
-              onClick={() => setCurrentScreen('authenticated')}
-              className={`px-3 py-1 rounded text-sm ${currentScreen === 'authenticated' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
-            >
-              Authenticated
             </button>
             <button
               onClick={() => setCurrentScreen('hunt-verification')}
@@ -95,42 +89,7 @@ export default function MobileShowcase() {
 
 
 
-        {currentScreen === 'authenticated' && (
-          <div className="h-screen w-full bg-gray-100 flex items-center justify-center">
-            <div className="text-center p-8">
-              <h1 className="text-2xl font-bold text-gray-800 mb-4">Välkommen tillbaka!</h1>
-              <p className="text-gray-600 mb-8">Du är inloggad och kan nu använda alla funktioner.</p>
-              
-              <div className="space-y-4">
-                <button
-                  onClick={() => setCurrentScreen('hunt-verification')}
-                  className="w-full bg-orange-500 text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-orange-600"
-                  style={{
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '16px',
-                    height: '52px',
-                    paddingTop: '4px'
-                  }}
-                >
-                  Testa jaktverifiering
-                </button>
-                
-                <button
-                  onClick={() => console.log('Show prototypes')}
-                  className="text-blue-600 hover:text-blue-800 transition-colors text-sm"
-                  style={{
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '12px',
-                    fontWeight: 'normal',
-                    textDecoration: 'underline'
-                  }}
-                >
-                  Visa prototyper (utveckling)
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+
 
         {currentScreen === 'hunt-verification' && (
           <HuntVerificationDemo 

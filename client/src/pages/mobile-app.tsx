@@ -450,80 +450,10 @@ export default function MobileApp() {
     );
   }
 
-  // Authenticated user screen
+  // Authenticated user screen - go directly to hunt verification
   if (currentScreen === 'authenticated') {
-    console.log('Rendering authenticated screen, current screen:', currentScreen);
-    return (
-      <div className="h-screen w-full bg-gray-100 flex items-center justify-center">
-        <div className="text-center p-8">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Välkommen tillbaka!</h1>
-          {user && (
-            <div className="bg-white rounded-lg p-6 shadow-lg">
-              <h2 className="text-xl font-semibold mb-2">Hej {user.firstName || 'Jägare'}!</h2>
-              <p className="text-gray-600 mb-4">Du är inloggad och redo för jakt</p>
-              {canAccessOffline && (
-                <p className="text-sm text-green-600 mb-4">
-                  ✓ Offline-läge aktiverat
-                </p>
-              )}
-              <div className="bg-gray-50 p-4 rounded-lg mb-4">
-                <p className="text-sm text-gray-600">
-                  Mobila jaktfunktioner kommer att visas här
-                </p>
-              </div>
-              
-              <div className="flex flex-col space-y-2">
-                <button
-                  onClick={() => {
-                    console.log('Clicking hunt verification button');
-                    setCurrentScreen('hunt-verification');
-                  }}
-                  className="bg-green-600 text-white py-3 px-6 rounded-lg hover:bg-green-700 transition-colors mb-2"
-                  style={{
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '16px',
-                    fontWeight: 'normal',
-                    paddingTop: '16px',
-                    paddingBottom: '12px'
-                  }}
-                >
-                  Testa jaktverifiering
-                </button>
-                
-                <button
-                  onClick={() => {
-                    console.log('Clicking development button');
-                    window.location.href = '/mobile?dev=true';
-                  }}
-                  className="text-blue-600 hover:text-blue-800 transition-colors text-sm"
-                  style={{
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '12px',
-                    fontWeight: 'normal',
-                    textDecoration: 'underline'
-                  }}
-                >
-                  Visa prototyper (utveckling)
-                </button>
-                
-                <button
-                  onClick={() => window.location.href = '/api/logout'}
-                  className="text-red-600 hover:text-red-800 transition-colors text-sm"
-                  style={{
-                    fontFamily: 'Rockwell, serif',
-                    fontSize: '12px',
-                    fontWeight: 'normal',
-                    textDecoration: 'underline'
-                  }}
-                >
-                  Logga ut
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    );
+    setCurrentScreen('hunt-verification');
+    return null;
   }
 
   return null;
