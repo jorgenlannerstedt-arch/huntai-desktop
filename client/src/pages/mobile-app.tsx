@@ -2,20 +2,25 @@ import React, { useState, useEffect } from 'react';
 import { MobileWelcome } from '@/components/mobile/mobile-welcome';
 import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
+import MobileLoginForm from '@/components/mobile/mobile-login-form';
 
 import { 
   useMobileAuth, 
   isMobileDevice, 
-  initiateWebAuthentication, 
-  handleAuthReturn,
+  initiateOfflineAuthentication,
+  initiateGuestAccess,
+  isUserAuthenticated,
+  getCachedUserData,
   checkGuestAccess,
   enableOfflineMode,
   cacheEssentialData
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'auth-error' | 'guest' | 'authenticated' | 'loading'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'auth-error' | 'guest' | 'authenticated' | 'loading'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
+  const [authError, setAuthError] = useState<string>('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
   useEffect(() => {
@@ -28,8 +33,8 @@ export default function MobileApp() {
     // Enable offline functionality
     enableOfflineMode();
 
-    // Check if returning from authentication
-    if (handleAuthReturn()) {
+    // Check if user is already authenticated offline
+    if (isUserAuthenticated()) {
       setCurrentScreen('authenticated');
       return;
     }
@@ -71,27 +76,50 @@ export default function MobileApp() {
   };
 
   const handleLogin = () => {
-    console.log('Login clicked - initiating browser-based authentication (Figma-style)');
-    // Use browser-based authentication that works offline
-    initiateWebAuthentication();
+    console.log('Login clicked - showing offline-first login form');
+    setCurrentScreen('login');
+    setAuthError('');
+  };
+
+  const handleOfflineLogin = async (email: string, password: string) => {
+    setIsLoggingIn(true);
+    setAuthError('');
+    
+    try {
+      const result = await initiateOfflineAuthentication(email, password);
+      if (result.success) {
+        setCurrentScreen('authenticated');
+        // Cache user data for offline use
+        const userData = getCachedUserData();
+        if (userData) {
+          await cacheEssentialData(userData);
+        }
+      } else {
+        setAuthError(result.error || 'Inloggning misslyckades');
+      }
+    } catch (error) {
+      setAuthError('Ett oväntat fel inträffade. Försök igen.');
+    } finally {
+      setIsLoggingIn(false);
+    }
   };
 
   const handleContinueEmail = () => {
-    console.log('Create account with Email clicked - initiating browser-based authentication');
-    // Use browser-based authentication that works offline
-    initiateWebAuthentication();
+    console.log('Create account with Email clicked - showing offline-first login form');
+    setCurrentScreen('login');
+    setAuthError('');
   };
 
   const handleContinueGoogle = () => {
-    console.log('Create account with Google clicked - initiating browser-based authentication');
-    // Use browser-based authentication that works offline
-    initiateWebAuthentication();
+    console.log('Create account with Google clicked - showing offline-first login form');
+    setCurrentScreen('login');
+    setAuthError('');
   };
 
   const handleContinueApple = () => {
-    console.log('Create account with Apple clicked - initiating browser-based authentication');
-    // Use browser-based authentication that works offline
-    initiateWebAuthentication();
+    console.log('Create account with Apple clicked - showing offline-first login form');
+    setCurrentScreen('login');
+    setAuthError('');
   };
 
   const handleBackToWelcome = () => {
@@ -153,6 +181,18 @@ export default function MobileApp() {
         onContinueGoogle={handleContinueGoogle}
         onContinueApple={handleContinueApple}
         onBack={handleBackToWelcome}
+      />
+    );
+  }
+
+  // Login screen with offline-first authentication
+  if (currentScreen === 'login') {
+    return (
+      <MobileLoginForm
+        onBack={handleBackToWelcome}
+        onLogin={handleOfflineLogin}
+        isLoading={isLoggingIn}
+        error={authError}
       />
     );
   }

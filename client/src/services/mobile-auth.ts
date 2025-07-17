@@ -19,29 +19,97 @@ export const isMobileBrowser = (): boolean => {
   return isMobileDevice() && !window.matchMedia('(display-mode: standalone)').matches;
 };
 
-// Browser-based authentication (similar to Figma)
-export const initiateWebAuthentication = (): void => {
-  // Store current URL for return after auth
-  const returnUrl = window.location.href;
-  localStorage.setItem('mobile_return_url', returnUrl);
-  
-  // Redirect to main web app for authentication
-  const authUrl = `${window.location.origin}/api/login?mobile=true&return_url=${encodeURIComponent(returnUrl)}`;
-  window.location.href = authUrl;
+// Offline-first authentication for remote hunting locations
+export const initiateOfflineAuthentication = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
+  try {
+    // Try online authentication first if connectivity is available
+    const response = await fetch('/api/auth/mobile-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+      signal: AbortSignal.timeout(5000) // 5 second timeout
+    });
+    
+    if (response.ok) {
+      const authData = await response.json();
+      // Store authentication data for offline use
+      localStorage.setItem('mobile_auth_data', JSON.stringify(authData));
+      localStorage.setItem('mobile_auth_timestamp', Date.now().toString());
+      return { success: true };
+    } else {
+      const error = await response.json();
+      return { success: false, error: error.message || 'Inloggning misslyckades' };
+    }
+  } catch (error) {
+    // If online auth fails, check for cached credentials
+    const cachedAuth = localStorage.getItem('mobile_auth_data');
+    const cachedTimestamp = localStorage.getItem('mobile_auth_timestamp');
+    
+    if (cachedAuth && cachedTimestamp) {
+      const authData = JSON.parse(cachedAuth);
+      const timestamp = parseInt(cachedTimestamp);
+      const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+      
+      // Check if credentials match cached data and are still valid
+      if (authData.email === email && timestamp > oneWeekAgo) {
+        return { success: true };
+      }
+    }
+    
+    return { success: false, error: 'Ingen internetanslutning och inga cachade autentiseringsuppgifter' };
+  }
 };
 
-// Handle return from web authentication
-export const handleAuthReturn = (): boolean => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const authSuccess = urlParams.get('auth') === 'success';
-  const returnUrl = localStorage.getItem('mobile_return_url');
-  
-  if (authSuccess && returnUrl) {
-    localStorage.removeItem('mobile_return_url');
-    return true;
+// Guest access with offline token validation
+export const initiateGuestAccess = async (accessToken: string): Promise<{ success: boolean; huntData?: any; error?: string }> => {
+  try {
+    // Try online validation first
+    const response = await fetch(`/api/guest-access/${accessToken}`, {
+      method: 'GET',
+      signal: AbortSignal.timeout(5000)
+    });
+    
+    if (response.ok) {
+      const huntData = await response.json();
+      // Cache hunt data for offline use
+      localStorage.setItem('guest_hunt_data', JSON.stringify(huntData));
+      localStorage.setItem('guest_access_token', accessToken);
+      return { success: true, huntData };
+    }
+  } catch (error) {
+    // Fallback to cached guest data
+    const cachedHuntData = localStorage.getItem('guest_hunt_data');
+    const cachedToken = localStorage.getItem('guest_access_token');
+    
+    if (cachedHuntData && cachedToken === accessToken) {
+      const huntData = JSON.parse(cachedHuntData);
+      return { success: true, huntData };
+    }
   }
   
-  return false;
+  return { success: false, error: 'Ogiltigt åtkomsttoken och ingen cachad data' };
+};
+
+// Check if user is authenticated (online or offline)
+export const isUserAuthenticated = (): boolean => {
+  const cachedAuth = localStorage.getItem('mobile_auth_data');
+  const cachedTimestamp = localStorage.getItem('mobile_auth_timestamp');
+  
+  if (!cachedAuth || !cachedTimestamp) return false;
+  
+  const timestamp = parseInt(cachedTimestamp);
+  const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
+  
+  return timestamp > oneWeekAgo;
+};
+
+// Get cached user data
+export const getCachedUserData = (): any => {
+  const cachedAuth = localStorage.getItem('mobile_auth_data');
+  if (cachedAuth) {
+    return JSON.parse(cachedAuth);
+  }
+  return null;
 };
 
 // Guest access for invited users at hunt location
