@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, ChevronLeft, Check } from 'lucide-react';
-import CreateAccountBg from '@assets/Create Account.svg';
+import CreateAccountBg from '@assets/Figma/create_account.jpg';
 import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface MobileCreateAccountProps {
