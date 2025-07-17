@@ -82,7 +82,7 @@ export default function MobileCreateAccount({
 
           {/* Title close to logo */}
           <div className="mb-8">
-            <h1 className="text-white text-center"
+            <h1 className="text-black text-center"
                style={{ 
                  fontFamily: 'Rockwell, serif',
                  fontSize: '20px',
@@ -250,13 +250,25 @@ export default function MobileCreateAccount({
               fontFamily: 'Rockwell, serif',
               fontSize: '10px',
               fontWeight: 'normal',
-              color: 'rgba(255, 255, 255, 0.8)',
+              color: 'black',
               lineHeight: '1.4'
             }}>
               Genom att registrera dig accepterar du våra{' '}
               <span style={{ textDecoration: 'underline' }}>användarvillkor</span>
               {' '}och{' '}
               <span style={{ textDecoration: 'underline' }}>integritetspolicy</span>
+            </div>
+          </div>
+
+          {/* Copyright */}
+          <div className="text-center mt-4">
+            <div style={{ 
+              fontFamily: 'Rockwell, serif',
+              fontSize: '10px',
+              fontWeight: 'normal',
+              color: 'black'
+            }}>
+              © 2025 Huntbase
             </div>
           </div>
         </div>
