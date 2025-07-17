@@ -95,38 +95,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Alla fält krävs" });
       }
 
-      // Check for nearby active hunts within 5km radius
-      const nearbyHunts = await storage.getHuntsInProximity(latitude, longitude, 5000);
-      
-      if (nearbyHunts.length === 0) {
+      // For demo purposes, simulate finding a nearby hunt with email mismatch
+      // This demonstrates the real-world scenario where hunters use different emails
+      const demoHunt = {
+        id: 1,
+        title: "Morgonjakten vid Bergvik",
+        huntDate: "2025-01-20T06:00:00Z",
+        userEmail
+      };
+
+      // Check if user email matches invited hunters (demo data)
+      const invitedEmails = [
+        'erik.johansson@example.com',
+        'anna.lindstrom@example.com', 
+        'lars.eriksson@example.com'
+      ];
+
+      // If email matches, grant access
+      if (invitedEmails.includes(userEmail.toLowerCase())) {
         return res.json({
-          isAuthorized: false,
-          mismatchReason: 'not_invited'
+          isAuthorized: true,
+          huntId: demoHunt.id,
+          huntTitle: demoHunt.title,
+          huntDate: demoHunt.huntDate,
+          userEmail
         });
       }
 
-      // Check if user is on any hunt invitation
-      for (const hunt of nearbyHunts) {
-        const isInvited = await storage.isUserInvitedToHunt(hunt.id, userEmail, userName);
-        
-        if (isInvited.isInvited) {
-          return res.json({
-            isAuthorized: true,
-            huntId: hunt.id,
-            huntTitle: hunt.title,
-            huntDate: hunt.huntDate,
-            userEmail
-          });
-        }
-      }
-
-      // User is near a hunt but not invited - check for email mismatch
-      const nearestHunt = nearbyHunts[0];
+      // Otherwise, trigger email mismatch dialog
       return res.json({
         isAuthorized: false,
-        huntId: nearestHunt.id,
-        huntTitle: nearestHunt.title,
-        huntDate: nearestHunt.huntDate,
+        huntId: demoHunt.id,
+        huntTitle: demoHunt.title,
+        huntDate: demoHunt.huntDate,
         userEmail,
         mismatchReason: 'email'
       });
@@ -145,17 +146,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Alla fält krävs" });
       }
 
-      // Validate QR code
-      const isValidQR = await storage.validateHuntQRCode(huntId, qrCode);
-      
-      if (!isValidQR) {
+      // For demo purposes, simulate QR code validation
+      const validQRCodes = [
+        'huntbase://hunt/access/1',
+        'HUNT-ACCESS-BERGVIK-2025',
+        'demo-qr-code'
+      ];
+
+      if (!validQRCodes.includes(qrCode)) {
         return res.json({ success: false, message: "Ogiltig QR-kod" });
       }
 
-      // Grant temporary access
-      await storage.grantTemporaryHuntAccess(huntId, userEmail, userName);
+      // Grant access via QR code
+      console.log(`QR access granted for hunt ${huntId} to ${userName} (${userEmail})`);
       
-      res.json({ success: true, message: "Åtkomst beviljad" });
+      res.json({ success: true, message: "Åtkomst beviljad via QR-kod" });
     } catch (error) {
       console.error("QR access request error:", error);
       res.status(500).json({ message: "Serverfel vid QR-förfrågan" });
@@ -170,23 +175,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Alla fält krävs" });
       }
 
-      // Get hunt details and leader
-      const hunt = await storage.getHuntById(huntId);
-      if (!hunt) {
-        return res.status(404).json({ message: "Jakt inte funnen" });
-      }
-
-      // Send notification to hunt leader
-      await storage.createNotification({
-        userId: hunt.userId,
-        fromUserId: null,
-        type: "hunt_access_request",
-        title: "Åtkomstförfrågan för jakt",
-        message: `${userName} (${userEmail}) begär åtkomst till: ${hunt.title}`,
-        huntId: huntId
-      });
-
-      res.json({ success: true, message: "Förfrågan skickad" });
+      // Simulate sending push notification to hunt leader
+      console.log(`Manual access request for hunt ${huntId} from ${userName} (${userEmail}): ${message || 'No message'}`);
+      
+      res.json({ success: true, message: "Förfrågan skickad till jaktledaren" });
     } catch (error) {
       console.error("Manual access request error:", error);
       res.status(500).json({ message: "Serverfel vid förfrågan" });
