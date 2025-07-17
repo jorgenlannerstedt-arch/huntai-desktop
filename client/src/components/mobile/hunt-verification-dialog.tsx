@@ -50,13 +50,16 @@ export default function HuntVerificationDialog({
             <div className="bg-gray-50 p-3 rounded-lg">
               <p className="font-medium text-black">{huntTitle}</p>
             </div>
+            <p className="text-gray-700 mt-4">
+              Låt oss hitta ett alternativ för inloggning:
+            </p>
           </div>
 
           <div className="space-y-3">
             {/* QR Code Option */}
             <button
               onClick={onQRScan}
-              className="w-full flex items-center justify-center space-x-3 bg-green-600 text-white py-4 px-6 rounded-lg hover:bg-green-700 transition-colors"
+              className="w-full flex items-center justify-center space-x-3 bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors"
               style={{ 
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '20px',
@@ -70,7 +73,7 @@ export default function HuntVerificationDialog({
             {/* Send Request Option */}
             <button
               onClick={onSendRequest}
-              className="w-full flex items-center justify-center space-x-3 bg-blue-600 text-white py-4 px-6 rounded-lg hover:bg-blue-700 transition-colors"
+              className="w-full flex items-center justify-center space-x-3 bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors"
               style={{ 
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '20px',
@@ -78,7 +81,7 @@ export default function HuntVerificationDialog({
               }}
             >
               <Send className="w-6 h-6" />
-              <span className="text-lg font-medium">Skicka en förfrågan</span>
+              <span className="text-lg font-medium">Skicka förfrågan till Jaktledaren</span>
             </button>
           </div>
 
