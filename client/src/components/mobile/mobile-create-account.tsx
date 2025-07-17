@@ -99,7 +99,7 @@ export default function MobileCreateAccount({
               {/* First Name */}
               <div className="flex-1">
                 <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                  Förnamn
+                  Förnamn *
                 </label>
                 <div className="relative">
                   <input
@@ -125,7 +125,7 @@ export default function MobileCreateAccount({
               {/* Last Name */}
               <div className="flex-1">
                 <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                  Efternamn
+                  Efternamn *
                 </label>
                 <div className="relative">
                   <input
@@ -152,7 +152,7 @@ export default function MobileCreateAccount({
             {/* Email field */}
             <div>
               <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                E-postadress
+                E-postadress *
               </label>
               <div className="relative">
                 <input
@@ -178,7 +178,7 @@ export default function MobileCreateAccount({
             {/* Password field */}
             <div>
               <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                Lösenord
+                Lösenord *
               </label>
               <div className="relative">
                 <input
@@ -204,7 +204,7 @@ export default function MobileCreateAccount({
             {/* Confirm Password field */}
             <div>
               <label className="block text-black text-xs mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                Bekräfta lösenord
+                Bekräfta lösenord *
               </label>
               <div className="relative">
                 <input
