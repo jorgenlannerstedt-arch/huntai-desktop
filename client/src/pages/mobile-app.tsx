@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { MobileWelcome } from '@/components/mobile/mobile-welcome';
 import MobileWelcomeImproved from '@/components/mobile/mobile-welcome-improved';
 import MobileCreateAccount from '@/components/mobile/mobile-create-account';
-import MobileLogin from '@/components/mobile/mobile-login';
+
 import { 
   useMobileAuth, 
   isMobileDevice, 
@@ -14,7 +14,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'guest' | 'authenticated' | 'loading'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'auth-error' | 'guest' | 'authenticated' | 'loading'>('loading');
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
@@ -71,7 +71,9 @@ export default function MobileApp() {
   };
 
   const handleLogin = () => {
-    setCurrentScreen('login');
+    console.log('Login clicked - redirecting directly to authentication');
+    // Direct authentication without extra screen
+    window.location.href = '/api/login';
   };
 
   const handleContinueEmail = () => {
@@ -95,15 +97,9 @@ export default function MobileApp() {
     setCurrentScreen('welcome');
   };
 
-  const handleLoginBack = () => {
-    setCurrentScreen('welcome');
-  };
-
-  const handleUnifiedLogin = () => {
-    console.log('Unified login clicked - redirecting to authentication');
-    // Use the existing Replit Auth login endpoint
-    // This handles all authentication methods (email, Google, Apple) automatically
-    window.location.href = '/api/login';
+  const handleAuthError = () => {
+    console.log('Authentication error - showing fallback screen');
+    setCurrentScreen('auth-error');
   };
 
   useEffect(() => {
@@ -160,13 +156,69 @@ export default function MobileApp() {
     );
   }
 
-  // Login screen
-  if (currentScreen === 'login') {
+  // Authentication error fallback screen
+  if (currentScreen === 'auth-error') {
     return (
-      <MobileLogin
-        onBack={handleLoginBack}
-        onUnifiedLogin={handleUnifiedLogin}
-      />
+      <div className="fixed inset-0 bg-white overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src={MobSplashBg} 
+            alt="Huntbase Mobile Background" 
+            className="w-full h-full object-cover min-h-screen"
+          />
+        </div>
+        
+        <div className="relative z-10 flex flex-col h-full justify-center items-center px-4">
+          <div className="text-center max-w-sm">
+            <h1 className="text-gray-700 mb-4"
+               style={{ 
+                 fontFamily: 'Rockwell, serif',
+                 fontSize: '20px',
+                 fontWeight: 'normal'
+               }}>
+              Inloggning misslyckades
+            </h1>
+            
+            <p className="text-gray-600 mb-8"
+               style={{ 
+                 fontFamily: 'Rockwell, serif',
+                 fontSize: '14px',
+                 lineHeight: '1.5'
+               }}>
+              Något gick fel med inloggningen. Försök igen eller kontakta support om problemet kvarstår.
+            </p>
+            
+            <div className="space-y-4">
+              <button
+                onClick={() => window.location.href = '/api/login'}
+                className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '16px',
+                  height: '52px',
+                  paddingTop: '4px'
+                }}
+              >
+                Försök igen
+              </button>
+              
+              <button
+                onClick={() => setCurrentScreen('welcome')}
+                className="w-full bg-white text-black font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-50"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '16px',
+                  height: '52px',
+                  paddingTop: '4px',
+                  border: '1px solid #e5e7eb'
+                }}
+              >
+                Tillbaka till start
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     );
   }
 
