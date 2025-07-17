@@ -187,7 +187,7 @@ export default function MobileLogin({
               className="text-gray-600 hover:text-gray-800 transition-colors"
               style={{
                 fontFamily: 'Rockwell, serif',
-                fontSize: '12px',
+                fontSize: '14px',
                 fontWeight: 'normal',
                 textDecoration: 'underline'
               }}
