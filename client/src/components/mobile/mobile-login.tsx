@@ -181,7 +181,7 @@ export default function MobileLogin({
           </div>
 
           {/* Forgot password link */}
-          <div className="mb-8">
+          <div className="mb-3">
             <button
               onClick={onForgotPassword}
               className="text-gray-600 hover:text-gray-800 transition-colors"
