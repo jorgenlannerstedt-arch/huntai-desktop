@@ -156,7 +156,8 @@ export default function MobileLoginForm({
                 maxWidth: '320px',
                 height: '52px',
                 paddingTop: '4px',
-                margin: '0 auto'
+                margin: '0 auto',
+                display: 'block'
               }}
             >
               {isLoading ? 'Loggar in...' : 'Logga in'}
