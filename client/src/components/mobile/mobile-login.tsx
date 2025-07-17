@@ -74,20 +74,21 @@ export default function MobileLogin({
           <div className="w-full space-y-4 mb-8">
             {/* Email input field */}
             <div className="relative" style={{ maxWidth: '320px', margin: '0 auto' }}>
-              <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
-                <Mail className="w-5 h-5 text-gray-400" />
+              <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
+                <Mail className="w-5 h-5 text-black" />
               </div>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email"
-                className="w-full bg-white text-black rounded-md pl-12 pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="w-full bg-white text-black rounded-md pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                 style={{
                   fontFamily: 'Rockwell, serif',
                   fontSize: '16px',
                   height: '52px',
                   paddingTop: '4px',
+                  paddingLeft: '48px',
                   border: '1px solid #e5e7eb'
                 }}
               />
@@ -95,20 +96,21 @@ export default function MobileLogin({
 
             {/* Password input field */}
             <div className="relative" style={{ maxWidth: '320px', margin: '0 auto' }}>
-              <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
-                <Lock className="w-5 h-5 text-gray-400" />
+              <div className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10">
+                <Lock className="w-5 h-5 text-black" />
               </div>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Lösenord"
-                className="w-full bg-white text-black rounded-md pl-12 pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="w-full bg-white text-black rounded-md pr-4 mobile-touch-target transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                 style={{
                   fontFamily: 'Rockwell, serif',
                   fontSize: '16px',
                   height: '52px',
                   paddingTop: '4px',
+                  paddingLeft: '48px',
                   border: '1px solid #e5e7eb'
                 }}
               />
