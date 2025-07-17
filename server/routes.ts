@@ -73,6 +73,127 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Hunt verification endpoints
+  app.post('/api/hunt/verify-access', async (req, res) => {
+    try {
+      const { latitude, longitude, userEmail, userName } = req.body;
+      
+      if (!latitude || !longitude || !userEmail || !userName) {
+        return res.status(400).json({ message: "Alla fält krävs" });
+      }
+
+      // Check for nearby active hunts within 5km radius
+      const nearbyHunts = await storage.getHuntsInProximity(latitude, longitude, 5000);
+      
+      if (nearbyHunts.length === 0) {
+        return res.json({
+          isAuthorized: false,
+          mismatchReason: 'not_invited'
+        });
+      }
+
+      // Check if user is on any hunt invitation
+      for (const hunt of nearbyHunts) {
+        const isInvited = await storage.isUserInvitedToHunt(hunt.id, userEmail, userName);
+        
+        if (isInvited.isInvited) {
+          return res.json({
+            isAuthorized: true,
+            huntId: hunt.id,
+            huntTitle: hunt.title,
+            huntDate: hunt.huntDate,
+            userEmail
+          });
+        }
+      }
+
+      // User is near a hunt but not invited - check for email mismatch
+      const nearestHunt = nearbyHunts[0];
+      return res.json({
+        isAuthorized: false,
+        huntId: nearestHunt.id,
+        huntTitle: nearestHunt.title,
+        huntDate: nearestHunt.huntDate,
+        userEmail,
+        mismatchReason: 'email'
+      });
+
+    } catch (error) {
+      console.error("Hunt verification error:", error);
+      res.status(500).json({ message: "Serverfel vid verifiering" });
+    }
+  });
+
+  app.post('/api/hunt/request-qr-access', async (req, res) => {
+    try {
+      const { huntId, userEmail, userName, qrCode } = req.body;
+      
+      if (!huntId || !userEmail || !userName || !qrCode) {
+        return res.status(400).json({ message: "Alla fält krävs" });
+      }
+
+      // Validate QR code
+      const isValidQR = await storage.validateHuntQRCode(huntId, qrCode);
+      
+      if (!isValidQR) {
+        return res.json({ success: false, message: "Ogiltig QR-kod" });
+      }
+
+      // Grant temporary access
+      await storage.grantTemporaryHuntAccess(huntId, userEmail, userName);
+      
+      res.json({ success: true, message: "Åtkomst beviljad" });
+    } catch (error) {
+      console.error("QR access request error:", error);
+      res.status(500).json({ message: "Serverfel vid QR-förfrågan" });
+    }
+  });
+
+  app.post('/api/hunt/request-manual-access', async (req, res) => {
+    try {
+      const { huntId, userEmail, userName, message } = req.body;
+      
+      if (!huntId || !userEmail || !userName) {
+        return res.status(400).json({ message: "Alla fält krävs" });
+      }
+
+      // Get hunt details and leader
+      const hunt = await storage.getHuntById(huntId);
+      if (!hunt) {
+        return res.status(404).json({ message: "Jakt inte funnen" });
+      }
+
+      // Send notification to hunt leader
+      await storage.createNotification({
+        userId: hunt.userId,
+        fromUserId: null,
+        type: "hunt_access_request",
+        title: "Åtkomstförfrågan för jakt",
+        message: `${userName} (${userEmail}) begär åtkomst till: ${hunt.title}`,
+        huntId: huntId
+      });
+
+      res.json({ success: true, message: "Förfrågan skickad" });
+    } catch (error) {
+      console.error("Manual access request error:", error);
+      res.status(500).json({ message: "Serverfel vid förfrågan" });
+    }
+  });
+
+  app.post('/api/hunt/:huntId/generate-qr', async (req, res) => {
+    try {
+      const { huntId } = req.params;
+      
+      // Generate unique QR code for hunt access
+      const qrCode = await storage.generateHuntQRCode(Number(huntId));
+      
+      res.json({ qrCode });
+    } catch (error) {
+      console.error("QR generation error:", error);
+      res.status(500).json({ message: "Serverfel vid QR-generering" });
+    }
+  });
+
   // Password recovery endpoint
   app.post('/api/auth/password-recovery', async (req, res) => {
     try {

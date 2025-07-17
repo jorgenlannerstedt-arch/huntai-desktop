@@ -209,6 +209,14 @@ export interface IStorage {
   acceptHunterAssignment(huntId: number, userId: string): Promise<void>;
   getHunterLocations(huntId: number): Promise<any[]>;
   updateHunterLocation(huntId: number, userId: string, location: { latitude: number; longitude: number; accuracy?: number; batteryLevel?: number }): Promise<void>;
+
+  // Hunt verification operations
+  getHuntsInProximity(latitude: number, longitude: number, radiusMeters: number): Promise<Hunt[]>;
+  isUserInvitedToHunt(huntId: number, userEmail: string, userName: string): Promise<{ isInvited: boolean; exactMatch?: boolean }>;
+  getHuntById(huntId: number): Promise<Hunt | undefined>;
+  validateHuntQRCode(huntId: number, qrCode: string): Promise<boolean>;
+  grantTemporaryHuntAccess(huntId: number, userEmail: string, userName: string): Promise<void>;
+  generateHuntQRCode(huntId: number): Promise<string>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -2191,6 +2199,134 @@ export class DatabaseStorage implements IStorage {
           lastUpdateTime: new Date(),
         },
       });
+  }
+
+  // Hunt verification operations
+  async getHuntsInProximity(latitude: number, longitude: number, radiusMeters: number): Promise<Hunt[]> {
+    // Get all hunts within radius (simplified calculation)
+    const hunts = await db
+      .select({
+        id: hunts.id,
+        title: hunts.title,
+        huntDate: hunts.huntDate,
+        latitude: hunts.latitude,
+        longitude: hunts.longitude,
+        userId: hunts.userId,
+      })
+      .from(hunts)
+      .where(
+        and(
+          sql`${hunts.latitude} IS NOT NULL`,
+          sql`${hunts.longitude} IS NOT NULL`
+        )
+      );
+
+    // Filter by distance (simplified distance calculation)
+    const nearbyHunts = hunts.filter(hunt => {
+      const distance = this.calculateDistance(
+        latitude, longitude,
+        hunt.latitude!, hunt.longitude!
+      );
+      return distance <= radiusMeters;
+    });
+
+    return nearbyHunts;
+  }
+
+  async isUserInvitedToHunt(huntId: number, userEmail: string, userName: string): Promise<{ isInvited: boolean; exactMatch?: boolean }> {
+    // First check hunt invitations
+    const invitations = await db
+      .select({
+        recipientEmail: huntInvitationRecipients.recipientEmail,
+        recipientName: huntInvitationRecipients.recipientName,
+      })
+      .from(huntInvitationRecipients)
+      .innerJoin(huntInvitations, eq(huntInvitationRecipients.invitationId, huntInvitations.id))
+      .where(eq(huntInvitations.id, huntId));
+
+    // Check for exact email match
+    const exactMatch = invitations.find(inv => 
+      inv.recipientEmail.toLowerCase() === userEmail.toLowerCase()
+    );
+
+    if (exactMatch) {
+      return { isInvited: true, exactMatch: true };
+    }
+
+    // Check for name match with different email
+    const nameMatch = invitations.find(inv => 
+      inv.recipientName.toLowerCase() === userName.toLowerCase()
+    );
+
+    if (nameMatch) {
+      return { isInvited: true, exactMatch: false };
+    }
+
+    return { isInvited: false };
+  }
+
+  async getHuntById(huntId: number): Promise<Hunt | undefined> {
+    const [hunt] = await db.select().from(hunts).where(eq(hunts.id, huntId));
+    return hunt;
+  }
+
+  async validateHuntQRCode(huntId: number, qrCode: string): Promise<boolean> {
+    // Simple QR code validation - in production would use cryptographic verification
+    const expectedQRCode = `huntbase://hunt/access/${huntId}`;
+    return qrCode === expectedQRCode;
+  }
+
+  async grantTemporaryHuntAccess(huntId: number, userEmail: string, userName: string): Promise<void> {
+    // Grant temporary access by creating a special hunt invitation recipient
+    const hunt = await this.getHuntById(huntId);
+    if (!hunt) return;
+
+    // Create temporary invitation if one doesn't exist
+    const tempInvitation = await db
+      .insert(huntInvitations)
+      .values({
+        title: `Temporary access for ${hunt.title}`,
+        description: 'Temporary access granted via QR code',
+        huntDate: hunt.huntDate,
+        userId: hunt.userId,
+        status: 'active',
+        isTemporary: true,
+      })
+      .onConflictDoNothing()
+      .returning();
+
+    if (tempInvitation.length > 0) {
+      // Add user as recipient
+      await db
+        .insert(huntInvitationRecipients)
+        .values({
+          invitationId: tempInvitation[0].id,
+          recipientName: userName,
+          recipientEmail: userEmail,
+          status: 'accepted',
+        })
+        .onConflictDoNothing();
+    }
+  }
+
+  async generateHuntQRCode(huntId: number): Promise<string> {
+    // Generate QR code URL for hunt access
+    return `huntbase://hunt/access/${huntId}`;
+  }
+
+  private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371e3; // Earth's radius in meters
+    const φ1 = lat1 * Math.PI / 180;
+    const φ2 = lat2 * Math.PI / 180;
+    const Δφ = (lat2 - lat1) * Math.PI / 180;
+    const Δλ = (lon2 - lon1) * Math.PI / 180;
+
+    const a = Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
+              Math.cos(φ1) * Math.cos(φ2) *
+              Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+    return R * c;
   }
 }
 
