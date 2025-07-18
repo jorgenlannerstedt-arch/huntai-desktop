@@ -707,7 +707,7 @@ export default function HuntNavigation({
                         style={{
                           left: '50%',
                           bottom: '0px',
-                          transform: `translateX(calc(-50% + ${(headingToPass / 360) * 50}%))`
+                          transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
                         }}
                       >
                         <div style={{
