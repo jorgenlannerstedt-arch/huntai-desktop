@@ -590,21 +590,31 @@ export default function HuntNavigation({
                     </div>
                   )}
                   
-                  {/* First line: "Navigerar till:" or "Du är framme vid ditt pass:" */}
-                  <div className="text-xs text-white/80 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                    {hasArrived ? 'Du är framme vid ditt pass:' : 'Navigerar till:'}
-                  </div>
-                  {/* Second line: Jaktpass name and distance/status */}
-                  <div className="flex justify-between items-baseline">
-                    <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {huntData?.assignedPass || 'Ditt pass'}
+                  {/* Pass name line - different layout for arrived vs navigating */}
+                  {hasArrived ? (
+                    <div className="flex items-baseline space-x-2 mb-1">
+                      <span className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
+                        Du är framme vid ditt pass:
+                      </span>
+                      <span className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                        {huntData?.assignedPass || 'Ditt pass'}
+                      </span>
                     </div>
-                    {!hasArrived && (
-                      <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                        {distanceToPass}m
+                  ) : (
+                    <>
+                      <div className="text-xs text-white/80 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                        Navigerar till:
                       </div>
-                    )}
-                  </div>
+                      <div className="flex justify-between items-baseline">
+                        <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                          {huntData?.assignedPass || 'Ditt pass'}
+                        </div>
+                        <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                          {distanceToPass}m
+                        </div>
+                      </div>
+                    </>
+                  )}
                   
                   {/* Status when arrived */}
                   {hasArrived && (
@@ -614,9 +624,41 @@ export default function HuntNavigation({
                       </div>
                       {/* Show Huntbase question after hunt starts */}
                       {huntStarted && (
-                        <div className="text-sm text-white/80 mt-2" style={{ fontFamily: 'Rockwell, serif' }}>
-                          Hur vill du använda Huntbase?
-                        </div>
+                        <>
+                          <div className="text-sm text-white/80 mt-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                            Hur vill du använda Huntbase?
+                          </div>
+                          {/* Huntbase buttons directly under question */}
+                          <div className="flex space-x-3 mt-3">
+                            <button
+                              onClick={() => handleHuntbaseChoice('minimal')}
+                              className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
+                              style={{ 
+                                fontFamily: 'Rockwell, serif',
+                                paddingTop: '16px',
+                                paddingBottom: '12px',
+                                height: '48px',
+                                fontSize: '16px'
+                              }}
+                            >
+                              Stör ej
+                            </button>
+                            
+                            <button
+                              onClick={() => handleHuntbaseChoice('full')}
+                              className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
+                              style={{ 
+                                fontFamily: 'Rockwell, serif',
+                                paddingTop: '16px',
+                                paddingBottom: '12px',
+                                height: '48px',
+                                fontSize: '16px'
+                              }}
+                            >
+                              Visa allt
+                            </button>
+                          </div>
+                        </>
                       )}
                     </div>
                   )}
@@ -691,51 +733,7 @@ export default function HuntNavigation({
         </div>
       </div>
 
-      {/* Huntbase Options Area - Slides in after hunt starts */}
-      {showHuntbaseOptions && (
-        <div 
-          className={`absolute left-0 right-0 z-19 transition-all duration-700 ease-in-out ${
-            showOverlay ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
-          }`}
-          style={{
-            top: showOverlay ? '220px' : '0px', // Position below main overlay when visible
-            background: 'rgba(100, 82, 59, 0.85)',
-            backdropFilter: 'blur(4px)'
-          }}
-        >
-          <div className="p-4">
-            <div className="flex space-x-3">
-              <button
-                onClick={() => handleHuntbaseChoice('minimal')}
-                className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
-                style={{ 
-                  fontFamily: 'Rockwell, serif',
-                  paddingTop: '16px',
-                  paddingBottom: '12px',
-                  height: '48px',
-                  fontSize: '14px'
-                }}
-              >
-                Stör ej
-              </button>
-              
-              <button
-                onClick={() => handleHuntbaseChoice('full')}
-                className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
-                style={{ 
-                  fontFamily: 'Rockwell, serif',
-                  paddingTop: '16px',
-                  paddingBottom: '12px',
-                  height: '48px',
-                  fontSize: '14px'
-                }}
-              >
-                Visa allt
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+
 
       {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode */}
       {!showOverlay && navigationMode && !hasArrived && (
