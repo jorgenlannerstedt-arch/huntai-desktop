@@ -1004,9 +1004,9 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Show Content Button - Only visible when overlay is hidden and not in Stör ej mode */}
+      {/* Show Content Button - Only visible when overlay is hidden and not in full mode or Stör ej mode */}
       {(() => {
-        const shouldShow = !showOverlay && (huntbaseMode === 'none' || huntbaseMode === 'full');
+        const shouldShow = !showOverlay && huntbaseMode === 'none';
         console.log('Show Content Button visibility:', { showOverlay, huntbaseMode, shouldShow });
         return shouldShow;
       })() && (
