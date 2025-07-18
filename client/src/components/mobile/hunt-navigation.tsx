@@ -151,6 +151,15 @@ export default function HuntNavigation({
     }
   }, [huntbaseMode]);
 
+  // CRITICAL: Center map on user location in full mode for compass accuracy
+  useEffect(() => {
+    if (mapRef.current && userLocation && huntbaseMode === 'full') {
+      const map = mapRef.current;
+      map.setView([userLocation.lat, userLocation.lng], 16);
+      console.log('Map centered on user location for compass accuracy:', userLocation);
+    }
+  }, [userLocation, huntbaseMode]);
+
   const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
       // GPS settings based on Huntbase mode
@@ -175,13 +184,19 @@ export default function HuntNavigation({
           const modeText = isPowerSave ? '[Stör ej - Minimal GPS]' : (isHighFrequency ? '[Live Mode - Hög GPS]' : '[Standard GPS]');
           console.log('GPS updated:', modeText, new Date().toLocaleTimeString());
           
-          // Center map to show both user and assigned pass (only on initial load)
-          if (isInitial && mapRef.current && huntData?.huntingStands) {
-            const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-            if (assignedStand) {
-              fitMapToShowBothPoints(newLocation, assignedStand);
-            } else {
+          // Center map on user location - always in full mode for compass accuracy
+          if (mapRef.current) {
+            if (huntbaseMode === 'full') {
+              // In full mode, always center on user location for compass accuracy
               mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+            } else if (isInitial && huntData?.huntingStands) {
+              // On initial load, show both user and assigned pass
+              const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+              if (assignedStand) {
+                fitMapToShowBothPoints(newLocation, assignedStand);
+              } else {
+                mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+              }
             }
           }
         },
@@ -195,12 +210,18 @@ export default function HuntNavigation({
           setUserLocation(fallbackLocation);
           setLastGPSUpdate(new Date());
           
-          if (isInitial && mapRef.current && huntData?.huntingStands) {
-            const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-            if (assignedStand) {
-              fitMapToShowBothPoints(fallbackLocation, assignedStand);
-            } else {
+          if (mapRef.current) {
+            if (huntbaseMode === 'full') {
+              // In full mode, always center on user location for compass accuracy
               mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+            } else if (isInitial && huntData?.huntingStands) {
+              // On initial load, show both user and assigned pass
+              const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+              if (assignedStand) {
+                fitMapToShowBothPoints(fallbackLocation, assignedStand);
+              } else {
+                mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+              }
             }
           }
         },
@@ -215,12 +236,18 @@ export default function HuntNavigation({
       setUserLocation(fallbackLocation);
       setLastGPSUpdate(new Date());
       
-      if (isInitial && mapRef.current && huntData?.huntingStands) {
-        const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-        if (assignedStand) {
-          fitMapToShowBothPoints(fallbackLocation, assignedStand);
-        } else {
+      if (mapRef.current) {
+        if (huntbaseMode === 'full') {
+          // In full mode, always center on user location for compass accuracy
           mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+        } else if (isInitial && huntData?.huntingStands) {
+          // On initial load, show both user and assigned pass
+          const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+          if (assignedStand) {
+            fitMapToShowBothPoints(fallbackLocation, assignedStand);
+          } else {
+            mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+          }
         }
       }
     }
