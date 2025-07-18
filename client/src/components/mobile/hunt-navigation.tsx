@@ -603,6 +603,35 @@ export default function HuntNavigation({
               <>
                 {/* Navigation Mode Content - Redesigned layout */}
                 <div className="mb-2">
+                  {/* Development Button - Only show before arrival */}
+                  {!hasArrived && (
+                    <div className="mb-2">
+                      <button
+                        onClick={() => {
+                          console.log('Development: Simulating arrival at hunting pass');
+                          setHasArrived(true);
+                          setArrivalTime(new Date());
+                          
+                          // Simulate hunt leader notification and hunt start after delay
+                          setTimeout(() => {
+                            setHuntStarted(true);
+                            console.log('Hunt leader notified, hunt starting soon');
+                            
+                            // Show Huntbase options after another delay
+                            setTimeout(() => {
+                              setShowHuntbaseOptions(true);
+                              console.log('Showing Huntbase usage options');
+                            }, 3000);
+                          }, 2000);
+                        }}
+                        className="bg-red-500 hover:bg-red-600 text-white text-xs px-2 py-1 rounded"
+                        style={{ fontFamily: 'Rockwell, serif' }}
+                      >
+                        Anlänt
+                      </button>
+                    </div>
+                  )}
+                  
                   {/* First line: "Navigerar till:" or "Du är framme vid pass:" */}
                   <div className="text-xs text-white/80 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                     {hasArrived ? 'Du är framme vid pass:' : 'Navigerar till:'}
