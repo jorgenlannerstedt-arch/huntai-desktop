@@ -220,27 +220,27 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         backgroundImage: `url(${verifyBgPath})`,
       }}
     >
-      {/* Overlay for better text readability */}
-      <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+      {/* Lighter overlay for better text readability */}
+      <div className="absolute inset-0 bg-black bg-opacity-25"></div>
       
       {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-6 py-8">
+      <div className="relative z-10 flex-1 flex flex-col justify-start items-center px-6 pt-12 pb-8">
         
         {/* Huntbase Logo */}
-        <div className="mb-8">
+        <div className="mb-6">
           <img 
             src={HuntbaseLogoVertical} 
             alt="Huntbase" 
-            className="h-16 w-auto object-contain"
+            className="h-12 w-auto object-contain"
           />
         </div>
         
         {/* Welcome Message */}
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-white mb-2">
+          <h1 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">
             Välkommen, {user.firstName}!
           </h1>
-          <p className="text-white text-opacity-90">
+          <p className="text-white text-opacity-95 drop-shadow-md">
             {huntLoading ? 'Kontrollerar jaktinbjudningar...' : 
              hasUpcomingHunts ? `Du har ${todaysHunts.length > 0 ? todaysHunts.length + ' jakt' + (todaysHunts.length > 1 ? 'er' : '') + ' idag' : 'kommande jakter'}` : 
              'Inga planerade jakter'}
@@ -292,7 +292,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
             <button
               onClick={handleVerifyHuntAccess}
               disabled={isLoading || !currentLocation}
-              className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xl drop-shadow-lg"
               style={{ 
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '20px',
@@ -305,7 +305,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
             <button
               onClick={handleVerifyHuntAccess}
               disabled={isLoading || !currentLocation}
-              className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-xl drop-shadow-lg"
               style={{ 
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '20px',
@@ -319,7 +319,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
           {/* Secondary Action - Browse App */}
           <button
             onClick={handleBrowseApp}
-            className="w-full bg-white bg-opacity-90 text-gray-800 py-4 px-6 rounded-lg hover:bg-opacity-100 transition-colors"
+            className="w-full bg-white bg-opacity-90 text-gray-800 py-4 px-6 rounded-lg hover:bg-opacity-100 transition-colors shadow-lg drop-shadow-md"
             style={{ 
               fontFamily: 'Rockwell, serif',
               paddingTop: '20px',
