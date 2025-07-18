@@ -1193,13 +1193,14 @@ export default function HuntNavigation({
           className="fixed z-[300] pointer-events-none"
           style={{
             left: `${activeHunterLabel.position.x}px`,
-            top: `${activeHunterLabel.position.y - 40}px`,
-            transform: 'translate(-50%, 0)'
+            top: `${activeHunterLabel.position.y - 60}px`,
+            transform: 'translate(-50%, 0)',
+            border: '2px solid red' // Debug border to see if tooltip is rendered
           }}
         >
-          <div className="bg-black/80 text-white px-3 py-2 rounded-lg text-sm font-medium shadow-lg">
+          <div className="bg-black text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white">
             {activeHunterLabel.text}
-            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black/80"></div>
+            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black"></div>
           </div>
         </div>
       )}
