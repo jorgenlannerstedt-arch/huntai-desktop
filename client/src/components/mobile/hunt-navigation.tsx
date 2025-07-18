@@ -109,7 +109,7 @@ export default function HuntNavigation({
       
       // For development: set a simulated location near Bergvik
       if (!navigator.geolocation) {
-        console.log('Setting simulated location for development');
+        // Setting simulated location for development
         setUserLocation({
           lat: 60.2619,
           lng: 18.5906
@@ -141,9 +141,9 @@ export default function HuntNavigation({
           .then((permissionState: string) => {
             if (permissionState === 'granted') {
               window.addEventListener('deviceorientation', handleDeviceOrientation);
-              console.log('Device orientation permission granted (iOS)');
+              // Device orientation permission granted (iOS)
             } else {
-              console.log('Device orientation permission denied');
+              // Device orientation permission denied
             }
           })
           .catch((error: any) => {
@@ -154,10 +154,10 @@ export default function HuntNavigation({
       } else {
         // For all other devices (Android, desktop, older iOS)
         window.addEventListener('deviceorientation', handleDeviceOrientation);
-        console.log('Device orientation listener added (non-iOS)');
+        // Device orientation listener added (non-iOS)
       }
     } else {
-      console.log('DeviceOrientationEvent not supported');
+      // DeviceOrientationEvent not supported
     }
 
     return () => {
