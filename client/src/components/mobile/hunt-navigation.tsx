@@ -235,7 +235,7 @@ export default function HuntNavigation({
       </div>
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-24 left-4 z-20 flex flex-col space-y-6">
+      <div className="absolute bottom-44 left-4 z-20 flex flex-col space-y-3">
         {/* Online/Offline Status */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
