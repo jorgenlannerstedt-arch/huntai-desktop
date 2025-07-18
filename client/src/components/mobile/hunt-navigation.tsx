@@ -875,10 +875,47 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Persistent Compass - Centered on screen when in full mode and overlay hidden */}
+      {/* Test Compass - Always visible when in full mode (simplified for debugging) */}
+      {huntbaseMode === 'full' && (
+        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[100]">
+          <div 
+            className="bg-red-500 text-white p-4 rounded-lg border-4 border-yellow-400"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              fontSize: '20px',
+              fontWeight: 'bold'
+            }}
+          >
+            <div className="text-center">
+              TEST COMPASS
+            </div>
+            <div className="text-center text-sm mt-2">
+              Mode: {huntbaseMode}
+            </div>
+            <div className="text-center text-sm">
+              Navigation: {navigationMode ? 'ON' : 'OFF'}
+            </div>
+            <div className="text-center text-sm">
+              Overlay: {showOverlay ? 'SHOWN' : 'HIDDEN'}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Original Compass - Centered on screen when in full mode and overlay hidden */}
       {(() => {
         const shouldShow = !showOverlay && navigationMode && !hasArrived && huntbaseMode === 'full';
-        console.log('Persistent Compass visibility:', { showOverlay, navigationMode, hasArrived, huntbaseMode, shouldShow });
+        console.log('DEBUG: Persistent Compass visibility check:', { 
+          showOverlay, 
+          navigationMode, 
+          hasArrived, 
+          huntbaseMode, 
+          shouldShow,
+          'showOverlay check': !showOverlay,
+          'navigationMode check': navigationMode,
+          'hasArrived check': !hasArrived,
+          'huntbaseMode check': huntbaseMode === 'full'
+        });
         return shouldShow;
       })() && (
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
