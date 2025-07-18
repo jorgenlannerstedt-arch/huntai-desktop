@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Clock, User, Phone, QrCode, Send, Check, X, AlertTriangle, Eye } from 'lucide-react';
+import { MapPin, Clock, User, Phone, QrCode, Send, Check, X, AlertTriangle, Eye, ChevronLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { HuntVerificationService } from '@/services/hunt-verification';
 import { useQuery } from '@tanstack/react-query';
@@ -226,6 +226,17 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col justify-start items-center px-6 pt-4 pb-8">
         
+        {/* Back Button */}
+        <div className="w-full max-w-sm mb-4 flex justify-start">
+          <button
+            onClick={() => window.history.back()}
+            className="flex items-center space-x-2 text-black bg-white bg-opacity-80 px-4 py-2 rounded-full hover:bg-opacity-90 transition-all"
+          >
+            <ChevronLeft className="w-5 h-5" />
+            <span className="font-medium">Tillbaka</span>
+          </button>
+        </div>
+        
         {/* Huntbase Logo */}
         <div className="mb-4">
           <img 
@@ -237,10 +248,10 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         
         {/* Welcome Message */}
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">
+          <h1 className="text-2xl font-bold text-black mb-2">
             Välkommen, {user.firstName}!
           </h1>
-          <p className="text-white text-opacity-95 drop-shadow-md">
+          <p className="text-black">
             {huntLoading ? 'Kontrollerar jaktinbjudningar...' : 
              hasUpcomingHunts ? `Du har ${todaysHunts.length > 0 ? todaysHunts.length + ' jakt' + (todaysHunts.length > 1 ? 'er' : '') + ' idag' : 'kommande jakter'}` : 
              'Inga planerade jakter'}
