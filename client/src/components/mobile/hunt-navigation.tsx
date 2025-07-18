@@ -695,9 +695,9 @@ export default function HuntNavigation({
                       <div 
                         className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
                         style={{ 
-                          width: Math.abs(headingToPass) < 15 ? '3px' : '1px',
-                          height: Math.abs(headingToPass) < 15 ? '35px' : '25px',
-                          top: Math.abs(headingToPass) < 15 ? '0px' : '5px'
+                          width: Math.abs(headingToPass) < 20 ? '4px' : '1px',
+                          height: Math.abs(headingToPass) < 20 ? '35px' : '25px',
+                          top: Math.abs(headingToPass) < 20 ? '0px' : '5px'
                         }}
                       ></div>
                       
