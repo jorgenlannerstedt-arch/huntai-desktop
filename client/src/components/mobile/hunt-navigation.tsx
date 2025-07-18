@@ -742,9 +742,19 @@ export default function HuntNavigation({
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
+                console.log('Marker visibility check:', {
+                  standName: stand.name,
+                  isUserStand,
+                  hasArrived,
+                  huntbaseMode,
+                  isUserArrived,
+                  willShow: !((!isUserStand && huntbaseMode === 'minimal' && !hasArrived))
+                });
+                
                 // Show other hunters when in full mode or when user has arrived
                 // Hide other hunters only when in minimal mode AND user hasn't arrived
                 if (!isUserStand && huntbaseMode === 'minimal' && !hasArrived) {
+                  console.log('HIDING marker for:', stand.name);
                   return null;
                 }
                 
