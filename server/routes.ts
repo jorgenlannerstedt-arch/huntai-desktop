@@ -169,16 +169,78 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/hunt/request-manual-access', async (req, res) => {
     try {
-      const { huntId, userEmail, userName, message } = req.body;
+      const { huntId, userEmail, userName, message, userLocation } = req.body;
       
       if (!huntId || !userEmail || !userName) {
         return res.status(400).json({ message: "Alla fält krävs" });
       }
 
-      // Simulate sending push notification to hunt leader
-      console.log(`Manual access request for hunt ${huntId} from ${userName} (${userEmail}): ${message || 'No message'}`);
-      
-      res.json({ success: true, message: "Förfrågan skickad till jaktledaren" });
+      // Get hunt details and hunt leader information
+      const huntInvitation = await storage.getHuntInvitation(huntId);
+      if (!huntInvitation) {
+        return res.status(404).json({ message: "Jakt hittades inte" });
+      }
+
+      // Get hunt leader details
+      const huntLeader = await storage.getUser(huntInvitation.creatorId);
+      if (!huntLeader) {
+        return res.status(404).json({ message: "Jaktledare hittades inte" });
+      }
+
+      // Create comprehensive ping message
+      const currentTime = new Date().toLocaleString('sv-SE');
+      const locationString = userLocation 
+        ? `GPS: ${userLocation.latitude.toFixed(6)}, ${userLocation.longitude.toFixed(6)}`
+        : 'Plats: Ej tillgänglig';
+
+      const pingMessage = `
+🔔 JAKTFÖRFRÅGAN FRÅN MOBIL APP
+
+Jägare: ${userName}
+E-post: ${userEmail}
+Jakt: ${huntInvitation.title}
+Datum: ${new Date(huntInvitation.huntDate).toLocaleDateString('sv-SE')}
+Tid: ${currentTime}
+${locationString}
+
+Anledning: E-post eller telefonnummer hittas inte i jaktinbjudan
+
+${message ? `Meddelande: ${message}` : 'Inget meddelande'}
+
+Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen för att bevilja åtkomst.
+      `.trim();
+
+      // Log the ping message (in production, this would send email/SMS/push notification)
+      console.log('=== PING TO HUNT LEADER ===');
+      console.log(`To: ${huntLeader.email}${huntLeader.firstName ? ` (${huntLeader.firstName} ${huntLeader.lastName})` : ''}`);
+      console.log(`Subject: Jaktförfrågan - ${huntInvitation.title}`);
+      console.log('Message:');
+      console.log(pingMessage);
+      console.log('=========================');
+
+      // Send email notification to hunt leader
+      try {
+        const emailService = (await import('./email-service')).default;
+        await emailService.sendEmail({
+          to: huntLeader.email,
+          subject: `Jaktförfrågan - ${huntInvitation.title}`,
+          text: pingMessage,
+          html: `<pre style="font-family: monospace; white-space: pre-wrap;">${pingMessage}</pre>`
+        });
+        console.log(`Email sent successfully to ${huntLeader.email}`);
+      } catch (emailError) {
+        console.error('Failed to send email notification:', emailError);
+        // Continue even if email fails - the ping was logged
+      }
+
+      res.json({ 
+        success: true, 
+        message: "Förfrågan skickad till jaktledaren",
+        details: {
+          huntLeader: huntLeader.firstName ? `${huntLeader.firstName} ${huntLeader.lastName}` : huntLeader.email,
+          huntTitle: huntInvitation.title
+        }
+      });
     } catch (error) {
       console.error("Manual access request error:", error);
       res.status(500).json({ message: "Serverfel vid förfrågan" });

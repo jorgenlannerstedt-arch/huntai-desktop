@@ -77,15 +77,38 @@ export default function HuntVerificationDemo({ user }: HuntVerificationDemoProps
     setShowDialog(false);
     setIsLoading(true);
 
-    // Temporary bypass - simulate successful request
-    setTimeout(() => {
-      toast({
-        title: "Förfrågan skickad",
-        description: "Jaktledaren har fått din förfrågan",
-        variant: "default",
+    try {
+      const response = await HuntVerificationService.sendManualAccessRequest({
+        huntId: verificationResult.huntId,
+        userEmail: verificationResult.userEmail,
+        userName: userName,
+        message: `Jägare ${userName} behöver tillgång till jakten. E-post eller telefonnummer matchar inte inbjudan.`,
+        userLocation: currentLocation
       });
+
+      if (response.success) {
+        toast({
+          title: "Förfrågan skickad",
+          description: `Jaktledaren ${response.details?.huntLeader || ''} har fått din förfrågan`,
+          variant: "default",
+        });
+      } else {
+        toast({
+          title: "Kunde inte skicka förfrågan",
+          description: "Försök igen eller använd QR-kod alternativet",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Error sending request:', error);
+      toast({
+        title: "Fel vid förfrågan",
+        description: "Kontrollera internetanslutningen och försök igen",
+        variant: "destructive",
+      });
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleQRScanSuccess = async (qrCode: string) => {

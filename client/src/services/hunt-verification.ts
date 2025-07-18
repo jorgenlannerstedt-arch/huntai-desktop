@@ -21,6 +21,10 @@ export interface ManualAccessRequest {
   userEmail: string;
   userName: string;
   message?: string;
+  userLocation?: {
+    latitude: number;
+    longitude: number;
+  };
 }
 
 export class HuntVerificationService {
@@ -71,14 +75,14 @@ export class HuntVerificationService {
   /**
    * Send manual access request to hunt leader
    */
-  static async sendManualAccessRequest(request: ManualAccessRequest): Promise<boolean> {
+  static async sendManualAccessRequest(request: ManualAccessRequest): Promise<any> {
     try {
       const response = await apiRequest('/api/hunt/request-manual-access', {
         method: 'POST',
         body: JSON.stringify(request)
       });
 
-      return response.success;
+      return response;
     } catch (error) {
       console.error('Manual access request failed:', error);
       throw new Error('Kunde inte skicka förfrågan');
