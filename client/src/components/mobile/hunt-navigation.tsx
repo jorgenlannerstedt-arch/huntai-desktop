@@ -212,14 +212,18 @@ export default function HuntNavigation({
     setDistanceToPass(Math.round(distance));
     setHeadingToPass(heading);
     
-    // Animate to navigation mode
+    // Animate to navigation mode - immediate content change
     console.log('Activating navigation mode');
-    setIsAnimated(false);
+    setNavigationMode(true);
+    
+    // Force re-render with navigation content
     setTimeout(() => {
-      setNavigationMode(true);
-      setIsAnimated(true);
-      console.log('Navigation mode activated');
-    }, 300);
+      setIsAnimated(false);
+      setTimeout(() => {
+        setIsAnimated(true);
+        console.log('Navigation mode activated');
+      }, 100);
+    }, 50);
   };
 
   const handleWifiClick = () => {
@@ -247,7 +251,12 @@ export default function HuntNavigation({
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
-              style={{ height: '100vh', width: '100vw' }}
+              style={{ 
+                height: '100vh', 
+                width: '100vw',
+                transform: navigationMode ? `rotate(${-headingToPass}deg)` : 'rotate(0deg)',
+                transition: 'transform 0.5s ease-in-out'
+              }}
               ref={mapRef}
             >
               <TileLayer
@@ -424,24 +433,33 @@ export default function HuntNavigation({
                   {/* White center line */}
                   <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
                   
-                  {/* Orange triangle compass */}
+                  {/* Static orange triangle compass - fills full height */}
                   <div 
-                    className="absolute transition-transform duration-300"
+                    className="absolute"
                     style={{
                       left: '50%',
-                      bottom: '2px',
-                      transform: `translateX(-50%) rotate(${headingToPass}deg)`,
-                      transformOrigin: 'center bottom'
+                      top: '2px',
+                      transform: 'translateX(-50%)'
                     }}
                   >
                     <div style={{
                       width: '0',
                       height: '0',
-                      borderLeft: '8px solid transparent',
-                      borderRight: '8px solid transparent',
-                      borderBottom: '12px solid #f97316'
+                      borderLeft: '10px solid transparent',
+                      borderRight: '10px solid transparent',
+                      borderBottom: '22px solid #f97316'
                     }}></div>
                   </div>
+                </div>
+                
+                {/* Compass directions below the strip */}
+                <div className="flex justify-between text-xs text-white/80 mt-2 px-4" style={{ fontFamily: 'Rockwell, serif' }}>
+                  <span>W</span>
+                  <span>N</span>
+                  <span>E</span>
+                </div>
+                <div className="flex justify-center text-xs text-white/80 -mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                  <span>S</span>
                 </div>
               </>
             )}
