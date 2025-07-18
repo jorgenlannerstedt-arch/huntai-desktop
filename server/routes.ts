@@ -86,6 +86,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Mobile signup endpoint
+  app.post('/api/auth/mobile-signup', async (req, res) => {
+    try {
+      const { firstName, lastName, email, phone, password } = req.body;
+      
+      if (!firstName || !lastName || !email || !phone || !password) {
+        return res.status(400).json({ message: "Alla fält krävs" });
+      }
+
+      if (password.length < 6) {
+        return res.status(400).json({ message: "Lösenordet måste vara minst 6 tecken långt" });
+      }
+
+      // Check if user already exists
+      const existingUser = await storage.getUserByEmailOrPhone(email);
+      if (existingUser) {
+        return res.status(400).json({ message: "Användare med denna e-post finns redan" });
+      }
+
+      // Create new user
+      const newUser = await storage.upsertUser({
+        id: "mobile-" + Date.now(),
+        email: email,
+        phone: phone,
+        firstName: firstName,
+        lastName: lastName,
+        profileImageUrl: null
+      });
+
+      // Create mobile auth session data
+      const authData = {
+        id: newUser.id,
+        email: newUser.email,
+        firstName: newUser.firstName,
+        lastName: newUser.lastName,
+        profileImageUrl: newUser.profileImageUrl,
+        authenticated: true,
+        timestamp: Date.now(),
+        hasOfflineCredentials: true
+      };
+
+      res.json(authData);
+    } catch (error) {
+      console.error("Mobile signup error:", error);
+      res.status(500).json({ message: "Serverfel vid registrering" });
+    }
+  });
+
   // Hunt verification endpoints
   app.post('/api/hunt/verify-access', async (req, res) => {
     try {

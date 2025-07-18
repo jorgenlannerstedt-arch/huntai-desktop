@@ -6,11 +6,23 @@ import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 interface MobileCreateAccountProps {
   onBack: () => void;
   onContinueEmail: () => void;
+  onCreateAccount: (userData: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    password: string;
+  }) => Promise<void>;
+  isLoading?: boolean;
+  error?: string;
 }
 
 export default function MobileCreateAccount({
   onBack,
-  onContinueEmail
+  onContinueEmail,
+  onCreateAccount,
+  isLoading = false,
+  error
 }: MobileCreateAccountProps) {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -50,6 +62,24 @@ export default function MobileCreateAccount({
       ...prev,
       [field]: value
     }));
+  };
+
+  const handleSubmit = async () => {
+    if (!isEmailValid() || !isPhoneValid() || !isPasswordValid() || !isConfirmPasswordValid()) {
+      return;
+    }
+    
+    if (!isFieldValid('firstName') || !isFieldValid('lastName')) {
+      return;
+    }
+
+    await onCreateAccount({
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      email: formData.email,
+      phone: formData.phone,
+      password: formData.password
+    });
   };
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
@@ -260,11 +290,19 @@ export default function MobileCreateAccount({
               </div>
             </div>
 
+            {/* Error message */}
+            {error && (
+              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-md">
+                {error}
+              </div>
+            )}
+
             {/* Create Account button */}
             <div className="pt-4">
               <button
-                onClick={onContinueEmail}
-                className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900"
+                onClick={handleSubmit}
+                disabled={isLoading || !isEmailValid() || !isPhoneValid() || !isPasswordValid() || !isConfirmPasswordValid() || !isFieldValid('firstName') || !isFieldValid('lastName')}
+                className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800 active:bg-gray-900 disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{
                   fontFamily: 'Rockwell, serif',
                   fontSize: '16px',
@@ -272,7 +310,7 @@ export default function MobileCreateAccount({
                   paddingTop: '4px'
                 }}
               >
-                Skapa konto
+                {isLoading ? 'Skapar konto...' : 'Skapa konto'}
               </button>
             </div>
           </div>

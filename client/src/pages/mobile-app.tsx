@@ -65,24 +65,20 @@ export default function MobileApp() {
 
     // Check if user is already authenticated
     if (isAuthenticated && user) {
-      console.log('User already authenticated, caching data and setting authenticated screen');
       await cacheEssentialData(user);
       setCurrentScreen('authenticated');
       return;
     }
 
     // Check for guest access (invitation token)
-    console.log('Checking guest access...');
     const guestAccess = await checkGuestAccess();
     if (guestAccess.canAccess) {
-      console.log('Guest access granted, setting guest screen');
       setGuestHuntData(guestAccess.huntData);
       setCurrentScreen('guest');
       return;
     }
 
     // Show welcome screen for new users
-    console.log('Setting screen to welcome (default)');
     setCurrentScreen('welcome');
   };
 
@@ -90,8 +86,47 @@ export default function MobileApp() {
     setCurrentScreen('create-account');
   };
 
+  const handleAccountCreation = async (userData: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    phone: string;
+    password: string;
+  }) => {
+    setIsLoggingIn(true);
+    setAuthError('');
+    
+    try {
+      const response = await fetch('/api/auth/mobile-signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(userData)
+      });
+      
+      if (response.ok) {
+        const authData = await response.json();
+        
+        // Store authentication data for offline use
+        localStorage.setItem('mobile_auth_data', JSON.stringify(authData));
+        localStorage.setItem('mobile_auth_timestamp', Date.now().toString());
+        localStorage.setItem('mobile_auth_method', 'email');
+        
+        // Cache user data for offline use
+        await cacheEssentialData(authData);
+        
+        setCurrentScreen('authenticated');
+      } else {
+        const error = await response.json();
+        setAuthError(error.message || 'Registrering misslyckades');
+      }
+    } catch (error) {
+      setAuthError('Ett oväntat fel inträffade. Kontrollera din internetanslutning och försök igen.');
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
+
   const handleLogin = () => {
-    console.log('Login clicked - showing offline-first login form');
     setCurrentScreen('login');
     setAuthError('');
   };
@@ -120,7 +155,6 @@ export default function MobileApp() {
   };
 
   const handleContinueEmail = () => {
-    console.log('Create account with Email clicked - showing offline-first login form');
     setCurrentScreen('login');
     setAuthError('');
   };
@@ -288,6 +322,9 @@ export default function MobileApp() {
       <MobileCreateAccount
         onContinueEmail={handleContinueEmail}
         onBack={handleBackToWelcome}
+        onCreateAccount={handleAccountCreation}
+        isLoading={isLoggingIn}
+        error={authError}
       />
     );
   }
