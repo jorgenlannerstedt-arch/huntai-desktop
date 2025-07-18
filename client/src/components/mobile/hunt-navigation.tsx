@@ -679,9 +679,9 @@ export default function HuntNavigation({
                       <div 
                         className="absolute transition-transform duration-300"
                         style={{
-                          width: '400%',
+                          width: '500%',
                           height: '100%',
-                          left: '-150%',
+                          left: '-200%',
                           transform: `translateX(${(headingToPass / 360) * 50}%)`,
                           backgroundImage: `repeating-linear-gradient(90deg, 
                             rgba(156, 163, 175, 0.15) 0px, 
