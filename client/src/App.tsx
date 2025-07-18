@@ -29,6 +29,7 @@ import HuntStart from "@/pages/hunt-start";
 import Statistics from "@/pages/statistics";
 import MobileApp from "@/pages/mobile-app";
 import MobileAppSimple from "@/pages/mobile-app-simple";
+import MobileBasic from "@/pages/mobile-basic";
 import MobileShowcase from "@/pages/mobile-showcase";
 
 function Router() {
@@ -38,7 +39,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={MobileAppSimple} />
+      <Route path="/mobile" component={MobileBasic} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
@@ -47,33 +48,12 @@ function Router() {
 }
 
 function AuthenticatedRouter() {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading || !isAuthenticated) {
-    return <Landing />;
-  }
-
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/add-hunt" component={AddHunt} />
-      <Route path="/hunts/species/:species" component={HuntList} />
-      <Route path="/hunt/:id" component={HuntDetail} />
-      <Route path="/friends" component={Friends} />
-      <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
-
-      <Route path="/properties" component={Properties} />
-      <Route path="/create-property" component={CreateProperty} />
-      <Route path="/property/:id" component={PropertyDetail} />
-      <Route path="/hunt-invitations" component={HuntInvitations} />
-      <Route path="/hunt-pass-assignment/:id" component={HuntPassAssignment} />
-      <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
-      <Route path="/hunt-start" component={HuntStart} />
-      <Route path="/statistics" component={Statistics} />
-
-      <Route path="/settings" component={Settings} />
-      <Route path="/admin" component={Admin} />
-    </Switch>
+    <div style={{ padding: '20px' }}>
+      <h1>Authenticated Router</h1>
+      <p>This would normally check authentication</p>
+      <p><a href="/mobile">Go to Mobile Test</a></p>
+    </div>
   );
 }
 
@@ -82,16 +62,9 @@ function App() {
   
   try {
     return (
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <HuntingModeProvider>
-            <div className="min-h-screen">
-              <Toaster />
-              <Router />
-            </div>
-          </HuntingModeProvider>
-        </TooltipProvider>
-      </QueryClientProvider>
+      <div style={{ minHeight: '100vh' }}>
+        <Router />
+      </div>
     );
   } catch (error) {
     console.error('App component error:', error);
