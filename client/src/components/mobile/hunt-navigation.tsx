@@ -313,11 +313,9 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with close button (no timeout)
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
-    console.log('handleHunterClick called with huntbaseMode:', huntbaseMode, 'hunterId:', hunterId);
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
-      console.log('Screen position calculated:', point);
       
       // Clear existing timeout if any
       if (hunterLabelTimeout) {
@@ -333,10 +331,7 @@ export default function HuntNavigation({
         coordinates: { lat, lng } // Store original coordinates
       };
       
-      console.log('Setting activeHunterLabel:', labelData);
       setActiveHunterLabel(labelData);
-    } else {
-      console.log('mapRef.current is null - cannot calculate screen position');
     }
   };
 
@@ -448,7 +443,6 @@ export default function HuntNavigation({
   };
 
   const handleHuntbaseChoice = (mode: 'minimal' | 'full') => {
-    console.log('handleHuntbaseChoice called with mode:', mode);
     setHuntbaseMode(mode);
     setShowHuntbaseOptions(false);
     
@@ -461,16 +455,13 @@ export default function HuntNavigation({
       // Start minimal GPS tracking (less frequent updates)
       startGPSTracking();
     } else if (mode === 'full') {
-      console.log('Entering "Visa aktivitet" mode - full functionality');
       // "Visa aktivitet" mode - full functionality with all features
       // Start enhanced GPS tracking for live tracking
       startGPSTracking();
       // Simulate hunt start after user chooses full mode
       setTimeout(() => {
-        console.log('Setting huntStarted to true');
         setHuntStarted(true);
         setTimeout(() => {
-          console.log('Setting huntOfficiallyStarted to true');
           setHuntOfficiallyStarted(true);
         }, 3000);
       }, 2000);
@@ -783,7 +774,6 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
-                        console.log('Hunter marker clicked in huntbaseMode:', huntbaseMode, 'Stand:', stand.name);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
@@ -1177,7 +1167,7 @@ export default function HuntNavigation({
       {/* Hunter Label Tooltip with Close Button */}
       {activeHunterLabel && (
         <div 
-          className="fixed z-[9999] pointer-events-auto"
+          className="fixed z-[101] pointer-events-auto"
           style={{
             left: `${activeHunterLabel.position.x}px`,
             top: `${activeHunterLabel.position.y - 60}px`,
