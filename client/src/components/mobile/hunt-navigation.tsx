@@ -237,23 +237,11 @@ export default function HuntNavigation({
       map.on('move', onMove);
       map.on('zoom', onMove);
       
-      // Close hunter label when clicking on map (outside markers)
-      const onMapClick = () => {
-        if (activeHunterLabel) {
-          setActiveHunterLabel(null);
-          if (hunterLabelTimeout) {
-            clearTimeout(hunterLabelTimeout);
-            setHunterLabelTimeout(null);
-          }
-        }
-      };
-      
-      map.on('click', onMapClick);
+      // Map click handler removed - labels now use close button instead
       
       return () => {
         map.off('move', onMove);
         map.off('zoom', onMove);
-        map.off('click', onMapClick);
       };
     }
   }, [userLocation, updateHunterLabelPosition, activeHunterLabel, hunterLabelTimeout]);
@@ -314,7 +302,7 @@ export default function HuntNavigation({
     };
   }, [huntStarted, userScreenPosition, windDirection, windSpeed]);
 
-  // Handle hunter marker clicks with timeout
+  // Handle hunter marker clicks with close button (no timeout)
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
     console.log('handleHunterClick called:', { hunterId, text, lat, lng });
     if (mapRef.current) {
@@ -322,12 +310,13 @@ export default function HuntNavigation({
       const point = map.latLngToContainerPoint([lat, lng]);
       console.log('Calculated screen position:', point);
       
-      // Clear existing timeout
+      // Clear existing timeout if any
       if (hunterLabelTimeout) {
         clearTimeout(hunterLabelTimeout);
+        setHunterLabelTimeout(null);
       }
       
-      // Show label with coordinates for recalculation
+      // Show label with coordinates for recalculation - no timeout
       const labelData = {
         id: hunterId,
         text: text,
@@ -337,15 +326,16 @@ export default function HuntNavigation({
       
       console.log('Setting active hunter label:', labelData);
       setActiveHunterLabel(labelData);
-      
-      // Set timeout to hide label after 3 seconds
-      const timeout = setTimeout(() => {
-        console.log('Hunter label timeout - hiding label');
-        setActiveHunterLabel(null);
-        setHunterLabelTimeout(null);
-      }, 3000);
-      
-      setHunterLabelTimeout(timeout);
+    }
+  };
+
+  // Handle close button click
+  const handleCloseLabel = () => {
+    console.log('Close label button clicked');
+    setActiveHunterLabel(null);
+    if (hunterLabelTimeout) {
+      clearTimeout(hunterLabelTimeout);
+      setHunterLabelTimeout(null);
     }
   };
 
@@ -1183,18 +1173,28 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Hunter Label Tooltip */}
+      {/* Hunter Label Tooltip with Close Button */}
       {activeHunterLabel && (
         <div 
-          className="fixed z-[9999] pointer-events-none"
+          className="fixed z-[9999] pointer-events-auto"
           style={{
             left: `${activeHunterLabel.position.x}px`,
             top: `${activeHunterLabel.position.y - 60}px`,
             transform: 'translate(-50%, 0)'
           }}
         >
-          <div className="bg-black/90 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white">
-            {activeHunterLabel.text}
+          <div className="bg-black/90 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white relative">
+            <div className="flex items-center justify-between">
+              <span>{activeHunterLabel.text}</span>
+              <button
+                onClick={handleCloseLabel}
+                className="ml-3 w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-colors"
+              >
+                <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
             <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black/90"></div>
           </div>
         </div>
