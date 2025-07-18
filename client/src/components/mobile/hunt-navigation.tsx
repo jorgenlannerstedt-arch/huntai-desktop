@@ -438,11 +438,17 @@ export default function HuntNavigation({
                 />
               ))}
 
-              {/* Show all hunting stands with appropriate colors */}
+              {/* Show hunting stands based on arrival status */}
               {huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
-                const showOtherHunters = huntStarted && !isUserStand;
+                
+                // Only show user's own stand before arrival, show all stands after arrival
+                if (!hasArrived && !isUserStand) {
+                  return null;
+                }
+                
+                const showOtherHunters = hasArrived && huntStarted && !isUserStand;
                 
                 return (
                   <Marker
