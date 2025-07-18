@@ -775,8 +775,8 @@ export default function HuntNavigation({
 
 
 
-      {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode */}
-      {!showOverlay && navigationMode && !hasArrived && (
+      {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode and not in Stör ej mode */}
+      {!showOverlay && navigationMode && !hasArrived && huntbaseMode !== 'minimal' && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
@@ -802,8 +802,8 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Arrival Notification - When user has arrived and overlay is hidden */}
-      {!showOverlay && hasArrived && (
+      {/* Arrival Notification - When user has arrived and overlay is hidden and not in Stör ej mode */}
+      {!showOverlay && hasArrived && huntbaseMode !== 'minimal' && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
@@ -826,8 +826,8 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Show Content Button - Only visible when overlay is hidden */}
-      {!showOverlay && (
+      {/* Show Content Button - Only visible when overlay is hidden and not in Stör ej mode */}
+      {!showOverlay && huntbaseMode !== 'minimal' && (
         <div className="absolute top-4 right-4 z-20">
           <button
             onClick={() => setShowOverlay(true)}
