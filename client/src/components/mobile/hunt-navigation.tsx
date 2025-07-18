@@ -140,6 +140,17 @@ export default function HuntNavigation({
     };
   }, []);
 
+  // Update map zoom when huntbaseMode changes
+  useEffect(() => {
+    if (mapRef.current && huntbaseMode === 'full') {
+      const map = mapRef.current;
+      map.setZoom(16); // Zoom to 200m view for circular compass
+    } else if (mapRef.current && huntbaseMode !== 'full') {
+      const map = mapRef.current;
+      map.setZoom(14); // Default zoom
+    }
+  }, [huntbaseMode]);
+
   const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
       // GPS settings based on Huntbase mode
@@ -481,7 +492,7 @@ export default function HuntNavigation({
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
-              zoom={14}
+              zoom={huntbaseMode === 'full' ? 16 : 14}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
@@ -934,13 +945,13 @@ export default function HuntNavigation({
       {huntbaseMode === 'full' && (
         <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
           <div className="relative">
-            {/* Compass Circle - 200px diameter representing 100m radius */}
+            {/* Compass Circle - 200px diameter representing 200m radius */}
             <div 
               className="relative bg-black/20 rounded-full border-2 border-white/40"
               style={{ width: '200px', height: '200px' }}
             >
               {/* Range circles - 100m and 200m */}
-              <div className="absolute inset-8 rounded-full border border-white/20"></div>
+              <div className="absolute inset-12 rounded-full border border-white/20"></div>
               <div className="absolute inset-1 rounded-full border border-white/20"></div>
               
               {/* Cardinal directions */}
@@ -973,12 +984,7 @@ export default function HuntNavigation({
               <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
             </div>
             
-            {/* Compass info below */}
-            <div className="text-center mt-4 px-4 py-2 bg-black/50 rounded-lg">
-              <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
-                {distanceToPass}m till pass
-              </div>
-            </div>
+
           </div>
         </div>
       )}
