@@ -282,7 +282,7 @@ export default function HuntNavigation({
       setWindParticles(prev => {
         const updated = prev.map(particle => ({
           ...particle,
-          progress: particle.progress + 0.0015 * Math.max(windSpeed, 1) // Very slow speed for subtle effect
+          progress: particle.progress + 0.0005 * Math.max(windSpeed, 1) // Extremely slow speed for very subtle effect
         })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
 
         // Add new particles at moderate rate based on wind speed
