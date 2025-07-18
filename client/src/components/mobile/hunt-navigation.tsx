@@ -329,7 +329,8 @@ export default function HuntNavigation({
                   opacity={0.9}
                   dashArray="8, 12"
                   lineCap="round"
-                  className="animate-pulse"
+                  dashOffset="0"
+                  className="animated-dash-line"
                 />
               ))}
 
@@ -423,16 +424,18 @@ export default function HuntNavigation({
             ) : (
               <>
                 {/* Navigation Mode Content - Redesigned layout */}
-                <div className="flex justify-between items-baseline mb-1">
-                  <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
+                <div className="mb-2">
+                  {/* First line: "Navigerar till:" */}
+                  <div className="text-xs text-white/80 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                     Navigerar till:
                   </div>
-                  <div className="flex items-baseline space-x-2">
-                    <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                  {/* Second line: Jaktpass name and distance */}
+                  <div className="flex justify-between items-baseline">
+                    <div className="text-xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
-                    <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {distanceToPass > previousDistance ? '+' : distanceToPass < previousDistance ? '-' : ''}{distanceToPass}m
+                    <div className="text-xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      {distanceToPass < previousDistance ? '<' : distanceToPass > previousDistance ? '>' : ''}{distanceToPass}m
                     </div>
                   </div>
                 </div>
@@ -441,16 +444,19 @@ export default function HuntNavigation({
                 <div className="relative mb-1">
                   {/* Compass strip */}
                   <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '26px' }}>
-                    {/* Thin grey compass lines that move like digital compass */}
+                    {/* Thin grey compass lines that move like digital compass - covering entire strip */}
                     <div 
-                      className="absolute inset-0 transition-transform duration-300"
+                      className="absolute transition-transform duration-300"
                       style={{
-                        transform: `translateX(${(headingToPass / 360) * 100}%)`,
+                        width: '200%',
+                        height: '100%',
+                        left: '-50%',
+                        transform: `translateX(${(headingToPass / 360) * 50}%)`,
                         backgroundImage: `repeating-linear-gradient(90deg, 
                           transparent 0px, 
-                          transparent 18px, 
-                          rgba(156, 163, 175, 0.3) 18px, 
-                          rgba(156, 163, 175, 0.3) 20px)`
+                          transparent 8px, 
+                          rgba(156, 163, 175, 0.4) 8px, 
+                          rgba(156, 163, 175, 0.4) 10px)`
                       }}
                     ></div>
                     

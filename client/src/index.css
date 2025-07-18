@@ -184,6 +184,31 @@ html, body {
   margin: 0;
 }
 
+/* Mobile hunt navigation animations */
+@keyframes dash-flow {
+  0% {
+    stroke-dashoffset: 20;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animated-dash-line {
+  animation: dash-flow 2s linear infinite;
+}
+
+@keyframes slide-in-from-top {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 .trophy-grid > * > * > div:last-child {
   width: 140px !important;
   display: flex !important;
