@@ -231,7 +231,7 @@ export default function HuntNavigation({
           console.log('Navigation mode activated with full slide effect');
         }, 50);
       });
-    }, 750);
+    }, 550);
   };
 
   const handleWifiClick = () => {
@@ -377,7 +377,7 @@ export default function HuntNavigation({
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
-        className={`absolute top-0 left-0 right-0 z-20 transition-all duration-700 ease-in-out ${
+        className={`absolute top-0 left-0 right-0 z-20 transition-all duration-500 ease-in-out ${
           showOverlay && isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
         }`}
         style={{
@@ -466,8 +466,15 @@ export default function HuntNavigation({
                       }}
                     ></div>
                     
-                    {/* White center line */}
-                    <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2 z-10" style={{ height: '35px' }}></div>
+                    {/* White center line - grows when triangle is near */}
+                    <div 
+                      className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
+                      style={{ 
+                        width: Math.abs(headingToPass) < 15 ? '3px' : '1px',
+                        height: Math.abs(headingToPass) < 15 ? '35px' : '25px',
+                        top: Math.abs(headingToPass) < 15 ? '0px' : '5px'
+                      }}
+                    ></div>
                     
                     {/* Orange triangle - positioned based on heading offset */}
                     <div 
