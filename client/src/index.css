@@ -1,6 +1,18 @@
 /* Leaflet CSS imports */
 @import 'leaflet/dist/leaflet.css';
 
+/* Ensure hunting stand markers are clickable */
+.hunting-stand-marker {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 1000 !important;
+}
+
+.hunting-stand-marker > div {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
 /* Material Symbols font import */
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
 
