@@ -17,6 +17,7 @@ export default function HuntNavigationTest() {
       latitude: 59.8586,  // Central Sweden forest area
       longitude: 17.6389
     },
+    address: "Bergvik Skogsområde, 742 91 Östhammar",
     huntingStands: [
       {
         id: "1",

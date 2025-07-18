@@ -19,6 +19,7 @@ interface HuntNavigationProps {
       latitude: number;
       longitude: number;
     };
+    address?: string;
     huntingStands: Array<{
       id: string;
       name: string;
@@ -182,9 +183,14 @@ export default function HuntNavigation({
       >
         <div className="p-6 pt-16">
           <div className="text-left">
-            <h2 className="text-sm font-semibold mb-1 text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+            <h2 className="text-base font-semibold mb-1 text-white" style={{ fontFamily: 'Rockwell, serif' }}>
               Välkommen till {huntData?.title || 'Jakten'}
             </h2>
+            {huntData?.address && (
+              <p className="text-xs text-white/80 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                {huntData.address}
+              </p>
+            )}
             <div className="flex justify-between items-center mb-3">
               <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                 {user?.firstName || 'Användare'} {user?.lastName || ''}
@@ -201,7 +207,8 @@ export default function HuntNavigation({
                 fontFamily: 'Rockwell, serif',
                 paddingTop: '20px',
                 paddingBottom: '16px',
-                height: '56px'
+                height: '56px',
+                fontSize: '16px'
               }}
             >
               {huntData?.assignedPass || 'Ditt pass'}
@@ -216,19 +223,19 @@ export default function HuntNavigation({
           </div>
         </div>
         
-        {/* Pull handle to hide overlay - drawer line */}
+        {/* Pull handle to hide overlay - simple line */}
         <div className="flex justify-center pb-4">
           <button
             onClick={() => setShowOverlay(false)}
-            className="bg-white/80 backdrop-blur-sm px-8 py-2 rounded-full shadow-md"
+            className="py-2"
           >
-            <div className="w-8 h-1 bg-gray-400 rounded-full"></div>
+            <div className="w-10 h-1 bg-white/40 rounded-full"></div>
           </button>
         </div>
       </div>
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-24 left-4 z-20 flex flex-col space-y-4">
+      <div className="absolute bottom-24 left-4 z-20 flex flex-col space-y-6">
         {/* Online/Offline Status */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
