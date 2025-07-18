@@ -1171,14 +1171,14 @@ export default function HuntNavigation({
         <div className="fixed inset-0 pointer-events-none z-[150]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
-            const maxDistance = 250 + (windSpeed * 10); // Much bigger cone with longer travel distance
+            const maxDistance = 180 + (windSpeed * 8); // Particles die before reaching 200m
             const currentDistance = particle.progress * maxDistance;
             
             const x = particle.x + Math.cos(particle.direction) * currentDistance;
             const y = particle.y + Math.sin(particle.direction) * currentDistance;
             
-            // Gentler fade out for better visibility
-            const fadeRate = 0.8; // Consistent fade rate
+            // Fade out particles before they reach 200m
+            const fadeRate = 1.2; // Faster fade to ensure particles die early
             const opacity = Math.max(0, 1 - (particle.progress * fadeRate));
             
             return (
