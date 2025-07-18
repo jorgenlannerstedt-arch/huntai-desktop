@@ -755,7 +755,7 @@ export default function HuntNavigation({
                                 fontSize: '18px'
                               }}
                             >
-                              Visa allt
+                              Visa aktivitet
                             </button>
                           </div>
                         </>
@@ -844,7 +844,7 @@ export default function HuntNavigation({
 
       {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode and not in Stör ej mode */}
       {(() => {
-        const shouldShow = !showOverlay && navigationMode && !hasArrived && huntbaseMode !== 'minimal';
+        const shouldShow = !showOverlay && navigationMode && !hasArrived && (huntbaseMode === 'none' || huntbaseMode === 'full');
         console.log('Navigation Distance visibility:', { showOverlay, navigationMode, hasArrived, huntbaseMode, shouldShow });
         return shouldShow;
       })() && (
@@ -867,6 +867,78 @@ export default function HuntNavigation({
               </div>
               <div className="text-lg font-bold">
                 {distanceToPass}m
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Persistent Compass - Only visible when overlay is hidden and in "Visa aktivitet" mode and not arrived */}
+      {(() => {
+        const shouldShow = !showOverlay && navigationMode && !hasArrived && huntbaseMode === 'full';
+        console.log('Persistent Compass visibility:', { showOverlay, navigationMode, hasArrived, huntbaseMode, shouldShow });
+        return shouldShow;
+      })() && (
+        <div className="absolute bottom-24 left-4 right-4 z-20">
+          <div 
+            className="rounded-lg px-3 py-2"
+            style={{ 
+              background: 'rgba(80, 62, 39, 0.9)',
+              backdropFilter: 'blur(4px)',
+              filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4))'
+            }}
+          >
+            {/* Compass strip */}
+            <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '35px' }}>
+              {/* Thin grey compass lines that move like digital compass - covering entire strip */}
+              <div 
+                className="absolute transition-transform duration-300"
+                style={{
+                  width: '500%',
+                  height: '100%',
+                  left: '-200%',
+                  transform: `translateX(${(headingToPass / 360) * 50}%)`,
+                  backgroundImage: `repeating-linear-gradient(90deg, 
+                    rgba(156, 163, 175, 0.15) 0px, 
+                    rgba(156, 163, 175, 0.15) 1px, 
+                    transparent 1px, 
+                    transparent 19px)`
+                }}
+              ></div>
+              
+              {/* White center line - grows when triangle is near */}
+              <div 
+                className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
+                style={{ 
+                  width: Math.abs(headingToPass) < 20 ? '4px' : '1px',
+                  height: Math.abs(headingToPass) < 20 ? '35px' : '25px',
+                  top: Math.abs(headingToPass) < 20 ? '0px' : '5px'
+                }}
+              ></div>
+              
+              {/* Red triangle - positioned based on heading offset */}
+              <div 
+                className="absolute transition-transform duration-300 z-20"
+                style={{
+                  left: '50%',
+                  bottom: '0px',
+                  transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
+                }}
+              >
+                <svg width="22" height="35" viewBox="0 0 22 35" style={{ display: 'block' }}>
+                  <path 
+                    d="M11 2 C10 2 9 2.5 8 4 L0 35 L22 35 L14 4 C13 2.5 12 2 11 2 Z"
+                    fill="#dc2626"
+                    stroke="none"
+                  />
+                </svg>
+              </div>
+            </div>
+          
+            {/* Destination text under compass center line */}
+            <div className="text-center mt-1">
+              <div className="text-xs text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                {huntData?.assignedPass || 'Hangaren'}
               </div>
             </div>
           </div>
@@ -903,7 +975,7 @@ export default function HuntNavigation({
 
       {/* Show Content Button - Only visible when overlay is hidden and not in Stör ej mode */}
       {(() => {
-        const shouldShow = !showOverlay && huntbaseMode !== 'minimal';
+        const shouldShow = !showOverlay && (huntbaseMode === 'none' || huntbaseMode === 'full');
         console.log('Show Content Button visibility:', { showOverlay, huntbaseMode, shouldShow });
         return shouldShow;
       })() && (
