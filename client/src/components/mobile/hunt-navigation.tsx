@@ -42,7 +42,7 @@ export default function HuntNavigation({
   const [showOverlay, setShowOverlay] = useState(true);
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [showWifiLabel, setShowWifiLabel] = useState(false);
-  const [isAnimated, setIsAnimated] = useState(false);
+  const [isAnimated, setIsAnimated] = useState(true);
   const [navigationMode, setNavigationMode] = useState(false);
   const [distanceToPass, setDistanceToPass] = useState(0);
   const [previousDistance, setPreviousDistance] = useState(0);
@@ -220,16 +220,18 @@ export default function HuntNavigation({
     // First slide out the current content completely
     setIsAnimated(false);
     
-    // After full slide out completes, switch to navigation mode
+    // After slide out animation completes, switch to navigation mode
     setTimeout(() => {
       setNavigationMode(true);
       
-      // Then slide in the navigation content from top
-      setTimeout(() => {
-        setIsAnimated(true);
-        console.log('Navigation mode activated with full slide effect');
-      }, 100);
-    }, 700);
+      // Small delay to ensure DOM updates, then slide in
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          setIsAnimated(true);
+          console.log('Navigation mode activated with full slide effect');
+        }, 50);
+      });
+    }, 750);
   };
 
   const handleWifiClick = () => {
@@ -376,8 +378,8 @@ export default function HuntNavigation({
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
         className={`absolute top-0 left-0 right-0 z-20 transition-all duration-700 ease-in-out ${
-          showOverlay ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
-        } ${isAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full'}`}
+          showOverlay && isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+        }`}
         style={{
           background: 'rgba(100, 82, 59, 0.85)',
           backdropFilter: 'blur(4px)'
