@@ -482,8 +482,8 @@ export default function HuntNavigation({
                     </div>
                   </div>
                   
-                  {/* Hunting pass name under the compass strip - very tight spacing */}
-                  <div className="text-center -mt-0.5">
+                  {/* Hunting pass name under the compass strip - positioned below */}
+                  <div className="text-center mt-1">
                     <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
