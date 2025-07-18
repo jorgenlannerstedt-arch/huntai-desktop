@@ -1,16 +1,37 @@
-import React from 'react';
-
 export default function MobileAppSimple() {
   console.log('MobileAppSimple component rendered');
   
   return (
-    <div className="fixed inset-0 bg-blue-100 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold text-blue-800 mb-4">Mobile App Test</h1>
-        <p className="text-blue-600 mb-4">This is a simple mobile app test</p>
+    <div style={{ 
+      position: 'fixed', 
+      top: 0, 
+      left: 0, 
+      right: 0, 
+      bottom: 0, 
+      backgroundColor: '#3b82f6', 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center' 
+    }}>
+      <div style={{ textAlign: 'center', color: 'white' }}>
+        <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '16px' }}>
+          Mobile App Test
+        </h1>
+        <p style={{ fontSize: '18px', marginBottom: '16px' }}>
+          This is a simple mobile app test
+        </p>
         <button 
           onClick={() => console.log('Button clicked')}
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold"
+          style={{ 
+            backgroundColor: '#1e40af', 
+            color: 'white', 
+            padding: '12px 24px', 
+            borderRadius: '8px', 
+            border: 'none',
+            fontSize: '16px',
+            fontWeight: 'bold',
+            cursor: 'pointer'
+          }}
         >
           Test Button
         </button>

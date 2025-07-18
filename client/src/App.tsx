@@ -69,18 +69,30 @@ function Router() {
 }
 
 function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <HuntingModeProvider>
-          <div className="min-h-screen">
-            <Toaster />
-            <Router />
-          </div>
-        </HuntingModeProvider>
-      </TooltipProvider>
-    </QueryClientProvider>
-  );
+  console.log('App component rendered');
+  
+  try {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <HuntingModeProvider>
+            <div className="min-h-screen">
+              <Toaster />
+              <Router />
+            </div>
+          </HuntingModeProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
+    );
+  } catch (error) {
+    console.error('App component error:', error);
+    return (
+      <div style={{ color: 'red', padding: '20px' }}>
+        <h1>App Error</h1>
+        <p>{error instanceof Error ? error.message : 'Unknown error'}</p>
+      </div>
+    );
+  }
 }
 
 export default App;
