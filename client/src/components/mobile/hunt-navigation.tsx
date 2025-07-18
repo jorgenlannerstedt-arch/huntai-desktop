@@ -253,9 +253,7 @@ export default function HuntNavigation({
               attributionControl={false}
               style={{ 
                 height: '100vh', 
-                width: '100vw',
-                transform: navigationMode ? `rotate(${-headingToPass}deg)` : 'rotate(0deg)',
-                transition: 'transform 0.5s ease-in-out'
+                width: '100vw'
               }}
               ref={mapRef}
             >
@@ -339,7 +337,7 @@ export default function HuntNavigation({
                 </Marker>
               ))}
 
-              {/* Dotted line between user and hunting pass - Only show in navigation mode */}
+              {/* Static dotted line between user and hunting pass - Only show in navigation mode */}
               {navigationMode && userLocation && huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
                 <Polyline
                   key={`navigation-line-${stand.id}`}
@@ -352,6 +350,7 @@ export default function HuntNavigation({
                   opacity={0.9}
                   dashArray="8, 12"
                   lineCap="round"
+                  interactive={false}
                 />
               ))}
             </MapContainer>
@@ -428,38 +427,65 @@ export default function HuntNavigation({
                   </div>
                 </div>
                 
-                {/* Compass Navigation Bar - Inside the top box */}
-                <div className="bg-gray-800 flex items-center justify-center relative rounded-sm" style={{ height: '26px' }}>
-                  {/* White center line */}
-                  <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
-                  
-                  {/* Static orange triangle compass - fills full height */}
-                  <div 
-                    className="absolute"
-                    style={{
-                      left: '50%',
-                      top: '2px',
-                      transform: 'translateX(-50%)'
-                    }}
-                  >
-                    <div style={{
-                      width: '0',
-                      height: '0',
-                      borderLeft: '10px solid transparent',
-                      borderRight: '10px solid transparent',
-                      borderBottom: '22px solid #f97316'
-                    }}></div>
+                {/* Compass Navigation Bar with surrounding directions */}
+                <div className="relative">
+                  {/* Compass directions around the strip */}
+                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    left: '50%',
+                    top: '-18px',
+                    transform: `translateX(-50%) rotate(${headingToPass}deg)`
+                  }}>
+                    <span>N</span>
                   </div>
-                </div>
-                
-                {/* Compass directions below the strip */}
-                <div className="flex justify-between text-xs text-white/80 mt-2 px-4" style={{ fontFamily: 'Rockwell, serif' }}>
-                  <span>W</span>
-                  <span>N</span>
-                  <span>E</span>
-                </div>
-                <div className="flex justify-center text-xs text-white/80 -mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                  <span>S</span>
+                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    right: '-12px',
+                    top: '50%',
+                    transform: `translateY(-50%) rotate(${headingToPass}deg)`
+                  }}>
+                    <span>E</span>
+                  </div>
+                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    left: '50%',
+                    bottom: '-18px',
+                    transform: `translateX(-50%) rotate(${headingToPass}deg)`
+                  }}>
+                    <span>S</span>
+                  </div>
+                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    left: '-12px',
+                    top: '50%',
+                    transform: `translateY(-50%) rotate(${headingToPass}deg)`
+                  }}>
+                    <span>W</span>
+                  </div>
+                  
+                  {/* Compass strip */}
+                  <div className="bg-gray-800 flex items-center justify-center relative rounded-sm" style={{ height: '26px' }}>
+                    {/* White center line */}
+                    <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
+                    
+                    {/* Orange triangle - positioned based on heading offset */}
+                    <div 
+                      className="absolute transition-transform duration-300"
+                      style={{
+                        left: `${50 + (headingToPass / 360) * 50}%`,
+                        top: '2px',
+                        transform: 'translateX(-50%)'
+                      }}
+                    >
+                      <div style={{
+                        width: '0',
+                        height: '0',
+                        borderLeft: '10px solid transparent',
+                        borderRight: '10px solid transparent',
+                        borderBottom: '22px solid #f97316'
+                      }}></div>
+                    </div>
+                  </div>
                 </div>
               </>
             )}
