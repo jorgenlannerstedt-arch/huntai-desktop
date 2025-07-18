@@ -451,8 +451,25 @@ export default function HuntNavigation({
     // Hide overlay when selecting any mode
     setShowOverlay(false);
     
-    // Note: User will use "Find my location" button for centering, no auto-zoom
-    // Note: GPS tracking removed to prevent automatic map centering
+    // Now implement mode-specific functionality based on user's choice
+    if (mode === 'minimal') {
+      // "Stör ej" mode - minimal functionality, reduce distractions
+      console.log('User chose "Stör ej" mode - implementing minimal functionality');
+      // Start minimal GPS tracking (less frequent updates)
+      startGPSTracking();
+    } else if (mode === 'full') {
+      // "Visa aktivitet" mode - full functionality with all features
+      console.log('User chose "Visa aktivitet" mode - implementing full functionality');
+      // Start enhanced GPS tracking for live tracking
+      startGPSTracking();
+      // Simulate hunt start after user chooses full mode
+      setTimeout(() => {
+        setHuntStarted(true);
+        setTimeout(() => {
+          setHuntOfficiallyStarted(true);
+        }, 3000);
+      }, 2000);
+    }
   };
 
   const toggleHuntbaseMode = () => {
@@ -866,18 +883,7 @@ export default function HuntNavigation({
                           console.log('Development: Simulating arrival at hunting pass');
                           setHasArrived(true);
                           setArrivalTime(new Date());
-                          
-                          // Simulate hunt leader notification and hunt start after delay
-                          setTimeout(() => {
-                            setHuntStarted(true);
-                            // Hunt leader notified, hunt starting soon
-                            
-                            // Show Huntbase options after another delay
-                            setTimeout(() => {
-                              setShowHuntbaseOptions(true);
-                              // Showing Huntbase usage options
-                            }, 3000);
-                          }, 2000);
+                          // Wait for user's mode choice - don't start hunt or show options automatically
                         }}
                         className="bg-red-500 hover:bg-red-600 text-white text-xs px-2 py-1 rounded"
                         style={{ fontFamily: 'Rockwell, serif' }}
@@ -935,10 +941,11 @@ export default function HuntNavigation({
                       }`} style={{ fontFamily: 'Rockwell, serif' }}>
                         <MessageCircle className="w-5 h-5 mr-2" />
                         {huntOfficiallyStarted ? 'Jakten har startat' : 
-                         huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                         huntStarted ? 'Jakten startar inom kort' : 
+                         huntbaseMode !== 'none' ? 'Du har anlänt!' : 'Anmäler ankomst...'}
                       </div>
-                      {/* Show Huntbase question after hunt starts */}
-                      {huntStarted && (
+                      {/* Show Huntbase question immediately when arrived, but only if no mode chosen */}
+                      {huntbaseMode === 'none' && (
                         <>
                           <div className="text-center mt-2">
                             <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
