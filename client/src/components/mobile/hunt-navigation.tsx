@@ -541,64 +541,6 @@ export default function HuntNavigation({
                   Klicka för att hitta till ditt pass
                 </div>
               </>
-            ) : hasArrived ? (
-              <>
-                {/* Arrival Mode - User has reached their assigned pass */}
-                <div className="text-center mb-4">
-                  <div className="text-green-400 mb-2">
-                    <div className="w-16 h-16 mx-auto mb-2 bg-green-500 rounded-full flex items-center justify-center">
-                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"></path>
-                      </svg>
-                    </div>
-                  </div>
-                  <h2 className="text-lg font-bold text-white mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                    Du har anlänt!
-                  </h2>
-                  <p className="text-sm text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-                    {huntData?.assignedPass || 'Ditt pass'}
-                  </p>
-                  {arrivalTime && (
-                    <p className="text-xs text-white/60" style={{ fontFamily: 'Rockwell, serif' }}>
-                      Ankomst: {arrivalTime.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}
-                    </p>
-                  )}
-                </div>
-
-                {/* Arrival Actions */}
-                <div className="space-y-3">
-                  <button
-                    className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg transition-colors duration-200"
-                    style={{ 
-                      fontFamily: 'Rockwell, serif',
-                      paddingTop: '20px',
-                      paddingBottom: '16px',
-                      height: '56px',
-                      fontSize: '16px'
-                    }}
-                  >
-                    Börja jakt
-                  </button>
-                  
-                  <button
-                    onClick={() => {
-                      setNavigationMode(false);
-                      setHasArrived(false);
-                      setArrivalTime(null);
-                    }}
-                    className="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
-                    style={{ 
-                      fontFamily: 'Rockwell, serif',
-                      paddingTop: '16px',
-                      paddingBottom: '12px',
-                      height: '48px',
-                      fontSize: '14px'
-                    }}
-                  >
-                    Tillbaka till start
-                  </button>
-                </div>
-              </>
             ) : (
               <>
                 {/* Navigation Mode Content - Redesigned layout */}
@@ -651,7 +593,7 @@ export default function HuntNavigation({
                   {/* Status when arrived */}
                   {hasArrived && (
                     <div className="text-sm text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                      Status: {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                      {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
                     </div>
                   )}
                 </div>
