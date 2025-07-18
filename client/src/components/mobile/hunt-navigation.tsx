@@ -205,14 +205,12 @@ export default function HuntNavigation({
 
   // Update hunter label position when map moves - use useCallback to handle dependencies
   const updateHunterLabelPosition = useCallback(() => {
-    console.log('updateHunterLabelPosition called', { activeHunterLabel, hasMap: !!mapRef.current });
     if (mapRef.current && activeHunterLabel && activeHunterLabel.coordinates) {
       const map = mapRef.current;
       const labelPoint = map.latLngToContainerPoint([
         activeHunterLabel.coordinates.lat, 
         activeHunterLabel.coordinates.lng
       ]);
-      console.log('Updating label position:', { old: activeHunterLabel.position, new: { x: labelPoint.x, y: labelPoint.y } });
       setActiveHunterLabel(prev => prev ? {
         ...prev,
         position: { x: labelPoint.x, y: labelPoint.y }
@@ -222,9 +220,7 @@ export default function HuntNavigation({
 
   // Handle map click to close labels - use useCallback to avoid stale closures
   const handleMapClick = useCallback(() => {
-    console.log('Map clicked - checking for active label:', activeHunterLabel);
     if (activeHunterLabel) {
-      console.log('Closing active hunter label from map click');
       setActiveHunterLabel(null);
       if (hunterLabelTimeout) {
         clearTimeout(hunterLabelTimeout);
@@ -317,11 +313,9 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with close button (no timeout)
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
-    console.log('handleHunterClick called:', { hunterId, text, lat, lng });
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
-      console.log('Calculated screen position:', point);
       
       // Clear existing timeout if any
       if (hunterLabelTimeout) {
@@ -337,14 +331,12 @@ export default function HuntNavigation({
         coordinates: { lat, lng } // Store original coordinates
       };
       
-      console.log('Setting active hunter label:', labelData);
       setActiveHunterLabel(labelData);
     }
   };
 
   // Handle close button click
   const handleCloseLabel = () => {
-    console.log('Close label button clicked');
     setActiveHunterLabel(null);
     if (hunterLabelTimeout) {
       clearTimeout(hunterLabelTimeout);
@@ -355,7 +347,6 @@ export default function HuntNavigation({
   // Duplicate function removed - using the one defined earlier
 
   const findMyLocation = (isInitial = false) => {
-    console.log('findMyLocation called:', { isInitial, huntbaseMode });
     if (navigator.geolocation) {
       // GPS settings based on Huntbase mode
       const isPowerSave = huntbaseMode === 'minimal';
@@ -376,14 +367,10 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
           
-          const modeText = isPowerSave ? '[Stör ej - Minimal GPS]' : (isHighFrequency ? '[Live Mode - Hög GPS]' : '[Standard GPS]');
-          console.log('GPS updated:', modeText, new Date().toLocaleTimeString());
-          
           // Only center map when user explicitly clicks "Find My Location" button
           if (mapRef.current && !isInitial) {
             // Manual "Find My Location" button - center on user
             mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
-            console.log('Manual location centering:', newLocation);
           }
         },
         (error) => {
@@ -787,7 +774,6 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
-                        console.log('Hunter marker clicked:', stand.id, stand.name);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
