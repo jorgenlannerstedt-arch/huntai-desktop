@@ -802,12 +802,13 @@ export default function HuntNavigation({
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
-        className={`absolute top-0 left-0 right-0 z-[90] transition-all duration-500 ease-in-out ${
+        className={`absolute top-0 left-0 right-0 z-[90] transition-all duration-500 ease-in-out pointer-events-none ${
           showOverlay && isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
         }`}
         style={{
           background: 'rgba(100, 82, 59, 0.85)',
-          backdropFilter: 'blur(4px)'
+          backdropFilter: 'blur(4px)',
+          pointerEvents: showOverlay && isAnimated ? 'auto' : 'none'
         }}
       >
         <div className="p-4 pt-16">
