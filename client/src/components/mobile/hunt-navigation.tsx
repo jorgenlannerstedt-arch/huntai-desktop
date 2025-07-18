@@ -712,7 +712,7 @@ export default function HuntNavigation({
                       >
                         <svg width="22" height="35" viewBox="0 0 22 35" style={{ display: 'block' }}>
                           <path 
-                            d="M11 4 C8.5 4 6.5 5.5 5 8 L0 35 L22 35 L17 8 C15.5 5.5 13.5 4 11 4 Z"
+                            d="M11 2 C10 2 9 2.5 8 4 L0 35 L22 35 L14 4 C13 2.5 12 2 11 2 Z"
                             fill="#dc2626"
                             stroke="none"
                           />
