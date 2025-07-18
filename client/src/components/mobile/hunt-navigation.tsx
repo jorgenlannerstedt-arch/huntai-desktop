@@ -762,14 +762,14 @@ export default function HuntNavigation({
 
                 
                 // Show user's stand always
-                // Show other hunters only after hunt has started and not in minimal mode
+                // Show other hunters when in full mode (after hunt options are shown)
                 if (!isUserStand) {
                   // Hide other hunters in minimal mode
                   if (huntbaseMode === 'minimal') {
                     return null;
                   }
-                  // Show other hunters after hunt has started
-                  if (!huntStarted) {
+                  // Show other hunters in full mode (after hunt has started or hunt options are shown)
+                  if (huntbaseMode !== 'full' && !huntStarted) {
                     return null;
                   }
                 }
