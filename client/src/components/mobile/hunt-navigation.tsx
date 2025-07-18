@@ -282,11 +282,11 @@ export default function HuntNavigation({
       setWindParticles(prev => {
         const updated = prev.map(particle => ({
           ...particle,
-          progress: particle.progress + 0.0005 * Math.max(windSpeed, 1) // Extremely slow speed for very subtle effect
+          progress: particle.progress + Math.max(0.0002 * windSpeed, 0.0001) // Speed based on actual wind - very slow for light winds
         })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
 
-        // Add new particles at moderate rate based on wind speed
-        const spawnRate = 0.2 + (windSpeed / 40); // 20-35% chance based on wind speed
+        // Add new particles based on actual wind speed - much fewer for light winds
+        const spawnRate = Math.max(0.05 + (windSpeed / 30), 0.08); // 5-40% chance, very low for light winds
         if (Math.random() < spawnRate) {
           updated.push(createWindParticle());
         }
