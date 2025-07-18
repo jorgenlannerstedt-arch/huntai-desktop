@@ -49,6 +49,8 @@ export default function HuntNavigation({
   const [headingToPass, setHeadingToPass] = useState(0);
   const [hasArrived, setHasArrived] = useState(false);
   const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
+  const [huntStarted, setHuntStarted] = useState(false);
+  const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -222,11 +224,25 @@ export default function HuntNavigation({
       console.log('User has arrived at assigned pass!');
       setHasArrived(true);
       setArrivalTime(new Date());
+      
+      // Simulate hunt leader notification and hunt start after delay
+      setTimeout(() => {
+        setHuntStarted(true);
+        console.log('Hunt leader notified, hunt starting soon');
+        
+        // Show Huntbase options after another delay
+        setTimeout(() => {
+          setShowHuntbaseOptions(true);
+          console.log('Showing Huntbase usage options');
+        }, 3000);
+      }, 2000);
     } else if (roundedDistance > 20 && hasArrived) {
       // Reset if user moves away significantly
       console.log('User has moved away from pass');
       setHasArrived(false);
       setArrivalTime(null);
+      setHuntStarted(false);
+      setShowHuntbaseOptions(false);
     }
     
     // Animate to navigation mode with full slide effect
@@ -355,28 +371,38 @@ export default function HuntNavigation({
                 />
               ))}
 
-              {/* Show only the assigned hunting stand */}
-              {huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
-                <Marker
-                  key={stand.id}
-                  position={[stand.latitude, stand.longitude]}
-                  icon={L.divIcon({
-                    className: 'hunting-stand-marker',
-                    html: `<div style="
-                      background-color: #ea580c; 
-                      width: 24px; 
-                      height: 24px; 
-                      border-radius: 50%; 
-                      border: 3px solid white; 
-                      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-                    "></div>`,
-                    iconSize: [24, 24],
-                    iconAnchor: [12, 12]
-                  })}
-                >
-                  <Popup>Ditt pass: {stand.name}</Popup>
-                </Marker>
-              ))}
+              {/* Show all hunting stands with appropriate colors */}
+              {huntData.huntingStands?.map((stand) => {
+                const isUserStand = stand.name === huntData.assignedPass;
+                const isUserArrived = isUserStand && hasArrived;
+                const showOtherHunters = huntStarted && !isUserStand;
+                
+                return (
+                  <Marker
+                    key={stand.id}
+                    position={[stand.latitude, stand.longitude]}
+                    icon={L.divIcon({
+                      className: 'hunting-stand-marker',
+                      html: `<div style="
+                        background-color: ${isUserArrived ? '#22c55e' : (showOtherHunters ? '#22c55e' : '#ea580c')}; 
+                        width: 24px; 
+                        height: 24px; 
+                        border-radius: 50%; 
+                        border: 3px solid white; 
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                      "></div>`,
+                      iconSize: [24, 24],
+                      iconAnchor: [12, 12]
+                    })}
+                  >
+                    <Popup>
+                      {isUserStand ? 'Ditt pass: ' : 'Jägare vid: '}{stand.name}
+                      {isUserArrived && ' (Du är här)'}
+                      {showOtherHunters && ' (Jägare på plats)'}
+                    </Popup>
+                  </Marker>
+                );
+              })}
 
 
             </MapContainer>
@@ -504,19 +530,28 @@ export default function HuntNavigation({
               <>
                 {/* Navigation Mode Content - Redesigned layout */}
                 <div className="mb-2">
-                  {/* First line: "Navigerar till:" */}
+                  {/* First line: "Navigerar till:" or "Du är framme vid pass:" */}
                   <div className="text-xs text-white/80 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                    Navigerar till:
+                    {hasArrived ? 'Du är framme vid pass:' : 'Navigerar till:'}
                   </div>
-                  {/* Second line: Jaktpass name and distance */}
+                  {/* Second line: Jaktpass name and distance/status */}
                   <div className="flex justify-between items-baseline">
                     <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
-                    <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {distanceToPass}m
-                    </div>
+                    {!hasArrived && (
+                      <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                        {distanceToPass}m
+                      </div>
+                    )}
                   </div>
+                  
+                  {/* Status when arrived */}
+                  {hasArrived && (
+                    <div className="text-sm text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                      Status: {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                    </div>
+                  )}
                 </div>
                 
                 {/* Compass Navigation Bar - closer to close drawer */}
@@ -591,7 +626,55 @@ export default function HuntNavigation({
         </div>
       </div>
 
-
+      {/* Huntbase Options Area - Slides in after hunt starts */}
+      {showHuntbaseOptions && (
+        <div 
+          className={`absolute left-0 right-0 z-19 transition-all duration-700 ease-in-out ${
+            showOverlay ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+          }`}
+          style={{
+            top: showOverlay ? '220px' : '0px', // Position below main overlay when visible
+            background: 'rgba(100, 82, 59, 0.85)',
+            backdropFilter: 'blur(4px)'
+          }}
+        >
+          <div className="p-4">
+            <div className="text-center mb-3">
+              <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                Hur vill du använda Huntbase?
+              </p>
+            </div>
+            
+            <div className="flex space-x-3">
+              <button
+                className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
+                style={{ 
+                  fontFamily: 'Rockwell, serif',
+                  paddingTop: '16px',
+                  paddingBottom: '12px',
+                  height: '48px',
+                  fontSize: '14px'
+                }}
+              >
+                Stör ej
+              </button>
+              
+              <button
+                className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
+                style={{ 
+                  fontFamily: 'Rockwell, serif',
+                  paddingTop: '16px',
+                  paddingBottom: '12px',
+                  height: '48px',
+                  fontSize: '14px'
+                }}
+              >
+                Visa alla aktiviteter
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode */}
       {!showOverlay && navigationMode && !hasArrived && (
