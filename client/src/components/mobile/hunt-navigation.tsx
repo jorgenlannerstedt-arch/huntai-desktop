@@ -257,10 +257,10 @@ export default function HuntNavigation({
     const createWindParticle = () => {
       const id = Math.random().toString(36).substr(2, 9);
       
-      // Create wind spread based on wind speed - more conservative spread
-      const baseSpread = 10; // Base spread in degrees
+      // Create wind spread based on wind speed - much bigger cone
+      const baseSpread = 30; // Base spread in degrees
       const speedMultiplier = Math.min(windSpeed / 15, 1); // Normalize wind speed more conservatively
-      const windSpread = baseSpread + (speedMultiplier * 15); // 10-25 degree spread
+      const windSpread = baseSpread + (speedMultiplier * 40); // 30-70 degree spread
       
       // Add random spread around main wind direction
       const spreadAngle = (Math.random() - 0.5) * windSpread;
@@ -282,7 +282,7 @@ export default function HuntNavigation({
       setWindParticles(prev => {
         const updated = prev.map(particle => ({
           ...particle,
-          progress: particle.progress + 0.008 * windSpeed // Speed based on wind speed
+          progress: particle.progress + 0.003 * Math.max(windSpeed, 1) // Much slower speed, minimum movement
         })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
 
         // Add new particles at moderate rate based on wind speed
@@ -1171,7 +1171,7 @@ export default function HuntNavigation({
         <div className="fixed inset-0 pointer-events-none z-[150]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
-            const maxDistance = 120 + (windSpeed * 5); // More conservative distance variation
+            const maxDistance = 250 + (windSpeed * 10); // Much bigger cone with longer travel distance
             const currentDistance = particle.progress * maxDistance;
             
             const x = particle.x + Math.cos(particle.direction) * currentDistance;
