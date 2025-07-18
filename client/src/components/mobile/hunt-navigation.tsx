@@ -50,6 +50,7 @@ export default function HuntNavigation({
   const [hasArrived, setHasArrived] = useState(false);
   const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
   const [huntStarted, setHuntStarted] = useState(false);
+  const [huntOfficiallyStarted, setHuntOfficiallyStarted] = useState(false);
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
@@ -563,9 +564,10 @@ export default function HuntNavigation({
               <>
                 {/* Navigation Mode Content - Redesigned layout */}
                 <div className="mb-2">
-                  {/* Development Button - Only show before arrival */}
-                  {!hasArrived && (
-                    <div className="mb-2">
+                  {/* Development Buttons */}
+                  <div className="mb-2 flex gap-2">
+                    {/* Arrival Button - Only show before arrival */}
+                    {!hasArrived && (
                       <button
                         onClick={() => {
                           console.log('Development: Simulating arrival at hunting pass');
@@ -589,8 +591,22 @@ export default function HuntNavigation({
                       >
                         Anlänt
                       </button>
-                    </div>
-                  )}
+                    )}
+                    
+                    {/* Hunt Leader Start Button - Only show after hunt started but not officially started */}
+                    {huntStarted && !huntOfficiallyStarted && (
+                      <button
+                        onClick={() => {
+                          console.log('Development: Hunt leader officially starting hunt');
+                          setHuntOfficiallyStarted(true);
+                        }}
+                        className="bg-green-500 hover:bg-green-600 text-white text-xs px-2 py-1 rounded"
+                        style={{ fontFamily: 'Rockwell, serif' }}
+                      >
+                        Jaktledare startar
+                      </button>
+                    )}
+                  </div>
                   
                   {/* Pass name line - different layout for arrived vs navigating */}
                   {hasArrived ? (
@@ -623,7 +639,8 @@ export default function HuntNavigation({
                     <div>
                       <div className="flex items-center text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
                         <MessageCircle className="w-5 h-5 mr-2" />
-                        {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                        {huntOfficiallyStarted ? 'Jakten startad, skitjakt!' : 
+                         huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
                       </div>
                       {/* Show Huntbase question after hunt starts */}
                       {huntStarted && (
