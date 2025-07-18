@@ -507,9 +507,7 @@ export default function HuntNavigation({
   };
 
   const handlePassClick = () => {
-    console.log('handlePassClick called', { userLocation, huntData: huntData?.huntingStands });
     if (!userLocation || !huntData?.huntingStands) {
-      console.log('Missing userLocation or huntingStands');
       return;
     }
     
@@ -549,12 +547,12 @@ export default function HuntNavigation({
       // Simulate hunt leader notification and hunt start after delay
       setTimeout(() => {
         setHuntStarted(true);
-        console.log('Hunt leader notified, hunt starting soon');
+        // Hunt leader notified, hunt starting soon
         
         // Show Huntbase options after another delay
         setTimeout(() => {
           setShowHuntbaseOptions(true);
-          console.log('Showing Huntbase usage options');
+          // Showing Huntbase usage options
         }, 3000);
         
         // Start hunt officially after 5 seconds and trigger pulse animation + signal frame
@@ -576,7 +574,7 @@ export default function HuntNavigation({
       }, 2000);
     } else if (roundedDistance > 20 && hasArrived) {
       // Reset if user moves away significantly
-      console.log('User has moved away from pass');
+      // User has moved away from pass
       setHasArrived(false);
       setArrivalTime(null);
       setHuntStarted(false);
@@ -584,7 +582,7 @@ export default function HuntNavigation({
     }
     
     // Animate to navigation mode with full slide effect
-    console.log('Activating navigation mode');
+    // Activating navigation mode
     
     // First slide out the current content completely
     setIsAnimated(false);
@@ -597,18 +595,16 @@ export default function HuntNavigation({
       requestAnimationFrame(() => {
         setTimeout(() => {
           setIsAnimated(true);
-          console.log('Navigation mode activated with full slide effect');
+          // Navigation mode activated with full slide effect
         }, 50);
       });
     }, 550);
   };
 
   const handleWifiClick = () => {
-    console.log('WiFi button clicked, isOnline:', isOnline, 'showWifiLabel:', showWifiLabel);
     setShowWifiLabel(true);
     setTimeout(() => {
       setShowWifiLabel(false);
-      console.log('WiFi label hidden');
     }, 2000);
   };
 
@@ -632,10 +628,7 @@ export default function HuntNavigation({
           />
         )}
         {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
-        {(() => {
-          const shouldDim = huntbaseMode === 'minimal';
-          console.log('Dimming overlay - huntbaseMode:', huntbaseMode, 'shouldDim:', shouldDim);
-          return shouldDim && (
+        {huntbaseMode === 'minimal' && (
             <div 
               className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
               style={{ 
@@ -647,8 +640,7 @@ export default function HuntNavigation({
                 WebkitBackdropFilter: 'brightness(0.7)'
               }}
             />
-          );
-        })()}
+        )}
         
         {/* Real Map Background with Leaflet */}
         <div className="absolute inset-0 z-0">
@@ -1191,11 +1183,7 @@ export default function HuntNavigation({
       )}
 
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
-      {(() => {
-        const shouldShow = !showOverlay && hasArrived && huntbaseMode === 'none';
-        console.log('Arrival Notification visibility:', { showOverlay, hasArrived, huntbaseMode, shouldShow });
-        return shouldShow;
-      })() && (
+      {!showOverlay && hasArrived && huntbaseMode === 'none' && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
@@ -1219,11 +1207,7 @@ export default function HuntNavigation({
       )}
 
       {/* Show Content Button - Only visible when overlay is hidden and not in full mode or Stör ej mode */}
-      {(() => {
-        const shouldShow = !showOverlay && huntbaseMode === 'none';
-        console.log('Show Content Button visibility:', { showOverlay, huntbaseMode, shouldShow });
-        return shouldShow;
-      })() && (
+      {!showOverlay && huntbaseMode === 'none' && (
         <div className="absolute top-4 right-4 z-20">
           <button
             onClick={() => setShowOverlay(true)}
@@ -1241,7 +1225,7 @@ export default function HuntNavigation({
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              console.log('Toggle button clicked, current mode:', huntbaseMode);
+              // Toggle button clicked
               toggleHuntbaseMode(); // Go to full mode
             }}
             className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"

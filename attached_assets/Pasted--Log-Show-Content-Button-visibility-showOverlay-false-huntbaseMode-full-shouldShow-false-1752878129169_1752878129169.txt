@@ -1,0 +1,751 @@
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
+[Log] Dimming overlay - huntbaseMode: – "full" – "shouldDim:" – false (hunt-navigation.tsx, line 477)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1152)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "full", …} (hunt-navigation.tsx, line 1376)
+{showOverlay: false, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "full", shouldShow: false} (hunt-navigation.tsx, line 1426)
