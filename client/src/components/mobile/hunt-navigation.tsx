@@ -208,9 +208,23 @@ export default function HuntNavigation({
       map.on('move', onMove);
       map.on('zoom', onMove);
       
+      // Close hunter label when clicking on map (outside markers)
+      const onMapClick = () => {
+        if (activeHunterLabel) {
+          setActiveHunterLabel(null);
+          if (hunterLabelTimeout) {
+            clearTimeout(hunterLabelTimeout);
+            setHunterLabelTimeout(null);
+          }
+        }
+      };
+      
+      map.on('click', onMapClick);
+      
       return () => {
         map.off('move', onMove);
         map.off('zoom', onMove);
+        map.off('click', onMapClick);
       };
     }
   }, [userLocation]);
@@ -236,6 +250,7 @@ export default function HuntNavigation({
       // Set timeout to hide label after 3 seconds
       const timeout = setTimeout(() => {
         setActiveHunterLabel(null);
+        setHunterLabelTimeout(null);
       }, 3000);
       
       setHunterLabelTimeout(timeout);
@@ -411,11 +426,7 @@ export default function HuntNavigation({
     console.log('Huntbase mode selected:', modeText);
     console.log('huntbaseMode after setting:', mode);
     
-    // Zoom closer to user when entering "Visa aktivitet" mode
-    if (mode === 'full' && mapRef.current && userLocation) {
-      console.log('Zooming to user location for full activity mode');
-      mapRef.current.setView([userLocation.lat, userLocation.lng], 18);
-    }
+    // Note: User will use "Find my location" button for centering, no auto-zoom
     
     // Restart GPS tracking with new settings
     setTimeout(() => {
