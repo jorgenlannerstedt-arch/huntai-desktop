@@ -59,6 +59,10 @@ export default function HuntNavigation({
   const [showSignalFrame, setShowSignalFrame] = useState(false);
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number; y: number} | null>(null);
+  const [currentZoom, setCurrentZoom] = useState(16);
+  const [compassSize, setCompassSize] = useState(320);
+  const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -138,6 +142,9 @@ export default function HuntNavigation({
       if (gpsUpdateInterval) {
         clearInterval(gpsUpdateInterval);
       }
+      if (hunterLabelTimeout) {
+        clearTimeout(hunterLabelTimeout);
+      }
     };
   }, []);
 
@@ -162,12 +169,27 @@ export default function HuntNavigation({
     }
   }, [huntbaseMode]); // Only depends on mode change, not user location
 
+  // Calculate compass size based on zoom level for accurate 200m representation
+  const calculateCompassSize = (zoom: number) => {
+    // Base size calculation: at zoom 16, 320px = 200m radius
+    // Each zoom level change doubles/halves the scale
+    const baseZoom = 16;
+    const baseSize = 320;
+    const zoomDiff = zoom - baseZoom;
+    return Math.round(baseSize * Math.pow(2, zoomDiff));
+  };
+
   // Calculate user's screen position for compass overlay
   const updateUserScreenPosition = () => {
     if (mapRef.current && userLocation) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([userLocation.lat, userLocation.lng]);
       setUserScreenPosition({ x: point.x, y: point.y });
+      
+      // Update zoom and compass size
+      const zoom = map.getZoom();
+      setCurrentZoom(zoom);
+      setCompassSize(calculateCompassSize(zoom));
     }
   };
 
@@ -178,7 +200,10 @@ export default function HuntNavigation({
       
       // Listen for map movements
       const map = mapRef.current;
-      const onMove = () => updateUserScreenPosition();
+      const onMove = () => {
+        updateUserScreenPosition();
+        updateHunterLabelPosition();
+      };
       
       map.on('move', onMove);
       map.on('zoom', onMove);
@@ -189,6 +214,49 @@ export default function HuntNavigation({
       };
     }
   }, [userLocation]);
+
+  // Handle hunter marker clicks with timeout
+  const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
+    if (mapRef.current) {
+      const map = mapRef.current;
+      const point = map.latLngToContainerPoint([lat, lng]);
+      
+      // Clear existing timeout
+      if (hunterLabelTimeout) {
+        clearTimeout(hunterLabelTimeout);
+      }
+      
+      // Show label
+      setActiveHunterLabel({
+        id: hunterId,
+        text: text,
+        position: { x: point.x, y: point.y }
+      });
+      
+      // Set timeout to hide label after 3 seconds
+      const timeout = setTimeout(() => {
+        setActiveHunterLabel(null);
+      }, 3000);
+      
+      setHunterLabelTimeout(timeout);
+    }
+  };
+
+  // Update hunter label position when map moves
+  const updateHunterLabelPosition = () => {
+    if (activeHunterLabel && mapRef.current) {
+      const map = mapRef.current;
+      // Find the hunter marker position from the huntData
+      const hunterMarker = huntData?.stands?.find(stand => stand.id === activeHunterLabel.id);
+      if (hunterMarker) {
+        const point = map.latLngToContainerPoint([hunterMarker.latitude, hunterMarker.longitude]);
+        setActiveHunterLabel(prev => prev ? {
+          ...prev,
+          position: { x: point.x, y: point.y }
+        } : null);
+      }
+    }
+  };
 
   const findMyLocation = (isInitial = false) => {
     console.log('findMyLocation called:', { isInitial, huntbaseMode });
@@ -677,6 +745,7 @@ export default function HuntNavigation({
                           display: flex;
                           align-items: center;
                           justify-content: center;
+                          cursor: pointer;
                         ">
                           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white">
                             <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
@@ -685,15 +754,15 @@ export default function HuntNavigation({
                       iconSize: [24, 24],
                       iconAnchor: [12, 12]
                     })}
-                  >
-                    <Popup autoClose={true} closeOnClick={false} autoPan={false}>
-                      {isUserStand ? (
-                        `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}`
-                      ) : (
-                        `Erik Johansson, ${stand.name}`
-                      )}
-                    </Popup>
-                  </Marker>
+                    eventHandlers={{
+                      click: () => {
+                        const labelText = isUserStand ? 
+                          `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
+                          `Erik Johansson, ${stand.name}`;
+                        handleHunterClick(stand.id, labelText, stand.latitude, stand.longitude);
+                      }
+                    }}
+                  />
                 );
               })}
 
@@ -1009,12 +1078,12 @@ export default function HuntNavigation({
           }}
         >
           <div className="relative">
-            {/* Compass Circle - Calculated size for accurate 200m radius at zoom level 15 */}
+            {/* Compass Circle - Dynamically sized for accurate 200m radius at current zoom */}
             <div 
               className="relative bg-black/20 rounded-full border-2 border-white/40 pointer-events-none"
               style={{ 
-                width: '320px', 
-                height: '320px'
+                width: `${compassSize}px`, 
+                height: `${compassSize}px`
               }}
             >
               {/* Range circles - 100m (50% of radius) and 200m (100% of radius) */}
@@ -1041,7 +1110,7 @@ export default function HuntNavigation({
                 }}
               >
                 {/* Direction line - starts from center and goes to edge of circle */}
-                <div className="w-0.5 bg-red-500 origin-bottom pointer-events-none" style={{ height: '160px', marginTop: '4px' }}></div>
+                <div className="w-0.5 bg-red-500 origin-bottom pointer-events-none" style={{ height: `${compassSize / 2}px`, marginTop: '4px' }}></div>
                 {/* Arrow at end - positioned at tip of line */}
                 <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45 pointer-events-none"></div>
               </div>
@@ -1052,6 +1121,23 @@ export default function HuntNavigation({
             </div>
             
 
+          </div>
+        </div>
+      )}
+
+      {/* Hunter Label Tooltip */}
+      {activeHunterLabel && (
+        <div 
+          className="fixed z-[300] pointer-events-none"
+          style={{
+            left: `${activeHunterLabel.position.x}px`,
+            top: `${activeHunterLabel.position.y - 40}px`,
+            transform: 'translate(-50%, 0)'
+          }}
+        >
+          <div className="bg-black/80 text-white px-3 py-2 rounded-lg text-sm font-medium shadow-lg">
+            {activeHunterLabel.text}
+            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-black/80"></div>
           </div>
         </div>
       )}
