@@ -212,6 +212,17 @@ export default function HuntNavigation({
     }, 100);
   };
 
+  const toggleHuntbaseMode = () => {
+    const newMode = huntbaseMode === 'minimal' ? 'full' : 'minimal';
+    console.log('toggleHuntbaseMode called, switching from', huntbaseMode, 'to', newMode);
+    setHuntbaseMode(newMode);
+    
+    // Restart GPS tracking with new settings
+    setTimeout(() => {
+      startGPSTracking();
+    }, 100);
+  };
+
   const fitMapToShowBothPoints = (userPos: {lat: number, lng: number}, huntingStand: {latitude: number, longitude: number}) => {
     if (!mapRef.current) return;
 
@@ -855,6 +866,23 @@ export default function HuntNavigation({
         </div>
       )}
 
+      {/* Toggle Button - Top center for switching between modes */}
+      {huntbaseMode !== 'none' && (
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-20">
+          <button
+            onClick={toggleHuntbaseMode}
+            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              fontSize: '14px',
+              fontWeight: 'bold'
+            }}
+          >
+            {huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stör ej'}
+          </button>
+        </div>
+      )}
+
       {/* Control Buttons - Lower Left */}
       <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
         {/* Online/Offline Status */}
@@ -883,20 +911,7 @@ export default function HuntNavigation({
           </div>
         </div>
 
-        {/* Huntbase Mode Indicator */}
-        {huntbaseMode !== 'none' && (
-          <div className="relative">
-            <div className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center ${
-              huntbaseMode === 'minimal' ? 'bg-gray-500' : 'bg-green-500'
-            }`}>
-              <div className={`w-6 h-6 rounded-full border-2 border-white flex items-center justify-center`}>
-                <div className={`w-2 h-2 rounded-full bg-white ${
-                  huntbaseMode === 'minimal' ? 'animate-pulse' : ''
-                }`}></div>
-              </div>
-            </div>
-          </div>
-        )}
+
 
         {/* Find My Location / Manual GPS Refresh */}
         <button
