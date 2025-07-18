@@ -30,7 +30,7 @@ export default function HuntVerificationDialog({
               <AlertTriangle className="w-5 h-5 text-orange-600" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-black">E-post eller telefon hittas inte</h2>
+              <h2 className="text-lg font-semibold text-black">Inbjudan saknas</h2>
             </div>
           </div>
           <button
@@ -45,17 +45,31 @@ export default function HuntVerificationDialog({
         <div className="p-6">
           <div className="mb-6">
             <p className="text-gray-700 mb-3">
-              Din e-post eller telefon <span className="font-medium">{userEmail}</span> hittas inte i jaktinbjudan för:
+              Din e-post <span className="font-medium">{userEmail}</span> eller telefonnummer hittas inte i jaktinbjudan för:
             </p>
             <div className="bg-gray-50 p-3 rounded-lg">
               <p className="font-medium text-black">{huntTitle}</p>
             </div>
             <p className="text-gray-700 mt-4">
-              Låt oss hitta ett alternativ för inloggning:
+              Låt oss hitta ett alternativ för inloggning till denna jakt:
             </p>
           </div>
 
           <div className="space-y-3">
+            {/* Send Request Option */}
+            <button
+              onClick={onSendRequest}
+              className="w-full flex items-center justify-center space-x-3 bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '20px',
+                paddingBottom: '16px'
+              }}
+            >
+              <Send className="w-6 h-6" />
+              <span className="text-lg font-medium">Pinga jaktledaren</span>
+            </button>
+
             {/* QR Code Option */}
             <button
               onClick={onQRScan}
@@ -69,24 +83,10 @@ export default function HuntVerificationDialog({
               <Camera className="w-6 h-6" />
               <span className="text-lg font-medium">Anslut med QR-kod</span>
             </button>
-
-            {/* Send Request Option */}
-            <button
-              onClick={onSendRequest}
-              className="w-full flex items-center justify-center space-x-3 bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors"
-              style={{ 
-                fontFamily: 'Rockwell, serif',
-                paddingTop: '20px',
-                paddingBottom: '16px'
-              }}
-            >
-              <Send className="w-6 h-6" />
-              <span className="text-lg font-medium">Skicka förfrågan till Jaktledaren</span>
-            </button>
           </div>
 
           <div className="mt-4 text-sm text-gray-600 text-center">
-            <p>QR-koden kan genereras av andra jägare som har tillgång till jakten.</p>
+            <p>QR-koden kan genereras av alla som har tillgång till jakten via menyn i appen.</p>
           </div>
         </div>
       </div>
