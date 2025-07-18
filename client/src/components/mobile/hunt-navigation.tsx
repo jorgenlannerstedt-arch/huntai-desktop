@@ -748,17 +748,17 @@ export default function HuntNavigation({
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
-                // Only show user's own stand before arrival, show all stands after arrival
-                if (!hasArrived && !isUserStand) {
-                  return null;
-                }
-                
-                // In "Stör ej" mode, hide other hunters (Hundförare)
-                const showOtherHunters = hasArrived && huntStarted && !isUserStand && huntbaseMode !== 'minimal';
-                
-                // Hide other hunters' stands in minimal mode
-                if (!isUserStand && huntbaseMode === 'minimal') {
-                  return null;
+                // Show user's stand always
+                // Show other hunters only after hunt has started and not in minimal mode
+                if (!isUserStand) {
+                  // Hide other hunters in minimal mode
+                  if (huntbaseMode === 'minimal') {
+                    return null;
+                  }
+                  // Show other hunters after hunt has started
+                  if (!huntStarted) {
+                    return null;
+                  }
                 }
                 
                 return (
