@@ -144,7 +144,7 @@ export default function HuntNavigation({
   useEffect(() => {
     if (mapRef.current && huntbaseMode === 'full') {
       const map = mapRef.current;
-      map.setZoom(22); // Maximum zoom so 200m border reaches screen edge
+      map.setZoom(15); // Zoom level that matches 200m radius for full screen compass
     } else if (mapRef.current && huntbaseMode !== 'full') {
       const map = mapRef.current;
       map.setZoom(14); // Default zoom
@@ -492,7 +492,7 @@ export default function HuntNavigation({
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
-              zoom={huntbaseMode === 'full' ? 22 : 14}
+              zoom={huntbaseMode === 'full' ? 15 : 14}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
@@ -925,29 +925,34 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Circular Compass - Centered on user position when in full mode */}
+      {/* Circular Compass - Scaled to screen edge for accurate 200m measurement */}
       {huntbaseMode === 'full' && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="relative">
-            {/* Compass Circle - 200px diameter representing 200m radius */}
+            {/* Compass Circle - Full screen width/height representing 200m radius */}
             <div 
               className="relative bg-black/20 rounded-full border-2 border-white/40"
-              style={{ width: '200px', height: '200px' }}
+              style={{ 
+                width: '100vmin', 
+                height: '100vmin',
+                maxWidth: '100vh',
+                maxHeight: '100vh'
+              }}
             >
-              {/* Range circles - 100m and 200m */}
-              <div className="absolute inset-12 rounded-full border border-white/20"></div>
+              {/* Range circles - 100m (50% of radius) and 200m (100% of radius) */}
+              <div className="absolute inset-[25%] rounded-full border border-white/20"></div>
               <div className="absolute inset-1 rounded-full border border-white/20"></div>
               
               {/* Cardinal directions */}
-              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
-              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>S</div>
-              <div className="absolute left-1 top-1/2 transform -translate-y-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>W</div>
-              <div className="absolute right-1 top-1/2 transform -translate-y-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>E</div>
+              <div className="absolute top-4 left-1/2 transform -translate-x-1/2 text-white text-lg font-bold" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
+              <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-lg font-bold" style={{ fontFamily: 'Rockwell, serif' }}>S</div>
+              <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-lg font-bold" style={{ fontFamily: 'Rockwell, serif' }}>W</div>
+              <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-lg font-bold" style={{ fontFamily: 'Rockwell, serif' }}>E</div>
               
               {/* User position at center */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-                <div className="w-3 h-3 bg-blue-500 rounded-full border-2 border-white shadow-lg"></div>
-                <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
+                <div className="w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg"></div>
+                <div className="absolute -top-1 -left-1 w-6 h-6 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
               
               {/* Phone orientation indicator - red line showing where phone is pointing */}
@@ -957,15 +962,15 @@ export default function HuntNavigation({
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`
                 }}
               >
-                {/* Direction line - starts from center and goes outward */}
-                <div className="w-0.5 h-16 bg-red-500 origin-bottom" style={{ marginTop: '4px' }}></div>
+                {/* Direction line - starts from center and goes to edge of circle */}
+                <div className="w-1 bg-red-500 origin-bottom" style={{ height: '50vmin', marginTop: '4px' }}></div>
                 {/* Arrow at end - positioned at tip of line */}
-                <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
+                <div className="absolute -top-2 -left-2 w-4 h-4 bg-red-500 transform rotate-45"></div>
               </div>
               
               {/* Distance rings labels */}
-              <div className="absolute top-10 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
-              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+              <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-full text-white/60 text-sm" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white/60 text-sm" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
             </div>
             
 
