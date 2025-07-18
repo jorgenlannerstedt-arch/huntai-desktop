@@ -95,22 +95,39 @@ export default function HuntNavigation({
     // Add device orientation listener for compass
     const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
       if (event.alpha !== null) {
-        setDeviceHeading(event.alpha);
+        // Convert to 0-360 degrees and adjust for compass heading
+        let heading = event.alpha;
+        if (heading < 0) heading += 360;
+        setDeviceHeading(heading);
+        console.log('Device heading:', heading);
       }
     };
 
-    // Request permission for device orientation on iOS
-    if (typeof DeviceOrientationEvent !== 'undefined' && 'requestPermission' in DeviceOrientationEvent) {
-      (DeviceOrientationEvent as any).requestPermission()
-        .then((permissionState: string) => {
-          if (permissionState === 'granted') {
+    // Setup device orientation for all devices
+    if (typeof DeviceOrientationEvent !== 'undefined') {
+      // Check if permission is needed (iOS 13+ Safari)
+      if ('requestPermission' in DeviceOrientationEvent) {
+        (DeviceOrientationEvent as any).requestPermission()
+          .then((permissionState: string) => {
+            if (permissionState === 'granted') {
+              window.addEventListener('deviceorientation', handleDeviceOrientation);
+              console.log('Device orientation permission granted (iOS)');
+            } else {
+              console.log('Device orientation permission denied');
+            }
+          })
+          .catch((error: any) => {
+            console.error('Error requesting device orientation permission:', error);
+            // Fallback: try to add listener anyway
             window.addEventListener('deviceorientation', handleDeviceOrientation);
-          }
-        })
-        .catch(console.error);
+          });
+      } else {
+        // For all other devices (Android, desktop, older iOS)
+        window.addEventListener('deviceorientation', handleDeviceOrientation);
+        console.log('Device orientation listener added (non-iOS)');
+      }
     } else {
-      // For non-iOS devices
-      window.addEventListener('deviceorientation', handleDeviceOrientation);
+      console.log('DeviceOrientationEvent not supported');
     }
 
     return () => {
