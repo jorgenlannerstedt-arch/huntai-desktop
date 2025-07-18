@@ -299,9 +299,12 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with timeout
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
+    console.log('Hunter clicked:', { hunterId, text, lat, lng });
+    
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
+      console.log('Screen position calculated:', point);
       
       // Clear existing timeout
       if (hunterLabelTimeout) {
@@ -315,13 +318,18 @@ export default function HuntNavigation({
         position: { x: point.x, y: point.y }
       });
       
+      console.log('Label set:', { id: hunterId, text, position: { x: point.x, y: point.y } });
+      
       // Set timeout to hide label after 3 seconds
       const timeout = setTimeout(() => {
         setActiveHunterLabel(null);
         setHunterLabelTimeout(null);
+        console.log('Label hidden after timeout');
       }, 3000);
       
       setHunterLabelTimeout(timeout);
+    } else {
+      console.log('Map ref not available');
     }
   };
 
