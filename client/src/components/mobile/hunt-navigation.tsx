@@ -664,6 +664,16 @@ export default function HuntNavigation({
                 width: '100vw'
               }}
               ref={mapRef}
+              eventHandlers={{
+                click: () => {
+                  console.log('Map clicked - closing active hunter label');
+                  setActiveHunterLabel(null);
+                  if (hunterLabelTimeout) {
+                    clearTimeout(hunterLabelTimeout);
+                    setHunterLabelTimeout(null);
+                  }
+                }
+              }}
             >
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -770,7 +780,9 @@ export default function HuntNavigation({
                       iconAnchor: [12, 12]
                     })}
                     eventHandlers={{
-                      click: () => {
+                      click: (e) => {
+                        console.log('Marker click event triggered!', stand.name);
+                        e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
                           `Erik Johansson, ${stand.name}`;
