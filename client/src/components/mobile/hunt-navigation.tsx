@@ -679,15 +679,6 @@ export default function HuntNavigation({
                 width: '100vw'
               }}
               ref={mapRef}
-              eventHandlers={{
-                click: () => {
-                  setActiveHunterLabel(null);
-                  if (hunterLabelTimeout) {
-                    clearTimeout(hunterLabelTimeout);
-                    setHunterLabelTimeout(null);
-                  }
-                }
-              }}
             >
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -796,6 +787,7 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
+                        console.log('Hunter marker clicked:', stand.id, stand.name);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
