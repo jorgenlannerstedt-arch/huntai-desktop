@@ -58,7 +58,7 @@ export default function HuntNavigation({
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
-  console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass });
+  console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass, huntbaseMode });
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -195,11 +195,13 @@ export default function HuntNavigation({
   };
 
   const handleHuntbaseChoice = (mode: 'minimal' | 'full') => {
+    console.log('handleHuntbaseChoice called with mode:', mode);
     setHuntbaseMode(mode);
     setShowHuntbaseOptions(false);
     
     const modeText = mode === 'minimal' ? 'Stör ej (Minimal GPS)' : 'Visa alla aktiviteter (Live GPS)';
     console.log('Huntbase mode selected:', modeText);
+    console.log('huntbaseMode after setting:', mode);
     
     // Restart GPS tracking with new settings
     setTimeout(() => {
@@ -776,7 +778,11 @@ export default function HuntNavigation({
 
 
       {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode and not in Stör ej mode */}
-      {!showOverlay && navigationMode && !hasArrived && huntbaseMode !== 'minimal' && (
+      {(() => {
+        const shouldShow = !showOverlay && navigationMode && !hasArrived && huntbaseMode !== 'minimal';
+        console.log('Navigation Distance visibility:', { showOverlay, navigationMode, hasArrived, huntbaseMode, shouldShow });
+        return shouldShow;
+      })() && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
@@ -803,7 +809,11 @@ export default function HuntNavigation({
       )}
 
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in Stör ej mode */}
-      {!showOverlay && hasArrived && huntbaseMode !== 'minimal' && (
+      {(() => {
+        const shouldShow = !showOverlay && hasArrived && huntbaseMode !== 'minimal';
+        console.log('Arrival Notification visibility:', { showOverlay, hasArrived, huntbaseMode, shouldShow });
+        return shouldShow;
+      })() && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
@@ -827,7 +837,11 @@ export default function HuntNavigation({
       )}
 
       {/* Show Content Button - Only visible when overlay is hidden and not in Stör ej mode */}
-      {!showOverlay && huntbaseMode !== 'minimal' && (
+      {(() => {
+        const shouldShow = !showOverlay && huntbaseMode !== 'minimal';
+        console.log('Show Content Button visibility:', { showOverlay, huntbaseMode, shouldShow });
+        return shouldShow;
+      })() && (
         <div className="absolute top-4 right-4 z-20">
           <button
             onClick={() => setShowOverlay(true)}
