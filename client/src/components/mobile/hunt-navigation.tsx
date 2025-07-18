@@ -557,7 +557,7 @@ export default function HuntNavigation({
                   fontFamily: 'Rockwell, serif',
                   paddingTop: '4px'
                 }}>
-                  Klicka för att hitta till ditt pass
+                  (Klicka för att hitta till ditt pass)
                 </div>
               </>
             ) : (
