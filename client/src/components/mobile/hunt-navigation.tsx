@@ -65,12 +65,41 @@ export default function HuntNavigation({
   const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
+  const [weatherLoading, setWeatherLoading] = useState(false);
   const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number}>>([]);
   const mapRef = useRef<L.Map | null>(null);
   const windAnimationRef = useRef<number | null>(null);
 
   // Debug logging
   console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass, huntbaseMode, showOverlay, hasArrived });
+
+  // Fetch real weather data for wind information
+  const fetchWeatherData = async (lat: number, lng: number) => {
+    if (weatherLoading) return;
+    
+    setWeatherLoading(true);
+    try {
+      const response = await fetch(`/api/weather?lat=${lat}&lng=${lng}`);
+      if (response.ok) {
+        const weatherData = await response.json();
+        if (weatherData.wind) {
+          // OpenWeather API provides wind direction in degrees (0-360)
+          // and wind speed in m/s
+          setWindDirection(weatherData.wind.deg || 45);
+          setWindSpeed(weatherData.wind.speed || 3.2);
+          console.log('Updated wind data:', {
+            direction: weatherData.wind.deg,
+            speed: weatherData.wind.speed,
+            speedKmh: (weatherData.wind.speed * 3.6).toFixed(1)
+          });
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch weather data:', error);
+    } finally {
+      setWeatherLoading(false);
+    }
+  };
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -182,10 +211,13 @@ export default function HuntNavigation({
     }
   };
 
-  // Update screen position when map moves or user location changes
+  // Update screen position and fetch weather when user location changes
   useEffect(() => {
     if (mapRef.current && userLocation) {
       updateUserScreenPosition();
+      
+      // Fetch real weather data for wind particles
+      fetchWeatherData(userLocation.lat, userLocation.lng);
       
       // Listen for map movements
       const map = mapRef.current;

@@ -589,6 +589,43 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // General weather endpoint for lat/lng coordinates (for mobile wind particles)
+  app.get("/api/weather", async (req: any, res) => {
+    try {
+      const { lat, lng } = req.query;
+      
+      if (!lat || !lng) {
+        return res.status(400).json({ message: "Latitude and longitude are required" });
+      }
+      
+      const latitude = parseFloat(lat);
+      const longitude = parseFloat(lng);
+      
+      if (isNaN(latitude) || isNaN(longitude)) {
+        return res.status(400).json({ message: "Invalid latitude or longitude" });
+      }
+      
+      console.log("🌤️ General weather API called with coordinates:", latitude, longitude);
+      
+      const weatherData = await getWeatherData(latitude, longitude, new Date().toISOString().split('T')[0]);
+      
+      if (!weatherData) {
+        console.log("🌤️ Weather service returned null");
+        return res.status(500).json({ message: "Failed to fetch weather data" });
+      }
+      
+      console.log("🌤️ Weather data fetched successfully for wind particles:", {
+        wind: weatherData.wind,
+        location: { lat: latitude, lng: longitude }
+      });
+      
+      res.json(weatherData);
+    } catch (error) {
+      console.error("🌤️ Error fetching weather data:", error);
+      res.status(500).json({ message: "Failed to fetch weather data" });
+    }
+  });
+
   // Animal classification endpoint using ChatGPT
   app.post("/api/classify-animal", isAuthenticated, async (req: any, res) => {
     try {
