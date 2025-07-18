@@ -217,19 +217,8 @@ export default function HuntNavigation({
         ...prev,
         position: { x: labelPoint.x, y: labelPoint.y }
       } : null);
-      
-      // Reset timeout when map interaction occurs - extend label visibility
-      if (hunterLabelTimeout) {
-        clearTimeout(hunterLabelTimeout);
-        const newTimeout = setTimeout(() => {
-          console.log('Hunter label timeout after map interaction - hiding label');
-          setActiveHunterLabel(null);
-          setHunterLabelTimeout(null);
-        }, 10000);
-        setHunterLabelTimeout(newTimeout);
-      }
     }
-  }, [activeHunterLabel, hunterLabelTimeout]);
+  }, [activeHunterLabel]);
 
   // Update screen position and fetch weather when user location changes
   useEffect(() => {
@@ -349,12 +338,12 @@ export default function HuntNavigation({
       console.log('Setting active hunter label:', labelData);
       setActiveHunterLabel(labelData);
       
-      // Set timeout to hide label after 10 seconds for better map interaction
+      // Set timeout to hide label after 3 seconds
       const timeout = setTimeout(() => {
         console.log('Hunter label timeout - hiding label');
         setActiveHunterLabel(null);
         setHunterLabelTimeout(null);
-      }, 10000);
+      }, 3000);
       
       setHunterLabelTimeout(timeout);
     }
