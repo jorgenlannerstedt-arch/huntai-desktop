@@ -126,6 +126,7 @@ export interface IStorage {
   // Hunt operations
   getActiveHunt(userId: string): Promise<any>;
   updateAnimalHuntStatus(userId: string, species: string, taken: boolean): Promise<void>;
+  getUpcomingHuntsForUser(email: string, startDate: Date, endDate: Date): Promise<any[]>;
   
   // App settings operations
   getAppSetting(key: string): Promise<AppSetting | undefined>;
@@ -2323,6 +2324,44 @@ export class DatabaseStorage implements IStorage {
   async generateHuntQRCode(huntId: number): Promise<string> {
     // Generate QR code URL for hunt access
     return `huntbase://hunt/access/${huntId}`;
+  }
+
+  async getUpcomingHuntsForUser(email: string, startDate: Date, endDate: Date): Promise<any[]> {
+    try {
+      const upcomingHunts = await db
+        .select({
+          id: huntInvitations.id,
+          title: huntInvitations.title,
+          huntDate: huntInvitations.huntDate,
+          huntTime: huntInvitations.huntTime,
+          status: huntInvitations.status,
+          propertyId: huntInvitations.propertyId,
+          propertyName: huntingProperties.name,
+          meetingPoint: huntInvitations.meetingPoint,
+          huntLeaderName: huntInvitations.huntLeaderName,
+          huntLeaderPhone: huntInvitations.huntLeaderPhone,
+        })
+        .from(huntInvitationRecipients)
+        .innerJoin(huntInvitations, eq(huntInvitationRecipients.invitationId, huntInvitations.id))
+        .leftJoin(huntingProperties, eq(huntInvitations.propertyId, huntingProperties.id))
+        .where(
+          and(
+            eq(huntInvitationRecipients.recipientEmail, email),
+            gte(huntInvitations.huntDate, startDate),
+            or(
+              eq(huntInvitations.status, 'sent'),
+              eq(huntInvitations.status, 'active'),
+              eq(huntInvitations.status, 'skickad')
+            )
+          )
+        )
+        .orderBy(huntInvitations.huntDate);
+
+      return upcomingHunts;
+    } catch (error) {
+      console.error('Error fetching upcoming hunts:', error);
+      return [];
+    }
   }
 
   private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {

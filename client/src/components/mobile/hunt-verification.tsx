@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Clock, User, Phone, QrCode, Send, Check, X, AlertTriangle } from 'lucide-react';
+import { MapPin, Clock, User, Phone, QrCode, Send, Check, X, AlertTriangle, Eye } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { HuntVerificationService } from '@/services/hunt-verification';
+import { useQuery } from '@tanstack/react-query';
 import HuntVerificationDialog from './hunt-verification-dialog';
 import QRCodeScanner from './qr-code-scanner';
+import verifyBgPath from '@assets/Figma/verify.jpg';
+import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 
 interface HuntVerificationProps {
   user: {
@@ -23,6 +26,15 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
   const { toast } = useToast();
 
   const userName = `${user.firstName} ${user.lastName}`.trim();
+
+  // Check for upcoming hunts
+  const { data: upcomingHunts, isLoading: huntLoading } = useQuery({
+    queryKey: ['/api/user-upcoming-hunts'],
+    retry: false,
+  });
+
+  const hasUpcomingHunts = upcomingHunts?.hasUpcomingHunts || false;
+  const todaysHunts = upcomingHunts?.todaysHunts || [];
 
   useEffect(() => {
     // Get current location
@@ -87,6 +99,15 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleBrowseApp = () => {
+    // Navigate to browse mode (implement based on your app structure)
+    toast({
+      title: "Upptäck funktioner",
+      description: "Utforska appen och dess funktioner",
+      variant: "default",
+    });
   };
 
   const handleQRScan = () => {
@@ -193,69 +214,136 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
   };
 
   return (
-    <div className="p-4 max-w-md mx-auto">
-      {/* Location Status */}
-      <div className="mb-6 p-4 bg-white rounded-lg shadow-sm">
-        <div className="flex items-center space-x-3">
-          <MapPin className={`w-5 h-5 ${currentLocation ? 'text-green-500' : 'text-gray-400'}`} />
-          <div>
-            <h3 className="font-medium text-gray-900">Plats</h3>
-            <p className="text-sm text-gray-500">
-              {currentLocation 
-                ? `${currentLocation.latitude.toFixed(6)}, ${currentLocation.longitude.toFixed(6)}`
-                : 'Hämtar position...'
-              }
-            </p>
-          </div>
+    <div 
+      className="min-h-screen w-full bg-cover bg-center bg-no-repeat flex flex-col"
+      style={{
+        backgroundImage: `url(${verifyBgPath})`,
+      }}
+    >
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-black bg-opacity-40"></div>
+      
+      {/* Content */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-6 py-8">
+        
+        {/* Huntbase Logo */}
+        <div className="mb-8">
+          <img 
+            src={HuntbaseLogoVertical} 
+            alt="Huntbase" 
+            className="h-16 w-auto object-contain"
+          />
         </div>
-      </div>
-
-      {/* User Information */}
-      <div className="mb-6 p-4 bg-white rounded-lg shadow-sm">
-        <div className="flex items-center space-x-3">
-          <User className="w-5 h-5 text-blue-500" />
-          <div>
-            <h3 className="font-medium text-gray-900">{userName}</h3>
-            <p className="text-sm text-gray-500">{user.email}</p>
-          </div>
+        
+        {/* Welcome Message */}
+        <div className="text-center mb-8">
+          <h1 className="text-2xl font-bold text-white mb-2">
+            Välkommen, {user.firstName}!
+          </h1>
+          <p className="text-white text-opacity-90">
+            {huntLoading ? 'Kontrollerar jaktinbjudningar...' : 
+             hasUpcomingHunts ? `Du har ${todaysHunts.length > 0 ? todaysHunts.length + ' jakt' + (todaysHunts.length > 1 ? 'er' : '') + ' idag' : 'kommande jakter'}` : 
+             'Inga planerade jakter'}
+          </p>
         </div>
-      </div>
 
-      {/* Hunt Verification Status */}
-      {verificationResult && (
-        <div className="mb-6 p-4 bg-white rounded-lg shadow-sm">
+        {/* Location Status */}
+        <div className="mb-6 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
           <div className="flex items-center space-x-3">
-            {verificationResult.isAuthorized ? (
-              <Check className="w-5 h-5 text-green-500" />
-            ) : (
-              <AlertTriangle className="w-5 h-5 text-orange-500" />
-            )}
+            <MapPin className={`w-5 h-5 ${currentLocation ? 'text-green-500' : 'text-gray-400'}`} />
             <div>
-              <h3 className="font-medium text-gray-900">{verificationResult.huntTitle}</h3>
-              <p className="text-sm text-gray-500">
-                {verificationResult.isAuthorized 
-                  ? 'Åtkomst beviljad'
-                  : 'Inbjudan saknas'
+              <h3 className="font-medium text-gray-900">Din plats</h3>
+              <p className="text-sm text-gray-600">
+                {currentLocation 
+                  ? 'Plats bekräftad'
+                  : 'Hämtar position...'
                 }
               </p>
             </div>
           </div>
         </div>
-      )}
 
-      {/* Hunt Verification Button */}
-      <button
-        onClick={handleVerifyHuntAccess}
-        disabled={isLoading || !currentLocation}
-        className="w-full bg-green-600 text-white py-4 px-6 rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        style={{ 
-          fontFamily: 'Rockwell, serif',
-          paddingTop: '20px',
-          paddingBottom: '16px'
-        }}
-      >
-        {isLoading ? 'Verifierar...' : 'Verifiera jaktåtkomst'}
-      </button>
+        {/* Hunt Status */}
+        {verificationResult && (
+          <div className="mb-6 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
+            <div className="flex items-center space-x-3">
+              {verificationResult.isAuthorized ? (
+                <Check className="w-5 h-5 text-green-500" />
+              ) : (
+                <AlertTriangle className="w-5 h-5 text-orange-500" />
+              )}
+              <div>
+                <h3 className="font-medium text-gray-900">{verificationResult.huntTitle}</h3>
+                <p className="text-sm text-gray-600">
+                  {verificationResult.isAuthorized 
+                    ? 'Åtkomst beviljad'
+                    : 'Inbjudan saknas'
+                  }
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="w-full max-w-sm space-y-4">
+          {/* Primary Action - Conditional based on hunt status */}
+          {hasUpcomingHunts ? (
+            <button
+              onClick={handleVerifyHuntAccess}
+              disabled={isLoading || !currentLocation}
+              className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '20px',
+                paddingBottom: '16px'
+              }}
+            >
+              {isLoading ? 'Ansluter...' : 'Anslut till dagens jakt'}
+            </button>
+          ) : (
+            <button
+              onClick={handleVerifyHuntAccess}
+              disabled={isLoading || !currentLocation}
+              className="w-full bg-black text-white py-4 px-6 rounded-lg hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '20px',
+                paddingBottom: '16px'
+              }}
+            >
+              {isLoading ? 'Verifierar...' : 'Verifiera jaktåtkomst'}
+            </button>
+          )}
+
+          {/* Secondary Action - Browse App */}
+          <button
+            onClick={handleBrowseApp}
+            className="w-full bg-white bg-opacity-90 text-gray-800 py-4 px-6 rounded-lg hover:bg-opacity-100 transition-colors"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              paddingTop: '20px',
+              paddingBottom: '16px'
+            }}
+          >
+            <Eye className="w-5 h-5 inline mr-2" />
+            Utforska appen
+          </button>
+        </div>
+
+        {/* Hunt Information for Today's Hunts */}
+        {todaysHunts.length > 0 && (
+          <div className="mt-8 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
+            <h3 className="font-medium text-gray-900 mb-2">Dagens jakter</h3>
+            {todaysHunts.map((hunt: any, index: number) => (
+              <div key={index} className="flex items-center space-x-2 text-sm text-gray-600 mb-1">
+                <Clock className="w-4 h-4" />
+                <span>{hunt.title || 'Jakt'}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Hunt Verification Dialog */}
       {showDialog && verificationResult && (
