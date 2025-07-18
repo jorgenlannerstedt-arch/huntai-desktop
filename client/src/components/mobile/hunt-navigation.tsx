@@ -81,9 +81,14 @@ export default function HuntNavigation({
           };
           setUserLocation(newLocation);
           
-          // Center map on user location
-          if (mapRef.current) {
-            mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+          // Center map to show both user and assigned pass
+          if (mapRef.current && huntData?.huntingStands) {
+            const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+            if (assignedStand) {
+              fitMapToShowBothPoints(newLocation, assignedStand);
+            } else {
+              mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+            }
           }
         },
         (error) => {
@@ -95,9 +100,14 @@ export default function HuntNavigation({
           };
           setUserLocation(fallbackLocation);
           
-          // Center map on fallback location
-          if (mapRef.current) {
-            mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+          // Center map to show both user and assigned pass
+          if (mapRef.current && huntData?.huntingStands) {
+            const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+            if (assignedStand) {
+              fitMapToShowBothPoints(fallbackLocation, assignedStand);
+            } else {
+              mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+            }
           }
         }
       );
@@ -109,11 +119,38 @@ export default function HuntNavigation({
       };
       setUserLocation(fallbackLocation);
       
-      // Center map on fallback location
-      if (mapRef.current) {
-        mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+      // Center map to show both user and assigned pass
+      if (mapRef.current && huntData?.huntingStands) {
+        const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+        if (assignedStand) {
+          fitMapToShowBothPoints(fallbackLocation, assignedStand);
+        } else {
+          mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+        }
       }
     }
+  };
+
+  const fitMapToShowBothPoints = (userPos: {lat: number, lng: number}, huntingStand: {latitude: number, longitude: number}) => {
+    if (!mapRef.current) return;
+
+    // Calculate center point between user and hunting stand
+    const centerLat = (userPos.lat + huntingStand.latitude) / 2;
+    const centerLng = (userPos.lng + huntingStand.longitude) / 2;
+
+    // Calculate distance between points to determine appropriate zoom
+    const latDiff = Math.abs(userPos.lat - huntingStand.latitude);
+    const lngDiff = Math.abs(userPos.lng - huntingStand.longitude);
+    const maxDiff = Math.max(latDiff, lngDiff);
+
+    // Determine zoom level based on distance
+    let zoom = 16;
+    if (maxDiff > 0.01) zoom = 14;
+    else if (maxDiff > 0.005) zoom = 15;
+    else if (maxDiff > 0.002) zoom = 16;
+    else zoom = 17;
+
+    mapRef.current.setView([centerLat, centerLng], zoom);
   };
 
   const handleWifiClick = () => {
@@ -137,7 +174,7 @@ export default function HuntNavigation({
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
-              zoom={15}
+              zoom={14}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
