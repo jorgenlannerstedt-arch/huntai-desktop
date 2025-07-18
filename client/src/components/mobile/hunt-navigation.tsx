@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react-leaflet';
