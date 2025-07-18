@@ -106,22 +106,41 @@ export class HuntVerificationService {
   }
 
   /**
-   * Start camera for QR code scanning
+   * Start camera for QR code scanning - cross-platform support
    */
   static async requestCameraAccess(): Promise<MediaStream> {
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
+      // Check if getUserMedia is available
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Camera API inte tillgänglig på denna enhet');
+      }
+
+      // Cross-platform camera constraints
+      const constraints = {
         video: {
           facingMode: 'environment', // Use back camera on mobile
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
+          width: { ideal: 1280, min: 640 },
+          height: { ideal: 720, min: 480 }
         }
-      });
+      };
 
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      
       return stream;
-    } catch (error) {
+    } catch (error: any) {
       console.error('Camera access denied:', error);
-      throw new Error('Kamera åtkomst nekades');
+      
+      // Cross-platform error handling
+      let errorMessage = 'Kamera åtkomst nekades';
+      if (error.name === 'NotAllowedError') {
+        errorMessage = 'Kamera åtkomst nekades. Aktivera kameraåtkomst i webbläsarinställningar.';
+      } else if (error.name === 'NotFoundError') {
+        errorMessage = 'Ingen kamera hittades på enheten.';
+      } else if (error.name === 'NotReadableError') {
+        errorMessage = 'Kamera används av annan app. Stäng andra appar och försök igen.';
+      }
+      
+      throw new Error(errorMessage);
     }
   }
 }

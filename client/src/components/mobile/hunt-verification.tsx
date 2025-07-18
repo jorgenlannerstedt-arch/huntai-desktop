@@ -37,7 +37,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
   const todaysHunts = upcomingHunts?.todaysHunts || [];
 
   useEffect(() => {
-    // Get current location
+    // Get current location with cross-platform support
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -48,11 +48,31 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         },
         (error) => {
           console.error('Location error:', error);
+          let errorMessage = "Vi behöver din plats för att verifiera jaktåtkomst";
+          
+          // Cross-platform error handling
+          switch(error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = "Platsåtkomst nekad. Aktivera platsåtkomst i webbläsarinställningar.";
+              break;
+            case error.POSITION_UNAVAILABLE:
+              errorMessage = "Platsdata inte tillgänglig. Kontrollera GPS-inställningar.";
+              break;
+            case error.TIMEOUT:
+              errorMessage = "Timeout vid platsförfrågan. Försök igen.";
+              break;
+          }
+          
           toast({
             title: "Platsåtkomst nekad",
-            description: "Vi behöver din plats för att verifiera jaktåtkomst",
+            description: errorMessage,
             variant: "destructive",
           });
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 20000, // 20 second timeout for both platforms
+          maximumAge: 300000 // 5 minute cache
         }
       );
     }

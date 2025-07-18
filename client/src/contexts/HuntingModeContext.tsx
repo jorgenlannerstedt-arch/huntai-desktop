@@ -95,12 +95,13 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
         },
         (error) => {
           setIsLocationEnabled(false);
+          // Cross-platform error handling
           switch (error.code) {
             case error.PERMISSION_DENIED:
               setLocationError('GPS-åtkomst nekad. Aktivera platsdelning för att använda skottfunktion.');
               break;
             case error.POSITION_UNAVAILABLE:
-              setLocationError('GPS-position otillgänglig.');
+              setLocationError('GPS-position otillgänglig. Kontrollera GPS-inställningar.');
               break;
             case error.TIMEOUT:
               setLocationError('GPS-timeout. Försök igen.');
@@ -110,7 +111,11 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
               break;
           }
         },
-        { timeout: 10000, enableHighAccuracy: true }
+        { 
+          timeout: 20000, // 20 seconds for both iOS and Android
+          enableHighAccuracy: true,
+          maximumAge: 300000 // 5 minutes cache
+        }
       );
     } else {
       setLocationError('GPS stöds inte i denna webbläsare.');
@@ -120,17 +125,32 @@ export const HuntingModeProvider = ({ children }: HuntingModeProviderProps) => {
   const getCurrentPosition = (): Promise<GeolocationPosition> => {
     return new Promise((resolve, reject) => {
       if (!navigator.geolocation) {
-        reject(new Error('Geolocation not supported'));
+        reject(new Error('Geolocation not supported on this device'));
         return;
       }
 
       navigator.geolocation.getCurrentPosition(
         resolve,
-        reject,
+        (error) => {
+          // Cross-platform error handling
+          let errorMessage = 'Location access failed';
+          switch(error.code) {
+            case error.PERMISSION_DENIED:
+              errorMessage = 'Location access denied. Enable location access in browser settings.';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              errorMessage = 'Location data unavailable. Check GPS settings.';
+              break;
+            case error.TIMEOUT:
+              errorMessage = 'Location request timeout. Try again.';
+              break;
+          }
+          reject(new Error(errorMessage));
+        },
         {
           enableHighAccuracy: true,
-          timeout: 15000,
-          maximumAge: 60000 // 1 minute
+          timeout: 20000, // 20 seconds for both iOS and Android
+          maximumAge: 300000 // 5 minutes cache
         }
       );
     });
