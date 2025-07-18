@@ -1,0 +1,1577 @@
+[Log] Navigation Distance visibility: (hunt-navigation.tsx, line 1139)
+Object
+
+hasArrived: true
+
+huntbaseMode: "none"
+
+navigationMode: true
+
+shouldShow: false
+
+showOverlay: true
+
+Object-prototyp
+[Log] Hunt leader notified, hunt starting soon (hunt-navigation.tsx, line 789)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Development: Hunt leader officially starting hunt (hunt-navigation.tsx, line 815)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Showing Huntbase usage options (hunt-navigation.tsx, line 792)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1139)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "full", shouldShow: false}Object

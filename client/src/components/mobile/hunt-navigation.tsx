@@ -722,7 +722,8 @@ export default function HuntNavigation({
                 const isUserArrived = isUserStand && hasArrived;
                 
                 // Show other hunters when in full mode or when user has arrived
-                if (!isUserStand && huntbaseMode !== 'full' && !hasArrived) {
+                // Hide other hunters only when in minimal mode AND user hasn't arrived
+                if (!isUserStand && huntbaseMode === 'minimal' && !hasArrived) {
                   return null;
                 }
                 
@@ -853,12 +854,12 @@ export default function HuntNavigation({
                           // Simulate hunt leader notification and hunt start after delay
                           setTimeout(() => {
                             setHuntStarted(true);
-                            console.log('Hunt leader notified, hunt starting soon');
+                            // Hunt leader notified, hunt starting soon
                             
                             // Show Huntbase options after another delay
                             setTimeout(() => {
                               setShowHuntbaseOptions(true);
-                              console.log('Showing Huntbase usage options');
+                              // Showing Huntbase usage options
                             }, 3000);
                           }, 2000);
                         }}
@@ -873,7 +874,7 @@ export default function HuntNavigation({
                     {huntStarted && !huntOfficiallyStarted && (
                       <button
                         onClick={() => {
-                          console.log('Development: Hunt leader officially starting hunt');
+                          // Development: Hunt leader officially starting hunt
                           setHuntOfficiallyStarted(true);
                         }}
                         className="bg-green-500 hover:bg-green-600 text-white text-xs px-2 py-1 rounded"
@@ -1043,11 +1044,7 @@ export default function HuntNavigation({
 
 
       {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode and not in Stör ej mode */}
-      {(() => {
-        const shouldShow = !showOverlay && navigationMode && !hasArrived && (huntbaseMode === 'none' || huntbaseMode === 'full');
-        console.log('Navigation Distance visibility:', { showOverlay, navigationMode, hasArrived, huntbaseMode, shouldShow });
-        return shouldShow;
-      })() && (
+      {!showOverlay && navigationMode && !hasArrived && (huntbaseMode === 'none' || huntbaseMode === 'full') && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
