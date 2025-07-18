@@ -223,11 +223,11 @@ export default function HuntNavigation({
           </div>
         </div>
         
-        {/* Pull handle to hide overlay - subtle line */}
-        <div className="flex justify-center pb-2">
+        {/* Pull handle to hide overlay - 45px total space */}
+        <div className="flex justify-center items-center" style={{ height: '45px' }}>
           <button
             onClick={() => setShowOverlay(false)}
-            className="py-1"
+            className="py-2"
           >
             <div className="w-8 h-0.5 bg-white/30 rounded-full"></div>
           </button>
@@ -235,7 +235,7 @@ export default function HuntNavigation({
       </div>
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-44 left-4 z-20 flex flex-col space-y-4">
+      <div className="absolute bottom-44 left-4 z-20 flex flex-col" style={{ gap: '35px' }}>
         {/* Online/Offline Status */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
