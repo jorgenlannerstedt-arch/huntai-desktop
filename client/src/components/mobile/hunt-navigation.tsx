@@ -705,9 +705,9 @@ export default function HuntNavigation({
                       <div 
                         className="absolute transition-transform duration-300 z-20"
                         style={{
-                          left: `${50 + (headingToPass / 360) * 50}%`,
+                          left: '50%',
                           bottom: '0px',
-                          transform: 'translateX(-50%)'
+                          transform: `translateX(calc(-50% + ${(headingToPass / 360) * 50}%))`
                         }}
                       >
                         <div style={{
