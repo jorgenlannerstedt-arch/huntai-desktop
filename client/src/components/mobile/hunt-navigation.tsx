@@ -722,7 +722,7 @@ export default function HuntNavigation({
                     
                     {/* Destination text under compass center line */}
                     <div className="text-center mt-1">
-                      <div className="text-sm font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <div className="text-xs text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                         {huntData?.assignedPass || 'Hangaren'}
                       </div>
                     </div>
