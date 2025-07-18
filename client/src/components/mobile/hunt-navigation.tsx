@@ -365,12 +365,12 @@ export default function HuntNavigation({
   try {
     return (
       <div className="fixed inset-0 bg-white overflow-hidden">
-        {/* Dimming overlay for "Stör ej" mode - excludes nav bar and toggle button */}
+        {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
         {huntbaseMode === 'minimal' && (
           <div 
             className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
             style={{ 
-              top: '60px', // Start below the toggle button
+              top: '0',
               left: '0',
               right: '0',
               bottom: '80px', // End above the nav bar
