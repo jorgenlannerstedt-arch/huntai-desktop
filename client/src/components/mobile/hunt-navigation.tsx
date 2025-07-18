@@ -299,12 +299,9 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with timeout
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
-    console.log('Hunter clicked:', { hunterId, text, lat, lng });
-    
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
-      console.log('Screen position calculated:', point);
       
       // Clear existing timeout
       if (hunterLabelTimeout) {
@@ -320,19 +317,13 @@ export default function HuntNavigation({
       
       setActiveHunterLabel(labelData);
       
-      console.log('Label set:', labelData);
-      console.log('activeHunterLabel state should be:', labelData);
-      
       // Set timeout to hide label after 3 seconds
       const timeout = setTimeout(() => {
         setActiveHunterLabel(null);
         setHunterLabelTimeout(null);
-        console.log('Label hidden after timeout');
       }, 3000);
       
       setHunterLabelTimeout(timeout);
-    } else {
-      console.log('Map ref not available');
     }
   };
 
@@ -669,7 +660,6 @@ export default function HuntNavigation({
               ref={mapRef}
               eventHandlers={{
                 click: () => {
-                  console.log('Map clicked - closing active hunter label');
                   setActiveHunterLabel(null);
                   if (hunterLabelTimeout) {
                     clearTimeout(hunterLabelTimeout);
@@ -742,19 +732,9 @@ export default function HuntNavigation({
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
-                console.log('Marker visibility check:', {
-                  standName: stand.name,
-                  isUserStand,
-                  hasArrived,
-                  huntbaseMode,
-                  isUserArrived,
-                  willShow: !((!isUserStand && huntbaseMode === 'minimal' && !hasArrived))
-                });
-                
-                // Show other hunters when in full mode or when user has arrived
+                // Always show all markers after arrival - users need to see other hunters for coordination
                 // Hide other hunters only when in minimal mode AND user hasn't arrived
                 if (!isUserStand && huntbaseMode === 'minimal' && !hasArrived) {
-                  console.log('HIDING marker for:', stand.name);
                   return null;
                 }
                 
@@ -799,7 +779,6 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
-                        console.log('Marker click event triggered!', stand.name);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
@@ -1201,32 +1180,24 @@ export default function HuntNavigation({
       )}
 
       {/* Hunter Label Tooltip */}
-      {activeHunterLabel && (() => {
-        console.log('RENDERING TOOLTIP:', activeHunterLabel);
-        return (
-          <div 
-            className="fixed z-[9999] pointer-events-none"
-            style={{
-              left: `${activeHunterLabel.position.x}px`,
-              top: `${activeHunterLabel.position.y - 60}px`,
-              transform: 'translate(-50%, 0)',
-              border: '5px solid red', // Thicker debug border
-              backgroundColor: 'yellow', // Very visible debug background
-              padding: '20px'
-            }}
-          >
-            <div className="bg-black text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white">
-              {activeHunterLabel.text}
-            </div>
+      {activeHunterLabel && (
+        <div 
+          className="fixed z-[9999] pointer-events-none"
+          style={{
+            left: `${activeHunterLabel.position.x}px`,
+            top: `${activeHunterLabel.position.y - 60}px`,
+            transform: 'translate(-50%, 0)'
+          }}
+        >
+          <div className="bg-black/90 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white">
+            {activeHunterLabel.text}
+            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black/90"></div>
           </div>
-        );
-      })()}
+        </div>
+      )}
 
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
-      {!showOverlay && hasArrived && huntbaseMode === 'none' && (() => {
-        console.log('ARRIVAL NOTIFICATION SHOWN - might block clicks');
-        return true;
-      })() && (
+      {!showOverlay && hasArrived && huntbaseMode === 'none' && (
         <div className="absolute top-4 left-4 z-[5]">
           <div 
             className="rounded-lg px-3 py-2 text-white"
