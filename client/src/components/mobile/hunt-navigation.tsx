@@ -71,7 +71,18 @@ export default function HuntNavigation({
   const windAnimationRef = useRef<number | null>(null);
 
   // Debug logging
-  console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass, huntbaseMode, showOverlay, hasArrived });
+  console.log('HuntNavigation component rendered', { 
+    user, 
+    huntData, 
+    navigationMode, 
+    distanceToPass, 
+    headingToPass, 
+    huntbaseMode, 
+    showOverlay, 
+    hasArrived,
+    standsCount: huntData?.stands?.length || 0,
+    assignedPass: huntData?.assignedPass
+  });
 
   // Fetch real weather data for wind information
   const fetchWeatherData = async (lat: number, lng: number) => {
@@ -744,34 +755,24 @@ export default function HuntNavigation({
               {/* Navigation line disabled for circular compass mode */}
 
               {/* Show hunting stands based on arrival status and huntbase mode */}
-              {huntData.huntingStands?.map((stand) => {
+              {huntData.stands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
-                console.log('Processing stand:', stand.name, {
-                  isUserStand,
-                  huntStarted,
-                  huntbaseMode,
-                  hasArrived,
-                  assignedPass: huntData.assignedPass
-                });
+
                 
                 // Show user's stand always
                 // Show other hunters only after hunt has started and not in minimal mode
                 if (!isUserStand) {
                   // Hide other hunters in minimal mode
                   if (huntbaseMode === 'minimal') {
-                    console.log('Hiding', stand.name, 'due to minimal mode');
                     return null;
                   }
                   // Show other hunters after hunt has started
                   if (!huntStarted) {
-                    console.log('Hiding', stand.name, 'because hunt not started');
                     return null;
                   }
                 }
-                
-                console.log('Rendering marker for:', stand.name, 'isUserStand:', isUserStand);
                 
                 return (
                   <Marker
@@ -809,11 +810,9 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: () => {
-                        console.log('Hunter marker clicked:', stand.name, 'isUserStand:', isUserStand);
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
                           `Erik Johansson, ${stand.name}`;
-                        console.log('Calling handleHunterClick with:', stand.id, labelText);
                         handleHunterClick(stand.id, labelText, stand.latitude, stand.longitude);
                       }
                     }}
