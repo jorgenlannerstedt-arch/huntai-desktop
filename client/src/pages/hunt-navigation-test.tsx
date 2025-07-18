@@ -14,27 +14,27 @@ export default function HuntNavigationTest() {
     currentSat: 1,
     totalSats: 3,
     location: {
-      latitude: 59.3293,  // Stockholm coordinates for testing
-      longitude: 18.0686
+      latitude: 62.3875,  // Northern Sweden hunting ground coordinates
+      longitude: 17.2773
     },
     huntingStands: [
       {
         id: "1",
         name: "T1 - Björkpasset",
-        latitude: 59.3300,
-        longitude: 18.0700
+        latitude: 62.3900,
+        longitude: 17.2800
       },
       {
         id: "2", 
         name: "T2 - Granpasset",
-        latitude: 59.3280,
-        longitude: 18.0650
+        latitude: 62.3850,
+        longitude: 17.2750
       },
       {
         id: "3",
         name: "T3 - Tallpasset", 
-        latitude: 59.3310,
-        longitude: 18.0720
+        latitude: 62.3920,
+        longitude: 17.2820
       }
     ]
   };
