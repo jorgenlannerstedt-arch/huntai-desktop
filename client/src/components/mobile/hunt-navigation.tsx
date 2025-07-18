@@ -237,11 +237,23 @@ export default function HuntNavigation({
       map.on('move', onMove);
       map.on('zoom', onMove);
       
-      // Map click handler removed - labels now use close button instead
+      // Close hunter label when clicking on map (outside markers)
+      const onMapClick = () => {
+        if (activeHunterLabel) {
+          setActiveHunterLabel(null);
+          if (hunterLabelTimeout) {
+            clearTimeout(hunterLabelTimeout);
+            setHunterLabelTimeout(null);
+          }
+        }
+      };
+      
+      map.on('click', onMapClick);
       
       return () => {
         map.off('move', onMove);
         map.off('zoom', onMove);
+        map.off('click', onMapClick);
       };
     }
   }, [userLocation, updateHunterLabelPosition, activeHunterLabel, hunterLabelTimeout]);
