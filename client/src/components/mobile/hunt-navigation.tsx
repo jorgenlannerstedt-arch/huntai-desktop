@@ -710,13 +710,13 @@ export default function HuntNavigation({
                           transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
                         }}
                       >
-                        <div style={{
-                          width: '22px',
-                          height: '35px',
-                          backgroundColor: '#dc2626',
-                          clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
-                          borderRadius: '3px 3px 0 0'
-                        }}></div>
+                        <svg width="22" height="35" viewBox="0 0 22 35" style={{ display: 'block' }}>
+                          <path 
+                            d="M11 4 C8.5 4 6.5 5.5 5 8 L0 35 L22 35 L17 8 C15.5 5.5 13.5 4 11 4 Z"
+                            fill="#dc2626"
+                            stroke="none"
+                          />
+                        </svg>
                       </div>
                     </div>
                   
