@@ -719,12 +719,12 @@ export default function HuntNavigation({
                         }}></div>
                       </div>
                     </div>
-                    
-                    {/* Destination text under compass center line */}
-                    <div className="text-center mt-1">
-                      <div className="text-xs text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                        {huntData?.assignedPass || 'Hangaren'}
-                      </div>
+                  </div>
+                  
+                  {/* Destination text under compass center line - moved outside compass container */}
+                  <div className="text-center mt-1">
+                    <div className="text-xs text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      {huntData?.assignedPass || 'Hangaren'}
                     </div>
                   </div>
                 )}
