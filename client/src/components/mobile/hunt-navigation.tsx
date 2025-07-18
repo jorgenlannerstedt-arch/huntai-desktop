@@ -282,7 +282,7 @@ export default function HuntNavigation({
       setWindParticles(prev => {
         const updated = prev.map(particle => ({
           ...particle,
-          progress: particle.progress + 0.003 * Math.max(windSpeed, 1) // Much slower speed, minimum movement
+          progress: particle.progress + 0.0015 * Math.max(windSpeed, 1) // Very slow speed for subtle effect
         })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
 
         // Add new particles at moderate rate based on wind speed
@@ -1188,11 +1188,11 @@ export default function HuntNavigation({
                 style={{
                   left: `${x}px`,
                   top: `${y}px`,
-                  width: '3px',
-                  height: '3px',
+                  width: '1.5px',
+                  height: '1.5px',
                   opacity: opacity,
                   transform: 'translate(-50%, -50%)',
-                  boxShadow: '0 0 3px rgba(255, 255, 0, 0.9), 0 0 1px rgba(255, 255, 255, 0.5)'
+                  boxShadow: '0 0 2px rgba(255, 255, 0, 0.7)'
                 }}
               />
             );
