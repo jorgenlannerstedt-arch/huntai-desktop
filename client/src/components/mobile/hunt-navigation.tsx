@@ -75,6 +75,15 @@ export default function HuntNavigation({
       startGPSTracking();
       // Auto-start navigation mode for testing
       setNavigationMode(true);
+      
+      // For development: set a simulated location near Bergvik
+      if (!navigator.geolocation) {
+        console.log('Setting simulated location for development');
+        setUserLocation({
+          lat: 60.2619,
+          lng: 18.5906
+        });
+      }
     }, 1000);
 
     // Animate content in from top
@@ -209,6 +218,12 @@ export default function HuntNavigation({
     const modeText = mode === 'minimal' ? 'Stör ej (Minimal GPS)' : 'Visa alla aktiviteter (Live GPS)';
     console.log('Huntbase mode selected:', modeText);
     console.log('huntbaseMode after setting:', mode);
+    
+    // Zoom closer to user when entering "Visa aktivitet" mode
+    if (mode === 'full' && mapRef.current && userLocation) {
+      console.log('Zooming to user location for full activity mode');
+      mapRef.current.setView([userLocation.lat, userLocation.lng], 18);
+    }
     
     // Restart GPS tracking with new settings
     setTimeout(() => {
@@ -875,50 +890,9 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Test Compass - Always visible when in full mode (simplified for debugging) */}
+      {/* Compass - Centered on screen when in full mode */}
       {huntbaseMode === 'full' && (
-        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[100]">
-          <div 
-            className="bg-red-500 text-white p-4 rounded-lg border-4 border-yellow-400"
-            style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '20px',
-              fontWeight: 'bold'
-            }}
-          >
-            <div className="text-center">
-              TEST COMPASS
-            </div>
-            <div className="text-center text-sm mt-2">
-              Mode: {huntbaseMode}
-            </div>
-            <div className="text-center text-sm">
-              Navigation: {navigationMode ? 'ON' : 'OFF'}
-            </div>
-            <div className="text-center text-sm">
-              Overlay: {showOverlay ? 'SHOWN' : 'HIDDEN'}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Original Compass - Centered on screen when in full mode and overlay hidden */}
-      {(() => {
-        const shouldShow = !showOverlay && navigationMode && !hasArrived && huntbaseMode === 'full';
-        console.log('DEBUG: Persistent Compass visibility check:', { 
-          showOverlay, 
-          navigationMode, 
-          hasArrived, 
-          huntbaseMode, 
-          shouldShow,
-          'showOverlay check': !showOverlay,
-          'navigationMode check': navigationMode,
-          'hasArrived check': !hasArrived,
-          'huntbaseMode check': huntbaseMode === 'full'
-        });
-        return shouldShow;
-      })() && (
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+        <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
           <div 
             className="rounded-lg px-4 py-3"
             style={{ 
