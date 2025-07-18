@@ -317,11 +317,11 @@ export default function HuntNavigation({
       
       setActiveHunterLabel(labelData);
       
-      // Set timeout to hide label after 3 seconds
+      // Set timeout to hide label after 2 seconds
       const timeout = setTimeout(() => {
         setActiveHunterLabel(null);
         setHunterLabelTimeout(null);
-      }, 3000);
+      }, 2000);
       
       setHunterLabelTimeout(timeout);
     }
