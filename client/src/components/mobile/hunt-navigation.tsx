@@ -37,6 +37,9 @@ export default function HuntNavigation({
   const [showOverlay, setShowOverlay] = useState(true);
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
 
+  // Debug logging
+  console.log('HuntNavigation component rendered', { user, huntData });
+
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
@@ -70,20 +73,21 @@ export default function HuntNavigation({
     setShowOverlay(false);
   };
 
-  return (
-    <div className="fixed inset-0 bg-white overflow-hidden">
-      {/* Map Background - Temporary placeholder */}
-      <div className="absolute inset-0 z-0 bg-green-200">
-        <div className="flex items-center justify-center h-full">
-          <div className="text-center text-green-800">
-            <MapPin className="w-16 h-16 mx-auto mb-2" />
-            <p className="text-lg font-medium">Kartvy</p>
-            <p className="text-sm">
-              {huntData.location.latitude.toFixed(4)}, {huntData.location.longitude.toFixed(4)}
-            </p>
+  try {
+    return (
+      <div className="fixed inset-0 bg-white overflow-hidden">
+        {/* Map Background - Temporary placeholder */}
+        <div className="absolute inset-0 z-0 bg-green-200">
+          <div className="flex items-center justify-center h-full">
+            <div className="text-center text-green-800">
+              <MapPin className="w-16 h-16 mx-auto mb-2" />
+              <p className="text-lg font-medium">Kartvy</p>
+              <p className="text-sm">
+                {huntData?.location?.latitude?.toFixed(4) || 'N/A'}, {huntData?.location?.longitude?.toFixed(4) || 'N/A'}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
       {/* Semi-transparent Overlay */}
       {showOverlay && (
@@ -218,4 +222,15 @@ export default function HuntNavigation({
       </div>
     </div>
   );
+  } catch (error) {
+    console.error('HuntNavigation render error:', error);
+    return (
+      <div className="fixed inset-0 bg-red-100 flex items-center justify-center">
+        <div className="text-center text-red-800">
+          <p className="text-lg font-bold">Error loading hunt navigation</p>
+          <p className="text-sm">{error instanceof Error ? error.message : 'Unknown error'}</p>
+        </div>
+      </div>
+    );
+  }
 }

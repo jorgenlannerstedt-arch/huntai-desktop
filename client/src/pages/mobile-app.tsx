@@ -7,6 +7,7 @@ import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery
 import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
 import HuntVerification from '@/components/mobile/hunt-verification';
 import HuntNavigation from '@/components/mobile/hunt-navigation';
+import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 
 
 import { 
@@ -481,6 +482,8 @@ export default function MobileApp() {
 
   // Hunt navigation screen
   if (currentScreen === 'hunt-navigation') {
+    console.log('Rendering hunt-navigation screen');
+    
     const demoUser = {
       firstName: "Jörgen",
       lastName: "Lannerstedt"
@@ -512,14 +515,30 @@ export default function MobileApp() {
       ]
     };
 
-    return (
-      <HuntNavigation
-        user={demoUser}
-        huntData={demoHuntData}
-        onMenuToggle={() => console.log('Menu toggled')}
-        onNavigateToPass={() => console.log('Navigate to pass')}
-      />
-    );
+    try {
+      return (
+        <HuntNavigationSimple
+          user={demoUser}
+          huntData={demoHuntData}
+        />
+      );
+    } catch (error) {
+      console.error('Error rendering HuntNavigation:', error);
+      return (
+        <div className="fixed inset-0 bg-red-100 flex items-center justify-center">
+          <div className="text-center text-red-800">
+            <p className="text-lg font-bold">Navigation Error</p>
+            <p className="text-sm">{error instanceof Error ? error.message : 'Unknown error'}</p>
+            <button 
+              onClick={() => setCurrentScreen('authenticated')}
+              className="mt-4 px-4 py-2 bg-white text-red-800 rounded"
+            >
+              Go Back
+            </button>
+          </div>
+        </div>
+      );
+    }
   }
 
   // Authenticated user screen - navigation options
