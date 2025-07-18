@@ -70,22 +70,10 @@ export default function HuntNavigation({
   const mapRef = useRef<L.Map | null>(null);
   const windAnimationRef = useRef<number | null>(null);
 
-  // Debug logging
-  console.log('HuntNavigation component rendered', { 
-    user, 
-    huntData, 
-    navigationMode, 
-    distanceToPass, 
-    headingToPass, 
-    huntbaseMode, 
-    showOverlay, 
-    hasArrived,
-    standsCount: huntData?.stands?.length || 0,
-    assignedPass: huntData?.assignedPass
-  });
+  // Debug logging removed for performance
 
-  // Fetch real weather data for wind information
-  const fetchWeatherData = async (lat: number, lng: number) => {
+  // Fetch real weather data for wind information (throttled)
+  const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
     if (weatherLoading) return;
     
     setWeatherLoading(true);
@@ -94,15 +82,8 @@ export default function HuntNavigation({
       if (response.ok) {
         const weatherData = await response.json();
         if (weatherData.wind) {
-          // OpenWeather API provides wind direction in degrees (0-360)
-          // and wind speed in m/s
           setWindDirection(weatherData.wind.deg || 45);
           setWindSpeed(weatherData.wind.speed || 3.2);
-          console.log('Updated wind data:', {
-            direction: weatherData.wind.deg,
-            speed: weatherData.wind.speed,
-            speedKmh: (weatherData.wind.speed * 3.6).toFixed(1)
-          });
         }
       }
     } catch (error) {
@@ -110,7 +91,7 @@ export default function HuntNavigation({
     } finally {
       setWeatherLoading(false);
     }
-  };
+  }, [weatherLoading]);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -759,15 +740,10 @@ export default function HuntNavigation({
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
-                console.log('Processing stand:', stand.name, 'isUserStand:', isUserStand, 'huntbaseMode:', huntbaseMode);
-                
-                // Simplified logic for debugging: show all stands when in full mode
-                if (!isUserStand && huntbaseMode !== 'full') {
-                  console.log('Hiding', stand.name, 'because not in full mode');
+                // Show other hunters when in full mode or when user has arrived
+                if (!isUserStand && huntbaseMode !== 'full' && !hasArrived) {
                   return null;
                 }
-                
-                console.log('Rendering marker for stand:', stand.name);
                 
                 return (
                   <Marker
@@ -1174,9 +1150,9 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Wind Particle Animation - Temporarily disabled for debugging */}
+      {/* Wind Particle Animation - Disabled for debugging hunter markers */}
       {false && huntStarted && userScreenPosition && (
-        <div className="fixed inset-0 pointer-events-none z-[40]">
+        <div className="fixed inset-0 pointer-events-none z-[5]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
             const maxDistance = 180 + (windSpeed * 8); // Particles die before reaching 200m
