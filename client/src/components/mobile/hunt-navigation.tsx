@@ -84,8 +84,8 @@ export default function HuntNavigation({
         <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
-              center={[huntData.location.latitude, huntData.location.longitude]}
-              zoom={15}
+              center={userLocation ? [userLocation.lat, userLocation.lng] : [huntData.location.latitude, huntData.location.longitude]}
+              zoom={16}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
@@ -96,50 +96,51 @@ export default function HuntNavigation({
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               />
               
-              {/* Hunt location marker */}
-              <Marker 
-                position={[huntData.location.latitude, huntData.location.longitude]}
-                icon={L.divIcon({
-                  className: 'hunt-location-marker',
-                  html: `<div style="
-                    background-color: #16a34a; 
-                    width: 20px; 
-                    height: 20px; 
-                    border-radius: 50%; 
-                    border: 2px solid white; 
-                    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                  "></div>`,
-                  iconSize: [20, 20],
-                  iconAnchor: [10, 10]
-                })}
-              >
-                <Popup>Jaktområde: {huntData.title}</Popup>
-              </Marker>
 
-              {/* User location marker if available */}
+
+              {/* User location marker with direction indicator */}
               {userLocation && (
                 <Marker 
                   position={[userLocation.lat, userLocation.lng]}
                   icon={L.divIcon({
                     className: 'user-location-marker',
                     html: `<div style="
-                      background-color: #3b82f6; 
-                      width: 16px; 
-                      height: 16px; 
-                      border-radius: 50%; 
-                      border: 2px solid white; 
-                      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                    "></div>`,
-                    iconSize: [16, 16],
-                    iconAnchor: [8, 8]
+                      position: relative;
+                      width: 20px; 
+                      height: 20px;
+                    ">
+                      <div style="
+                        background-color: rgba(59, 130, 246, 0.2);
+                        width: 40px; 
+                        height: 40px; 
+                        border-radius: 50%; 
+                        position: absolute;
+                        top: -10px;
+                        left: -10px;
+                        box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+                      "></div>
+                      <div style="
+                        background-color: #3b82f6; 
+                        width: 16px; 
+                        height: 16px; 
+                        border-radius: 50%; 
+                        border: 3px solid white; 
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        position: absolute;
+                        top: 2px;
+                        left: 2px;
+                      "></div>
+                    </div>`,
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
                   })}
                 >
                   <Popup>Din position</Popup>
                 </Marker>
               )}
 
-              {/* Hunting stands markers */}
-              {huntData.huntingStands?.map((stand) => (
+              {/* Only show the assigned hunting stand */}
+              {huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
                 <Marker
                   key={stand.id}
                   position={[stand.latitude, stand.longitude]}
@@ -147,17 +148,17 @@ export default function HuntNavigation({
                     className: 'hunting-stand-marker',
                     html: `<div style="
                       background-color: #ea580c; 
-                      width: 18px; 
-                      height: 18px; 
+                      width: 24px; 
+                      height: 24px; 
                       border-radius: 50%; 
-                      border: 2px solid white; 
-                      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                      border: 3px solid white; 
+                      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
                     "></div>`,
-                    iconSize: [18, 18],
-                    iconAnchor: [9, 9]
+                    iconSize: [24, 24],
+                    iconAnchor: [12, 12]
                   })}
                 >
-                  <Popup>Pass: {stand.name}</Popup>
+                  <Popup>Ditt pass: {stand.name}</Popup>
                 </Marker>
               ))}
             </MapContainer>
