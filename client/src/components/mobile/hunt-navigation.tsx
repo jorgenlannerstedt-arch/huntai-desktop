@@ -452,8 +452,8 @@ export default function HuntNavigation({
                 </Marker>
               )}
 
-              {/* Animated dotted line between user and hunting pass - Only show in navigation mode */}
-              {navigationMode && userLocation && huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
+              {/* Animated dotted line between user and hunting pass - Only show in navigation mode and not in minimal mode */}
+              {navigationMode && userLocation && huntbaseMode !== 'minimal' && huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
                 <Polyline
                   key={`navigation-line-${stand.id}`}
                   positions={[
@@ -470,7 +470,7 @@ export default function HuntNavigation({
                 />
               ))}
 
-              {/* Show hunting stands based on arrival status */}
+              {/* Show hunting stands based on arrival status and huntbase mode */}
               {huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
@@ -480,7 +480,13 @@ export default function HuntNavigation({
                   return null;
                 }
                 
-                const showOtherHunters = hasArrived && huntStarted && !isUserStand;
+                // In "Stör ej" mode, hide other hunters (Hundförare)
+                const showOtherHunters = hasArrived && huntStarted && !isUserStand && huntbaseMode !== 'minimal';
+                
+                // Hide other hunters' stands in minimal mode
+                if (!isUserStand && huntbaseMode === 'minimal') {
+                  return null;
+                }
                 
                 return (
                   <Marker
