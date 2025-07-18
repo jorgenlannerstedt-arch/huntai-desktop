@@ -47,6 +47,8 @@ export default function HuntNavigation({
   const [distanceToPass, setDistanceToPass] = useState(0);
   const [previousDistance, setPreviousDistance] = useState(0);
   const [headingToPass, setHeadingToPass] = useState(0);
+  const [hasArrived, setHasArrived] = useState(false);
+  const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -211,8 +213,21 @@ export default function HuntNavigation({
 
     console.log('Calculated distance:', distance, 'heading:', heading);
     setPreviousDistance(distanceToPass);
-    setDistanceToPass(Math.round(distance));
+    const roundedDistance = Math.round(distance);
+    setDistanceToPass(roundedDistance);
     setHeadingToPass(heading);
+    
+    // Check for arrival (within 10 meters of assigned pass)
+    if (roundedDistance <= 10 && !hasArrived) {
+      console.log('User has arrived at assigned pass!');
+      setHasArrived(true);
+      setArrivalTime(new Date());
+    } else if (roundedDistance > 20 && hasArrived) {
+      // Reset if user moves away significantly
+      console.log('User has moved away from pass');
+      setHasArrived(false);
+      setArrivalTime(null);
+    }
     
     // Animate to navigation mode with full slide effect
     console.log('Activating navigation mode');
@@ -427,6 +442,64 @@ export default function HuntNavigation({
                   Klicka för att hitta till ditt pass
                 </div>
               </>
+            ) : hasArrived ? (
+              <>
+                {/* Arrival Mode - User has reached their assigned pass */}
+                <div className="text-center mb-4">
+                  <div className="text-green-400 mb-2">
+                    <div className="w-16 h-16 mx-auto mb-2 bg-green-500 rounded-full flex items-center justify-center">
+                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"></path>
+                      </svg>
+                    </div>
+                  </div>
+                  <h2 className="text-lg font-bold text-white mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Du har anlänt!
+                  </h2>
+                  <p className="text-sm text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                    {huntData?.assignedPass || 'Ditt pass'}
+                  </p>
+                  {arrivalTime && (
+                    <p className="text-xs text-white/60" style={{ fontFamily: 'Rockwell, serif' }}>
+                      Ankomst: {arrivalTime.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}
+                    </p>
+                  )}
+                </div>
+
+                {/* Arrival Actions */}
+                <div className="space-y-3">
+                  <button
+                    className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-6 rounded-lg transition-colors duration-200"
+                    style={{ 
+                      fontFamily: 'Rockwell, serif',
+                      paddingTop: '20px',
+                      paddingBottom: '16px',
+                      height: '56px',
+                      fontSize: '16px'
+                    }}
+                  >
+                    Börja jakt
+                  </button>
+                  
+                  <button
+                    onClick={() => {
+                      setNavigationMode(false);
+                      setHasArrived(false);
+                      setArrivalTime(null);
+                    }}
+                    className="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
+                    style={{ 
+                      fontFamily: 'Rockwell, serif',
+                      paddingTop: '16px',
+                      paddingBottom: '12px',
+                      height: '48px',
+                      fontSize: '14px'
+                    }}
+                  >
+                    Tillbaka till start
+                  </button>
+                </div>
+              </>
             ) : (
               <>
                 {/* Navigation Mode Content - Redesigned layout */}
@@ -521,7 +594,7 @@ export default function HuntNavigation({
 
 
       {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode */}
-      {!showOverlay && navigationMode && (
+      {!showOverlay && navigationMode && !hasArrived && (
         <div className="absolute top-4 left-4 z-20">
           <div 
             className="rounded-lg px-3 py-2 text-white"
@@ -541,6 +614,30 @@ export default function HuntNavigation({
               </div>
               <div className="text-lg font-bold">
                 {distanceToPass}m
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Arrival Notification - When user has arrived and overlay is hidden */}
+      {!showOverlay && hasArrived && (
+        <div className="absolute top-4 left-4 z-20">
+          <div 
+            className="rounded-lg px-3 py-2 text-white"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              background: 'rgba(34, 197, 94, 0.9)',
+              backdropFilter: 'blur(4px)',
+              filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4))'
+            }}
+          >
+            <div className="flex items-center justify-center space-x-2">
+              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"></path>
+              </svg>
+              <div className="text-sm font-bold">
+                Du har anlänt!
               </div>
             </div>
           </div>
