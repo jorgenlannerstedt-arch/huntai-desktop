@@ -927,48 +927,48 @@ export default function HuntNavigation({
 
       {/* Circular Compass - Properly scaled to map for accurate 200m measurement */}
       {huntbaseMode === 'full' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
           <div className="relative">
             {/* Compass Circle - Calculated size for accurate 200m radius at zoom level 15 */}
             <div 
-              className="relative bg-black/20 rounded-full border-2 border-white/40"
+              className="relative bg-black/20 rounded-full border-2 border-white/40 pointer-events-none"
               style={{ 
                 width: '320px', 
                 height: '320px'
               }}
             >
               {/* Range circles - 100m (50% of radius) and 200m (100% of radius) */}
-              <div className="absolute inset-[25%] rounded-full border border-white/20"></div>
-              <div className="absolute inset-1 rounded-full border border-white/20"></div>
+              <div className="absolute inset-[25%] rounded-full border border-white/20 pointer-events-none"></div>
+              <div className="absolute inset-1 rounded-full border border-white/20 pointer-events-none"></div>
               
               {/* Cardinal directions */}
-              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>S</div>
-              <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>W</div>
-              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>E</div>
+              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
+              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>S</div>
+              <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>W</div>
+              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>E</div>
               
               {/* User position at center */}
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
                 <div className="w-3 h-3 bg-blue-500 rounded-full border-2 border-white shadow-lg"></div>
                 <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
               
               {/* Phone orientation indicator - red line showing where phone is pointing */}
               <div 
-                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
                 style={{
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`
                 }}
               >
                 {/* Direction line - starts from center and goes to edge of circle */}
-                <div className="w-0.5 bg-red-500 origin-bottom" style={{ height: '160px', marginTop: '4px' }}></div>
+                <div className="w-0.5 bg-red-500 origin-bottom pointer-events-none" style={{ height: '160px', marginTop: '4px' }}></div>
                 {/* Arrow at end - positioned at tip of line */}
-                <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
+                <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45 pointer-events-none"></div>
               </div>
               
               {/* Distance rings labels */}
-              <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-full text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
-              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+              <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-full text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
             </div>
             
 
