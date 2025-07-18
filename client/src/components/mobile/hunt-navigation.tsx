@@ -1213,8 +1213,11 @@ export default function HuntNavigation({
       })()}
 
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
-      {!showOverlay && hasArrived && huntbaseMode === 'none' && (
-        <div className="absolute top-4 left-4 z-20">
+      {!showOverlay && hasArrived && huntbaseMode === 'none' && (() => {
+        console.log('ARRIVAL NOTIFICATION SHOWN - might block clicks');
+        return true;
+      })() && (
+        <div className="absolute top-4 left-4 z-[5]">
           <div 
             className="rounded-lg px-3 py-2 text-white"
             style={{ 
@@ -1238,7 +1241,7 @@ export default function HuntNavigation({
 
       {/* Show Content Button - Only visible when overlay is hidden and not in full mode or Stör ej mode */}
       {!showOverlay && huntbaseMode === 'none' && (
-        <div className="absolute top-4 right-4 z-20">
+        <div className="absolute top-4 right-4 z-[5]">
           <button
             onClick={() => setShowOverlay(true)}
             className="w-12 h-12 bg-white/80 rounded-full shadow-lg flex items-center justify-center backdrop-blur-sm hover:bg-white/90 transition-colors"
