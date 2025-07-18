@@ -55,6 +55,7 @@ export default function HuntNavigation({
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
+  const [showHuntStartPulse, setShowHuntStartPulse] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -319,6 +320,17 @@ export default function HuntNavigation({
           setShowHuntbaseOptions(true);
           console.log('Showing Huntbase usage options');
         }, 3000);
+        
+        // Start hunt officially after 5 seconds and trigger pulse animation
+        setTimeout(() => {
+          setHuntOfficiallyStarted(true);
+          setShowHuntStartPulse(true);
+          
+          // Stop pulsing after 5 pulses (5 seconds, 1 pulse per second)
+          setTimeout(() => {
+            setShowHuntStartPulse(false);
+          }, 5000);
+        }, 5000);
       }, 2000);
     } else if (roundedDistance > 20 && hasArrived) {
       // Reset if user moves away significantly
@@ -674,7 +686,9 @@ export default function HuntNavigation({
                   {/* Status when arrived */}
                   {hasArrived && (
                     <div>
-                      <div className="flex items-center text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <div className={`flex items-center text-lg text-white/80 mt-1 ${
+                        huntOfficiallyStarted && showHuntStartPulse ? 'animate-pulse' : ''
+                      }`} style={{ fontFamily: 'Rockwell, serif' }}>
                         <MessageCircle className="w-5 h-5 mr-2" />
                         {huntOfficiallyStarted ? 'Jakten har startat' : 
                          huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
