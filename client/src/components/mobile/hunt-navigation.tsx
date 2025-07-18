@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronUp, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
+import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon } from 'react-leaflet';
 import L from 'leaflet';
@@ -117,6 +117,7 @@ export default function HuntNavigation({
   };
 
   const handleWifiClick = () => {
+    console.log('WiFi button clicked, isOnline:', isOnline);
     setShowWifiLabel(true);
     setTimeout(() => setShowWifiLabel(false), 2000);
   };
@@ -292,6 +293,18 @@ export default function HuntNavigation({
           </button>
         </div>
       </div>
+
+      {/* Show Content Button - Only visible when overlay is hidden */}
+      {!showOverlay && (
+        <div className="absolute top-4 right-4 z-20">
+          <button
+            onClick={() => setShowOverlay(true)}
+            className="w-12 h-12 bg-white/80 rounded-full shadow-lg flex items-center justify-center backdrop-blur-sm hover:bg-white/90 transition-colors"
+          >
+            <ChevronDown className="w-6 h-6 text-black" />
+          </button>
+        </div>
+      )}
 
       {/* Control Buttons - Lower Left */}
       <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
