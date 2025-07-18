@@ -214,18 +214,22 @@ export default function HuntNavigation({
     setDistanceToPass(Math.round(distance));
     setHeadingToPass(heading);
     
-    // Animate to navigation mode - immediate content change
+    // Animate to navigation mode with slide effect
     console.log('Activating navigation mode');
-    setNavigationMode(true);
     
-    // Force re-render with navigation content
+    // First slide out the current content
+    setIsAnimated(false);
+    
+    // After slide out completes, switch to navigation mode
     setTimeout(() => {
-      setIsAnimated(false);
+      setNavigationMode(true);
+      
+      // Then slide in the navigation content
       setTimeout(() => {
         setIsAnimated(true);
-        console.log('Navigation mode activated');
-      }, 100);
-    }, 50);
+        console.log('Navigation mode activated with slide effect');
+      }, 50);
+    }, 300);
   };
 
   const handleWifiClick = () => {
@@ -371,9 +375,9 @@ export default function HuntNavigation({
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
-        className={`absolute top-0 left-0 right-0 z-20 transition-transform duration-500 ${
+        className={`absolute top-0 left-0 right-0 z-20 transition-all duration-500 ease-in-out ${
           showOverlay ? 'translate-y-0' : '-translate-y-full'
-        } ${isAnimated ? 'animate-slide-in-from-top' : ''}`}
+        } ${isAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}
         style={{
           background: 'rgba(121, 102, 79, 0.8)',
           backdropFilter: 'blur(2px)'
