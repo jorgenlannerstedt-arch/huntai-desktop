@@ -51,6 +51,9 @@ export default function HuntNavigation({
   const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
   const [huntStarted, setHuntStarted] = useState(false);
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
+  const [powerSaveMode, setPowerSaveMode] = useState(false);
+  const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
+  const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -63,9 +66,10 @@ export default function HuntNavigation({
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Auto-trigger location finding
+    // Auto-trigger location finding and start GPS tracking
     setTimeout(() => {
-      findMyLocation();
+      findMyLocation(true);
+      startGPSTracking();
     }, 1000);
 
     // Animate content in from top
@@ -76,11 +80,20 @@ export default function HuntNavigation({
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+      if (gpsUpdateInterval) {
+        clearInterval(gpsUpdateInterval);
+      }
     };
   }, []);
 
-  const findMyLocation = () => {
+  const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
+      const options = {
+        enableHighAccuracy: !powerSaveMode, // Use lower accuracy in power save mode
+        timeout: powerSaveMode ? 20000 : 10000, // Longer timeout in power save mode
+        maximumAge: powerSaveMode ? 60000 : 0 // Allow older readings in power save mode
+      };
+
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const newLocation = {
@@ -88,9 +101,12 @@ export default function HuntNavigation({
             lng: position.coords.longitude
           };
           setUserLocation(newLocation);
+          setLastGPSUpdate(new Date());
           
-          // Center map to show both user and assigned pass
-          if (mapRef.current && huntData?.huntingStands) {
+          console.log('GPS updated:', powerSaveMode ? '[Power Save Mode]' : '[Normal Mode]', new Date().toLocaleTimeString());
+          
+          // Center map to show both user and assigned pass (only on initial load)
+          if (isInitial && mapRef.current && huntData?.huntingStands) {
             const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
             if (assignedStand) {
               fitMapToShowBothPoints(newLocation, assignedStand);
@@ -107,9 +123,9 @@ export default function HuntNavigation({
             lng: 18.388554
           };
           setUserLocation(fallbackLocation);
+          setLastGPSUpdate(new Date());
           
-          // Center map to show both user and assigned pass
-          if (mapRef.current && huntData?.huntingStands) {
+          if (isInitial && mapRef.current && huntData?.huntingStands) {
             const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
             if (assignedStand) {
               fitMapToShowBothPoints(fallbackLocation, assignedStand);
@@ -117,7 +133,8 @@ export default function HuntNavigation({
               mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
             }
           }
-        }
+        },
+        options
       );
     } else {
       // For desktop testing, use Bergvik center as fallback
@@ -126,9 +143,9 @@ export default function HuntNavigation({
         lng: 18.388554
       };
       setUserLocation(fallbackLocation);
+      setLastGPSUpdate(new Date());
       
-      // Center map to show both user and assigned pass
-      if (mapRef.current && huntData?.huntingStands) {
+      if (isInitial && mapRef.current && huntData?.huntingStands) {
         const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
         if (assignedStand) {
           fitMapToShowBothPoints(fallbackLocation, assignedStand);
@@ -137,6 +154,34 @@ export default function HuntNavigation({
         }
       }
     }
+  };
+
+  const startGPSTracking = () => {
+    // Clear existing interval
+    if (gpsUpdateInterval) {
+      clearInterval(gpsUpdateInterval);
+    }
+
+    // Set update frequency based on power save mode
+    const updateFrequency = powerSaveMode ? 30000 : 5000; // 30s vs 5s
+    
+    const interval = setInterval(() => {
+      findMyLocation(false);
+    }, updateFrequency);
+    
+    setGpsUpdateInterval(interval);
+    console.log('GPS tracking started:', powerSaveMode ? '30s intervals (Power Save)' : '5s intervals (Normal)');
+  };
+
+  const togglePowerSaveMode = () => {
+    const newMode = !powerSaveMode;
+    setPowerSaveMode(newMode);
+    console.log('Power save mode:', newMode ? 'ON (30s intervals)' : 'OFF (5s intervals)');
+    
+    // Need to restart tracking after state update
+    setTimeout(() => {
+      startGPSTracking();
+    }, 100);
   };
 
   const fitMapToShowBothPoints = (userPos: {lat: number, lng: number}, huntingStand: {latitude: number, longitude: number}) => {
@@ -761,14 +806,34 @@ export default function HuntNavigation({
           }`}>
             <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
               {isOnline ? 'Online' : 'Off-line läge'}
+              {powerSaveMode && <span className="ml-2 text-orange-300">• Batterisparläge</span>}
             </div>
           </div>
         </div>
 
-        {/* Find My Location */}
+        {/* Power Save Mode Toggle */}
+        <div className="relative">
+          <button
+            className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-colors ${
+              powerSaveMode ? 'bg-orange-500 hover:bg-orange-600' : 'bg-white hover:bg-gray-100'
+            }`}
+            onClick={togglePowerSaveMode}
+            type="button"
+          >
+            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+              powerSaveMode ? 'border-white text-white' : 'border-orange-500 text-orange-500'
+            }`}>
+              <div className={`w-2 h-2 rounded-full ${
+                powerSaveMode ? 'bg-white animate-pulse' : 'bg-orange-500'
+              }`}></div>
+            </div>
+          </button>
+        </div>
+
+        {/* Find My Location / Manual GPS Refresh */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-          onClick={findMyLocation}
+          onClick={() => findMyLocation(false)}
         >
           <Navigation className="w-6 h-6 text-black" />
         </button>
