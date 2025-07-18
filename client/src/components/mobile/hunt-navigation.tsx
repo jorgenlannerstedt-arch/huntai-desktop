@@ -312,13 +312,16 @@ export default function HuntNavigation({
       }
       
       // Show label
-      setActiveHunterLabel({
+      const labelData = {
         id: hunterId,
         text: text,
         position: { x: point.x, y: point.y }
-      });
+      };
       
-      console.log('Label set:', { id: hunterId, text, position: { x: point.x, y: point.y } });
+      setActiveHunterLabel(labelData);
+      
+      console.log('Label set:', labelData);
+      console.log('activeHunterLabel state should be:', labelData);
       
       // Set timeout to hide label after 3 seconds
       const timeout = setTimeout(() => {
@@ -1188,22 +1191,26 @@ export default function HuntNavigation({
       )}
 
       {/* Hunter Label Tooltip */}
-      {activeHunterLabel && (
-        <div 
-          className="fixed z-[300] pointer-events-none"
-          style={{
-            left: `${activeHunterLabel.position.x}px`,
-            top: `${activeHunterLabel.position.y - 60}px`,
-            transform: 'translate(-50%, 0)',
-            border: '2px solid red' // Debug border to see if tooltip is rendered
-          }}
-        >
-          <div className="bg-black text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white">
-            {activeHunterLabel.text}
-            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black"></div>
+      {activeHunterLabel && (() => {
+        console.log('RENDERING TOOLTIP:', activeHunterLabel);
+        return (
+          <div 
+            className="fixed z-[9999] pointer-events-none"
+            style={{
+              left: `${activeHunterLabel.position.x}px`,
+              top: `${activeHunterLabel.position.y - 60}px`,
+              transform: 'translate(-50%, 0)',
+              border: '5px solid red', // Thicker debug border
+              backgroundColor: 'yellow', // Very visible debug background
+              padding: '20px'
+            }}
+          >
+            <div className="bg-black text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white">
+              {activeHunterLabel.text}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
       {!showOverlay && hasArrived && huntbaseMode === 'none' && (
