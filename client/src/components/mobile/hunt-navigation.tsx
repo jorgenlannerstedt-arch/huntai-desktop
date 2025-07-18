@@ -75,9 +75,9 @@ export default function HuntNavigation({
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Auto-trigger initial location finding without GPS tracking
+    // Auto-trigger initial location finding with initial centering
     setTimeout(() => {
-      findMyLocation(true);
+      findMyLocation(false); // Use false for initial centering on first entry
       // Note: GPS tracking removed to prevent automatic map centering
       // Auto-start navigation mode for testing
       setNavigationMode(true);
