@@ -203,8 +203,8 @@ export default function HuntNavigation({
     }
   };
 
-  // Update hunter label position when map moves
-  const updateHunterLabelPosition = () => {
+  // Update hunter label position when map moves - use useCallback to handle dependencies
+  const updateHunterLabelPosition = useCallback(() => {
     console.log('updateHunterLabelPosition called', { activeHunterLabel, hasMap: !!mapRef.current });
     if (mapRef.current && activeHunterLabel && activeHunterLabel.coordinates) {
       const map = mapRef.current;
@@ -218,7 +218,7 @@ export default function HuntNavigation({
         position: { x: labelPoint.x, y: labelPoint.y }
       } : null);
     }
-  };
+  }, [activeHunterLabel]);
 
   // Update screen position and fetch weather when user location changes
   useEffect(() => {
@@ -256,7 +256,7 @@ export default function HuntNavigation({
         map.off('click', onMapClick);
       };
     }
-  }, [userLocation]);
+  }, [userLocation, updateHunterLabelPosition, activeHunterLabel, hunterLabelTimeout]);
 
   // Wind particle animation system
   useEffect(() => {
