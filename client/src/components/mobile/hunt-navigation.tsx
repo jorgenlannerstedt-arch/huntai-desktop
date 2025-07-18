@@ -640,7 +640,7 @@ export default function HuntNavigation({
                               className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
                               style={{ 
                                 fontFamily: 'Rockwell, serif',
-                                paddingTop: '16px',
+                                paddingTop: '15px',
                                 paddingBottom: '12px',
                                 height: '48px',
                                 fontSize: '18px'
@@ -654,7 +654,7 @@ export default function HuntNavigation({
                               className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
                               style={{ 
                                 fontFamily: 'Rockwell, serif',
-                                paddingTop: '16px',
+                                paddingTop: '15px',
                                 paddingBottom: '12px',
                                 height: '48px',
                                 fontSize: '18px'
