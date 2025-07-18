@@ -208,8 +208,7 @@ export default function HuntNavigation({
     if (mapRef.current && userLocation) {
       updateUserScreenPosition();
       
-      // Fetch real weather data for wind particles
-      fetchWeatherData(userLocation.lat, userLocation.lng);
+      // Weather data fetching disabled for debugging
       
       // Listen for map movements
       const map = mapRef.current;
