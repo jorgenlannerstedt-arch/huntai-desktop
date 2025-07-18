@@ -701,7 +701,7 @@ export default function HuntNavigation({
                         }}
                       ></div>
                       
-                      {/* Orange triangle - positioned based on heading offset */}
+                      {/* Red triangle - positioned based on heading offset */}
                       <div 
                         className="absolute transition-transform duration-300 z-20"
                         style={{
@@ -731,7 +731,7 @@ export default function HuntNavigation({
         <div className="flex justify-center items-center" style={{ height: '36px' }}>
           <button
             onClick={() => setShowOverlay(false)}
-            className="py-2"
+            className="py-2 w-full flex justify-center"
           >
             <div className="w-8 h-0.5 bg-white/30 rounded-full"></div>
           </button>
