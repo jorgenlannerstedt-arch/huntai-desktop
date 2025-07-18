@@ -45,13 +45,13 @@ export default function HuntVerificationDialog({
         <div className="p-6">
           <div className="mb-6">
             <p className="text-gray-700 mb-3">
-              Din e-post <span className="font-medium">{userEmail}</span> eller telefonnummer hittas inte i jaktinbjudan för:
+              Din e-post <span className="font-bold">{userEmail}</span> eller telefonnummer hittas inte i jaktinbjudan för:
             </p>
             <div className="bg-gray-50 p-3 rounded-lg">
-              <p className="font-medium text-black">{huntTitle}</p>
+              <p className="font-bold text-black">{huntTitle}</p>
             </div>
             <p className="text-gray-700 mt-4">
-              Låt oss hitta ett alternativ för inloggning till denna jakt:
+              Låt oss hitta ett alternativ för inloggning:
             </p>
           </div>
 
@@ -67,7 +67,7 @@ export default function HuntVerificationDialog({
               }}
             >
               <Send className="w-6 h-6" />
-              <span className="text-lg font-medium">Pinga jaktledaren</span>
+              <span className="text-lg font-medium" style={{ paddingTop: '4px' }}>Pinga jaktledaren</span>
             </button>
 
             {/* QR Code Option */}
@@ -81,7 +81,7 @@ export default function HuntVerificationDialog({
               }}
             >
               <Camera className="w-6 h-6" />
-              <span className="text-lg font-medium">Anslut med QR-kod</span>
+              <span className="text-lg font-medium" style={{ paddingTop: '4px' }}>Anslut med QR-kod</span>
             </button>
           </div>
 
