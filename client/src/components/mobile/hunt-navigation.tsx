@@ -66,7 +66,7 @@ export default function HuntNavigation({
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
   const [weatherLoading, setWeatherLoading] = useState(false);
-  const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number}>>([]);
+  const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number, direction: number}>>([]);
   const mapRef = useRef<L.Map | null>(null);
   const windAnimationRef = useRef<number | null>(null);
 
@@ -256,14 +256,25 @@ export default function HuntNavigation({
 
     const createWindParticle = () => {
       const id = Math.random().toString(36).substr(2, 9);
-      const angle = (windDirection - 90) * (Math.PI / 180); // Convert to radians, -90 to adjust for screen coordinates
-      const startRadius = 20; // Start particles close to user position
+      
+      // Create wind spread based on wind speed - higher speed = wider spread
+      const baseSpread = 15; // Base spread in degrees
+      const speedMultiplier = Math.min(windSpeed / 10, 1); // Normalize wind speed (0-1)
+      const windSpread = baseSpread + (speedMultiplier * 25); // 15-40 degree spread
+      
+      // Add random spread around main wind direction
+      const spreadAngle = (Math.random() - 0.5) * windSpread;
+      const particleDirection = windDirection + spreadAngle;
+      const angle = (particleDirection - 90) * (Math.PI / 180); // Convert to radians
+      
+      const startRadius = 15; // Start particles close to user position
       
       return {
         id,
         x: userScreenPosition.x + Math.cos(angle) * startRadius,
         y: userScreenPosition.y + Math.sin(angle) * startRadius,
-        progress: 0
+        progress: 0,
+        direction: angle // Store individual particle direction
       };
     };
 
@@ -274,8 +285,9 @@ export default function HuntNavigation({
           progress: particle.progress + 0.008 * windSpeed // Speed based on wind speed
         })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
 
-        // Add new particles periodically
-        if (Math.random() < 0.15) { // 15% chance to add new particle each frame
+        // Add new particles more frequently based on wind speed
+        const spawnRate = 0.1 + (windSpeed / 20); // 10-60% chance based on wind speed
+        if (Math.random() < spawnRate) {
           updated.push(createWindParticle());
         }
 
@@ -1158,26 +1170,29 @@ export default function HuntNavigation({
       {huntStarted && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[150]">
           {windParticles.map(particle => {
-            const angle = (windDirection - 90) * (Math.PI / 180);
-            const maxDistance = 200; // Maximum travel distance in pixels
+            // Use individual particle direction for realistic wind spread
+            const maxDistance = 150 + (windSpeed * 10); // Distance varies with wind speed
             const currentDistance = particle.progress * maxDistance;
             
-            const x = particle.x + Math.cos(angle) * currentDistance;
-            const y = particle.y + Math.sin(angle) * currentDistance;
+            const x = particle.x + Math.cos(particle.direction) * currentDistance;
+            const y = particle.y + Math.sin(particle.direction) * currentDistance;
             
-            // Fade out particles as they travel
-            const opacity = Math.max(0, 1 - particle.progress);
+            // Fade out particles as they travel with wind speed affecting fade
+            const fadeRate = 0.3 + (windSpeed / 15); // Faster fade for stronger wind
+            const opacity = Math.max(0, 1 - (particle.progress * fadeRate));
             
             return (
               <div
                 key={particle.id}
-                className="absolute w-2 h-2 bg-yellow-400 rounded-full"
+                className="absolute bg-yellow-400 rounded-full"
                 style={{
                   left: `${x}px`,
                   top: `${y}px`,
+                  width: '1px',
+                  height: '1px',
                   opacity: opacity,
                   transform: 'translate(-50%, -50%)',
-                  boxShadow: '0 0 4px rgba(255, 255, 0, 0.6)'
+                  boxShadow: '0 0 1px rgba(255, 255, 0, 0.8)'
                 }}
               />
             );
