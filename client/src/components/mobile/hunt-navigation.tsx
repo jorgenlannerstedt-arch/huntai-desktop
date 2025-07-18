@@ -1099,7 +1099,7 @@ export default function HuntNavigation({
       )}
 
       {/* Circular Compass - Positioned at user's GPS location on screen */}
-      {huntbaseMode === 'full' && userScreenPosition && (
+      {false && huntbaseMode === 'full' && userScreenPosition && (
         <div 
           className="fixed z-30 pointer-events-none"
           style={{
