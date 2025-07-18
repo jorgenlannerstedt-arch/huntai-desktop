@@ -218,25 +218,26 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
       className="min-h-screen w-full bg-cover bg-center bg-no-repeat flex flex-col"
       style={{
         backgroundImage: `url(${verifyBgPath})`,
+        paddingTop: 'env(safe-area-inset-top)',
       }}
     >
       {/* Lighter overlay for better text readability */}
       <div className="absolute inset-0 bg-black bg-opacity-25"></div>
       
       {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col justify-start items-center px-6 pt-12 pb-8">
+      <div className="relative z-10 flex-1 flex flex-col justify-start items-center px-6 pt-4 pb-8">
         
         {/* Huntbase Logo */}
-        <div className="mb-6">
+        <div className="mb-4">
           <img 
             src={HuntbaseLogoVertical} 
             alt="Huntbase" 
-            className="h-12 w-auto object-contain"
+            className="h-10 w-auto object-contain"
           />
         </div>
         
         {/* Welcome Message */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <h1 className="text-2xl font-bold text-white mb-2 drop-shadow-lg">
             Välkommen, {user.firstName}!
           </h1>
@@ -248,7 +249,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         </div>
 
         {/* Location Status */}
-        <div className="mb-6 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
+        <div className="mb-4 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
           <div className="flex items-center space-x-3">
             <MapPin className={`w-5 h-5 ${currentLocation ? 'text-green-500' : 'text-gray-400'}`} />
             <div>
@@ -265,7 +266,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
 
         {/* Hunt Status */}
         {verificationResult && (
-          <div className="mb-6 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
+          <div className="mb-4 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
             <div className="flex items-center space-x-3">
               {verificationResult.isAuthorized ? (
                 <Check className="w-5 h-5 text-green-500" />
