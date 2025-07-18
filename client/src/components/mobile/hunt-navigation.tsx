@@ -598,7 +598,7 @@ export default function HuntNavigation({
                       <span className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
                         Framme vid pass:
                       </span>
-                      <span className="text-sm font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <span className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                         {huntData?.assignedPass || 'Ditt pass'}
                       </span>
                     </div>
@@ -629,7 +629,7 @@ export default function HuntNavigation({
                       {huntStarted && (
                         <>
                           <div className="text-center mt-2">
-                            <div className="text-sm text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+                            <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
                               Hur vill du använda Huntbase?
                             </div>
                           </div>
