@@ -214,48 +214,51 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
   };
 
   return (
-    <div 
-      className="min-h-screen w-full bg-cover bg-center bg-no-repeat flex flex-col"
-      style={{
-        backgroundImage: `url(${verifyBgPath})`,
-        paddingTop: 'env(safe-area-inset-top)',
-      }}
-    >
-
+    <div className="fixed inset-0 bg-white overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img 
+          src={verifyBgPath} 
+          alt="Huntbase Hunt Verification Background" 
+          className="w-full h-full object-cover min-h-screen"
+        />
+      </div>
       
-      {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col justify-start items-center px-6 pt-4 pb-8">
-        
-        {/* Back Button */}
-        <div className="w-full max-w-sm mb-4 flex justify-start">
+      {/* Content overlay */}
+      <div className="relative z-10 flex flex-col h-full">
+        {/* Back button */}
+        <div className="absolute top-4 left-4 z-20">
           <button
             onClick={() => window.history.back()}
-            className="flex items-center justify-center text-black bg-white bg-opacity-80 p-2 rounded-full hover:bg-opacity-90 transition-all"
+            className="p-2 rounded-full bg-white/20 backdrop-blur-sm hover:bg-white/30 transition-colors"
+            style={{ marginTop: '16px' }}
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-6 h-6 text-gray-700" />
           </button>
         </div>
         
-        {/* Huntbase Logo */}
-        <div className="mb-4">
+        {/* Logo */}
+        <div className="flex justify-center" style={{ paddingTop: '48px', paddingBottom: '24px' }}>
           <img 
             src={HuntbaseLogoVertical} 
-            alt="Huntbase" 
-            className="h-10 w-auto object-contain"
+            alt="Huntbase Logo"
+            className="w-32 h-auto"
           />
         </div>
         
-        {/* Welcome Message */}
-        <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-black mb-2">
-            Välkommen, {user.firstName}!
-          </h1>
-          <p className="text-black">
-            {huntLoading ? 'Kontrollerar jaktinbjudningar...' : 
-             hasUpcomingHunts ? `Du har ${todaysHunts.length > 0 ? todaysHunts.length + ' jakt' + (todaysHunts.length > 1 ? 'er' : '') + ' idag' : 'kommande jakter'}` : 
-             'Inga planerade jakter'}
-          </p>
-        </div>
+        {/* Main content */}
+        <div className="flex flex-col items-center px-4 max-w-xl mx-auto w-full" style={{ paddingTop: '16px' }}>
+          {/* Welcome Message */}
+          <div className="text-center mb-6">
+            <h1 className="text-2xl font-bold text-black mb-2">
+              Välkommen, {user.firstName}!
+            </h1>
+            <p className="text-black">
+              {huntLoading ? 'Kontrollerar jaktinbjudningar...' : 
+               hasUpcomingHunts ? `Du har ${todaysHunts.length > 0 ? todaysHunts.length + ' jakt' + (todaysHunts.length > 1 ? 'er' : '') + ' idag' : 'kommande jakter'}` : 
+               'Inga planerade jakter'}
+            </p>
+          </div>
 
         {/* Location Status */}
         <div className="mb-4 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
@@ -341,18 +344,19 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
           </button>
         </div>
 
-        {/* Hunt Information for Today's Hunts */}
-        {todaysHunts.length > 0 && (
-          <div className="mt-8 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
-            <h3 className="font-medium text-gray-900 mb-2">Dagens jakter</h3>
-            {todaysHunts.map((hunt: any, index: number) => (
-              <div key={index} className="flex items-center space-x-2 text-sm text-gray-600 mb-1">
-                <Clock className="w-4 h-4" />
-                <span>{hunt.title || 'Jakt'}</span>
-              </div>
-            ))}
-          </div>
-        )}
+          {/* Hunt Information for Today's Hunts */}
+          {todaysHunts.length > 0 && (
+            <div className="mt-8 p-4 bg-white bg-opacity-90 rounded-lg shadow-sm w-full max-w-sm">
+              <h3 className="font-medium text-gray-900 mb-2">Dagens jakter</h3>
+              {todaysHunts.map((hunt: any, index: number) => (
+                <div key={index} className="flex items-center space-x-2 text-sm text-gray-600 mb-1">
+                  <Clock className="w-4 h-4" />
+                  <span>{hunt.title || 'Jakt'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Hunt Verification Dialog */}
