@@ -919,13 +919,15 @@ export default function HuntNavigation({
 
       {/* Toggle Button - Top center for switching between modes */}
       {huntbaseMode !== 'none' && (
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-60">
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
           <button
-            onClick={() => {
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
               console.log('Toggle button clicked, current mode:', huntbaseMode);
               toggleHuntbaseMode();
             }}
-            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200"
+            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"
             style={{ 
               fontFamily: 'Rockwell, serif',
               fontSize: '14px',

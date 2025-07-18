@@ -1,0 +1,114 @@
+[Log] handlePassClick called (hunt-navigation.tsx, line 216)
+Object
+
+huntData: [Object, Object, Object, Object, Object] (5)
+
+userLocation: {lat: 59.27632598876951, lng: 18.39849205017089}
+
+Object-prototyp
+[Log] Found assigned stand: – {id: "1", name: "Hangaren", latitude: 59.279713, …} (hunt-navigation.tsx, line 222)
+{id: "1", name: "Hangaren", latitude: 59.279713, longitude: 18.38733}Object
+[Log] Calculated distance: – 737.4920425996773 – "heading:" – 300.7135736138919 (hunt-navigation.tsx, line 239)
+[Log] Activating navigation mode (hunt-navigation.tsx, line 274)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: false, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: false, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: false, hasArrived: false, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: false, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: false, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: false, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: false, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Navigation mode activated with full slide effect (hunt-navigation.tsx, line 281)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: false, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: false, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] GPS updated: – "[Standard GPS]" – "22:31:37" (hunt-navigation.tsx, line 90)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: false, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: false, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: false, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Development: Simulating arrival at hunting pass (hunt-navigation.tsx, line 673)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: true, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Hunt leader notified, hunt starting soon (hunt-navigation.tsx, line 678)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: true, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] GPS updated: – "[Standard GPS]" – "22:31:42" (hunt-navigation.tsx, line 90)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: true, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Showing Huntbase usage options (hunt-navigation.tsx, line 681)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "none" – "shouldDim:" – false (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: true, huntbaseMode: "none", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: true, hasArrived: true, huntbaseMode: "none", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "none", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] handleHuntbaseChoice called with mode: – "minimal" (hunt-navigation.tsx, line 162)
+[Log] Huntbase mode selected: – "Stör ej (Minimal GPS)" (hunt-navigation.tsx, line 167)
+[Log] huntbaseMode after setting: – "minimal" (hunt-navigation.tsx, line 168)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "minimal" – "shouldDim:" – true (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "minimal", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: false, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "minimal", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Button text should be: – "Visa aktivitet" – "for mode:" – "minimal" (hunt-navigation.tsx, line 1182)
+[Log] GPS tracking started: – "5s intervals (Navigation)" (hunt-navigation.tsx, line 159)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "minimal" – "shouldDim:" – true (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "minimal", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: false, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "minimal", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Button text should be: – "Visa aktivitet" – "for mode:" – "minimal" (hunt-navigation.tsx, line 1182)
+[Log] GPS updated: – "[Standard GPS]" – "22:31:48" (hunt-navigation.tsx, line 90)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 51)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 737, headingToPass: 300.7135736138919, …}Object
+[Log] Dimming overlay - huntbaseMode: – "minimal" – "shouldDim:" – true (hunt-navigation.tsx, line 323)
+[Log] Navigation Distance visibility: – {showOverlay: false, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 1028)
+{showOverlay: false, navigationMode: true, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: false, hasArrived: true, huntbaseMode: "minimal", …} (hunt-navigation.tsx, line 1084)
+{showOverlay: false, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: false, huntbaseMode: "minimal", shouldShow: false} (hunt-navigation.tsx, line 1134)
+[Log] Button text should be: – "Visa aktivitet" – "for mode:" – "minimal" (hunt-navigation.tsx, line 1182)
