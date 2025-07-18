@@ -117,9 +117,12 @@ export default function HuntNavigation({
   };
 
   const handleWifiClick = () => {
-    console.log('WiFi button clicked, isOnline:', isOnline);
+    console.log('WiFi button clicked, isOnline:', isOnline, 'showWifiLabel:', showWifiLabel);
     setShowWifiLabel(true);
-    setTimeout(() => setShowWifiLabel(false), 2000);
+    setTimeout(() => {
+      setShowWifiLabel(false);
+      console.log('WiFi label hidden');
+    }, 2000);
   };
 
   const handleSwipeUp = () => {
@@ -311,8 +314,9 @@ export default function HuntNavigation({
         {/* Online/Offline Status */}
         <div className="relative">
           <button
-            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
+            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
             onClick={handleWifiClick}
+            type="button"
           >
             {isOnline ? (
               <Wifi className="w-6 h-6 text-black" />
@@ -322,8 +326,8 @@ export default function HuntNavigation({
           </button>
           
           {/* WiFi Status Label */}
-          <div className={`absolute left-14 top-2 transform transition-transform duration-300 ${
-            showWifiLabel ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
+          <div className={`absolute left-14 top-2 transform transition-all duration-300 ${
+            showWifiLabel ? 'translate-x-0 opacity-100 visible' : '-translate-x-full opacity-0 invisible'
           }`}>
             <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
               {isOnline ? 'Online' : 'Off-line läge'}
