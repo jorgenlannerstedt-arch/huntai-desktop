@@ -732,10 +732,15 @@ export default function HuntNavigation({
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
-                // Always show all markers after arrival - users need to see other hunters for coordination
-                // Hide other hunters only when in minimal mode AND user hasn't arrived
+                // Always show all markers - they are essential for hunting safety and coordination
+                // Only hide in very specific case: minimal mode AND not arrived yet AND not user's own stand
                 if (!isUserStand && huntbaseMode === 'minimal' && !hasArrived) {
                   return null;
+                }
+                
+                // After arrival, ALWAYS show all markers regardless of mode for safety
+                if (hasArrived) {
+                  // Force show all markers after arrival for hunter coordination
                 }
                 
                 return (
@@ -1088,7 +1093,7 @@ export default function HuntNavigation({
       )}
 
       {/* Circular Compass - Positioned at user's GPS location on screen */}
-      {false && huntbaseMode === 'full' && userScreenPosition && (
+      {huntbaseMode === 'full' && userScreenPosition && (
         <div 
           className="fixed z-30 pointer-events-none"
           style={{
