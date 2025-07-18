@@ -853,7 +853,7 @@ export default function HuntNavigation({
                         }}
                       ></div>
                       
-                      {/* Red triangle - positioned based on heading offset */}
+                      {/* Red triangle - positioned based on heading offset, avoiding center line */}
                       <div 
                         className="absolute transition-transform duration-300 z-20"
                         style={{
@@ -862,9 +862,9 @@ export default function HuntNavigation({
                           transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
                         }}
                       >
-                        <svg width="22" height="35" viewBox="0 0 22 35" style={{ display: 'block' }}>
+                        <svg width="22" height="30" viewBox="0 0 22 30" style={{ display: 'block' }}>
                           <path 
-                            d="M11 2 C10 2 9 2.5 8 4 L0 35 L22 35 L14 4 C13 2.5 12 2 11 2 Z"
+                            d="M11 2 C10 2 9 2.5 8 4 L0 30 L22 30 L14 4 C13 2.5 12 2 11 2 Z"
                             fill="#dc2626"
                             stroke="none"
                           />
