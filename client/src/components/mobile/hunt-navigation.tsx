@@ -51,7 +51,7 @@ export default function HuntNavigation({
   const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
   const [huntStarted, setHuntStarted] = useState(false);
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
-  const [powerSaveMode, setPowerSaveMode] = useState(false);
+  const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -88,10 +88,14 @@ export default function HuntNavigation({
 
   const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
+      // GPS settings based on Huntbase mode
+      const isPowerSave = huntbaseMode === 'minimal';
+      const isHighFrequency = huntbaseMode === 'full';
+      
       const options = {
-        enableHighAccuracy: !powerSaveMode, // Use lower accuracy in power save mode
-        timeout: powerSaveMode ? 20000 : 10000, // Longer timeout in power save mode
-        maximumAge: powerSaveMode ? 60000 : 0 // Allow older readings in power save mode
+        enableHighAccuracy: isHighFrequency || (!isPowerSave && !isInitial),
+        timeout: isPowerSave ? 20000 : (isHighFrequency ? 8000 : 10000),
+        maximumAge: isPowerSave ? 60000 : (isHighFrequency ? 0 : 10000)
       };
 
       navigator.geolocation.getCurrentPosition(
@@ -103,7 +107,8 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
           
-          console.log('GPS updated:', powerSaveMode ? '[Power Save Mode]' : '[Normal Mode]', new Date().toLocaleTimeString());
+          const modeText = isPowerSave ? '[Stör ej - Minimal GPS]' : (isHighFrequency ? '[Live Mode - Hög GPS]' : '[Standard GPS]');
+          console.log('GPS updated:', modeText, new Date().toLocaleTimeString());
           
           // Center map to show both user and assigned pass (only on initial load)
           if (isInitial && mapRef.current && huntData?.huntingStands) {
@@ -162,23 +167,40 @@ export default function HuntNavigation({
       clearInterval(gpsUpdateInterval);
     }
 
-    // Set update frequency based on power save mode
-    const updateFrequency = powerSaveMode ? 30000 : 5000; // 30s vs 5s
+    // Set update frequency based on Huntbase mode
+    let updateFrequency;
+    let description;
+    
+    switch (huntbaseMode) {
+      case 'minimal': // "Stör ej" - Only essential updates
+        updateFrequency = 60000; // 1 minute - minimal battery use
+        description = '60s intervals (Stör ej)';
+        break;
+      case 'full': // "Visa alla aktiviteter" - High frequency for live tracking
+        updateFrequency = 3000; // 3 seconds - live dog/hunter tracking
+        description = '3s intervals (Live tracking)';
+        break;
+      default: // Navigation mode - balanced
+        updateFrequency = 5000; // 5 seconds - standard navigation
+        description = '5s intervals (Navigation)';
+    }
     
     const interval = setInterval(() => {
       findMyLocation(false);
     }, updateFrequency);
     
     setGpsUpdateInterval(interval);
-    console.log('GPS tracking started:', powerSaveMode ? '30s intervals (Power Save)' : '5s intervals (Normal)');
+    console.log('GPS tracking started:', description);
   };
 
-  const togglePowerSaveMode = () => {
-    const newMode = !powerSaveMode;
-    setPowerSaveMode(newMode);
-    console.log('Power save mode:', newMode ? 'ON (30s intervals)' : 'OFF (5s intervals)');
+  const handleHuntbaseChoice = (mode: 'minimal' | 'full') => {
+    setHuntbaseMode(mode);
+    setShowHuntbaseOptions(false);
     
-    // Need to restart tracking after state update
+    const modeText = mode === 'minimal' ? 'Stör ej (Minimal GPS)' : 'Visa alla aktiviteter (Live GPS)';
+    console.log('Huntbase mode selected:', modeText);
+    
+    // Restart GPS tracking with new settings
     setTimeout(() => {
       startGPSTracking();
     }, 100);
@@ -692,6 +714,7 @@ export default function HuntNavigation({
             
             <div className="flex space-x-3">
               <button
+                onClick={() => handleHuntbaseChoice('minimal')}
                 className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
@@ -705,6 +728,7 @@ export default function HuntNavigation({
               </button>
               
               <button
+                onClick={() => handleHuntbaseChoice('full')}
                 className="flex-1 bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
@@ -806,29 +830,26 @@ export default function HuntNavigation({
           }`}>
             <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
               {isOnline ? 'Online' : 'Off-line läge'}
-              {powerSaveMode && <span className="ml-2 text-orange-300">• Batterisparläge</span>}
+              {huntbaseMode === 'minimal' && <span className="ml-2 text-gray-300">• Stör ej</span>}
+              {huntbaseMode === 'full' && <span className="ml-2 text-green-300">• Live tracking</span>}
             </div>
           </div>
         </div>
 
-        {/* Power Save Mode Toggle */}
-        <div className="relative">
-          <button
-            className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-colors ${
-              powerSaveMode ? 'bg-orange-500 hover:bg-orange-600' : 'bg-white hover:bg-gray-100'
-            }`}
-            onClick={togglePowerSaveMode}
-            type="button"
-          >
-            <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-              powerSaveMode ? 'border-white text-white' : 'border-orange-500 text-orange-500'
+        {/* Huntbase Mode Indicator */}
+        {huntbaseMode !== 'none' && (
+          <div className="relative">
+            <div className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center ${
+              huntbaseMode === 'minimal' ? 'bg-gray-500' : 'bg-green-500'
             }`}>
-              <div className={`w-2 h-2 rounded-full ${
-                powerSaveMode ? 'bg-white animate-pulse' : 'bg-orange-500'
-              }`}></div>
+              <div className={`w-6 h-6 rounded-full border-2 border-white flex items-center justify-center`}>
+                <div className={`w-2 h-2 rounded-full bg-white ${
+                  huntbaseMode === 'minimal' ? 'animate-pulse' : ''
+                }`}></div>
+              </div>
             </div>
-          </button>
-        </div>
+          </div>
+        )}
 
         {/* Find My Location / Manual GPS Refresh */}
         <button
