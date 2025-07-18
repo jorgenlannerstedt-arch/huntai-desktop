@@ -484,7 +484,7 @@ export default function HuntNavigation({
                       iconAnchor: [12, 12]
                     })}
                   >
-                    <Popup>
+                    <Popup autoClose={true} closeOnClick={false} autoPan={false}>
                       {isUserStand ? (
                         `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}`
                       ) : (
