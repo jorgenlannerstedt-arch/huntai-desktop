@@ -711,11 +711,11 @@ export default function HuntNavigation({
                         }}
                       >
                         <div style={{
-                          width: '0',
-                          height: '0',
-                          borderLeft: '11px solid transparent',
-                          borderRight: '11px solid transparent',
-                          borderBottom: '35px solid #dc2626'
+                          width: '22px',
+                          height: '35px',
+                          backgroundColor: '#dc2626',
+                          clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)',
+                          borderRadius: '3px 3px 0 0'
                         }}></div>
                       </div>
                     </div>
