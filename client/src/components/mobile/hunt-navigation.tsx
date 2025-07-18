@@ -203,6 +203,21 @@ export default function HuntNavigation({
     }
   };
 
+  // Update hunter label position when map moves
+  const updateHunterLabelPosition = () => {
+    if (mapRef.current && activeHunterLabel && activeHunterLabel.coordinates) {
+      const map = mapRef.current;
+      const labelPoint = map.latLngToContainerPoint([
+        activeHunterLabel.coordinates.lat, 
+        activeHunterLabel.coordinates.lng
+      ]);
+      setActiveHunterLabel(prev => prev ? {
+        ...prev,
+        position: { x: labelPoint.x, y: labelPoint.y }
+      } : null);
+    }
+  };
+
   // Update screen position and fetch weather when user location changes
   useEffect(() => {
     if (mapRef.current && userLocation) {
@@ -308,11 +323,12 @@ export default function HuntNavigation({
         clearTimeout(hunterLabelTimeout);
       }
       
-      // Show label
+      // Show label with coordinates for recalculation
       const labelData = {
         id: hunterId,
         text: text,
-        position: { x: point.x, y: point.y }
+        position: { x: point.x, y: point.y },
+        coordinates: { lat, lng } // Store original coordinates
       };
       
       setActiveHunterLabel(labelData);
@@ -327,21 +343,7 @@ export default function HuntNavigation({
     }
   };
 
-  // Update hunter label position when map moves
-  const updateHunterLabelPosition = () => {
-    if (activeHunterLabel && mapRef.current) {
-      const map = mapRef.current;
-      // Find the hunter marker position from the huntData
-      const hunterMarker = huntData?.stands?.find(stand => stand.id === activeHunterLabel.id);
-      if (hunterMarker) {
-        const point = map.latLngToContainerPoint([hunterMarker.latitude, hunterMarker.longitude]);
-        setActiveHunterLabel(prev => prev ? {
-          ...prev,
-          position: { x: point.x, y: point.y }
-        } : null);
-      }
-    }
-  };
+  // Duplicate function removed - using the one defined earlier
 
   const findMyLocation = (isInitial = false) => {
     console.log('findMyLocation called:', { isInitial, huntbaseMode });
