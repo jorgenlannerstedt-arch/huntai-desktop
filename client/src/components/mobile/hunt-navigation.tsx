@@ -608,10 +608,10 @@ export default function HuntNavigation({
                         Navigerar till:
                       </div>
                       <div className="flex justify-between items-baseline">
-                        <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                        <div className="text-lg font-bold text-white z-10" style={{ fontFamily: 'Rockwell, serif' }}>
                           {huntData?.assignedPass || 'Hangaren'}
                         </div>
-                        <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                        <div className="text-2xl font-bold text-white z-10" style={{ fontFamily: 'Rockwell, serif' }}>
                           {distanceToPass}m
                         </div>
                       </div>
@@ -715,7 +715,7 @@ export default function HuntNavigation({
                           height: '0',
                           borderLeft: '11px solid transparent',
                           borderRight: '11px solid transparent',
-                          borderBottom: '35px solid #ea580c'
+                          borderBottom: '35px solid #dc2626'
                         }}></div>
                       </div>
                     </div>
