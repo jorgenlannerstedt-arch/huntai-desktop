@@ -337,22 +337,7 @@ export default function HuntNavigation({
                 </Marker>
               ))}
 
-              {/* Static dotted line between user and hunting pass - Only show in navigation mode */}
-              {navigationMode && userLocation && huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
-                <Polyline
-                  key={`navigation-line-${stand.id}`}
-                  positions={[
-                    [userLocation.lat, userLocation.lng],
-                    [stand.latitude, stand.longitude]
-                  ]}
-                  color="white"
-                  weight={3}
-                  opacity={0.9}
-                  dashArray="8, 12"
-                  lineCap="round"
-                  interactive={false}
-                />
-              ))}
+
             </MapContainer>
           ) : (
             <div className="flex items-center justify-center h-full bg-green-200">
@@ -427,42 +412,8 @@ export default function HuntNavigation({
                   </div>
                 </div>
                 
-                {/* Compass Navigation Bar with surrounding directions */}
+                {/* Compass Navigation Bar */}
                 <div className="relative">
-                  {/* Compass directions around the strip */}
-                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    left: '50%',
-                    top: '-18px',
-                    transform: `translateX(-50%) rotate(${headingToPass}deg)`
-                  }}>
-                    <span>N</span>
-                  </div>
-                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    right: '-12px',
-                    top: '50%',
-                    transform: `translateY(-50%) rotate(${headingToPass}deg)`
-                  }}>
-                    <span>E</span>
-                  </div>
-                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    left: '50%',
-                    bottom: '-18px',
-                    transform: `translateX(-50%) rotate(${headingToPass}deg)`
-                  }}>
-                    <span>S</span>
-                  </div>
-                  <div className="absolute text-xs text-white/80 overflow-hidden" style={{ 
-                    fontFamily: 'Rockwell, serif',
-                    left: '-12px',
-                    top: '50%',
-                    transform: `translateY(-50%) rotate(${headingToPass}deg)`
-                  }}>
-                    <span>W</span>
-                  </div>
-                  
                   {/* Compass strip */}
                   <div className="bg-gray-800 flex items-center justify-center relative rounded-sm" style={{ height: '26px' }}>
                     {/* White center line */}
@@ -484,6 +435,13 @@ export default function HuntNavigation({
                         borderRight: '10px solid transparent',
                         borderBottom: '22px solid #f97316'
                       }}></div>
+                    </div>
+                  </div>
+                  
+                  {/* Hunting pass name under the triangle */}
+                  <div className="text-center mt-1">
+                    <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
+                      {huntData?.assignedPass || 'Ditt pass'}
                     </div>
                   </div>
                 </div>
