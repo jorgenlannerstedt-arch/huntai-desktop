@@ -75,10 +75,10 @@ export default function HuntNavigation({
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Auto-trigger location finding and start GPS tracking
+    // Auto-trigger initial location finding without GPS tracking
     setTimeout(() => {
       findMyLocation(true);
-      startGPSTracking();
+      // Note: GPS tracking removed to prevent automatic map centering
       // Auto-start navigation mode for testing
       setNavigationMode(true);
       
@@ -349,7 +349,7 @@ export default function HuntNavigation({
     }
     
     const interval = setInterval(() => {
-      findMyLocation(false);
+      findMyLocation(true); // Use true to prevent map centering during GPS tracking
     }, updateFrequency);
     
     setGpsUpdateInterval(interval);
@@ -369,11 +369,7 @@ export default function HuntNavigation({
     console.log('huntbaseMode after setting:', mode);
     
     // Note: User will use "Find my location" button for centering, no auto-zoom
-    
-    // Restart GPS tracking with new settings
-    setTimeout(() => {
-      startGPSTracking();
-    }, 100);
+    // Note: GPS tracking removed to prevent automatic map centering
   };
 
   const toggleHuntbaseMode = () => {
@@ -385,10 +381,7 @@ export default function HuntNavigation({
     console.log('Mode changed to:', newMode);
     console.log('Dimming should be:', newMode === 'minimal' ? 'visible' : 'hidden');
     
-    // Restart GPS tracking with new settings
-    setTimeout(() => {
-      startGPSTracking();
-    }, 100);
+    // Note: GPS tracking removed to prevent automatic map centering
   };
 
   const fitMapToShowBothPoints = (userPos: {lat: number, lng: number}, huntingStand: {latitude: number, longitude: number}) => {
