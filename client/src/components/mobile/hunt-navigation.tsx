@@ -875,15 +875,15 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Persistent Compass - Only visible when overlay is hidden and in "Visa aktivitet" mode and not arrived */}
+      {/* Persistent Compass - Centered on screen when in full mode and overlay hidden */}
       {(() => {
         const shouldShow = !showOverlay && navigationMode && !hasArrived && huntbaseMode === 'full';
         console.log('Persistent Compass visibility:', { showOverlay, navigationMode, hasArrived, huntbaseMode, shouldShow });
         return shouldShow;
       })() && (
-        <div className="absolute bottom-24 left-4 right-4 z-20">
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
           <div 
-            className="rounded-lg px-3 py-2"
+            className="rounded-lg px-4 py-3"
             style={{ 
               background: 'rgba(80, 62, 39, 0.9)',
               backdropFilter: 'blur(4px)',
@@ -891,7 +891,7 @@ export default function HuntNavigation({
             }}
           >
             {/* Compass strip */}
-            <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '35px' }}>
+            <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '50px', width: '300px' }}>
               {/* Thin grey compass lines that move like digital compass - covering entire strip */}
               <div 
                 className="absolute transition-transform duration-300"
@@ -913,8 +913,8 @@ export default function HuntNavigation({
                 className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
                 style={{ 
                   width: Math.abs(headingToPass) < 20 ? '4px' : '1px',
-                  height: Math.abs(headingToPass) < 20 ? '35px' : '25px',
-                  top: Math.abs(headingToPass) < 20 ? '0px' : '5px'
+                  height: Math.abs(headingToPass) < 20 ? '50px' : '35px',
+                  top: Math.abs(headingToPass) < 20 ? '0px' : '7px'
                 }}
               ></div>
               
@@ -927,9 +927,9 @@ export default function HuntNavigation({
                   transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
                 }}
               >
-                <svg width="22" height="35" viewBox="0 0 22 35" style={{ display: 'block' }}>
+                <svg width="28" height="50" viewBox="0 0 28 50" style={{ display: 'block' }}>
                   <path 
-                    d="M11 2 C10 2 9 2.5 8 4 L0 35 L22 35 L14 4 C13 2.5 12 2 11 2 Z"
+                    d="M14 2 C13 2 12 2.5 11 4 L0 50 L28 50 L17 4 C16 2.5 15 2 14 2 Z"
                     fill="#dc2626"
                     stroke="none"
                   />
@@ -938,9 +938,12 @@ export default function HuntNavigation({
             </div>
           
             {/* Destination text under compass center line */}
-            <div className="text-center mt-1">
-              <div className="text-xs text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+            <div className="text-center mt-2">
+              <div className="text-sm text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
                 {huntData?.assignedPass || 'Hangaren'}
+              </div>
+              <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
+                {distanceToPass}m
               </div>
             </div>
           </div>
@@ -991,19 +994,15 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Toggle Button - Top center for switching between modes */}
-      {(huntbaseMode === 'minimal' || huntbaseMode === 'full') && (
+      {/* Toggle Button - Top center for switching between modes - only show in minimal mode */}
+      {huntbaseMode === 'minimal' && (
         <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
           <button
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               console.log('Toggle button clicked, current mode:', huntbaseMode);
-              if (huntbaseMode === 'minimal') {
-                toggleHuntbaseMode(); // Go to full mode
-              } else if (huntbaseMode === 'full') {
-                setHuntbaseMode('none'); // Exit to normal mode
-              }
+              toggleHuntbaseMode(); // Go to full mode
             }}
             className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"
             style={{ 
@@ -1014,11 +1013,7 @@ export default function HuntNavigation({
               paddingBottom: '8px'
             }}
           >
-            {(() => {
-              const buttonText = huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stäng av';
-              console.log('Button text should be:', buttonText, 'for mode:', huntbaseMode);
-              return buttonText;
-            })()}
+            Visa aktivitet
           </button>
         </div>
       )}
