@@ -890,71 +890,60 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Compass - Centered on screen when in full mode */}
+      {/* Circular Compass - Centered on user position when in full mode */}
       {huntbaseMode === 'full' && (
         <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50">
-          <div 
-            className="rounded-lg px-4 py-3"
-            style={{ 
-              background: 'rgba(80, 62, 39, 0.9)',
-              backdropFilter: 'blur(4px)',
-              filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4))'
-            }}
-          >
-            {/* Compass strip */}
-            <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '50px', width: '300px' }}>
-              {/* Thin grey compass lines that move like digital compass - covering entire strip */}
-              <div 
-                className="absolute transition-transform duration-300"
-                style={{
-                  width: '500%',
-                  height: '100%',
-                  left: '-200%',
-                  transform: `translateX(${(headingToPass / 360) * 50}%)`,
-                  backgroundImage: `repeating-linear-gradient(90deg, 
-                    rgba(156, 163, 175, 0.15) 0px, 
-                    rgba(156, 163, 175, 0.15) 1px, 
-                    transparent 1px, 
-                    transparent 19px)`
-                }}
-              ></div>
+          <div className="relative">
+            {/* Compass Circle - 200px diameter representing 100m radius */}
+            <div 
+              className="relative bg-black/20 rounded-full border-2 border-white/40"
+              style={{ width: '200px', height: '200px' }}
+            >
+              {/* Range circles */}
+              <div className="absolute inset-4 rounded-full border border-white/20"></div>
+              <div className="absolute inset-8 rounded-full border border-white/20"></div>
+              <div className="absolute inset-12 rounded-full border border-white/20"></div>
               
-              {/* White center line - grows when triangle is near */}
-              <div 
-                className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
-                style={{ 
-                  width: Math.abs(headingToPass) < 20 ? '4px' : '1px',
-                  height: Math.abs(headingToPass) < 20 ? '50px' : '35px',
-                  top: Math.abs(headingToPass) < 20 ? '0px' : '7px'
-                }}
-              ></div>
+              {/* Cardinal directions */}
+              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
+              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>S</div>
+              <div className="absolute left-1 top-1/2 transform -translate-y-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>W</div>
+              <div className="absolute right-1 top-1/2 transform -translate-y-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>E</div>
               
-              {/* Red triangle - positioned based on heading offset */}
-              <div 
-                className="absolute transition-transform duration-300 z-20"
-                style={{
-                  left: '50%',
-                  bottom: '0px',
-                  transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
-                }}
-              >
-                <svg width="28" height="50" viewBox="0 0 28 50" style={{ display: 'block' }}>
-                  <path 
-                    d="M14 2 C13 2 12 2.5 11 4 L0 50 L28 50 L17 4 C16 2.5 15 2 14 2 Z"
-                    fill="#dc2626"
-                    stroke="none"
-                  />
-                </svg>
+              {/* User position at center */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+                <div className="w-3 h-3 bg-blue-500 rounded-full border-2 border-white shadow-lg"></div>
+                <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
+              
+              {/* Target direction indicator */}
+              {huntData?.assignedPass && (
+                <div 
+                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                  style={{
+                    transform: `translate(-50%, -50%) rotate(${headingToPass}deg)`
+                  }}
+                >
+                  {/* Direction line */}
+                  <div className="w-0.5 h-20 bg-red-500 origin-bottom"></div>
+                  {/* Arrow at end */}
+                  <div className="absolute -top-2 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
+                </div>
+              )}
+              
+              {/* Distance rings labels */}
+              <div className="absolute top-6 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>25m</div>
+              <div className="absolute top-10 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>50m</div>
+              <div className="absolute top-14 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>75m</div>
             </div>
-          
-            {/* Destination text under compass center line */}
-            <div className="text-center mt-2">
+            
+            {/* Compass info below */}
+            <div className="text-center mt-4 px-4 py-2 bg-black/50 rounded-lg">
               <div className="text-sm text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
                 {huntData?.assignedPass || 'Hangaren'}
               </div>
               <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
-                {distanceToPass}m
+                {distanceToPass}m • {headingToPass}°
               </div>
             </div>
           </div>
