@@ -141,6 +141,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
+- July 18, 2025: ✓ REQUIREMENT: Established cross-platform mobile compatibility standard - all mobile features must work on both iOS and Android devices including device orientation/compass, GPS tracking, push notifications, touch interactions, browser compatibility (Safari, Chrome, Firefox), and hardware access, updated mobile UI standards to ensure universal device support rather than platform-specific implementations
 - July 18, 2025: ✓ COMPLETED: Enhanced hunt start experience - implemented "signalframe" feature with orange border around entire interface for 10 seconds when hunt officially starts, added pulsing animation to "Jakten har startat" message that pulses 5 times, changed hunt start message from "Jakten startad, skitjakt!" to professional "Jakten har startat", removed test address "Bergvik Skogsområde, 742 91 Östhammar" from mobile interface, created dramatic visual feedback system for critical hunt start moment
 - July 18, 2025: ✓ COMPLETED: Complete "Stör ej" mode implementation - removed circular indicator button between WiFi and location buttons, added subtle orange toggle button at top center showing "Visa aktivitet"/"Stör ej", implemented selective dimming that covers entire screen except nav bar, hidden all dynamic map elements (other hunters/Hundförare, navigation lines, dog positions) in minimal mode to create truly distraction-free hunting experience, fixed button text positioning with 4px downward adjustment for proper visual alignment
 - July 18, 2025: ✓ COMPLETED: Mobile compass navigation refinements - enhanced compass navigation component with improved grey line coverage extending fully across compass strip, created polished red triangle with subtle rounded top using SVG for professional appearance, optimized compass line positioning with 500% width and -200% left offset for complete edge-to-edge coverage, refined triangle design with gentle curves at top while maintaining sharp bottom edge for clear directional indication
@@ -465,5 +466,13 @@ Text handling workflow: When user describes text that needs to be changed to ano
 Design workflow: Import individual assets from Figma and build layouts in Replit for better positioning control - background images separate from interactive elements. This approach provides better responsive design and maintainability than trying to position elements over complete Figma screens.
 
 ## Mobile UI Standards
+
+**Cross-Platform Compatibility:** All mobile features must work on both iOS and Android devices. This includes:
+- Device orientation/compass functionality (DeviceOrientationEvent API)
+- GPS tracking and location services
+- Push notifications and permissions
+- Touch interactions and gestures
+- Browser compatibility (Safari, Chrome, Firefox on mobile)
+- Hardware access (camera, sensors, etc.)
 
 **Button Text Alignment:** Mobile buttons using Rockwell serif font require `paddingTop: '4px'` for proper text centering within 52px height buttons. This alignment has been tested and confirmed for optimal visual balance on mobile devices.
