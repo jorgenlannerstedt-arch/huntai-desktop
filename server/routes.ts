@@ -25,6 +25,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
+  // Test route for mobile debugging
+  app.get('/mobile-test', (req, res) => {
+    res.send(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>Mobile Test</title>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <style>
+            body { margin: 0; padding: 20px; font-family: Arial; background: #3b82f6; color: white; }
+            .container { text-align: center; margin-top: 50px; }
+            button { background: #1e40af; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <h1>Mobile Test Page</h1>
+            <p>This is a direct server-rendered test page</p>
+            <button onclick="alert('Button works!')">Test Button</button>
+            <p><a href="/" style="color: white;">Go to Main App</a></p>
+          </div>
+        </body>
+      </html>
+    `);
+  });
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {

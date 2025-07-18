@@ -32,38 +32,47 @@ import MobileAppSimple from "@/pages/mobile-app-simple";
 import MobileShowcase from "@/pages/mobile-showcase";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
-
+  console.log('Router component rendered');
+  
+  // Skip authentication check for /mobile route
   return (
     <Switch>
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route path="/mobile" component={MobileAppSimple} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={Home} />
-          <Route path="/add-hunt" component={AddHunt} />
-          <Route path="/hunts/species/:species" component={HuntList} />
-          <Route path="/hunt/:id" component={HuntDetail} />
-          <Route path="/friends" component={Friends} />
-          <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
-
-          <Route path="/properties" component={Properties} />
-          <Route path="/create-property" component={CreateProperty} />
-          <Route path="/property/:id" component={PropertyDetail} />
-          <Route path="/hunt-invitations" component={HuntInvitations} />
-          <Route path="/hunt-pass-assignment/:id" component={HuntPassAssignment} />
-        <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
-          <Route path="/hunt-start" component={HuntStart} />
-          <Route path="/statistics" component={Statistics} />
-
-          <Route path="/settings" component={Settings} />
-          <Route path="/admin" component={Admin} />
-        </>
-      )}
+      <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function AuthenticatedRouter() {
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading || !isAuthenticated) {
+    return <Landing />;
+  }
+
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/add-hunt" component={AddHunt} />
+      <Route path="/hunts/species/:species" component={HuntList} />
+      <Route path="/hunt/:id" component={HuntDetail} />
+      <Route path="/friends" component={Friends} />
+      <Route path="/friend/:friendId/trophies" component={FriendTrophies} />
+
+      <Route path="/properties" component={Properties} />
+      <Route path="/create-property" component={CreateProperty} />
+      <Route path="/property/:id" component={PropertyDetail} />
+      <Route path="/hunt-invitations" component={HuntInvitations} />
+      <Route path="/hunt-pass-assignment/:id" component={HuntPassAssignment} />
+      <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
+      <Route path="/hunt-start" component={HuntStart} />
+      <Route path="/statistics" component={Statistics} />
+
+      <Route path="/settings" component={Settings} />
+      <Route path="/admin" component={Admin} />
     </Switch>
   );
 }
