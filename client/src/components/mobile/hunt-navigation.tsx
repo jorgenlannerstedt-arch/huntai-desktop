@@ -180,17 +180,19 @@ export default function HuntNavigation({
           backdropFilter: 'blur(2px)'
         }}
       >
-        <div className="p-6 pt-12">
-          <div className="text-center">
+        <div className="p-6 pt-16">
+          <div className="text-left">
             <h2 className="text-sm font-semibold mb-1 text-white" style={{ fontFamily: 'Rockwell, serif' }}>
               Välkommen till {huntData?.title || 'Jakten'}
             </h2>
-            <p className="text-sm text-white mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-              {user?.firstName || 'Användare'} {user?.lastName || ''}
-            </p>
-            <p className="text-sm text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-              Såt {huntData?.currentSat || 1} av {huntData?.totalSats || 1}
-            </p>
+            <div className="flex justify-between items-center mb-3">
+              <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                {user?.firstName || 'Användare'} {user?.lastName || ''}
+              </p>
+              <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                Såt {huntData?.currentSat || 1} av {huntData?.totalSats || 1}
+              </p>
+            </div>
             
             <button
               onClick={onNavigateToPass}
@@ -202,31 +204,31 @@ export default function HuntNavigation({
                 height: '56px'
               }}
             >
-              Klicka för att hitta ditt pass
+              {huntData?.assignedPass || 'Ditt pass'}
             </button>
             
-            <div className="text-sm text-white" style={{ 
+            <div className="text-sm text-white text-center" style={{ 
               fontFamily: 'Rockwell, serif',
               paddingTop: '4px'
             }}>
-              {huntData?.assignedPass || 'Ditt pass'}
+              Klicka för att hitta till ditt pass
             </div>
           </div>
         </div>
         
-        {/* Pull handle to hide overlay */}
+        {/* Pull handle to hide overlay - drawer line */}
         <div className="flex justify-center pb-4">
           <button
             onClick={() => setShowOverlay(false)}
-            className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-md"
+            className="bg-white/80 backdrop-blur-sm px-8 py-2 rounded-full shadow-md"
           >
-            <ChevronUp className="h-5 w-5 text-gray-600" />
+            <div className="w-8 h-1 bg-gray-400 rounded-full"></div>
           </button>
         </div>
       </div>
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-24 left-4 z-20 flex flex-col space-y-2">
+      <div className="absolute bottom-24 left-4 z-20 flex flex-col space-y-4">
         {/* Online/Offline Status */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"

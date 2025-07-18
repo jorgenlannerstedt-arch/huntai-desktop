@@ -14,27 +14,27 @@ export default function HuntNavigationTest() {
     currentSat: 1,
     totalSats: 3,
     location: {
-      latitude: 62.3875,  // Northern Sweden hunting ground coordinates
-      longitude: 17.2773
+      latitude: 59.8586,  // Central Sweden forest area
+      longitude: 17.6389
     },
     huntingStands: [
       {
         id: "1",
         name: "T1 - Björkpasset",
-        latitude: 62.3900,
-        longitude: 17.2800
+        latitude: 59.8600,
+        longitude: 17.6400
       },
       {
         id: "2", 
         name: "T2 - Granpasset",
-        latitude: 62.3850,
-        longitude: 17.2750
+        latitude: 59.8570,
+        longitude: 17.6370
       },
       {
         id: "3",
         name: "T3 - Tallpasset", 
-        latitude: 62.3920,
-        longitude: 17.2820
+        latitude: 59.8590,
+        longitude: 17.6420
       }
     ]
   };
