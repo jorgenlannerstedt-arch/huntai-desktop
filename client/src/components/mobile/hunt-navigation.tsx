@@ -45,6 +45,7 @@ export default function HuntNavigation({
   const [isAnimated, setIsAnimated] = useState(false);
   const [navigationMode, setNavigationMode] = useState(false);
   const [distanceToPass, setDistanceToPass] = useState(0);
+  const [previousDistance, setPreviousDistance] = useState(0);
   const [headingToPass, setHeadingToPass] = useState(0);
   const mapRef = useRef<L.Map | null>(null);
 
@@ -209,6 +210,7 @@ export default function HuntNavigation({
     );
 
     console.log('Calculated distance:', distance, 'heading:', heading);
+    setPreviousDistance(distanceToPass);
     setDistanceToPass(Math.round(distance));
     setHeadingToPass(heading);
     
@@ -314,6 +316,23 @@ export default function HuntNavigation({
                 </Marker>
               )}
 
+              {/* Animated dotted line between user and hunting pass - Only show in navigation mode */}
+              {navigationMode && userLocation && huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
+                <Polyline
+                  key={`navigation-line-${stand.id}`}
+                  positions={[
+                    [userLocation.lat, userLocation.lng],
+                    [stand.latitude, stand.longitude]
+                  ]}
+                  color="white"
+                  weight={3}
+                  opacity={0.9}
+                  dashArray="8, 12"
+                  lineCap="round"
+                  className="animate-pulse"
+                />
+              ))}
+
               {/* Show only the assigned hunting stand */}
               {huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
                 <Marker
@@ -403,25 +422,44 @@ export default function HuntNavigation({
               </>
             ) : (
               <>
-                <div className="flex justify-between items-center mb-3">
-                  <h2 className="text-base font-semibold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                    Navigerar till: {huntData?.assignedPass || 'Ditt pass'}
-                  </h2>
-                  <div className="text-base font-semibold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                    {distanceToPass}m
+                {/* Navigation Mode Content - Redesigned layout */}
+                <div className="flex justify-between items-baseline mb-1">
+                  <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Navigerar till:
+                  </div>
+                  <div className="flex items-baseline space-x-2">
+                    <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      {huntData?.assignedPass || 'Ditt pass'}
+                    </div>
+                    <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      {distanceToPass > previousDistance ? '+' : distanceToPass < previousDistance ? '-' : ''}{distanceToPass}m
+                    </div>
                   </div>
                 </div>
                 
-                {/* Compass Navigation Bar */}
-                <div className="relative">
+                {/* Compass Navigation Bar - closer to close drawer */}
+                <div className="relative mb-1">
                   {/* Compass strip */}
-                  <div className="bg-gray-800 flex items-center justify-center relative rounded-sm" style={{ height: '26px' }}>
+                  <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '26px' }}>
+                    {/* Thin grey compass lines that move like digital compass */}
+                    <div 
+                      className="absolute inset-0 transition-transform duration-300"
+                      style={{
+                        transform: `translateX(${(headingToPass / 360) * 100}%)`,
+                        backgroundImage: `repeating-linear-gradient(90deg, 
+                          transparent 0px, 
+                          transparent 18px, 
+                          rgba(156, 163, 175, 0.3) 18px, 
+                          rgba(156, 163, 175, 0.3) 20px)`
+                      }}
+                    ></div>
+                    
                     {/* White center line */}
-                    <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
+                    <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2 z-10" style={{ height: '26px' }}></div>
                     
                     {/* Orange triangle - positioned based on heading offset */}
                     <div 
-                      className="absolute transition-transform duration-300"
+                      className="absolute transition-transform duration-300 z-20"
                       style={{
                         left: `${50 + (headingToPass / 360) * 50}%`,
                         top: '2px',
@@ -435,13 +473,6 @@ export default function HuntNavigation({
                         borderRight: '10px solid transparent',
                         borderBottom: '22px solid #f97316'
                       }}></div>
-                    </div>
-                  </div>
-                  
-                  {/* Hunting pass name under the triangle */}
-                  <div className="text-center mt-1">
-                    <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {huntData?.assignedPass || 'Ditt pass'}
                     </div>
                   </div>
                 </div>
