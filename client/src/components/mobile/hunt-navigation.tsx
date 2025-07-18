@@ -52,6 +52,9 @@ export default function HuntNavigation({
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
+    // Auto-trigger location finding for desktop testing
+    findMyLocation();
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -69,8 +72,19 @@ export default function HuntNavigation({
         },
         (error) => {
           console.error('Error getting location:', error);
+          // For desktop testing, use Bergvik center as fallback
+          setUserLocation({
+            lat: 59.290707,
+            lng: 18.388554
+          });
         }
       );
+    } else {
+      // For desktop testing, use Bergvik center as fallback
+      setUserLocation({
+        lat: 59.290707,
+        lng: 18.388554
+      });
     }
   };
 
@@ -149,8 +163,8 @@ export default function HuntNavigation({
                 </Marker>
               )}
 
-              {/* Show all hunting stands for testing */}
-              {huntData.huntingStands?.map((stand) => (
+              {/* Show only the assigned hunting stand */}
+              {huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
                 <Marker
                   key={stand.id}
                   position={[stand.latitude, stand.longitude]}
@@ -166,6 +180,29 @@ export default function HuntNavigation({
                     "></div>`,
                     iconSize: [24, 24],
                     iconAnchor: [12, 12]
+                  })}
+                >
+                  <Popup>Ditt pass: {stand.name}</Popup>
+                </Marker>
+              ))}
+              
+              {/* Show all hunting stands for reference with smaller markers */}
+              {huntData.huntingStands?.filter(stand => stand.name !== huntData.assignedPass).map((stand) => (
+                <Marker
+                  key={`ref-${stand.id}`}
+                  position={[stand.latitude, stand.longitude]}
+                  icon={L.divIcon({
+                    className: 'hunting-stand-marker-ref',
+                    html: `<div style="
+                      background-color: #94a3b8; 
+                      width: 16px; 
+                      height: 16px; 
+                      border-radius: 50%; 
+                      border: 2px solid white; 
+                      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+                    "></div>`,
+                    iconSize: [16, 16],
+                    iconAnchor: [8, 8]
                   })}
                 >
                   <Popup>Pass: {stand.name}</Popup>

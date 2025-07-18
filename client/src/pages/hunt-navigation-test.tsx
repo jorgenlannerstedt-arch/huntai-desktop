@@ -10,11 +10,11 @@ export default function HuntNavigationTest() {
 
   const testHuntData = {
     title: "Morgonjakten vid Bergvik",
-    assignedPass: "Pass T1 - Björkpasset",
+    assignedPass: "Hangaren",  // Using actual stand from the property
     currentSat: 1,
     totalSats: 3,
     location: {
-      latitude: 59.290707,  // Actual Bergvik property coordinates
+      latitude: 59.290707,  // Actual Bergvik property coordinates  
       longitude: 18.388554
     },
     address: "Bergvik Skogsområde, 742 91 Östhammar",
