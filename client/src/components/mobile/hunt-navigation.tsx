@@ -454,12 +454,10 @@ export default function HuntNavigation({
     // Now implement mode-specific functionality based on user's choice
     if (mode === 'minimal') {
       // "Stör ej" mode - minimal functionality, reduce distractions
-      console.log('User chose "Stör ej" mode - implementing minimal functionality');
       // Start minimal GPS tracking (less frequent updates)
       startGPSTracking();
     } else if (mode === 'full') {
       // "Visa aktivitet" mode - full functionality with all features
-      console.log('User chose "Visa aktivitet" mode - implementing full functionality');
       // Start enhanced GPS tracking for live tracking
       startGPSTracking();
       // Simulate hunt start after user chooses full mode
@@ -676,8 +674,7 @@ export default function HuntNavigation({
               }}
               ref={mapRef}
               eventHandlers={{
-                click: (e) => {
-                  console.log('MAP CLICKED at:', e.latlng, 'hasArrived:', hasArrived);
+                click: () => {
                   setActiveHunterLabel(null);
                   if (hunterLabelTimeout) {
                     clearTimeout(hunterLabelTimeout);
@@ -793,7 +790,6 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
-                        console.log('MARKER CLICKED - hasArrived:', hasArrived, 'huntbaseMode:', huntbaseMode, 'stand:', stand.name);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
@@ -880,7 +876,6 @@ export default function HuntNavigation({
                     {!hasArrived && (
                       <button
                         onClick={() => {
-                          console.log('Development: Simulating arrival at hunting pass');
                           setHasArrived(true);
                           setArrivalTime(new Date());
                           // Wait for user's mode choice - don't start hunt or show options automatically
