@@ -57,6 +57,7 @@ export default function HuntNavigation({
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
   const [showHuntStartPulse, setShowHuntStartPulse] = useState(false);
   const [showSignalFrame, setShowSignalFrame] = useState(false);
+  const [deviceHeading, setDeviceHeading] = useState(0);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -91,9 +92,31 @@ export default function HuntNavigation({
       setIsAnimated(true);
     }, 300);
 
+    // Add device orientation listener for compass
+    const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
+      if (event.alpha !== null) {
+        setDeviceHeading(event.alpha);
+      }
+    };
+
+    // Request permission for device orientation on iOS
+    if (typeof DeviceOrientationEvent !== 'undefined' && 'requestPermission' in DeviceOrientationEvent) {
+      (DeviceOrientationEvent as any).requestPermission()
+        .then((permissionState: string) => {
+          if (permissionState === 'granted') {
+            window.addEventListener('deviceorientation', handleDeviceOrientation);
+          }
+        })
+        .catch(console.error);
+    } else {
+      // For non-iOS devices
+      window.addEventListener('deviceorientation', handleDeviceOrientation);
+    }
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('deviceorientation', handleDeviceOrientation);
       if (gpsUpdateInterval) {
         clearInterval(gpsUpdateInterval);
       }
@@ -899,10 +922,9 @@ export default function HuntNavigation({
               className="relative bg-black/20 rounded-full border-2 border-white/40"
               style={{ width: '200px', height: '200px' }}
             >
-              {/* Range circles */}
-              <div className="absolute inset-4 rounded-full border border-white/20"></div>
+              {/* Range circles - 100m and 200m */}
               <div className="absolute inset-8 rounded-full border border-white/20"></div>
-              <div className="absolute inset-12 rounded-full border border-white/20"></div>
+              <div className="absolute inset-1 rounded-full border border-white/20"></div>
               
               {/* Cardinal directions */}
               <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
@@ -916,34 +938,28 @@ export default function HuntNavigation({
                 <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
               
-              {/* Target direction indicator */}
-              {huntData?.assignedPass && (
-                <div 
-                  className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
-                  style={{
-                    transform: `translate(-50%, -50%) rotate(${headingToPass}deg)`
-                  }}
-                >
-                  {/* Direction line */}
-                  <div className="w-0.5 h-20 bg-red-500 origin-bottom"></div>
-                  {/* Arrow at end */}
-                  <div className="absolute -top-2 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
-                </div>
-              )}
+              {/* Phone orientation indicator - red line showing where phone is pointing */}
+              <div 
+                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10"
+                style={{
+                  transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`
+                }}
+              >
+                {/* Direction line */}
+                <div className="w-0.5 h-20 bg-red-500 origin-bottom"></div>
+                {/* Arrow at end */}
+                <div className="absolute -top-2 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
+              </div>
               
               {/* Distance rings labels */}
-              <div className="absolute top-6 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>25m</div>
-              <div className="absolute top-10 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>50m</div>
-              <div className="absolute top-14 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>75m</div>
+              <div className="absolute top-10 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white/60 text-xs" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
             </div>
             
             {/* Compass info below */}
             <div className="text-center mt-4 px-4 py-2 bg-black/50 rounded-lg">
-              <div className="text-sm text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
-                {huntData?.assignedPass || 'Hangaren'}
-              </div>
               <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
-                {distanceToPass}m • {headingToPass}°
+                {distanceToPass}m till pass
               </div>
             </div>
           </div>
