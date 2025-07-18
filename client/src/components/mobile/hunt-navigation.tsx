@@ -379,7 +379,7 @@ export default function HuntNavigation({
           backdropFilter: 'blur(2px)'
         }}
       >
-        <div className="p-6 pt-16">
+        <div className="p-4 pt-16">
           <div className="text-left">
             {!navigationMode ? (
               <>
@@ -441,7 +441,7 @@ export default function HuntNavigation({
                 </div>
                 
                 {/* Compass Navigation Bar - closer to close drawer */}
-                <div className="relative mb-0.5">
+                <div className="relative mb-0">
                   {/* Compass strip */}
                   <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '35px' }}>
                     {/* Thin grey compass lines that move like digital compass - covering entire strip */}
@@ -482,8 +482,8 @@ export default function HuntNavigation({
                     </div>
                   </div>
                   
-                  {/* Hunting pass name under the compass strip - tighter spacing */}
-                  <div className="text-center mt-0.5">
+                  {/* Hunting pass name under the compass strip - very tight spacing */}
+                  <div className="text-center -mt-0.5">
                     <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
