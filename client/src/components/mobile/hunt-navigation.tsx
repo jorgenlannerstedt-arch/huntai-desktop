@@ -1215,7 +1215,7 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Toggle Button - Top center for switching between modes - only show in minimal mode */}
+      {/* Toggle Button - Top center for switching between modes */}
       {huntbaseMode === 'minimal' && (
         <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
           <button
@@ -1235,6 +1235,29 @@ export default function HuntNavigation({
             }}
           >
             Visa aktivitet
+          </button>
+        </div>
+      )}
+      
+      {/* Toggle Button for Full Mode - Show "Stör ej" button when in full mode */}
+      {huntbaseMode === 'full' && (
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleHuntbaseMode(); // Go to minimal mode
+            }}
+            className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              fontSize: '14px',
+              fontWeight: 'bold',
+              paddingTop: '12px',
+              paddingBottom: '8px'
+            }}
+          >
+            Stör ej
           </button>
         </div>
       )}
