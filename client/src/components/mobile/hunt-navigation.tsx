@@ -191,6 +191,7 @@ export default function HuntNavigation({
   }, [userLocation]);
 
   const findMyLocation = (isInitial = false) => {
+    console.log('findMyLocation called:', { isInitial, huntbaseMode });
     if (navigator.geolocation) {
       // GPS settings based on Huntbase mode
       const isPowerSave = huntbaseMode === 'minimal';
@@ -214,18 +215,24 @@ export default function HuntNavigation({
           const modeText = isPowerSave ? '[Stör ej - Minimal GPS]' : (isHighFrequency ? '[Live Mode - Hög GPS]' : '[Standard GPS]');
           console.log('GPS updated:', modeText, new Date().toLocaleTimeString());
           
-          // Center map only on initial load, then let user pan freely
-          if (mapRef.current && isInitial) {
-            if (huntData?.huntingStands) {
+          // Center map on initial load or when manually triggered
+          if (mapRef.current) {
+            if (isInitial) {
               // On initial load, show both user and assigned pass
-              const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-              if (assignedStand) {
-                fitMapToShowBothPoints(newLocation, assignedStand);
+              if (huntData?.huntingStands) {
+                const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+                if (assignedStand) {
+                  fitMapToShowBothPoints(newLocation, assignedStand);
+                } else {
+                  mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+                }
               } else {
                 mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
               }
             } else {
+              // Manual "Find My Location" button - always center on user
               mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+              console.log('Manual location centering:', newLocation);
             }
           }
         },
@@ -239,17 +246,23 @@ export default function HuntNavigation({
           setUserLocation(fallbackLocation);
           setLastGPSUpdate(new Date());
           
-          if (mapRef.current && isInitial) {
-            if (huntData?.huntingStands) {
+          if (mapRef.current) {
+            if (isInitial) {
               // On initial load, show both user and assigned pass
-              const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-              if (assignedStand) {
-                fitMapToShowBothPoints(fallbackLocation, assignedStand);
+              if (huntData?.huntingStands) {
+                const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+                if (assignedStand) {
+                  fitMapToShowBothPoints(fallbackLocation, assignedStand);
+                } else {
+                  mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+                }
               } else {
                 mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
               }
             } else {
+              // Manual "Find My Location" button - always center on user
               mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+              console.log('Manual location centering (fallback):', fallbackLocation);
             }
           }
         },
@@ -264,17 +277,23 @@ export default function HuntNavigation({
       setUserLocation(fallbackLocation);
       setLastGPSUpdate(new Date());
       
-      if (mapRef.current && isInitial) {
-        if (huntData?.huntingStands) {
+      if (mapRef.current) {
+        if (isInitial) {
           // On initial load, show both user and assigned pass
-          const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-          if (assignedStand) {
-            fitMapToShowBothPoints(fallbackLocation, assignedStand);
+          if (huntData?.huntingStands) {
+            const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+            if (assignedStand) {
+              fitMapToShowBothPoints(fallbackLocation, assignedStand);
+            } else {
+              mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+            }
           } else {
             mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
           }
         } else {
+          // Manual "Find My Location" button - always center on user
           mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+          console.log('Manual location centering (desktop fallback):', fallbackLocation);
         }
       }
     }
