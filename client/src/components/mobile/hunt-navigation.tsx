@@ -748,18 +748,30 @@ export default function HuntNavigation({
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
+                console.log('Processing stand:', stand.name, {
+                  isUserStand,
+                  huntStarted,
+                  huntbaseMode,
+                  hasArrived,
+                  assignedPass: huntData.assignedPass
+                });
+                
                 // Show user's stand always
                 // Show other hunters only after hunt has started and not in minimal mode
                 if (!isUserStand) {
                   // Hide other hunters in minimal mode
                   if (huntbaseMode === 'minimal') {
+                    console.log('Hiding', stand.name, 'due to minimal mode');
                     return null;
                   }
                   // Show other hunters after hunt has started
                   if (!huntStarted) {
+                    console.log('Hiding', stand.name, 'because hunt not started');
                     return null;
                   }
                 }
+                
+                console.log('Rendering marker for:', stand.name, 'isUserStand:', isUserStand);
                 
                 return (
                   <Marker
@@ -797,9 +809,11 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: () => {
+                        console.log('Hunter marker clicked:', stand.name, 'isUserStand:', isUserStand);
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
                           `Erik Johansson, ${stand.name}`;
+                        console.log('Calling handleHunterClick with:', stand.id, labelText);
                         handleHunterClick(stand.id, labelText, stand.latitude, stand.longitude);
                       }
                     }}
@@ -1111,7 +1125,7 @@ export default function HuntNavigation({
       {/* Circular Compass - Positioned at user's GPS location on screen */}
       {huntbaseMode === 'full' && userScreenPosition && (
         <div 
-          className="fixed z-50 pointer-events-none"
+          className="fixed z-30 pointer-events-none"
           style={{
             left: `${userScreenPosition.x}px`,
             top: `${userScreenPosition.y}px`,
@@ -1168,7 +1182,7 @@ export default function HuntNavigation({
 
       {/* Wind Particle Animation - Only when hunt has started */}
       {huntStarted && userScreenPosition && (
-        <div className="fixed inset-0 pointer-events-none z-[150]">
+        <div className="fixed inset-0 pointer-events-none z-[40]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
             const maxDistance = 180 + (windSpeed * 8); // Particles die before reaching 200m
