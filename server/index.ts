@@ -47,11 +47,10 @@ app.use((req, res, next) => {
     res.send(`<!DOCTYPE html><html><head><title>Mobile Test</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;background:#3b82f6;color:white;font-family:Arial;display:flex;align-items:center;justify-content:center;min-height:100vh;}.container{text-align:center;padding:20px;}h1{font-size:28px;margin-bottom:20px;}button{background:#1e40af;color:white;padding:15px 30px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin:10px;}</style></head><body><div class="container"><h1>🎯 Mobile App Working!</h1><p>This is the mobile interface</p><button onclick="alert('Button works!')">Test Button</button><button onclick="window.location.href='/'">Back to Main</button></div></body></html>`);
   });
   
-  // Mobile route placeholder - ready for Figma design implementation
+  // Redirect mobile-app to existing mobile authentication system
   app.get('/mobile-app', (req, res) => {
-    console.log('Mobile hunting app accessed:', req.url);
-    res.setHeader('Content-Type', 'text/html');
-    res.send(`<!DOCTYPE html><html><head><title>Huntbase Mobile</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;background:#059669;color:white;font-family:Arial;display:flex;align-items:center;justify-content:center;min-height:100vh;}.container{text-align:center;padding:20px;}h1{font-size:28px;margin-bottom:20px;}p{margin-bottom:16px;}</style></head><body><div class="container"><h1>🎯 Huntbase Mobile</h1><p>Ready for Figma design implementation</p><p>Mobile route is working - waiting for your specific designs</p><button onclick="window.location.href='/'" style="background:#047857;color:white;padding:15px 30px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin:10px;">Back to Main</button></div></body></html>`);
+    console.log('Mobile-app redirecting to existing mobile auth system');
+    res.redirect('/mobile');
   });
 
   const server = await registerRoutes(app);

@@ -52,10 +52,10 @@ function AuthenticatedRouter() {
     <div style={{ padding: '20px' }}>
       <h1>Authenticated Router</h1>
       <p>This would normally check authentication</p>
-      <p><a href="/mobile">Go to Mobile Test</a></p>
-      <p><a href="/mobile-app" style={{ color: '#ff6b35', fontWeight: 'bold' }}>🎯 Huntbase Mobile App</a></p>
+      <p><a href="/mobile" style={{ color: '#ff6b35', fontWeight: 'bold' }}>🎯 Huntbase Mobile App</a></p>
+      <p><a href="/mobile-showcase">Mobile Showcase (Development)</a></p>
       <p style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
-        Mobile hunting interface with GPS tracking and real-time coordination
+        Complete mobile authentication system with offline capabilities
       </p>
     </div>
   );
