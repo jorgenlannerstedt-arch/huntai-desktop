@@ -365,11 +365,15 @@ export default function HuntNavigation({
   try {
     return (
       <div className="fixed inset-0 bg-white overflow-hidden">
-        {/* Dimming overlay for "Stör ej" mode */}
+        {/* Dimming overlay for "Stör ej" mode - excludes nav bar and toggle button */}
         {huntbaseMode === 'minimal' && (
           <div 
-            className="absolute inset-0 bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
+            className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
             style={{ 
+              top: '60px', // Start below the toggle button
+              left: '0',
+              right: '0',
+              bottom: '80px', // End above the nav bar
               backdropFilter: 'brightness(0.7)',
               WebkitBackdropFilter: 'brightness(0.7)'
             }}
@@ -868,14 +872,16 @@ export default function HuntNavigation({
 
       {/* Toggle Button - Top center for switching between modes */}
       {huntbaseMode !== 'none' && (
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-20">
+        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-60">
           <button
             onClick={toggleHuntbaseMode}
             className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200"
             style={{ 
               fontFamily: 'Rockwell, serif',
               fontSize: '14px',
-              fontWeight: 'bold'
+              fontWeight: 'bold',
+              paddingTop: '12px', // Move text down 4px (from default 8px to 12px)
+              paddingBottom: '8px'
             }}
           >
             {huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stör ej'}
