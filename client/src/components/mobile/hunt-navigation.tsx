@@ -58,6 +58,7 @@ export default function HuntNavigation({
   const [showHuntStartPulse, setShowHuntStartPulse] = useState(false);
   const [showSignalFrame, setShowSignalFrame] = useState(false);
   const [deviceHeading, setDeviceHeading] = useState(0);
+  const [userScreenPosition, setUserScreenPosition] = useState<{x: number; y: number} | null>(null);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -151,14 +152,43 @@ export default function HuntNavigation({
     }
   }, [huntbaseMode]);
 
-  // CRITICAL: Center map on user location in full mode for compass accuracy
+  // Center map on user location only when first entering full mode
   useEffect(() => {
     if (mapRef.current && userLocation && huntbaseMode === 'full') {
       const map = mapRef.current;
+      // Only center once when entering full mode, then let user pan freely
       map.setView([userLocation.lat, userLocation.lng], 16);
-      console.log('Map centered on user location for compass accuracy:', userLocation);
+      console.log('Map centered on user location (initial full mode setup):', userLocation);
     }
-  }, [userLocation, huntbaseMode]);
+  }, [huntbaseMode]); // Only depends on mode change, not user location
+
+  // Calculate user's screen position for compass overlay
+  const updateUserScreenPosition = () => {
+    if (mapRef.current && userLocation) {
+      const map = mapRef.current;
+      const point = map.latLngToContainerPoint([userLocation.lat, userLocation.lng]);
+      setUserScreenPosition({ x: point.x, y: point.y });
+    }
+  };
+
+  // Update screen position when map moves or user location changes
+  useEffect(() => {
+    if (mapRef.current && userLocation) {
+      updateUserScreenPosition();
+      
+      // Listen for map movements
+      const map = mapRef.current;
+      const onMove = () => updateUserScreenPosition();
+      
+      map.on('move', onMove);
+      map.on('zoom', onMove);
+      
+      return () => {
+        map.off('move', onMove);
+        map.off('zoom', onMove);
+      };
+    }
+  }, [userLocation]);
 
   const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
@@ -184,12 +214,9 @@ export default function HuntNavigation({
           const modeText = isPowerSave ? '[Stör ej - Minimal GPS]' : (isHighFrequency ? '[Live Mode - Hög GPS]' : '[Standard GPS]');
           console.log('GPS updated:', modeText, new Date().toLocaleTimeString());
           
-          // Center map on user location - always in full mode for compass accuracy
-          if (mapRef.current) {
-            if (huntbaseMode === 'full') {
-              // In full mode, always center on user location for compass accuracy
-              mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
-            } else if (isInitial && huntData?.huntingStands) {
+          // Center map only on initial load, then let user pan freely
+          if (mapRef.current && isInitial) {
+            if (huntData?.huntingStands) {
               // On initial load, show both user and assigned pass
               const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
               if (assignedStand) {
@@ -197,6 +224,8 @@ export default function HuntNavigation({
               } else {
                 mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
               }
+            } else {
+              mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
             }
           }
         },
@@ -210,11 +239,8 @@ export default function HuntNavigation({
           setUserLocation(fallbackLocation);
           setLastGPSUpdate(new Date());
           
-          if (mapRef.current) {
-            if (huntbaseMode === 'full') {
-              // In full mode, always center on user location for compass accuracy
-              mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
-            } else if (isInitial && huntData?.huntingStands) {
+          if (mapRef.current && isInitial) {
+            if (huntData?.huntingStands) {
               // On initial load, show both user and assigned pass
               const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
               if (assignedStand) {
@@ -222,6 +248,8 @@ export default function HuntNavigation({
               } else {
                 mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
               }
+            } else {
+              mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
             }
           }
         },
@@ -236,11 +264,8 @@ export default function HuntNavigation({
       setUserLocation(fallbackLocation);
       setLastGPSUpdate(new Date());
       
-      if (mapRef.current) {
-        if (huntbaseMode === 'full') {
-          // In full mode, always center on user location for compass accuracy
-          mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
-        } else if (isInitial && huntData?.huntingStands) {
+      if (mapRef.current && isInitial) {
+        if (huntData?.huntingStands) {
           // On initial load, show both user and assigned pass
           const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
           if (assignedStand) {
@@ -248,6 +273,8 @@ export default function HuntNavigation({
           } else {
             mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
           }
+        } else {
+          mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
         }
       }
     }
@@ -952,9 +979,16 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Circular Compass - Properly scaled to map for accurate 200m measurement */}
-      {huntbaseMode === 'full' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
+      {/* Circular Compass - Positioned at user's GPS location on screen */}
+      {huntbaseMode === 'full' && userScreenPosition && (
+        <div 
+          className="fixed z-50 pointer-events-none"
+          style={{
+            left: `${userScreenPosition.x}px`,
+            top: `${userScreenPosition.y}px`,
+            transform: 'translate(-50%, -50%)'
+          }}
+        >
           <div className="relative">
             {/* Compass Circle - Calculated size for accurate 200m radius at zoom level 15 */}
             <div 
