@@ -329,8 +329,8 @@ export default function HuntNavigation({
                   opacity={0.9}
                   dashArray="8, 12"
                   lineCap="round"
-                  dashOffset="0"
-                  className="animated-dash-line"
+                  interactive={false}
+                  className={`animated-distance-line-${Date.now()}`}
                 />
               ))}
 
@@ -431,11 +431,11 @@ export default function HuntNavigation({
                   </div>
                   {/* Second line: Jaktpass name and distance */}
                   <div className="flex justify-between items-baseline">
-                    <div className="text-xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
-                    <div className="text-xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {distanceToPass < previousDistance ? '<' : distanceToPass > previousDistance ? '>' : ''}{distanceToPass}m
+                    <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      {distanceToPass}m
                     </div>
                   </div>
                 </div>
@@ -454,9 +454,9 @@ export default function HuntNavigation({
                         transform: `translateX(${(headingToPass / 360) * 50}%)`,
                         backgroundImage: `repeating-linear-gradient(90deg, 
                           transparent 0px, 
-                          transparent 8px, 
-                          rgba(156, 163, 175, 0.4) 8px, 
-                          rgba(156, 163, 175, 0.4) 10px)`
+                          transparent 18px, 
+                          rgba(156, 163, 175, 0.15) 18px, 
+                          rgba(156, 163, 175, 0.15) 19px)`
                       }}
                     ></div>
                     

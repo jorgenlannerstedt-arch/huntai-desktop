@@ -184,18 +184,20 @@ html, body {
   margin: 0;
 }
 
-/* Mobile hunt navigation animations */
+/* Mobile hunt navigation animations - same as desktop leaflet-location-picker */
 @keyframes dash-flow {
-  0% {
+  from {
     stroke-dashoffset: 20;
   }
-  100% {
+  to {
     stroke-dashoffset: 0;
   }
 }
 
-.animated-dash-line {
-  animation: dash-flow 2s linear infinite;
+/* Match desktop implementation for animated distance lines */
+[class*="animated-distance-line"] path {
+  animation: dash-flow 2s linear infinite !important;
+  stroke-dasharray: 8, 12 !important;
 }
 
 @keyframes slide-in-from-top {
