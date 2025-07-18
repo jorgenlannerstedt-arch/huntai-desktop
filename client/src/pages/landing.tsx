@@ -24,8 +24,7 @@ export default function Landing() {
         transition: 'background-image 0.3s ease-in-out'
       }}
     >
-      {/* Overlay for better readability */}
-      <div className="absolute inset-0 bg-black/20"></div>
+
       <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80 border border-gray-400/70">
         <CardContent className="pt-10 text-center">
           <div className="flex items-center justify-center mb-8">

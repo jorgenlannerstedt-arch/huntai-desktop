@@ -221,8 +221,7 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         paddingTop: 'env(safe-area-inset-top)',
       }}
     >
-      {/* Lighter overlay for better text readability */}
-      <div className="absolute inset-0 bg-black bg-opacity-25"></div>
+
       
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col justify-start items-center px-6 pt-4 pb-8">
