@@ -129,7 +129,7 @@ export default function HuntNavigation({
         let heading = event.alpha;
         if (heading < 0) heading += 360;
         setDeviceHeading(heading);
-        console.log('Device heading:', heading);
+        // Device heading updated silently
       }
     };
 
@@ -387,7 +387,7 @@ export default function HuntNavigation({
           if (mapRef.current && !isInitial) {
             // Manual "Find My Location" button - center on user
             mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
-            console.log('Manual location centering (fallback):', fallbackLocation);
+            // Manual location centering (fallback)
           }
         },
         options
@@ -405,7 +405,7 @@ export default function HuntNavigation({
       if (mapRef.current && !isInitial) {
         // Manual "Find My Location" button - center on user
         mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
-        console.log('Manual location centering (desktop fallback):', fallbackLocation);
+        // Manual location centering (desktop fallback)
       }
     }
   };
@@ -439,20 +439,15 @@ export default function HuntNavigation({
     }, updateFrequency);
     
     setGpsUpdateInterval(interval);
-    console.log('GPS tracking started:', description);
+    // GPS tracking started
   };
 
   const handleHuntbaseChoice = (mode: 'minimal' | 'full') => {
-    console.log('handleHuntbaseChoice called with mode:', mode);
     setHuntbaseMode(mode);
     setShowHuntbaseOptions(false);
     
     // Hide overlay when selecting any mode
     setShowOverlay(false);
-    
-    const modeText = mode === 'minimal' ? 'Stör ej (Minimal GPS)' : 'Visa alla aktiviteter (Live GPS)';
-    console.log('Huntbase mode selected:', modeText);
-    console.log('huntbaseMode after setting:', mode);
     
     // Note: User will use "Find my location" button for centering, no auto-zoom
     // Note: GPS tracking removed to prevent automatic map centering
@@ -460,12 +455,7 @@ export default function HuntNavigation({
 
   const toggleHuntbaseMode = () => {
     const newMode = huntbaseMode === 'minimal' ? 'full' : 'minimal';
-    console.log('toggleHuntbaseMode called, switching from', huntbaseMode, 'to', newMode);
     setHuntbaseMode(newMode);
-    
-    // Log state change for debugging
-    console.log('Mode changed to:', newMode);
-    console.log('Dimming should be:', newMode === 'minimal' ? 'visible' : 'hidden');
     
     // Note: GPS tracking removed to prevent automatic map centering
   };
