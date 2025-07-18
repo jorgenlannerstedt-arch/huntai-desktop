@@ -144,7 +144,7 @@ export default function HuntNavigation({
   useEffect(() => {
     if (mapRef.current && huntbaseMode === 'full') {
       const map = mapRef.current;
-      map.setZoom(17); // Zoom closer to 200m border for circular compass
+      map.setZoom(18); // Zoom so 200m border is at screen edge
     } else if (mapRef.current && huntbaseMode !== 'full') {
       const map = mapRef.current;
       map.setZoom(14); // Default zoom
@@ -492,7 +492,7 @@ export default function HuntNavigation({
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
-              zoom={huntbaseMode === 'full' ? 17 : 14}
+              zoom={huntbaseMode === 'full' ? 18 : 14}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
