@@ -472,9 +472,11 @@ export default function HuntNavigation({
 
   const toggleHuntbaseMode = () => {
     const newMode = huntbaseMode === 'minimal' ? 'full' : 'minimal';
+    console.log('Toggling mode from', huntbaseMode, 'to', newMode);
     setHuntbaseMode(newMode);
     
-    // Note: GPS tracking removed to prevent automatic map centering
+    // Restart GPS tracking with new frequency settings
+    startGPSTracking();
   };
 
   const fitMapToShowBothPoints = (userPos: {lat: number, lng: number}, huntingStand: {latitude: number, longitude: number}) => {
