@@ -219,6 +219,10 @@ export default function HuntNavigation({
     console.log('toggleHuntbaseMode called, switching from', huntbaseMode, 'to', newMode);
     setHuntbaseMode(newMode);
     
+    // Log state change for debugging
+    console.log('Mode changed to:', newMode);
+    console.log('Dimming should be:', newMode === 'minimal' ? 'visible' : 'hidden');
+    
     // Restart GPS tracking with new settings
     setTimeout(() => {
       startGPSTracking();
@@ -397,19 +401,23 @@ export default function HuntNavigation({
           />
         )}
         {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
-        {huntbaseMode === 'minimal' && (
-          <div 
-            className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
-            style={{ 
-              top: '0',
-              left: '0',
-              right: '0',
-              bottom: '80px', // End above the nav bar
-              backdropFilter: 'brightness(0.7)',
-              WebkitBackdropFilter: 'brightness(0.7)'
-            }}
-          />
-        )}
+        {(() => {
+          const shouldDim = huntbaseMode === 'minimal';
+          console.log('Dimming overlay - huntbaseMode:', huntbaseMode, 'shouldDim:', shouldDim);
+          return shouldDim && (
+            <div 
+              className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
+              style={{ 
+                top: '0',
+                left: '0',
+                right: '0',
+                bottom: '80px', // End above the nav bar
+                backdropFilter: 'brightness(0.7)',
+                WebkitBackdropFilter: 'brightness(0.7)'
+              }}
+            />
+          );
+        })()}
         
         {/* Real Map Background with Leaflet */}
         <div className="absolute inset-0 z-0">
@@ -913,7 +921,10 @@ export default function HuntNavigation({
       {huntbaseMode !== 'none' && (
         <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-60">
           <button
-            onClick={toggleHuntbaseMode}
+            onClick={() => {
+              console.log('Toggle button clicked, current mode:', huntbaseMode);
+              toggleHuntbaseMode();
+            }}
             className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200"
             style={{ 
               fontFamily: 'Rockwell, serif',
@@ -923,7 +934,11 @@ export default function HuntNavigation({
               paddingBottom: '8px'
             }}
           >
-            {huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stör ej'}
+            {(() => {
+              const buttonText = huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stör ej';
+              console.log('Button text should be:', buttonText, 'for mode:', huntbaseMode);
+              return buttonText;
+            })()}
           </button>
         </div>
       )}
