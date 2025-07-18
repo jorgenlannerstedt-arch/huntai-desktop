@@ -456,14 +456,37 @@ export default function HuntNavigation({
                     position={[stand.latitude, stand.longitude]}
                     icon={L.divIcon({
                       className: 'hunting-stand-marker',
-                      html: `<div style="
-                        background-color: ${isUserArrived ? '#22c55e' : (showOtherHunters ? '#22c55e' : '#ea580c')}; 
-                        width: 24px; 
-                        height: 24px; 
-                        border-radius: 50%; 
-                        border: 3px solid white; 
-                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-                      "></div>`,
+                      html: isUserStand ? 
+                        `<div style="
+                          background-color: ${isUserArrived ? '#22c55e' : '#ea580c'}; 
+                          width: 24px; 
+                          height: 24px; 
+                          border-radius: 50%; 
+                          border: 3px solid white; 
+                          box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                        "></div>` :
+                        `<div style="
+                          background-color: #000000; 
+                          width: 24px; 
+                          height: 24px; 
+                          border-radius: 50%; 
+                          border: 3px solid white; 
+                          box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                          display: flex;
+                          align-items: center;
+                          justify-content: center;
+                        ">
+                          <div style="
+                            width: 16px; 
+                            height: 16px; 
+                            border-radius: 50%; 
+                            background-color: #22c55e;
+                            background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"white\"><path d=\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\"/></svg>');
+                            background-size: 12px 12px;
+                            background-repeat: no-repeat;
+                            background-position: center;
+                          "></div>
+                        </div>`,
                       iconSize: [24, 24],
                       iconAnchor: [12, 12]
                     })}
@@ -574,13 +597,13 @@ export default function HuntNavigation({
                     </div>
                   )}
                   
-                  {/* First line: "Navigerar till:" or "Du är framme vid pass:" */}
+                  {/* First line: "Navigerar till:" or "Du är framme vid ditt pass:" */}
                   <div className="text-xs text-white/80 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                    {hasArrived ? 'Du är framme vid pass:' : 'Navigerar till:'}
+                    {hasArrived ? 'Du är framme vid ditt pass:' : 'Navigerar till:'}
                   </div>
                   {/* Second line: Jaktpass name and distance/status */}
                   <div className="flex justify-between items-baseline">
-                    <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
                     {!hasArrived && (
@@ -592,68 +615,13 @@ export default function HuntNavigation({
                   
                   {/* Status when arrived */}
                   {hasArrived && (
-                    <div className="text-sm text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                    <div className="text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                      Status: {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
                     </div>
                   )}
                 </div>
                 
-                {/* Compass Navigation Bar - closer to close drawer */}
-                <div className="relative mb-0">
-                  {/* Compass strip */}
-                  <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '35px' }}>
-                    {/* Thin grey compass lines that move like digital compass - covering entire strip */}
-                    <div 
-                      className="absolute transition-transform duration-300"
-                      style={{
-                        width: '200%',
-                        height: '100%',
-                        left: '-50%',
-                        transform: `translateX(${(headingToPass / 360) * 50}%)`,
-                        backgroundImage: `repeating-linear-gradient(90deg, 
-                          transparent 0px, 
-                          transparent 18px, 
-                          rgba(156, 163, 175, 0.15) 18px, 
-                          rgba(156, 163, 175, 0.15) 19px)`
-                      }}
-                    ></div>
-                    
-                    {/* White center line - grows when triangle is near */}
-                    <div 
-                      className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
-                      style={{ 
-                        width: Math.abs(headingToPass) < 15 ? '3px' : '1px',
-                        height: Math.abs(headingToPass) < 15 ? '35px' : '25px',
-                        top: Math.abs(headingToPass) < 15 ? '0px' : '5px'
-                      }}
-                    ></div>
-                    
-                    {/* Orange triangle - positioned based on heading offset */}
-                    <div 
-                      className="absolute transition-transform duration-300 z-20"
-                      style={{
-                        left: `${50 + (headingToPass / 360) * 50}%`,
-                        bottom: '0px',
-                        transform: 'translateX(-50%)'
-                      }}
-                    >
-                      <div style={{
-                        width: '0',
-                        height: '0',
-                        borderLeft: '11px solid transparent',
-                        borderRight: '11px solid transparent',
-                        borderBottom: '35px solid #f97316'
-                      }}></div>
-                    </div>
-                  </div>
-                  
-                  {/* Hunting pass name under the compass strip - positioned below */}
-                  <div className="text-center mt-1">
-                    <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {huntData?.assignedPass || 'Ditt pass'}
-                    </div>
-                  </div>
-                </div>
+
               </>
             )}
           </div>
@@ -715,7 +683,7 @@ export default function HuntNavigation({
                   fontSize: '14px'
                 }}
               >
-                Visa alla aktiviteter
+                Visa allt
               </button>
             </div>
           </div>
