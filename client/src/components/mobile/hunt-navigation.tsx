@@ -762,14 +762,21 @@ export default function HuntNavigation({
 
                 
                 // Show user's stand always
-                // Show other hunters when in full mode (after hunt options are shown)
+                // Show other hunters based on arrival status and role
                 if (!isUserStand) {
                   // Hide other hunters in minimal mode
                   if (huntbaseMode === 'minimal') {
                     return null;
                   }
-                  // Show other hunters in full mode (after hunt has started or hunt options are shown)
-                  if (huntbaseMode !== 'full' && !huntStarted) {
+                  
+                  // Show all hunters if user is Jaktledare (hunt leader) - they need to coordinate via radio
+                  const isHuntLeader = user?.role === 'jaktledare' || user?.isAdmin;
+                  
+                  // Show other hunters if:
+                  // - User is hunt leader (always visible for coordination)
+                  // - User has arrived at their stand (can see other hunters)
+                  // - Hunt has started and user chose full mode
+                  if (!isHuntLeader && !hasArrived && huntbaseMode !== 'full') {
                     return null;
                   }
                 }
