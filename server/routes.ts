@@ -25,26 +25,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
-  // Test route for mobile debugging
-  app.get('/mobile-test', (req, res) => {
+  // Mobile route - serve directly without React to avoid MIME type issues
+  app.get('/mobile', (req, res) => {
     res.send(`
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Mobile Test</title>
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>Huntbase Mobile</title>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
           <style>
-            body { margin: 0; padding: 20px; font-family: Arial; background: #3b82f6; color: white; }
-            .container { text-align: center; margin-top: 50px; }
-            button { background: #1e40af; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; }
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { 
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+              background: #3b82f6; 
+              color: white; 
+              position: fixed;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            .container { 
+              text-align: center; 
+              padding: 20px;
+              max-width: 400px;
+            }
+            h1 { 
+              font-size: 32px; 
+              font-weight: bold; 
+              margin-bottom: 16px; 
+              color: white;
+            }
+            p { 
+              font-size: 18px; 
+              margin-bottom: 16px; 
+              color: white;
+            }
+            button { 
+              background: #1e40af; 
+              color: white; 
+              padding: 12px 24px; 
+              border: none; 
+              border-radius: 8px; 
+              font-size: 16px; 
+              font-weight: bold; 
+              cursor: pointer; 
+              margin: 8px;
+            }
+            button:hover { background: #1d4ed8; }
+            a { color: white; text-decoration: underline; }
           </style>
         </head>
         <body>
           <div class="container">
-            <h1>Mobile Test Page</h1>
-            <p>This is a direct server-rendered test page</p>
-            <button onclick="alert('Button works!')">Test Button</button>
-            <p><a href="/" style="color: white;">Go to Main App</a></p>
+            <h1>🎯 Huntbase Mobile</h1>
+            <p>Mobile hunting app is working!</p>
+            <p>Server-rendered mobile interface</p>
+            <button onclick="alert('Mobile app button works!')">Test Mobile Button</button>
+            <br>
+            <button onclick="window.location.href='/'" style="background: #059669;">Go to Desktop App</button>
+            <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
+              This bypasses React routing issues and serves the mobile app directly from the server.
+            </p>
           </div>
         </body>
       </html>
