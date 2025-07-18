@@ -843,33 +843,33 @@ export default function HuntNavigation({
                         }}
                       ></div>
                       
-                      {/* White center line - grows when triangle is near */}
+                      {/* Red triangle - positioned based on heading offset */}
                       <div 
-                        className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
-                        style={{ 
-                          width: Math.abs(headingToPass) < 20 ? '4px' : '1px',
-                          height: Math.abs(headingToPass) < 20 ? '35px' : '25px',
-                          top: Math.abs(headingToPass) < 20 ? '0px' : '5px'
-                        }}
-                      ></div>
-                      
-                      {/* Red triangle - positioned based on heading offset, below center line */}
-                      <div 
-                        className="absolute transition-transform duration-300 z-20"
+                        className="absolute transition-transform duration-300 z-10"
                         style={{
                           left: '50%',
                           bottom: '0px',
                           transform: `translateX(calc(-50% + ${Math.max(-40, Math.min(40, (headingToPass / 360) * 50))}%))`
                         }}
                       >
-                        <svg width="22" height="20" viewBox="0 0 22 20" style={{ display: 'block' }}>
+                        <svg width="22" height="35" viewBox="0 0 22 35" style={{ display: 'block' }}>
                           <path 
-                            d="M11 0 L0 20 L22 20 Z"
+                            d="M11 2 C10 2 9 2.5 8 4 L0 35 L22 35 L14 4 C13 2.5 12 2 11 2 Z"
                             fill="#dc2626"
                             stroke="none"
                           />
                         </svg>
                       </div>
+
+                      {/* White center line - grows when triangle is near - in front of triangle */}
+                      <div 
+                        className="absolute bg-white left-1/2 transform -translate-x-1/2 z-20 transition-all duration-200" 
+                        style={{ 
+                          width: Math.abs(headingToPass) < 20 ? '4px' : '1px',
+                          height: Math.abs(headingToPass) < 20 ? '35px' : '25px',
+                          top: Math.abs(headingToPass) < 20 ? '0px' : '5px'
+                        }}
+                      ></div>
                     </div>
                   
                     {/* Destination text under compass center line - moved outside compass container */}
