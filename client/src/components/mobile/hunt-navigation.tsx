@@ -621,6 +621,58 @@ export default function HuntNavigation({
                   )}
                 </div>
                 
+                
+                {/* Compass Navigation Bar - only show when navigating (not arrived yet) */}
+                {!hasArrived && (
+                  <div className="relative mb-0">
+                    {/* Compass strip */}
+                    <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '35px' }}>
+                      {/* Thin grey compass lines that move like digital compass - covering entire strip */}
+                      <div 
+                        className="absolute transition-transform duration-300"
+                        style={{
+                          width: '200%',
+                          height: '100%',
+                          left: '-50%',
+                          transform: `translateX(${(headingToPass / 360) * 50}%)`,
+                          backgroundImage: `repeating-linear-gradient(90deg, 
+                            transparent 0px, 
+                            transparent 18px, 
+                            rgba(156, 163, 175, 0.15) 18px, 
+                            rgba(156, 163, 175, 0.15) 19px)`
+                        }}
+                      ></div>
+                      
+                      {/* White center line - grows when triangle is near */}
+                      <div 
+                        className="absolute bg-white left-1/2 transform -translate-x-1/2 z-10 transition-all duration-200" 
+                        style={{ 
+                          width: Math.abs(headingToPass) < 15 ? '3px' : '1px',
+                          height: Math.abs(headingToPass) < 15 ? '35px' : '25px',
+                          top: Math.abs(headingToPass) < 15 ? '0px' : '5px'
+                        }}
+                      ></div>
+                      
+                      {/* Orange triangle - positioned based on heading offset */}
+                      <div 
+                        className="absolute transition-transform duration-300 z-20"
+                        style={{
+                          left: `${50 + (headingToPass / 360) * 50}%`,
+                          bottom: '0px',
+                          transform: 'translateX(-50%)'
+                        }}
+                      >
+                        <div style={{
+                          width: '0',
+                          height: '0',
+                          borderLeft: '11px solid transparent',
+                          borderRight: '11px solid transparent',
+                          borderBottom: '35px solid #f97316'
+                        }}></div>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
               </>
             )}
