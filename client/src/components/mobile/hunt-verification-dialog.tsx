@@ -45,7 +45,7 @@ export default function HuntVerificationDialog({
         <div className="p-6">
           <div className="mb-6">
             <p className="text-gray-700 mb-3">
-              Din e-post <span className="font-bold">{userEmail}</span> eller telefonnummer hittas inte i jaktinbjudan för:
+              Din e-post <span className="font-bold">{userEmail}</span> eller angivet telefonnummer hittas inte i jaktinbjudan för:
             </p>
             <div className="bg-gray-50 p-3 rounded-lg">
               <p className="font-bold text-black">{huntTitle}</p>
