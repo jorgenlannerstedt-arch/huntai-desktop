@@ -476,16 +476,9 @@ export default function HuntNavigation({
                           align-items: center;
                           justify-content: center;
                         ">
-                          <div style="
-                            width: 16px; 
-                            height: 16px; 
-                            border-radius: 50%; 
-                            background-color: #22c55e;
-                            background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"white\"><path d=\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\"/></svg>');
-                            background-size: 12px 12px;
-                            background-repeat: no-repeat;
-                            background-position: center;
-                          "></div>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                          </svg>
                         </div>`,
                       iconSize: [24, 24],
                       iconAnchor: [12, 12]
@@ -615,8 +608,16 @@ export default function HuntNavigation({
                   
                   {/* Status when arrived */}
                   {hasArrived && (
-                    <div className="text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                      Status: {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                    <div>
+                      <div className="text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                        Status: {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                      </div>
+                      {/* Show Huntbase question after hunt starts */}
+                      {huntStarted && (
+                        <div className="text-sm text-white/80 mt-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                          Hur vill du använda Huntbase?
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -703,12 +704,6 @@ export default function HuntNavigation({
           }}
         >
           <div className="p-4">
-            <div className="text-center mb-3">
-              <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                Hur vill du använda Huntbase?
-              </p>
-            </div>
-            
             <div className="flex space-x-3">
               <button
                 onClick={() => handleHuntbaseChoice('minimal')}
