@@ -717,7 +717,7 @@ export default function HuntNavigation({
               {/* Navigation line disabled for circular compass mode */}
 
               {/* Show hunting stands based on arrival status and huntbase mode */}
-              {huntData.stands?.map((stand) => {
+              {huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
