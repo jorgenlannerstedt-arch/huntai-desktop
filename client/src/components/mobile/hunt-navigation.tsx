@@ -49,7 +49,7 @@ export default function HuntNavigation({
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
-  console.log('HuntNavigation component rendered', { user, huntData });
+  console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass });
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -181,10 +181,18 @@ export default function HuntNavigation({
   };
 
   const handlePassClick = () => {
-    if (!userLocation || !huntData?.huntingStands) return;
+    console.log('handlePassClick called', { userLocation, huntData: huntData?.huntingStands });
+    if (!userLocation || !huntData?.huntingStands) {
+      console.log('Missing userLocation or huntingStands');
+      return;
+    }
     
     const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-    if (!assignedStand) return;
+    console.log('Found assigned stand:', assignedStand);
+    if (!assignedStand) {
+      console.log('No assigned stand found');
+      return;
+    }
 
     // Calculate distance and heading
     const distance = calculateDistance(
@@ -200,14 +208,17 @@ export default function HuntNavigation({
       assignedStand.longitude
     );
 
+    console.log('Calculated distance:', distance, 'heading:', heading);
     setDistanceToPass(Math.round(distance));
     setHeadingToPass(heading);
     
     // Animate to navigation mode
+    console.log('Activating navigation mode');
     setIsAnimated(false);
     setTimeout(() => {
       setNavigationMode(true);
       setIsAnimated(true);
+      console.log('Navigation mode activated');
     }, 300);
   };
 
@@ -328,9 +339,10 @@ export default function HuntNavigation({
                     [stand.latitude, stand.longitude]
                   ]}
                   color="white"
-                  weight={2}
-                  opacity={0.8}
-                  dashArray="5, 10"
+                  weight={3}
+                  opacity={0.9}
+                  dashArray="8, 12"
+                  lineCap="round"
                 />
               ))}
             </MapContainer>
@@ -424,7 +436,7 @@ export default function HuntNavigation({
 
       {/* Compass Navigation Bar - Only show in navigation mode */}
       {navigationMode && (
-        <div className="absolute bottom-0 left-0 right-0 z-20 bg-gray-800 flex items-center justify-center" style={{ height: '26px' }}>
+        <div className="absolute bottom-0 left-0 right-0 z-50 bg-gray-800 flex items-center justify-center border-t border-gray-700" style={{ height: '26px' }}>
           {/* White center line */}
           <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
           
@@ -462,7 +474,7 @@ export default function HuntNavigation({
       )}
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
+      <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: navigationMode ? '146px' : '120px' }}>
         {/* Online/Offline Status */}
         <div className="relative">
           <button
