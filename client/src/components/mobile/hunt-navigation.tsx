@@ -60,7 +60,7 @@ export default function HuntNavigation({
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
-  console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass, huntbaseMode });
+  console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass, huntbaseMode, showOverlay, hasArrived });
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -73,6 +73,8 @@ export default function HuntNavigation({
     setTimeout(() => {
       findMyLocation(true);
       startGPSTracking();
+      // Auto-start navigation mode for testing
+      setNavigationMode(true);
     }, 1000);
 
     // Animate content in from top
@@ -990,14 +992,18 @@ export default function HuntNavigation({
       )}
 
       {/* Toggle Button - Top center for switching between modes */}
-      {huntbaseMode !== 'none' && (
+      {(huntbaseMode === 'minimal' || huntbaseMode === 'full') && (
         <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
           <button
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               console.log('Toggle button clicked, current mode:', huntbaseMode);
-              toggleHuntbaseMode();
+              if (huntbaseMode === 'minimal') {
+                toggleHuntbaseMode(); // Go to full mode
+              } else if (huntbaseMode === 'full') {
+                setHuntbaseMode('none'); // Exit to normal mode
+              }
             }}
             className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"
             style={{ 
@@ -1009,7 +1015,7 @@ export default function HuntNavigation({
             }}
           >
             {(() => {
-              const buttonText = huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stör ej';
+              const buttonText = huntbaseMode === 'minimal' ? 'Visa aktivitet' : 'Stäng av';
               console.log('Button text should be:', buttonText, 'for mode:', huntbaseMode);
               return buttonText;
             })()}
