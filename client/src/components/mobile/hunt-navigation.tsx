@@ -56,6 +56,7 @@ export default function HuntNavigation({
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
   const [showHuntStartPulse, setShowHuntStartPulse] = useState(false);
+  const [showSignalFrame, setShowSignalFrame] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -321,15 +322,21 @@ export default function HuntNavigation({
           console.log('Showing Huntbase usage options');
         }, 3000);
         
-        // Start hunt officially after 5 seconds and trigger pulse animation
+        // Start hunt officially after 5 seconds and trigger pulse animation + signal frame
         setTimeout(() => {
           setHuntOfficiallyStarted(true);
           setShowHuntStartPulse(true);
+          setShowSignalFrame(true);
           
           // Stop pulsing after 5 pulses (5 seconds, 1 pulse per second)
           setTimeout(() => {
             setShowHuntStartPulse(false);
           }, 5000);
+          
+          // Keep signal frame for 10 seconds total
+          setTimeout(() => {
+            setShowSignalFrame(false);
+          }, 10000);
         }, 5000);
       }, 2000);
     } else if (roundedDistance > 20 && hasArrived) {
@@ -377,6 +384,18 @@ export default function HuntNavigation({
   try {
     return (
       <div className="fixed inset-0 bg-white overflow-hidden">
+        {/* Signal Frame - Orange border around entire interface for important events */}
+        {showSignalFrame && (
+          <div 
+            className="absolute inset-0 z-[100] pointer-events-none"
+            style={{
+              border: '6px solid #ea580c',
+              borderRadius: '0px',
+              boxShadow: '0 0 20px rgba(234, 88, 12, 0.5), inset 0 0 20px rgba(234, 88, 12, 0.2)',
+              animation: 'pulse 2s infinite'
+            }}
+          />
+        )}
         {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
         {huntbaseMode === 'minimal' && (
           <div 
