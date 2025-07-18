@@ -715,7 +715,7 @@ export default function HuntNavigation({
                           height: '0',
                           borderLeft: '11px solid transparent',
                           borderRight: '11px solid transparent',
-                          borderBottom: '35px solid #f97316'
+                          borderBottom: '35px solid #ea580c'
                         }}></div>
                       </div>
                     </div>
