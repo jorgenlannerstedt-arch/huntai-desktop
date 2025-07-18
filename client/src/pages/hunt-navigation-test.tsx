@@ -14,28 +14,28 @@ export default function HuntNavigationTest() {
     currentSat: 1,
     totalSats: 3,
     location: {
-      latitude: 59.8586,  // Central Sweden forest area
-      longitude: 17.6389
+      latitude: 59.290707,  // Actual Bergvik property coordinates
+      longitude: 18.388554
     },
     address: "Bergvik Skogsområde, 742 91 Östhammar",
     huntingStands: [
       {
         id: "1",
         name: "T1 - Björkpasset",
-        latitude: 59.8600,
-        longitude: 17.6400
+        latitude: 59.292000,
+        longitude: 18.390000
       },
       {
         id: "2", 
         name: "T2 - Granpasset",
-        latitude: 59.8570,
-        longitude: 17.6370
+        latitude: 59.289000,
+        longitude: 18.385000
       },
       {
         id: "3",
         name: "T3 - Tallpasset", 
-        latitude: 59.8590,
-        longitude: 17.6420
+        latitude: 59.294000,
+        longitude: 18.392000
       }
     ]
   };
