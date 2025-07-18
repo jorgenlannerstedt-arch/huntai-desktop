@@ -962,10 +962,10 @@ export default function HuntNavigation({
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`
                 }}
               >
-                {/* Direction line */}
-                <div className="w-0.5 h-20 bg-red-500 origin-bottom"></div>
-                {/* Arrow at end */}
-                <div className="absolute -top-2 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
+                {/* Direction line - starts from center and goes outward */}
+                <div className="w-0.5 h-16 bg-red-500 origin-bottom" style={{ marginTop: '4px' }}></div>
+                {/* Arrow at end - positioned at tip of line */}
+                <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45"></div>
               </div>
               
               {/* Distance rings labels */}
