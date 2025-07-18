@@ -53,6 +53,10 @@ function AuthenticatedRouter() {
       <h1>Authenticated Router</h1>
       <p>This would normally check authentication</p>
       <p><a href="/mobile">Go to Mobile Test</a></p>
+      <p><a href="/mobile-app">Alternative Mobile Test</a></p>
+      <p style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
+        Testing mobile routes: Both should work without React conflicts
+      </p>
     </div>
   );
 }

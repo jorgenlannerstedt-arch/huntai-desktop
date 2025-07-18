@@ -39,75 +39,19 @@ app.use((req, res, next) => {
 (async () => {
   // Mobile route must be registered before other routes to avoid conflicts
   app.get('/mobile', (req, res) => {
-    res.send(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Huntbase Mobile</title>
-          <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-          <style>
-            * { margin: 0; padding: 0; box-sizing: border-box; }
-            body { 
-              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-              background: #3b82f6; 
-              color: white; 
-              position: fixed;
-              top: 0;
-              left: 0;
-              right: 0;
-              bottom: 0;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            }
-            .container { 
-              text-align: center; 
-              padding: 20px;
-              max-width: 400px;
-            }
-            h1 { 
-              font-size: 32px; 
-              font-weight: bold; 
-              margin-bottom: 16px; 
-              color: white;
-            }
-            p { 
-              font-size: 18px; 
-              margin-bottom: 16px; 
-              color: white;
-            }
-            button { 
-              background: #1e40af; 
-              color: white; 
-              padding: 12px 24px; 
-              border: none; 
-              border-radius: 8px; 
-              font-size: 16px; 
-              font-weight: bold; 
-              cursor: pointer; 
-              margin: 8px;
-              display: block;
-              width: 100%;
-              max-width: 300px;
-            }
-            button:hover { background: #1d4ed8; }
-            a { color: white; text-decoration: underline; }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <h1>🎯 Huntbase Mobile</h1>
-            <p>Mobile hunting app is working!</p>
-            <p>Server-rendered mobile interface</p>
-            <button onclick="alert('Mobile app button works!')">Test Mobile Button</button>
-            <button onclick="window.location.href='/'" style="background: #059669;">Go to Desktop App</button>
-            <p style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
-              Direct server route - bypasses React routing
-            </p>
-          </div>
-        </body>
-      </html>
-    `);
+    console.log('Mobile route accessed:', req.url);
+    res.setHeader('Content-Type', 'text/html');
+    res.setHeader('Cache-Control', 'no-cache');
+    
+    // Force a simple response without any dynamic content
+    res.send(`<!DOCTYPE html><html><head><title>Mobile Test</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;background:#3b82f6;color:white;font-family:Arial;display:flex;align-items:center;justify-content:center;min-height:100vh;}.container{text-align:center;padding:20px;}h1{font-size:28px;margin-bottom:20px;}button{background:#1e40af;color:white;padding:15px 30px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin:10px;}</style></head><body><div class="container"><h1>🎯 Mobile App Working!</h1><p>This is the mobile interface</p><button onclick="alert('Button works!')">Test Button</button><button onclick="window.location.href='/'">Back to Main</button></div></body></html>`);
+  });
+  
+  // Alternative mobile route for testing
+  app.get('/mobile-app', (req, res) => {
+    console.log('Mobile-app route accessed:', req.url);
+    res.setHeader('Content-Type', 'text/html');
+    res.send(`<!DOCTYPE html><html><head><title>Mobile App Test</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;background:#059669;color:white;font-family:Arial;display:flex;align-items:center;justify-content:center;min-height:100vh;}.container{text-align:center;padding:20px;}h1{font-size:28px;margin-bottom:20px;}button{background:#047857;color:white;padding:15px 30px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin:10px;}</style></head><body><div class="container"><h1>🏹 Alternative Mobile Route</h1><p>This is the /mobile-app endpoint</p><button onclick="alert('Alternative route works!')">Test Button</button><button onclick="window.location.href='/'">Back to Main</button></div></body></html>`);
   });
 
   const server = await registerRoutes(app);
