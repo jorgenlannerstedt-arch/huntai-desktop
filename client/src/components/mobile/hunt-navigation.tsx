@@ -84,7 +84,7 @@ export default function HuntNavigation({
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
-              zoom={16}
+              zoom={15}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
@@ -170,94 +170,63 @@ export default function HuntNavigation({
           )}
         </div>
 
-      {/* Semi-transparent Overlay */}
-      {showOverlay && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-          <div 
-            className="w-full max-w-sm mx-auto rounded-lg shadow-lg relative"
-            style={{ 
-              backgroundColor: 'rgba(128, 0, 32, 0.85)', // Warm burgundy with transparency
-              backdropFilter: 'blur(10px)'
-            }}
-          >
-            <div className="p-6">
-              {/* Header */}
-              <div className="flex justify-between items-start mb-4">
-                <div className="flex-1">
-                  <h1 
-                    className="text-white text-left mb-1"
-                    style={{
-                      fontFamily: 'Rockwell, serif',
-                      fontSize: '18px',
-                      lineHeight: '1.2'
-                    }}
-                  >
-                    Välkommen till {huntData.title}
-                  </h1>
-                  <p 
-                    className="text-white text-opacity-90 text-left"
-                    style={{
-                      fontSize: '14px',
-                      fontFamily: 'Inter, sans-serif'
-                    }}
-                  >
-                    {user.firstName}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <span 
-                    className="text-white font-medium"
-                    style={{
-                      fontSize: '16px',
-                      fontFamily: 'Inter, sans-serif'
-                    }}
-                  >
-                    Såt {huntData.currentSat}/{huntData.totalSats}
-                  </span>
-                </div>
-              </div>
-
-              {/* Navigation Instruction */}
-              <div className="mb-6">
-                <p 
-                  className="text-white text-center font-bold"
-                  style={{
-                    fontSize: '16px',
-                    fontFamily: 'Inter, sans-serif'
-                  }}
-                >
-                  Klicka för att navigera till ditt pass
-                </p>
-              </div>
-
-              {/* Navigation Button */}
-              <button
-                onClick={onNavigateToPass}
-                className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg transition-colors mb-4"
-                style={{
-                  fontFamily: 'Rockwell, serif',
-                  fontSize: '18px',
-                  height: '52px',
-                  paddingTop: '4px'
-                }}
-              >
-                {huntData.assignedPass}
-              </button>
-
-              {/* Swipe Indicator */}
-              <div className="flex justify-center">
-                <div 
-                  className="w-12 h-1 bg-white bg-opacity-50 rounded-full cursor-pointer"
-                  onClick={handleSwipeUp}
-                />
-              </div>
+      {/* Fold-down Overlay from Top */}
+      <div 
+        className={`absolute top-0 left-0 right-0 z-20 transition-transform duration-300 ${
+          showOverlay ? 'translate-y-0' : '-translate-y-full'
+        }`}
+        style={{
+          background: 'rgba(121, 102, 79, 0.25)',
+          backdropFilter: 'blur(2px)'
+        }}
+      >
+        <div className="bg-white/95 backdrop-blur-sm p-4 mx-4 mt-4 rounded-lg shadow-lg">
+          <div className="text-center">
+            <h2 className="text-sm font-semibold mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+              Välkommen till {huntData?.title || 'Jakten'}
+            </h2>
+            <p className="text-sm text-gray-600 mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
+              {user?.firstName || 'Användare'} {user?.lastName || ''}
+            </p>
+            <p className="text-sm text-gray-500 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+              Såt {huntData?.currentSat || 1} av {huntData?.totalSats || 1}
+            </p>
+            
+            <button
+              onClick={onNavigateToPass}
+              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-4 px-6 rounded-lg transition-colors duration-200 mb-1"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '20px',
+                paddingBottom: '16px',
+                height: '56px'
+              }}
+            >
+              Klicka för att navigera till ditt pass
+            </button>
+            
+            <div className="text-sm text-gray-600" style={{ 
+              fontFamily: 'Rockwell, serif',
+              paddingTop: '4px'
+            }}>
+              {huntData?.assignedPass || 'Ditt pass'}
             </div>
           </div>
         </div>
-      )}
+        
+        {/* Pull handle to hide overlay */}
+        <div className="flex justify-center mt-2 mb-4">
+          <button
+            onClick={() => setShowOverlay(false)}
+            className="bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-md"
+          >
+            <ChevronUp className="h-5 w-5 text-gray-600" />
+          </button>
+        </div>
+      </div>
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-20 left-4 z-20 flex flex-col space-y-2">
+      <div className="absolute bottom-24 left-4 z-20 flex flex-col space-y-2">
         {/* Online/Offline Status */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
@@ -279,9 +248,9 @@ export default function HuntNavigation({
         </button>
       </div>
 
-      {/* Bottom Menu Bar */}
+      {/* Bottom Menu Bar - Made slightly bigger */}
       <div 
-        className="absolute bottom-0 left-0 right-0 h-16 flex items-center justify-between px-4 z-30"
+        className="absolute bottom-0 left-0 right-0 h-20 flex items-center justify-between px-4 z-30"
         style={{ backgroundColor: '#EFEDDE' }}
       >
         {/* Logo */}
@@ -289,7 +258,7 @@ export default function HuntNavigation({
           <img 
             src={HuntbaseHorizontal}
             alt="Huntbase"
-            className="h-8 w-auto"
+            className="h-10 w-auto"
           />
         </div>
 
