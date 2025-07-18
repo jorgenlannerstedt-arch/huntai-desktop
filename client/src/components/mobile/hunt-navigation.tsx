@@ -470,14 +470,7 @@ export default function HuntNavigation({
     }
   };
 
-  const toggleHuntbaseMode = () => {
-    const newMode = huntbaseMode === 'minimal' ? 'full' : 'minimal';
-    console.log('Toggling mode from', huntbaseMode, 'to', newMode);
-    setHuntbaseMode(newMode);
-    
-    // Restart GPS tracking with new frequency settings
-    startGPSTracking();
-  };
+  // No toggle functionality - mode choices are permanent from initial selection
 
   const fitMapToShowBothPoints = (userPos: {lat: number, lng: number}, huntingStand: {latitude: number, longitude: number}) => {
     if (!mapRef.current) return;
@@ -744,8 +737,8 @@ export default function HuntNavigation({
 
               {/* Navigation line disabled for circular compass mode */}
 
-              {/* Show hunting stands - hidden in minimal mode for distraction-free experience */}
-              {huntbaseMode !== 'minimal' && huntData.huntingStands?.map((stand) => {
+              {/* Show all hunting stands at all times for safety and coordination */}
+              {huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
@@ -1235,52 +1228,7 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Toggle Button - Top center for switching between modes */}
-      {huntbaseMode === 'minimal' && (
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              // Toggle button clicked
-              toggleHuntbaseMode(); // Go to full mode
-            }}
-            className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"
-            style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '14px',
-              fontWeight: 'bold',
-              paddingTop: '12px', // Move text down 4px (from default 8px to 12px)
-              paddingBottom: '8px'
-            }}
-          >
-            Visa aktivitet
-          </button>
-        </div>
-      )}
-      
-      {/* Toggle Button for Full Mode - Show "Stör ej" button when in full mode */}
-      {huntbaseMode === 'full' && (
-        <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[70]">
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              toggleHuntbaseMode(); // Go to minimal mode
-            }}
-            className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-full shadow-lg transition-colors duration-200 cursor-pointer relative"
-            style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '14px',
-              fontWeight: 'bold',
-              paddingTop: '12px',
-              paddingBottom: '8px'
-            }}
-          >
-            Stör ej
-          </button>
-        </div>
-      )}
+
 
       {/* Control Buttons - Lower Left */}
       <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
@@ -1321,14 +1269,7 @@ export default function HuntNavigation({
         </button>
       </div>
 
-      {/* Screen Dimming Overlay for Stör ej mode - Covers everything except nav bar */}
-      {huntbaseMode === 'minimal' && (
-        <div className="fixed inset-0 z-[60] pointer-events-none">
-          {/* Top part - above nav bar */}
-          <div className="absolute inset-0 bottom-20 bg-black/50 pointer-events-none"></div>
-          {/* Nav bar area stays clear */}
-        </div>
-      )}
+      {/* Screen dimming will be implemented when Stör ej menu option is added */}
 
       {/* Bottom Menu Bar - Made slightly bigger */}
       <div 
