@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ChevronUp, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon } from 'react-leaflet';
@@ -41,6 +41,9 @@ export default function HuntNavigation({
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [showOverlay, setShowOverlay] = useState(true);
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
+  const [showWifiLabel, setShowWifiLabel] = useState(false);
+  const [isAnimated, setIsAnimated] = useState(false);
+  const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
   console.log('HuntNavigation component rendered', { user, huntData });
@@ -57,6 +60,11 @@ export default function HuntNavigation({
       findMyLocation();
     }, 1000);
 
+    // Animate content in from top
+    setTimeout(() => {
+      setIsAnimated(true);
+    }, 300);
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -67,27 +75,50 @@ export default function HuntNavigation({
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          setUserLocation({
+          const newLocation = {
             lat: position.coords.latitude,
             lng: position.coords.longitude
-          });
+          };
+          setUserLocation(newLocation);
+          
+          // Center map on user location
+          if (mapRef.current) {
+            mapRef.current.setView([newLocation.lat, newLocation.lng], 16);
+          }
         },
         (error) => {
           console.error('Error getting location:', error);
           // For desktop testing, use Bergvik center as fallback
-          setUserLocation({
+          const fallbackLocation = {
             lat: 59.290707,
             lng: 18.388554
-          });
+          };
+          setUserLocation(fallbackLocation);
+          
+          // Center map on fallback location
+          if (mapRef.current) {
+            mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+          }
         }
       );
     } else {
       // For desktop testing, use Bergvik center as fallback
-      setUserLocation({
+      const fallbackLocation = {
         lat: 59.290707,
         lng: 18.388554
-      });
+      };
+      setUserLocation(fallbackLocation);
+      
+      // Center map on fallback location
+      if (mapRef.current) {
+        mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
+      }
     }
+  };
+
+  const handleWifiClick = () => {
+    setShowWifiLabel(true);
+    setTimeout(() => setShowWifiLabel(false), 2000);
   };
 
   const handleSwipeUp = () => {
@@ -107,6 +138,7 @@ export default function HuntNavigation({
               zoomControl={false}
               attributionControl={false}
               style={{ height: '100vh', width: '100vw' }}
+              ref={mapRef}
             >
               <TileLayer
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -200,9 +232,9 @@ export default function HuntNavigation({
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
-        className={`absolute top-0 left-0 right-0 z-20 transition-transform duration-300 ${
+        className={`absolute top-0 left-0 right-0 z-20 transition-transform duration-500 ${
           showOverlay ? 'translate-y-0' : '-translate-y-full'
-        }`}
+        } ${isAnimated ? 'animate-slide-in-from-top' : ''}`}
         style={{
           background: 'rgba(121, 102, 79, 0.8)',
           backdropFilter: 'blur(2px)'
@@ -264,20 +296,31 @@ export default function HuntNavigation({
       {/* Control Buttons - Lower Left */}
       <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
         {/* Online/Offline Status */}
-        <button
-          className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
-          onClick={() => {/* Handle connection status */}}
-        >
-          {isOnline ? (
-            <Wifi className="w-6 h-6 text-black" />
-          ) : (
-            <WifiOff className="w-6 h-6 text-black" />
-          )}
-        </button>
+        <div className="relative">
+          <button
+            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
+            onClick={handleWifiClick}
+          >
+            {isOnline ? (
+              <Wifi className="w-6 h-6 text-black" />
+            ) : (
+              <WifiOff className="w-6 h-6 text-black" />
+            )}
+          </button>
+          
+          {/* WiFi Status Label */}
+          <div className={`absolute left-14 top-2 transform transition-transform duration-300 ${
+            showWifiLabel ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
+          }`}>
+            <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
+              {isOnline ? 'Online' : 'Off-line läge'}
+            </div>
+          </div>
+        </div>
 
         {/* Find My Location */}
         <button
-          className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center"
+          className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           onClick={findMyLocation}
         >
           <Navigation className="w-6 h-6 text-black" />
