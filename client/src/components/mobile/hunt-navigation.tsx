@@ -744,8 +744,8 @@ export default function HuntNavigation({
 
               {/* Navigation line disabled for circular compass mode */}
 
-              {/* Show all hunting stands at all times for safety and coordination */}
-              {huntData.huntingStands?.map((stand) => {
+              {/* Show hunting stands - hidden in minimal mode for distraction-free experience */}
+              {huntbaseMode !== 'minimal' && huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 
@@ -1320,6 +1320,15 @@ export default function HuntNavigation({
           <Navigation className="w-6 h-6 text-black" />
         </button>
       </div>
+
+      {/* Screen Dimming Overlay for Stör ej mode - Covers everything except nav bar */}
+      {huntbaseMode === 'minimal' && (
+        <div className="fixed inset-0 z-[60] pointer-events-none">
+          {/* Top part - above nav bar */}
+          <div className="absolute inset-0 bottom-20 bg-black/50 pointer-events-none"></div>
+          {/* Nav bar area stays clear */}
+        </div>
+      )}
 
       {/* Bottom Menu Bar - Made slightly bigger */}
       <div 
