@@ -507,6 +507,31 @@ export default function HuntNavigation({
 
 
 
+      {/* Persistent Navigation Distance - Only visible when overlay is hidden and in navigation mode */}
+      {!showOverlay && navigationMode && (
+        <div className="absolute top-4 left-4 z-20">
+          <div 
+            className="bg-black/60 backdrop-blur-sm rounded-lg px-3 py-2 text-white"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3))'
+            }}
+          >
+            <div className="text-xs text-white/80 text-center">
+              Navigerar till:
+            </div>
+            <div className="flex items-baseline justify-center space-x-2">
+              <div className="text-lg font-bold">
+                {huntData?.assignedPass || 'Ditt pass'}
+              </div>
+              <div className="text-lg font-bold">
+                {distanceToPass}m
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Show Content Button - Only visible when overlay is hidden */}
       {!showOverlay && (
         <div className="absolute top-4 right-4 z-20">
