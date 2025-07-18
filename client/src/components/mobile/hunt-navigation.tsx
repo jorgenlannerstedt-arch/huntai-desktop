@@ -52,8 +52,10 @@ export default function HuntNavigation({
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Auto-trigger location finding for desktop testing
-    findMyLocation();
+    // Auto-trigger location finding
+    setTimeout(() => {
+      findMyLocation();
+    }, 1000);
 
     return () => {
       window.removeEventListener('online', handleOnline);
@@ -99,8 +101,8 @@ export default function HuntNavigation({
         <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
-              center={userLocation ? [userLocation.lat, userLocation.lng] : [huntData.location.latitude, huntData.location.longitude]}
-              zoom={16}
+              center={[huntData.location.latitude, huntData.location.longitude]}
+              zoom={15}
               className="w-full h-full"
               zoomControl={false}
               attributionControl={false}
@@ -183,29 +185,6 @@ export default function HuntNavigation({
                   })}
                 >
                   <Popup>Ditt pass: {stand.name}</Popup>
-                </Marker>
-              ))}
-              
-              {/* Show all hunting stands for reference with smaller markers */}
-              {huntData.huntingStands?.filter(stand => stand.name !== huntData.assignedPass).map((stand) => (
-                <Marker
-                  key={`ref-${stand.id}`}
-                  position={[stand.latitude, stand.longitude]}
-                  icon={L.divIcon({
-                    className: 'hunting-stand-marker-ref',
-                    html: `<div style="
-                      background-color: #94a3b8; 
-                      width: 16px; 
-                      height: 16px; 
-                      border-radius: 50%; 
-                      border: 2px solid white; 
-                      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-                    "></div>`,
-                    iconSize: [16, 16],
-                    iconAnchor: [8, 8]
-                  })}
-                >
-                  <Popup>Pass: {stand.name}</Popup>
                 </Marker>
               ))}
             </MapContainer>
