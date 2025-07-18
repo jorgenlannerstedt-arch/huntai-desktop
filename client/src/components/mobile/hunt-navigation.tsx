@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronUp, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 interface HuntNavigationProps {
   user: {
@@ -76,17 +79,95 @@ export default function HuntNavigation({
   try {
     return (
       <div className="fixed inset-0 bg-white overflow-hidden">
-        {/* Map Background - Temporary placeholder */}
-        <div className="absolute inset-0 z-0 bg-green-200">
-          <div className="flex items-center justify-center h-full">
-            <div className="text-center text-green-800">
-              <MapPin className="w-16 h-16 mx-auto mb-2" />
-              <p className="text-lg font-medium">Kartvy</p>
-              <p className="text-sm">
-                {huntData?.location?.latitude?.toFixed(4) || 'N/A'}, {huntData?.location?.longitude?.toFixed(4) || 'N/A'}
-              </p>
+        {/* Real Map Background with Leaflet */}
+        <div className="absolute inset-0 z-0">
+          {huntData?.location?.latitude && huntData?.location?.longitude ? (
+            <MapContainer
+              center={[huntData.location.latitude, huntData.location.longitude]}
+              zoom={16}
+              className="w-full h-full"
+              zoomControl={false}
+              attributionControl={false}
+              style={{ height: '100vh', width: '100vw' }}
+            >
+              <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              />
+              
+              {/* Hunt location marker */}
+              <Marker 
+                position={[huntData.location.latitude, huntData.location.longitude]}
+                icon={L.divIcon({
+                  className: 'hunt-location-marker',
+                  html: `<div style="
+                    background-color: #16a34a; 
+                    width: 20px; 
+                    height: 20px; 
+                    border-radius: 50%; 
+                    border: 2px solid white; 
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                  "></div>`,
+                  iconSize: [20, 20],
+                  iconAnchor: [10, 10]
+                })}
+              >
+                <Popup>Jaktområde: {huntData.title}</Popup>
+              </Marker>
+
+              {/* User location marker if available */}
+              {userLocation && (
+                <Marker 
+                  position={[userLocation.lat, userLocation.lng]}
+                  icon={L.divIcon({
+                    className: 'user-location-marker',
+                    html: `<div style="
+                      background-color: #3b82f6; 
+                      width: 16px; 
+                      height: 16px; 
+                      border-radius: 50%; 
+                      border: 2px solid white; 
+                      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                    "></div>`,
+                    iconSize: [16, 16],
+                    iconAnchor: [8, 8]
+                  })}
+                >
+                  <Popup>Din position</Popup>
+                </Marker>
+              )}
+
+              {/* Hunting stands markers */}
+              {huntData.huntingStands?.map((stand) => (
+                <Marker
+                  key={stand.id}
+                  position={[stand.latitude, stand.longitude]}
+                  icon={L.divIcon({
+                    className: 'hunting-stand-marker',
+                    html: `<div style="
+                      background-color: #ea580c; 
+                      width: 18px; 
+                      height: 18px; 
+                      border-radius: 50%; 
+                      border: 2px solid white; 
+                      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                    "></div>`,
+                    iconSize: [18, 18],
+                    iconAnchor: [9, 9]
+                  })}
+                >
+                  <Popup>Pass: {stand.name}</Popup>
+                </Marker>
+              ))}
+            </MapContainer>
+          ) : (
+            <div className="flex items-center justify-center h-full bg-green-200">
+              <div className="text-center text-green-800">
+                <MapPin className="w-16 h-16 mx-auto mb-2" />
+                <p className="text-lg font-medium">Laddar karta...</p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
       {/* Semi-transparent Overlay */}
