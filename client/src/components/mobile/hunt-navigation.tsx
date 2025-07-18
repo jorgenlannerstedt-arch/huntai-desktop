@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
-import { MapContainer, TileLayer, Marker, Popup, Polygon } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -43,6 +43,9 @@ export default function HuntNavigation({
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [showWifiLabel, setShowWifiLabel] = useState(false);
   const [isAnimated, setIsAnimated] = useState(false);
+  const [navigationMode, setNavigationMode] = useState(false);
+  const [distanceToPass, setDistanceToPass] = useState(0);
+  const [headingToPass, setHeadingToPass] = useState(0);
   const mapRef = useRef<L.Map | null>(null);
 
   // Debug logging
@@ -153,6 +156,61 @@ export default function HuntNavigation({
     mapRef.current.setView([centerLat, centerLng], zoom);
   };
 
+  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+    const R = 6371000; // Earth's radius in meters
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+      Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c;
+  };
+
+  const calculateHeading = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const lat1Rad = lat1 * Math.PI / 180;
+    const lat2Rad = lat2 * Math.PI / 180;
+    
+    const y = Math.sin(dLon) * Math.cos(lat2Rad);
+    const x = Math.cos(lat1Rad) * Math.sin(lat2Rad) - Math.sin(lat1Rad) * Math.cos(lat2Rad) * Math.cos(dLon);
+    
+    let heading = Math.atan2(y, x) * 180 / Math.PI;
+    return (heading + 360) % 360; // Normalize to 0-360
+  };
+
+  const handlePassClick = () => {
+    if (!userLocation || !huntData?.huntingStands) return;
+    
+    const assignedStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+    if (!assignedStand) return;
+
+    // Calculate distance and heading
+    const distance = calculateDistance(
+      userLocation.lat,
+      userLocation.lng,
+      assignedStand.latitude,
+      assignedStand.longitude
+    );
+    const heading = calculateHeading(
+      userLocation.lat,
+      userLocation.lng,
+      assignedStand.latitude,
+      assignedStand.longitude
+    );
+
+    setDistanceToPass(Math.round(distance));
+    setHeadingToPass(heading);
+    
+    // Animate to navigation mode
+    setIsAnimated(false);
+    setTimeout(() => {
+      setNavigationMode(true);
+      setIsAnimated(true);
+    }, 300);
+  };
+
   const handleWifiClick = () => {
     console.log('WiFi button clicked, isOnline:', isOnline, 'showWifiLabel:', showWifiLabel);
     setShowWifiLabel(true);
@@ -260,6 +318,21 @@ export default function HuntNavigation({
                   <Popup>Ditt pass: {stand.name}</Popup>
                 </Marker>
               ))}
+
+              {/* Dotted line between user and hunting pass - Only show in navigation mode */}
+              {navigationMode && userLocation && huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
+                <Polyline
+                  key={`navigation-line-${stand.id}`}
+                  positions={[
+                    [userLocation.lat, userLocation.lng],
+                    [stand.latitude, stand.longitude]
+                  ]}
+                  color="white"
+                  weight={2}
+                  opacity={0.8}
+                  dashArray="5, 10"
+                />
+              ))}
             </MapContainer>
           ) : (
             <div className="flex items-center justify-center h-full bg-green-200">
@@ -283,43 +356,58 @@ export default function HuntNavigation({
       >
         <div className="p-6 pt-16">
           <div className="text-left">
-            <h2 className="text-base font-semibold mb-1 text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-              Välkommen till {huntData?.title || 'Jakten'}
-            </h2>
-            {huntData?.address && (
-              <p className="text-xs text-white/80 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
-                {huntData.address}
-              </p>
+            {!navigationMode ? (
+              <>
+                <h2 className="text-base font-semibold mb-1 text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Välkommen till {huntData?.title || 'Jakten'}
+                </h2>
+                {huntData?.address && (
+                  <p className="text-xs text-white/80 mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+                    {huntData.address}
+                  </p>
+                )}
+                <div className="flex justify-between items-center mb-3">
+                  <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    {user?.firstName || 'Användare'} {user?.lastName || ''}
+                  </p>
+                  <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Såt {huntData?.currentSat || 1} av {huntData?.totalSats || 1}
+                  </p>
+                </div>
+                
+                <button
+                  onClick={handlePassClick}
+                  className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-lg transition-colors duration-200 mb-1"
+                  style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    paddingTop: '20px',
+                    paddingBottom: '16px',
+                    height: '56px',
+                    fontSize: '16px'
+                  }}
+                >
+                  {huntData?.assignedPass || 'Ditt pass'}
+                </button>
+                
+                <div className="text-sm text-white text-center" style={{ 
+                  fontFamily: 'Rockwell, serif',
+                  paddingTop: '4px'
+                }}>
+                  Klicka för att hitta till ditt pass
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex justify-between items-center mb-3">
+                  <h2 className="text-base font-semibold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Navigerar till: {huntData?.assignedPass || 'Ditt pass'}
+                  </h2>
+                  <div className="text-base font-semibold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    {distanceToPass}m
+                  </div>
+                </div>
+              </>
             )}
-            <div className="flex justify-between items-center mb-3">
-              <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                {user?.firstName || 'Användare'} {user?.lastName || ''}
-              </p>
-              <p className="text-sm text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                Såt {huntData?.currentSat || 1} av {huntData?.totalSats || 1}
-              </p>
-            </div>
-            
-            <button
-              onClick={onNavigateToPass}
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-lg transition-colors duration-200 mb-1"
-              style={{ 
-                fontFamily: 'Rockwell, serif',
-                paddingTop: '20px',
-                paddingBottom: '16px',
-                height: '56px',
-                fontSize: '16px'
-              }}
-            >
-              {huntData?.assignedPass || 'Ditt pass'}
-            </button>
-            
-            <div className="text-sm text-white text-center" style={{ 
-              fontFamily: 'Rockwell, serif',
-              paddingTop: '4px'
-            }}>
-              Klicka för att hitta till ditt pass
-            </div>
           </div>
         </div>
         
@@ -333,6 +421,33 @@ export default function HuntNavigation({
           </button>
         </div>
       </div>
+
+      {/* Compass Navigation Bar - Only show in navigation mode */}
+      {navigationMode && (
+        <div className="absolute bottom-0 left-0 right-0 z-20 bg-gray-800 flex items-center justify-center" style={{ height: '26px' }}>
+          {/* White center line */}
+          <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
+          
+          {/* Orange triangle compass */}
+          <div 
+            className="absolute transition-transform duration-300"
+            style={{
+              left: '50%',
+              bottom: '2px',
+              transform: `translateX(-50%) rotate(${headingToPass}deg)`,
+              transformOrigin: 'center bottom'
+            }}
+          >
+            <div style={{
+              width: '0',
+              height: '0',
+              borderLeft: '8px solid transparent',
+              borderRight: '8px solid transparent',
+              borderBottom: '12px solid #f97316'
+            }}></div>
+          </div>
+        </div>
+      )}
 
       {/* Show Content Button - Only visible when overlay is hidden */}
       {!showOverlay && (
