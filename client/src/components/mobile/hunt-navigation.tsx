@@ -220,6 +220,19 @@ export default function HuntNavigation({
     }
   }, [activeHunterLabel]);
 
+  // Handle map click to close labels - use useCallback to avoid stale closures
+  const handleMapClick = useCallback(() => {
+    console.log('Map clicked - checking for active label:', activeHunterLabel);
+    if (activeHunterLabel) {
+      console.log('Closing active hunter label from map click');
+      setActiveHunterLabel(null);
+      if (hunterLabelTimeout) {
+        clearTimeout(hunterLabelTimeout);
+        setHunterLabelTimeout(null);
+      }
+    }
+  }, [activeHunterLabel, hunterLabelTimeout]);
+
   // Update screen position and fetch weather when user location changes
   useEffect(() => {
     if (mapRef.current && userLocation) {
@@ -236,27 +249,15 @@ export default function HuntNavigation({
       
       map.on('move', onMove);
       map.on('zoom', onMove);
-      
-      // Close hunter label when clicking on map (outside markers)
-      const onMapClick = () => {
-        if (activeHunterLabel) {
-          setActiveHunterLabel(null);
-          if (hunterLabelTimeout) {
-            clearTimeout(hunterLabelTimeout);
-            setHunterLabelTimeout(null);
-          }
-        }
-      };
-      
-      map.on('click', onMapClick);
+      map.on('click', handleMapClick);
       
       return () => {
         map.off('move', onMove);
         map.off('zoom', onMove);
-        map.off('click', onMapClick);
+        map.off('click', handleMapClick);
       };
     }
-  }, [userLocation, updateHunterLabelPosition, activeHunterLabel, hunterLabelTimeout]);
+  }, [userLocation, updateHunterLabelPosition, handleMapClick]);
 
   // Wind particle animation system
   useEffect(() => {
