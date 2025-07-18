@@ -47,10 +47,15 @@ app.use((req, res, next) => {
     res.send(`<!DOCTYPE html><html><head><title>Mobile Test</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;background:#3b82f6;color:white;font-family:Arial;display:flex;align-items:center;justify-content:center;min-height:100vh;}.container{text-align:center;padding:20px;}h1{font-size:28px;margin-bottom:20px;}button{background:#1e40af;color:white;padding:15px 30px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin:10px;}</style></head><body><div class="container"><h1>🎯 Mobile App Working!</h1><p>This is the mobile interface</p><button onclick="alert('Button works!')">Test Button</button><button onclick="window.location.href='/'">Back to Main</button></div></body></html>`);
   });
   
-  // Huntbase Mobile App - Main hunting interface
-  app.get('/mobile-app', (req, res) => {
+  // Huntbase Mobile App - Hunt eligibility and verification system
+  app.get('/mobile-app', async (req, res) => {
     console.log('Mobile hunting app accessed:', req.url);
     res.setHeader('Content-Type', 'text/html');
+    
+    // Check for active hunts (this would connect to your existing hunt system)
+    const currentTime = new Date();
+    const activeHunts = await getActiveHunts(currentTime);
+    
     res.send(`<!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -105,84 +110,62 @@ app.use((req, res, next) => {
             color: white;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
             margin-bottom: 8px;
+            padding-top: 4px;
         }
         .header p {
             font-size: 16px;
             opacity: 0.9;
             color: rgba(255,255,255,0.8);
         }
-        .nav-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-        .nav-button {
-            background: rgba(255,255,255,0.1);
-            border: 2px solid rgba(255,255,255,0.3);
-            color: white;
-            padding: 18px 24px;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-align: center;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            backdrop-filter: blur(10px);
-        }
-        .nav-button:hover {
-            background: rgba(255,255,255,0.2);
-            border-color: rgba(255,255,255,0.5);
-            transform: translateY(-2px);
-        }
-        .nav-button.primary {
-            background: #ff6b35;
-            border-color: #ff6b35;
-            color: white;
-        }
-        .nav-button.primary:hover {
-            background: #e55a2b;
-            border-color: #e55a2b;
-        }
-        .nav-button .icon {
-            font-size: 20px;
-        }
-        .status-section {
-            background: rgba(255,255,255,0.1);
+        .hunt-card {
+            background: rgba(255,255,255,0.15);
             border-radius: 16px;
             padding: 20px;
             margin-bottom: 20px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
         }
-        .status-section h3 {
+        .hunt-card h3 {
             font-family: 'Rockwell', serif;
             font-size: 20px;
             margin-bottom: 12px;
             color: white;
         }
-        .status-item {
+        .hunt-info {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
             font-size: 14px;
         }
-        .status-value {
+        .hunt-value {
             font-weight: 600;
             color: #ff6b35;
         }
-        .footer {
-            margin-top: auto;
+        .verify-button {
+            background: #ff6b35;
+            border: none;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Rockwell', serif;
+            padding-top: 20px;
+        }
+        .verify-button:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+        .no-hunts {
             text-align: center;
-            padding: 20px;
             opacity: 0.7;
-            font-size: 14px;
+            font-size: 16px;
+            margin: 40px 0;
         }
         .back-button {
             position: absolute;
@@ -198,9 +181,16 @@ app.use((req, res, next) => {
             backdrop-filter: blur(10px);
             z-index: 20;
         }
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px;
+            opacity: 0.7;
+            font-size: 14px;
+        }
         @media (max-width: 360px) {
             .header h1 { font-size: 28px; }
-            .nav-button { font-size: 16px; padding: 16px 20px; }
+            .verify-button { font-size: 16px; padding: 14px 20px; }
         }
     </style>
 </head>
@@ -215,88 +205,64 @@ app.use((req, res, next) => {
     <div class="container">
         <div class="header">
             <h1>🎯 Huntbase Mobile</h1>
-            <p>Jaktdag - Realtidskoordination</p>
+            <p>Aktiva jakter idag</p>
         </div>
         
-        <div class="nav-buttons">
-            <a href="/hunt-verification" class="nav-button primary">
-                <span class="icon">🎯</span>
-                <span>Jaktverifiering</span>
-            </a>
-            
-            <a href="/hunt-pass" class="nav-button">
-                <span class="icon">🗺️</span>
-                <span>Jaktpass</span>
-            </a>
-            
-            <a href="/hunter-status" class="nav-button">
-                <span class="icon">👥</span>
-                <span>Jägarstatus</span>
-            </a>
-            
-            <a href="/hunt-communication" class="nav-button">
-                <span class="icon">💬</span>
-                <span>Jaktkommunikation</span>
-            </a>
-        </div>
-        
-        <div class="status-section">
-            <h3>Aktuell Status</h3>
-            <div class="status-item">
-                <span>GPS Status:</span>
-                <span class="status-value">Aktiv</span>
+        ${activeHunts.length > 0 ? activeHunts.map(hunt => `
+            <div class="hunt-card">
+                <h3>${hunt.title}</h3>
+                <div class="hunt-info">
+                    <span>Jaktområde:</span>
+                    <span class="hunt-value">${hunt.property}</span>
+                </div>
+                <div class="hunt-info">
+                    <span>Starttid:</span>
+                    <span class="hunt-value">${hunt.startTime}</span>
+                </div>
+                <div class="hunt-info">
+                    <span>Jaktledare:</span>
+                    <span class="hunt-value">${hunt.leader}</span>
+                </div>
+                <div class="hunt-info">
+                    <span>Deltagare:</span>
+                    <span class="hunt-value">${hunt.participants} jägare</span>
+                </div>
+                <button class="verify-button" onclick="verifyHunt(${hunt.id})">
+                    Verifiera och anslut till jakt
+                </button>
             </div>
-            <div class="status-item">
-                <span>Jaktområde:</span>
-                <span class="status-value">Bergvik Grande</span>
+        `).join('') : `
+            <div class="no-hunts">
+                <p>Inga aktiva jakter idag</p>
+                <p>Kontakta din jaktledare för mer information</p>
             </div>
-            <div class="status-item">
-                <span>Aktiva jägare:</span>
-                <span class="status-value">8 / 12</span>
-            </div>
-            <div class="status-item">
-                <span>Senaste uppdatering:</span>
-                <span class="status-value">12:05</span>
-            </div>
-        </div>
+        `}
         
         <div class="footer">
             <p>Huntbase Mobile v1.0</p>
-            <p>Säker offline-funktion aktiverad</p>
+            <p>GPS-baserad jaktverifiering</p>
         </div>
     </div>
     
     <script>
-        // Service Worker registration for offline functionality
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(function(registration) {
-                        console.log('SW registered: ', registration);
-                    })
-                    .catch(function(registrationError) {
-                        console.log('SW registration failed: ', registrationError);
-                    });
-            });
-        }
-        
-        // GPS Status simulation
-        function updateGPSStatus() {
+        function verifyHunt(huntId) {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     function(position) {
-                        console.log('GPS coordinates:', position.coords.latitude, position.coords.longitude);
+                        const latitude = position.coords.latitude;
+                        const longitude = position.coords.longitude;
+                        
+                        // Verify hunt eligibility with GPS coordinates
+                        window.location.href = '/hunt-verification?huntId=' + huntId + '&lat=' + latitude + '&lng=' + longitude;
                     },
                     function(error) {
-                        console.log('GPS error:', error);
+                        alert('GPS-åtkomst krävs för jaktverifiering. Vänligen aktivera platsåtkomst.');
                     }
                 );
+            } else {
+                alert('GPS stöds inte i denna webbläsare');
             }
         }
-        
-        // Initialize GPS tracking
-        updateGPSStatus();
-        setInterval(updateGPSStatus, 30000); // Update every 30 seconds
     </script>
 </body>
 </html>`);
