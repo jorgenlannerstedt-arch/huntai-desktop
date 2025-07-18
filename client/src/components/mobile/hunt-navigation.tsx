@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronUp, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, Polygon } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -20,6 +20,7 @@ interface HuntNavigationProps {
       longitude: number;
     };
     address?: string;
+    boundary?: number[][];
     huntingStands: Array<{
       id: string;
       name: string;
@@ -96,7 +97,16 @@ export default function HuntNavigation({
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               />
               
-
+              {/* Jaktmark boundary */}
+              {huntData?.boundary && (
+                <Polygon
+                  positions={huntData.boundary}
+                  color="#f97316"
+                  weight={2}
+                  fillOpacity={0.1}
+                  dashArray="5, 5"
+                />
+              )}
 
               {/* User location marker with direction indicator */}
               {userLocation && (
@@ -139,8 +149,8 @@ export default function HuntNavigation({
                 </Marker>
               )}
 
-              {/* Only show the assigned hunting stand */}
-              {huntData.huntingStands?.filter(stand => stand.name === huntData.assignedPass).map((stand) => (
+              {/* Show all hunting stands for testing */}
+              {huntData.huntingStands?.map((stand) => (
                 <Marker
                   key={stand.id}
                   position={[stand.latitude, stand.longitude]}
@@ -158,7 +168,7 @@ export default function HuntNavigation({
                     iconAnchor: [12, 12]
                   })}
                 >
-                  <Popup>Ditt pass: {stand.name}</Popup>
+                  <Popup>Pass: {stand.name}</Popup>
                 </Marker>
               ))}
             </MapContainer>
