@@ -230,10 +230,9 @@ export default function HuntVerification({ user }: HuntVerificationProps) {
         <div className="w-full max-w-sm mb-4 flex justify-start">
           <button
             onClick={() => window.history.back()}
-            className="flex items-center space-x-2 text-black bg-white bg-opacity-80 px-4 py-2 rounded-full hover:bg-opacity-90 transition-all"
+            className="flex items-center justify-center text-black bg-white bg-opacity-80 p-2 rounded-full hover:bg-opacity-90 transition-all"
           >
-            <ChevronLeft className="w-5 h-5" />
-            <span className="font-medium">Tillbaka</span>
+            <ChevronLeft className="w-6 h-6" />
           </button>
         </div>
         
