@@ -609,7 +609,7 @@ export default function HuntNavigation({
                       </div>
                       <div className="flex justify-between items-baseline">
                         <div className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                          {huntData?.assignedPass || 'Ditt pass'}
+                          {huntData?.assignedPass || 'Hangaren'}
                         </div>
                         <div className="text-2xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                           {distanceToPass}m
