@@ -441,9 +441,9 @@ export default function HuntNavigation({
                 </div>
                 
                 {/* Compass Navigation Bar - closer to close drawer */}
-                <div className="relative mb-1">
+                <div className="relative mb-0.5">
                   {/* Compass strip */}
-                  <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '40px' }}>
+                  <div className="bg-gray-800 flex items-center justify-center relative rounded-sm overflow-hidden" style={{ height: '35px' }}>
                     {/* Thin grey compass lines that move like digital compass - covering entire strip */}
                     <div 
                       className="absolute transition-transform duration-300"
@@ -461,29 +461,29 @@ export default function HuntNavigation({
                     ></div>
                     
                     {/* White center line */}
-                    <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2 z-10" style={{ height: '40px' }}></div>
+                    <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2 z-10" style={{ height: '35px' }}></div>
                     
                     {/* Orange triangle - positioned based on heading offset */}
                     <div 
                       className="absolute transition-transform duration-300 z-20"
                       style={{
                         left: `${50 + (headingToPass / 360) * 50}%`,
-                        top: '4px',
+                        top: '3px',
                         transform: 'translateX(-50%)'
                       }}
                     >
                       <div style={{
                         width: '0',
                         height: '0',
-                        borderLeft: '12px solid transparent',
-                        borderRight: '12px solid transparent',
-                        borderBottom: '32px solid #f97316'
+                        borderLeft: '11px solid transparent',
+                        borderRight: '11px solid transparent',
+                        borderBottom: '29px solid #f97316'
                       }}></div>
                     </div>
                   </div>
                   
-                  {/* Hunting pass name under the compass strip */}
-                  <div className="text-center mt-1">
+                  {/* Hunting pass name under the compass strip - tighter spacing */}
+                  <div className="text-center mt-0.5">
                     <div className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
                       {huntData?.assignedPass || 'Ditt pass'}
                     </div>
