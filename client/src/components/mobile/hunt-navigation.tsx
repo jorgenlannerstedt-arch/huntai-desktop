@@ -586,7 +586,7 @@ export default function HuntNavigation({
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
-        className={`absolute top-0 left-0 right-0 z-20 transition-all duration-500 ease-in-out ${
+        className={`absolute top-0 left-0 right-0 z-[90] transition-all duration-500 ease-in-out ${
           showOverlay && isAnimated ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
         }`}
         style={{
@@ -873,9 +873,9 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Arrival Notification - When user has arrived and overlay is hidden and not in Stör ej mode */}
+      {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
       {(() => {
-        const shouldShow = !showOverlay && hasArrived && huntbaseMode !== 'minimal';
+        const shouldShow = !showOverlay && hasArrived && huntbaseMode === 'none';
         console.log('Arrival Notification visibility:', { showOverlay, hasArrived, huntbaseMode, shouldShow });
         return shouldShow;
       })() && (
