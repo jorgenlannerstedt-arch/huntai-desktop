@@ -199,6 +199,9 @@ export default function HuntNavigation({
     setHuntbaseMode(mode);
     setShowHuntbaseOptions(false);
     
+    // Hide overlay when selecting any mode
+    setShowOverlay(false);
+    
     const modeText = mode === 'minimal' ? 'Stör ej (Minimal GPS)' : 'Visa alla aktiviteter (Live GPS)';
     console.log('Huntbase mode selected:', modeText);
     console.log('huntbaseMode after setting:', mode);

@@ -1,0 +1,145 @@
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 115)
+[Log] Router component rendered (App.tsx, line 24)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS tracking started: – "5s intervals (Navigation)" (hunt-navigation.tsx, line 157)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS updated: – "[Standard GPS]" – "22:11:40" (hunt-navigation.tsx, line 88)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] handlePassClick called – Object (hunt-navigation.tsx, line 203)
+Object
+[Log] Found assigned stand: – Object (hunt-navigation.tsx, line 209)
+Object
+[Log] Calculated distance: – 738.1219853344645 – "heading:" – 300.60800442488556 (hunt-navigation.tsx, line 226)
+[Log] Activating navigation mode (hunt-navigation.tsx, line 250)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS updated: – "[Standard GPS]" – "22:11:44" (hunt-navigation.tsx, line 88)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] Navigation mode activated with full slide effect (hunt-navigation.tsx, line 257)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS updated: – "[Standard GPS]" – "22:11:49" (hunt-navigation.tsx, line 88)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] Development: Simulating arrival at hunting pass (hunt-navigation.tsx, line 615)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] Hunt leader notified, hunt starting soon (hunt-navigation.tsx, line 620)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] handleHuntbaseChoice called with mode: – "minimal" (hunt-navigation.tsx, line 160)
+[Log] Huntbase mode selected: – "Stör ej (Minimal GPS)" (hunt-navigation.tsx, line 164)
+[Log] huntbaseMode after setting: – "minimal" (hunt-navigation.tsx, line 165)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS tracking started: – "5s intervals (Navigation)" (hunt-navigation.tsx, line 157)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] Showing Huntbase usage options (hunt-navigation.tsx, line 623)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS updated: – "[Standard GPS]" – "22:11:58" (hunt-navigation.tsx, line 88)
+[Log] HuntNavigation component rendered – Object (hunt-navigation.tsx, line 49)
+Object
+[Log] Navigation Distance visibility: – Object (hunt-navigation.tsx, line 970)
+Object
+[Log] Arrival Notification visibility: – Object (hunt-navigation.tsx, line 1026)
+Object
+[Log] Show Content Button visibility: – Object (hunt-navigation.tsx, line 1076)
+Object
+[Log] GPS updated: – "[Standard GPS]" – "22:12:03" (hunt-navigation.tsx, line 88)
+[Log] HuntNavigation component rendered – {user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, …} (hunt-navigation.tsx, line 49)
+{user: {firstName: "Erik", lastName: "Johansson"}, huntData: Object, navigationMode: true, distanceToPass: 738, headingToPass: 300.60800442488556, …}Object
+[Log] Navigation Distance visibility: – {showOverlay: true, navigationMode: true, hasArrived: true, …} (hunt-navigation.tsx, line 970)
+{showOverlay: true, navigationMode: true, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Arrival Notification visibility: – {showOverlay: true, hasArrived: true, huntbaseMode: "minimal", …} (hunt-navigation.tsx, line 1026)
+{showOverlay: true, hasArrived: true, huntbaseMode: "minimal", shouldShow: false}Object
+[Log] Show Content Button visibility: – {showOverlay: true, huntbaseMode: "minimal", shouldShow: false} (hunt-navigation.tsx, line 1076)
