@@ -63,7 +63,11 @@ export default function HuntNavigation({
   const [compassSize, setCompassSize] = useState(320);
   const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
   const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
+  const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
+  const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
+  const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number}>>([]);
   const mapRef = useRef<L.Map | null>(null);
+  const windAnimationRef = useRef<number | null>(null);
 
   // Debug logging
   console.log('HuntNavigation component rendered', { user, huntData, navigationMode, distanceToPass, headingToPass, huntbaseMode, showOverlay, hasArrived });
@@ -145,6 +149,9 @@ export default function HuntNavigation({
       if (hunterLabelTimeout) {
         clearTimeout(hunterLabelTimeout);
       }
+      if (windAnimationRef.current) {
+        cancelAnimationFrame(windAnimationRef.current);
+      }
     };
   }, []);
 
@@ -210,6 +217,50 @@ export default function HuntNavigation({
       };
     }
   }, [userLocation]);
+
+  // Wind particle animation system
+  useEffect(() => {
+    if (!huntStarted || !userScreenPosition) return;
+
+    const createWindParticle = () => {
+      const id = Math.random().toString(36).substr(2, 9);
+      const angle = (windDirection - 90) * (Math.PI / 180); // Convert to radians, -90 to adjust for screen coordinates
+      const startRadius = 20; // Start particles close to user position
+      
+      return {
+        id,
+        x: userScreenPosition.x + Math.cos(angle) * startRadius,
+        y: userScreenPosition.y + Math.sin(angle) * startRadius,
+        progress: 0
+      };
+    };
+
+    const animateWindParticles = () => {
+      setWindParticles(prev => {
+        const updated = prev.map(particle => ({
+          ...particle,
+          progress: particle.progress + 0.008 * windSpeed // Speed based on wind speed
+        })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
+
+        // Add new particles periodically
+        if (Math.random() < 0.15) { // 15% chance to add new particle each frame
+          updated.push(createWindParticle());
+        }
+
+        return updated;
+      });
+
+      windAnimationRef.current = requestAnimationFrame(animateWindParticles);
+    };
+
+    windAnimationRef.current = requestAnimationFrame(animateWindParticles);
+
+    return () => {
+      if (windAnimationRef.current) {
+        cancelAnimationFrame(windAnimationRef.current);
+      }
+    };
+  }, [huntStarted, userScreenPosition, windDirection, windSpeed]);
 
   // Handle hunter marker clicks with timeout
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
@@ -1068,6 +1119,37 @@ export default function HuntNavigation({
             
 
           </div>
+        </div>
+      )}
+
+      {/* Wind Particle Animation - Only when hunt has started */}
+      {huntStarted && userScreenPosition && (
+        <div className="fixed inset-0 pointer-events-none z-[150]">
+          {windParticles.map(particle => {
+            const angle = (windDirection - 90) * (Math.PI / 180);
+            const maxDistance = 200; // Maximum travel distance in pixels
+            const currentDistance = particle.progress * maxDistance;
+            
+            const x = particle.x + Math.cos(angle) * currentDistance;
+            const y = particle.y + Math.sin(angle) * currentDistance;
+            
+            // Fade out particles as they travel
+            const opacity = Math.max(0, 1 - particle.progress);
+            
+            return (
+              <div
+                key={particle.id}
+                className="absolute w-2 h-2 bg-yellow-400 rounded-full"
+                style={{
+                  left: `${x}px`,
+                  top: `${y}px`,
+                  opacity: opacity,
+                  transform: 'translate(-50%, -50%)',
+                  boxShadow: '0 0 4px rgba(255, 255, 0, 0.6)'
+                }}
+              />
+            );
+          })}
         </div>
       )}
 
