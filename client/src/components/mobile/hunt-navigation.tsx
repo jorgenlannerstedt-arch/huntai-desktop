@@ -205,12 +205,14 @@ export default function HuntNavigation({
 
   // Update hunter label position when map moves
   const updateHunterLabelPosition = () => {
+    console.log('updateHunterLabelPosition called', { activeHunterLabel, hasMap: !!mapRef.current });
     if (mapRef.current && activeHunterLabel && activeHunterLabel.coordinates) {
       const map = mapRef.current;
       const labelPoint = map.latLngToContainerPoint([
         activeHunterLabel.coordinates.lat, 
         activeHunterLabel.coordinates.lng
       ]);
+      console.log('Updating label position:', { old: activeHunterLabel.position, new: { x: labelPoint.x, y: labelPoint.y } });
       setActiveHunterLabel(prev => prev ? {
         ...prev,
         position: { x: labelPoint.x, y: labelPoint.y }
@@ -314,9 +316,11 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with timeout
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
+    console.log('handleHunterClick called:', { hunterId, text, lat, lng });
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
+      console.log('Calculated screen position:', point);
       
       // Clear existing timeout
       if (hunterLabelTimeout) {
@@ -331,10 +335,12 @@ export default function HuntNavigation({
         coordinates: { lat, lng } // Store original coordinates
       };
       
+      console.log('Setting active hunter label:', labelData);
       setActiveHunterLabel(labelData);
       
       // Set timeout to hide label after 2 seconds
       const timeout = setTimeout(() => {
+        console.log('Hunter label timeout - hiding label');
         setActiveHunterLabel(null);
         setHunterLabelTimeout(null);
       }, 2000);
