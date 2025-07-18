@@ -488,7 +488,7 @@ export default function HuntNavigation({
                       {isUserStand ? (
                         `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}`
                       ) : (
-                        `Erik Johansson\n${stand.name}`
+                        `Erik Johansson, ${stand.name}`
                       )}
                     </Popup>
                   </Marker>
