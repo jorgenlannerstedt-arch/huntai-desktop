@@ -758,28 +758,40 @@ export default function HuntNavigation({
               {huntData.stands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
+                const isHuntLeader = user?.role === 'jaktledare' || user?.isAdmin;
                 
-
+                console.log('Stand visibility check:', {
+                  standName: stand.name,
+                  isUserStand,
+                  hasArrived,
+                  huntbaseMode,
+                  isHuntLeader,
+                  userRole: user?.role,
+                  isAdmin: user?.isAdmin
+                });
                 
                 // Show user's stand always
                 // Show other hunters based on arrival status and role
                 if (!isUserStand) {
                   // Hide other hunters in minimal mode
                   if (huntbaseMode === 'minimal') {
+                    console.log('Hiding', stand.name, 'due to minimal mode');
                     return null;
                   }
-                  
-                  // Show all hunters if user is Jaktledare (hunt leader) - they need to coordinate via radio
-                  const isHuntLeader = user?.role === 'jaktledare' || user?.isAdmin;
                   
                   // Show other hunters if:
                   // - User is hunt leader (always visible for coordination)
                   // - User has arrived at their stand (can see other hunters)
                   // - Hunt has started and user chose full mode
                   if (!isHuntLeader && !hasArrived && huntbaseMode !== 'full') {
+                    console.log('Hiding', stand.name, 'because not hunt leader, not arrived, and not full mode');
                     return null;
                   }
+                  
+                  console.log('Showing other hunter:', stand.name);
                 }
+                
+                console.log('Showing stand:', stand.name, 'isUserStand:', isUserStand);
                 
                 return (
                   <Marker
