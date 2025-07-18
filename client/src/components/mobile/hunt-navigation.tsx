@@ -758,40 +758,16 @@ export default function HuntNavigation({
               {huntData.stands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
-                const isHuntLeader = user?.role === 'jaktledare' || user?.isAdmin;
                 
-                console.log('Stand visibility check:', {
-                  standName: stand.name,
-                  isUserStand,
-                  hasArrived,
-                  huntbaseMode,
-                  isHuntLeader,
-                  userRole: user?.role,
-                  isAdmin: user?.isAdmin
-                });
+                console.log('Processing stand:', stand.name, 'isUserStand:', isUserStand, 'huntbaseMode:', huntbaseMode);
                 
-                // Show user's stand always
-                // Show other hunters based on arrival status and role
-                if (!isUserStand) {
-                  // Hide other hunters in minimal mode
-                  if (huntbaseMode === 'minimal') {
-                    console.log('Hiding', stand.name, 'due to minimal mode');
-                    return null;
-                  }
-                  
-                  // Show other hunters if:
-                  // - User is hunt leader (always visible for coordination)
-                  // - User has arrived at their stand (can see other hunters)
-                  // - Hunt has started and user chose full mode
-                  if (!isHuntLeader && !hasArrived && huntbaseMode !== 'full') {
-                    console.log('Hiding', stand.name, 'because not hunt leader, not arrived, and not full mode');
-                    return null;
-                  }
-                  
-                  console.log('Showing other hunter:', stand.name);
+                // Simplified logic for debugging: show all stands when in full mode
+                if (!isUserStand && huntbaseMode !== 'full') {
+                  console.log('Hiding', stand.name, 'because not in full mode');
+                  return null;
                 }
                 
-                console.log('Showing stand:', stand.name, 'isUserStand:', isUserStand);
+                console.log('Rendering marker for stand:', stand.name);
                 
                 return (
                   <Marker
