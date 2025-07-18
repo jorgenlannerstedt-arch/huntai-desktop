@@ -418,6 +418,31 @@ export default function HuntNavigation({
                     {distanceToPass}m
                   </div>
                 </div>
+                
+                {/* Compass Navigation Bar - Inside the top box */}
+                <div className="bg-gray-800 flex items-center justify-center relative rounded-sm" style={{ height: '26px' }}>
+                  {/* White center line */}
+                  <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
+                  
+                  {/* Orange triangle compass */}
+                  <div 
+                    className="absolute transition-transform duration-300"
+                    style={{
+                      left: '50%',
+                      bottom: '2px',
+                      transform: `translateX(-50%) rotate(${headingToPass}deg)`,
+                      transformOrigin: 'center bottom'
+                    }}
+                  >
+                    <div style={{
+                      width: '0',
+                      height: '0',
+                      borderLeft: '8px solid transparent',
+                      borderRight: '8px solid transparent',
+                      borderBottom: '12px solid #f97316'
+                    }}></div>
+                  </div>
+                </div>
               </>
             )}
           </div>
@@ -434,32 +459,7 @@ export default function HuntNavigation({
         </div>
       </div>
 
-      {/* Compass Navigation Bar - Only show in navigation mode */}
-      {navigationMode && (
-        <div className="absolute bottom-0 left-0 right-0 z-50 bg-gray-800 flex items-center justify-center border-t border-gray-700" style={{ height: '26px' }}>
-          {/* White center line */}
-          <div className="absolute w-px bg-white left-1/2 transform -translate-x-1/2" style={{ height: '26px' }}></div>
-          
-          {/* Orange triangle compass */}
-          <div 
-            className="absolute transition-transform duration-300"
-            style={{
-              left: '50%',
-              bottom: '2px',
-              transform: `translateX(-50%) rotate(${headingToPass}deg)`,
-              transformOrigin: 'center bottom'
-            }}
-          >
-            <div style={{
-              width: '0',
-              height: '0',
-              borderLeft: '8px solid transparent',
-              borderRight: '8px solid transparent',
-              borderBottom: '12px solid #f97316'
-            }}></div>
-          </div>
-        </div>
-      )}
+
 
       {/* Show Content Button - Only visible when overlay is hidden */}
       {!showOverlay && (
@@ -474,7 +474,7 @@ export default function HuntNavigation({
       )}
 
       {/* Control Buttons - Lower Left */}
-      <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: navigationMode ? '146px' : '120px' }}>
+      <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
         {/* Online/Offline Status */}
         <div className="relative">
           <button
