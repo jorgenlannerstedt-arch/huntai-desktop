@@ -1,17 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronUp, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
-
-// Fix Leaflet default markers
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
 
 interface HuntNavigationProps {
   user: {
@@ -83,45 +72,17 @@ export default function HuntNavigation({
 
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
-      {/* Map Background */}
-      <div className="absolute inset-0 z-0">
-        <MapContainer
-          center={[huntData.location.latitude, huntData.location.longitude]}
-          zoom={15}
-          style={{ height: '100%', width: '100%' }}
-          zoomControl={false}
-          attributionControl={false}
-        >
-          <TileLayer
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution='© OpenStreetMap contributors'
-          />
-          
-          {/* Hunting Stands */}
-          {huntData.huntingStands.map((stand) => (
-            <Marker
-              key={stand.id}
-              position={[stand.latitude, stand.longitude]}
-            >
-              <Popup>{stand.name}</Popup>
-            </Marker>
-          ))}
-          
-          {/* User Location */}
-          {userLocation && (
-            <Marker
-              position={[userLocation.lat, userLocation.lng]}
-              icon={L.divIcon({
-                className: 'user-location-marker',
-                html: `<div style="background: #3B82F6; border: 3px solid white; border-radius: 50%; width: 20px; height: 20px; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);"></div>`,
-                iconSize: [20, 20],
-                iconAnchor: [10, 10]
-              })}
-            >
-              <Popup>Din position</Popup>
-            </Marker>
-          )}
-        </MapContainer>
+      {/* Map Background - Temporary placeholder */}
+      <div className="absolute inset-0 z-0 bg-green-200">
+        <div className="flex items-center justify-center h-full">
+          <div className="text-center text-green-800">
+            <MapPin className="w-16 h-16 mx-auto mb-2" />
+            <p className="text-lg font-medium">Kartvy</p>
+            <p className="text-sm">
+              {huntData.location.latitude.toFixed(4)}, {huntData.location.longitude.toFixed(4)}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Semi-transparent Overlay */}

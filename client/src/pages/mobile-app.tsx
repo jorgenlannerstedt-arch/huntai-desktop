@@ -535,7 +535,10 @@ export default function MobileApp() {
             Jaktverifiering
           </button>
           <button
-            onClick={() => setCurrentScreen('hunt-navigation')}
+            onClick={() => {
+              console.log('Jaktnavigation button clicked');
+              setCurrentScreen('hunt-navigation');
+            }}
             className="w-full bg-green-600 text-white font-bold rounded-lg py-3 px-6"
           >
             Jaktnavigation
