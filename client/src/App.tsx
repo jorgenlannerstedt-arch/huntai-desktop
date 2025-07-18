@@ -31,6 +31,7 @@ import MobileApp from "@/pages/mobile-app";
 import MobileAppSimple from "@/pages/mobile-app-simple";
 import MobileBasic from "@/pages/mobile-basic";
 import MobileShowcase from "@/pages/mobile-showcase";
+import HuntNavigationTest from "@/pages/hunt-navigation-test";
 
 function Router() {
   console.log('Router component rendered');
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route path="/mobile" component={MobileBasic} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
+      <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
@@ -54,6 +56,7 @@ function AuthenticatedRouter() {
       <p>This would normally check authentication</p>
       <p><a href="/mobile" style={{ color: '#ff6b35', fontWeight: 'bold' }}>🎯 Huntbase Mobile App</a></p>
       <p><a href="/mobile-showcase">Mobile Showcase (Development)</a></p>
+      <p><a href="/hunt-navigation-test" style={{ color: '#059669', fontWeight: 'bold' }}>🗺️ Hunt Navigation Test</a></p>
       <p style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
         Complete mobile authentication system with offline capabilities
       </p>
