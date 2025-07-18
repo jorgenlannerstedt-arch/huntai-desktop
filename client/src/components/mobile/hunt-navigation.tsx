@@ -594,7 +594,7 @@ export default function HuntNavigation({
                   {hasArrived ? (
                     <div className="flex items-baseline space-x-2 mb-1">
                       <span className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
-                        Du är framme vid ditt pass:
+                        Framme vid pass:
                       </span>
                       <span className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                         {huntData?.assignedPass || 'Ditt pass'}
@@ -625,8 +625,10 @@ export default function HuntNavigation({
                       {/* Show Huntbase question after hunt starts */}
                       {huntStarted && (
                         <>
-                          <div className="text-sm text-white/80 mt-2" style={{ fontFamily: 'Rockwell, serif' }}>
-                            Hur vill du använda Huntbase?
+                          <div className="text-center mt-2">
+                            <div className="text-sm text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+                              Hur vill du använda Huntbase?
+                            </div>
                           </div>
                           {/* Huntbase buttons directly under question */}
                           <div className="flex space-x-3 mt-3">
@@ -638,7 +640,7 @@ export default function HuntNavigation({
                                 paddingTop: '16px',
                                 paddingBottom: '12px',
                                 height: '48px',
-                                fontSize: '16px'
+                                fontSize: '18px'
                               }}
                             >
                               Stör ej
@@ -652,7 +654,7 @@ export default function HuntNavigation({
                                 paddingTop: '16px',
                                 paddingBottom: '12px',
                                 height: '48px',
-                                fontSize: '16px'
+                                fontSize: '18px'
                               }}
                             >
                               Visa allt
