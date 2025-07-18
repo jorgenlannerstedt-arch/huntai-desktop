@@ -349,6 +349,17 @@ export default function HuntNavigation({
   try {
     return (
       <div className="fixed inset-0 bg-white overflow-hidden">
+        {/* Dimming overlay for "Stör ej" mode */}
+        {huntbaseMode === 'minimal' && (
+          <div 
+            className="absolute inset-0 bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
+            style={{ 
+              backdropFilter: 'brightness(0.7)',
+              WebkitBackdropFilter: 'brightness(0.7)'
+            }}
+          />
+        )}
+        
         {/* Real Map Background with Leaflet */}
         <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
