@@ -6,6 +6,7 @@ import MobileLoginForm from '@/components/mobile/mobile-login-form';
 import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery';
 import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
 import HuntVerification from '@/components/mobile/hunt-verification';
+import HuntNavigation from '@/components/mobile/hunt-navigation';
 
 
 import { 
@@ -21,7 +22,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation'>('loading');
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -478,10 +479,70 @@ export default function MobileApp() {
     );
   }
 
-  // Authenticated user screen - go directly to hunt verification
+  // Hunt navigation screen
+  if (currentScreen === 'hunt-navigation') {
+    const demoUser = {
+      firstName: "Jörgen",
+      lastName: "Lannerstedt"
+    };
+
+    // Demo hunt data - in production this would come from API
+    const demoHuntData = {
+      title: 'Morgonjakten vid Bergvik',
+      assignedPass: 'Jaktpass S12',
+      currentSat: 1,
+      totalSats: 2,
+      location: {
+        latitude: 59.3293,
+        longitude: 18.0686
+      },
+      huntingStands: [
+        {
+          id: '1',
+          name: 'S12 - Björkpasset',
+          latitude: 59.3303,
+          longitude: 18.0696
+        },
+        {
+          id: '2',
+          name: 'S13 - Granpasset',
+          latitude: 59.3283,
+          longitude: 18.0676
+        }
+      ]
+    };
+
+    return (
+      <HuntNavigation
+        user={demoUser}
+        huntData={demoHuntData}
+        onMenuToggle={() => console.log('Menu toggled')}
+        onNavigateToPass={() => console.log('Navigate to pass')}
+      />
+    );
+  }
+
+  // Authenticated user screen - navigation options
   if (currentScreen === 'authenticated') {
-    setCurrentScreen('hunt-verification');
-    return null;
+    return (
+      <div className="fixed inset-0 bg-white flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <h1 className="text-2xl font-bold text-black mb-8">Välj demo</h1>
+          <button
+            onClick={() => setCurrentScreen('hunt-verification')}
+            className="w-full bg-blue-600 text-white font-bold rounded-lg py-3 px-6 mb-4"
+          >
+            Jaktverifiering
+          </button>
+          <button
+            onClick={() => setCurrentScreen('hunt-navigation')}
+            className="w-full bg-green-600 text-white font-bold rounded-lg py-3 px-6"
+          >
+            Jaktnavigation
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return null;
