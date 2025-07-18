@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation } from 'lucide-react';
+import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react-leaflet';
 import L from 'leaflet';
@@ -485,9 +485,11 @@ export default function HuntNavigation({
                     })}
                   >
                     <Popup>
-                      {isUserStand ? 'Ditt pass: ' : 'Jägare vid: '}{stand.name}
-                      {isUserArrived && ' (Du är här)'}
-                      {showOtherHunters && ' (Jägare på plats)'}
+                      {isUserStand ? (
+                        `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}`
+                      ) : (
+                        `Erik Johansson\n${stand.name}`
+                      )}
                     </Popup>
                   </Marker>
                 );
@@ -596,7 +598,7 @@ export default function HuntNavigation({
                       <span className="text-xs text-white/80" style={{ fontFamily: 'Rockwell, serif' }}>
                         Framme vid pass:
                       </span>
-                      <span className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <span className="text-sm font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                         {huntData?.assignedPass || 'Ditt pass'}
                       </span>
                     </div>
@@ -619,8 +621,9 @@ export default function HuntNavigation({
                   {/* Status when arrived */}
                   {hasArrived && (
                     <div>
-                      <div className="text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                        Status: {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
+                      <div className="flex items-center text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
+                        <MessageCircle className="w-5 h-5 mr-2" />
+                        {huntStarted ? 'Jakten startar inom kort' : 'Anmäler ankomst...'}
                       </div>
                       {/* Show Huntbase question after hunt starts */}
                       {huntStarted && (
