@@ -214,22 +214,22 @@ export default function HuntNavigation({
     setDistanceToPass(Math.round(distance));
     setHeadingToPass(heading);
     
-    // Animate to navigation mode with slide effect
+    // Animate to navigation mode with full slide effect
     console.log('Activating navigation mode');
     
-    // First slide out the current content
+    // First slide out the current content completely
     setIsAnimated(false);
     
-    // After slide out completes, switch to navigation mode
+    // After full slide out completes, switch to navigation mode
     setTimeout(() => {
       setNavigationMode(true);
       
-      // Then slide in the navigation content
+      // Then slide in the navigation content from top
       setTimeout(() => {
         setIsAnimated(true);
-        console.log('Navigation mode activated with slide effect');
-      }, 50);
-    }, 300);
+        console.log('Navigation mode activated with full slide effect');
+      }, 100);
+    }, 700);
   };
 
   const handleWifiClick = () => {
@@ -375,12 +375,12 @@ export default function HuntNavigation({
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
-        className={`absolute top-0 left-0 right-0 z-20 transition-all duration-500 ease-in-out ${
-          showOverlay ? 'translate-y-0' : '-translate-y-full'
-        } ${isAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}`}
+        className={`absolute top-0 left-0 right-0 z-20 transition-all duration-700 ease-in-out ${
+          showOverlay ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+        } ${isAnimated ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full'}`}
         style={{
-          background: 'rgba(121, 102, 79, 0.8)',
-          backdropFilter: 'blur(2px)'
+          background: 'rgba(100, 82, 59, 0.85)',
+          backdropFilter: 'blur(4px)'
         }}
       >
         <div className="p-4 pt-16">
@@ -515,10 +515,12 @@ export default function HuntNavigation({
       {!showOverlay && navigationMode && (
         <div className="absolute top-4 left-4 z-20">
           <div 
-            className="bg-black/60 backdrop-blur-sm rounded-lg px-3 py-2 text-white"
+            className="rounded-lg px-3 py-2 text-white"
             style={{ 
               fontFamily: 'Rockwell, serif',
-              filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3))'
+              background: 'rgba(80, 62, 39, 0.9)',
+              backdropFilter: 'blur(4px)',
+              filter: 'drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4))'
             }}
           >
             <div className="text-xs text-white/80 text-center">
