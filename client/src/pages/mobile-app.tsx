@@ -5,7 +5,8 @@ import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import MobileLoginForm from '@/components/mobile/mobile-login-form';
 import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery';
 import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
-import HuntVerificationDemo from '@/components/mobile/hunt-verification-demo';
+import HuntVerification from '@/components/mobile/hunt-verification';
+
 
 import { 
   useMobileAuth, 
@@ -22,10 +23,7 @@ import {
 export default function MobileApp() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification'>('loading');
   
-  // Debug logging for screen changes
-  useEffect(() => {
-    console.log('Current screen changed to:', currentScreen);
-  }, [currentScreen]);
+
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
   const [authError, setAuthError] = useState<string>('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -48,26 +46,19 @@ export default function MobileApp() {
 
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {
-      console.log('User already authenticated offline, showing authenticated screen');
       setCurrentScreen('authenticated');
       return;
     }
 
-    console.log('Initializing app...');
     initializeApp();
   }, []);
 
   const initializeApp = async () => {
-    console.log('initializeApp called');
-    
     // Development mode: Check for ?dev=true in URL to show prototypes
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
     
-    console.log('isDevelopmentMode:', isDevelopmentMode);
-    
     if (isDevelopmentMode) {
-      console.log('Setting screen to welcome (development mode)');
       setCurrentScreen('welcome');
       return;
     }
@@ -445,7 +436,7 @@ export default function MobileApp() {
           </div>
         </div>
         
-        <HuntVerificationDemo user={demoUser} />
+        <HuntVerification user={demoUser} />
       </div>
     );
   }

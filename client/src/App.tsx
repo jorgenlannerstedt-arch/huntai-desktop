@@ -21,7 +21,7 @@ import CreateProperty from "@/pages/create-property";
 import PropertyDetail from "@/pages/property-detail";
 
 import GuestAccess from "@/pages/guest-access-simple";
-import QRTest from "@/pages/qr-test";
+
 import HuntInvitations from "@/pages/hunt-invitations";
 import HuntPassAssignment from "@/pages/hunt-pass-assignment";
 import MobileHunt from "@/pages/mobile-hunt";
@@ -57,7 +57,7 @@ function Router() {
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
           <Route path="/hunt-start" component={HuntStart} />
           <Route path="/statistics" component={Statistics} />
-          <Route path="/qr-test" component={QRTest} />
+
           <Route path="/settings" component={Settings} />
           <Route path="/admin" component={Admin} />
         </>

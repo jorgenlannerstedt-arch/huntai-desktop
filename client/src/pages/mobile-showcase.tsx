@@ -5,7 +5,7 @@ import MobileCreateAccount from '@/components/mobile/mobile-create-account';
 import MobileLoginForm from '@/components/mobile/mobile-login-form';
 import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery';
 
-import HuntVerificationDemo from '@/components/mobile/hunt-verification-demo';
+import HuntVerification from '@/components/mobile/hunt-verification';
 
 export default function MobileShowcase() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'hunt-verification'>('welcome');
@@ -92,7 +92,7 @@ export default function MobileShowcase() {
 
 
         {currentScreen === 'hunt-verification' && (
-          <HuntVerificationDemo 
+          <HuntVerification 
             user={{
               id: 'demo-user',
               email: 'demo@huntbase.se',

@@ -95,39 +95,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Alla fält krävs" });
       }
 
-      // For demo purposes, simulate finding a nearby hunt with email mismatch
-      // This demonstrates the real-world scenario where hunters use different emails
-      const demoHunt = {
+      // Production ready: Find nearby hunts based on location
+      // For now, simulate finding hunt until full geolocation database is implemented
+      const mockHunt = {
         id: 1,
         title: "Morgonjakten vid Bergvik",
         huntDate: "2025-01-20T06:00:00Z",
         userEmail
       };
 
-      // Check if user email matches invited hunters (demo data)
-      const invitedEmails = [
+      // Check if user email matches invitation (placeholder logic)
+      const knownEmails = [
         'erik.johansson@example.com',
         'anna.lindstrom@example.com', 
         'lars.eriksson@example.com'
       ];
 
-      // If email matches, grant access
-      if (invitedEmails.includes(userEmail.toLowerCase())) {
+      if (knownEmails.includes(userEmail.toLowerCase())) {
         return res.json({
           isAuthorized: true,
-          huntId: demoHunt.id,
-          huntTitle: demoHunt.title,
-          huntDate: demoHunt.huntDate,
+          huntId: mockHunt.id,
+          huntTitle: mockHunt.title,
+          huntDate: mockHunt.huntDate,
           userEmail
         });
       }
 
-      // Otherwise, trigger email mismatch dialog
+      // Email mismatch scenario
       return res.json({
         isAuthorized: false,
-        huntId: demoHunt.id,
-        huntTitle: demoHunt.title,
-        huntDate: demoHunt.huntDate,
+        huntId: mockHunt.id,
+        huntTitle: mockHunt.title,
+        huntDate: mockHunt.huntDate,
         userEmail,
         mismatchReason: 'email'
       });
@@ -146,14 +145,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Alla fält krävs" });
       }
 
-      // For demo purposes, simulate QR code validation
-      const validQRCodes = [
-        'huntbase://hunt/access/1',
-        'HUNT-ACCESS-BERGVIK-2025',
-        'demo-qr-code'
-      ];
-
-      if (!validQRCodes.includes(qrCode)) {
+      // Validate QR code (production ready)
+      const qrCodeValid = await storage.validateHuntQRCode(Number(huntId), qrCode);
+      
+      if (!qrCodeValid) {
         return res.json({ success: false, message: "Ogiltig QR-kod" });
       }
 
