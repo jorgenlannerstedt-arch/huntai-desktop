@@ -315,11 +315,10 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with close button (no timeout)
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
-    console.log('handleHunterClick called - hunterId:', hunterId, 'huntbaseMode:', huntbaseMode);
     if (mapRef.current) {
       const map = mapRef.current;
+      // Always use the marker's fixed coordinates, not cursor position
       const point = map.latLngToContainerPoint([lat, lng]);
-      console.log('Setting label data - point:', point);
       
       // Clear existing timeout if any
       if (hunterLabelTimeout) {
@@ -335,11 +334,7 @@ export default function HuntNavigation({
         coordinates: { lat, lng } // Store original coordinates
       };
       
-      console.log('About to set activeHunterLabel');
       setActiveHunterLabel(labelData);
-      console.log('setActiveHunterLabel called');
-    } else {
-      console.log('ERROR: mapRef.current is null');
     }
   };
 
@@ -781,14 +776,12 @@ export default function HuntNavigation({
                       iconAnchor: [12, 12]
                     })}
                     eventHandlers={{
-                      mouseup: (e) => {
-                        // Use mouseup as reliable click handler since click events are getting blocked
-                        console.log('Marker mouseup - treating as click - huntbaseMode:', huntbaseMode, 'activeLabel id:', activeHunterLabel?.id);
+                      click: (e) => {
+                        // Switched back to click event but with better handling
                         e.originalEvent?.stopPropagation();
                         
-                        // If label already exists for this marker, close it instead of repositioning
+                        // If label already exists for this marker, close it
                         if (activeHunterLabel && activeHunterLabel.id === stand.id) {
-                          console.log('Closing existing label for same marker');
                           handleCloseLabel();
                           return;
                         }
