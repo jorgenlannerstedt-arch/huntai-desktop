@@ -64,10 +64,7 @@ export default function HuntNavigation({
   const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
   const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
 
-  // Debug useEffect for activeHunterLabel changes
-  useEffect(() => {
-    console.log('STATE CHANGE: activeHunterLabel =', activeHunterLabel, 'huntbaseMode =', huntbaseMode);
-  }, [activeHunterLabel, huntbaseMode]);
+
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
   const [weatherLoading, setWeatherLoading] = useState(false);
@@ -318,11 +315,9 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with close button (no timeout)
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
-    console.log('handleHunterClick called - huntbaseMode:', huntbaseMode, 'mapRef exists:', !!mapRef.current);
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
-      console.log('Screen position calculated:', point);
       
       // Clear existing timeout if any
       if (hunterLabelTimeout) {
@@ -338,11 +333,7 @@ export default function HuntNavigation({
         coordinates: { lat, lng } // Store original coordinates
       };
       
-      console.log('About to setActiveHunterLabel:', labelData);
       setActiveHunterLabel(labelData);
-      console.log('setActiveHunterLabel called');
-    } else {
-      console.log('ERROR: mapRef.current is null!');
     }
   };
 
@@ -785,7 +776,6 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
-                        console.log('MARKER CLICK - huntbaseMode:', huntbaseMode, 'activeHunterLabel before:', activeHunterLabel);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
@@ -1177,7 +1167,7 @@ export default function HuntNavigation({
       )}
 
       {/* Hunter Label Tooltip with Close Button */}
-      {console.log('RENDER CHECK: activeHunterLabel exists?', !!activeHunterLabel, activeHunterLabel) || activeHunterLabel && (
+      {activeHunterLabel && (
         <div 
           className="fixed z-[9999] pointer-events-auto"
           style={{
@@ -1186,7 +1176,7 @@ export default function HuntNavigation({
             transform: 'translate(-50%, 0)'
           }}
         >
-          <div className="bg-red-600 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-4 border-yellow-400 relative">
+          <div className="bg-black/90 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white relative">
             <div className="flex items-center justify-between">
               <span>{activeHunterLabel.text}</span>
               <button
