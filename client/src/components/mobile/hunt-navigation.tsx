@@ -315,9 +315,11 @@ export default function HuntNavigation({
 
   // Handle hunter marker clicks with close button (no timeout)
   const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
+    console.log('handleHunterClick called - hunterId:', hunterId, 'huntbaseMode:', huntbaseMode);
     if (mapRef.current) {
       const map = mapRef.current;
       const point = map.latLngToContainerPoint([lat, lng]);
+      console.log('Setting label data - point:', point);
       
       // Clear existing timeout if any
       if (hunterLabelTimeout) {
@@ -333,7 +335,11 @@ export default function HuntNavigation({
         coordinates: { lat, lng } // Store original coordinates
       };
       
+      console.log('About to set activeHunterLabel');
       setActiveHunterLabel(labelData);
+      console.log('setActiveHunterLabel called');
+    } else {
+      console.log('ERROR: mapRef.current is null');
     }
   };
 
@@ -776,6 +782,7 @@ export default function HuntNavigation({
                     })}
                     eventHandlers={{
                       click: (e) => {
+                        console.log('Marker click event fired - huntbaseMode:', huntbaseMode, 'activeLabel:', !!activeHunterLabel);
                         e.originalEvent?.stopPropagation();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
