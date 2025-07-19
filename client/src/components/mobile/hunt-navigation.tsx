@@ -1234,40 +1234,48 @@ export default function HuntNavigation({
             <Eye className="w-6 h-6 text-black" />
           </button>
           
-          {/* Horizontal Options Bar */}
-          {showViewOptions && (
-            <div className="absolute left-14 top-0 flex items-center gap-2 bg-white rounded-lg shadow-lg p-2 transition-all duration-300">
-              {/* Labels Toggle */}
-              <button
-                className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
-                  showHunterLabels ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-300 hover:bg-gray-400'
-                }`}
-                onClick={() => setShowHunterLabels(prev => !prev)}
-                title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
-              >
-                {showHunterLabels ? (
-                  <MessageCircle className="w-5 h-5 text-white" />
-                ) : (
-                  <EyeOff className="w-5 h-5 text-gray-600" />
-                )}
-              </button>
-              
-              {/* Map View Toggle */}
-              <button
-                className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
-                  mapViewType === 'satellite' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-gray-300 hover:bg-gray-400'
-                }`}
-                onClick={() => setMapViewType(prev => prev === 'street' ? 'satellite' : 'street')}
-                title={mapViewType === 'satellite' ? 'Växla till gatuvy' : 'Växla till satellitvy'}
-              >
-                {mapViewType === 'satellite' ? (
-                  <Satellite className="w-5 h-5 text-white" />
-                ) : (
-                  <Map className="w-5 h-5 text-gray-600" />
-                )}
-              </button>
-            </div>
-          )}
+          {/* Horizontal Options Bar - Animated stripe from eye icon */}
+          <div 
+            className={`absolute left-12 top-0 flex items-center gap-2 bg-white rounded-lg shadow-lg p-2 transition-all duration-300 ease-out overflow-hidden ${
+              showViewOptions 
+                ? 'translate-x-2 opacity-100 max-w-none w-auto' 
+                : 'translate-x-0 opacity-0 max-w-0 w-0 p-0'
+            }`}
+            style={{
+              transformOrigin: 'left center',
+              height: '48px' // Match the eye button height
+            }}
+          >
+            {/* Labels Toggle */}
+            <button
+              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                showHunterLabels ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-300 hover:bg-gray-400'
+              }`}
+              onClick={() => setShowHunterLabels(prev => !prev)}
+              title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
+            >
+              {showHunterLabels ? (
+                <MessageCircle className="w-5 h-5 text-white" />
+              ) : (
+                <EyeOff className="w-5 h-5 text-gray-600" />
+              )}
+            </button>
+            
+            {/* Map View Toggle */}
+            <button
+              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                mapViewType === 'satellite' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-gray-300 hover:bg-gray-400'
+              }`}
+              onClick={() => setMapViewType(prev => prev === 'street' ? 'satellite' : 'street')}
+              title={mapViewType === 'satellite' ? 'Växla till gatuvy' : 'Växla till satellitvy'}
+            >
+              {mapViewType === 'satellite' ? (
+                <Satellite className="w-5 h-5 text-white" />
+              ) : (
+                <Map className="w-5 h-5 text-gray-600" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Find My Location / Manual GPS Refresh */}
