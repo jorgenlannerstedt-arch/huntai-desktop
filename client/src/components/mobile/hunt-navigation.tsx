@@ -1236,9 +1236,9 @@ export default function HuntNavigation({
           
           {/* Horizontal Options Bar - Animated stripe extending from eye button center */}
           <div 
-            className={`absolute flex items-center gap-2 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
+            className={`absolute flex items-center gap-3 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'opacity-100 max-w-none w-auto pl-6 pr-2 py-2' 
+                ? 'opacity-100 max-w-none w-auto pl-8 pr-4 py-3' 
                 : 'opacity-0 max-w-0 w-0 p-0'
             }`}
             style={{
@@ -1249,9 +1249,9 @@ export default function HuntNavigation({
               zIndex: 10 // Ensure it appears above other elements but below the eye button
             }}
           >
-            {/* Labels Toggle */}
+            {/* Labels Toggle - Increased to 44px for better touch target */}
             <button
-              className="w-10 h-10 rounded-lg flex items-center justify-center transition-colors bg-gray-300 hover:bg-gray-400"
+              className="w-11 h-11 rounded-lg flex items-center justify-center transition-colors bg-gray-300 hover:bg-gray-400"
               onClick={() => setShowHunterLabels(prev => !prev)}
               title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
             >
@@ -1262,9 +1262,9 @@ export default function HuntNavigation({
               )}
             </button>
             
-            {/* Map View Toggle */}
+            {/* Map View Toggle - Increased to 44px for better touch target */}
             <button
-              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+              className={`w-11 h-11 rounded-lg flex items-center justify-center transition-colors ${
                 mapViewType === 'satellite' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-gray-300 hover:bg-gray-400'
               }`}
               onClick={() => setMapViewType(prev => prev === 'street' ? 'satellite' : 'street')}
