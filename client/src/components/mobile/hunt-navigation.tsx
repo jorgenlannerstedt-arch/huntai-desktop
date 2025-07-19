@@ -783,8 +783,16 @@ export default function HuntNavigation({
                     eventHandlers={{
                       mouseup: (e) => {
                         // Use mouseup as reliable click handler since click events are getting blocked
-                        console.log('Marker mouseup - treating as click - huntbaseMode:', huntbaseMode);
+                        console.log('Marker mouseup - treating as click - huntbaseMode:', huntbaseMode, 'activeLabel id:', activeHunterLabel?.id);
                         e.originalEvent?.stopPropagation();
+                        
+                        // If label already exists for this marker, close it instead of repositioning
+                        if (activeHunterLabel && activeHunterLabel.id === stand.id) {
+                          console.log('Closing existing label for same marker');
+                          handleCloseLabel();
+                          return;
+                        }
+                        
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
                           `Erik Johansson, ${stand.name}`;
