@@ -1,0 +1,1214 @@
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 115)
+[Log] Router component rendered (App.tsx, line 24)
+[Log] RENDER CHECK: activeHunterLabel exists? – false – null (hunt-navigation.tsx, line 1341)
+[Log] STATE CHANGE: activeHunterLabel = – null – "huntbaseMode =" – "none" (hunt-navigation.tsx, line 57)
+[Log] RENDER CHECK: activeHunterLabel exists? – false – null (hunt-navigation.tsx, line 1341, x4)
+[Log] MARKER CLICK - huntbaseMode: – "none" – "activeHunterLabel before:" – null (hunt-navigation.tsx, line 663)
+[Log] handleHunterClick called - huntbaseMode: – "none" – "mapRef exists:" – true (hunt-navigation.tsx, line 240)
+[Log] Screen position calculated: – {x: 324, y: 644, clone: function, …} (hunt-navigation.tsx, line 244)
+{x: 324, y: 644, clone: function, add: function, _add: function, …}Object
+[Log] About to setActiveHunterLabel: – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 256)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] setActiveHunterLabel called (hunt-navigation.tsx, line 258)
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] STATE CHANGE: activeHunterLabel = (3) (hunt-navigation.tsx, line 57)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}
+"huntbaseMode ="
+"none"
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – false – null (hunt-navigation.tsx, line 1341)
+[Log] STATE CHANGE: activeHunterLabel = – null – "huntbaseMode =" – "none" (hunt-navigation.tsx, line 57)
+[Log] RENDER CHECK: activeHunterLabel exists? – false – null (hunt-navigation.tsx, line 1341)
+[Log] RENDER CHECK: activeHunterLabel exists? – false – null (hunt-navigation.tsx, line 1341, x2)
+[Log] STATE CHANGE: activeHunterLabel = – null – "huntbaseMode =" – "full" (hunt-navigation.tsx, line 57)
+[Log] MARKER CLICK - huntbaseMode: – "full" – "activeHunterLabel before:" – null (hunt-navigation.tsx, line 663)
+[Log] handleHunterClick called - huntbaseMode: – "full" – "mapRef exists:" – true (hunt-navigation.tsx, line 240)
+[Log] Screen position calculated: – {x: 324, y: 644, clone: function, …} (hunt-navigation.tsx, line 244)
+{x: 324, y: 644, clone: function, add: function, _add: function, …}Object
+[Log] About to setActiveHunterLabel: – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 256)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] setActiveHunterLabel called (hunt-navigation.tsx, line 258)
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] STATE CHANGE: activeHunterLabel = (3) (hunt-navigation.tsx, line 57)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}
+"huntbaseMode ="
+"full"
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true – {id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, …} (hunt-navigation.tsx, line 1341)
+{id: "2", text: "Erik Johansson, S10", position: {x: 324, y: 644}, coordinates: {lat: 59.27406, lng: 18.401281}}Object
+[Log] RENDER CHECK: activeHunterLabel exists? – true (hunt-navigation.tsx, line 1341)
+Object
+
+coordinates: {lat: 59.27406, lng: 18.401281}
+
+id: "2"
+
+position: {x: 324, y: 644}
+
+text: "Erik Johansson, S10"
+
+Object-prototyp

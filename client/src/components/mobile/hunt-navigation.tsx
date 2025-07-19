@@ -1179,14 +1179,14 @@ export default function HuntNavigation({
       {/* Hunter Label Tooltip with Close Button */}
       {console.log('RENDER CHECK: activeHunterLabel exists?', !!activeHunterLabel, activeHunterLabel) || activeHunterLabel && (
         <div 
-          className="fixed z-[101] pointer-events-auto"
+          className="fixed z-[9999] pointer-events-auto"
           style={{
             left: `${activeHunterLabel.position.x}px`,
             top: `${activeHunterLabel.position.y - 60}px`,
             transform: 'translate(-50%, 0)'
           }}
         >
-          <div className="bg-black/90 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white relative">
+          <div className="bg-red-600 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-4 border-yellow-400 relative">
             <div className="flex items-center justify-between">
               <span>{activeHunterLabel.text}</span>
               <button
