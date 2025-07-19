@@ -63,6 +63,7 @@ export default function HuntNavigation({
   const [compassSize, setCompassSize] = useState(320);
   const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
   const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [showHunterLabels, setShowHunterLabels] = useState(true);
 
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
@@ -227,6 +228,11 @@ export default function HuntNavigation({
       }
     }
   }, [activeHunterLabel, hunterLabelTimeout]);
+
+  // Handle hunter marker click to toggle label visibility
+  const handleHunterMarkerClick = useCallback(() => {
+    setShowHunterLabels(prev => !prev);
+  }, []);
 
   // Update screen position and fetch weather when user location changes
   useEffect(() => {
@@ -705,6 +711,9 @@ export default function HuntNavigation({
                   <Marker
                     key={stand.id}
                     position={[stand.latitude, stand.longitude]}
+                    eventHandlers={{
+                      click: handleHunterMarkerClick
+                    }}
                     icon={L.divIcon({
                       className: 'hunting-stand-marker-with-label',
                       html: `
@@ -714,6 +723,7 @@ export default function HuntNavigation({
                           align-items: center;
                           pointer-events: auto;
                           z-index: 10000 !important;
+                          cursor: pointer;
                         ">
                           <!-- Hunter marker circle -->
                           <div style="
@@ -734,7 +744,7 @@ export default function HuntNavigation({
                             </svg>
                           </div>
                           
-                          <!-- Permanent label with arrival-aware text -->
+                          <!-- Toggleable label with arrival-aware text -->
                           <div style="
                             background: rgba(0, 0, 0, 0.85);
                             color: white;
@@ -749,6 +759,7 @@ export default function HuntNavigation({
                             white-space: nowrap;
                             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                             min-width: 80px;
+                            display: ${showHunterLabels ? 'block' : 'none'};
                           ">
                             <div>${hunterName}</div>
                             <div style="font-size: 10px; opacity: 0.9;">${passText}</div>
