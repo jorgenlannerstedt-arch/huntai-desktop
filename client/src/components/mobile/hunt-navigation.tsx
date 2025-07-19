@@ -1184,7 +1184,7 @@ export default function HuntNavigation({
       {/* Hunter Label Tooltip with Close Button */}
       {activeHunterLabel && (
         <div 
-          className="fixed z-[9999] pointer-events-auto"
+          className="fixed z-[9999] pointer-events-none"
           style={{
             left: `${activeHunterLabel.position.x}px`,
             top: `${activeHunterLabel.position.y - 60}px`,
@@ -1196,7 +1196,7 @@ export default function HuntNavigation({
               <span>{activeHunterLabel.text}</span>
               <button
                 onClick={handleCloseLabel}
-                className="ml-3 w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-colors"
+                className="ml-3 w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-colors pointer-events-auto"
               >
                 <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"></path>
