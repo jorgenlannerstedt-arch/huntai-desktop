@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle } from 'lucide-react';
+import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle, Eye, EyeOff, Map, Satellite } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react-leaflet';
 import L from 'leaflet';
@@ -64,6 +64,8 @@ export default function HuntNavigation({
   const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
   const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
   const [showHunterLabels, setShowHunterLabels] = useState(true);
+  const [showViewOptions, setShowViewOptions] = useState(false);
+  const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
 
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
@@ -634,8 +636,14 @@ export default function HuntNavigation({
               ref={mapRef}
             >
               <TileLayer
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url={mapViewType === 'satellite' 
+                  ? "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                  : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                }
+                attribution={mapViewType === 'satellite'
+                  ? '&copy; <a href="https://www.esri.com/">Esri</a>'
+                  : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }
               />
               
               {/* Jaktmark boundary */}
@@ -1215,16 +1223,52 @@ export default function HuntNavigation({
 
 
 
-        {/* Hunter Labels Toggle */}
-        <button
-          className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-colors ${
-            showHunterLabels ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-400 hover:bg-gray-500'
-          }`}
-          onClick={() => setShowHunterLabels(prev => !prev)}
-          title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
-        >
-          <MessageCircle className={`w-6 h-6 ${showHunterLabels ? 'text-white' : 'text-white'}`} />
-        </button>
+        {/* View Options */}
+        <div className="relative">
+          {/* Eye Button */}
+          <button
+            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+            onClick={() => setShowViewOptions(prev => !prev)}
+            title="Vyalternativ"
+          >
+            <Eye className="w-6 h-6 text-black" />
+          </button>
+          
+          {/* Horizontal Options Bar */}
+          {showViewOptions && (
+            <div className="absolute left-14 top-0 flex items-center gap-2 bg-white rounded-lg shadow-lg p-2 transition-all duration-300">
+              {/* Labels Toggle */}
+              <button
+                className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                  showHunterLabels ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+                onClick={() => setShowHunterLabels(prev => !prev)}
+                title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
+              >
+                {showHunterLabels ? (
+                  <MessageCircle className="w-5 h-5 text-white" />
+                ) : (
+                  <EyeOff className="w-5 h-5 text-gray-600" />
+                )}
+              </button>
+              
+              {/* Map View Toggle */}
+              <button
+                className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+                  mapViewType === 'satellite' ? 'bg-blue-500 hover:bg-blue-600' : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+                onClick={() => setMapViewType(prev => prev === 'street' ? 'satellite' : 'street')}
+                title={mapViewType === 'satellite' ? 'Växla till gatuvy' : 'Växla till satellitvy'}
+              >
+                {mapViewType === 'satellite' ? (
+                  <Satellite className="w-5 h-5 text-white" />
+                ) : (
+                  <Map className="w-5 h-5 text-gray-600" />
+                )}
+              </button>
+            </div>
+          )}
+        </div>
 
         {/* Find My Location / Manual GPS Refresh */}
         <button
