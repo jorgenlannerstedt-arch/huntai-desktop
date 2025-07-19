@@ -703,6 +703,11 @@ export default function HuntNavigation({
                 const isUserArrived = isUserStand && hasArrived;
                 const hunterName = isUserStand ? 'Du' : 'Erik Johansson';
                 
+                // Determine pass text based on arrival status
+                const passText = isUserStand ? 
+                  (isUserArrived ? stand.name : `Påväg till: ${stand.name}`) :
+                  stand.name; // Other hunters always show their assigned pass
+                
                 return (
                   <Marker
                     key={stand.id}
@@ -738,7 +743,7 @@ export default function HuntNavigation({
                             ` : ''}
                           </div>
                           
-                          <!-- Permanent label -->
+                          <!-- Permanent label with arrival-aware text -->
                           <div style="
                             background: rgba(0, 0, 0, 0.85);
                             color: white;
@@ -752,15 +757,15 @@ export default function HuntNavigation({
                             text-align: center;
                             white-space: nowrap;
                             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                            min-width: 60px;
+                            min-width: 80px;
                           ">
                             <div>${hunterName}</div>
-                            <div style="font-size: 10px; opacity: 0.9;">${stand.name}</div>
+                            <div style="font-size: 10px; opacity: 0.9;">${passText}</div>
                           </div>
                         </div>
                       `,
-                      iconSize: [80, 60], // Larger to accommodate label
-                      iconAnchor: [40, 30]
+                      iconSize: [90, 60], // Slightly wider to accommodate "Påväg till:" text
+                      iconAnchor: [45, 30]
                     })}
                   />
                 );
