@@ -1084,11 +1084,12 @@ export default function HuntNavigation({
       {/* Circular Compass - Positioned at user's GPS location on screen */}
       {huntbaseMode === 'full' && userScreenPosition && (
         <div 
-          className="fixed z-10 pointer-events-none"
+          className="fixed z-[5] pointer-events-none"
           style={{
             left: `${userScreenPosition.x}px`,
             top: `${userScreenPosition.y}px`,
-            transform: 'translate(-50%, -50%)'
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none' // Force no pointer events
           }}
         >
           <div className="relative">
