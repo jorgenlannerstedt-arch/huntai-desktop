@@ -362,8 +362,8 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
           
-          // Check for Hundförare proximity (test position: 60.47440, 17.24800)
-          const hundForarePosition = { lat: 60.47440, lng: 17.24800 };
+          // Check for Hundförare proximity (test position: 60.2619, 18.5906)
+          const hundForarePosition = { lat: 60.2619, lng: 18.5906 };
           const distanceToHundForare = calculateDistance(
             newLocation.lat, 
             newLocation.lng, 
@@ -821,9 +821,9 @@ export default function HuntNavigation({
                 );
               })}
 
-              {/* Test Hundförare marker */}
+              {/* Test Hundförare marker - positioned close to user for visibility */}
               <Marker
-                position={[60.47440, 17.24800]} // Close to user position for testing proximity warning
+                position={[60.2619, 18.5906]} // Same as user fallback position for guaranteed visibility
                 icon={L.divIcon({
                   className: 'hundforare-marker-with-label',
                   html: `
@@ -838,11 +838,11 @@ export default function HuntNavigation({
                       <!-- Hundförare marker circle with red background -->
                       <div style="
                         background-color: #dc2626; 
-                        width: 24px; 
-                        height: 24px; 
+                        width: 32px; 
+                        height: 32px; 
                         border-radius: 50%; 
-                        border: 3px solid white; 
-                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                        border: 4px solid white; 
+                        box-shadow: 0 4px 8px rgba(0,0,0,0.6);
                         display: flex;
                         align-items: center;
                         justify-content: center;
@@ -858,26 +858,26 @@ export default function HuntNavigation({
                       <div style="
                         background: rgba(220, 38, 38, 0.9);
                         color: white;
-                        padding: 4px 8px;
-                        border-radius: 6px;
-                        border: 1px solid white;
+                        padding: 6px 10px;
+                        border-radius: 8px;
+                        border: 2px solid white;
                         font-family: 'Rockwell', serif;
-                        font-size: 11px;
+                        font-size: 12px;
                         font-weight: bold;
                         line-height: 1.2;
                         text-align: center;
                         white-space: nowrap;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                        min-width: 80px;
-                        display: ${showHunterLabels ? 'block' : 'none'};
+                        box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+                        min-width: 100px;
+                        display: block;
                       ">
                         <div>Magnus Svensson</div>
-                        <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                        <div style="font-size: 11px; opacity: 0.9;">Hundförare</div>
                       </div>
                     </div>
                   `,
-                  iconSize: [90, 60],
-                  iconAnchor: [45, 30]
+                  iconSize: [110, 80],
+                  iconAnchor: [55, 40]
                 })}
               />
 
