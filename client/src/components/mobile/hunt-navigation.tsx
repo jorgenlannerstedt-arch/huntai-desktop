@@ -781,20 +781,14 @@ export default function HuntNavigation({
                       iconAnchor: [12, 12]
                     })}
                     eventHandlers={{
-                      click: (e) => {
-                        console.log('Marker click event fired - huntbaseMode:', huntbaseMode, 'activeLabel:', !!activeHunterLabel, 'timestamp:', Date.now());
+                      mouseup: (e) => {
+                        // Use mouseup as reliable click handler since click events are getting blocked
+                        console.log('Marker mouseup - treating as click - huntbaseMode:', huntbaseMode);
                         e.originalEvent?.stopPropagation();
-                        e.originalEvent?.preventDefault();
                         const labelText = isUserStand ? 
                           `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
                           `Erik Johansson, ${stand.name}`;
                         handleHunterClick(stand.id, labelText, stand.latitude, stand.longitude);
-                      },
-                      mousedown: (e) => {
-                        console.log('Marker mousedown event fired - timestamp:', Date.now());
-                      },
-                      mouseup: (e) => {
-                        console.log('Marker mouseup event fired - timestamp:', Date.now());
                       }
                     }}
                   />
