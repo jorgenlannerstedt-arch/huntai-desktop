@@ -229,10 +229,7 @@ export default function HuntNavigation({
     }
   }, [activeHunterLabel, hunterLabelTimeout]);
 
-  // Handle hunter marker click to toggle label visibility
-  const handleHunterMarkerClick = useCallback(() => {
-    setShowHunterLabels(prev => !prev);
-  }, []);
+
 
   // Update screen position and fetch weather when user location changes
   useEffect(() => {
@@ -711,9 +708,6 @@ export default function HuntNavigation({
                   <Marker
                     key={stand.id}
                     position={[stand.latitude, stand.longitude]}
-                    eventHandlers={{
-                      click: handleHunterMarkerClick
-                    }}
                     icon={L.divIcon({
                       className: 'hunting-stand-marker-with-label',
                       html: `
@@ -1220,6 +1214,17 @@ export default function HuntNavigation({
         </div>
 
 
+
+        {/* Hunter Labels Toggle */}
+        <button
+          className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-colors ${
+            showHunterLabels ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-400 hover:bg-gray-500'
+          }`}
+          onClick={() => setShowHunterLabels(prev => !prev)}
+          title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
+        >
+          <MessageCircle className={`w-6 h-6 ${showHunterLabels ? 'text-white' : 'text-white'}`} />
+        </button>
 
         {/* Find My Location / Manual GPS Refresh */}
         <button
