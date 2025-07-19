@@ -223,6 +223,12 @@ html, body {
   }
 }
 
+/* Hundförare warning blink - orange border blinking effect */
+.hundforare-warning-blink {
+  border: 6px solid #f97316 !important;
+  box-sizing: border-box;
+}
+
 .trophy-grid > * > * > div:last-child {
   width: 140px !important;
   display: flex !important;

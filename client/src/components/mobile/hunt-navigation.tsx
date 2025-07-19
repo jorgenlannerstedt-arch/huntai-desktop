@@ -58,6 +58,8 @@ export default function HuntNavigation({
   const [showHuntStartPulse, setShowHuntStartPulse] = useState(false);
   const [showSignalFrame, setShowSignalFrame] = useState(false);
   const [deviceHeading, setDeviceHeading] = useState(0);
+  const [hundForareWarning, setHundForareWarning] = useState<{show: boolean; name: string} | null>(null);
+  const [warningBlink, setWarningBlink] = useState(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number; y: number} | null>(null);
   const [currentZoom, setCurrentZoom] = useState(16);
   const [compassSize, setCompassSize] = useState(320);
@@ -177,6 +179,30 @@ export default function HuntNavigation({
       }
     };
   }, []);
+
+  // Hundförare warning blinking effect
+  useEffect(() => {
+    if (warningBlink > 0) {
+      const blinkInterval = setInterval(() => {
+        // Toggle orange border
+        document.body.classList.toggle('hundforare-warning-blink');
+        
+        setWarningBlink(prev => {
+          if (prev <= 1) {
+            clearInterval(blinkInterval);
+            document.body.classList.remove('hundforare-warning-blink');
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 500); // Blink every 500ms
+      
+      return () => {
+        clearInterval(blinkInterval);
+        document.body.classList.remove('hundforare-warning-blink');
+      };
+    }
+  }, [warningBlink]);
 
   // Note: Removed all automatic zoom and centering behaviors per user request
   // Users will use "Find my location" button to center map when needed
@@ -335,6 +361,26 @@ export default function HuntNavigation({
           };
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
+          
+          // Check for Hundförare proximity (test position: 60.47440, 17.24800)
+          const hundForarePosition = { lat: 60.47440, lng: 17.24800 };
+          const distanceToHundForare = calculateDistance(
+            newLocation.lat, 
+            newLocation.lng, 
+            hundForarePosition.lat, 
+            hundForarePosition.lng
+          );
+          
+          if (distanceToHundForare <= 100 && !hundForareWarning?.show) {
+            // Trigger Hundförare proximity warning
+            setHundForareWarning({ show: true, name: 'Magnus Svensson' });
+            setWarningBlink(3); // Blink orange border 3 times
+            
+            // Hide warning after 5 seconds
+            setTimeout(() => {
+              setHundForareWarning(null);
+            }, 5000);
+          }
           
           // Only center map when user explicitly clicks "Find My Location" button
           if (mapRef.current && !isInitial) {
@@ -775,6 +821,66 @@ export default function HuntNavigation({
                 );
               })}
 
+              {/* Test Hundförare marker */}
+              <Marker
+                position={[60.47440, 17.24800]} // Close to user position for testing proximity warning
+                icon={L.divIcon({
+                  className: 'hundforare-marker-with-label',
+                  html: `
+                    <div style="
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      pointer-events: auto;
+                      z-index: 10000 !important;
+                      cursor: pointer;
+                    ">
+                      <!-- Hundförare marker circle with red background -->
+                      <div style="
+                        background-color: #dc2626; 
+                        width: 24px; 
+                        height: 24px; 
+                        border-radius: 50%; 
+                        border: 3px solid white; 
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        position: relative;
+                        margin-bottom: 2px;
+                      ">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
+                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                      </div>
+                      
+                      <!-- Hundförare label -->
+                      <div style="
+                        background: rgba(220, 38, 38, 0.9);
+                        color: white;
+                        padding: 4px 8px;
+                        border-radius: 6px;
+                        border: 1px solid white;
+                        font-family: 'Rockwell', serif;
+                        font-size: 11px;
+                        font-weight: bold;
+                        line-height: 1.2;
+                        text-align: center;
+                        white-space: nowrap;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        min-width: 80px;
+                        display: ${showHunterLabels ? 'block' : 'none'};
+                      ">
+                        <div>Magnus Svensson</div>
+                        <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                      </div>
+                    </div>
+                  `,
+                  iconSize: [90, 60],
+                  iconAnchor: [45, 30]
+                })}
+              />
+
 
             </MapContainer>
           ) : (
@@ -786,6 +892,26 @@ export default function HuntNavigation({
             </div>
           )}
         </div>
+
+      {/* Hundförare Proximity Warning */}
+      {hundForareWarning?.show && (
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[9999]">
+          <div 
+            className="bg-red-600 text-white px-6 py-4 rounded-lg shadow-lg border-2 border-white"
+            style={{ 
+              fontFamily: 'Rockwell, serif',
+              fontSize: '18px',
+              fontWeight: 'bold',
+              textAlign: 'center',
+              minWidth: '280px'
+            }}
+          >
+            <div className="text-xl mb-1">⚠️ VARNING ⚠️</div>
+            <div>Hundförare i din närhet</div>
+            <div className="text-sm mt-1 opacity-90">{hundForareWarning.name}</div>
+          </div>
+        </div>
+      )}
 
       {/* Fold-down Overlay from Top - Full Width */}
       <div 
