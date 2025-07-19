@@ -695,10 +695,11 @@ export default function HuntNavigation({
                 const isUserArrived = isUserStand && hasArrived;
                 const hunterName = isUserStand ? 'Du' : 'Erik Johansson';
                 
+                // Skip user's own marker to prevent compass blocking
+                if (isUserStand) return null;
+                
                 // Determine pass text based on arrival status
-                const passText = isUserStand ? 
-                  (isUserArrived ? stand.name : `Påväg till: ${stand.name}`) :
-                  stand.name; // Other hunters always show their assigned pass
+                const passText = stand.name; // Other hunters always show their assigned pass
                 
                 return (
                   <Marker
@@ -716,7 +717,7 @@ export default function HuntNavigation({
                         ">
                           <!-- Hunter marker circle -->
                           <div style="
-                            background-color: ${isUserStand ? (isUserArrived ? '#22c55e' : '#ea580c') : '#000000'}; 
+                            background-color: #000000; 
                             width: 24px; 
                             height: 24px; 
                             border-radius: 50%; 
@@ -728,11 +729,9 @@ export default function HuntNavigation({
                             position: relative;
                             margin-bottom: 2px;
                           ">
-                            ${!isUserStand ? `
-                              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
-                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                              </svg>
-                            ` : ''}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
+                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
                           </div>
                           
                           <!-- Permanent label with arrival-aware text -->
