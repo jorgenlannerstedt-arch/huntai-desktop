@@ -475,6 +475,10 @@ Background preferences: No SVG illustrations or fallbacks - use custom uploaded 
 Text handling workflow: When user describes text that needs to be changed to another font, remove the original text from the SVG file and implement it as a React component overlay with proper styling. This approach provides better control over typography and prevents visual conflicts between SVG text and React components.
 Design workflow: Import individual assets from Figma and build layouts in Replit for better positioning control - background images separate from interactive elements. This approach provides better responsive design and maintainability than trying to position elements over complete Figma screens.
 
+## Development Reminders
+
+**Menu System Development:** When working on the mobile hunting menu system, add a setting to disable wind particle animations for users who want maximum battery conservation. The wind particles currently use minimal battery (1-3% additional drain) but some users may prefer to disable all non-essential animations during extended hunting sessions.
+
 ## Mobile UI Standards
 
 **Cross-Platform Compatibility:** All mobile features must work on both iOS and Android devices. This includes:
