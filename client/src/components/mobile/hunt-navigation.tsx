@@ -1227,24 +1227,25 @@ export default function HuntNavigation({
         <div className="relative">
           {/* Eye Button */}
           <button
-            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors relative z-20"
             onClick={() => setShowViewOptions(prev => !prev)}
             title="Vyalternativ"
           >
             <Eye className="w-6 h-6 text-black" />
           </button>
           
-          {/* Horizontal Options Bar - Animated stripe under eye button */}
+          {/* Horizontal Options Bar - Animated stripe extending from eye button */}
           <div 
-            className={`absolute left-0 flex items-center gap-2 bg-white rounded-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
+            className={`absolute left-0 top-0 flex items-center gap-2 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'opacity-100 max-w-none w-auto px-2 py-2' 
+                ? 'opacity-100 max-w-none w-auto pl-14 pr-2 py-2' 
                 : 'opacity-0 max-w-0 w-0 p-0'
             }`}
             style={{
-              transformOrigin: 'top center',
-              top: '52px', // Position directly under the eye button (48px + 4px gap)
-              height: '44px'
+              transformOrigin: 'left center',
+              height: '48px', // Match the eye button height
+              marginLeft: '0px', // Start from the left edge of eye button
+              zIndex: 10 // Ensure it appears above other elements but below the eye button
             }}
           >
             {/* Labels Toggle */}
