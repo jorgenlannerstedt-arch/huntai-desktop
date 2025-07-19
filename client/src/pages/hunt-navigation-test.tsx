@@ -56,12 +56,11 @@ export default function HuntNavigationTest() {
   };
 
   const handleMenuToggle = () => {
-    console.log('Menu toggle clicked');
+    // Menu toggle functionality
   };
 
   const handleNavigateToPass = () => {
-    console.log('Navigate to pass clicked:', testHuntData.assignedPass);
-    alert(`Navigera till: ${testHuntData.assignedPass}`);
+    // Navigate to assigned pass
   };
 
   return (

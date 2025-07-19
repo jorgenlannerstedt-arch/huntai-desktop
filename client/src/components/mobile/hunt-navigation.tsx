@@ -61,9 +61,8 @@ export default function HuntNavigation({
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number; y: number} | null>(null);
   const [currentZoom, setCurrentZoom] = useState(16);
   const [compassSize, setCompassSize] = useState(320);
-  const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
   const [activeHunterLabel, setActiveHunterLabel] = useState<{id: string, text: string, position: {x: number, y: number}} | null>(null);
-
+  const [hunterLabelTimeout, setHunterLabelTimeout] = useState<NodeJS.Timeout | null>(null);
 
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
@@ -71,8 +70,6 @@ export default function HuntNavigation({
   const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number, direction: number}>>([]);
   const mapRef = useRef<L.Map | null>(null);
   const windAnimationRef = useRef<number | null>(null);
-
-  // Debug logging removed for performance
 
   // Fetch real weather data for wind information (throttled)
   const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
@@ -312,10 +309,6 @@ export default function HuntNavigation({
       }
     };
   }, [huntStarted, userScreenPosition, windDirection, windSpeed]);
-
-  // Removed old click handling system - using permanent labels now
-
-  // Duplicate function removed - using the one defined earlier
 
   const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
@@ -593,38 +586,37 @@ export default function HuntNavigation({
     setShowOverlay(false);
   };
 
-  try {
-    return (
-      <div className="fixed inset-0 bg-white overflow-hidden">
-        {/* Signal Frame - Orange border around entire interface for important events */}
-        {showSignalFrame && (
-          <div 
-            className="absolute inset-0 z-[100] pointer-events-none"
-            style={{
-              border: '6px solid #ea580c',
-              borderRadius: '0px',
-              boxShadow: '0 0 20px rgba(234, 88, 12, 0.5), inset 0 0 20px rgba(234, 88, 12, 0.2)',
-              animation: 'pulse 2s infinite'
-            }}
-          />
-        )}
-        {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
-        {huntbaseMode === 'minimal' && (
-            <div 
-              className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
-              style={{ 
-                top: '0',
-                left: '0',
-                right: '0',
-                bottom: '80px', // End above the nav bar
-                backdropFilter: 'brightness(0.7)',
-                WebkitBackdropFilter: 'brightness(0.7)'
-              }}
-            />
-        )}
-        
-        {/* Real Map Background with Leaflet */}
-        <div className="absolute inset-0 z-0">
+  return (
+    <div className="fixed inset-0 bg-white overflow-hidden">
+      {/* Signal Frame - Orange border around entire interface for important events */}
+      {showSignalFrame && (
+        <div 
+          className="absolute inset-0 z-[100] pointer-events-none"
+          style={{
+            border: '6px solid #ea580c',
+            borderRadius: '0px',
+            boxShadow: '0 0 20px rgba(234, 88, 12, 0.5), inset 0 0 20px rgba(234, 88, 12, 0.2)',
+            animation: 'pulse 2s infinite'
+          }}
+        />
+      )}
+      {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
+      {huntbaseMode === 'minimal' && (
+        <div 
+          className="absolute bg-black bg-opacity-30 z-50 pointer-events-none transition-opacity duration-500"
+          style={{ 
+            top: '0',
+            left: '0',
+            right: '0',
+            bottom: '80px', // End above the nav bar
+            backdropFilter: 'brightness(0.7)',
+            WebkitBackdropFilter: 'brightness(0.7)'
+          }}
+        />
+      )}
+      
+      {/* Real Map Background with Leaflet */}
+      <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
@@ -1151,8 +1143,6 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Old tooltip system removed - using permanent labels now */}
-
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
       {!showOverlay && hasArrived && huntbaseMode === 'none' && (
         <div className="absolute top-4 left-4 z-[5]">
@@ -1256,15 +1246,5 @@ export default function HuntNavigation({
       </div>
     </div>
   );
-  } catch (error) {
-    console.error('HuntNavigation render error:', error);
-    return (
-      <div className="fixed inset-0 bg-red-100 flex items-center justify-center">
-        <div className="text-center text-red-800">
-          <p className="text-lg font-bold">Error loading hunt navigation</p>
-          <p className="text-sm">{error instanceof Error ? error.message : 'Unknown error'}</p>
-        </div>
-      </div>
-    );
-  }
+
 }
