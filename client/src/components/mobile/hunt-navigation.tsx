@@ -1234,17 +1234,18 @@ export default function HuntNavigation({
             <Eye className="w-6 h-6 text-black" />
           </button>
           
-          {/* Horizontal Options Bar - Animated stripe from eye icon */}
+          {/* Horizontal Options Bar - Animated stripe extending from eye button */}
           <div 
-            className={`absolute left-6 top-0 flex items-center gap-2 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
+            className={`absolute left-0 top-0 flex items-center gap-2 bg-white rounded-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'opacity-100 max-w-none w-auto pl-8 pr-2 py-2' 
+                ? 'opacity-100 max-w-none w-auto pl-14 pr-2 py-2' 
                 : 'opacity-0 max-w-0 w-0 p-0'
             }`}
             style={{
               transformOrigin: 'left center',
               height: '48px', // Match the eye button height
-              marginLeft: '24px' // Start from center of eye button (48px / 2)
+              marginLeft: '48px', // Start exactly at the right edge of eye button
+              marginTop: '0px'
             }}
           >
             {/* Labels Toggle */}
