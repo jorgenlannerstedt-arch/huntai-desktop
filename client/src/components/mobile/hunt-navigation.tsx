@@ -1117,8 +1117,8 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Wind Particle Animation - Disabled for debugging hunter markers */}
-      {false && huntStarted && userScreenPosition && (
+      {/* Wind Particle Animation - Re-enabled now that hunter markers are fixed */}
+      {huntStarted && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
