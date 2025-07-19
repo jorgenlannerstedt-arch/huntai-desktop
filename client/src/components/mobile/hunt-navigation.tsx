@@ -1234,32 +1234,29 @@ export default function HuntNavigation({
             <Eye className="w-6 h-6 text-black" />
           </button>
           
-          {/* Horizontal Options Bar - Animated stripe extending from eye button */}
+          {/* Horizontal Options Bar - Animated stripe under eye button */}
           <div 
-            className={`absolute left-0 top-0 flex items-center gap-2 bg-white rounded-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
+            className={`absolute left-0 flex items-center gap-2 bg-white rounded-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'opacity-100 max-w-none w-auto pl-14 pr-2 py-2' 
+                ? 'opacity-100 max-w-none w-auto px-2 py-2' 
                 : 'opacity-0 max-w-0 w-0 p-0'
             }`}
             style={{
-              transformOrigin: 'left center',
-              height: '48px', // Match the eye button height
-              marginLeft: '48px', // Start exactly at the right edge of eye button
-              marginTop: '0px'
+              transformOrigin: 'top center',
+              top: '52px', // Position directly under the eye button (48px + 4px gap)
+              height: '44px'
             }}
           >
             {/* Labels Toggle */}
             <button
-              className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
-                showHunterLabels ? 'bg-green-500 hover:bg-green-600' : 'bg-gray-300 hover:bg-gray-400'
-              }`}
+              className="w-10 h-10 rounded-lg flex items-center justify-center transition-colors bg-gray-300 hover:bg-gray-400"
               onClick={() => setShowHunterLabels(prev => !prev)}
               title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
             >
               {showHunterLabels ? (
-                <MessageCircle className="w-5 h-5 text-white" />
+                <MessageCircle className="w-5 h-5 text-black" />
               ) : (
-                <EyeOff className="w-5 h-5 text-gray-600" />
+                <EyeOff className="w-5 h-5 text-black" />
               )}
             </button>
             
@@ -1274,7 +1271,7 @@ export default function HuntNavigation({
               {mapViewType === 'satellite' ? (
                 <Satellite className="w-5 h-5 text-white" />
               ) : (
-                <Map className="w-5 h-5 text-gray-600" />
+                <Map className="w-5 h-5 text-black" />
               )}
             </button>
           </div>
