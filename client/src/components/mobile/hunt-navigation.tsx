@@ -1236,14 +1236,15 @@ export default function HuntNavigation({
           
           {/* Horizontal Options Bar - Animated stripe from eye icon */}
           <div 
-            className={`absolute left-12 top-0 flex items-center gap-2 bg-white rounded-lg shadow-lg p-2 transition-all duration-300 ease-out overflow-hidden ${
+            className={`absolute left-6 top-0 flex items-center gap-2 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'translate-x-2 opacity-100 max-w-none w-auto' 
-                : 'translate-x-0 opacity-0 max-w-0 w-0 p-0'
+                ? 'opacity-100 max-w-none w-auto pl-8 pr-2 py-2' 
+                : 'opacity-0 max-w-0 w-0 p-0'
             }`}
             style={{
               transformOrigin: 'left center',
-              height: '48px' // Match the eye button height
+              height: '48px', // Match the eye button height
+              marginLeft: '24px' // Start from center of eye button (48px / 2)
             }}
           >
             {/* Labels Toggle */}
