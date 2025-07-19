@@ -313,39 +313,7 @@ export default function HuntNavigation({
     };
   }, [huntStarted, userScreenPosition, windDirection, windSpeed]);
 
-  // Handle hunter marker clicks with close button (no timeout)
-  const handleHunterClick = (hunterId: string, text: string, lat: number, lng: number) => {
-    if (mapRef.current) {
-      const map = mapRef.current;
-      // Always use the marker's fixed coordinates, not cursor position
-      const point = map.latLngToContainerPoint([lat, lng]);
-      
-      // Clear existing timeout if any
-      if (hunterLabelTimeout) {
-        clearTimeout(hunterLabelTimeout);
-        setHunterLabelTimeout(null);
-      }
-      
-      // Show label with coordinates for recalculation - no timeout
-      const labelData = {
-        id: hunterId,
-        text: text,
-        position: { x: point.x, y: point.y },
-        coordinates: { lat, lng } // Store original coordinates
-      };
-      
-      setActiveHunterLabel(labelData);
-    }
-  };
-
-  // Handle close button click
-  const handleCloseLabel = () => {
-    setActiveHunterLabel(null);
-    if (hunterLabelTimeout) {
-      clearTimeout(hunterLabelTimeout);
-      setHunterLabelTimeout(null);
-    }
-  };
+  // Removed old click handling system - using permanent labels now
 
   // Duplicate function removed - using the one defined earlier
 
@@ -733,65 +701,67 @@ export default function HuntNavigation({
               {huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
+                const hunterName = isUserStand ? 'Du' : 'Erik Johansson';
                 
                 return (
                   <Marker
                     key={stand.id}
                     position={[stand.latitude, stand.longitude]}
                     icon={L.divIcon({
-                      className: 'hunting-stand-marker',
-                      html: isUserStand ? 
-                        `<div style="
-                          background-color: ${isUserArrived ? '#22c55e' : '#ea580c'}; 
-                          width: 24px; 
-                          height: 24px; 
-                          border-radius: 50%; 
-                          border: 3px solid white; 
-                          box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-                          cursor: pointer;
-                          pointer-events: auto;
-                          z-index: 10000 !important;
-                          position: relative;
-                        "></div>` :
-                        `<div style="
-                          background-color: #000000; 
-                          width: 24px; 
-                          height: 24px; 
-                          border-radius: 50%; 
-                          border: 3px solid white; 
-                          box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                      className: 'hunting-stand-marker-with-label',
+                      html: `
+                        <div style="
                           display: flex;
+                          flex-direction: column;
                           align-items: center;
-                          justify-content: center;
-                          cursor: pointer;
                           pointer-events: auto;
                           z-index: 10000 !important;
-                          position: relative;
                         ">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
-                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                          </svg>
-                        </div>`,
-                      iconSize: [24, 24],
-                      iconAnchor: [12, 12]
+                          <!-- Hunter marker circle -->
+                          <div style="
+                            background-color: ${isUserStand ? (isUserArrived ? '#22c55e' : '#ea580c') : '#000000'}; 
+                            width: 24px; 
+                            height: 24px; 
+                            border-radius: 50%; 
+                            border: 3px solid white; 
+                            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            position: relative;
+                            margin-bottom: 2px;
+                          ">
+                            ${!isUserStand ? `
+                              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                              </svg>
+                            ` : ''}
+                          </div>
+                          
+                          <!-- Permanent label -->
+                          <div style="
+                            background: rgba(0, 0, 0, 0.85);
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 6px;
+                            border: 1px solid white;
+                            font-family: 'Rockwell', serif;
+                            font-size: 11px;
+                            font-weight: bold;
+                            line-height: 1.2;
+                            text-align: center;
+                            white-space: nowrap;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            min-width: 60px;
+                          ">
+                            <div>${hunterName}</div>
+                            <div style="font-size: 10px; opacity: 0.9;">${stand.name}</div>
+                          </div>
+                        </div>
+                      `,
+                      iconSize: [80, 60], // Larger to accommodate label
+                      iconAnchor: [40, 30]
                     })}
-                    eventHandlers={{
-                      click: (e) => {
-                        // Switched back to click event but with better handling
-                        e.originalEvent?.stopPropagation();
-                        
-                        // If label already exists for this marker, close it
-                        if (activeHunterLabel && activeHunterLabel.id === stand.id) {
-                          handleCloseLabel();
-                          return;
-                        }
-                        
-                        const labelText = isUserStand ? 
-                          `Ditt pass: ${stand.name}${isUserArrived ? ' (Du är här)' : ''}` :
-                          `Erik Johansson, ${stand.name}`;
-                        handleHunterClick(stand.id, labelText, stand.latitude, stand.longitude);
-                      }
-                    }}
                   />
                 );
               })}
@@ -1176,32 +1146,7 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Hunter Label Tooltip with Close Button */}
-      {activeHunterLabel && (
-        <div 
-          className="fixed z-[9999] pointer-events-none"
-          style={{
-            left: `${activeHunterLabel.position.x}px`,
-            top: `${activeHunterLabel.position.y - 60}px`,
-            transform: 'translate(-50%, 0)'
-          }}
-        >
-          <div className="bg-black/90 text-white px-4 py-3 rounded-lg text-base font-bold shadow-2xl border-2 border-white relative">
-            <div className="flex items-center justify-between">
-              <span>{activeHunterLabel.text}</span>
-              <button
-                onClick={handleCloseLabel}
-                className="ml-3 w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-colors pointer-events-auto"
-              >
-                <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-              </button>
-            </div>
-            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-6 border-r-6 border-t-6 border-transparent border-t-black/90"></div>
-          </div>
-        </div>
-      )}
+      {/* Old tooltip system removed - using permanent labels now */}
 
       {/* Arrival Notification - When user has arrived and overlay is hidden and not in any Huntbase mode */}
       {!showOverlay && hasArrived && huntbaseMode === 'none' && (
