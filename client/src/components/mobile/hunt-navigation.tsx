@@ -1236,15 +1236,16 @@ export default function HuntNavigation({
           
           {/* Horizontal Options Bar - Animated stripe extending from eye button */}
           <div 
-            className={`absolute left-0 top-0 flex items-center gap-2 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
+            className={`absolute flex items-center gap-2 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'opacity-100 max-w-none w-auto pl-14 pr-2 py-2' 
+                ? 'opacity-100 max-w-none w-auto px-2 py-2' 
                 : 'opacity-0 max-w-0 w-0 p-0'
             }`}
             style={{
               transformOrigin: 'left center',
               height: '48px', // Match the eye button height
-              marginLeft: '0px', // Start from the left edge of eye button
+              left: '48px', // Start from the right edge of the eye button
+              top: '0px',
               zIndex: 10 // Ensure it appears above other elements but below the eye button
             }}
           >
