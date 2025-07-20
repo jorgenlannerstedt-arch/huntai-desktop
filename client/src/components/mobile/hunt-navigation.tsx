@@ -94,7 +94,6 @@ export default function HuntNavigation({
   const [weatherLoading, setWeatherLoading] = useState(false);
   const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number, direction: number}>>([]);
   const mapRef = useRef<L.Map | null>(null);
-  const markersRef = useRef<L.Marker[]>([]);
   const windAnimationRef = useRef<number | null>(null);
 
   // Fetch real weather data for wind information (throttled)
@@ -117,43 +116,6 @@ export default function HuntNavigation({
       setWeatherLoading(false);
     }
   }, [weatherLoading]);
-
-  // Cleanup effect for map and intervals
-  useEffect(() => {
-    return () => {
-      // Cleanup markers first
-      markersRef.current.forEach(marker => {
-        try {
-          marker.remove();
-        } catch (error) {
-          console.error('Error removing marker:', error);
-        }
-      });
-      markersRef.current = [];
-      
-      // Cleanup map reference
-      if (mapRef.current) {
-        try {
-          mapRef.current.off(); // Remove all event listeners
-          mapRef.current.remove();
-          mapRef.current = null;
-        } catch (error) {
-          console.error('Error cleaning up map:', error);
-        }
-      }
-      
-      // Cleanup intervals
-      if (gpsUpdateInterval) {
-        clearInterval(gpsUpdateInterval);
-      }
-      if (hunterLabelTimeout) {
-        clearTimeout(hunterLabelTimeout);
-      }
-      if (windAnimationRef.current) {
-        cancelAnimationFrame(windAnimationRef.current);
-      }
-    };
-  }, []);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -750,7 +712,6 @@ export default function HuntNavigation({
       <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
-              key={`map-${huntId}-${huntbaseMode}-${Date.now()}`}
               center={[huntData.location.latitude, huntData.location.longitude]}
               zoom={huntbaseMode === 'full' ? 16 : 14}
               className="w-full h-full"
@@ -760,15 +721,7 @@ export default function HuntNavigation({
                 height: '100vh', 
                 width: '100vw'
               }}
-              whenCreated={(map) => {
-                mapRef.current = map;
-                // Clear any existing markers
-                map.eachLayer((layer) => {
-                  if (layer instanceof L.Marker) {
-                    map.removeLayer(layer);
-                  }
-                });
-              }}
+              ref={mapRef}
             >
               <TileLayer
                 url={mapViewType === 'satellite' 
@@ -781,18 +734,10 @@ export default function HuntNavigation({
                 }
               />
               
-              {/* Jaktmark boundary - bulletproof validation */}
-              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length >= 3 && 
-               huntData.boundary.every(coord => 
-                 Array.isArray(coord) && 
-                 coord.length >= 2 && 
-                 Number.isFinite(coord[0]) && 
-                 Number.isFinite(coord[1]) &&
-                 coord[0] >= -90 && coord[0] <= 90 &&
-                 coord[1] >= -180 && coord[1] <= 180
-               ) && (
+              {/* Jaktmark boundary */}
+              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length > 0 && 
+               huntData.boundary.every(coord => Array.isArray(coord) && coord.length >= 2) && (
                 <Polygon
-                  key={`boundary-${huntId}`}
                   positions={huntData.boundary}
                   color="#f97316"
                   weight={2}
@@ -801,82 +746,130 @@ export default function HuntNavigation({
                 />
               )}
 
-              {/* User location marker - simplified approach */}
-              {userLocation && Number.isFinite(userLocation.lat) && Number.isFinite(userLocation.lng) && 
-               userLocation.lat >= -90 && userLocation.lat <= 90 && 
-               userLocation.lng >= -180 && userLocation.lng <= 180 && (
+              {/* User location marker with direction indicator */}
+              {userLocation && (
                 <Marker 
                   position={[userLocation.lat, userLocation.lng]}
-                  icon={new L.Icon({
-                    iconUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
-                        <circle cx="10" cy="10" r="8" fill="rgba(59, 130, 246, 0.2)" stroke="rgba(59, 130, 246, 0.5)" stroke-width="1"/>
-                        <circle cx="10" cy="10" r="4" fill="#3b82f6" stroke="white" stroke-width="2"/>
-                      </svg>
-                    `),
+                  icon={L.divIcon({
+                    className: 'user-location-marker',
+                    html: `<div style="
+                      position: relative;
+                      width: 20px; 
+                      height: 20px;
+                    ">
+                      <div style="
+                        background-color: rgba(59, 130, 246, 0.2);
+                        width: 40px; 
+                        height: 40px; 
+                        border-radius: 50%; 
+                        position: absolute;
+                        top: -10px;
+                        left: -10px;
+                        box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+                      "></div>
+                      <div style="
+                        background-color: #3b82f6; 
+                        width: 16px; 
+                        height: 16px; 
+                        border-radius: 50%; 
+                        border: 3px solid white; 
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        position: absolute;
+                        top: 2px;
+                        left: 2px;
+                      "></div>
+                    </div>`,
                     iconSize: [20, 20],
-                    iconAnchor: [10, 10],
-                    className: 'user-location-icon'
+                    iconAnchor: [10, 10]
                   })}
-                />
+                >
+                  <Popup>Din position</Popup>
+                </Marker>
               )}
 
-              {/* Hundförare markers - bulletproof approach */}
+              {/* Hundförare markers from hunt invitation data */}
               {hundForare.map((hundforare, index) => {
+                // Assign test positions within the actual Bergvik hunting area
                 const hundforarePositions = [
-                  { lat: 59.292, lng: 18.385 },
-                  { lat: 59.295, lng: 18.390 }
+                  { lat: 59.292, lng: 18.385 }, // Magnus Svensson - within hunting boundary
+                  { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
                 ];
                 const position = hundforarePositions[index] || hundforarePositions[0];
                 
-                if (!Number.isFinite(position.lat) || !Number.isFinite(position.lng) ||
-                    position.lat < -90 || position.lat > 90 || 
-                    position.lng < -180 || position.lng > 180) {
-                  return null;
-                }
-                
                 return (
                   <Marker
-                    key={`hundforare-${hundforare.id}-${index}`}
+                    key={`hundforare-${hundforare.id}`}
                     position={[position.lat, position.lng]}
-                    icon={new L.Icon({
-                      iconUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
-                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-                          <circle cx="20" cy="20" r="18" fill="red" stroke="white" stroke-width="2"/>
-                          <text x="20" y="25" text-anchor="middle" fill="white" font-size="14" font-weight="bold">H</text>
-                        </svg>
-                      `),
-                      iconSize: [40, 40],
-                      iconAnchor: [20, 20],
-                      className: 'hundforare-icon'
+                    icon={L.divIcon({
+                      className: 'hundforare-marker-with-label',
+                      html: `
+                        <div style="
+                          display: flex;
+                          flex-direction: column;
+                          align-items: center;
+                          pointer-events: auto;
+                          z-index: 10000 !important;
+                          cursor: pointer;
+                        ">
+                          <!-- Hundförare marker circle -->
+                          <div style="
+                            background: red; 
+                            color: white; 
+                            width: 40px; 
+                            height: 40px; 
+                            border-radius: 50%; 
+                            display: flex; 
+                            align-items: center; 
+                            justify-content: center; 
+                            font-weight: bold; 
+                            border: 3px solid white; 
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+                            padding-top: 2px;
+                          ">H</div>
+                          
+                          <!-- Hundförare label - respects hide toggle -->
+                          <div style="
+                            background: rgba(255, 0, 0, 0.9);
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 6px;
+                            font-size: 12px;
+                            font-weight: bold;
+                            margin-top: 4px;
+                            border: 1px solid white;
+                            font-family: 'Rockwell', serif;
+                            line-height: 1.2;
+                            text-align: center;
+                            white-space: nowrap;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            min-width: 80px;
+                            display: ${showHunterLabels ? 'block' : 'none'};
+                          ">
+                            <div>${hundforare.name.split(' ')[0]}</div>
+                            <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                          </div>
+                        </div>
+                      `,
+                      iconSize: [90, 70],
+                      iconAnchor: [45, 35]
                     })}
-                  />
+                  >
+                    <Popup>Hundförare: {hundforare.name}</Popup>
+                  </Marker>
                 );
               })}
 
-              {/* Navigation line - bulletproof validation */}
-              {navigationMode && userLocation && huntData.huntingStands && !hasArrived && (
+              {/* Navigation line to assigned pass when navigating */}
+              {navigationMode && userLocation && huntData.huntingStands && (
                 (() => {
                   const userStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-                  
-                  // Validate all coordinates before creating polyline
-                  if (userStand && 
-                      Number.isFinite(userLocation.lat) && Number.isFinite(userLocation.lng) &&
-                      Number.isFinite(userStand.latitude) && Number.isFinite(userStand.longitude) &&
-                      userLocation.lat >= -90 && userLocation.lat <= 90 &&
-                      userLocation.lng >= -180 && userLocation.lng <= 180 &&
-                      userStand.latitude >= -90 && userStand.latitude <= 90 &&
-                      userStand.longitude >= -180 && userStand.longitude <= 180) {
-                    
-                    const positions = [
-                      [userLocation.lat, userLocation.lng],
-                      [userStand.latitude, userStand.longitude]
-                    ];
-                    
+                  if (userStand && !hasArrived) {
                     return (
                       <Polyline
-                        key={`navigation-${huntId}`}
-                        positions={positions}
+                        positions={[
+                          [userLocation.latitude, userLocation.longitude],
+                          [userStand.latitude, userStand.longitude]
+                        ]}
                         color="#3b82f6"
                         weight={3}
                         opacity={0.7}
@@ -888,15 +881,8 @@ export default function HuntNavigation({
                 })()
               )}
 
-              {/* Hunting stands - bulletproof validation */}
+              {/* Show all hunting stands at all times for safety and coordination */}
               {huntData.huntingStands?.map((stand) => {
-                // Validate stand coordinates first
-                if (!Number.isFinite(stand.latitude) || !Number.isFinite(stand.longitude) ||
-                    stand.latitude < -90 || stand.latitude > 90 ||
-                    stand.longitude < -180 || stand.longitude > 180) {
-                  return null;
-                }
-                
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 const hunterName = isUserStand ? 'Du' : 'Erik Johansson';
@@ -904,23 +890,67 @@ export default function HuntNavigation({
                 // Skip user's own marker to prevent compass blocking
                 if (isUserStand) return null;
                 
-                const passText = stand.name;
+                // Determine pass text based on arrival status
+                const passText = stand.name; // Other hunters always show their assigned pass
                 
                 return (
                   <Marker
-                    key={`stand-${stand.id}`}
+                    key={stand.id}
                     position={[stand.latitude, stand.longitude]}
-                    icon={new L.Icon({
-                      iconUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
-                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
-                          <circle cx="20" cy="20" r="18" fill="black" stroke="white" stroke-width="2"/>
-                          <circle cx="20" cy="20" r="6" fill="white"/>
-                          <circle cx="20" cy="20" r="3" fill="black"/>
-                        </svg>
-                      `),
-                      iconSize: [40, 40],
-                      iconAnchor: [20, 20],
-                      className: 'hunter-stand-icon'
+                    icon={L.divIcon({
+                      className: 'hunting-stand-marker-with-label',
+                      html: `
+                        <div style="
+                          display: flex;
+                          flex-direction: column;
+                          align-items: center;
+                          pointer-events: auto;
+                          z-index: 10000 !important;
+                          cursor: pointer;
+                        ">
+                          <!-- Hunter marker circle -->
+                          <div style="
+                            background-color: #000000; 
+                            width: 24px; 
+                            height: 24px; 
+                            border-radius: 50%; 
+                            border: 3px solid white; 
+                            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            position: relative;
+                            margin-bottom: 2px;
+                          ">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
+                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                          </div>
+                          
+                          <!-- Toggleable label with arrival-aware text -->
+                          <div style="
+                            background: rgba(0, 0, 0, 0.85);
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 6px;
+                            border: 1px solid white;
+                            font-family: 'Rockwell', serif;
+                            font-size: 11px;
+                            font-weight: bold;
+                            line-height: 1.2;
+                            text-align: center;
+                            white-space: nowrap;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            min-width: 80px;
+                            display: ${showHunterLabels ? 'block' : 'none'};
+                          ">
+                            <div>${hunterName}</div>
+                            <div style="font-size: 10px; opacity: 0.9;">${passText}</div>
+                          </div>
+                        </div>
+                      `,
+                      iconSize: [90, 60], // Slightly wider to accommodate "Påväg till:" text
+                      iconAnchor: [45, 30]
                     })}
                   />
                 );
