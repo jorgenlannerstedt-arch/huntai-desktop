@@ -78,6 +78,7 @@ export default function HuntNavigation({
   const [showPassConfirmation, setShowPassConfirmation] = useState(true); // Show dialog immediately for demo
   const [passConfirmed, setPassConfirmed] = useState(false);
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
+  const [dialogSlideOut, setDialogSlideOut] = useState(false);
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
@@ -591,44 +592,52 @@ export default function HuntNavigation({
   };
 
   const handlePassConfirmation = (confirmed: boolean) => {
-    if (confirmed) {
-      setPassConfirmed(true);
-      setShowPassConfirmation(false);
-      
-      // Now start the hunt workflow after pass confirmation
-      setTimeout(() => {
-        setHuntStarted(true);
-        // Hunt leader notified, hunt starting soon
+    // Start slide out animation
+    setDialogSlideOut(true);
+    
+    // After animation completes, handle the confirmation
+    setTimeout(() => {
+      if (confirmed) {
+        setPassConfirmed(true);
+        setShowPassConfirmation(false);
+        setDialogSlideOut(false);
         
-        // Show Huntbase options after another delay
+        // Now start the hunt workflow after pass confirmation
         setTimeout(() => {
-          setShowHuntbaseOptions(true);
-          // Showing Huntbase usage options
-        }, 3000);
-        
-        // Start hunt officially after 5 seconds and trigger pulse animation + signal frame
-        setTimeout(() => {
-          setHuntOfficiallyStarted(true);
-          setShowHuntStartPulse(true);
-          setShowSignalFrame(true);
+          setHuntStarted(true);
+          // Hunt leader notified, hunt starting soon
           
-          // Stop pulsing after 5 pulses (5 seconds, 1 pulse per second)
+          // Show Huntbase options after another delay
           setTimeout(() => {
-            setShowHuntStartPulse(false);
+            setShowHuntbaseOptions(true);
+            // Showing Huntbase usage options
+          }, 3000);
+          
+          // Start hunt officially after 5 seconds and trigger pulse animation + signal frame
+          setTimeout(() => {
+            setHuntOfficiallyStarted(true);
+            setShowHuntStartPulse(true);
+            setShowSignalFrame(true);
+            
+            // Stop pulsing after 5 pulses (5 seconds, 1 pulse per second)
+            setTimeout(() => {
+              setShowHuntStartPulse(false);
+            }, 5000);
+            
+            // Keep signal frame for 10 seconds total
+            setTimeout(() => {
+              setShowSignalFrame(false);
+            }, 10000);
           }, 5000);
-          
-          // Keep signal frame for 10 seconds total
-          setTimeout(() => {
-            setShowSignalFrame(false);
-          }, 10000);
-        }, 5000);
-      }, 2000);
-    } else {
-      // User said "No" - reset arrival status and hide confirmation
-      setHasArrived(false);
-      setShowPassConfirmation(false);
-      setPassConfirmed(false);
-    }
+        }, 2000);
+      } else {
+        // User said "No" - reset arrival status and hide confirmation
+        setHasArrived(false);
+        setShowPassConfirmation(false);
+        setPassConfirmed(false);
+        setDialogSlideOut(false);
+      }
+    }, 300); // Wait for slide animation to complete
   };
 
   const handleHuntbaseChoice = (mode: 'minimal' | 'full') => {
@@ -1227,7 +1236,9 @@ export default function HuntNavigation({
                       </div>
                       {/* Show pass confirmation dialog first for security */}
                       {showPassConfirmation && (
-                        <>
+                        <div className={`transition-all duration-300 ease-in-out ${
+                          dialogSlideOut ? 'transform translate-x-full opacity-0' : 'transform translate-x-0 opacity-100'
+                        }`}>
                           <div className="text-center mt-2">
                             <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
                               Är du framme vid ditt pass?
@@ -1263,12 +1274,12 @@ export default function HuntNavigation({
                               Nej
                             </button>
                           </div>
-                        </>
+                        </div>
                       )}
                       
                       {/* Show Huntbase question only after pass confirmation, but only if no mode chosen */}
                       {!showPassConfirmation && passConfirmed && huntbaseMode === 'none' && (
-                        <>
+                        <div className="transition-all duration-300 ease-in-out transform translate-x-0 opacity-100 animate-in slide-in-from-right">
                           <div className="text-center mt-2">
                             <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
                               Hur vill du använda Huntbase?
@@ -1304,7 +1315,7 @@ export default function HuntNavigation({
                               Visa aktivitet
                             </button>
                           </div>
-                        </>
+                        </div>
                       )}
                     </div>
                   )}
