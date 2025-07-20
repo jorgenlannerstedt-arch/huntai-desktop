@@ -71,11 +71,11 @@ export default function HuntNavigation({
   const [distanceToPass, setDistanceToPass] = useState(0);
   const [previousDistance, setPreviousDistance] = useState(0);
   const [headingToPass, setHeadingToPass] = useState(0);
-  const [hasArrived, setHasArrived] = useState(false);
-  const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
+  const [hasArrived, setHasArrived] = useState(true); // Show as arrived for demo
+  const [arrivalTime, setArrivalTime] = useState<Date | null>(new Date());
   const [huntStarted, setHuntStarted] = useState(false);
   const [huntOfficiallyStarted, setHuntOfficiallyStarted] = useState(false);
-  const [showPassConfirmation, setShowPassConfirmation] = useState(false);
+  const [showPassConfirmation, setShowPassConfirmation] = useState(true); // Show dialog immediately for demo
   const [passConfirmed, setPassConfirmed] = useState(false);
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
