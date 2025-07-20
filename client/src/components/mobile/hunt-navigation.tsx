@@ -814,16 +814,17 @@ export default function HuntNavigation({
                           <div style="
                             background: red; 
                             color: white; 
-                            width: 40px; 
-                            height: 40px; 
+                            width: 30px; 
+                            height: 30px; 
                             border-radius: 50%; 
                             display: flex; 
                             align-items: center; 
                             justify-content: center; 
                             font-weight: bold; 
-                            border: 3px solid white; 
-                            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-                            padding-top: 2px;
+                            border: 2px solid white; 
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            font-size: 14px;
+                            padding-top: 1px;
                           ">H</div>
                           
                           <!-- Hundförare label - ALWAYS VISIBLE for safety -->
@@ -845,8 +846,8 @@ export default function HuntNavigation({
                           </div>
                         </div>
                       `,
-                      iconSize: [90, 70],
-                      iconAnchor: [45, 35]
+                      iconSize: [90, 60],
+                      iconAnchor: [45, 30]
                     })}
                   >
                     <Popup>Hundförare: {hundforare.name}</Popup>
