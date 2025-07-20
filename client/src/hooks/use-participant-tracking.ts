@@ -108,7 +108,8 @@ export function useParticipantTracking(huntId: number, userId: string) {
           queryKey: [`/api/mobile-hunt/${huntId}/locations`],
           exact: false 
         });
-      }
+        }
+      };
     } catch (error) {
       console.error('Failed to create WebSocket connection:', error);
       setIsConnected(false);
@@ -135,7 +136,7 @@ export function useParticipantTracking(huntId: number, userId: string) {
     if (directMatch) return directMatch;
     
     // Try to find by participant name if not found by ID
-    for (const [key, location] of participantLocations.entries()) {
+    for (const [key, location] of Array.from(participantLocations.entries())) {
       if (location.participantName === participantName) {
         return location;
       }
