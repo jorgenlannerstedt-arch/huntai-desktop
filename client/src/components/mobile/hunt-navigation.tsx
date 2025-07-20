@@ -735,7 +735,7 @@ export default function HuntNavigation({
               />
               
               {/* Jaktmark boundary */}
-              {huntData?.boundary && (
+              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length > 0 && (
                 <Polygon
                   positions={huntData.boundary}
                   color="#f97316"
@@ -968,9 +968,9 @@ export default function HuntNavigation({
           )}
         </div>
 
-      {/* Hundförare Proximity Warning - Subtle top message bar */}
+      {/* Hundförare Proximity Warning - Positioned to avoid phone interface */}
       {hundForareWarning?.show && (
-        <div className="fixed top-0 left-0 right-0 z-[99999] bg-red-600/90 text-white px-4 py-2 text-center">
+        <div className="fixed left-4 right-4 z-[99999] bg-red-600/90 text-white px-4 py-2 text-center rounded-lg" style={{ top: '60px' }}>
           <div 
             className="text-sm font-bold"
             style={{ fontFamily: 'Rockwell, serif' }}
