@@ -842,7 +842,6 @@ export default function HuntNavigation({
                             display: block !important;
                           ">
                             <div>${hundforare.name.split(' ')[0]}</div>
-                            <div style="font-size: 9px; opacity: 0.9;">Hundförare</div>
                           </div>
                         </div>
                       `,
