@@ -83,6 +83,7 @@ export default function HuntNavigation({
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
   const [huntStartBlink, setHuntStartBlink] = useState(0);
+  const [showAnkomstMessage, setShowAnkomstMessage] = useState(false);
 
 
   const [deviceHeading, setDeviceHeading] = useState(0);
@@ -603,8 +604,12 @@ export default function HuntNavigation({
         setShowPassConfirmation(false);
         setDialogSlideOut(false);
         
-        // Now start the hunt workflow after pass confirmation
+        // Show "Anmäler ankomst..." briefly after pass confirmation
+        setShowAnkomstMessage(true);
+        
+        // After 2 seconds, show "Jakten startar inom kort"
         setTimeout(() => {
+          setShowAnkomstMessage(false);
           setHuntStarted(true);
           // Hunt leader notified, hunt starting soon
           
@@ -639,6 +644,7 @@ export default function HuntNavigation({
         setHasArrived(false);
         setShowPassConfirmation(false);
         setPassConfirmed(false);
+        setShowAnkomstMessage(false);
         setDialogSlideOut(false);
       }
     }, 300); // Wait for slide animation to complete
@@ -1239,7 +1245,9 @@ export default function HuntNavigation({
                         <span className={huntOfficiallyStarted && huntStartBlink > 0 && huntStartBlink % 2 === 0 ? 'opacity-30' : 'opacity-100'}>
                           {huntOfficiallyStarted ? 'Jakten har startat' : 
                            huntStarted ? 'Jakten startar inom kort' : 
-                           huntbaseMode !== 'none' ? 'Du har anlänt!' : 'Anmäler ankomst...'}
+                           showAnkomstMessage ? 'Anmäler ankomst...' :
+                           passConfirmed ? 'Du har anlänt!' : 
+                           'Inväntar ankomst till pass'}
                         </span>
                       </div>
                       {/* Show pass confirmation dialog first for security */}
