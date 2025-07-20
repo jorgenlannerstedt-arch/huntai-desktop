@@ -1523,7 +1523,14 @@ export default function HuntNavigation({
               onClick={handleWifiClick}
               type="button"
             >
-              <WifiOff className="w-6 h-6 text-black" />
+              <div className="relative">
+                <Wifi className="w-6 h-6 text-black" />
+                {/* Cross/X overlay for offline indication */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-7 h-0.5 bg-red-500 rotate-45 absolute"></div>
+                  <div className="w-7 h-0.5 bg-red-500 -rotate-45 absolute"></div>
+                </div>
+              </div>
             </button>
           
             {/* WiFi Status Label */}
