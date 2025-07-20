@@ -94,6 +94,7 @@ export default function HuntNavigation({
   const [weatherLoading, setWeatherLoading] = useState(false);
   const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number, direction: number}>>([]);
   const mapRef = useRef<L.Map | null>(null);
+  const markersRef = useRef<L.Marker[]>([]);
   const windAnimationRef = useRef<number | null>(null);
 
   // Fetch real weather data for wind information (throttled)
@@ -120,9 +121,20 @@ export default function HuntNavigation({
   // Cleanup effect for map and intervals
   useEffect(() => {
     return () => {
+      // Cleanup markers first
+      markersRef.current.forEach(marker => {
+        try {
+          marker.remove();
+        } catch (error) {
+          console.error('Error removing marker:', error);
+        }
+      });
+      markersRef.current = [];
+      
       // Cleanup map reference
       if (mapRef.current) {
         try {
+          mapRef.current.off(); // Remove all event listeners
           mapRef.current.remove();
           mapRef.current = null;
         } catch (error) {
@@ -777,35 +789,13 @@ export default function HuntNavigation({
               {userLocation && !isNaN(userLocation.lat) && !isNaN(userLocation.lng) && (
                 <Marker 
                   position={[userLocation.lat, userLocation.lng]}
-                  icon={L.divIcon({
-                    className: 'user-location-marker',
-                    html: `<div style="
-                      position: relative;
-                      width: 20px; 
-                      height: 20px;
-                    ">
-                      <div style="
-                        background-color: rgba(59, 130, 246, 0.2);
-                        width: 40px; 
-                        height: 40px; 
-                        border-radius: 50%; 
-                        position: absolute;
-                        top: -10px;
-                        left: -10px;
-                        box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
-                      "></div>
-                      <div style="
-                        background-color: #3b82f6; 
-                        width: 16px; 
-                        height: 16px; 
-                        border-radius: 50%; 
-                        border: 3px solid white; 
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                        position: absolute;
-                        top: 2px;
-                        left: 2px;
-                      "></div>
-                    </div>`,
+                  icon={L.icon({
+                    iconUrl: 'data:image/svg+xml;base64,' + btoa(`
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+                        <circle cx="10" cy="10" r="8" fill="rgba(59, 130, 246, 0.2)" stroke="rgba(59, 130, 246, 0.5)" stroke-width="1"/>
+                        <circle cx="10" cy="10" r="4" fill="#3b82f6" stroke="white" stroke-width="2"/>
+                      </svg>
+                    `),
                     iconSize: [20, 20],
                     iconAnchor: [10, 10]
                   })}
@@ -832,58 +822,15 @@ export default function HuntNavigation({
                   <Marker
                     key={`hundforare-${hundforare.id}`}
                     position={[position.lat, position.lng]}
-                    icon={L.divIcon({
-                      className: 'hundforare-marker-with-label',
-                      html: `
-                        <div style="
-                          display: flex;
-                          flex-direction: column;
-                          align-items: center;
-                          pointer-events: auto;
-                          z-index: 10000 !important;
-                          cursor: pointer;
-                        ">
-                          <!-- Hundförare marker circle -->
-                          <div style="
-                            background: red; 
-                            color: white; 
-                            width: 40px; 
-                            height: 40px; 
-                            border-radius: 50%; 
-                            display: flex; 
-                            align-items: center; 
-                            justify-content: center; 
-                            font-weight: bold; 
-                            border: 3px solid white; 
-                            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-                            padding-top: 2px;
-                          ">H</div>
-                          
-                          <!-- Hundförare label - respects hide toggle -->
-                          <div style="
-                            background: rgba(255, 0, 0, 0.9);
-                            color: white;
-                            padding: 4px 8px;
-                            border-radius: 6px;
-                            font-size: 12px;
-                            font-weight: bold;
-                            margin-top: 4px;
-                            border: 1px solid white;
-                            font-family: 'Rockwell', serif;
-                            line-height: 1.2;
-                            text-align: center;
-                            white-space: nowrap;
-                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                            min-width: 80px;
-                            display: ${showHunterLabels ? 'block' : 'none'};
-                          ">
-                            <div>${hundforare.name.split(' ')[0]}</div>
-                            <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
-                          </div>
-                        </div>
-                      `,
-                      iconSize: [90, 70],
-                      iconAnchor: [45, 35]
+                    icon={L.icon({
+                      iconUrl: 'data:image/svg+xml;base64,' + btoa(`
+                        <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                          <circle cx="23" cy="23" r="20" fill="red" stroke="white" stroke-width="3"/>
+                          <text x="23" y="28" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">H</text>
+                        </svg>
+                      `),
+                      iconSize: [46, 46],
+                      iconAnchor: [23, 23]
                     })}
                   >
                     <Popup>Hundförare: {hundforare.name}</Popup>
@@ -934,60 +881,16 @@ export default function HuntNavigation({
                   <Marker
                     key={stand.id}
                     position={[stand.latitude, stand.longitude]}
-                    icon={L.divIcon({
-                      className: 'hunting-stand-marker-with-label',
-                      html: `
-                        <div style="
-                          display: flex;
-                          flex-direction: column;
-                          align-items: center;
-                          pointer-events: auto;
-                          z-index: 10000 !important;
-                          cursor: pointer;
-                        ">
-                          <!-- Hunter marker circle -->
-                          <div style="
-                            background-color: #000000; 
-                            width: 24px; 
-                            height: 24px; 
-                            border-radius: 50%; 
-                            border: 3px solid white; 
-                            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            position: relative;
-                            margin-bottom: 2px;
-                          ">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
-                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                            </svg>
-                          </div>
-                          
-                          <!-- Toggleable label with arrival-aware text -->
-                          <div style="
-                            background: rgba(0, 0, 0, 0.85);
-                            color: white;
-                            padding: 4px 8px;
-                            border-radius: 6px;
-                            border: 1px solid white;
-                            font-family: 'Rockwell', serif;
-                            font-size: 11px;
-                            font-weight: bold;
-                            line-height: 1.2;
-                            text-align: center;
-                            white-space: nowrap;
-                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                            min-width: 80px;
-                            display: ${showHunterLabels ? 'block' : 'none'};
-                          ">
-                            <div>${hunterName}</div>
-                            <div style="font-size: 10px; opacity: 0.9;">${passText}</div>
-                          </div>
-                        </div>
-                      `,
-                      iconSize: [90, 60], // Slightly wider to accommodate "Påväg till:" text
-                      iconAnchor: [45, 30]
+                    icon={L.icon({
+                      iconUrl: 'data:image/svg+xml;base64,' + btoa(`
+                        <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
+                          <circle cx="23" cy="23" r="20" fill="black" stroke="white" stroke-width="3"/>
+                          <circle cx="23" cy="23" r="8" fill="white"/>
+                          <circle cx="23" cy="23" r="4" fill="black"/>
+                        </svg>
+                      `),
+                      iconSize: [46, 46],
+                      iconAnchor: [23, 23]
                     })}
                   />
                 );
