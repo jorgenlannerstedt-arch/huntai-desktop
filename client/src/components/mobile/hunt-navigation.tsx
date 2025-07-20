@@ -680,7 +680,7 @@ export default function HuntNavigation({
   };
 
   return (
-    <div className="fixed inset-0 bg-white overflow-hidden">
+    <div className={`fixed inset-0 bg-white overflow-hidden ${warningBlink > 0 ? 'orange-frame-blink' : ''}`}>
       {/* Signal Frame - Orange border around entire interface for important events */}
       {showSignalFrame && (
         <div 
@@ -901,22 +901,14 @@ export default function HuntNavigation({
           )}
         </div>
 
-      {/* Hundförare Proximity Warning */}
+      {/* Hundförare Proximity Warning - Subtle top message bar */}
       {hundForareWarning?.show && (
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[9999]">
+        <div className="absolute top-0 left-0 right-0 z-[9999] bg-red-600/90 text-white px-4 py-2 text-center">
           <div 
-            className="bg-red-600 text-white px-6 py-4 rounded-lg shadow-lg border-2 border-white"
-            style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '18px',
-              fontWeight: 'bold',
-              textAlign: 'center',
-              minWidth: '280px'
-            }}
+            className="text-sm font-bold"
+            style={{ fontFamily: 'Rockwell, serif' }}
           >
-            <div className="text-xl mb-1">⚠️ VARNING ⚠️</div>
-            <div>Hundförare i din närhet</div>
-            <div className="text-sm mt-1 opacity-90">{hundForareWarning.name}</div>
+            ⚠️ Hundförare i närhet: {hundForareWarning.name}
           </div>
         </div>
       )}
@@ -1250,7 +1242,8 @@ export default function HuntNavigation({
               <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               
               {/* Hundförare markers inside compass */}
-              {userLocation && hundForare.map((hundforare, index) => {
+              {userLocation && hundForare.length > 0 && hundForare.map((hundforare, index) => {
+                console.log('Rendering compass Hundförare:', hundforare, 'Index:', index);
                 const hundforarePositions = [
                   { lat: 59.292, lng: 18.385 }, // Magnus Svensson 
                   { lat: 59.295, lng: 18.390 }, // Lars Andersson
