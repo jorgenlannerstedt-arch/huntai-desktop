@@ -735,7 +735,8 @@ export default function HuntNavigation({
               />
               
               {/* Jaktmark boundary */}
-              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length > 0 && (
+              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length > 0 && 
+               huntData.boundary.every(coord => Array.isArray(coord) && coord.length >= 2) && (
                 <Polygon
                   positions={huntData.boundary}
                   color="#f97316"
@@ -1279,9 +1280,9 @@ export default function HuntNavigation({
               <div className="absolute inset-[25%] rounded-full border border-white/20 pointer-events-none"></div>
               <div className="absolute inset-1 rounded-full border border-white/20 pointer-events-none"></div>
               
-              {/* Distance markers positioned on compass circles */}
-              <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
-              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+              {/* Distance markers positioned outside compass circles */}
+              <div className="absolute top-[20%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+              <div className="absolute top-[-8px] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               
               {/* Cardinal directions */}
               <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
