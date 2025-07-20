@@ -1302,7 +1302,7 @@ export default function HuntNavigation({
                 <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
                   H
                 </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-normal" style={{ fontFamily: 'Rockwell, serif', fontSize: '11px', textShadow: '1px 1px 2px rgba(0,0,0,0.8)' }}>
                   Magnus
                 </div>
               </div>
@@ -1318,7 +1318,7 @@ export default function HuntNavigation({
                 <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
                   H
                 </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-normal" style={{ fontFamily: 'Rockwell, serif', fontSize: '11px', textShadow: '1px 1px 2px rgba(0,0,0,0.8)' }}>
                   Lars
                 </div>
               </div>
