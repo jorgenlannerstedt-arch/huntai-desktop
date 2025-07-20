@@ -791,9 +791,9 @@ export default function HuntNavigation({
                 // For Magnus, place him within compass range for demonstration
                 let position;
                 if (hundforare.name.includes('Magnus') && userLocation) {
-                  // Place Magnus 80m northeast of user position (within 100m warning range)
-                  const offsetLat = 0.0007; // approximately 80m north
-                  const offsetLng = 0.0007; // approximately 80m east
+                  // Place Magnus 60m northeast of user position (well within 100m warning range)
+                  const offsetLat = 0.0005; // approximately 60m north
+                  const offsetLng = 0.0005; // approximately 60m east
                   position = { 
                     lat: userLocation.lat + offsetLat, 
                     lng: userLocation.lng + offsetLng 
