@@ -484,6 +484,8 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 **Menu System Development:** When working on the mobile hunting menu system, add a setting to disable wind particle animations for users who want maximum battery conservation. The wind particles currently use minimal battery (1-3% additional drain) but some users may prefer to disable all non-essential animations during extended hunting sessions.
 
+**Hunt Leader Interface Development:** Future hunt leader mobile interface will include "Starta jakten!" button to initiate hunt for all participants. This will replace the current 5-second demo timer that simulates hunt leader control. Hunt leader interface will be a separate mobile view for field-based hunt coordination and timing control.
+
 ## Mobile UI Standards
 
 **Cross-Platform Compatibility:** All mobile features must work on both iOS and Android devices. This includes:
