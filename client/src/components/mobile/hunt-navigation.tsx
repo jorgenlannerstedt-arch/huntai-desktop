@@ -750,7 +750,7 @@ export default function HuntNavigation({
       <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
-              key={`map-${huntId}-${huntbaseMode}`}
+              key={`map-${huntId}-${huntbaseMode}-${Date.now()}`}
               center={[huntData.location.latitude, huntData.location.longitude]}
               zoom={huntbaseMode === 'full' ? 16 : 14}
               className="w-full h-full"
@@ -760,7 +760,15 @@ export default function HuntNavigation({
                 height: '100vh', 
                 width: '100vw'
               }}
-              ref={mapRef}
+              whenCreated={(map) => {
+                mapRef.current = map;
+                // Clear any existing markers
+                map.eachLayer((layer) => {
+                  if (layer instanceof L.Marker) {
+                    map.removeLayer(layer);
+                  }
+                });
+              }}
             >
               <TileLayer
                 url={mapViewType === 'satellite' 
@@ -785,56 +793,56 @@ export default function HuntNavigation({
                 />
               )}
 
-              {/* User location marker with direction indicator */}
-              {userLocation && !isNaN(userLocation.lat) && !isNaN(userLocation.lng) && (
+              {/* User location marker - simplified approach */}
+              {userLocation && Number.isFinite(userLocation.lat) && Number.isFinite(userLocation.lng) && 
+               userLocation.lat >= -90 && userLocation.lat <= 90 && 
+               userLocation.lng >= -180 && userLocation.lng <= 180 && (
                 <Marker 
                   position={[userLocation.lat, userLocation.lng]}
-                  icon={L.icon({
-                    iconUrl: 'data:image/svg+xml;base64,' + btoa(`
+                  icon={new L.Icon({
+                    iconUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
                         <circle cx="10" cy="10" r="8" fill="rgba(59, 130, 246, 0.2)" stroke="rgba(59, 130, 246, 0.5)" stroke-width="1"/>
                         <circle cx="10" cy="10" r="4" fill="#3b82f6" stroke="white" stroke-width="2"/>
                       </svg>
                     `),
                     iconSize: [20, 20],
-                    iconAnchor: [10, 10]
+                    iconAnchor: [10, 10],
+                    className: 'user-location-icon'
                   })}
-                >
-                  <Popup>Din position</Popup>
-                </Marker>
+                />
               )}
 
-              {/* Hundförare markers from hunt invitation data */}
+              {/* Hundförare markers - bulletproof approach */}
               {hundForare.map((hundforare, index) => {
-                // Assign test positions within the actual Bergvik hunting area
                 const hundforarePositions = [
-                  { lat: 59.292, lng: 18.385 }, // Magnus Svensson - within hunting boundary
-                  { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
+                  { lat: 59.292, lng: 18.385 },
+                  { lat: 59.295, lng: 18.390 }
                 ];
                 const position = hundforarePositions[index] || hundforarePositions[0];
                 
-                // Validate coordinates before rendering
-                if (isNaN(position.lat) || isNaN(position.lng)) {
+                if (!Number.isFinite(position.lat) || !Number.isFinite(position.lng) ||
+                    position.lat < -90 || position.lat > 90 || 
+                    position.lng < -180 || position.lng > 180) {
                   return null;
                 }
                 
                 return (
                   <Marker
-                    key={`hundforare-${hundforare.id}`}
+                    key={`hundforare-${hundforare.id}-${index}`}
                     position={[position.lat, position.lng]}
-                    icon={L.icon({
-                      iconUrl: 'data:image/svg+xml;base64,' + btoa(`
-                        <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
-                          <circle cx="23" cy="23" r="20" fill="red" stroke="white" stroke-width="3"/>
-                          <text x="23" y="28" text-anchor="middle" fill="white" font-size="16" font-weight="bold" font-family="Arial">H</text>
+                    icon={new L.Icon({
+                      iconUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+                          <circle cx="20" cy="20" r="18" fill="red" stroke="white" stroke-width="2"/>
+                          <text x="20" y="25" text-anchor="middle" fill="white" font-size="14" font-weight="bold">H</text>
                         </svg>
                       `),
-                      iconSize: [46, 46],
-                      iconAnchor: [23, 23]
+                      iconSize: [40, 40],
+                      iconAnchor: [20, 20],
+                      className: 'hundforare-icon'
                     })}
-                  >
-                    <Popup>Hundförare: {hundforare.name}</Popup>
-                  </Marker>
+                  />
                 );
               })}
 
@@ -879,18 +887,19 @@ export default function HuntNavigation({
                 
                 return (
                   <Marker
-                    key={stand.id}
+                    key={`stand-${stand.id}`}
                     position={[stand.latitude, stand.longitude]}
-                    icon={L.icon({
-                      iconUrl: 'data:image/svg+xml;base64,' + btoa(`
-                        <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
-                          <circle cx="23" cy="23" r="20" fill="black" stroke="white" stroke-width="3"/>
-                          <circle cx="23" cy="23" r="8" fill="white"/>
-                          <circle cx="23" cy="23" r="4" fill="black"/>
+                    icon={new L.Icon({
+                      iconUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+                          <circle cx="20" cy="20" r="18" fill="black" stroke="white" stroke-width="2"/>
+                          <circle cx="20" cy="20" r="6" fill="white"/>
+                          <circle cx="20" cy="20" r="3" fill="black"/>
                         </svg>
                       `),
-                      iconSize: [46, 46],
-                      iconAnchor: [23, 23]
+                      iconSize: [40, 40],
+                      iconAnchor: [20, 20],
+                      className: 'hunter-stand-icon'
                     })}
                   />
                 );
