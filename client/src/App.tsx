@@ -69,9 +69,16 @@ function App() {
   
   try {
     return (
-      <div style={{ minHeight: '100vh' }}>
-        <Router />
-      </div>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <HuntingModeProvider>
+            <div style={{ minHeight: '100vh' }}>
+              <Router />
+            </div>
+            <Toaster />
+          </HuntingModeProvider>
+        </TooltipProvider>
+      </QueryClientProvider>
     );
   } catch (error) {
     console.error('App component error:', error);

@@ -2,10 +2,20 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle, Eye, EyeOff, Map, Satellite } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react-leaflet';
+import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
+interface HuntParticipant {
+  id: number;
+  name: string;
+  email: string;
+  role: 'Skytt' | 'Hundförare' | 'Drev';
+  assignedStands?: any[];
+}
+
 interface HuntNavigationProps {
+  huntId?: number;
   user: {
     firstName: string;
     lastName: string;
@@ -33,11 +43,21 @@ interface HuntNavigationProps {
 }
 
 export default function HuntNavigation({
+  huntId = 25, // Default to active hunt for testing
   user,
   huntData,
   onMenuToggle,
   onNavigateToPass
 }: HuntNavigationProps) {
+  // Fetch hunt participants (including Hundförare)
+  const { data: participants = [] } = useQuery<HuntParticipant[]>({
+    queryKey: [`/api/mobile-hunt/${huntId}/participants`],
+    enabled: !!huntId
+  });
+
+  // Get Hundförare from participants
+  const hundForare = participants.filter(p => p.role === 'Hundförare');
+
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [showOverlay, setShowOverlay] = useState(true);
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
@@ -362,24 +382,33 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
           
-          // Check for Hundförare proximity (test position: 60.2620, 18.5907)
-          const hundForarePosition = { lat: 60.2620, lng: 18.5907 };
-          const distanceToHundForare = calculateDistance(
-            newLocation.lat, 
-            newLocation.lng, 
-            hundForarePosition.lat, 
-            hundForarePosition.lng
-          );
-          
-          if (distanceToHundForare <= 100 && !hundForareWarning?.show) {
-            // Trigger Hundförare proximity warning
-            setHundForareWarning({ show: true, name: 'Magnus Svensson' });
-            setWarningBlink(3); // Blink orange border 3 times
+          // Check for Hundförare proximity using real participant data
+          if (hundForare.length > 0) {
+            const hundforarePositions = [
+              { lat: 60.2620, lng: 18.5907 }, // Magnus Svensson
+              { lat: 60.2615, lng: 18.5912 }, // Lars Andersson
+            ];
             
-            // Hide warning after 5 seconds
-            setTimeout(() => {
-              setHundForareWarning(null);
-            }, 5000);
+            hundForare.forEach((hundforare, index) => {
+              const position = hundforarePositions[index] || hundforarePositions[0];
+              const distanceToHundForare = calculateDistance(
+                newLocation.lat, 
+                newLocation.lng, 
+                position.lat, 
+                position.lng
+              );
+              
+              if (distanceToHundForare <= 100 && !hundForareWarning?.show) {
+                // Trigger Hundförare proximity warning
+                setHundForareWarning({ show: true, name: hundforare.name });
+                setWarningBlink(3); // Blink orange border 3 times
+                
+                // Hide warning after 5 seconds
+                setTimeout(() => {
+                  setHundForareWarning(null);
+                }, 5000);
+              }
+            });
           }
           
           // Only center map when user explicitly clicks "Find My Location" button
@@ -744,6 +773,31 @@ export default function HuntNavigation({
                 </Marker>
               )}
 
+              {/* Hundförare markers from hunt invitation data */}
+              {hundForare.map((hundforare, index) => {
+                // Assign test positions near the hunt area for Hundförare
+                const hundforarePositions = [
+                  { lat: 60.2620, lng: 18.5907 }, // Magnus Svensson
+                  { lat: 60.2615, lng: 18.5912 }, // Lars Andersson
+                ];
+                const position = hundforarePositions[index] || hundforarePositions[0];
+                
+                return (
+                  <Marker
+                    key={`hundforare-${hundforare.id}`}
+                    position={[position.lat, position.lng]}
+                    icon={L.divIcon({
+                      className: 'hundforare-marker',
+                      html: `<div style="background: red; color: white; padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.5);">H</div>`,
+                      iconSize: [46, 46],
+                      iconAnchor: [23, 23]
+                    })}
+                  >
+                    <Popup>Hundförare: {hundforare.name}</Popup>
+                  </Marker>
+                );
+              })}
+
               {/* Navigation line disabled for circular compass mode */}
 
               {/* Show all hunting stands at all times for safety and coordination */}
@@ -821,125 +875,7 @@ export default function HuntNavigation({
                 );
               })}
 
-              {/* Hundförare markers - always visible for safety */}
-              <Marker
-                position={[60.2620, 18.5907]} // Close to user for testing
-                icon={L.divIcon({
-                  className: 'hundforare-marker-with-label',
-                  html: `
-                    <div style="
-                      display: flex;
-                      flex-direction: column;
-                      align-items: center;
-                      pointer-events: auto;
-                      z-index: 10000 !important;
-                      cursor: pointer;
-                    ">
-                      <!-- Hundförare marker circle with red background -->
-                      <div style="
-                        background-color: #dc2626; 
-                        width: 28px; 
-                        height: 28px; 
-                        border-radius: 50%; 
-                        border: 3px solid white; 
-                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        position: relative;
-                        margin-bottom: 2px;
-                      ">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
-                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
-                      </div>
-                      
-                      <!-- Hundförare label - always visible -->
-                      <div style="
-                        background: rgba(220, 38, 38, 0.9);
-                        color: white;
-                        padding: 4px 8px;
-                        border-radius: 6px;
-                        border: 1px solid white;
-                        font-family: 'Rockwell', serif;
-                        font-size: 11px;
-                        font-weight: bold;
-                        line-height: 1.2;
-                        text-align: center;
-                        white-space: nowrap;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                        min-width: 80px;
-                        display: block;
-                      ">
-                        <div>Magnus Svensson</div>
-                        <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
-                      </div>
-                    </div>
-                  `,
-                  iconSize: [90, 60],
-                  iconAnchor: [45, 30]
-                })}
-              />
 
-              {/* Second Hundförare marker for testing multiple handlers */}
-              <Marker
-                position={[60.2618, 18.5905]} // Slightly different position
-                icon={L.divIcon({
-                  className: 'hundforare-marker-with-label',
-                  html: `
-                    <div style="
-                      display: flex;
-                      flex-direction: column;
-                      align-items: center;
-                      pointer-events: auto;
-                      z-index: 10000 !important;
-                      cursor: pointer;
-                    ">
-                      <!-- Hundförare marker circle with red background -->
-                      <div style="
-                        background-color: #dc2626; 
-                        width: 28px; 
-                        height: 28px; 
-                        border-radius: 50%; 
-                        border: 3px solid white; 
-                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        position: relative;
-                        margin-bottom: 2px;
-                      ">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
-                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                        </svg>
-                      </div>
-                      
-                      <!-- Hundförare label - always visible -->
-                      <div style="
-                        background: rgba(220, 38, 38, 0.9);
-                        color: white;
-                        padding: 4px 8px;
-                        border-radius: 6px;
-                        border: 1px solid white;
-                        font-family: 'Rockwell', serif;
-                        font-size: 11px;
-                        font-weight: bold;
-                        line-height: 1.2;
-                        text-align: center;
-                        white-space: nowrap;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                        min-width: 80px;
-                        display: block;
-                      ">
-                        <div>Lars Andersson</div>
-                        <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
-                      </div>
-                    </div>
-                  `,
-                  iconSize: [90, 60],
-                  iconAnchor: [45, 30]
-                })}
-              />
 
             </MapContainer>
           ) : (

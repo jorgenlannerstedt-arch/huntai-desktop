@@ -2083,6 +2083,28 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  app.get("/api/mobile-hunt/:huntId/participants", async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+
+      // Get all participants for this hunt invitation
+      const participants = await db.select({
+        id: huntInvitationRecipients.id,
+        name: huntInvitationRecipients.recipientName,
+        email: huntInvitationRecipients.recipientEmail,
+        role: huntInvitationRecipients.recipientRole,
+        assignedStands: huntInvitationRecipients.assignedStands
+      })
+        .from(huntInvitationRecipients)
+        .where(eq(huntInvitationRecipients.invitationId, parseInt(huntId)));
+
+      res.json(participants);
+    } catch (error) {
+      console.error("Error fetching hunt participants:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
   // Hunt likes routes
   app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
     try {
