@@ -82,6 +82,7 @@ export default function HuntNavigation({
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
+  const [huntStartBlink, setHuntStartBlink] = useState(0);
 
 
   const [deviceHeading, setDeviceHeading] = useState(0);
@@ -613,9 +614,19 @@ export default function HuntNavigation({
             // Showing Huntbase usage options
           }, 3000);
           
-          // Start hunt officially after 5 seconds
+          // Start hunt officially after 5 seconds and trigger text blinking
           setTimeout(() => {
             setHuntOfficiallyStarted(true);
+            
+            // Start blinking animation - 3 blinks
+            setHuntStartBlink(1);
+            
+            // Blink pattern: on->off->on->off->on->off (3 blinks total)
+            setTimeout(() => setHuntStartBlink(2), 500);  // Off after 0.5s
+            setTimeout(() => setHuntStartBlink(3), 1000); // On after 1s
+            setTimeout(() => setHuntStartBlink(4), 1500); // Off after 1.5s
+            setTimeout(() => setHuntStartBlink(5), 2000); // On after 2s
+            setTimeout(() => setHuntStartBlink(0), 2500); // Off after 2.5s (end)
           }, 5000);
         }, 2000);
       } else {
@@ -1163,8 +1174,18 @@ export default function HuntNavigation({
                     {huntStarted && !huntOfficiallyStarted && (
                       <button
                         onClick={() => {
-                          // Development: Hunt leader officially starting hunt
+                          // Development: Hunt leader officially starting hunt with blink effect
                           setHuntOfficiallyStarted(true);
+                          
+                          // Start blinking animation - 3 blinks
+                          setHuntStartBlink(1);
+                          
+                          // Blink pattern: on->off->on->off->on->off (3 blinks total)
+                          setTimeout(() => setHuntStartBlink(2), 500);  // Off after 0.5s
+                          setTimeout(() => setHuntStartBlink(3), 1000); // On after 1s
+                          setTimeout(() => setHuntStartBlink(4), 1500); // Off after 1.5s
+                          setTimeout(() => setHuntStartBlink(5), 2000); // On after 2s
+                          setTimeout(() => setHuntStartBlink(0), 2500); // Off after 2.5s (end)
                         }}
                         className="bg-green-500 hover:bg-green-600 text-white text-xs px-2 py-1 rounded"
                         style={{ fontFamily: 'Rockwell, serif' }}
@@ -1205,9 +1226,11 @@ export default function HuntNavigation({
                     <div>
                       <div className="flex items-center text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
                         <MessageCircle className="w-5 h-5 mr-2" />
-                        {huntOfficiallyStarted ? 'Jakten har startat' : 
-                         huntStarted ? 'Jakten startar inom kort' : 
-                         huntbaseMode !== 'none' ? 'Du har anlänt!' : 'Anmäler ankomst...'}
+                        <span className={huntOfficiallyStarted && huntStartBlink % 2 === 0 ? 'opacity-30' : 'opacity-100'}>
+                          {huntOfficiallyStarted ? 'Jakten har startat' : 
+                           huntStarted ? 'Jakten startar inom kort' : 
+                           huntbaseMode !== 'none' ? 'Du har anlänt!' : 'Anmäler ankomst...'}
+                        </span>
                       </div>
                       {/* Show pass confirmation dialog first for security */}
                       {showPassConfirmation && (
