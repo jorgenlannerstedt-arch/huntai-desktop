@@ -747,7 +747,7 @@ export default function HuntNavigation({
               )}
 
               {/* User location marker with direction indicator */}
-              {userLocation && (
+              {userLocation && !isNaN(userLocation.lat) && !isNaN(userLocation.lng) && (
                 <Marker 
                   position={[userLocation.lat, userLocation.lng]}
                   icon={L.divIcon({
@@ -795,6 +795,11 @@ export default function HuntNavigation({
                   { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
                 ];
                 const position = hundforarePositions[index] || hundforarePositions[0];
+                
+                // Validate coordinates before rendering
+                if (isNaN(position.lat) || isNaN(position.lng)) {
+                  return null;
+                }
                 
                 return (
                   <Marker
@@ -889,6 +894,11 @@ export default function HuntNavigation({
                 
                 // Skip user's own marker to prevent compass blocking
                 if (isUserStand) return null;
+                
+                // Validate coordinates before rendering
+                if (isNaN(stand.latitude) || isNaN(stand.longitude)) {
+                  return null;
+                }
                 
                 // Determine pass text based on arrival status
                 const passText = stand.name; // Other hunters always show their assigned pass
