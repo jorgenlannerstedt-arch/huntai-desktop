@@ -117,6 +117,32 @@ export default function HuntNavigation({
     }
   }, [weatherLoading]);
 
+  // Cleanup effect for map and intervals
+  useEffect(() => {
+    return () => {
+      // Cleanup map reference
+      if (mapRef.current) {
+        try {
+          mapRef.current.remove();
+          mapRef.current = null;
+        } catch (error) {
+          console.error('Error cleaning up map:', error);
+        }
+      }
+      
+      // Cleanup intervals
+      if (gpsUpdateInterval) {
+        clearInterval(gpsUpdateInterval);
+      }
+      if (hunterLabelTimeout) {
+        clearTimeout(hunterLabelTimeout);
+      }
+      if (windAnimationRef.current) {
+        cancelAnimationFrame(windAnimationRef.current);
+      }
+    };
+  }, []);
+
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
     const handleOffline = () => setIsOnline(false);
@@ -712,6 +738,7 @@ export default function HuntNavigation({
       <div className="absolute inset-0 z-0">
           {huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
+              key={`map-${huntId}-${huntbaseMode}`}
               center={[huntData.location.latitude, huntData.location.longitude]}
               zoom={huntbaseMode === 'full' ? 16 : 14}
               className="w-full h-full"
