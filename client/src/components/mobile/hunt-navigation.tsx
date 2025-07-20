@@ -820,7 +820,8 @@ export default function HuntNavigation({
                           flex-direction: column;
                           align-items: center;
                           pointer-events: auto;
-                          z-index: 10000 !important;
+                          z-index: 50 !important;
+                          position: relative;
                           cursor: pointer;
                         ">
                           <!-- Hundförare marker circle -->
