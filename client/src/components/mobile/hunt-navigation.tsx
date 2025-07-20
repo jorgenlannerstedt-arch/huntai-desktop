@@ -1209,8 +1209,14 @@ export default function HuntNavigation({
               }}
             >
               {/* Range circles - 100m (50% of radius) and 200m (100% of radius) */}
-              <div className="absolute inset-[25%] rounded-full border border-white/20 pointer-events-none"></div>
-              <div className="absolute inset-1 rounded-full border border-white/20 pointer-events-none"></div>
+              <div className="absolute inset-[25%] rounded-full border border-white/20 pointer-events-none relative">
+                {/* 100m marker */}
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+              </div>
+              <div className="absolute inset-1 rounded-full border border-white/20 pointer-events-none relative">
+                {/* 200m marker */}
+                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+              </div>
               
               {/* Cardinal directions */}
               <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
@@ -1237,9 +1243,7 @@ export default function HuntNavigation({
                 <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45 pointer-events-none"></div>
               </div>
               
-              {/* Distance rings labels */}
-              <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-full text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
-              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+
               
               {/* Hundförare markers inside compass - ALWAYS SHOW FOR TESTING */}
               <div 
