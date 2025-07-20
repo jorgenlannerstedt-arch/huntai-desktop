@@ -788,12 +788,15 @@ export default function HuntNavigation({
 
               {/* Hundförare markers from hunt invitation data */}
               {hundForare.map((hundforare, index) => {
-                // Assign test positions within the actual Bergvik hunting area
-                const hundforarePositions = [
-                  { lat: 59.292, lng: 18.385 }, // Magnus Svensson - within hunting boundary
-                  { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
-                ];
-                const position = hundforarePositions[index] || hundforarePositions[0];
+                // Use actual assigned hunting stand positions from invitation data
+                const assignedStand = huntData.huntingStands?.find(stand => 
+                  hundforare.assignedStands && hundforare.assignedStands.includes(stand.name)
+                );
+                
+                // If no assigned stand, skip this hundforare
+                if (!assignedStand) return null;
+                
+                const position = { lat: assignedStand.latitude, lng: assignedStand.longitude };
                 
                 return (
                   <Marker
