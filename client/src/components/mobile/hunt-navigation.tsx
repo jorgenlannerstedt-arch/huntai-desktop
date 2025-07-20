@@ -140,9 +140,9 @@ export default function HuntNavigation({
         });
       }
       
-      // Auto-trigger Hundförare warning for demonstration after 3 seconds
+      // Auto-trigger Hundförare warning for demonstration after hunt starts
       setTimeout(() => {
-        if (hundForare.length > 0) {
+        if (hundForare.length > 0 && huntStarted) {
           setHundForareWarning({ show: true, name: hundForare[0].name || 'Magnus Svensson' });
           setWarningBlink(3);
           
@@ -151,7 +151,7 @@ export default function HuntNavigation({
             setHundForareWarning(null);
           }, 5000);
         }
-      }, 3000);
+      }, 8000); // Trigger after hunt starts (which happens at 5 seconds)
     }, 1000);
 
     // Animate content in from top
@@ -411,8 +411,8 @@ export default function HuntNavigation({
                 position.lng
               );
               
-              if (distanceToHundForare <= 100 && !hundForareWarning?.show) {
-                // Trigger Hundförare proximity warning
+              if (distanceToHundForare <= 100 && !hundForareWarning?.show && huntStarted) {
+                // Trigger Hundförare proximity warning only during active hunt
                 setHundForareWarning({ show: true, name: hundforare.name });
                 setWarningBlink(3); // Blink orange border 3 times
                 
@@ -1210,12 +1210,12 @@ export default function HuntNavigation({
             >
               {/* Range circles - 100m (50% of radius) and 200m (100% of radius) */}
               <div className="absolute inset-[25%] rounded-full border border-white/20 pointer-events-none relative">
-                {/* 100m marker */}
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+                {/* 100m marker - positioned along the circle curve */}
+                <div className="absolute top-[-8px] left-1/2 transform -translate-x-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
               </div>
               <div className="absolute inset-1 rounded-full border border-white/20 pointer-events-none relative">
-                {/* 200m marker */}
-                <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+                {/* 200m marker - positioned along the circle curve */}
+                <div className="absolute top-[-8px] left-1/2 transform -translate-x-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               </div>
               
               {/* Cardinal directions */}
@@ -1254,10 +1254,10 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '2px' }}>
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
                   H
                 </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
                   Magnus
                 </div>
               </div>
@@ -1270,10 +1270,10 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '2px' }}>
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
                   H
                 </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
                   Lars
                 </div>
               </div>
