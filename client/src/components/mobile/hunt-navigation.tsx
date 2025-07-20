@@ -1247,7 +1247,7 @@ export default function HuntNavigation({
                            huntStarted ? 'Jakten startar inom kort' : 
                            showAnkomstMessage ? 'Anmäler ankomst...' :
                            passConfirmed ? 'Du har anlänt!' : 
-                           'Inväntar ankomst till pass'}
+                           'Inväntar bekräftelse'}
                         </span>
                       </div>
                       {/* Show pass confirmation dialog first for security */}
