@@ -800,10 +800,57 @@ export default function HuntNavigation({
                     key={`hundforare-${hundforare.id}`}
                     position={[position.lat, position.lng]}
                     icon={L.divIcon({
-                      className: 'hundforare-marker',
-                      html: `<div style="background: red; color: white; padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.5);">H</div>`,
-                      iconSize: [46, 46],
-                      iconAnchor: [23, 23]
+                      className: 'hundforare-marker-with-label',
+                      html: `
+                        <div style="
+                          display: flex;
+                          flex-direction: column;
+                          align-items: center;
+                          pointer-events: auto;
+                          z-index: 10000 !important;
+                          cursor: pointer;
+                        ">
+                          <!-- Hundförare marker circle -->
+                          <div style="
+                            background: red; 
+                            color: white; 
+                            width: 40px; 
+                            height: 40px; 
+                            border-radius: 50%; 
+                            display: flex; 
+                            align-items: center; 
+                            justify-content: center; 
+                            font-weight: bold; 
+                            border: 3px solid white; 
+                            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+                            padding-top: 2px;
+                          ">H</div>
+                          
+                          <!-- Hundförare label - ALWAYS VISIBLE for safety -->
+                          <div style="
+                            background: rgba(255, 0, 0, 0.9);
+                            color: white;
+                            padding: 4px 8px;
+                            border-radius: 6px;
+                            font-size: 12px;
+                            font-weight: bold;
+                            margin-top: 4px;
+                            border: 1px solid white;
+                            font-family: 'Rockwell', serif;
+                            line-height: 1.2;
+                            text-align: center;
+                            white-space: nowrap;
+                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            min-width: 80px;
+                            display: block !important;
+                          ">
+                            <div>${hundforare.name.split(' ')[0]}</div>
+                            <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                          </div>
+                        </div>
+                      `,
+                      iconSize: [90, 70],
+                      iconAnchor: [45, 35]
                     })}
                   >
                     <Popup>Hundförare: {hundforare.name}</Popup>
