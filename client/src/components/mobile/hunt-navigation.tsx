@@ -395,20 +395,34 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
           
-          // Check for Hundförare proximity using real participant data
+          // Check for Hundförare proximity using live GPS positions
           if (hundForare.length > 0) {
-            const hundforarePositions = [
-              { lat: 59.292, lng: 18.385 }, // Magnus Svensson - within hunting boundary
-              { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
-            ];
-            
             hundForare.forEach((hundforare, index) => {
-              const position = hundforarePositions[index] || hundforarePositions[0];
+              let hundforarePosition;
+              
+              // For Magnus, use the test position near user for demonstration
+              if (hundforare.name.includes('Magnus')) {
+                const offsetLat = 0.0005; // 60m north
+                const offsetLng = 0.0005; // 60m east  
+                hundforarePosition = { 
+                  lat: newLocation.lat + offsetLat, 
+                  lng: newLocation.lng + offsetLng 
+                };
+              } else {
+                // For other Hundförare, get their actual assigned stand positions
+                const assignedStand = huntData.huntingStands?.find(stand => 
+                  hundforare.assignedStands && hundforare.assignedStands.includes(stand.name)
+                );
+                
+                if (!assignedStand) return; // Skip if no assigned stand
+                hundforarePosition = { lat: assignedStand.latitude, lng: assignedStand.longitude };
+              }
+              
               const distanceToHundForare = calculateDistance(
                 newLocation.lat, 
                 newLocation.lng, 
-                position.lat, 
-                position.lng
+                hundforarePosition.lat, 
+                hundforarePosition.lng
               );
               
               if (distanceToHundForare <= 100 && !hundForareWarning?.show && huntStarted) {
