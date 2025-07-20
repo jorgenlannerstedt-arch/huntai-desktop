@@ -908,7 +908,7 @@ export default function HuntNavigation({
             className="text-sm font-bold"
             style={{ fontFamily: 'Rockwell, serif' }}
           >
-            ⚠️ Hundförare i närhet: {hundForareWarning.name}
+            ⚠️ Hundförare i närheten: {hundForareWarning.name.split(' ')[0]}
           </div>
         </div>
       )}
