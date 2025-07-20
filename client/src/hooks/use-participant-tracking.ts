@@ -15,31 +15,37 @@ interface ParticipantLocation {
 
 export function useParticipantTracking(huntId: number, userId: string) {
   const [participantLocations, setParticipantLocations] = useState<Map<string, ParticipantLocation>>(new Map());
+  const [isConnected, setIsConnected] = useState(false);
+  const [useWebSocket, setUseWebSocket] = useState(true);
   const wsRef = useRef<WebSocket | null>(null);
   const queryClient = useQueryClient();
 
   // Mutation to send location updates
   const sendLocationMutation = useMutation({
     mutationFn: async (location: { latitude: number; longitude: number; accuracy?: number }) => {
-      return apiRequest(`/api/mobile-hunt/${huntId}/location`, {
+      const response = await fetch(`/api/mobile-hunt/${huntId}/location`, {
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
           ...location,
           timestamp: new Date().toISOString(),
         }),
       });
+      return response.json();
     },
   });
 
-  // Query to get current participant locations
+  // Query to get current participant locations - more frequent polling when WebSocket is disabled
   const { data: currentLocations } = useQuery({
     queryKey: [`/api/mobile-hunt/${huntId}/locations`],
-    refetchInterval: 10000, // Fallback polling every 10 seconds
+    refetchInterval: useWebSocket ? 10000 : 3000, // Faster polling when WebSocket disabled
   });
 
   // Initialize participant locations from API
   useEffect(() => {
-    if (currentLocations) {
+    if (currentLocations && Array.isArray(currentLocations)) {
       const locationMap = new Map<string, ParticipantLocation>();
       currentLocations.forEach((location: ParticipantLocation) => {
         locationMap.set(location.hunterId, location);
@@ -48,31 +54,45 @@ export function useParticipantTracking(huntId: number, userId: string) {
     }
   }, [currentLocations]);
 
-  // WebSocket connection for real-time updates
+  // WebSocket connection for real-time updates (with mobile fallback)
   useEffect(() => {
+    if (!useWebSocket) return;
+
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const wsUrl = `${protocol}//${window.location.host}/ws`;
     
-    wsRef.current = new WebSocket(wsUrl);
-    
-    wsRef.current.onopen = () => {
-      // Register for hunt-specific updates
-      const message = JSON.stringify({
-        type: 'register_hunt',
-        huntId: huntId,
-        userId: userId,
-      });
-      wsRef.current?.send(message);
-    };
-    
-    wsRef.current.onmessage = (event) => {
-      const data = JSON.parse(event.data);
+    try {
+      wsRef.current = new WebSocket(wsUrl);
       
-      if (data.type === 'participant_location_update' && data.huntId === huntId) {
-        const { participantId, location } = data;
+      wsRef.current.onopen = () => {
+        setIsConnected(true);
+        // Register for hunt-specific updates
+        const message = JSON.stringify({
+          type: 'register_hunt',
+          huntId: huntId,
+          userId: userId,
+        });
+        wsRef.current?.send(message);
+      };
+      
+      wsRef.current.onclose = () => {
+        setIsConnected(false);
+      };
+
+      wsRef.current.onerror = (error) => {
+        console.error('WebSocket error:', error);
+        setIsConnected(false);
+        setUseWebSocket(false); // Fall back to HTTP polling
+      };
+      
+      wsRef.current.onmessage = (event) => {
+        const data = JSON.parse(event.data);
         
-        setParticipantLocations(prev => {
-          const newMap = new Map(prev);
+        if (data.type === 'participant_location_update' && data.huntId === huntId) {
+          const { participantId, location } = data;
+          
+          setParticipantLocations(prev => {
+            const newMap = new Map(prev);
           newMap.set(participantId, {
             hunterId: participantId,
             latitude: location.latitude,
@@ -89,18 +109,19 @@ export function useParticipantTracking(huntId: number, userId: string) {
           exact: false 
         });
       }
-    };
-
-    wsRef.current.onerror = (error) => {
-      console.error('WebSocket error:', error);
-    };
+    } catch (error) {
+      console.error('Failed to create WebSocket connection:', error);
+      setIsConnected(false);
+      setUseWebSocket(false);
+    }
 
     return () => {
       if (wsRef.current) {
         wsRef.current.close();
+        setIsConnected(false);
       }
     };
-  }, [huntId, userId, queryClient]);
+  }, [huntId, userId, queryClient, useWebSocket]);
 
   // Function to send location update
   const sendLocationUpdate = (latitude: number, longitude: number, accuracy?: number) => {
@@ -133,7 +154,7 @@ export function useParticipantTracking(huntId: number, userId: string) {
     sendLocationUpdate,
     getParticipantLocation,
     getAllParticipantLocations,
-    isConnected: wsRef.current?.readyState === WebSocket.OPEN,
+    isConnected,
     isSendingLocation: sendLocationMutation.isPending,
   };
 }

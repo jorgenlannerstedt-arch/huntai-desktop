@@ -10,15 +10,77 @@ interface TestTrackingProps {
 
 export function TestTracking({ huntId, userId }: TestTrackingProps) {
   const [isSharing, setIsSharing] = useState(false);
-  const [simulatedPosition, setSimulatedPosition] = useState({ lat: 59.290707, lng: 18.388554 });
+  const [currentPosition, setCurrentPosition] = useState({ lat: 59.290707, lng: 18.388554 });
+  const [useRealGPS, setUseRealGPS] = useState(false);
   const participantTracking = useParticipantTracking(huntId, userId);
 
-  // Simulate movement for testing
+  // Get real GPS position
+  const getRealGPSPosition = (): Promise<{ lat: number; lng: number }> => {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('Geolocation not supported'));
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          resolve({
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          });
+        },
+        (error) => {
+          console.error('GPS Error:', error);
+          reject(error);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000
+        }
+      );
+    });
+  };
+
+  // Real GPS tracking for iPhone
+  const startRealGPSTracking = async () => {
+    try {
+      const position = await getRealGPSPosition();
+      setCurrentPosition(position);
+      setUseRealGPS(true);
+      setIsSharing(true);
+
+      // Send real GPS updates every 3 seconds
+      const trackingInterval = setInterval(async () => {
+        try {
+          const newPosition = await getRealGPSPosition();
+          setCurrentPosition(newPosition);
+          participantTracking.sendLocationUpdate(newPosition.lat, newPosition.lng, 10);
+        } catch (error) {
+          console.error('GPS update failed:', error);
+        }
+      }, 3000);
+
+      // Clean up after 60 seconds
+      setTimeout(() => {
+        clearInterval(trackingInterval);
+        setIsSharing(false);
+        setUseRealGPS(false);
+      }, 60000);
+    } catch (error) {
+      console.error('Failed to start GPS tracking:', error);
+      // Fallback to simulated movement
+      simulateMovement();
+    }
+  };
+
+  // Simulate movement for testing when GPS not available
   const simulateMovement = () => {
     setIsSharing(true);
+    setUseRealGPS(false);
     
     const moveInterval = setInterval(() => {
-      setSimulatedPosition(prev => ({
+      setCurrentPosition(prev => ({
         lat: prev.lat + (Math.random() - 0.5) * 0.001, // Random movement within ~100m
         lng: prev.lng + (Math.random() - 0.5) * 0.001
       }));
@@ -26,7 +88,7 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
 
     // Send location updates
     const trackingInterval = setInterval(() => {
-      setSimulatedPosition(current => {
+      setCurrentPosition(current => {
         participantTracking.sendLocationUpdate(current.lat, current.lng, 10);
         return current;
       });
@@ -54,31 +116,48 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
           </div>
           
           <div className="space-y-2">
-            <div className="text-sm font-medium">WebSocket Status:</div>
+            <div className="text-sm font-medium">Connection Status:</div>
             <div className={`px-2 py-1 rounded text-xs ${
               participantTracking.isConnected 
                 ? 'bg-green-100 text-green-800' 
-                : 'bg-red-100 text-red-800'
+                : 'bg-yellow-100 text-yellow-800'
             }`}>
-              {participantTracking.isConnected ? 'Connected' : 'Disconnected'}
+              {participantTracking.isConnected ? '🟢 WebSocket Connected' : '🔄 HTTP Polling Mode'}
+            </div>
+            <div className="text-xs text-gray-500">
+              {participantTracking.isConnected 
+                ? 'Real-time updates via WebSocket'
+                : 'Fallback mode - updates every 3 seconds'}
             </div>
           </div>
 
           <div className="space-y-2">
             <div className="text-sm font-medium">Current Position:</div>
             <div className="text-xs bg-gray-100 p-2 rounded">
-              Lat: {simulatedPosition.lat.toFixed(6)}<br/>
-              Lng: {simulatedPosition.lng.toFixed(6)}
+              Lat: {currentPosition.lat.toFixed(6)}<br/>
+              Lng: {currentPosition.lng.toFixed(6)}
+              {useRealGPS && <div className="text-green-600 mt-1">📍 Using Real GPS</div>}
             </div>
           </div>
 
-          <Button 
-            onClick={simulateMovement}
-            disabled={isSharing}
-            className="w-full"
-          >
-            {isSharing ? 'Sharing Live Position...' : 'Start Position Sharing Test'}
-          </Button>
+          <div className="space-y-2">
+            <Button 
+              onClick={startRealGPSTracking}
+              disabled={isSharing}
+              className="w-full bg-green-600 hover:bg-green-700"
+            >
+              {isSharing && useRealGPS ? 'Sharing Real GPS Position...' : '📍 Share Real iPhone GPS (60s)'}
+            </Button>
+            
+            <Button 
+              onClick={simulateMovement}
+              disabled={isSharing}
+              className="w-full"
+              variant="outline"
+            >
+              {isSharing && !useRealGPS ? 'Sharing Simulated Position...' : '🎯 Simulate Movement (30s)'}
+            </Button>
+          </div>
 
           <div className="space-y-2">
             <div className="text-sm font-medium">
