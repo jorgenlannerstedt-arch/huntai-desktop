@@ -858,7 +858,27 @@ export default function HuntNavigation({
                 );
               })}
 
-              {/* Navigation line disabled for circular compass mode */}
+              {/* Navigation line to assigned pass when navigating */}
+              {navigationMode && userLocation && huntData.huntingStands && (
+                (() => {
+                  const userStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
+                  if (userStand && !hasArrived) {
+                    return (
+                      <Polyline
+                        positions={[
+                          [userLocation.latitude, userLocation.longitude],
+                          [userStand.latitude, userStand.longitude]
+                        ]}
+                        color="#3b82f6"
+                        weight={3}
+                        opacity={0.7}
+                        dashArray="10, 5"
+                      />
+                    );
+                  }
+                  return null;
+                })()
+              )}
 
               {/* Show all hunting stands at all times for safety and coordination */}
               {huntData.huntingStands?.map((stand) => {
@@ -1299,10 +1319,18 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
+                <div className="w-4 h-4 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border border-white shadow-lg" style={{ paddingTop: '2px', fontSize: '10px' }}>
                   H
                 </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
+                <div 
+                  className="absolute top-5 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" 
+                  style={{ 
+                    fontFamily: 'Rockwell, serif', 
+                    paddingTop: '1px', 
+                    fontSize: '10px',
+                    display: showHunterLabels ? 'block' : 'none'
+                  }}
+                >
                   Magnus
                 </div>
               </div>
@@ -1315,10 +1343,18 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
+                <div className="w-4 h-4 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border border-white shadow-lg" style={{ paddingTop: '2px', fontSize: '10px' }}>
                   H
                 </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
+                <div 
+                  className="absolute top-5 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" 
+                  style={{ 
+                    fontFamily: 'Rockwell, serif', 
+                    paddingTop: '1px', 
+                    fontSize: '10px',
+                    display: showHunterLabels ? 'block' : 'none'
+                  }}
+                >
                   Lars
                 </div>
               </div>
@@ -1462,9 +1498,9 @@ export default function HuntNavigation({
               title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
             >
               {showHunterLabels ? (
-                <span className="material-symbols-outlined text-black" style={{ fontSize: '20px' }}>sell</span>
+                <span className="material-symbols-outlined text-black" style={{ fontSize: '20px' }}>label</span>
               ) : (
-                <EyeOff className="w-5 h-5 text-black" />
+                <span className="material-symbols-outlined text-black" style={{ fontSize: '20px' }}>label_off</span>
               )}
             </button>
             
