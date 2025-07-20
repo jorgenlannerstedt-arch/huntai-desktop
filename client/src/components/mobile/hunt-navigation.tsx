@@ -1241,52 +1241,38 @@ export default function HuntNavigation({
               <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-full text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
               <div className="absolute top-1 left-1/2 transform -translate-x-1/2 text-white/60 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               
-              {/* Hundförare markers inside compass */}
-              {userLocation && hundForare.length > 0 && hundForare.map((hundforare, index) => {
-                console.log('Rendering compass Hundförare:', hundforare, 'Index:', index);
-                const hundforarePositions = [
-                  { lat: 59.292, lng: 18.385 }, // Magnus Svensson 
-                  { lat: 59.295, lng: 18.390 }, // Lars Andersson
-                ];
-                const position = hundforarePositions[index] || hundforarePositions[0];
-                
-                // Calculate relative position to user (in compass coordinates)
-                const deltaLat = position.lat - userLocation.lat;
-                const deltaLng = position.lng - userLocation.lng;
-                
-                // Convert to compass coordinates (approximate distance in meters)
-                const metersPerDegree = 111000; // Rough conversion
-                const distanceX = deltaLng * metersPerDegree * Math.cos(userLocation.lat * Math.PI / 180);
-                const distanceY = deltaLat * metersPerDegree;
-                
-                // Convert meters to pixels (200m = compassSize/2 radius)
-                const pixelsPerMeter = (compassSize / 2) / 200;
-                const compassX = distanceX * pixelsPerMeter;
-                const compassY = -distanceY * pixelsPerMeter; // Negative because screen Y increases downward
-                
-                // Only show if within 200m radius
-                const distance = Math.sqrt(compassX * compassX + compassY * compassY);
-                if (distance > compassSize / 2) return null;
-                
-                return (
-                  <div 
-                    key={`compass-hundforare-${hundforare.id}`}
-                    className="absolute pointer-events-none z-30"
-                    style={{
-                      left: `calc(50% + ${compassX}px)`,
-                      top: `calc(50% + ${compassY}px)`,
-                      transform: 'translate(-50%, -50%)'
-                    }}
-                  >
-                    <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg">
-                      H
-                    </div>
-                    <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
-                      {hundforare.name.split(' ')[0]}
-                    </div>
-                  </div>
-                );
-              })}
+              {/* Hundförare markers inside compass - ALWAYS SHOW FOR TESTING */}
+              <div 
+                className="absolute pointer-events-none z-30"
+                style={{
+                  left: `calc(50% + 40px)`, // Test position - 40px right of center
+                  top: `calc(50% - 30px)`,  // Test position - 30px above center
+                  transform: 'translate(-50%, -50%)'
+                }}
+              >
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg">
+                  H
+                </div>
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Magnus
+                </div>
+              </div>
+              
+              <div 
+                className="absolute pointer-events-none z-30"
+                style={{
+                  left: `calc(50% - 50px)`, // Test position - 50px left of center
+                  top: `calc(50% + 40px)`,  // Test position - 40px below center
+                  transform: 'translate(-50%, -50%)'
+                }}
+              >
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg">
+                  H
+                </div>
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Lars
+                </div>
+              </div>
             </div>
             
 
