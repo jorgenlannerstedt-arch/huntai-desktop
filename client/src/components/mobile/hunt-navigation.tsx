@@ -781,10 +781,18 @@ export default function HuntNavigation({
                 }
               />
               
-              {/* Jaktmark boundary */}
-              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length > 0 && 
-               huntData.boundary.every(coord => Array.isArray(coord) && coord.length >= 2) && (
+              {/* Jaktmark boundary - bulletproof validation */}
+              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length >= 3 && 
+               huntData.boundary.every(coord => 
+                 Array.isArray(coord) && 
+                 coord.length >= 2 && 
+                 Number.isFinite(coord[0]) && 
+                 Number.isFinite(coord[1]) &&
+                 coord[0] >= -90 && coord[0] <= 90 &&
+                 coord[1] >= -180 && coord[1] <= 180
+               ) && (
                 <Polygon
+                  key={`boundary-${huntId}`}
                   positions={huntData.boundary}
                   color="#f97316"
                   weight={2}
@@ -846,17 +854,29 @@ export default function HuntNavigation({
                 );
               })}
 
-              {/* Navigation line to assigned pass when navigating */}
-              {navigationMode && userLocation && huntData.huntingStands && (
+              {/* Navigation line - bulletproof validation */}
+              {navigationMode && userLocation && huntData.huntingStands && !hasArrived && (
                 (() => {
                   const userStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-                  if (userStand && !hasArrived) {
+                  
+                  // Validate all coordinates before creating polyline
+                  if (userStand && 
+                      Number.isFinite(userLocation.lat) && Number.isFinite(userLocation.lng) &&
+                      Number.isFinite(userStand.latitude) && Number.isFinite(userStand.longitude) &&
+                      userLocation.lat >= -90 && userLocation.lat <= 90 &&
+                      userLocation.lng >= -180 && userLocation.lng <= 180 &&
+                      userStand.latitude >= -90 && userStand.latitude <= 90 &&
+                      userStand.longitude >= -180 && userStand.longitude <= 180) {
+                    
+                    const positions = [
+                      [userLocation.lat, userLocation.lng],
+                      [userStand.latitude, userStand.longitude]
+                    ];
+                    
                     return (
                       <Polyline
-                        positions={[
-                          [userLocation.latitude, userLocation.longitude],
-                          [userStand.latitude, userStand.longitude]
-                        ]}
+                        key={`navigation-${huntId}`}
+                        positions={positions}
                         color="#3b82f6"
                         weight={3}
                         opacity={0.7}
@@ -868,8 +888,15 @@ export default function HuntNavigation({
                 })()
               )}
 
-              {/* Show all hunting stands at all times for safety and coordination */}
+              {/* Hunting stands - bulletproof validation */}
               {huntData.huntingStands?.map((stand) => {
+                // Validate stand coordinates first
+                if (!Number.isFinite(stand.latitude) || !Number.isFinite(stand.longitude) ||
+                    stand.latitude < -90 || stand.latitude > 90 ||
+                    stand.longitude < -180 || stand.longitude > 180) {
+                  return null;
+                }
+                
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
                 const hunterName = isUserStand ? 'Du' : 'Erik Johansson';
@@ -877,13 +904,7 @@ export default function HuntNavigation({
                 // Skip user's own marker to prevent compass blocking
                 if (isUserStand) return null;
                 
-                // Validate coordinates before rendering
-                if (isNaN(stand.latitude) || isNaN(stand.longitude)) {
-                  return null;
-                }
-                
-                // Determine pass text based on arrival status
-                const passText = stand.name; // Other hunters always show their assigned pass
+                const passText = stand.name;
                 
                 return (
                   <Marker
