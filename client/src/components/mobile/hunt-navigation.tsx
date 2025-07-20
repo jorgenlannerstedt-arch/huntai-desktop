@@ -97,6 +97,8 @@ export default function HuntNavigation({
   const [showHunterLabels, setShowHunterLabels] = useState(true);
   const [showViewOptions, setShowViewOptions] = useState(false);
   const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
+  const [showDebugPanel, setShowDebugPanel] = useState(false);
+  const [debugLogs, setDebugLogs] = useState<string[]>([]);
 
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
@@ -201,7 +203,27 @@ export default function HuntNavigation({
         // On some devices, we may need to subtract 360 - heading to get correct rotation
         setDeviceHeading(360 - heading); // Inverted for correct compass direction
         
-        console.log('Device orientation:', heading, 'Adjusted:', 360 - heading);
+        // Enhanced cross-platform compass debugging
+        const timestamp = new Date().toLocaleTimeString();
+        const deviceInfo = {
+          iOS: navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad'),
+          Android: navigator.userAgent.includes('Android'),
+          browser: navigator.userAgent.includes('Safari') ? 'Safari' : 
+                  navigator.userAgent.includes('Chrome') ? 'Chrome' :
+                  navigator.userAgent.includes('Firefox') ? 'Firefox' : 'Other'
+        };
+        
+        console.log(`[COMPASS-${timestamp}] Device Orientation:`, {
+          rawHeading: heading,
+          adjustedHeading: 360 - heading,
+          deviceInfo: deviceInfo,
+          compassAccuracy: (event as any).webkitCompassAccuracy || 'N/A',
+          magneticHeading: event.alpha,
+          trueHeading: event.alpha, // Platform-specific calibration may be needed
+          beta: event.beta, // Front-to-back tilt
+          gamma: event.gamma, // Left-to-right tilt
+          absolute: (event as any).absolute || false
+        });
       }
     };
 
@@ -302,7 +324,22 @@ export default function HuntNavigation({
     const baseZoom = 16;
     const baseSize = 320;
     const zoomDiff = zoom - baseZoom;
-    return Math.round(baseSize * Math.pow(2, zoomDiff));
+    const calculatedSize = Math.round(baseSize * Math.pow(2, zoomDiff));
+    
+    // Enhanced compass accuracy debugging for iPhone testing
+    const timestamp = new Date().toLocaleTimeString();
+    console.log(`[COMPASS-ACCURACY-${timestamp}] 200m Radius Calculation:`, {
+      currentZoom: zoom,
+      baseZoom: baseZoom,
+      zoomDifference: zoomDiff,
+      basePixelSize: baseSize,
+      calculatedPixelRadius: calculatedSize,
+      expectedRealWorldRadius: '200m',
+      scaleRatio: `1px = ${(200 / calculatedSize * 2).toFixed(2)}m`,
+      compassAccuracyTest: calculatedSize === 320 ? 'PERFECT (at zoom 16)' : 'SCALED'
+    });
+    
+    return calculatedSize;
   };
 
   // Calculate user's screen position for compass overlay
@@ -459,12 +496,44 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
 
+          // Enhanced cross-platform GPS debugging
+          const timestamp = new Date().toLocaleTimeString();
+          const deviceInfo = {
+            iOS: navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad'),
+            Android: navigator.userAgent.includes('Android'),
+            Safari: navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome'),
+            Chrome: navigator.userAgent.includes('Chrome'),
+            Firefox: navigator.userAgent.includes('Firefox'),
+            Edge: navigator.userAgent.includes('Edge')
+          };
+          
+          console.log(`[GPS-${timestamp}] Position Update:`, {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            accuracy: `${position.coords.accuracy}m`,
+            heading: position.coords.heading || 'N/A',
+            speed: position.coords.speed ? `${position.coords.speed}m/s` : 'N/A',
+            altitude: position.coords.altitude ? `${position.coords.altitude}m` : 'N/A',
+            deviceInfo: deviceInfo,
+            huntbaseMode: huntbaseMode,
+            isInitial: isInitial,
+            timestamp: position.timestamp
+          });
+
           // Send live location update to other participants
           participantTracking.sendLocationUpdate(
             position.coords.latitude,
             position.coords.longitude,
             position.coords.accuracy
           );
+
+          // Log participant tracking status for multi-user testing
+          console.log(`[MULTIUSER-${timestamp}] Sent location to ${participantTracking.connectedParticipants?.length || 0} participants:`, {
+            huntId: huntId,
+            userId: user.firstName + user.lastName,
+            activeConnections: participantTracking.connectedParticipants,
+            sentData: { lat: position.coords.latitude, lng: position.coords.longitude, accuracy: position.coords.accuracy }
+          });
           
           // Check for Hundförare proximity using live GPS positions
           if (hundForare.length > 0) {
@@ -504,11 +573,23 @@ export default function HuntNavigation({
                 hundforarePosition.lng
               );
               
+              // Log Hundförare proximity for testing
+              console.log(`[SAFETY-${timestamp}] Hundförare ${hundforare.name} distance: ${distanceToHundForare.toFixed(1)}m`, {
+                hundforareName: hundforare.name,
+                distance: distanceToHundForare,
+                userPosition: newLocation,
+                hundforarePosition: hundforarePosition,
+                huntStarted: huntStarted,
+                warningTriggered: distanceToHundForare <= 100
+              });
+
               if (distanceToHundForare <= 100 && !hundForareWarning?.show && huntStarted) {
                 // Trigger Hundförare proximity warning only during active hunt
                 const firstName = hundforare.name.split(' ')[0]; // Extract first name
                 setHundForareWarning({ show: true, name: firstName });
                 setWarningBlink(3); // Blink orange border 3 times
+                
+                console.log(`[SAFETY-ALERT-${timestamp}] Proximity warning triggered for ${firstName} at ${distanceToHundForare.toFixed(1)}m`);
                 
                 // Hide warning after 5 seconds
                 setTimeout(() => {

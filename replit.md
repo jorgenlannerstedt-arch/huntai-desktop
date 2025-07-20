@@ -488,12 +488,13 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Mobile UI Standards
 
-**Cross-Platform Compatibility:** All mobile features must work on both iOS and Android devices. This includes:
-- Device orientation/compass functionality (DeviceOrientationEvent API)
-- GPS tracking and location services
-- Push notifications and permissions
-- Touch interactions and gestures
-- Browser compatibility (Safari, Chrome, Firefox on mobile)
-- Hardware access (camera, sensors, etc.)
+**Cross-Platform Compatibility:** All mobile features must work across iOS, Android, and various operating systems. This includes:
+- Device orientation/compass functionality (DeviceOrientationEvent API with fallbacks)
+- GPS tracking and location services (Geolocation API with error handling)
+- Push notifications and permissions (with browser-specific implementations)
+- Touch interactions and gestures (universal touch events)
+- Browser compatibility (Safari, Chrome, Firefox, Edge on all mobile platforms)
+- Hardware access (camera, sensors, etc. with progressive enhancement)
+- Operating system variations (iOS Safari, Android Chrome, various mobile browsers)
 
 **Button Text Alignment:** Mobile buttons using Rockwell serif font require `paddingTop: '4px'` for proper text centering within 52px height buttons. This alignment has been tested and confirmed for optimal visual balance on mobile devices.
