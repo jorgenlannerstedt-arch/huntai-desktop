@@ -2375,12 +2375,41 @@ export class DatabaseStorage implements IStorage {
   }) {
     const { huntId, participantId, latitude, longitude, accuracy, timestamp } = data;
 
+    // First, find the active hunt that corresponds to this hunt invitation
+    const activeHunt = await db.select({
+      id: activeHunts.id
+    })
+    .from(activeHunts)
+    .where(eq(activeHunts.invitationId, huntId))
+    .limit(1);
+
+    if (activeHunt.length === 0) {
+      throw new Error(`No active hunt found for invitation ID ${huntId}`);
+    }
+
+    const activeHuntId = activeHunt[0].id;
+
+    // Get user information to populate required hunterName field
+    const user = await db.select({
+      username: users.username,
+      firstName: users.firstName,
+      lastName: users.lastName
+    })
+    .from(users)
+    .where(eq(users.id, participantId))
+    .limit(1);
+
+    const hunterName = user.length > 0 
+      ? user[0].username || `${user[0].firstName || ''} ${user[0].lastName || ''}`.trim() || 'Okänd jägare'
+      : 'Okänd jägare';
+
     // Use upsert to update existing location or create new one
     const [location] = await db
       .insert(hunterLocations)
       .values({
-        activeHuntId: huntId,
+        activeHuntId: activeHuntId,
         hunterId: participantId,
+        hunterName,
         latitude,
         longitude,
         accuracy,
@@ -2401,6 +2430,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getParticipantLocations(huntId: number) {
+    // First find the active hunt ID from the invitation ID
+    const activeHunt = await db.select({
+      id: activeHunts.id
+    })
+    .from(activeHunts)
+    .where(eq(activeHunts.invitationId, huntId))
+    .limit(1);
+
+    if (activeHunt.length === 0) {
+      return [];
+    }
+
+    const activeHuntId = activeHunt[0].id;
+
     const locations = await db
       .select({
         hunterId: hunterLocations.hunterId,
@@ -2414,7 +2457,7 @@ export class DatabaseStorage implements IStorage {
       })
       .from(hunterLocations)
       .leftJoin(users, eq(hunterLocations.hunterId, users.id))
-      .where(eq(hunterLocations.activeHuntId, huntId))
+      .where(eq(hunterLocations.activeHuntId, activeHuntId))
       .orderBy(hunterLocations.lastUpdateTime);
 
     return locations;

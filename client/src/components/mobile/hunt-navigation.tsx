@@ -142,6 +142,28 @@ export default function HuntNavigation({
           lat: 59.290707, // Use Bergvik center coordinates
           lng: 18.388554
         });
+      } else {
+        // Start continuous location tracking for compass position updates
+        const watchId = navigator.geolocation.watchPosition(
+          (position) => {
+            const newLocation = {
+              lat: position.coords.latitude,
+              lng: position.coords.longitude
+            };
+            setUserLocation(newLocation);
+          },
+          (error) => console.error('Location tracking error:', error),
+          { 
+            enableHighAccuracy: true, 
+            timeout: 10000, 
+            maximumAge: 5000 
+          }
+        );
+        
+        // Store watchId for cleanup
+        return () => {
+          navigator.geolocation.clearWatch(watchId);
+        };
       }
       
       // Auto-trigger Hundförare warning for demonstration after hunt starts
@@ -303,20 +325,29 @@ export default function HuntNavigation({
       
       // Weather data fetching disabled for debugging
       
-      // Listen for map movements
+      // Listen for map movements to update compass position
       const map = mapRef.current;
       const onMove = () => {
         updateUserScreenPosition();
         updateHunterLabelPosition();
       };
       
+      // Update compass position when map moves or user location changes
+      const onLocationUpdate = () => {
+        updateUserScreenPosition();
+      };
+      
       map.on('move', onMove);
       map.on('zoom', onMove);
+      map.on('moveend', onLocationUpdate);
+      map.on('zoomend', onLocationUpdate);
       map.on('click', handleMapClick);
       
       return () => {
         map.off('move', onMove);
         map.off('zoom', onMove);
+        map.off('moveend', onLocationUpdate);
+        map.off('zoomend', onLocationUpdate);
         map.off('click', handleMapClick);
       };
     }
