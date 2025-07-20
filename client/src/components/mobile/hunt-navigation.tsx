@@ -1181,34 +1181,7 @@ export default function HuntNavigation({
                       </button>
                     )}
                     
-                    {/* Hunt Leader Start Button - Only show after hunt started but not officially started */}
-                    {huntStarted && !huntOfficiallyStarted && (
-                      <button
-                        onClick={() => {
-                          // Development: Hunt leader officially starting hunt with blink effect
-                          setHuntOfficiallyStarted(true);
-                          
-                          // Start blinking animation - 5 blinks
-                          setHuntStartBlink(1);
-                          
-                          // Blink pattern: on->off->on->off->on->off->on->off->on->off (5 blinks total)
-                          setTimeout(() => setHuntStartBlink(2), 400);  // Off after 0.4s
-                          setTimeout(() => setHuntStartBlink(3), 800);  // On after 0.8s
-                          setTimeout(() => setHuntStartBlink(4), 1200); // Off after 1.2s
-                          setTimeout(() => setHuntStartBlink(5), 1600); // On after 1.6s
-                          setTimeout(() => setHuntStartBlink(6), 2000); // Off after 2.0s
-                          setTimeout(() => setHuntStartBlink(7), 2400); // On after 2.4s
-                          setTimeout(() => setHuntStartBlink(8), 2800); // Off after 2.8s
-                          setTimeout(() => setHuntStartBlink(9), 3200); // On after 3.2s
-                          setTimeout(() => setHuntStartBlink(10), 3600); // Off after 3.6s
-                          setTimeout(() => setHuntStartBlink(0), 4000); // End after 4.0s
-                        }}
-                        className="bg-green-500 hover:bg-green-600 text-white text-xs px-2 py-1 rounded"
-                        style={{ fontFamily: 'Rockwell, serif' }}
-                      >
-                        Jaktledare startar
-                      </button>
-                    )}
+
                   </div>
                   
                   {/* Pass name line - different layout for arrived vs navigating */}
