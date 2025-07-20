@@ -385,8 +385,8 @@ export default function HuntNavigation({
           // Check for Hundförare proximity using real participant data
           if (hundForare.length > 0) {
             const hundforarePositions = [
-              { lat: 60.2620, lng: 18.5907 }, // Magnus Svensson
-              { lat: 60.2615, lng: 18.5912 }, // Lars Andersson
+              { lat: 59.292, lng: 18.385 }, // Magnus Svensson - within hunting boundary
+              { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
             ];
             
             hundForare.forEach((hundforare, index) => {
@@ -775,10 +775,10 @@ export default function HuntNavigation({
 
               {/* Hundförare markers from hunt invitation data */}
               {hundForare.map((hundforare, index) => {
-                // Assign test positions near the hunt area for Hundförare
+                // Assign test positions within the actual Bergvik hunting area
                 const hundforarePositions = [
-                  { lat: 60.2620, lng: 18.5907 }, // Magnus Svensson
-                  { lat: 60.2615, lng: 18.5912 }, // Lars Andersson
+                  { lat: 59.292, lng: 18.385 }, // Magnus Svensson - within hunting boundary
+                  { lat: 59.295, lng: 18.390 }, // Lars Andersson - within hunting boundary
                 ];
                 const position = hundforarePositions[index] || hundforarePositions[0];
                 
