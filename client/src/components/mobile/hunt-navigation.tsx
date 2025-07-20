@@ -82,7 +82,7 @@ export default function HuntNavigation({
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
   const [gpsUpdateInterval, setGpsUpdateInterval] = useState<NodeJS.Timeout | null>(null);
-  const [showSignalFrame, setShowSignalFrame] = useState(false);
+
 
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [hundForareWarning, setHundForareWarning] = useState<{show: boolean; name: string} | null>(null);
@@ -613,15 +613,9 @@ export default function HuntNavigation({
             // Showing Huntbase usage options
           }, 3000);
           
-          // Start hunt officially after 5 seconds and trigger faster signal frame
+          // Start hunt officially after 5 seconds
           setTimeout(() => {
             setHuntOfficiallyStarted(true);
-            setShowSignalFrame(true);
-            
-            // Show signal frame for 5 seconds (faster than before)
-            setTimeout(() => {
-              setShowSignalFrame(false);
-            }, 5000);
           }, 5000);
         }, 2000);
       } else {
@@ -789,18 +783,7 @@ export default function HuntNavigation({
 
   return (
     <div className={`fixed inset-0 bg-white overflow-hidden ${warningBlink > 0 ? 'orange-frame-blink' : ''}`}>
-      {/* Signal Frame - Orange border around entire interface for important events */}
-      {showSignalFrame && (
-        <div 
-          className="absolute inset-0 z-[100] pointer-events-none"
-          style={{
-            border: '6px solid #ea580c',
-            borderRadius: '0px',
-            boxShadow: '0 0 20px rgba(234, 88, 12, 0.5), inset 0 0 20px rgba(234, 88, 12, 0.2)',
-            animation: 'pulse 2s infinite'
-          }}
-        />
-      )}
+
       {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
       {huntbaseMode === 'minimal' && (
         <div 
