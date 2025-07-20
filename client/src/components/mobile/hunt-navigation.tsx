@@ -285,9 +285,9 @@ export default function HuntNavigation({
     }
   }, [userLocation, updateHunterLabelPosition, handleMapClick]);
 
-  // Wind particle animation system - TEMPORARILY DISABLED
+  // Wind particle animation system
   useEffect(() => {
-    if (false && !huntStarted || !userScreenPosition) return;
+    if (!huntStarted || !userScreenPosition) return;
 
     const createWindParticle = () => {
       const id = Math.random().toString(36).substr(2, 9);
@@ -362,8 +362,8 @@ export default function HuntNavigation({
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
           
-          // Check for Hundförare proximity (test position: 60.2619, 18.5906)
-          const hundForarePosition = { lat: 60.2619, lng: 18.5906 };
+          // Check for Hundförare proximity (test position: 60.2620, 18.5907)
+          const hundForarePosition = { lat: 60.2620, lng: 18.5907 };
           const distanceToHundForare = calculateDistance(
             newLocation.lat, 
             newLocation.lng, 
@@ -821,17 +821,125 @@ export default function HuntNavigation({
                 );
               })}
 
-              {/* SIMPLIFIED TEST: Basic red circle marker */}
+              {/* Hundförare markers - always visible for safety */}
               <Marker
-                position={[60.2619, 18.5906]}
+                position={[60.2620, 18.5907]} // Close to user for testing
                 icon={L.divIcon({
-                  className: 'simple-test-marker',
-                  html: `<div style="background: red; width: 50px; height: 50px; border-radius: 50%; border: 5px solid yellow; z-index: 99999;">TEST</div>`,
-                  iconSize: [60, 60],
-                  iconAnchor: [30, 30]
+                  className: 'hundforare-marker-with-label',
+                  html: `
+                    <div style="
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      pointer-events: auto;
+                      z-index: 10000 !important;
+                      cursor: pointer;
+                    ">
+                      <!-- Hundförare marker circle with red background -->
+                      <div style="
+                        background-color: #dc2626; 
+                        width: 28px; 
+                        height: 28px; 
+                        border-radius: 50%; 
+                        border: 3px solid white; 
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        position: relative;
+                        margin-bottom: 2px;
+                      ">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
+                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                      </div>
+                      
+                      <!-- Hundförare label - always visible -->
+                      <div style="
+                        background: rgba(220, 38, 38, 0.9);
+                        color: white;
+                        padding: 4px 8px;
+                        border-radius: 6px;
+                        border: 1px solid white;
+                        font-family: 'Rockwell', serif;
+                        font-size: 11px;
+                        font-weight: bold;
+                        line-height: 1.2;
+                        text-align: center;
+                        white-space: nowrap;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        min-width: 80px;
+                        display: block;
+                      ">
+                        <div>Magnus Svensson</div>
+                        <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                      </div>
+                    </div>
+                  `,
+                  iconSize: [90, 60],
+                  iconAnchor: [45, 30]
                 })}
               />
 
+              {/* Second Hundförare marker for testing multiple handlers */}
+              <Marker
+                position={[60.2618, 18.5905]} // Slightly different position
+                icon={L.divIcon({
+                  className: 'hundforare-marker-with-label',
+                  html: `
+                    <div style="
+                      display: flex;
+                      flex-direction: column;
+                      align-items: center;
+                      pointer-events: auto;
+                      z-index: 10000 !important;
+                      cursor: pointer;
+                    ">
+                      <!-- Hundförare marker circle with red background -->
+                      <div style="
+                        background-color: #dc2626; 
+                        width: 28px; 
+                        height: 28px; 
+                        border-radius: 50%; 
+                        border: 3px solid white; 
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        position: relative;
+                        margin-bottom: 2px;
+                      ">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" style="pointer-events: none;">
+                          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                      </div>
+                      
+                      <!-- Hundförare label - always visible -->
+                      <div style="
+                        background: rgba(220, 38, 38, 0.9);
+                        color: white;
+                        padding: 4px 8px;
+                        border-radius: 6px;
+                        border: 1px solid white;
+                        font-family: 'Rockwell', serif;
+                        font-size: 11px;
+                        font-weight: bold;
+                        line-height: 1.2;
+                        text-align: center;
+                        white-space: nowrap;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                        min-width: 80px;
+                        display: block;
+                      ">
+                        <div>Lars Andersson</div>
+                        <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                      </div>
+                    </div>
+                  `,
+                  iconSize: [90, 60],
+                  iconAnchor: [45, 30]
+                })}
+              />
 
             </MapContainer>
           ) : (
@@ -1198,8 +1306,8 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Wind Particle Animation - TEMPORARILY DISABLED to test Hundförare marker visibility */}
-      {false && huntStarted && userScreenPosition && (
+      {/* Wind Particle Animation - Re-enabled now that Hundförare markers are visible */}
+      {huntStarted && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
