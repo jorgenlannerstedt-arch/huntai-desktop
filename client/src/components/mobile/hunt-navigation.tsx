@@ -191,42 +191,66 @@ export default function HuntNavigation({
         // Convert to 0-360 degrees and adjust for compass heading
         let heading = event.alpha;
         if (heading < 0) heading += 360;
-        setDeviceHeading(heading);
-        // Device heading updated silently
+        
+        // For iOS, we need to adjust for the difference between magneticHeading and trueHeading
+        // On some devices, we may need to subtract 360 - heading to get correct rotation
+        setDeviceHeading(360 - heading); // Inverted for correct compass direction
+        
+        console.log('Device orientation:', heading, 'Adjusted:', 360 - heading);
       }
     };
 
     // Setup device orientation for all devices
-    if (typeof DeviceOrientationEvent !== 'undefined') {
-      // Check if permission is needed (iOS 13+ Safari)
-      if ('requestPermission' in DeviceOrientationEvent) {
-        (DeviceOrientationEvent as any).requestPermission()
-          .then((permissionState: string) => {
+    const setupDeviceOrientation = async () => {
+      if (typeof DeviceOrientationEvent !== 'undefined') {
+        // Check if permission is needed (iOS 13+ Safari)
+        if ('requestPermission' in DeviceOrientationEvent) {
+          try {
+            const permissionState = await (DeviceOrientationEvent as any).requestPermission();
             if (permissionState === 'granted') {
               window.addEventListener('deviceorientation', handleDeviceOrientation);
-              // Device orientation permission granted (iOS)
+              console.log('Device orientation permission granted (iOS)');
             } else {
-              // Device orientation permission denied
+              console.log('Device orientation permission denied');
+              // Try without permission for older iOS versions
+              window.addEventListener('deviceorientation', handleDeviceOrientation);
             }
-          })
-          .catch((error: any) => {
+          } catch (error) {
             console.error('Error requesting device orientation permission:', error);
             // Fallback: try to add listener anyway
             window.addEventListener('deviceorientation', handleDeviceOrientation);
-          });
+          }
+        } else {
+          // For all other devices (Android, desktop, older iOS)
+          window.addEventListener('deviceorientation', handleDeviceOrientation);
+          console.log('Device orientation listener added (non-iOS)');
+        }
       } else {
-        // For all other devices (Android, desktop, older iOS)
-        window.addEventListener('deviceorientation', handleDeviceOrientation);
-        // Device orientation listener added (non-iOS)
+        console.log('DeviceOrientationEvent not supported');
       }
-    } else {
-      // DeviceOrientationEvent not supported
+    };
+
+    // Also try deviceorientationabsolute for better accuracy on some devices
+    const handleDeviceOrientationAbsolute = (event: any) => {
+      if (event.alpha !== null) {
+        let heading = event.alpha;
+        if (heading < 0) heading += 360;
+        setDeviceHeading(heading); // Use direct heading for absolute
+        console.log('Device orientation absolute:', heading);
+      }
+    };
+
+    if ('ondeviceorientationabsolute' in window) {
+      window.addEventListener('deviceorientationabsolute', handleDeviceOrientationAbsolute);
     }
+
+    setupDeviceOrientation();
 
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
+      window.removeEventListener('deviceorientationabsolute', handleDeviceOrientationAbsolute);
       if (gpsUpdateInterval) {
         clearInterval(gpsUpdateInterval);
       }
@@ -1378,13 +1402,33 @@ export default function HuntNavigation({
               <div 
                 className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
                 style={{
-                  transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`
+                  transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`,
+                  transition: 'transform 0.1s ease-out' // Smooth rotation animation
                 }}
               >
                 {/* Direction line - starts from center and goes to edge of circle */}
-                <div className="w-0.5 bg-red-500 origin-bottom pointer-events-none" style={{ height: `${compassSize / 2}px`, marginTop: '4px' }}></div>
+                <div 
+                  className="bg-red-500 origin-bottom pointer-events-none" 
+                  style={{ 
+                    width: '3px', 
+                    height: `${compassSize / 2 - 10}px`, 
+                    marginTop: '10px',
+                    borderRadius: '2px'
+                  }}
+                ></div>
                 {/* Arrow at end - positioned at tip of line */}
-                <div className="absolute -top-1 -left-1 w-2 h-2 bg-red-500 transform rotate-45 pointer-events-none"></div>
+                <div 
+                  className="absolute bg-red-500 pointer-events-none" 
+                  style={{
+                    top: '-2px',
+                    left: '-4px',
+                    width: '0',
+                    height: '0',
+                    borderLeft: '5px solid transparent',
+                    borderRight: '5px solid transparent',
+                    borderBottom: '8px solid #ef4444'
+                  }}
+                ></div>
               </div>
               
 
