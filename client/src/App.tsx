@@ -32,6 +32,7 @@ import MobileAppSimple from "@/pages/mobile-app-simple";
 import MobileBasic from "@/pages/mobile-basic";
 import MobileShowcase from "@/pages/mobile-showcase";
 import HuntNavigationTest from "@/pages/hunt-navigation-test";
+import { TestTracking } from "@/components/mobile/test-tracking";
 
 function Router() {
   console.log('Router component rendered');
@@ -43,6 +44,9 @@ function Router() {
       <Route path="/mobile" component={MobileBasic} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
+      <Route path="/test-tracking">
+        {() => <TestTracking huntId={25} userId="test-user-123" />}
+      </Route>
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
