@@ -788,15 +788,25 @@ export default function HuntNavigation({
 
               {/* Hundförare markers from hunt invitation data */}
               {hundForare.map((hundforare, index) => {
-                // Use actual assigned hunting stand positions from invitation data
-                const assignedStand = huntData.huntingStands?.find(stand => 
-                  hundforare.assignedStands && hundforare.assignedStands.includes(stand.name)
-                );
-                
-                // If no assigned stand, skip this hundforare
-                if (!assignedStand) return null;
-                
-                const position = { lat: assignedStand.latitude, lng: assignedStand.longitude };
+                // For Magnus, place him within compass range for demonstration
+                let position;
+                if (hundforare.name.includes('Magnus') && userLocation) {
+                  // Place Magnus 80m northeast of user position (within 100m warning range)
+                  const offsetLat = 0.0007; // approximately 80m north
+                  const offsetLng = 0.0007; // approximately 80m east
+                  position = { 
+                    lat: userLocation.lat + offsetLat, 
+                    lng: userLocation.lng + offsetLng 
+                  };
+                } else {
+                  // Use actual assigned hunting stand positions for other Hundförare
+                  const assignedStand = huntData.huntingStands?.find(stand => 
+                    hundforare.assignedStands && hundforare.assignedStands.includes(stand.name)
+                  );
+                  
+                  if (!assignedStand) return null;
+                  position = { lat: assignedStand.latitude, lng: assignedStand.longitude };
+                }
                 
                 return (
                   <Marker
@@ -1290,38 +1300,7 @@ export default function HuntNavigation({
               
 
               
-              {/* Hundförare markers inside compass - ALWAYS SHOW FOR TESTING */}
-              <div 
-                className="absolute pointer-events-none z-30"
-                style={{
-                  left: `calc(50% + 40px)`, // Test position - 40px right of center
-                  top: `calc(50% - 30px)`,  // Test position - 30px above center
-                  transform: 'translate(-50%, -50%)'
-                }}
-              >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
-                  H
-                </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-normal" style={{ fontFamily: 'Rockwell, serif', fontSize: '11px', textShadow: '1px 1px 2px rgba(0,0,0,0.8)' }}>
-                  Magnus
-                </div>
-              </div>
-              
-              <div 
-                className="absolute pointer-events-none z-30"
-                style={{
-                  left: `calc(50% - 50px)`, // Test position - 50px left of center
-                  top: `calc(50% + 40px)`,  // Test position - 40px below center
-                  transform: 'translate(-50%, -50%)'
-                }}
-              >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
-                  H
-                </div>
-                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-normal" style={{ fontFamily: 'Rockwell, serif', fontSize: '11px', textShadow: '1px 1px 2px rgba(0,0,0,0.8)' }}>
-                  Lars
-                </div>
-              </div>
+
             </div>
             
 
