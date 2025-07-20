@@ -1225,8 +1225,8 @@ export default function HuntNavigation({
                   {hasArrived && (
                     <div>
                       <div className="flex items-center text-lg text-white/80 mt-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                        <MessageCircle className="w-5 h-5 mr-2" />
-                        <span className={huntOfficiallyStarted && huntStartBlink % 2 === 0 ? 'opacity-30' : 'opacity-100'}>
+                        <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(-2px)' }} />
+                        <span className={huntOfficiallyStarted && huntStartBlink > 0 && huntStartBlink % 2 === 0 ? 'opacity-30' : 'opacity-100'}>
                           {huntOfficiallyStarted ? 'Jakten har startat' : 
                            huntStarted ? 'Jakten startar inom kort' : 
                            huntbaseMode !== 'none' ? 'Du har anlänt!' : 'Anmäler ankomst...'}
