@@ -618,15 +618,20 @@ export default function HuntNavigation({
           setTimeout(() => {
             setHuntOfficiallyStarted(true);
             
-            // Start blinking animation - 3 blinks
+            // Start blinking animation - 5 blinks
             setHuntStartBlink(1);
             
-            // Blink pattern: on->off->on->off->on->off (3 blinks total)
-            setTimeout(() => setHuntStartBlink(2), 500);  // Off after 0.5s
-            setTimeout(() => setHuntStartBlink(3), 1000); // On after 1s
-            setTimeout(() => setHuntStartBlink(4), 1500); // Off after 1.5s
-            setTimeout(() => setHuntStartBlink(5), 2000); // On after 2s
-            setTimeout(() => setHuntStartBlink(0), 2500); // Off after 2.5s (end)
+            // Blink pattern: on->off->on->off->on->off->on->off->on->off (5 blinks total)
+            setTimeout(() => setHuntStartBlink(2), 400);  // Off after 0.4s
+            setTimeout(() => setHuntStartBlink(3), 800);  // On after 0.8s
+            setTimeout(() => setHuntStartBlink(4), 1200); // Off after 1.2s
+            setTimeout(() => setHuntStartBlink(5), 1600); // On after 1.6s
+            setTimeout(() => setHuntStartBlink(6), 2000); // Off after 2.0s
+            setTimeout(() => setHuntStartBlink(7), 2400); // On after 2.4s
+            setTimeout(() => setHuntStartBlink(8), 2800); // Off after 2.8s
+            setTimeout(() => setHuntStartBlink(9), 3200); // On after 3.2s
+            setTimeout(() => setHuntStartBlink(10), 3600); // Off after 3.6s
+            setTimeout(() => setHuntStartBlink(0), 4000); // End after 4.0s
           }, 5000);
         }, 2000);
       } else {
@@ -1177,15 +1182,20 @@ export default function HuntNavigation({
                           // Development: Hunt leader officially starting hunt with blink effect
                           setHuntOfficiallyStarted(true);
                           
-                          // Start blinking animation - 3 blinks
+                          // Start blinking animation - 5 blinks
                           setHuntStartBlink(1);
                           
-                          // Blink pattern: on->off->on->off->on->off (3 blinks total)
-                          setTimeout(() => setHuntStartBlink(2), 500);  // Off after 0.5s
-                          setTimeout(() => setHuntStartBlink(3), 1000); // On after 1s
-                          setTimeout(() => setHuntStartBlink(4), 1500); // Off after 1.5s
-                          setTimeout(() => setHuntStartBlink(5), 2000); // On after 2s
-                          setTimeout(() => setHuntStartBlink(0), 2500); // Off after 2.5s (end)
+                          // Blink pattern: on->off->on->off->on->off->on->off->on->off (5 blinks total)
+                          setTimeout(() => setHuntStartBlink(2), 400);  // Off after 0.4s
+                          setTimeout(() => setHuntStartBlink(3), 800);  // On after 0.8s
+                          setTimeout(() => setHuntStartBlink(4), 1200); // Off after 1.2s
+                          setTimeout(() => setHuntStartBlink(5), 1600); // On after 1.6s
+                          setTimeout(() => setHuntStartBlink(6), 2000); // Off after 2.0s
+                          setTimeout(() => setHuntStartBlink(7), 2400); // On after 2.4s
+                          setTimeout(() => setHuntStartBlink(8), 2800); // Off after 2.8s
+                          setTimeout(() => setHuntStartBlink(9), 3200); // On after 3.2s
+                          setTimeout(() => setHuntStartBlink(10), 3600); // Off after 3.6s
+                          setTimeout(() => setHuntStartBlink(0), 4000); // End after 4.0s
                         }}
                         className="bg-green-500 hover:bg-green-600 text-white text-xs px-2 py-1 rounded"
                         style={{ fontFamily: 'Rockwell, serif' }}
