@@ -828,7 +828,7 @@ export default function HuntNavigation({
                           
                           <!-- Hundförare label - ALWAYS VISIBLE for safety -->
                           <div style="
-                            background: rgba(255, 0, 0, 0.9);
+                            background: rgba(0, 0, 0, 0.8);
                             color: white;
                             padding: 4px 8px;
                             border-radius: 6px;
