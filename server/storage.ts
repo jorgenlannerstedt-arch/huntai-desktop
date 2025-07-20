@@ -2364,6 +2364,77 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
+  // Participant location tracking methods
+  async updateParticipantLocation(data: {
+    huntId: number;
+    participantId: string;
+    latitude: number;
+    longitude: number;
+    accuracy?: number | null;
+    timestamp: Date;
+  }) {
+    const { huntId, participantId, latitude, longitude, accuracy, timestamp } = data;
+
+    // Use upsert to update existing location or create new one
+    const [location] = await db
+      .insert(hunterLocations)
+      .values({
+        activeHuntId: huntId,
+        hunterId: participantId,
+        latitude,
+        longitude,
+        accuracy,
+        lastUpdateTime: timestamp,
+      })
+      .onConflictDoUpdate({
+        target: [hunterLocations.activeHuntId, hunterLocations.hunterId],
+        set: {
+          latitude,
+          longitude,
+          accuracy,
+          lastUpdateTime: timestamp,
+        },
+      })
+      .returning();
+
+    return location;
+  }
+
+  async getParticipantLocations(huntId: number) {
+    const locations = await db
+      .select({
+        hunterId: hunterLocations.hunterId,
+        latitude: hunterLocations.latitude,
+        longitude: hunterLocations.longitude,
+        accuracy: hunterLocations.accuracy,
+        lastUpdateTime: hunterLocations.lastUpdateTime,
+        participantName: users.username,
+        firstName: users.firstName,
+        lastName: users.lastName,
+      })
+      .from(hunterLocations)
+      .leftJoin(users, eq(hunterLocations.hunterId, users.id))
+      .where(eq(hunterLocations.activeHuntId, huntId))
+      .orderBy(hunterLocations.lastUpdateTime);
+
+    return locations;
+  }
+
+  async getParticipantLocationByUser(huntId: number, participantId: string) {
+    const [location] = await db
+      .select()
+      .from(hunterLocations)
+      .where(
+        and(
+          eq(hunterLocations.activeHuntId, huntId),
+          eq(hunterLocations.hunterId, participantId)
+        )
+      )
+      .limit(1);
+
+    return location;
+  }
+
   private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
     const R = 6371e3; // Earth's radius in meters
     const φ1 = lat1 * Math.PI / 180;

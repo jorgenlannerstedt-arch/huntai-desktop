@@ -31,6 +31,7 @@ export interface ActivityEvent {
 class GPSTrackerService {
   private connectedClients: Map<string, WebSocket> = new Map();
   private trackerConnections: Map<string, any> = new Map();
+  private huntConnections: Map<number, Set<string>> = new Map(); // huntId -> Set of clientIds
 
   // Register a WebSocket client for real-time updates
   registerClient(clientId: string, ws: WebSocket) {
@@ -38,6 +39,34 @@ class GPSTrackerService {
     
     ws.on('close', () => {
       this.connectedClients.delete(clientId);
+      // Remove client from all hunt connections
+      this.huntConnections.forEach((clients, huntId) => {
+        clients.delete(clientId);
+        if (clients.size === 0) {
+          this.huntConnections.delete(huntId);
+        }
+      });
+    });
+  }
+
+  // Register client for specific hunt updates
+  registerClientForHunt(clientId: string, huntId: number) {
+    if (!this.huntConnections.has(huntId)) {
+      this.huntConnections.set(huntId, new Set());
+    }
+    this.huntConnections.get(huntId)!.add(clientId);
+  }
+
+  // Broadcast message to all clients connected to a specific hunt
+  broadcastToHunt(huntId: number, message: string) {
+    const huntClients = this.huntConnections.get(huntId);
+    if (!huntClients) return;
+
+    huntClients.forEach((clientId) => {
+      const ws = this.connectedClients.get(clientId);
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(message);
+      }
     });
   }
 

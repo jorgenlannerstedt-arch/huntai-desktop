@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -2105,6 +2105,67 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Live participant location tracking endpoints
+  app.post("/api/mobile-hunt/:huntId/location", isAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      const userId = req.user.claims.sub;
+      const { latitude, longitude, accuracy, timestamp } = req.body;
+
+      if (!latitude || !longitude) {
+        return res.status(400).json({ message: "Latitude and longitude are required" });
+      }
+
+      // Update or create participant location
+      const location = await storage.updateParticipantLocation({
+        huntId: parseInt(huntId),
+        participantId: userId,
+        latitude: parseFloat(latitude),
+        longitude: parseFloat(longitude),
+        accuracy: accuracy ? parseFloat(accuracy) : null,
+        timestamp: timestamp ? new Date(timestamp) : new Date()
+      });
+
+      // Broadcast location update to all hunt participants via WebSocket
+      const message = JSON.stringify({
+        type: 'participant_location_update',
+        huntId: parseInt(huntId),
+        participantId: userId,
+        location: {
+          latitude: parseFloat(latitude),
+          longitude: parseFloat(longitude),
+          accuracy: accuracy ? parseFloat(accuracy) : null,
+          timestamp: timestamp ? new Date(timestamp) : new Date()
+        }
+      });
+      
+      // Broadcast to all clients connected to this hunt
+      gpsTrackerService.broadcastToHunt(parseInt(huntId), message);
+
+      // Broadcast to all connected clients in this hunt
+      gpsTrackerService.broadcastToHunt(parseInt(huntId), message);
+
+      res.json({ success: true, location });
+    } catch (error) {
+      console.error("Error updating participant location:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  app.get("/api/mobile-hunt/:huntId/locations", isAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+
+      // Get all current participant locations for this hunt
+      const locations = await storage.getParticipantLocations(parseInt(huntId));
+
+      res.json(locations);
+    } catch (error) {
+      console.error("Error fetching participant locations:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
   // Hunt likes routes
   app.post("/api/hunts/:id/like", isAuthenticated, async (req: any, res) => {
     try {
@@ -3711,6 +3772,40 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   });
 
   const httpServer = createServer(app);
+  
+  // Set up WebSocket server for real-time hunt participant tracking
+  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+  
+  wss.on('connection', (ws, req) => {
+    console.log('WebSocket connection established');
+    
+    ws.on('message', (message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        
+        if (data.type === 'register_hunt') {
+          // Register client for hunt-specific updates
+          const clientId = Math.random().toString(36).substring(2, 15);
+          gpsTrackerService.registerClient(clientId, ws);
+          gpsTrackerService.registerClientForHunt(clientId, data.huntId);
+          
+          console.log(`Client registered for hunt ${data.huntId}`);
+          
+          ws.send(JSON.stringify({
+            type: 'registration_confirmed',
+            clientId: clientId,
+            huntId: data.huntId
+          }));
+        }
+      } catch (error) {
+        console.error('Error handling WebSocket message:', error);
+      }
+    });
+    
+    ws.on('close', () => {
+      console.log('WebSocket connection closed');
+    });
+  });
   // Security template endpoint
   app.get("/api/security-template", isAuthenticated, async (req, res) => {
     try {

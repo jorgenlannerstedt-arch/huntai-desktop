@@ -5,6 +5,7 @@ import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react
 import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { useParticipantTracking } from '../../hooks/use-participant-tracking';
 
 interface HuntParticipant {
   id: number;
@@ -49,6 +50,9 @@ export default function HuntNavigation({
   onMenuToggle,
   onNavigateToPass
 }: HuntNavigationProps) {
+  // Live participant tracking system
+  const participantTracking = useParticipantTracking(huntId, user.firstName + user.lastName);
+
   // Fetch hunt participants (including Hundförare)
   const { data: participants = [] } = useQuery<HuntParticipant[]>({
     queryKey: [`/api/mobile-hunt/${huntId}/participants`],
@@ -394,14 +398,29 @@ export default function HuntNavigation({
           };
           setUserLocation(newLocation);
           setLastGPSUpdate(new Date());
+
+          // Send live location update to other participants
+          participantTracking.sendLocationUpdate(
+            position.coords.latitude,
+            position.coords.longitude,
+            position.coords.accuracy
+          );
           
           // Check for Hundförare proximity using live GPS positions
           if (hundForare.length > 0) {
             hundForare.forEach((hundforare, index) => {
+              // Get real-time location for this Hundförare
+              const liveLocation = participantTracking.getParticipantLocation(hundforare.name);
               let hundforarePosition;
               
-              // For Magnus, use the test position near user for demonstration
-              if (hundforare.name.includes('Magnus')) {
+              if (liveLocation) {
+                // Use live GPS data from participant tracking
+                hundforarePosition = { 
+                  lat: liveLocation.latitude, 
+                  lng: liveLocation.longitude 
+                };
+              } else if (hundforare.name.includes('Magnus')) {
+                // Fallback: For Magnus, use test position near user for demonstration
                 const offsetLat = 0.0005; // 60m north
                 const offsetLng = 0.0005; // 60m east  
                 hundforarePosition = { 
@@ -409,12 +428,12 @@ export default function HuntNavigation({
                   lng: newLocation.lng + offsetLng 
                 };
               } else {
-                // For other Hundförare, get their actual assigned stand positions
+                // Fallback: Use assigned stand position
                 const assignedStand = huntData.huntingStands?.find(stand => 
                   hundforare.assignedStands && hundforare.assignedStands.includes(stand.name)
                 );
                 
-                if (!assignedStand) return; // Skip if no assigned stand
+                if (!assignedStand) return; // Skip if no position available
                 hundforarePosition = { lat: assignedStand.latitude, lng: assignedStand.longitude };
               }
               
@@ -427,7 +446,8 @@ export default function HuntNavigation({
               
               if (distanceToHundForare <= 100 && !hundForareWarning?.show && huntStarted) {
                 // Trigger Hundförare proximity warning only during active hunt
-                setHundForareWarning({ show: true, name: hundforare.name });
+                const firstName = hundforare.name.split(' ')[0]; // Extract first name
+                setHundForareWarning({ show: true, name: firstName });
                 setWarningBlink(3); // Blink orange border 3 times
                 
                 // Hide warning after 5 seconds
@@ -802,10 +822,18 @@ export default function HuntNavigation({
 
               {/* Hundförare markers from hunt invitation data */}
               {hundForare.map((hundforare, index) => {
-                // For Magnus, place him within compass range for demonstration
+                // Get real-time location for this Hundförare
+                const liveLocation = participantTracking.getParticipantLocation(hundforare.name);
                 let position;
-                if (hundforare.name.includes('Magnus') && userLocation) {
-                  // Place Magnus 60m northeast of user position (well within 100m warning range)
+                
+                if (liveLocation) {
+                  // Use live GPS data from participant tracking
+                  position = { 
+                    lat: liveLocation.latitude, 
+                    lng: liveLocation.longitude 
+                  };
+                } else if (hundforare.name.includes('Magnus') && userLocation) {
+                  // Fallback: For Magnus, place him within compass range for demonstration
                   const offsetLat = 0.0005; // approximately 60m north
                   const offsetLng = 0.0005; // approximately 60m east
                   position = { 
@@ -813,7 +841,7 @@ export default function HuntNavigation({
                     lng: userLocation.lng + offsetLng 
                   };
                 } else {
-                  // Use actual assigned hunting stand positions for other Hundförare
+                  // Fallback: Use actual assigned hunting stand positions for other Hundförare
                   const assignedStand = huntData.huntingStands?.find(stand => 
                     hundforare.assignedStands && hundforare.assignedStands.includes(stand.name)
                   );
@@ -889,10 +917,25 @@ export default function HuntNavigation({
               {huntData.huntingStands?.map((stand) => {
                 const isUserStand = stand.name === huntData.assignedPass;
                 const isUserArrived = isUserStand && hasArrived;
-                const hunterName = isUserStand ? 'Du' : 'Erik Johansson';
+                
+                // Find if there's a participant assigned to this stand
+                const assignedParticipant = participants.find(p => 
+                  p.assignedStands && p.assignedStands.some((s: any) => s.standName === stand.name)
+                );
+                
+                const hunterName = isUserStand ? 'Du' : (assignedParticipant?.name || 'Erik Johansson');
                 
                 // Skip user's own marker to prevent compass blocking
                 if (isUserStand) return null;
+                
+                // Check if we have live location for this participant
+                let markerPosition = [stand.latitude, stand.longitude];
+                if (assignedParticipant) {
+                  const liveLocation = participantTracking.getParticipantLocation(assignedParticipant.name);
+                  if (liveLocation) {
+                    markerPosition = [liveLocation.latitude, liveLocation.longitude];
+                  }
+                }
                 
                 // Determine pass text based on arrival status
                 const passText = stand.name; // Other hunters always show their assigned pass
@@ -900,7 +943,7 @@ export default function HuntNavigation({
                 return (
                   <Marker
                     key={stand.id}
-                    position={[stand.latitude, stand.longitude]}
+                    position={markerPosition}
                     icon={L.divIcon({
                       className: 'hunting-stand-marker-with-label',
                       html: `
