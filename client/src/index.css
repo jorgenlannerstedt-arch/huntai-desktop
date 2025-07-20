@@ -35,16 +35,15 @@
 /* Orange frame blinking animation for Hundförare warnings */
 @keyframes orange-frame-blink {
   0%, 100% {
-    border-color: transparent;
+    box-shadow: inset 0 0 0 0px transparent;
   }
   50% {
-    border-color: #f97316; /* Orange-500 */
+    box-shadow: inset 0 0 0 4px #f97316; /* Orange-500 */
   }
 }
 
 .orange-frame-blink {
   animation: orange-frame-blink 0.8s ease-in-out;
-  border: 4px solid transparent;
 }
 
 @tailwind base;

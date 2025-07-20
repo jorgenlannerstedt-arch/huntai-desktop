@@ -903,7 +903,7 @@ export default function HuntNavigation({
 
       {/* Hundförare Proximity Warning - Subtle top message bar */}
       {hundForareWarning?.show && (
-        <div className="absolute top-0 left-0 right-0 z-[9999] bg-red-600/90 text-white px-4 py-2 text-center">
+        <div className="fixed top-0 left-0 right-0 z-[99999] bg-red-600/90 text-white px-4 py-2 text-center">
           <div 
             className="text-sm font-bold"
             style={{ fontFamily: 'Rockwell, serif' }}
@@ -1250,7 +1250,7 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg">
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '2px' }}>
                   H
                 </div>
                 <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
@@ -1266,7 +1266,7 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg">
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '2px' }}>
                   H
                 </div>
                 <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif' }}>
@@ -1354,31 +1354,29 @@ export default function HuntNavigation({
 
       {/* Control Buttons - Lower Left */}
       <div className="absolute bottom-0 left-4 z-20 flex flex-col" style={{ gap: '35px', marginBottom: '120px' }}>
-        {/* Online/Offline Status */}
-        <div className="relative">
-          <button
-            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-            onClick={handleWifiClick}
-            type="button"
-          >
-            {isOnline ? (
-              <Wifi className="w-6 h-6 text-black" />
-            ) : (
+        {/* WiFi Button - Only show when offline */}
+        {!isOnline && (
+          <div className="relative">
+            <button
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+              onClick={handleWifiClick}
+              type="button"
+            >
               <WifiOff className="w-6 h-6 text-black" />
-            )}
-          </button>
+            </button>
           
-          {/* WiFi Status Label */}
-          <div className={`absolute left-14 top-2 transform transition-all duration-300 ${
-            showWifiLabel ? 'translate-x-0 opacity-100 visible' : '-translate-x-full opacity-0 invisible'
-          }`}>
-            <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
-              {isOnline ? 'Online' : 'Off-line läge'}
-              {huntbaseMode === 'minimal' && <span className="ml-2 text-gray-300">• Stör ej</span>}
-              {huntbaseMode === 'full' && <span className="ml-2 text-green-300">• Live tracking</span>}
+            {/* WiFi Status Label */}
+            <div className={`absolute left-14 top-2 transform transition-all duration-300 ${
+              showWifiLabel ? 'translate-x-0 opacity-100 visible' : '-translate-x-full opacity-0 invisible'
+            }`}>
+              <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
+                Off-line läge
+                {huntbaseMode === 'minimal' && <span className="ml-2 text-gray-300">• Stör ej</span>}
+                {huntbaseMode === 'full' && <span className="ml-2 text-green-300">• Live tracking</span>}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
 
 
