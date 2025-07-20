@@ -75,6 +75,8 @@ export default function HuntNavigation({
   const [arrivalTime, setArrivalTime] = useState<Date | null>(null);
   const [huntStarted, setHuntStarted] = useState(false);
   const [huntOfficiallyStarted, setHuntOfficiallyStarted] = useState(false);
+  const [showPassConfirmation, setShowPassConfirmation] = useState(false);
+  const [passConfirmed, setPassConfirmed] = useState(false);
   const [showHuntbaseOptions, setShowHuntbaseOptions] = useState(false);
   const [huntbaseMode, setHuntbaseMode] = useState<'none' | 'minimal' | 'full'>('none');
   const [lastGPSUpdate, setLastGPSUpdate] = useState<Date | null>(null);
@@ -588,6 +590,47 @@ export default function HuntNavigation({
     // GPS tracking started
   };
 
+  const handlePassConfirmation = (confirmed: boolean) => {
+    if (confirmed) {
+      setPassConfirmed(true);
+      setShowPassConfirmation(false);
+      
+      // Now start the hunt workflow after pass confirmation
+      setTimeout(() => {
+        setHuntStarted(true);
+        // Hunt leader notified, hunt starting soon
+        
+        // Show Huntbase options after another delay
+        setTimeout(() => {
+          setShowHuntbaseOptions(true);
+          // Showing Huntbase usage options
+        }, 3000);
+        
+        // Start hunt officially after 5 seconds and trigger pulse animation + signal frame
+        setTimeout(() => {
+          setHuntOfficiallyStarted(true);
+          setShowHuntStartPulse(true);
+          setShowSignalFrame(true);
+          
+          // Stop pulsing after 5 pulses (5 seconds, 1 pulse per second)
+          setTimeout(() => {
+            setShowHuntStartPulse(false);
+          }, 5000);
+          
+          // Keep signal frame for 10 seconds total
+          setTimeout(() => {
+            setShowSignalFrame(false);
+          }, 10000);
+        }, 5000);
+      }, 2000);
+    } else {
+      // User said "No" - reset arrival status and hide confirmation
+      setHasArrived(false);
+      setShowPassConfirmation(false);
+      setPassConfirmed(false);
+    }
+  };
+
   const handleHuntbaseChoice = (mode: 'minimal' | 'full') => {
     setHuntbaseMode(mode);
     setShowHuntbaseOptions(false);
@@ -696,38 +739,11 @@ export default function HuntNavigation({
     
     // Check for arrival (within 10 meters of assigned pass)
     if (roundedDistance <= 10 && !hasArrived) {
-      console.log('User has arrived at assigned pass!');
+      console.log('User detected near assigned pass - showing confirmation dialog');
       setHasArrived(true);
       setArrivalTime(new Date());
-      
-      // Simulate hunt leader notification and hunt start after delay
-      setTimeout(() => {
-        setHuntStarted(true);
-        // Hunt leader notified, hunt starting soon
-        
-        // Show Huntbase options after another delay
-        setTimeout(() => {
-          setShowHuntbaseOptions(true);
-          // Showing Huntbase usage options
-        }, 3000);
-        
-        // Start hunt officially after 5 seconds and trigger pulse animation + signal frame
-        setTimeout(() => {
-          setHuntOfficiallyStarted(true);
-          setShowHuntStartPulse(true);
-          setShowSignalFrame(true);
-          
-          // Stop pulsing after 5 pulses (5 seconds, 1 pulse per second)
-          setTimeout(() => {
-            setShowHuntStartPulse(false);
-          }, 5000);
-          
-          // Keep signal frame for 10 seconds total
-          setTimeout(() => {
-            setShowSignalFrame(false);
-          }, 10000);
-        }, 5000);
-      }, 2000);
+      // Show pass confirmation dialog for security
+      setShowPassConfirmation(true);
     } else if (roundedDistance > 20 && hasArrived) {
       // Reset if user moves away significantly
       // User has moved away from pass
@@ -1209,8 +1225,49 @@ export default function HuntNavigation({
                          huntStarted ? 'Jakten startar inom kort' : 
                          huntbaseMode !== 'none' ? 'Du har anlänt!' : 'Anmäler ankomst...'}
                       </div>
-                      {/* Show Huntbase question immediately when arrived, but only if no mode chosen */}
-                      {huntbaseMode === 'none' && (
+                      {/* Show pass confirmation dialog first for security */}
+                      {showPassConfirmation && (
+                        <>
+                          <div className="text-center mt-2">
+                            <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+                              Är du framme vid ditt pass?
+                            </div>
+                          </div>
+                          {/* Pass confirmation buttons */}
+                          <div className="flex space-x-3 mt-3">
+                            <button
+                              onClick={() => handlePassConfirmation(true)}
+                              className="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
+                              style={{ 
+                                fontFamily: 'Rockwell, serif',
+                                paddingTop: '15px',
+                                paddingBottom: '12px',
+                                height: '48px',
+                                fontSize: '18px'
+                              }}
+                            >
+                              Ja
+                            </button>
+                            
+                            <button
+                              onClick={() => handlePassConfirmation(false)}
+                              className="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-200"
+                              style={{ 
+                                fontFamily: 'Rockwell, serif',
+                                paddingTop: '15px',
+                                paddingBottom: '12px',
+                                height: '48px',
+                                fontSize: '18px'
+                              }}
+                            >
+                              Nej
+                            </button>
+                          </div>
+                        </>
+                      )}
+                      
+                      {/* Show Huntbase question only after pass confirmation, but only if no mode chosen */}
+                      {!showPassConfirmation && passConfirmed && huntbaseMode === 'none' && (
                         <>
                           <div className="text-center mt-2">
                             <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
