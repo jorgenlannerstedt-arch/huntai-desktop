@@ -828,24 +828,21 @@ export default function HuntNavigation({
                           
                           <!-- Hundförare label - ALWAYS VISIBLE for safety -->
                           <div style="
-                            background: rgba(0, 0, 0, 0.8);
                             color: white;
                             padding: 4px 8px;
-                            border-radius: 6px;
-                            font-size: 12px;
-                            font-weight: bold;
+                            font-size: 11px;
+                            font-weight: normal;
                             margin-top: 4px;
-                            border: 1px solid white;
                             font-family: 'Rockwell', serif;
                             line-height: 1.2;
                             text-align: center;
                             white-space: nowrap;
-                            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
                             min-width: 80px;
                             display: block !important;
                           ">
                             <div>${hundforare.name.split(' ')[0]}</div>
-                            <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
+                            <div style="font-size: 9px; opacity: 0.9;">Hundförare</div>
                           </div>
                         </div>
                       `,
