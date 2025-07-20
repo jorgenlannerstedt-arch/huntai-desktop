@@ -826,7 +826,7 @@ export default function HuntNavigation({
                             padding-top: 2px;
                           ">H</div>
                           
-                          <!-- Hundförare label - ALWAYS VISIBLE for safety -->
+                          <!-- Hundförare label - respects hide toggle -->
                           <div style="
                             background: rgba(255, 0, 0, 0.9);
                             color: white;
@@ -842,7 +842,7 @@ export default function HuntNavigation({
                             white-space: nowrap;
                             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                             min-width: 80px;
-                            display: block !important;
+                            display: ${showHunterLabels ? 'block' : 'none'};
                           ">
                             <div>${hundforare.name.split(' ')[0]}</div>
                             <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
@@ -1462,7 +1462,7 @@ export default function HuntNavigation({
               title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
             >
               {showHunterLabels ? (
-                <MessageCircle className="w-5 h-5 text-black" />
+                <span className="material-symbols-outlined text-black" style={{ fontSize: '20px' }}>sell</span>
               ) : (
                 <EyeOff className="w-5 h-5 text-black" />
               )}
