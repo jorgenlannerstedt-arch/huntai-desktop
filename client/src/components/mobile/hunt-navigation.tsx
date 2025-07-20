@@ -735,8 +735,7 @@ export default function HuntNavigation({
               />
               
               {/* Jaktmark boundary */}
-              {huntData?.boundary && Array.isArray(huntData.boundary) && huntData.boundary.length > 0 && 
-               huntData.boundary.every(coord => Array.isArray(coord) && coord.length >= 2) && (
+              {huntData?.boundary && (
                 <Polygon
                   positions={huntData.boundary}
                   color="#f97316"
@@ -827,7 +826,7 @@ export default function HuntNavigation({
                             padding-top: 2px;
                           ">H</div>
                           
-                          <!-- Hundförare label - respects hide toggle -->
+                          <!-- Hundförare label - ALWAYS VISIBLE for safety -->
                           <div style="
                             background: rgba(255, 0, 0, 0.9);
                             color: white;
@@ -843,7 +842,7 @@ export default function HuntNavigation({
                             white-space: nowrap;
                             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
                             min-width: 80px;
-                            display: ${showHunterLabels ? 'block' : 'none'};
+                            display: block !important;
                           ">
                             <div>${hundforare.name.split(' ')[0]}</div>
                             <div style="font-size: 10px; opacity: 0.9;">Hundförare</div>
@@ -859,27 +858,7 @@ export default function HuntNavigation({
                 );
               })}
 
-              {/* Navigation line to assigned pass when navigating */}
-              {navigationMode && userLocation && huntData.huntingStands && (
-                (() => {
-                  const userStand = huntData.huntingStands.find(stand => stand.name === huntData.assignedPass);
-                  if (userStand && !hasArrived) {
-                    return (
-                      <Polyline
-                        positions={[
-                          [userLocation.latitude, userLocation.longitude],
-                          [userStand.latitude, userStand.longitude]
-                        ]}
-                        color="#3b82f6"
-                        weight={3}
-                        opacity={0.7}
-                        dashArray="10, 5"
-                      />
-                    );
-                  }
-                  return null;
-                })()
-              )}
+              {/* Navigation line disabled for circular compass mode */}
 
               {/* Show all hunting stands at all times for safety and coordination */}
               {huntData.huntingStands?.map((stand) => {
@@ -969,9 +948,9 @@ export default function HuntNavigation({
           )}
         </div>
 
-      {/* Hundförare Proximity Warning - Positioned to avoid phone interface */}
+      {/* Hundförare Proximity Warning - Subtle top message bar */}
       {hundForareWarning?.show && (
-        <div className="fixed left-4 right-4 z-[99999] bg-red-600/90 text-white px-4 py-2 text-center rounded-lg" style={{ top: '60px' }}>
+        <div className="fixed top-0 left-0 right-0 z-[99999] bg-red-600/90 text-white px-4 py-2 text-center">
           <div 
             className="text-sm font-bold"
             style={{ fontFamily: 'Rockwell, serif' }}
@@ -1280,9 +1259,9 @@ export default function HuntNavigation({
               <div className="absolute inset-[25%] rounded-full border border-white/20 pointer-events-none"></div>
               <div className="absolute inset-1 rounded-full border border-white/20 pointer-events-none"></div>
               
-              {/* Distance markers positioned outside compass circles */}
-              <div className="absolute top-[20%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
-              <div className="absolute top-[-8px] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
+              {/* Distance markers positioned on compass circles */}
+              <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
+              <div className="absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               
               {/* Cardinal directions */}
               <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
@@ -1320,18 +1299,10 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-4 h-4 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border border-white shadow-lg" style={{ paddingTop: '2px', fontSize: '10px' }}>
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
                   H
                 </div>
-                <div 
-                  className="absolute top-5 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" 
-                  style={{ 
-                    fontFamily: 'Rockwell, serif', 
-                    paddingTop: '1px', 
-                    fontSize: '10px',
-                    display: showHunterLabels ? 'block' : 'none'
-                  }}
-                >
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
                   Magnus
                 </div>
               </div>
@@ -1344,18 +1315,10 @@ export default function HuntNavigation({
                   transform: 'translate(-50%, -50%)'
                 }}
               >
-                <div className="w-4 h-4 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border border-white shadow-lg" style={{ paddingTop: '2px', fontSize: '10px' }}>
+                <div className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs font-bold border-2 border-white shadow-lg" style={{ paddingTop: '3px' }}>
                   H
                 </div>
-                <div 
-                  className="absolute top-5 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" 
-                  style={{ 
-                    fontFamily: 'Rockwell, serif', 
-                    paddingTop: '1px', 
-                    fontSize: '10px',
-                    display: showHunterLabels ? 'block' : 'none'
-                  }}
-                >
+                <div className="absolute top-7 left-1/2 transform -translate-x-1/2 text-white text-xs font-bold bg-black/50 px-1 rounded" style={{ fontFamily: 'Rockwell, serif', paddingTop: '1px' }}>
                   Lars
                 </div>
               </div>
@@ -1499,9 +1462,9 @@ export default function HuntNavigation({
               title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
             >
               {showHunterLabels ? (
-                <span className="material-symbols-outlined text-black" style={{ fontSize: '20px' }}>label</span>
+                <MessageCircle className="w-5 h-5 text-black" />
               ) : (
-                <span className="material-symbols-outlined text-black" style={{ fontSize: '20px' }}>label_off</span>
+                <EyeOff className="w-5 h-5 text-black" />
               )}
             </button>
             
