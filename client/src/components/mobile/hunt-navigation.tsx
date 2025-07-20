@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle, Eye, EyeOff, Map, Satellite } from 'lucide-react';
+import { ChevronUp, ChevronDown, Wifi, WifiOff, MapPin, Navigation, MessageCircle, Eye, EyeOff, Map, Satellite, Users, User } from 'lucide-react';
 import HuntbaseHorizontal from '@assets/Figma/Huntbase_liggande.svg';
 import { MapContainer, TileLayer, Marker, Popup, Polygon, Polyline } from 'react-leaflet';
 import { useQuery } from '@tanstack/react-query';
@@ -1574,9 +1574,9 @@ export default function HuntNavigation({
               title={showHunterLabels ? 'Dölj jägarnamn' : 'Visa jägarnamn'}
             >
               {showHunterLabels ? (
-                <MessageCircle className="w-5 h-5 text-black" />
+                <Users className="w-5 h-5 text-black" />
               ) : (
-                <EyeOff className="w-5 h-5 text-black" />
+                <User className="w-5 h-5 text-black" />
               )}
             </button>
             
