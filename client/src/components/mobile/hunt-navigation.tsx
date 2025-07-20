@@ -285,9 +285,9 @@ export default function HuntNavigation({
     }
   }, [userLocation, updateHunterLabelPosition, handleMapClick]);
 
-  // Wind particle animation system
+  // Wind particle animation system - TEMPORARILY DISABLED
   useEffect(() => {
-    if (!huntStarted || !userScreenPosition) return;
+    if (false && !huntStarted || !userScreenPosition) return;
 
     const createWindParticle = () => {
       const id = Math.random().toString(36).substr(2, 9);
@@ -825,7 +825,7 @@ export default function HuntNavigation({
               <Marker
                 position={[60.2619, 18.5906]} // Same as user fallback position for guaranteed visibility
                 icon={L.divIcon({
-                  className: 'hundforare-marker-with-label',
+                  className: 'hundforare-marker-with-label-debug',
                   html: `
                     <div style="
                       display: flex;
@@ -1247,8 +1247,8 @@ export default function HuntNavigation({
         </div>
       )}
 
-      {/* Wind Particle Animation - Re-enabled now that hunter markers are fixed */}
-      {huntStarted && userScreenPosition && (
+      {/* Wind Particle Animation - TEMPORARILY DISABLED to test Hundförare marker visibility */}
+      {false && huntStarted && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread

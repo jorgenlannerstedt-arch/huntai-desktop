@@ -585,3 +585,14 @@ h1, h2, h3, h4, h5, h6,
     }
   }
 }
+
+/* DEBUG: Make Hundförare marker super visible for testing */
+.hundforare-marker-with-label-debug {
+  background: magenta !important;
+  border: 5px solid yellow !important;
+  border-radius: 10px !important;
+  z-index: 99999 !important;
+  position: relative !important;
+  width: 150px !important;
+  height: 100px !important;
+}
