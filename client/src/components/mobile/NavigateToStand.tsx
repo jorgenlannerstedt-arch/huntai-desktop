@@ -469,7 +469,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       console.log('User confirmed they are at the pass and ready');
                       setArrivalNotified(true);
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '12px', textAlign: 'center' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px', textAlign: 'center' }}
                   >
                     Jag bekräftar och är redo
                   </button>
