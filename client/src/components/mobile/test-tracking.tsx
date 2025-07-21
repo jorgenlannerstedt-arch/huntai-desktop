@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParticipantTracking } from '@/hooks/use-participant-tracking';
-import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
+import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 
 interface TestTrackingProps {
   huntId: number;
@@ -182,11 +182,9 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
         }}>
           TestTracking Loaded
         </div>
-        <MapboxHuntNavigation 
+        <HuntNavigationSimple 
           user={testUser}
           huntData={testHuntData}
-          onMenuToggle={handleMenuToggle}
-          onNavigateToPass={handleNavigateToPass}
         />
       
       {/* Debug panel - can be toggled off for production */}

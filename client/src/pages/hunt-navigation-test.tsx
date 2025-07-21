@@ -1,5 +1,5 @@
 import React from 'react';
-import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
+import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 
 export default function HuntNavigationTest() {
   // Sample test data for the hunt navigation
@@ -65,11 +65,9 @@ export default function HuntNavigationTest() {
 
   return (
     <div>
-      <MapboxHuntNavigation 
+      <HuntNavigationSimple 
         user={testUser}
         huntData={testHuntData}
-        onMenuToggle={handleMenuToggle}
-        onNavigateToPass={handleNavigateToPass}
       />
     </div>
   );

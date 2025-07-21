@@ -1,0 +1,666 @@
+[Log] Initializing Mapbox with token length: – 89 (MapboxHuntNavigation.tsx, line 41)
+[Error] Failed to load resource: the server responded with a status of 403 () (19287.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Failed to load resource: the server responded with a status of 403 () (19286.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Log] Mapbox map loaded successfully (MapboxHuntNavigation.tsx, line 58)
+[Error] Failed to load resource: the server responded with a status of 403 () (9643.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (4821.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (2410.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (1205.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (602.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (301.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (150.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (75.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Log] Initializing Mapbox with token length: – 89 (MapboxHuntNavigation.tsx, line 41)
+[Error] Failed to load resource: the server responded with a status of 403 () (19287.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Failed to load resource: the server responded with a status of 403 () (19286.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Log] Mapbox map loaded successfully (MapboxHuntNavigation.tsx, line 58)
+[Error] Failed to load resource: the server responded with a status of 403 () (9643.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Failed to load resource: the server responded with a status of 403 () (4821.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (2410.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (1205.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (602.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (301.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (150.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (75.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (37.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (18.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Log] Initializing Mapbox with token length: – 89 (MapboxHuntNavigation.tsx, line 41)
+[Error] Failed to load resource: the server responded with a status of 403 () (19287.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Failed to load resource: the server responded with a status of 403 () (19286.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", …}
+Ke {error: Error:  (403): https://api.mapbox.com/v4/mapbox.mapbox-streets-v8,mapbox.mapbox-terrain-v2,mapbox.ma…, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Log] Mapbox map loaded successfully (MapboxHuntNavigation.tsx, line 58)
+[Error] Failed to load resource: the server responded with a status of 403 () (9643.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (4821.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (2410.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (1205.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (602.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (301.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (150.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (75.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (37.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (18.vector.pbf, line 0)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke {error: Ve, tile: wt, type: "error", …}
+Ke {error: Ve, tile: wt, type: "error", target: Map, isSourceLoaded: true, …}Ke
+	(anonym funktion) (MapboxHuntNavigation.tsx:102)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
