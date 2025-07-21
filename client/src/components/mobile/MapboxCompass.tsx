@@ -3,7 +3,7 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 // Set your Mapbox access token using the configured secret
-mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || import.meta.env.MAPBOX_PUBLIC_KEY || '';
+mapboxgl.accessToken = import.meta.env.MAPBOX_PUBLIC_KEY || import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '';
 
 interface MapboxCompassProps {
   userLocation?: {
@@ -34,6 +34,8 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
     // Check if token is available
     const token = mapboxgl.accessToken;
     console.log('Mapbox token available:', !!token);
+    console.log('MAPBOX_PUBLIC_KEY env:', !!import.meta.env.MAPBOX_PUBLIC_KEY);
+    console.log('VITE_MAPBOX_ACCESS_TOKEN env:', !!import.meta.env.VITE_MAPBOX_ACCESS_TOKEN);
     
     if (!token) {
       console.error('Mapbox token not available');
