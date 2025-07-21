@@ -36,6 +36,7 @@ import { TestTracking } from "@/components/mobile/test-tracking";
 import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
 import MapboxTest from "@/components/mobile/MapboxTest";
 import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
+import NavigateToStandPage from "@/pages/navigate-to-stand";
 
 function Router() {
   console.log('Router component rendered');
@@ -53,6 +54,7 @@ function Router() {
       <Route path="/simple-mobile-test" component={SimpleMobileTest} />
       <Route path="/mapbox-test" component={MapboxTest} />
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
+      <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
