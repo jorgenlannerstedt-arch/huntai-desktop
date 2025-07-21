@@ -184,9 +184,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               .extend(magnusCoords)
               .extend(s1Location);
             
-            // Fit map to show both positions accounting for camouflage box overlay
+            // Use special padding only for overview screen (before navigation starts)
+            const isOverviewScreen = !isNavigatingToPass;
+            const padding = isOverviewScreen 
+              ? { top: 180, bottom: 120, left: 80, right: 80 } // Account for camouflage box on overview
+              : { top: 50, bottom: 50, left: 50, right: 50 };  // Standard padding during navigation
+            
             mapInstance.fitBounds(bounds, {
-              padding: { top: 180, bottom: 120, left: 80, right: 80 }, // Extra top padding for camouflage box, generous bottom/side padding
+              padding,
               maxZoom: 14, // Prevent excessive zooming
               duration: 1000
             });
