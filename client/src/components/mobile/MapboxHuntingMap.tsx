@@ -82,6 +82,75 @@ export default function MapboxHuntingMap({
     { name: 'Terrain', style: 'mapbox://styles/mapbox/satellite-streets-v12' }
   ];
 
+  // Add hunters and Hundförare to map
+  const addHuntersToMap = useCallback(() => {
+    if (!map.current || !currentHunt.participants) return;
+
+    // Add hunters as individual markers (skip current user Magnus - he'll be shown as user location)
+    currentHunt.participants.forEach((participant, index) => {
+      // Skip Magnus (current user) - he'll be shown as user location instead of marker
+      if (participant.isCurrentUser) return;
+      
+      // Create marker element
+      const markerElement = document.createElement('div');
+      markerElement.className = `hunter-marker-${index}`;
+      
+      if (participant.role === 'Hundförare') {
+        // Hundförare: Red marker with thin white outline
+        markerElement.innerHTML = `
+          <div style="
+            background-color: #dc2626;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            font-weight: bold;
+          ">
+            H
+          </div>
+        `;
+      } else {
+        // Other hunters: Black with avatar symbol and thin white outline
+        markerElement.innerHTML = `
+          <div style="
+            background-color: #000000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            font-weight: bold;
+          ">
+            👤
+          </div>
+        `;
+      }
+
+      // Add marker to map
+      new mapboxgl.Marker(markerElement)
+        .setLngLat([participant.longitude, participant.latitude])
+        .setPopup(new mapboxgl.Popup().setHTML(`
+          <div class="p-2">
+            <div class="font-bold">${participant.name}</div>
+            <div class="text-sm text-gray-600">${participant.role}</div>
+            <div class="text-sm text-gray-600">Pass: ${participant.assignedPass}</div>
+          </div>
+        `))
+        .addTo(map.current!);
+    });
+  }, [currentHunt]);
+
   // Actual Bergvik property data from database (complete boundary)
   const bergvikProperty = {
     id: 1,
@@ -236,8 +305,10 @@ export default function MapboxHuntingMap({
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
+      // Add hunters to map
+      addHuntersToMap();
     }
-  }, [mapLoaded]);
+  }, [mapLoaded, addHuntersToMap]);
 
   // Update user location marker
   useEffect(() => {
@@ -368,13 +439,21 @@ export default function MapboxHuntingMap({
         }
       }
 
-      // Add hunting stands if available
+      // Add hunting stands if available - only show S1 with orange color
       if (property.huntingStands) {
         property.huntingStands.forEach((stand: any) => {
-          new mapboxgl.Marker({ color: '#22c55e' })
-            .setLngLat([stand.longitude, stand.latitude])
-            .setPopup(new mapboxgl.Popup().setText(stand.name || 'Hunting Stand'))
-            .addTo(map.current!);
+          // Only show S1 stand with orange marker matching button color
+          if (stand.name === 'S1') {
+            new mapboxgl.Marker({ color: '#f97316' }) // Orange-500 matching button
+              .setLngLat([stand.longitude, stand.latitude])
+              .setPopup(new mapboxgl.Popup().setHTML(`
+                <div class="p-2">
+                  <div class="font-bold">${stand.name}</div>
+                  <div class="text-sm text-gray-600">Your assigned pass</div>
+                </div>
+              `))
+              .addTo(map.current!);
+          }
         });
       }
 
@@ -430,56 +509,6 @@ export default function MapboxHuntingMap({
       console.error('Error adding property to map:', error);
     }
   };
-
-  // Add hunters and Hundförare to map
-  const addHuntersToMap = useCallback(() => {
-    if (!map.current || !currentHunt.participants) return;
-
-    // Add hunters as individual markers
-    currentHunt.participants.forEach((participant, index) => {
-      // Different colors for different roles
-      let markerColor = '#dc2626'; // Red for regular hunters
-      if (participant.role === 'Hundförare') {
-        markerColor = '#ff8c00'; // Orange for dog handlers
-      } else if (participant.isCurrentUser) {
-        markerColor = '#3b82f6'; // Blue for current user
-      }
-
-      // Create marker element
-      const markerElement = document.createElement('div');
-      markerElement.className = `hunter-marker-${index}`;
-      markerElement.innerHTML = `
-        <div style="
-          background-color: ${markerColor};
-          width: 20px;
-          height: 20px;
-          border-radius: 50%;
-          border: 3px solid white;
-          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 10px;
-          color: white;
-          font-weight: bold;
-        ">
-          ${participant.role === 'Hundförare' ? 'H' : participant.name.charAt(0)}
-        </div>
-      `;
-
-      // Add marker to map
-      new mapboxgl.Marker(markerElement)
-        .setLngLat([participant.longitude, participant.latitude])
-        .setPopup(new mapboxgl.Popup().setHTML(`
-          <div class="p-2">
-            <div class="font-bold">${participant.name}</div>
-            <div class="text-sm text-gray-600">${participant.role}</div>
-            <div class="text-sm text-gray-600">Pass: ${participant.assignedPass}</div>
-          </div>
-        `))
-        .addTo(map.current!);
-    });
-  }, [currentHunt]);
 
 
 

@@ -90,9 +90,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, []);
 
-  // Load user location on component mount
+  // Load user location on component mount - set to Magnus' position
   useEffect(() => {
-    findMyLocation(false);
+    // Set Magnus' position as user location (no need for actual GPS for this demo)
+    const magnusPosition = {
+      lat: 59.285876, 
+      lng: 18.395489
+    };
+    console.log('Setting Magnus position as user location:', magnusPosition);
+    setUserLocation(magnusPosition);
   }, []);
   return (
     <div className="relative h-screen w-screen overflow-hidden">

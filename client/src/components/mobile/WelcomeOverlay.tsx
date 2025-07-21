@@ -31,30 +31,31 @@ export default function WelcomeOverlay({
 
   return (
     <div 
-      className={`absolute top-6 left-6 right-6 z-50 transition-all duration-700 ease-out ${
+      className={`absolute top-6 left-0 right-0 z-50 transition-all duration-700 ease-out ${
         isVisible 
           ? 'transform translate-y-0 opacity-100' 
           : 'transform -translate-y-full opacity-0'
       }`}
     >
       {/* Background Container with SVG */}
-      <div className="relative">
-        {/* Camouflage Background */}
+      <div className="relative mx-6">
+        {/* Camouflage Background - Full Width */}
         <img 
           src={CammoResource} 
           alt="Camouflage background"
           className="w-full h-auto max-h-48 object-cover rounded-lg shadow-lg"
+          style={{ minWidth: '100%' }}
         />
         
         {/* Content Overlay */}
-        <div className="absolute inset-0 flex flex-col justify-center items-center p-6 text-center">
-          {/* Welcome Text */}
-          <div className="text-white mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
-            <div className="font-bold text-lg mb-1">
+        <div className="absolute inset-0 flex flex-col justify-center p-6">
+          {/* Welcome Text - Left aligned, same size as user name */}
+          <div className="text-white mb-2 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
+            <div className="font-bold text-base mb-1">
               Välkommen till: {huntName}
             </div>
             
-            {/* User info and Såt info on same line */}
+            {/* User info and Såt info - Left aligned */}
             <div className="flex justify-between items-center w-full text-base font-normal mb-3">
               <span>{userName}</span>
               <span>Såt {currentSat} av {totalSats}</span>
@@ -63,20 +64,21 @@ export default function WelcomeOverlay({
 
           {/* Help Text */}
           <div 
-            className="text-white font-bold text-base mb-4"
+            className="text-white font-bold text-base mb-4 text-left"
             style={{ fontFamily: 'Rockwell, serif' }}
           >
             Klicka nedan för att navigera till ditt pass
           </div>
 
-          {/* Navigation Button */}
+          {/* Navigation Button - Larger size */}
           <button
             onClick={onNavigateToPass}
-            className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition-colors shadow-lg"
+            className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-12 rounded-lg transition-colors shadow-lg self-start"
             style={{ 
               fontFamily: 'Rockwell, serif',
-              fontSize: '18px',
-              borderRadius: '8px'
+              fontSize: '20px',
+              borderRadius: '10px',
+              paddingTop: '20px'
             }}
           >
             {passName}
