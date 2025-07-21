@@ -511,32 +511,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                         onClick={() => {
-                          console.log('User selected active mode - waiting state');
+                          console.log('User selected active mode - waiting state - removing recentering');
                           setSelectedMode('active');
                           setHuntMode('selected');
                           
-                          // Center map on user and switch to outdoor view with 150m zoom
+                          // Center map on user and switch to outdoor view (no forced recentering)
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            
-                            // Center map immediately and keep it centered
                             mapInstance.jumpTo({
                               center: [userLocation.lng, userLocation.lat],
                               zoom: 16.5
                             });
-                            
-                            // Add move listener to keep user centered
-                            const keepCentered = () => {
-                              const currentCenter = mapInstance.getCenter();
-                              if (Math.abs(currentCenter.lng - userLocation.lng) > 0.0001 || 
-                                  Math.abs(currentCenter.lat - userLocation.lat) > 0.0001) {
-                                mapInstance.jumpTo({
-                                  center: [userLocation.lng, userLocation.lat]
-                                });
-                              }
-                            };
-                            
-                            mapInstance.on('moveend', keepCentered);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -570,32 +555,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                         onClick={() => {
-                          console.log('User selected active mode - started state');
+                          console.log('User selected active mode - started state - removing recentering');
                           setSelectedMode('active');
                           setHuntMode('selected');
                           
-                          // Center map on user and switch to outdoor view with 150m zoom
+                          // Center map on user and switch to outdoor view (no forced recentering)
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            
-                            // Center map immediately and keep it centered
                             mapInstance.jumpTo({
                               center: [userLocation.lng, userLocation.lat],
                               zoom: 16.5
                             });
-                            
-                            // Add move listener to keep user centered
-                            const keepCentered = () => {
-                              const currentCenter = mapInstance.getCenter();
-                              if (Math.abs(currentCenter.lng - userLocation.lng) > 0.0001 || 
-                                  Math.abs(currentCenter.lat - userLocation.lat) > 0.0001) {
-                                mapInstance.jumpTo({
-                                  center: [userLocation.lng, userLocation.lat]
-                                });
-                              }
-                            };
-                            
-                            mapInstance.on('moveend', keepCentered);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -810,8 +780,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
+      {/* Debug info for cone visibility */}
+      {selectedMode === 'active' && (
+        <div className="fixed top-16 left-4 bg-green-500 text-white p-2 text-xs z-[100] rounded">
+          Mode: {selectedMode}
+          <br/>
+          DeviceHeading: {deviceHeading}
+          <br/>
+          Cone visible: {deviceHeading !== null ? 'YES' : 'NO'}
+        </div>
+      )}
+
       {/* Directional View Cone - Shows where user is looking */}
-      {selectedMode === 'active' && deviceHeading !== null && (
+      {selectedMode === 'active' && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
           <div
             className="absolute"
@@ -828,7 +809,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               viewBox="0 0 400 400"
               className="absolute"
               style={{
-                transform: `rotate(${deviceHeading}deg)`,
+                transform: `rotate(${deviceHeading || 0}deg)`,
                 transition: 'transform 0.3s ease-out'
               }}
             >
