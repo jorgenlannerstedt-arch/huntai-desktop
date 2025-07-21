@@ -640,11 +640,15 @@ export default function MapboxHuntingMap({
       if (!currentStyleUrl || !currentStyleUrl.includes(mapStyle)) {
         map.current.setStyle(newStyleUrl);
         
-        // Re-add all data when style changes
+        // Re-add all data when style changes - ensure boundaries are always restored
         map.current.once('style.load', () => {
           if (map.current) {
+            console.log('🔄 Re-adding property and hunters after style change');
             addPropertyToMap(bergvikProperty);
-            addHuntersToMap();
+            // Small delay to ensure property layers are added first
+            setTimeout(() => {
+              addHuntersToMap();
+            }, 100);
           }
         });
       }
@@ -664,9 +668,19 @@ export default function MapboxHuntingMap({
         // Close the polygon
         coordinates.push(coordinates[0]);
 
+        // Remove existing boundary layers if they exist (for style changes)
+        if (map.current.getLayer('property-boundary-line')) {
+          map.current.removeLayer('property-boundary-line');
+        }
+        if (map.current.getLayer('property-boundary-fill')) {
+          map.current.removeLayer('property-boundary-fill');
+        }
+        if (map.current.getSource('property-boundary')) {
+          map.current.removeSource('property-boundary');
+        }
+
         // Add boundary source and layer
-        if (!map.current.getSource('property-boundary')) {
-          map.current.addSource('property-boundary', {
+        map.current.addSource('property-boundary', {
             type: 'geojson',
             data: {
               type: 'Feature',
@@ -676,10 +690,10 @@ export default function MapboxHuntingMap({
                 coordinates: [coordinates]
               }
             }
-          });
+        });
 
-          // Add boundary fill with darker grey color
-          map.current.addLayer({
+        // Add boundary fill with darker grey color
+        map.current.addLayer({
             id: 'property-boundary-fill',
             type: 'fill',
             source: 'property-boundary',
@@ -687,10 +701,10 @@ export default function MapboxHuntingMap({
               'fill-color': '#6b7280',
               'fill-opacity': 0.15
             }
-          });
+        });
 
-          // Add boundary outline
-          map.current.addLayer({
+        // Add boundary outline
+        map.current.addLayer({
             id: 'property-boundary-line',
             type: 'line',
             source: 'property-boundary',
@@ -698,12 +712,15 @@ export default function MapboxHuntingMap({
               'line-color': '#f97315',
               'line-width': 3
             }
-          });
+        });
 
-          // Fit map to boundary
+        // Fit map to boundary only on initial load, not on style changes
+        if (!map.current.getZoom() || map.current.getZoom() < 10) {
           const bounds = coordinates.reduce((bounds: mapboxgl.LngLatBounds, coord: [number, number]) => bounds.extend(coord), new mapboxgl.LngLatBounds());
           map.current.fitBounds(bounds, { padding: 50 });
         }
+
+        console.log('✅ Added property boundary layers to map');
       }
 
       // Add hunting stands if available - only show S1 with orange color
