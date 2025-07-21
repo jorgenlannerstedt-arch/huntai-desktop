@@ -3,7 +3,10 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
 // Set your Mapbox access token using the configured secret
-mapboxgl.accessToken = import.meta.env.MAPBOX_PUBLIC_KEY || import.meta.env.VITE_MAPBOX_ACCESS_TOKEN || '';
+const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
+console.log('DEBUG: Mapbox token value:', MAPBOX_TOKEN);
+console.log('DEBUG: All env vars:', import.meta.env);
+mapboxgl.accessToken = MAPBOX_TOKEN || '';
 
 interface MapboxCompassProps {
   userLocation?: {
@@ -33,12 +36,11 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
 
     // Check if token is available
     const token = mapboxgl.accessToken;
-    console.log('Mapbox token available:', !!token);
-    console.log('MAPBOX_PUBLIC_KEY env:', !!import.meta.env.MAPBOX_PUBLIC_KEY);
-    console.log('VITE_MAPBOX_ACCESS_TOKEN env:', !!import.meta.env.VITE_MAPBOX_ACCESS_TOKEN);
+    console.log('Mapbox token in useEffect:', token);
+    console.log('Token length:', token?.length);
     
-    if (!token) {
-      console.error('Mapbox token not available');
+    if (!token || token.length === 0) {
+      console.error('Mapbox token not available - cannot initialize map');
       return;
     }
 
