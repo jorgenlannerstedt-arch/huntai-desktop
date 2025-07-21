@@ -4,6 +4,7 @@ import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import WelcomeOverlay from './WelcomeOverlay';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
+import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 
 interface NavigateToStandProps {
   onMenuOpen?: () => void;
@@ -274,14 +275,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="absolute inset-0 z-40 pointer-events-none">
           {/* Navigation Info Box - Top Center */}
           <div 
-            className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4 z-50"
+            className="absolute top-0 left-0 right-0 flex items-center justify-between z-50"
             style={{
-              background: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Cg fill-opacity=\'0.15\'%3E%3Cpolygon fill=\'%23000\' points=\'50 0 60 40 100 50 60 60 50 100 40 60 0 50 40 40\'/%3E%3C/g%3E%3C/svg%3E") #8B7355',
+              backgroundImage: `url(${CammoBackground})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
               width: 'calc(100vw + 2px)',
               left: '-1px',
-              height: '80px',
-              borderBottomLeftRadius: '16px',
-              borderBottomRightRadius: '16px',
+              height: '100px',
+              paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
+              paddingBottom: '16px',
+              paddingLeft: '24px',
+              paddingRight: '24px',
               boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
             }}
           >
@@ -297,72 +302,113 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           </div>
           
-          {/* Range Circles - Centered on User */}
-          {userLocation && mapInstance && (
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              {/* 100m Circle */}
-              <div 
-                className="absolute border-2 border-white rounded-full"
-                style={{
-                  width: '200px',
-                  height: '200px',
-                  boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
-                }}
-              />
-              
-              {/* 200m Circle */}
-              <div 
-                className="absolute border-2 border-white rounded-full"
-                style={{
-                  width: '400px',
-                  height: '400px',
-                  boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
-                }}
-              />
-              
-              {/* Progress Ring - Outer Circle with Orange Progress Line */}
-              <div 
-                className="absolute"
-                style={{
-                  width: '450px',
-                  height: '450px'
-                }}
-              >
-                <svg 
-                  width="450" 
-                  height="450" 
-                  className="absolute inset-0"
-                  style={{ transform: `rotate(${directionToPass - 90}deg)` }}
+          {/* Range Circles - Always Centered on User Location */}
+          {userLocation && mapInstance && (() => {
+            // Get user's screen position
+            const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+            
+            return (
+              <div className="absolute inset-0 pointer-events-none">
+                {/* Position circles at user's screen coordinates */}
+                <div 
+                  className="absolute"
+                  style={{
+                    left: `${userScreenPos.x}px`,
+                    top: `${userScreenPos.y}px`,
+                    transform: 'translate(-50%, -50%)'
+                  }}
                 >
-                  {/* Background ring */}
-                  <circle
-                    cx="225"
-                    cy="225"
-                    r="220"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.3)"
-                    strokeWidth="4"
-                  />
-                  
-                  {/* Progress ring */}
-                  <circle
-                    cx="225"
-                    cy="225"
-                    r="220"
-                    fill="none"
-                    stroke="#f97316"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 220} ${2 * Math.PI * 220}`}
-                    strokeDashoffset="0"
+                  {/* 100m Circle */}
+                  <div 
+                    className="absolute border-2 border-white rounded-full"
                     style={{
-                      transition: 'stroke-dasharray 0.3s ease-out'
+                      width: '200px',
+                      height: '200px',
+                      left: '-100px',
+                      top: '-100px',
+                      boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
                     }}
                   />
-                </svg>
+                  
+                  {/* 200m Circle */}
+                  <div 
+                    className="absolute border-2 border-white rounded-full"
+                    style={{
+                      width: '400px',
+                      height: '400px',
+                      left: '-200px',
+                      top: '-200px',
+                      boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
+                    }}
+                  />
+                  
+                  {/* Progress Ring - Outer Circle with Orange Progress Line */}
+                  <div 
+                    className="absolute"
+                    style={{
+                      width: '450px',
+                      height: '450px',
+                      left: '-225px',
+                      top: '-225px'
+                    }}
+                  >
+                    <svg 
+                      width="450" 
+                      height="450" 
+                      className="absolute inset-0"
+                      style={{ transform: `rotate(${directionToPass - 90}deg)` }}
+                    >
+                      {/* Background ring */}
+                      <circle
+                        cx="225"
+                        cy="225"
+                        r="220"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.3)"
+                        strokeWidth="4"
+                      />
+                      
+                      {/* Progress ring */}
+                      <circle
+                        cx="225"
+                        cy="225"
+                        r="220"
+                        fill="none"
+                        stroke="#f97316"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 220} ${2 * Math.PI * 220}`}
+                        strokeDashoffset="0"
+                        style={{
+                          transition: 'stroke-dasharray 0.3s ease-out'
+                        }}
+                      />
+                    </svg>
+                  </div>
+                  
+                  {/* Arrow pointing to target */}
+                  <div 
+                    className="absolute w-8 h-8 pointer-events-none"
+                    style={{
+                      left: '-16px',
+                      top: '-240px', // Position just outside the outer ring
+                      transform: `rotate(${directionToPass}deg)`,
+                      transition: 'transform 0.3s ease-out'
+                    }}
+                  >
+                    <svg width="32" height="32" viewBox="0 0 32 32" className="drop-shadow-lg">
+                      <path 
+                        d="M16 2 L20 10 L16 8 L12 10 Z" 
+                        fill="#f97316" 
+                        stroke="white" 
+                        strokeWidth="1"
+                      />
+                    </svg>
+                  </div>
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
       )}
 
