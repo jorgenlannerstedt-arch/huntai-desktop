@@ -98,6 +98,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
 /* Safe area support for mobile devices */
 :root {
   --safe-area-inset-top: env(safe-area-inset-top);

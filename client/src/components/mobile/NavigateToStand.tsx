@@ -474,9 +474,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     <span>Avvaktar jaktstart</span>
                   ) : (
                     <span 
-                      className={statusPulseCount < 4 ? 'animate-pulse' : ''}
                       style={{
-                        animation: statusPulseCount < 4 ? 'pulse 0.8s ease-in-out' : 'none'
+                        animation: statusPulseCount < 4 ? 'textPulse 0.8s ease-in-out infinite' : 'none'
                       }}
                     >
                       Jakten startad
