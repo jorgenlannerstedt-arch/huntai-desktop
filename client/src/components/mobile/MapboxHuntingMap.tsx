@@ -260,37 +260,44 @@ export default function MapboxHuntingMap({
       {
         name: "Såt 1",
         coordinates: [
-          { latitude: 59.289626, longitude: 18.385751 },
-          { latitude: 59.292921, longitude: 18.390896 },
-          { latitude: 59.290029, longitude: 18.395325 },
-          { latitude: 59.287162, longitude: 18.390069 }
+          { latitude: 59.303507, longitude: 18.380636 },
+          { latitude: 59.305106, longitude: 18.355539 },
+          { latitude: 59.301831, longitude: 18.352114 },
+          { latitude: 59.299548, longitude: 18.346369 },
+          { latitude: 59.295774, longitude: 18.344125 },
+          { latitude: 59.291985, longitude: 18.355904 },
+          { latitude: 59.289257, longitude: 18.371277 },
+          { latitude: 59.287521, longitude: 18.370553 },
+          { latitude: 59.286638, longitude: 18.362024 },
+          { latitude: 59.285111, longitude: 18.362288 },
+          { latitude: 59.290029, longitude: 18.385325 },
+          { latitude: 59.295873, longitude: 18.390347 }
         ]
       },
       {
         name: "Såt 2", 
         coordinates: [
-          { latitude: 59.295873, longitude: 18.390347 },
-          { latitude: 59.298635, longitude: 18.394837 },
-          { latitude: 59.296746, longitude: 18.399293 },
-          { latitude: 59.294821, longitude: 18.395001 }
-        ]
-      },
-      {
-        name: "Såt 3",
-        coordinates: [
-          { latitude: 59.280337, longitude: 18.386996 },
-          { latitude: 59.283313, longitude: 18.390496 },
-          { latitude: 59.281189, longitude: 18.394597 },
-          { latitude: 59.278254, longitude: 18.391881 }
-        ]
-      },
-      {
-        name: "Såt 4", 
-        coordinates: [
-          { latitude: 59.275691, longitude: 18.40152 },
-          { latitude: 59.278657, longitude: 18.405073 },
-          { latitude: 59.276321, longitude: 18.409822 },
-          { latitude: 59.273535, longitude: 18.406523 }
+          { latitude: 59.282313, longitude: 18.363496 },
+          { latitude: 59.280337, longitude: 18.366996 },
+          { latitude: 59.276189, longitude: 18.371597 },
+          { latitude: 59.275691, longitude: 18.37152 },
+          { latitude: 59.272657, longitude: 18.377073 },
+          { latitude: 59.274321, longitude: 18.381822 },
+          { latitude: 59.271535, longitude: 18.393523 },
+          { latitude: 59.269114, longitude: 18.401525 },
+          { latitude: 59.268638, longitude: 18.408079 },
+          { latitude: 59.269917, longitude: 18.411029 },
+          { latitude: 59.268254, longitude: 18.416881 },
+          { latitude: 59.270079, longitude: 18.423635 },
+          { latitude: 59.27605560064646, longitude: 18.42716217041016 },
+          { latitude: 59.27956350704184, longitude: 18.421840667724613 },
+          { latitude: 59.28272031381474, longitude: 18.422012329101566 },
+          { latitude: 59.28473700934552, longitude: 18.42063903808594 },
+          { latitude: 59.285876827885154, longitude: 18.415489196777347 },
+          { latitude: 59.286282, longitude: 18.409639 },
+          { latitude: 59.287162, longitude: 18.406069 },
+          { latitude: 59.288635, longitude: 18.404837 },
+          { latitude: 59.289196, longitude: 18.400788 }
         ]
       }
     ]
