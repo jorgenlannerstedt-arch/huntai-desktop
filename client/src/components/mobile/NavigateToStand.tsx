@@ -807,6 +807,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="fixed top-4 left-4 bg-red-500 text-white p-2 text-xs z-[100] rounded">
           Screen: {Math.round(userScreenPosition.x)}, {Math.round(userScreenPosition.y)}
           <br/>
+          Center: {Math.round(window.innerWidth/2)}, {Math.round(window.innerHeight/2)}
+          <br/>
           Window: {window.innerWidth}x{window.innerHeight}
         </div>
       )}
@@ -824,11 +826,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               zIndex: 99
             }}
           />
+          {/* Debug crosshair at true screen center */}
+          <div
+            className="absolute w-4 h-4 bg-blue-500 rounded-full"
+            style={{
+              left: `${window.innerWidth / 2}px`,
+              top: `${window.innerHeight / 2}px`,
+              transform: 'translate(-50%, -50%)',
+              zIndex: 98
+            }}
+          />
           <div
             className="absolute"
             style={{
-              left: `${userScreenPosition.x}px`,
-              top: `${userScreenPosition.y}px`,
+              left: `${window.innerWidth / 2}px`,
+              top: `${window.innerHeight / 2}px`,
               transform: 'translate(-50%, -50%)',
             }}
           >
