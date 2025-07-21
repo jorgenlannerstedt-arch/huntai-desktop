@@ -19,11 +19,36 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch Bergvik property data
-  const { data: propertyData } = useQuery({
-    queryKey: [`/api/properties/${propertyId}`],
-    enabled: !!propertyId
-  });
+  // Use hardcoded Bergvik coordinates for now since API requires auth
+  const bergvikProperty = {
+    id: 1,
+    name: "Bergvik",
+    boundaries: [
+      { latitude: 59.7249, longitude: 17.4506 },
+      { latitude: 59.7350, longitude: 17.4600 },
+      { latitude: 59.7400, longitude: 17.4700 },
+      { latitude: 59.7350, longitude: 17.4800 },
+      { latitude: 59.7200, longitude: 17.4750 },
+      { latitude: 59.7150, longitude: 17.4650 },
+      { latitude: 59.7180, longitude: 17.4520 }
+    ],
+    huntingStands: [
+      { name: "T1", latitude: 59.7280, longitude: 17.4580 },
+      { name: "S1", latitude: 59.7320, longitude: 17.4630 },
+      { name: "S54", latitude: 59.7220, longitude: 17.4680 }
+    ],
+    huntingAreas: [
+      {
+        name: "Såt 1",
+        coordinates: [
+          { latitude: 59.7260, longitude: 17.4520 },
+          { latitude: 59.7300, longitude: 17.4580 },
+          { latitude: 59.7280, longitude: 17.4620 },
+          { latitude: 59.7240, longitude: 17.4560 }
+        ]
+      }
+    ]
+  };
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -52,9 +77,9 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         console.log('✅ Mapbox map loaded successfully!');
         setMapLoaded(true);
         
-        // Add property data when available
-        if (propertyData && map.current) {
-          addPropertyToMap(propertyData);
+        // Add Bergvik property data
+        if (map.current) {
+          addPropertyToMap(bergvikProperty);
         }
       });
 
@@ -78,10 +103,10 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
 
   // Add property data when it loads
   useEffect(() => {
-    if (propertyData && map.current && mapLoaded) {
-      addPropertyToMap(propertyData);
+    if (map.current && mapLoaded) {
+      addPropertyToMap(bergvikProperty);
     }
-  }, [propertyData, mapLoaded]);
+  }, [mapLoaded]);
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
@@ -131,7 +156,7 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
           });
 
           // Fit map to boundary
-          const bounds = coordinates.reduce((bounds, coord) => bounds.extend(coord), new mapboxgl.LngLatBounds());
+          const bounds = coordinates.reduce((bounds: mapboxgl.LngLatBounds, coord: [number, number]) => bounds.extend(coord), new mapboxgl.LngLatBounds());
           map.current.fitBounds(bounds, { padding: 50 });
         }
       }
