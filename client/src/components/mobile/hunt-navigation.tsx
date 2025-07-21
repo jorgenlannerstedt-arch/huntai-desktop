@@ -6,7 +6,6 @@ import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useParticipantTracking } from '../../hooks/use-participant-tracking';
-import MapboxCompass from './MapboxCompass';
 
 interface HuntParticipant {
   id: number;
@@ -1341,21 +1340,14 @@ export default function HuntNavigation({
             </div>
           )
         ) : (
-          /* Mapbox Compass Mode - Full rotation capability */
-          <MapboxCompass
-            userLocation={userLocation ? {
-              latitude: userLocation.lat,
-              longitude: userLocation.lng
-            } : undefined}
-            huntData={{
-              assignedPass: huntData.assignedPass,
-              standLatitude: huntData.huntingStands?.find(s => s.name === huntData.assignedPass)?.latitude,
-              standLongitude: huntData.huntingStands?.find(s => s.name === huntData.assignedPass)?.longitude
-            }}
-            onLocationUpdate={(location) => {
-              setUserLocation({ lat: location.latitude, lng: location.longitude });
-            }}
-          />
+          /* Compass mode not available in legacy component */
+          <div className="flex items-center justify-center h-full bg-gray-800">
+            <div className="text-center text-white">
+              <Navigation className="w-16 h-16 mx-auto mb-2" />
+              <p className="text-lg font-medium">Kompassläge</p>
+              <p className="text-sm opacity-75">Använd den nya mappkomponenten</p>
+            </div>
+          </div>
         )}
       </div>
 
