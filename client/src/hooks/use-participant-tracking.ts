@@ -15,7 +15,7 @@ interface ParticipantLocation {
 
 export function useParticipantTracking(huntId: number, userId: string) {
   const [participantLocations, setParticipantLocations] = useState<Map<string, ParticipantLocation>>(new Map());
-  const [isConnected, setIsConnected] = useState(false);
+  const [isConnected, setIsConnected] = useState(true); // Default to true for HTTP polling mode
   const [useWebSocket, setUseWebSocket] = useState(false); // Disable WebSocket for mobile stability
   const wsRef = useRef<WebSocket | null>(null);
   const queryClient = useQueryClient();
