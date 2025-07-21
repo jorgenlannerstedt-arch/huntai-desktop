@@ -470,14 +470,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 {/* Status Text - Left aligned */}
                 <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
                   <span>Status: </span>
-                  <span 
-                    className={huntMode === 'started' && statusPulseCount < 4 ? 'animate-pulse' : ''}
-                    style={{
-                      animation: huntMode === 'started' && statusPulseCount < 4 ? 'pulse 0.8s ease-in-out' : 'none'
-                    }}
-                  >
-                    {huntMode === 'waiting' ? 'Avvaktar jaktstart' : 'Jakten startad'}
-                  </span>
+                  {huntMode === 'waiting' ? (
+                    <span>Avvaktar jaktstart</span>
+                  ) : (
+                    <span 
+                      className={statusPulseCount < 4 ? 'animate-pulse' : ''}
+                      style={{
+                        animation: statusPulseCount < 4 ? 'pulse 0.8s ease-in-out' : 'none'
+                      }}
+                    >
+                      Jakten startad
+                    </span>
+                  )}
                 </div>
                 
                 {huntMode === 'waiting' ? (
