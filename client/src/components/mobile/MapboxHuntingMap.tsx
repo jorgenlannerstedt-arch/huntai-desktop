@@ -129,10 +129,12 @@ export default function MapboxHuntingMap({
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            color: #ffffff;
+            color: rgb(255, 255, 255);
             font-weight: bold;
           ">
-            &#x1F464;
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
           </div>
         `;
       }
@@ -150,6 +152,52 @@ export default function MapboxHuntingMap({
         .addTo(map.current!);
     });
   }, [currentHunt]);
+
+  // Add user location marker when location is available
+  useEffect(() => {
+    if (!map.current || !userLocation) return;
+
+    console.log('Adding user location marker:', userLocation);
+    
+    // Remove existing user marker if any
+    const existingMarkers = document.querySelectorAll('.user-location-marker');
+    existingMarkers.forEach(marker => marker.remove());
+
+    // Create user marker (blue dot for Magnus)
+    const userMarkerElement = document.createElement('div');
+    userMarkerElement.className = 'user-location-marker';
+    userMarkerElement.innerHTML = `
+      <div style="
+        background-color: #3b82f6;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        position: relative;
+      ">
+        <div style="
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          color: white;
+          font-size: 10px;
+          font-weight: bold;
+        ">M</div>
+      </div>
+    `;
+
+    new mapboxgl.Marker(userMarkerElement)
+      .setLngLat([userLocation.lng, userLocation.lat])
+      .setPopup(new mapboxgl.Popup().setHTML(`
+        <div class="p-2">
+          <div class="font-bold">Magnus Svensson</div>
+          <div class="text-sm text-gray-600">You are here</div>
+        </div>
+      `))
+      .addTo(map.current!);
+  }, [userLocation]);
 
   // Actual Bergvik property data from database (complete boundary)
   const bergvikProperty = {

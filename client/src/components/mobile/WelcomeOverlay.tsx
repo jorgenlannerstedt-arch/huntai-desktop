@@ -80,13 +80,13 @@ export default function WelcomeOverlay({
 
               {/* Help Text */}
               <div 
-                className="text-white font-bold text-base mb-4 text-left"
+                className="text-white font-bold text-base mb-2 text-left"
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
                 Klicka nedan för att navigera till ditt pass
               </div>
 
-              {/* Navigation Button - Same width as help text, text moved up 4px */}
+              {/* Navigation Button - Closer to help text, S1 moved down 1px more */}
               <button
                 onClick={onNavigateToPass}
                 className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition-colors shadow-lg self-start"
@@ -94,7 +94,7 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '8px', // Move S1 text down 3px (reduced from 12px to 8px)
+                  paddingTop: '7px', // Move S1 text down 1px more (from 8px to 7px)
                   paddingBottom: '20px',
                   paddingLeft: '12px',
                   paddingRight: '12px',
@@ -107,10 +107,13 @@ export default function WelcomeOverlay({
             </div>
           )}
 
-          {/* Drawer indicator line at bottom with more padding */}
+          {/* Drawer indicator line at bottom with clickable area */}
           <div 
-            className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-white bg-opacity-50"
-          />
+            className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-6 bg-transparent cursor-pointer flex items-center justify-center"
+            onClick={toggleDrawer}
+          >
+            <div className="w-12 h-0.5 bg-white bg-opacity-50" />
+          </div>
         </div>
       </div>
 
