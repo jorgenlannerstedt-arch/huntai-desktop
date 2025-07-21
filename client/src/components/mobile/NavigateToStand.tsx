@@ -513,28 +513,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       </button>
                     </div>
                     
-                    {/* Development button to simulate hunt start */}
-                    <button
-                      className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm pointer-events-auto"
-                      onClick={() => {
-                        console.log('Hunt leader started the hunt');
-                        setHuntMode('started');
-                        setStatusPulseCount(0);
-                        // Pulse 4 times
-                        const pulseInterval = setInterval(() => {
-                          setStatusPulseCount(prev => {
-                            if (prev >= 3) {
-                              clearInterval(pulseInterval);
-                              return 4;
-                            }
-                            return prev + 1;
-                          });
-                        }, 800);
-                      }}
-                      style={{ fontFamily: 'Rockwell, serif' }}
-                    >
-                      [DEV] Jaktledare startar
-                    </button>
+
                   </>
                 ) : huntMode === 'started' ? (
                   <>
@@ -911,18 +890,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </button>
         )}
 
-
-
-        {/* Arrival Status - Show when arrived */}
-        {arrivalNotified && !huntStarted && (
-          <div className="bg-yellow-500 text-black px-4 py-2 rounded-lg font-bold mt-4 text-center">
-            <div style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}>
-              Jaktledare meddelad
-            </div>
-            <div style={{ fontFamily: 'Rockwell, serif', fontSize: '10px' }}>
-              Väntar på startkommando
-            </div>
-          </div>
+        {/* Development button to simulate hunt start - Moved to bottom */}
+        {arrivalNotified && huntMode === 'waiting' && (
+          <button
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm pointer-events-auto mt-4"
+            onClick={() => {
+              console.log('Hunt leader started the hunt');
+              setHuntMode('started');
+              setStatusPulseCount(0);
+              // Pulse 4 times
+              const pulseInterval = setInterval(() => {
+                setStatusPulseCount(prev => {
+                  if (prev >= 3) {
+                    clearInterval(pulseInterval);
+                    return 4;
+                  }
+                  return prev + 1;
+                });
+              }, 800);
+            }}
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            [DEV] Jaktledare startar
+          </button>
         )}
       </div>
 
