@@ -458,30 +458,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div className="flex flex-col items-center justify-center h-full text-center">
                 {/* Help text when close */}
                 <div className="text-white mb-3" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
-                  Är du framme vid {currentHunt.passName}?
+                  Är framme vid {currentHunt.passName}?
                 </div>
                 
-                {/* Ja/Nej buttons */}
-                <div className="flex gap-4">
+                {/* Single confirmation button */}
+                <div className="flex justify-center">
                   <button
                     className="bg-green-600 hover:bg-green-700 text-white px-12 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
-                      console.log('User confirmed they are at the pass');
+                      console.log('User confirmed they are at the pass and ready');
                       setArrivalNotified(true);
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '2px' }}
                   >
-                    Ja
-                  </button>
-                  <button
-                    className="bg-red-600 hover:bg-red-700 text-white px-12 py-3 rounded font-bold pointer-events-auto"
-                    onClick={() => {
-                      console.log('User is not at the pass yet');
-                      // Keep navigating - don't mark as arrived
-                    }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px' }}
-                  >
-                    Nej
+                    Jag bekräftar och är redo
                   </button>
                 </div>
               </div>
