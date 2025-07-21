@@ -271,27 +271,32 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
         }
 
-        // Calculate pixel distances for 50m, 100m and 200m at current zoom level
-        // Create points 50m, 100m and 200m north of user location
-        const metersPerDegree = 111320; // Approximate meters per degree at equator
-        const lat50m = userLocation.lat + (50 / metersPerDegree);
-        const lat100m = userLocation.lat + (100 / metersPerDegree);
-        const lat200m = userLocation.lat + (200 / metersPerDegree);
-        
-        const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
-        const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
-        const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
-        
-        // Use the current user screen position for distance calculations
-        const currentUserPos = selectedMode === 'active' 
-          ? { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-          : mapInstance.project([userLocation.lng, userLocation.lat]);
-        
-        const radius50m = Math.abs(currentUserPos.y - user50mPoint.y);
-        const radius100m = Math.abs(currentUserPos.y - user100mPoint.y);
-        const radius200m = Math.abs(currentUserPos.y - user200mPoint.y);
-        
-        setRangeCircleSizes({ radius50m, radius100m, radius200m });
+        // In active mode, use fixed circle sizes based on screen dimensions
+        if (selectedMode === 'active') {
+          // Fixed circles for active mode - based on screen size for consistent safety zones
+          const screenRadius = Math.min(window.innerWidth, window.innerHeight) / 2;
+          const radius50m = screenRadius * 0.25;   // 25% of screen radius
+          const radius100m = screenRadius * 0.5;   // 50% of screen radius  
+          const radius200m = screenRadius * 0.9;   // 90% of screen radius
+          setRangeCircleSizes({ radius50m, radius100m, radius200m });
+        } else {
+          // Dynamic circles for normal mode based on map zoom
+          const metersPerDegree = 111320; // Approximate meters per degree at equator
+          const lat50m = userLocation.lat + (50 / metersPerDegree);
+          const lat100m = userLocation.lat + (100 / metersPerDegree);
+          const lat200m = userLocation.lat + (200 / metersPerDegree);
+          
+          const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
+          const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
+          const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
+          
+          const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+          const radius50m = Math.abs(userScreenPos.y - user50mPoint.y);
+          const radius100m = Math.abs(userScreenPos.y - user100mPoint.y);
+          const radius200m = Math.abs(userScreenPos.y - user200mPoint.y);
+          
+          setRangeCircleSizes({ radius50m, radius100m, radius200m });
+        }
       };
 
       // Update position and ranges immediately
@@ -549,7 +554,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               console.log('Double-centering user position (waiting):', screenCenterX, screenCenterY);
                               setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
                               
-                              // Override the position tracking to keep user at center in active mode
+                              // Force map to be perfectly centered on user location
+                              mapInstance.setCenter([userLocation.lng, userLocation.lat]);
+                              
+                              // Keep user centered in active mode
                               setShouldCenterOnUser(true);
                             }, 300);
                           }
@@ -610,7 +618,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               console.log('Double-centering user position (started):', screenCenterX, screenCenterY);
                               setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
                               
-                              // Override the position tracking to keep user at center in active mode
+                              // Force map to be perfectly centered on user location
+                              mapInstance.setCenter([userLocation.lng, userLocation.lat]);
+                              
+                              // Keep user centered in active mode
                               setShouldCenterOnUser(true);
                             }, 300);
                           }
