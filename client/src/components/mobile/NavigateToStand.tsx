@@ -24,7 +24,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
-  const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius100m: number, radius200m: number}>({ radius100m: 100, radius200m: 200 });
+  const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -242,19 +242,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
         setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
 
-        // Calculate pixel distances for 100m and 200m at current zoom level
-        // Create points 100m and 200m north of user location
+        // Calculate pixel distances for 50m, 100m and 200m at current zoom level
+        // Create points 50m, 100m and 200m north of user location
         const metersPerDegree = 111320; // Approximate meters per degree at equator
+        const lat50m = userLocation.lat + (50 / metersPerDegree);
         const lat100m = userLocation.lat + (100 / metersPerDegree);
         const lat200m = userLocation.lat + (200 / metersPerDegree);
         
+        const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
         const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
         const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
         
+        const radius50m = Math.abs(screenPos.y - user50mPoint.y);
         const radius100m = Math.abs(screenPos.y - user100mPoint.y);
         const radius200m = Math.abs(screenPos.y - user200mPoint.y);
         
-        setRangeCircleSizes({ radius100m, radius200m });
+        setRangeCircleSizes({ radius50m, radius100m, radius200m });
       };
 
       // Update position and ranges immediately
@@ -357,6 +360,32 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   transform: 'translate(-50%, -50%)'
                 }}
               >
+                  {/* 50m Circle */}
+                  <div 
+                    className="absolute border-2 border-white rounded-full"
+                    style={{
+                      width: `${rangeCircleSizes.radius50m * 2}px`,
+                      height: `${rangeCircleSizes.radius50m * 2}px`,
+                      left: `-${rangeCircleSizes.radius50m}px`,
+                      top: `-${rangeCircleSizes.radius50m}px`,
+                      boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
+                    }}
+                  >
+                    {/* 50m Label */}
+                    <div 
+                      className="absolute text-white text-sm font-bold"
+                      style={{
+                        top: '-20px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        textShadow: '0 1px 3px rgba(0,0,0,0.8)',
+                        fontFamily: 'Rockwell, serif'
+                      }}
+                    >
+                      50m
+                    </div>
+                  </div>
+
                   {/* 100m Circle */}
                   <div 
                     className="absolute border-2 border-white rounded-full"
@@ -409,27 +438,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                   </div>
                   
-                  {/* Progress Ring - Outer Circle with Orange Progress Line */}
+                  {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
                   <div 
                     className="absolute"
                     style={{
-                      width: `${(rangeCircleSizes.radius200m + 20) * 2}px`,
-                      height: `${(rangeCircleSizes.radius200m + 20) * 2}px`,
-                      left: `-${rangeCircleSizes.radius200m + 20}px`,
-                      top: `-${rangeCircleSizes.radius200m + 20}px`
+                      width: `${(rangeCircleSizes.radius50m + 20) * 2}px`,
+                      height: `${(rangeCircleSizes.radius50m + 20) * 2}px`,
+                      left: `-${rangeCircleSizes.radius50m + 20}px`,
+                      top: `-${rangeCircleSizes.radius50m + 20}px`
                     }}
                   >
                     <svg 
-                      width={`${(rangeCircleSizes.radius200m + 20) * 2}`} 
-                      height={`${(rangeCircleSizes.radius200m + 20) * 2}`} 
+                      width={`${(rangeCircleSizes.radius50m + 20) * 2}`} 
+                      height={`${(rangeCircleSizes.radius50m + 20) * 2}`} 
                       className="absolute inset-0"
                       style={{ transform: `rotate(${directionToPass - 90}deg)` }}
                     >
                       {/* Background ring */}
                       <circle
-                        cx={rangeCircleSizes.radius200m + 20}
-                        cy={rangeCircleSizes.radius200m + 20}
-                        r={rangeCircleSizes.radius200m + 10}
+                        cx={rangeCircleSizes.radius50m + 20}
+                        cy={rangeCircleSizes.radius50m + 20}
+                        r={rangeCircleSizes.radius50m + 10}
                         fill="none"
                         stroke="rgba(255,255,255,0.3)"
                         strokeWidth="4"
@@ -437,14 +466,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       
                       {/* Progress ring */}
                       <circle
-                        cx={rangeCircleSizes.radius200m + 20}
-                        cy={rangeCircleSizes.radius200m + 20}
-                        r={rangeCircleSizes.radius200m + 10}
+                        cx={rangeCircleSizes.radius50m + 20}
+                        cy={rangeCircleSizes.radius50m + 20}
+                        r={rangeCircleSizes.radius50m + 10}
                         fill="none"
                         stroke="#f97316"
                         strokeWidth="6"
                         strokeLinecap="round"
-                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * (rangeCircleSizes.radius200m + 10)} ${2 * Math.PI * (rangeCircleSizes.radius200m + 10)}`}
+                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * (rangeCircleSizes.radius50m + 10)} ${2 * Math.PI * (rangeCircleSizes.radius50m + 10)}`}
                         strokeDashoffset="0"
                         style={{
                           transition: 'stroke-dasharray 0.3s ease-out'
