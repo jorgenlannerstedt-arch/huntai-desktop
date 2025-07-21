@@ -265,7 +265,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               zIndex: 9
             }}
           >
-            <div className="flex items-center justify-evenly w-full px-4">
+            <div className="flex items-center justify-end w-full px-4 gap-3 ml-8">
               {/* Text labels toggle */}
               <button
                 onClick={() => setShowTextLabels(!showTextLabels)}
