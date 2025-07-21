@@ -21,7 +21,7 @@ interface MapboxHuntingMapProps {
   className?: string;
   propertyId?: number;
   userLocation?: {lat: number; lng: number} | null;
-  deviceHeading?: number;
+  deviceOrientation?: number;
   onMapReady?: (map: mapboxgl.Map) => void;
   showLabels?: boolean;
   mapStyle?: 'outdoors' | 'terrain' | 'light';
@@ -31,7 +31,7 @@ export default function MapboxHuntingMap({
   className = "", 
   propertyId = 1, 
   userLocation, 
-  deviceHeading = 0,
+  deviceOrientation = 0,
   onMapReady,
   showLabels: externalShowLabels = true,
   mapStyle: externalMapStyle = 'light'
@@ -40,6 +40,7 @@ export default function MapboxHuntingMap({
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [deviceHeading, setDeviceHeading] = useState<number>(0);
   
   // Use external props for label visibility and map style
   const showLabels = externalShowLabels;
@@ -620,6 +621,61 @@ export default function MapboxHuntingMap({
         .addTo(map.current);
     }
   }, [userLocation, deviceHeading, mapLoaded]);
+
+  // Device orientation tracking for map rotation
+  useEffect(() => {
+    let orientationHandler: ((event: DeviceOrientationEvent) => void) | null = null;
+
+    const startOrientationTracking = () => {
+      orientationHandler = (event: DeviceOrientationEvent) => {
+        if (event.alpha !== null) {
+          // Convert compass heading to map bearing (compass heading is clockwise from North)
+          const heading = event.alpha;
+          setDeviceHeading(heading);
+          
+          // Rotate map to match device orientation with smooth animation
+          if (map.current && mapLoaded) {
+            map.current.easeTo({
+              bearing: -heading, // Negative because map bearing is counter-clockwise
+              duration: 200 // Smooth 200ms animation
+            });
+          }
+        }
+      };
+
+      // Request permission for iOS 13+
+      if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+        (DeviceOrientationEvent as any).requestPermission()
+          .then((response: string) => {
+            if (response === 'granted') {
+              window.addEventListener('deviceorientation', orientationHandler!);
+              console.log('✅ Device orientation tracking enabled');
+            } else {
+              console.warn('❌ Device orientation permission denied');
+            }
+          })
+          .catch((error: any) => {
+            console.warn('Device orientation permission error:', error);
+          });
+      } else {
+        // For other browsers, add listener directly
+        window.addEventListener('deviceorientation', orientationHandler!);
+        console.log('✅ Device orientation tracking enabled (no permission required)');
+      }
+    };
+
+    // Start orientation tracking when map is loaded
+    if (mapLoaded) {
+      startOrientationTracking();
+    }
+
+    return () => {
+      if (orientationHandler) {
+        window.removeEventListener('deviceorientation', orientationHandler);
+        console.log('🔄 Device orientation tracking disabled');
+      }
+    };
+  }, [mapLoaded]);
 
   // Update map style when external prop changes
   useEffect(() => {
