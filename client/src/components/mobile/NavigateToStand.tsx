@@ -277,43 +277,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             return; // Skip update if position is invalid
           }
 
-          // Calculate accurate circle sizes using proper distance projection
-          // Use bearing-based distance calculation for accurate circular measurements
-          const calculateRadius = (distanceMeters: number) => {
-            // Calculate a point north of the user location at the specified distance
-            const bearing = 0; // North direction
-            const earthRadius = 6371000; // Earth's radius in meters
-            const lat1Rad = (userLocation.lat * Math.PI) / 180;
-            const lng1Rad = (userLocation.lng * Math.PI) / 180;
-            const bearingRad = (bearing * Math.PI) / 180;
-            
-            const lat2Rad = Math.asin(
-              Math.sin(lat1Rad) * Math.cos(distanceMeters / earthRadius) +
-              Math.cos(lat1Rad) * Math.sin(distanceMeters / earthRadius) * Math.cos(bearingRad)
-            );
-            
-            const lng2Rad = lng1Rad + Math.atan2(
-              Math.sin(bearingRad) * Math.sin(distanceMeters / earthRadius) * Math.cos(lat1Rad),
-              Math.cos(distanceMeters / earthRadius) - Math.sin(lat1Rad) * Math.sin(lat2Rad)
-            );
-            
-            const lat2 = (lat2Rad * 180) / Math.PI;
-            const lng2 = (lng2Rad * 180) / Math.PI;
-            
-            // Project both points to screen coordinates
-            const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-            const distanceScreenPos = mapInstance.project([lng2, lat2]);
-            
-            // Calculate pixel distance (radius)
-            const deltaX = distanceScreenPos.x - userScreenPos.x;
-            const deltaY = distanceScreenPos.y - userScreenPos.y;
-            return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-          };
+          // Calculate accurate circle sizes using Mapbox's built-in distance scaling
+          // Get current zoom level for distance calculations  
+          const zoom = mapInstance.getZoom();
           
-          // Calculate radii for each distance
-          const radius50m = Math.max(calculateRadius(50), 25);
-          const radius100m = Math.max(calculateRadius(100), 50);
-          const radius200m = Math.max(calculateRadius(200), 100);
+          // Calculate meters per pixel at current zoom and latitude
+          // Formula: meters per pixel = (Earth circumference * cos(lat)) / (2^zoom * 256)
+          const latRad = (userLocation.lat * Math.PI) / 180;
+          const metersPerPixel = (40075016.686 * Math.cos(latRad)) / Math.pow(2, zoom + 8);
+          
+          // Calculate pixel radii for each distance
+          const radius50m = Math.max(50 / metersPerPixel, 25);
+          const radius100m = Math.max(100 / metersPerPixel, 50);  
+          const radius200m = Math.max(200 / metersPerPixel, 100);
+          
+          console.log(`Zoom: ${zoom.toFixed(1)}, MetersPerPixel: ${metersPerPixel.toFixed(2)}, Radii: 50m=${radius50m.toFixed(0)}px, 100m=${radius100m.toFixed(0)}px, 200m=${radius200m.toFixed(0)}px`);
           
           // Validate calculated radii
           if (!isNaN(radius50m) && !isNaN(radius100m) && !isNaN(radius200m) &&
