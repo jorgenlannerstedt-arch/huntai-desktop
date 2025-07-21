@@ -184,9 +184,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               .extend(magnusCoords)
               .extend(s1Location);
             
-            // Fit map to show both positions with padding - account for cammo box overlay
+            // Fit map to show both positions with standard padding
             mapInstance.fitBounds(bounds, {
-              padding: { top: 250, bottom: 100, left: 50, right: 50 }, // Extra top padding for cammo box
+              padding: { top: 50, bottom: 50, left: 50, right: 50 }, // Standard padding, no cammo box offset
               duration: 1000
             });
           }
