@@ -52,7 +52,7 @@ export default function WelcomeOverlay({
             src={CammoResource} 
             alt="Camouflage background"
             className={`w-full object-cover shadow-lg transition-all duration-500 ${
-              isExpanded ? 'h-auto max-h-48' : 'h-16'
+              isExpanded ? 'h-auto max-h-48' : 'h-0'
             }`}
             style={{ 
               width: '100vw',
@@ -94,7 +94,7 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '7px', // Move S1 text down 1px more (from 8px to 7px)
+                  paddingTop: '5px', // Move S1 text down 2px more (from 7px to 5px)
                   paddingBottom: '20px',
                   paddingLeft: '12px',
                   paddingRight: '12px',
@@ -107,9 +107,9 @@ export default function WelcomeOverlay({
             </div>
           )}
 
-          {/* Drawer indicator line at bottom with clickable area */}
+          {/* Drawer indicator line at bottom with more space from button */}
           <div 
-            className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-6 bg-transparent cursor-pointer flex items-center justify-center"
+            className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-20 h-8 bg-transparent cursor-pointer flex items-center justify-center"
             onClick={toggleDrawer}
           >
             <div className="w-12 h-0.5 bg-white bg-opacity-50" />
@@ -117,10 +117,10 @@ export default function WelcomeOverlay({
         </div>
       </div>
 
-      {/* Collapsed state - White circle with chevron */}
+      {/* Collapsed state - White circle with chevron in right corner */}
       {!isExpanded && (
         <div 
-          className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50"
+          className="absolute top-4 right-6 z-50"
         >
           <button
             onClick={toggleDrawer}
