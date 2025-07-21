@@ -464,22 +464,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 {/* Ja/Nej buttons */}
                 <div className="flex gap-4">
                   <button
-                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                    className="bg-green-600 hover:bg-green-700 text-white px-12 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
                       console.log('User confirmed they are at the pass');
                       setArrivalNotified(true);
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px' }}
                   >
                     Ja
                   </button>
                   <button
-                    className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                    className="bg-red-600 hover:bg-red-700 text-white px-12 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
                       console.log('User is not at the pass yet');
                       // Keep navigating - don't mark as arrived
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px' }}
                   >
                     Nej
                   </button>
