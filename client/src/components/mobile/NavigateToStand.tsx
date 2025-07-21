@@ -259,8 +259,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             style={{
               top: '50%',
               left: '50%',
-              transform: showViewOptions ? 'translate(-24px, -50%)' : 'translate(-16px, -50%)',
-              width: showViewOptions ? '200px' : '0px',
+              transform: showViewOptions ? 'translate(0, -50%)' : 'translate(-8px, -50%)',
+              width: showViewOptions ? '180px' : '0px',
               height: '46px',
               zIndex: 9
             }}
