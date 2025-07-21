@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useParticipantTracking } from '../../hooks/use-participant-tracking';
+import MapboxCompass from './MapboxCompass';
 
 interface HuntParticipant {
   id: number;
@@ -73,6 +74,7 @@ export default function HuntNavigation({
   const [headingToPass, setHeadingToPass] = useState(0);
   const [hasArrived, setHasArrived] = useState(true); // Show as arrived for demo
   const [arrivalTime, setArrivalTime] = useState<Date | null>(new Date());
+  const [mapType, setMapType] = useState<'leaflet' | 'mapbox'>('leaflet');
   const [huntStarted, setHuntStarted] = useState(false);
   const [huntOfficiallyStarted, setHuntOfficiallyStarted] = useState(false);
   const [showPassConfirmation, setShowPassConfirmation] = useState(true); // Show dialog immediately for demo
@@ -1043,9 +1045,32 @@ export default function HuntNavigation({
         />
       )}
       
-      {/* Real Map Background with Leaflet */}
+      {/* Map Type Toggle Buttons */}
+      <div className="absolute top-2 left-2 z-30 flex gap-2">
+        <button 
+          onClick={() => setMapType('leaflet')}
+          className={`px-3 py-1 text-xs rounded font-bold transition-colors ${
+            mapType === 'leaflet' ? 'bg-green-600 text-white' : 'bg-white/80 text-black'
+          }`}
+          style={{ fontFamily: 'Rockwell, serif' }}
+        >
+          Standard
+        </button>
+        <button 
+          onClick={() => setMapType('mapbox')}
+          className={`px-3 py-1 text-xs rounded font-bold transition-colors ${
+            mapType === 'mapbox' ? 'bg-green-600 text-white' : 'bg-white/80 text-black'
+          }`}
+          style={{ fontFamily: 'Rockwell, serif' }}
+        >
+          Kompass
+        </button>
+      </div>
+
+      {/* Real Map Background - Choose between Leaflet and Mapbox */}
       <div className="absolute inset-0 z-0">
-          {huntData?.location?.latitude && huntData?.location?.longitude ? (
+        {mapType === 'leaflet' ? (
+          huntData?.location?.latitude && huntData?.location?.longitude ? (
             <MapContainer
               center={[huntData.location.latitude, huntData.location.longitude]}
               zoom={huntbaseMode === 'full' ? 16 : 14}
@@ -1314,8 +1339,25 @@ export default function HuntNavigation({
                 <p className="text-lg font-medium">Laddar karta...</p>
               </div>
             </div>
-          )}
-        </div>
+          )
+        ) : (
+          /* Mapbox Compass Mode - Full rotation capability */
+          <MapboxCompass
+            userLocation={userLocation ? {
+              latitude: userLocation.lat,
+              longitude: userLocation.lng
+            } : undefined}
+            huntData={{
+              assignedPass: huntData.assignedPass,
+              standLatitude: huntData.huntingStands?.find(s => s.name === huntData.assignedPass)?.latitude,
+              standLongitude: huntData.huntingStands?.find(s => s.name === huntData.assignedPass)?.longitude
+            }}
+            onLocationUpdate={(location) => {
+              setUserLocation({ lat: location.latitude, lng: location.longitude });
+            }}
+          />
+        )}
+      </div>
 
       {/* Hundförare Proximity Warning - Subtle top message bar */}
       {hundForareWarning?.show && (
