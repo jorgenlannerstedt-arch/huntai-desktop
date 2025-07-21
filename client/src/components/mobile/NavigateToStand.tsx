@@ -131,7 +131,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
 
       {/* Round Navigation Buttons - Bottom Left */}
-      <div className="absolute bottom-20 left-4 flex flex-col gap-3 z-50">
+      <div className="absolute bottom-28 left-6 flex flex-col gap-6 z-50">
         {/* Eye Button - Map Options */}
         <div className="relative">
           <button
