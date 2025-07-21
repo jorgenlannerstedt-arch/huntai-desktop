@@ -483,7 +483,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 {huntMode === 'waiting' ? (
                   <>
                     {/* Help text */}
-                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                    <div className="text-white mb-3 text-left font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
                       Hur vill du använda Huntbase?
                     </div>
                     
@@ -496,7 +496,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('sleep');
                           setHuntMode('selected');
                         }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
                         Stör ej
                       </button>
@@ -507,7 +507,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('active');
                           setHuntMode('selected');
                         }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
                         All aktivitet
                       </button>
@@ -518,7 +518,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 ) : huntMode === 'started' ? (
                   <>
                     {/* Help text */}
-                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                    <div className="text-white mb-3 text-left font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
                       Hur vill du använda Huntbase?
                     </div>
                     
@@ -531,7 +531,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('sleep');
                           setHuntMode('selected');
                         }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
                         Stör ej
                       </button>
@@ -542,7 +542,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('active');
                           setHuntMode('selected');
                         }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
                         All aktivitet
                       </button>
