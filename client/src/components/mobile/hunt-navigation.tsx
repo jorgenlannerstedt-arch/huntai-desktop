@@ -50,14 +50,22 @@ export default function HuntNavigation({
   onMenuToggle,
   onNavigateToPass
 }: HuntNavigationProps) {
-  // Live participant tracking system
-  const participantTracking = useParticipantTracking(huntId, user.firstName + user.lastName);
+  // DISABLED: Live participant tracking system - using MapboxHuntNavigation instead
+  // const participantTracking = useParticipantTracking(huntId, user.firstName + user.lastName);
 
-  // Fetch hunt participants (including Hundförare)
-  const { data: participants = [] } = useQuery<HuntParticipant[]>({
-    queryKey: [`/api/mobile-hunt/${huntId}/participants`],
-    enabled: !!huntId
-  });
+  // DISABLED: Fetch hunt participants (including Hundförare) - using MapboxHuntNavigation instead
+  // const { data: participants = [] } = useQuery<HuntParticipant[]>({
+  //   queryKey: [`/api/mobile-hunt/${huntId}/participants`],
+  //   enabled: !!huntId
+  // });
+
+  // Mock data for legacy component fallback
+  const participants: HuntParticipant[] = [];
+  const participantTracking = {
+    getParticipantLocation: () => null,
+    isConnected: false,
+    getConnectionInfo: () => ({ activeConnections: 0 })
+  };
 
   // Get Hundförare from participants
   const hundForare = participants.filter(p => p.role === 'Hundförare');

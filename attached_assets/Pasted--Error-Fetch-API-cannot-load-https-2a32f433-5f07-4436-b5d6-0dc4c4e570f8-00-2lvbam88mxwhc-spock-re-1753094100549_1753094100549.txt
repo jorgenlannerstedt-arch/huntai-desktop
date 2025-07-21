@@ -1,0 +1,66 @@
+[Error] Fetch API cannot load https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/api/mobile-hunt/25/locations due to access control checks.
+	(anonym funktion) (queryClient.ts:21)
+	(anonym funktion) (queryClient.ts:20)
+	run (@tanstack_react-query.js:494)
+	start (@tanstack_react-query.js:536)
+	executeFetch_fn (@tanstack_react-query.js:2211)
+	(anonym funktion) (@tanstack_react-query.js:2245)
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=5Sr2v8JdQADX' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=5Sr2v8JdQADX
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] Mapbox token length: – 89 (MapboxHuntNavigation.tsx, line 22)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 149)
+[Log] Router component rendered (App.tsx, line 31)
+[Log] [COMPASS-SETUP] Auto-enabling compass for safety (hunt-navigation.tsx, line 193)
+[Log] [COMPASS-SETUP] Compass auto-enabled (hunt-navigation.tsx, line 211)
+[Log] [GPS-REQUEST] Starting location request with options: – {device: "Other", options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}, huntbaseMode: "none", …} (hunt-navigation.tsx, line 432)
+{device: "Other", options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}, huntbaseMode: "none", isInitial: false}Object
+[Log] [GPS-12:34:29] Position Update: – {latitude: 59.27631223566688, longitude: 18.39843213764167, accuracy: "35m", …} (hunt-navigation.tsx, line 455)
+{latitude: 59.27631223566688, longitude: 18.39843213764167, accuracy: "35m", heading: "N/A", speed: "N/A", …}Object
+[Log] [MULTIUSER-12:34:29] Sent location to 0 participants: – {huntId: 25, userId: "ErikJohansson", activeConnections: undefined, …} (hunt-navigation.tsx, line 476)
+{huntId: 25, userId: "ErikJohansson", activeConnections: undefined, sentData: {lat: 59.27631223566688, lng: 18.39843213764167, accuracy: 35}}Object
+[Log] [COMPASS-ACCURACY-12:34:30] 200m Radius Calculation: – {currentZoom: 16, baseZoom: 16, zoomDifference: 0, …} (hunt-navigation.tsx, line 308)
+{currentZoom: 16, baseZoom: 16, zoomDifference: 0, basePixelSize: 320, calculatedPixelRadius: 320, …}Object
+[Log] [COMPASS-ACCURACY-12:34:30] 200m Radius Calculation: – {currentZoom: 16, baseZoom: 16, zoomDifference: 0, …} (hunt-navigation.tsx, line 308)
+{currentZoom: 16, baseZoom: 16, zoomDifference: 0, basePixelSize: 320, calculatedPixelRadius: 320, …}Object
+[Log] [COMPASS-ACCURACY-12:34:30] 200m Radius Calculation: – {currentZoom: 16, baseZoom: 16, zoomDifference: 0, …} (hunt-navigation.tsx, line 308)
+{currentZoom: 16, baseZoom: 16, zoomDifference: 0, basePixelSize: 320, calculatedPixelRadius: 320, …}Object
+[Log] [COMPASS-ACCURACY-12:34:30] 200m Radius Calculation: – {currentZoom: 16, baseZoom: 16, zoomDifference: 0, …} (hunt-navigation.tsx, line 308)
+{currentZoom: 16, baseZoom: 16, zoomDifference: 0, basePixelSize: 320, calculatedPixelRadius: 320, …}Object
+[Log] [COMPASS-ACCURACY-12:34:30] 200m Radius Calculation: – {currentZoom: 16, baseZoom: 16, zoomDifference: 0, …} (hunt-navigation.tsx, line 308)
+{currentZoom: 16, baseZoom: 16, zoomDifference: 0, basePixelSize: 320, calculatedPixelRadius: 320, …}Object
+[Log] [COMPASS-ACCURACY-12:34:30] 200m Radius Calculation: – {currentZoom: 16, baseZoom: 16, zoomDifference: 0, …} (hunt-navigation.tsx, line 308)
+{currentZoom: 16, baseZoom: 16, zoomDifference: 0, basePixelSize: 320, calculatedPixelRadius: 320, …}Object
+[Log] [GPS-REQUEST] Starting location request with options: – {device: "Other", options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}, huntbaseMode: "none", …} (hunt-navigation.tsx, line 432)
+{device: "Other", options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}, huntbaseMode: "none", isInitial: true}Object
+[Log] [GPS-REQUEST] Starting location request with options: – {device: "Other", options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}, huntbaseMode: "none", …} (hunt-navigation.tsx, line 432)
+{device: "Other", options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}, huntbaseMode: "none", isInitial: true}Object
+[Error] [GPS-ERROR-12:34:49] Location error: – {code: 3, message: "Timeout expired", timeout: true, …}
+{code: 3, message: "Timeout expired", timeout: true, permissionDenied: false, positionUnavailable: false, …}Object
+	(anonym funktion) (hunt-navigation.tsx:536)
+[Log] [GPS-REQUEST] Starting location request with options: (hunt-navigation.tsx, line 432)
+Object
+
+device: "Other"
+
+huntbaseMode: "none"
+
+isInitial: true
+
+options: {enableHighAccuracy: true, timeout: 10000, maximumAge: 10000}
+
+Object-prototyp

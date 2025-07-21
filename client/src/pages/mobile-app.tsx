@@ -6,7 +6,7 @@ import MobileLoginForm from '@/components/mobile/mobile-login-form';
 import MobilePasswordRecovery from '@/components/mobile/mobile-password-recovery';
 import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-setup';
 import HuntVerification from '@/components/mobile/hunt-verification';
-import HuntNavigation from '@/components/mobile/hunt-navigation';
+import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 
 
