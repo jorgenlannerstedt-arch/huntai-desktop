@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map } from 'lucide-react';
+import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map, Satellite } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -299,7 +299,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 title={`Current: ${mapStyleType.charAt(0).toUpperCase() + mapStyleType.slice(1)}`}
               >
                 {mapStyleType === 'outdoors' && <Mountain className="w-5 h-5" />}
-                {mapStyleType === 'terrain' && <Mountain className="w-5 h-5" />}
+                {mapStyleType === 'terrain' && <Satellite className="w-5 h-5" />}
                 {mapStyleType === 'light' && <Map className="w-5 h-5" />}
               </button>
             </div>
