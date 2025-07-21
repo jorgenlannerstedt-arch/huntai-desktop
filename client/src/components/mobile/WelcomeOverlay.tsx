@@ -78,12 +78,12 @@ export default function WelcomeOverlay({
                 </div>
               </div>
 
-              {/* Help Text - Closer to user info with pulsing animation */}
+              {/* Help Text - Closer to user info with opacity pulsing animation */}
               <div 
-                className="text-white font-bold text-base mb-1 text-left animate-pulse"
+                className="text-white font-bold text-base mb-1 text-left"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
-                  animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                  animation: 'opacity-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
                 }}
               >
                 Klicka nedan för att navigera till ditt pass

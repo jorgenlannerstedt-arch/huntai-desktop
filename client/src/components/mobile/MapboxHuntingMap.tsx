@@ -656,8 +656,8 @@ export default function MapboxHuntingMap({
                 type: 'fill',
                 source: sourceId,
                 paint: {
-                  'fill-color': '#22c55e',
-                  'fill-opacity': 0.3
+                  'fill-color': '#dc6a00',  // Darker orange color for Såt areas
+                  'fill-opacity': 0.25
                 }
               });
 
@@ -666,7 +666,7 @@ export default function MapboxHuntingMap({
                 type: 'line',
                 source: sourceId,
                 paint: {
-                  'line-color': '#22c55e',
+                  'line-color': '#dc6a00',  // Darker orange border
                   'line-width': 2
                 }
               });
