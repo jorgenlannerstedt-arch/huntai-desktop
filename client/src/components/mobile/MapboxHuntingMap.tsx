@@ -178,7 +178,7 @@ export default function MapboxHuntingMap({
         labelElement.innerHTML = `
           <div style="
             position: absolute;
-            top: 22px;
+            top: 19px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(0, 0, 0, 0.6);
@@ -662,14 +662,14 @@ export default function MapboxHuntingMap({
             }
           });
 
-          // Add boundary fill
+          // Add boundary fill with darker grey color
           map.current.addLayer({
             id: 'property-boundary-fill',
             type: 'fill',
             source: 'property-boundary',
             paint: {
-              'fill-color': '#f97315',
-              'fill-opacity': 0.2
+              'fill-color': '#6b7280',
+              'fill-opacity': 0.15
             }
           });
 

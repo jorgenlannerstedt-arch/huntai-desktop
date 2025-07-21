@@ -253,13 +253,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div 
             className={`absolute flex items-center gap-3 bg-white rounded-r-lg shadow-lg transition-all duration-500 ease-out overflow-hidden ${
               showViewOptions 
-                ? 'opacity-100 translate-x-16 scale-100' 
+                ? 'opacity-100 translate-x-0 scale-100' 
                 : 'opacity-0 translate-x-8 scale-95 pointer-events-none'
             }`}
             style={{
               top: '50%',
-              left: '50%',
-              transform: showViewOptions ? 'translate(-8px, -50%)' : 'translate(0, -50%)',
+              left: '100%',
+              transform: showViewOptions ? 'translate(0, -50%)' : 'translate(-8px, -50%)',
               width: showViewOptions ? 'auto' : '0px',
               height: '46px',
               zIndex: 10
