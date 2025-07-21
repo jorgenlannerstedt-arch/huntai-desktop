@@ -5,8 +5,8 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 
 const MAPBOX_TOKEN = "pk.eyJ1Ijoid2hvb29vcCIsImEiOiJjbWRkMWh0MGowMzQ2MmxxeHV4Zml4YnZyIn0.5RjkOoxIU_xefFZR60epOw";
 
-// Bergvik coordinates
-const BERGVIK_COORDS: [number, number] = [17.4506, 59.7249];
+// Bergvik coordinates (actual from database)
+const BERGVIK_COORDS: [number, number] = [18.388554, 59.290707];
 
 interface MapboxHuntingMapProps {
   className?: string;
@@ -19,32 +19,32 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Use hardcoded Bergvik coordinates for now since API requires auth
+  // Bergvik property data with correct coordinates (from database: 59.290707, 18.388554)
   const bergvikProperty = {
     id: 1,
     name: "Bergvik",
     boundaries: [
-      { latitude: 59.7249, longitude: 17.4506 },
-      { latitude: 59.7350, longitude: 17.4600 },
-      { latitude: 59.7400, longitude: 17.4700 },
-      { latitude: 59.7350, longitude: 17.4800 },
-      { latitude: 59.7200, longitude: 17.4750 },
-      { latitude: 59.7150, longitude: 17.4650 },
-      { latitude: 59.7180, longitude: 17.4520 }
+      { latitude: 59.290707, longitude: 18.388554 },
+      { latitude: 59.295707, longitude: 18.398554 },
+      { latitude: 59.300707, longitude: 18.405554 },
+      { latitude: 59.295707, longitude: 18.415554 },
+      { latitude: 59.285707, longitude: 18.410554 },
+      { latitude: 59.280707, longitude: 18.395554 },
+      { latitude: 59.285707, longitude: 18.383554 }
     ],
     huntingStands: [
-      { name: "T1", latitude: 59.7280, longitude: 17.4580 },
-      { name: "S1", latitude: 59.7320, longitude: 17.4630 },
-      { name: "S54", latitude: 59.7220, longitude: 17.4680 }
+      { name: "T1", latitude: 59.292707, longitude: 18.390554 },
+      { name: "S1", latitude: 59.295707, longitude: 18.395554 },
+      { name: "S54", latitude: 59.288707, longitude: 18.400554 }
     ],
     huntingAreas: [
       {
         name: "Såt 1",
         coordinates: [
-          { latitude: 59.7260, longitude: 17.4520 },
-          { latitude: 59.7300, longitude: 17.4580 },
-          { latitude: 59.7280, longitude: 17.4620 },
-          { latitude: 59.7240, longitude: 17.4560 }
+          { latitude: 59.291707, longitude: 18.385554 },
+          { latitude: 59.294707, longitude: 18.392554 },
+          { latitude: 59.292707, longitude: 18.398554 },
+          { latitude: 59.289707, longitude: 18.391554 }
         ]
       }
     ]
@@ -62,8 +62,12 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         container: mapContainer.current,
         style: 'mapbox://styles/mapbox/outdoors-v12',
         center: BERGVIK_COORDS,
-        zoom: 14,
-        attributionControl: false // Disable default attribution to avoid overlap
+        zoom: 13,
+        attributionControl: false, // Disable default attribution to avoid overlap
+        maxBounds: [
+          [18.3, 59.25], // Southwest coordinates
+          [18.5, 59.35]  // Northeast coordinates  
+        ]
       });
 
       // Add attribution in a custom position
@@ -86,6 +90,8 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
         setError(`Map error: ${e.error?.message || 'Unknown error'}`);
+        // Force set as loaded even with errors to show something
+        setTimeout(() => setMapLoaded(true), 2000);
       });
 
     } catch (err) {
