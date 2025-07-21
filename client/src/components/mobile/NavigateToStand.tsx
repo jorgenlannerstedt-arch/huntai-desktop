@@ -323,7 +323,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         mapInstance.off('zoom', updatePositionAndRanges);
       };
     }
-  }, [userLocation, mapInstance, isNavigatingToPass, selectedMode]);
+  }, [userLocation, mapInstance, isNavigatingToPass]);
 
   // Fetch real weather data for wind information (throttled to prevent excessive calls)
   const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
