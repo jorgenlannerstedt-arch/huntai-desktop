@@ -619,20 +619,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   
                   {/* Arrow pointing to target */}
                   <div 
-                    className="absolute w-16 h-16 pointer-events-none"
+                    className="absolute w-32 h-32 pointer-events-none"
                     style={{
-                      left: '-32px',
-                      top: '-80px', // Position close to user center location
+                      left: '-64px',
+                      top: '-112px', // Position close to user center location (adjusted for larger arrow)
                       transform: `rotate(${directionToPass}deg)`,
                       transition: 'transform 0.3s ease-out'
                     }}
                   >
-                    <svg width="64" height="64" viewBox="0 0 64 64" className="drop-shadow-lg">
+                    <svg width="128" height="128" viewBox="0 0 128 128" className="drop-shadow-lg">
                       <path 
-                        d="M32 6 L40 22 L32 16 L24 22 Z" 
+                        d="M64 12 L80 44 L64 32 L48 44 Z" 
                         fill="#f97316" 
                         stroke="white" 
-                        strokeWidth="1"
+                        strokeWidth="2"
                       />
                     </svg>
                   </div>
