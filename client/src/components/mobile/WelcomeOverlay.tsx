@@ -39,10 +39,10 @@ export default function WelcomeOverlay({
     <>
       <div 
         className={`absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          isVisible 
+          isVisible && isExpanded
             ? 'transform translate-y-0 opacity-100' 
             : 'transform -translate-y-full opacity-0'
-        } ${isExpanded ? '' : 'transform -translate-y-full'}`}
+        }`}
         style={{ width: '100vw' }}
       >
         {/* Background Container with SVG - Full Viewport Width */}
@@ -51,8 +51,8 @@ export default function WelcomeOverlay({
           <img 
             src={CammoResource} 
             alt="Camouflage background"
-            className={`w-full object-cover shadow-lg transition-all duration-500 ${
-              isExpanded ? 'h-auto max-h-48' : 'h-0'
+            className={`w-full object-cover shadow-lg transition-all duration-500 ease-in-out ${
+              isExpanded ? 'h-auto max-h-48 opacity-100' : 'h-0 opacity-0'
             }`}
             style={{ 
               width: '100vw',
