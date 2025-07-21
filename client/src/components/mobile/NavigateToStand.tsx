@@ -1,4 +1,5 @@
-import { ChevronUp } from 'lucide-react';
+import { ChevronUp, Eye, MapPin } from 'lucide-react';
+import { useState } from 'react';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 
@@ -7,6 +8,23 @@ interface NavigateToStandProps {
 }
 
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
+  const [showViewOptions, setShowViewOptions] = useState(false);
+  const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
+
+  const findMyLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          console.log('Got location:', position.coords);
+          // Here you would typically center the map on user's location
+        },
+        (error) => {
+          console.error('Location error:', error);
+        },
+        { timeout: 10000, enableHighAccuracy: true }
+      );
+    }
+  };
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
@@ -38,6 +56,69 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           aria-label="Open menu"
         >
           <ChevronUp className="w-6 h-6 text-black" />
+        </button>
+      </div>
+
+      {/* Round Navigation Buttons - Bottom Left */}
+      <div className="absolute bottom-20 left-4 flex flex-col gap-3 z-50">
+        {/* Eye Button - Map Options */}
+        <div className="relative">
+          <button
+            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors relative z-20"
+            onClick={() => setShowViewOptions(prev => !prev)}
+            title="Map Options"
+          >
+            <Eye className="w-6 h-6 text-black" />
+          </button>
+          
+          {/* Horizontal Options Bar */}
+          <div 
+            className={`absolute flex items-center gap-3 bg-white rounded-r-lg shadow-lg transition-all duration-300 ease-out overflow-hidden ${
+              showViewOptions 
+                ? 'opacity-100 translate-x-12 scale-100' 
+                : 'opacity-0 translate-x-6 scale-95 pointer-events-none'
+            }`}
+            style={{
+              top: '50%',
+              left: '50%',
+              transform: showViewOptions ? 'translate(-6px, -50%)' : 'translate(0, -50%)',
+              width: showViewOptions ? 'auto' : '0px',
+              height: '48px',
+              zIndex: 10
+            }}
+          >
+            <div className="flex items-center gap-2 px-4">
+              <button
+                onClick={() => setMapViewType('street')}
+                className={`px-3 py-1 text-xs rounded font-medium transition-colors ${
+                  mapViewType === 'street'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                Street
+              </button>
+              <button
+                onClick={() => setMapViewType('satellite')}
+                className={`px-3 py-1 text-xs rounded font-medium transition-colors ${
+                  mapViewType === 'satellite'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                Satellite
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        {/* Find My Location Button */}
+        <button
+          className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+          onClick={findMyLocation}
+          title="Find My Location"
+        >
+          <MapPin className="w-6 h-6 text-black" />
         </button>
       </div>
     </div>
