@@ -60,13 +60,21 @@ export default function WelcomeOverlay({
             }}
           />
           
-          {/* Content Overlay - Only show when expanded */}
+          {/* Content Overlay - Only show when expanded with safe area padding */}
           {isExpanded && (
-            <div className="absolute inset-0 flex flex-col justify-center px-6 py-4">
-              {/* Welcome Text - Reduced size, single line */}
+            <div className="absolute inset-0 flex flex-col justify-center px-6 py-4" style={{ 
+              paddingTop: 'max(32px, calc(env(safe-area-inset-top) + 16px))',
+              paddingLeft: 'max(24px, calc(env(safe-area-inset-left) + 24px))',
+              paddingRight: 'max(24px, calc(env(safe-area-inset-right) + 24px))'
+            }}>
+              {/* Welcome Text - Regular weight "Välkommen till:", Magnus and Såt in opposite corners */}
               <div className="text-white mb-2 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
-                <div className="font-bold text-sm mb-3">
-                  Välkommen till: {huntName}, {userName}, Såt {currentSat} av {totalSats}
+                <div className="text-sm mb-1">
+                  <span className="font-normal">Välkommen till:</span> <span className="font-bold">{huntName}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm mb-3">
+                  <span className="font-bold">{userName}</span>
+                  <span className="font-bold">Såt {currentSat} av {totalSats}</span>
                 </div>
               </div>
 
@@ -86,7 +94,7 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '12px', // Reduced to move text up by 4px
+                  paddingTop: '8px', // Move S1 text down 3px (reduced from 12px to 8px)
                   paddingBottom: '20px',
                   paddingLeft: '12px',
                   paddingRight: '12px',
@@ -99,9 +107,9 @@ export default function WelcomeOverlay({
             </div>
           )}
 
-          {/* Drawer indicator line at bottom */}
+          {/* Drawer indicator line at bottom with more padding */}
           <div 
-            className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-white bg-opacity-50"
+            className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-white bg-opacity-50"
           />
         </div>
       </div>

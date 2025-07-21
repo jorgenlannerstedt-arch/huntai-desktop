@@ -90,15 +90,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, []);
 
-  // Load user location on component mount - set to Magnus' position
+  // Load user location on component mount - don't set default position
   useEffect(() => {
-    // Set Magnus' position as user location (no need for actual GPS for this demo)
-    const magnusPosition = {
-      lat: 59.285876, 
-      lng: 18.395489
-    };
-    console.log('Setting Magnus position as user location:', magnusPosition);
-    setUserLocation(magnusPosition);
+    // Don't set default position - only set when user clicks "Find my location"
+    console.log('Component mounted - waiting for user to request location');
   }, []);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
@@ -161,8 +156,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </button>
       </div>
 
-      {/* Round Navigation Buttons - Bottom Left */}
-      <div className="absolute bottom-24 left-6 flex flex-col gap-4 z-50">
+      {/* Round Navigation Buttons - Bottom Left with safe area padding */}
+      <div className="absolute left-6 flex flex-col gap-4 z-50" style={{ bottom: 'max(96px, env(safe-area-inset-bottom) + 96px)' }}>
         {/* Eye Button - Map Options */}
         <div className="relative">
           <button

@@ -116,7 +116,7 @@ export default function MapboxHuntingMap({
           </div>
         `;
       } else {
-        // Other hunters: Black with white avatar symbol, bigger circle to avoid clipping
+        // Other hunters: Black with pure white avatar symbol, bigger circle to avoid clipping
         markerElement.innerHTML = `
           <div style="
             background-color: #000000;
@@ -129,10 +129,10 @@ export default function MapboxHuntingMap({
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            color: white;
+            color: #ffffff;
             font-weight: bold;
           ">
-            &#128100;
+            &#x1F464;
           </div>
         `;
       }
