@@ -1,0 +1,336 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=Nikc7FxZNwSE' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=Nikc7FxZNwSE
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 236)
+[Log] Router component rendered (App.tsx, line 50)
+[Error] Failed to load resource: the server responded with a status of 403 () (9643.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (9643.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Failed to load resource: the server responded with a status of 403 () (9642.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (9644.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (9644.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (9642.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	(anonym funktion) (mapbox-gl.js:18617)
+	(anonym funktion) (mapbox-gl.js:14977)
+	(anonym funktion) (mapbox-gl.js:14987)
+[Log] Mapbox map loaded successfully (hunt-navigation-mapbox.tsx, line 49)
+[Error] Failed to load resource: the server responded with a status of 403 () (4821.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (4821.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (4822.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (4822.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (2410.vector.pbf, line 0)
+[Error] Failed to load resource: the server responded with a status of 403 () (2411.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (1205.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (602.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (301.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Failed to load resource: the server responded with a status of 403 () (150.vector.pbf, line 0)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)
+[Error] Mapbox error: – Ke
+Ke
+	(anonym funktion) (hunt-navigation-mapbox.tsx:54)
+	fire (mapbox-gl.js:831)
+	fire (mapbox-gl.js:835:138)
+	fire (mapbox-gl.js:835:138)
+	_tileLoaded (mapbox-gl.js:19742:84)
+	processTask (mapbox-gl.js:9071)
+	receive (mapbox-gl.js:9066)

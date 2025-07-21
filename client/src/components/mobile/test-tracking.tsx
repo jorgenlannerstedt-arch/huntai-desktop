@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParticipantTracking } from '@/hooks/use-participant-tracking';
-import HuntNavigationMapbox from '@/components/mobile/hunt-navigation-mapbox';
+import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
 
 interface TestTrackingProps {
   huntId: number;
@@ -194,9 +194,29 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
         }}>
           TestTracking Loaded
         </div>
-        <HuntNavigationMapbox 
-          huntId={huntId}
-          userId={userId}
+        <HuntNavigationSimple 
+          user={{ firstName: "Erik", lastName: "Johansson" }}
+          huntData={{
+            title: "Morgonjakten vid Bergvik",
+            assignedPass: "Hangaren",
+            currentSat: 1,
+            totalSats: 3,
+            location: {
+              latitude: 59.290707,
+              longitude: 18.388554
+            },
+            boundary: [
+              [59.291, 18.388], [59.291, 18.389], [59.290, 18.389], [59.290, 18.388]
+            ] as [number, number][],
+            huntingStands: [
+              {
+                id: "hangaren",
+                name: "Hangaren",
+                latitude: 59.290707,
+                longitude: 18.388554
+              }
+            ]
+          }}
         />
       
       {/* Debug panel - can be toggled off for production */}

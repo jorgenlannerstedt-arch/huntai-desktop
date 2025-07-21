@@ -18,18 +18,32 @@ export default function HuntNavigationMapbox({
   const [mapError, setMapError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!mapContainer.current || !mapboxToken) {
-      setMapError('Map container or token not available');
+    console.log('Mapbox token available:', !!mapboxToken);
+    console.log('Mapbox token length:', mapboxToken?.length);
+    console.log('Map container ref:', !!mapContainer.current);
+
+    if (!mapContainer.current) {
+      console.error('Map container ref is null');
+      setMapError('Map container not available');
+      return;
+    }
+
+    if (!mapboxToken) {
+      console.error('Mapbox token is missing');
+      setMapError('Mapbox token not available');
       return;
     }
 
     try {
-      // Initialize Mapbox map
+      console.log('Initializing Mapbox with token length:', mapboxToken.length);
+      
+      // Set the access token
       mapboxgl.accessToken = mapboxToken;
       
+      // Create the map
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
-        style: 'mapbox://styles/mapbox/outdoors-v12', // Terrain style for hunting
+        style: 'mapbox://styles/mapbox/outdoors-v12',
         center: [18.388554, 59.290707], // Bergvik coordinates
         zoom: 15,
         bearing: 0,
@@ -47,9 +61,14 @@ export default function HuntNavigationMapbox({
         setMapError(`Map error: ${e.error?.message || 'Unknown error'}`);
       });
 
+      map.current.on('styledata', () => {
+        console.log('Mapbox style loaded');
+      });
+
       // Cleanup on unmount
       return () => {
         if (map.current) {
+          console.log('Cleaning up Mapbox map');
           map.current.remove();
         }
       };
@@ -83,35 +102,36 @@ export default function HuntNavigationMapbox({
   }
 
   return (
-    <div className="fixed inset-0 bg-gray-200">
+    <div className="fixed inset-0 bg-blue-500">
+      {/* Debug Info Always Visible */}
+      <div className="fixed top-4 left-4 bg-black/90 text-white p-3 rounded z-50 text-xs">
+        <p>Hunt Navigation Mapbox</p>
+        <p>Hunt ID: {huntId}</p>
+        <p>User: {userId}</p>
+        <p>Token: {mapboxToken ? `${mapboxToken.substring(0, 10)}...` : 'MISSING'}</p>
+        <p>Container: {mapContainer.current ? 'Ready' : 'Not Ready'}</p>
+        <p>Map Loaded: {mapLoaded ? 'YES' : 'NO'}</p>
+        {mapError && <p className="text-red-300">Error: {mapError}</p>}
+      </div>
+
       {/* Mapbox Map Container */}
       <div 
         ref={mapContainer} 
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0"
         style={{ 
-          width: '100vw', 
-          height: '100vh',
-          minHeight: '100vh'
+          width: '100%', 
+          height: '100%',
+          backgroundColor: 'green'
         }}
       />
       
       {/* Loading indicator */}
-      {!mapLoaded && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center text-white">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
-            <p>Loading Mapbox terrain...</p>
+      {!mapLoaded && !mapError && (
+        <div className="fixed inset-0 bg-black/30 flex items-center justify-center text-white z-40">
+          <div className="text-center bg-black/80 p-4 rounded">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-2"></div>
+            <p>Loading Mapbox...</p>
           </div>
-        </div>
-      )}
-      
-      {/* Basic UI overlay for testing */}
-      {mapLoaded && (
-        <div className="fixed top-4 left-4 bg-black/80 text-white p-2 rounded z-10">
-          <p>Mapbox Hunt Navigation</p>
-          <p>Hunt ID: {huntId}</p>
-          <p>User: {userId}</p>
-          <p className="text-xs text-green-300">Map Loaded</p>
         </div>
       )}
     </div>
