@@ -68,28 +68,28 @@ export default function WelcomeOverlay({
               paddingRight: 'max(24px, calc(env(safe-area-inset-right) + 24px))'
             }}>
               {/* Welcome Text - Regular weight "Välkommen till:", Magnus and Såt in opposite corners */}
-              <div className="text-white mb-2 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
+              <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
                 <div className="text-sm mb-1">
                   <span className="font-normal">Välkommen till:</span> <span className="font-bold">{huntName}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm mb-3">
+                <div className="flex justify-between items-center text-sm mb-2">
                   <span className="font-bold">{userName}</span>
                   <span className="font-bold">Såt {currentSat} av {totalSats}</span>
                 </div>
               </div>
 
-              {/* Help Text */}
+              {/* Help Text - Closer to user info */}
               <div 
-                className="text-white font-bold text-base mb-2 text-left"
+                className="text-white font-bold text-base mb-1 text-left"
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
                 Klicka nedan för att navigera till ditt pass
               </div>
 
-              {/* Navigation Button - Closer to help text, S1 moved down 1px more */}
+              {/* Navigation Button - Closer to help text, leave room for drawer line */}
               <button
                 onClick={onNavigateToPass}
-                className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition-colors shadow-lg self-start"
+                className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition-colors shadow-lg self-start mb-8"
                 style={{ 
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',

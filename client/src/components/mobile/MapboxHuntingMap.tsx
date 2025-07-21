@@ -43,35 +43,26 @@ export default function MapboxHuntingMap({
     name: "Morgonjakten vid Bergvik",
     date: "2025-07-21",
     participants: [
-      { 
-        name: "Magnus Svensson", 
-        role: "Skytt",
-        assignedPass: "S1",
-        latitude: 59.285876, 
-        longitude: 18.395489,
-        isCurrentUser: true
-      },
+      // Don't include Magnus as participant marker - he's only shown when "Find my location" is pressed
       { 
         name: "Lars Andersson", 
         role: "Hundförare",
         assignedPass: "T1",
         latitude: 59.290029, 
-        longitude: 18.388554,
-        isCurrentUser: false
+        longitude: 18.388554
       },
       { 
         name: "Erik Johansson", 
         role: "Skytt",
         assignedPass: "S54",
         latitude: 59.295873, 
-        longitude: 18.390347,
-        isCurrentUser: false
+        longitude: 18.390347
       }
     ]
   };
 
-  // Current user's assigned pass (S1)
-  const userAssignedPass = currentHunt.participants.find(p => p.isCurrentUser);
+  // Current user's assigned pass (S1) - Magnus is not in participants list
+  const userAssignedPass = { name: "Magnus Svensson", assignedPass: "S1", latitude: 59.285876, longitude: 18.395489 };
 
   const mapStyles = [
     { name: 'Outdoors', style: 'mapbox://styles/mapbox/outdoors-v12' },
@@ -86,10 +77,8 @@ export default function MapboxHuntingMap({
   const addHuntersToMap = useCallback(() => {
     if (!map.current || !currentHunt.participants) return;
 
-    // Add hunters as individual markers (skip current user Magnus - he'll be shown as user location)
+    // Add hunters as individual markers
     currentHunt.participants.forEach((participant, index) => {
-      // Skip Magnus (current user) - he'll be shown as user location instead of marker
-      if (participant.isCurrentUser) return;
       
       // Create marker element
       const markerElement = document.createElement('div');
