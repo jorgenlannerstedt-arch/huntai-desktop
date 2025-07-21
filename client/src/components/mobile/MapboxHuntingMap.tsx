@@ -18,6 +18,16 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [currentStyle, setCurrentStyle] = useState('mapbox://styles/mapbox/outdoors-v12');
+
+  const mapStyles = [
+    { name: 'Outdoors', style: 'mapbox://styles/mapbox/outdoors-v12' },
+    { name: 'Satellite', style: 'mapbox://styles/mapbox/satellite-v9' },
+    { name: 'Streets', style: 'mapbox://styles/mapbox/streets-v12' },
+    { name: 'Light', style: 'mapbox://styles/mapbox/light-v11' },
+    { name: 'Dark', style: 'mapbox://styles/mapbox/dark-v11' },
+    { name: 'Terrain', style: 'mapbox://styles/mapbox/satellite-streets-v12' }
+  ];
 
   // Actual Bergvik property data from database (complete boundary)
   const bergvikProperty = {
@@ -111,7 +121,7 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
       // Initialize map
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
-        style: 'mapbox://styles/mapbox/outdoors-v12',
+        style: currentStyle,
         center: BERGVIK_COORDS,
         zoom: 12,
         attributionControl: false, // Disable default attribution to avoid overlap
@@ -164,6 +174,18 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
       addPropertyToMap(bergvikProperty);
     }
   }, [mapLoaded]);
+
+  const changeMapStyle = (style: string) => {
+    if (map.current && mapLoaded) {
+      setCurrentStyle(style);
+      map.current.setStyle(style);
+      
+      // Re-add property data after style change
+      map.current.once('style.load', () => {
+        addPropertyToMap(bergvikProperty);
+      });
+    }
+  };
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
@@ -305,6 +327,22 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         </div>
       )}
 
+      {/* Development Style Selector */}
+      <div className="absolute top-4 right-4 flex flex-col gap-2 z-50">
+        {mapStyles.map((styleOption) => (
+          <button
+            key={styleOption.style}
+            onClick={() => changeMapStyle(styleOption.style)}
+            className={`px-3 py-1 text-xs rounded font-medium transition-colors ${
+              currentStyle === styleOption.style
+                ? 'bg-orange-500 text-white'
+                : 'bg-white/90 text-black hover:bg-white'
+            }`}
+          >
+            {styleOption.name}
+          </button>
+        ))}
+      </div>
 
     </div>
   );
