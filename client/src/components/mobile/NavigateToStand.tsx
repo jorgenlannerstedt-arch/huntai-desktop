@@ -424,7 +424,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="absolute inset-0 z-40 pointer-events-none">
           {/* Navigation Info Box - Top Center */}
           <div 
-            className={`absolute top-0 left-0 right-0 z-50 ${distanceToPass <= 100 ? 'animate-bounce' : ''}`}
+            className={`absolute top-0 left-0 right-0 z-50 ${distanceToPass <= 100 ? 'animate-slide-up-down' : ''}`}
             style={{
               backgroundImage: `url(${CammoBackground})`,
               backgroundSize: 'cover',
