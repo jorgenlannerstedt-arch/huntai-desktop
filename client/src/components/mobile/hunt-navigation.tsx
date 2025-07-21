@@ -16,63 +16,22 @@ interface HuntParticipant {
 }
 
 interface HuntNavigationProps {
-  huntId?: number;
-  user: {
-    firstName: string;
-    lastName: string;
-  };
-  huntData: {
-    title: string;
-    assignedPass: string;
-    currentSat: number;
-    totalSats: number;
-    location: {
-      latitude: number;
-      longitude: number;
-    };
-    address?: string;
-    boundary?: number[][];
-    huntingStands: Array<{
-      id: string;
-      name: string;
-      latitude: number;
-      longitude: number;
-    }>;
-  };
-  onMenuToggle: () => void;
-  onNavigateToPass: () => void;
+  huntId: number;
+  userId: string;
 }
 
 export default function HuntNavigation({
-  huntId = 25, // Default to active hunt for testing
-  user,
-  huntData,
-  onMenuToggle,
-  onNavigateToPass
+  huntId,
+  userId
 }: HuntNavigationProps) {
-  // COMPONENT DISABLED - Using HuntNavigationSimple instead
-  return (
-    <div className="fixed inset-0 bg-red-500 flex items-center justify-center text-white">
-      <p>HuntNavigation component disabled - use HuntNavigationSimple</p>
-    </div>
-  );
-}
-  // DISABLED: Live participant tracking system - using MapboxHuntNavigation instead
-  // const participantTracking = useParticipantTracking(huntId, user.firstName + user.lastName);
+  // Live participant tracking system
+  const participantTracking = useParticipantTracking(huntId, userId);
 
-  // DISABLED: Fetch hunt participants (including Hundförare) - using MapboxHuntNavigation instead
-  // const { data: participants = [] } = useQuery<HuntParticipant[]>({
-  //   queryKey: [`/api/mobile-hunt/${huntId}/participants`],
-  //   enabled: !!huntId
-  // });
-
-  // Mock data for legacy component fallback
-  const participants: HuntParticipant[] = [];
-  const participantTracking = {
-    getParticipantLocation: () => null,
-    isConnected: false,
-    getConnectionInfo: () => ({ activeConnections: 0 })
-  };
+  // Fetch hunt participants (including Hundförare)
+  const { data: participants = [] } = useQuery<HuntParticipant[]>({
+    queryKey: [`/api/mobile-hunt/${huntId}/participants`],
+    enabled: !!huntId
+  });
 
   // Get Hundförare from participants
   const hundForare = participants.filter(p => p.role === 'Hundförare');

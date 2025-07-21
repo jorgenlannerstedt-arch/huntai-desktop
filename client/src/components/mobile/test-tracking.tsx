@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParticipantTracking } from '@/hooks/use-participant-tracking';
-import MobileHuntApp from '@/components/mobile/mobile-hunt-app';
+import HuntNavigation from '@/components/mobile/hunt-navigation';
 
 interface TestTrackingProps {
   huntId: number;
@@ -194,8 +194,8 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
         }}>
           TestTracking Loaded
         </div>
-        <MobileHuntApp 
-          huntId={huntId.toString()}
+        <HuntNavigation 
+          huntId={huntId}
           userId={userId}
         />
       
