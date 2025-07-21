@@ -518,20 +518,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           // Center map on user and switch to outdoor view with 150m zoom
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            mapInstance.flyTo({
-                              center: [userLocation.lng, userLocation.lat],
-                              zoom: 16.5, // Approximately 150m view radius
-                              essential: true
-                            });
                             
-                            // Recalculate screen position after map movement
-                            setTimeout(() => {
-                              const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-                              console.log('Recalculated userScreenPosition after flyTo (waiting):', { x: screenPos.x, y: screenPos.y });
-                              console.log('Map center after flyTo:', mapInstance.getCenter());
-                              console.log('User location:', userLocation);
-                              setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
-                            }, 1000); // Wait for flyTo animation to complete
+                            // Force center to exact screen center after style loads
+                            mapInstance.once('styledata', () => {
+                              // Jump directly to location without animation
+                              mapInstance.jumpTo({
+                                center: [userLocation.lng, userLocation.lat],
+                                zoom: 16.5
+                              });
+                              
+                              // Force screen position to screen center since user is centered
+                              const centerX = window.innerWidth / 2;
+                              const centerY = window.innerHeight / 2;
+                              console.log('Forcing user to screen center:', { x: centerX, y: centerY });
+                              setUserScreenPosition({ x: centerX, y: centerY });
+                            });
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -572,20 +573,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           // Center map on user and switch to outdoor view with 150m zoom
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            mapInstance.flyTo({
-                              center: [userLocation.lng, userLocation.lat],
-                              zoom: 16.5, // Approximately 150m view radius
-                              essential: true
-                            });
                             
-                            // Recalculate screen position after map movement
-                            setTimeout(() => {
-                              const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-                              console.log('Recalculated userScreenPosition after flyTo (started):', { x: screenPos.x, y: screenPos.y });
-                              console.log('Map center after flyTo:', mapInstance.getCenter());
-                              console.log('User location:', userLocation);
-                              setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
-                            }, 1000); // Wait for flyTo animation to complete
+                            // Force center to exact screen center after style loads
+                            mapInstance.once('styledata', () => {
+                              // Jump directly to location without animation
+                              mapInstance.jumpTo({
+                                center: [userLocation.lng, userLocation.lat],
+                                zoom: 16.5
+                              });
+                              
+                              // Force screen position to screen center since user is centered
+                              const centerX = window.innerWidth / 2;
+                              const centerY = window.innerHeight / 2;
+                              console.log('Forcing user to screen center:', { x: centerX, y: centerY });
+                              setUserScreenPosition({ x: centerX, y: centerY });
+                            });
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
