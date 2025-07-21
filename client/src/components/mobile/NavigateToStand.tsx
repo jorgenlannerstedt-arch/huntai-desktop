@@ -259,21 +259,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     if (userLocation && mapInstance) {
       const updatePositionAndRanges = () => {
-        // In active mode, keep user at screen center, otherwise track actual position
-        if (selectedMode === 'active') {
-          const screenCenterX = window.innerWidth / 2;
-          const screenCenterY = window.innerHeight / 2;
-          console.log('Keeping user at screen center (active mode):', { x: screenCenterX, y: screenCenterY });
-          setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
-          
-          // Keep map centered on user location in active mode
-          if (shouldCenterOnUser) {
-            mapInstance.setCenter([userLocation.lng, userLocation.lat]);
-          }
-        } else {
-          const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-          console.log('Setting userScreenPosition (normal mode):', { x: screenPos.x, y: screenPos.y });
-          setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+        // Track user position on screen for circle positioning
+        const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+        setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+        
+        // In active mode, force map to stay centered on user
+        if (selectedMode === 'active' && shouldCenterOnUser) {
+          console.log('Keeping map centered on user (active mode)');
+          mapInstance.setCenter([userLocation.lng, userLocation.lat]);
         }
 
         // In active mode, use fixed circle sizes based on screen dimensions
@@ -673,8 +666,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div 
                 className="absolute"
                 style={{
-                  left: '50%',
-                  top: '50%',
+                  left: selectedMode === 'active' 
+                    ? '50%'
+                    : `${userScreenPosition.x}px`,
+                  top: selectedMode === 'active' 
+                    ? '50%' 
+                    : `${userScreenPosition.y}px`,
                   transform: 'translate(-50%, -50%)'
                 }}
               >
@@ -846,8 +843,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div
             className="absolute"
             style={{
-              left: '50%',
-              top: '50%',
+              left: selectedMode === 'active' 
+                ? '50%'
+                : `${userScreenPosition.x}px`,
+              top: selectedMode === 'active' 
+                ? '50%'
+                : `${userScreenPosition.y}px`,
               transform: 'translate(-50%, -50%)'
             }}
           >
