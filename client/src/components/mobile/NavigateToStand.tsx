@@ -86,13 +86,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               duration: 1000
             });
             
-            // Position rings at screen center after centering map
-            setTimeout(() => {
-              const screenCenterX = window.innerWidth / 2;
-              const screenCenterY = window.innerHeight / 2;
-              console.log('Positioning rings at screen center:', screenCenterX, screenCenterY);
-              setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
-            }, 1100); // Slightly after map animation completes
+            // No need to manually position rings - they will automatically follow GPS marker
             
             // Add Magnus marker directly at user's actual location
             const magnusMarker = document.createElement('div');
@@ -310,8 +304,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }
         } catch (error) {
           console.error('Error updating position and ranges:', error);
-          // Fallback to prevent crash
-          setUserScreenPosition({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+          // Fallback to prevent crash - but keep tracking GPS position
           setRangeCircleSizes({ radius50m: 50, radius100m: 100, radius200m: 200 });
         }
       };
