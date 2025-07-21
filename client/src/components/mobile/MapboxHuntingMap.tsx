@@ -325,22 +325,7 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         </div>
       )}
 
-      {/* Development Style Selector */}
-      <div className="absolute top-4 right-4 flex flex-col gap-2 z-50">
-        {mapStyles.map((styleOption) => (
-          <button
-            key={styleOption.style}
-            onClick={() => changeMapStyle(styleOption.style)}
-            className={`px-3 py-1 text-xs rounded font-medium transition-colors ${
-              currentStyle === styleOption.style
-                ? 'bg-orange-500 text-white'
-                : 'bg-white/90 text-black hover:bg-white'
-            }`}
-          >
-            {styleOption.name}
-          </button>
-        ))}
-      </div>
+
 
     </div>
   );
