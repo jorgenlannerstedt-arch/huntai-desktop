@@ -256,11 +256,14 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
                         {location.participantName || `Participant ${location.hunterId}`}
                       </div>
                       <div>
-                        Lat: {location.latitude.toFixed(6)}<br/>
-                        Lng: {location.longitude.toFixed(6)}
+                        Lat: {typeof location.latitude === 'number' ? location.latitude.toFixed(6) : location.latitude}<br/>
+                        Lng: {typeof location.longitude === 'number' ? location.longitude.toFixed(6) : location.longitude}
                       </div>
                       <div className="text-gray-400">
-                        Updated: {new Date(location.lastUpdateTime).toLocaleTimeString()}
+                        Updated: {location.lastUpdateTime ? new Date(location.lastUpdateTime).toLocaleTimeString() : 'Unknown'}
+                      </div>
+                      <div className="text-xs text-gray-500 mt-1">
+                        Raw: {JSON.stringify(location).substring(0, 100)}...
                       </div>
                     </div>
                   ))}
