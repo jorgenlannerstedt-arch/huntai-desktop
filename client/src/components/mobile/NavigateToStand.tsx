@@ -282,9 +282,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
         const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
         
-        const radius50m = Math.abs(screenPos.y - user50mPoint.y);
-        const radius100m = Math.abs(screenPos.y - user100mPoint.y);
-        const radius200m = Math.abs(screenPos.y - user200mPoint.y);
+        // Use the current user screen position for distance calculations
+        const currentUserPos = selectedMode === 'active' 
+          ? { x: window.innerWidth / 2, y: window.innerHeight / 2 }
+          : mapInstance.project([userLocation.lng, userLocation.lat]);
+        
+        const radius50m = Math.abs(currentUserPos.y - user50mPoint.y);
+        const radius100m = Math.abs(currentUserPos.y - user100mPoint.y);
+        const radius200m = Math.abs(currentUserPos.y - user200mPoint.y);
         
         setRangeCircleSizes({ radius50m, radius100m, radius200m });
       };
@@ -301,7 +306,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         mapInstance.off('zoom', updatePositionAndRanges);
       };
     }
-  }, [userLocation, mapInstance, isNavigatingToPass]);
+  }, [userLocation, mapInstance, isNavigatingToPass, selectedMode]);
 
   // Fetch real weather data for wind information (throttled to prevent excessive calls)
   const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
