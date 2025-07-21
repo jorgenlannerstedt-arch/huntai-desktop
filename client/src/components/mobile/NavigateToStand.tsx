@@ -511,9 +511,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                         onClick={() => {
-                          console.log('User selected active mode');
+                          console.log('User selected active mode - waiting state');
                           setSelectedMode('active');
                           setHuntMode('selected');
+                          
+                          // Center map on user and switch to outdoor view with 150m zoom
+                          if (mapInstance && userLocation) {
+                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            mapInstance.flyTo({
+                              center: [userLocation.lng, userLocation.lat],
+                              zoom: 16.5, // Approximately 150m view radius
+                              essential: true
+                            });
+                          }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
@@ -546,9 +556,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                         onClick={() => {
-                          console.log('User selected active mode');
+                          console.log('User selected active mode - started state');
                           setSelectedMode('active');
                           setHuntMode('selected');
+                          
+                          // Center map on user and switch to outdoor view with 150m zoom
+                          if (mapInstance && userLocation) {
+                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            mapInstance.flyTo({
+                              center: [userLocation.lng, userLocation.lat],
+                              zoom: 16.5, // Approximately 150m view radius
+                              essential: true
+                            });
+                          }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
@@ -680,69 +700,74 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                   </div>
                   
-                  {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
-                  <div 
-                    className="absolute"
-                    style={{
-                      width: `${(rangeCircleSizes.radius50m + 20) * 2}px`,
-                      height: `${(rangeCircleSizes.radius50m + 20) * 2}px`,
-                      left: `-${rangeCircleSizes.radius50m + 20}px`,
-                      top: `-${rangeCircleSizes.radius50m + 20}px`
-                    }}
-                  >
-                    <svg 
-                      width={`${(rangeCircleSizes.radius50m + 20) * 2}`} 
-                      height={`${(rangeCircleSizes.radius50m + 20) * 2}`} 
-                      className="absolute inset-0"
-                      style={{ transform: `rotate(${directionToPass - 90}deg)` }}
-                    >
-                      {/* Background ring */}
-                      <circle
-                        cx={rangeCircleSizes.radius50m + 20}
-                        cy={rangeCircleSizes.radius50m + 20}
-                        r={rangeCircleSizes.radius50m + 10}
-                        fill="none"
-                        stroke="rgba(255,255,255,0.3)"
-                        strokeWidth="4"
-                      />
-                      
-                      {/* Progress ring */}
-                      <circle
-                        cx={rangeCircleSizes.radius50m + 20}
-                        cy={rangeCircleSizes.radius50m + 20}
-                        r={rangeCircleSizes.radius50m + 10}
-                        fill="none"
-                        stroke="#f97316"
-                        strokeWidth="6"
-                        strokeLinecap="round"
-                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * (rangeCircleSizes.radius50m + 10)} ${2 * Math.PI * (rangeCircleSizes.radius50m + 10)}`}
-                        strokeDashoffset="0"
+                  {/* Progress Ring and Arrow - Hide in active mode */}
+                  {selectedMode !== 'active' && (
+                    <>
+                      {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
+                      <div 
+                        className="absolute"
                         style={{
-                          transition: 'stroke-dasharray 0.3s ease-out'
+                          width: `${(rangeCircleSizes.radius50m + 20) * 2}px`,
+                          height: `${(rangeCircleSizes.radius50m + 20) * 2}px`,
+                          left: `-${rangeCircleSizes.radius50m + 20}px`,
+                          top: `-${rangeCircleSizes.radius50m + 20}px`
                         }}
-                      />
-                    </svg>
-                  </div>
-                  
-                  {/* Arrow pointing to target */}
-                  <div 
-                    className="absolute w-32 h-32 pointer-events-none"
-                    style={{
-                      left: '-64px',
-                      top: '-112px', // Position close to user center location (adjusted for larger arrow)
-                      transform: `rotate(${directionToPass}deg)`,
-                      transition: 'transform 0.3s ease-out'
-                    }}
-                  >
-                    <svg width="128" height="128" viewBox="0 0 128 128" className="drop-shadow-lg">
-                      <path 
-                        d="M64 12 L80 44 L64 32 L48 44 Z" 
-                        fill="#f97316" 
-                        stroke="white" 
-                        strokeWidth="2"
-                      />
-                    </svg>
-                  </div>
+                      >
+                        <svg 
+                          width={`${(rangeCircleSizes.radius50m + 20) * 2}`} 
+                          height={`${(rangeCircleSizes.radius50m + 20) * 2}`} 
+                          className="absolute inset-0"
+                          style={{ transform: `rotate(${directionToPass - 90}deg)` }}
+                        >
+                          {/* Background ring */}
+                          <circle
+                            cx={rangeCircleSizes.radius50m + 20}
+                            cy={rangeCircleSizes.radius50m + 20}
+                            r={rangeCircleSizes.radius50m + 10}
+                            fill="none"
+                            stroke="rgba(255,255,255,0.3)"
+                            strokeWidth="4"
+                          />
+                          
+                          {/* Progress ring */}
+                          <circle
+                            cx={rangeCircleSizes.radius50m + 20}
+                            cy={rangeCircleSizes.radius50m + 20}
+                            r={rangeCircleSizes.radius50m + 10}
+                            fill="none"
+                            stroke="#f97316"
+                            strokeWidth="6"
+                            strokeLinecap="round"
+                            strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * (rangeCircleSizes.radius50m + 10)} ${2 * Math.PI * (rangeCircleSizes.radius50m + 10)}`}
+                            strokeDashoffset="0"
+                            style={{
+                              transition: 'stroke-dasharray 0.3s ease-out'
+                            }}
+                          />
+                        </svg>
+                      </div>
+                      
+                      {/* Arrow pointing to target */}
+                      <div 
+                        className="absolute w-32 h-32 pointer-events-none"
+                        style={{
+                          left: '-64px',
+                          top: '-112px', // Position close to user center location (adjusted for larger arrow)
+                          transform: `rotate(${directionToPass}deg)`,
+                          transition: 'transform 0.3s ease-out'
+                        }}
+                      >
+                        <svg width="128" height="128" viewBox="0 0 128 128" className="drop-shadow-lg">
+                          <path 
+                            d="M64 12 L80 44 L64 32 L48 44 Z" 
+                            fill="#f97316" 
+                            stroke="white" 
+                            strokeWidth="2"
+                          />
+                        </svg>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             )
