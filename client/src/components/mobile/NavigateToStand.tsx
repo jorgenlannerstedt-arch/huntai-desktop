@@ -713,18 +713,56 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <MapPin className="w-6 h-6 text-black" />
         </button>
 
-        {/* Development Button - Test Arrival */}
-        {!arrivalNotified && (
+        {/* Development Button - Test Close to Pass */}
+        {distanceToPass > 100 && !arrivalNotified && (
           <button
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-bold mt-4 pointer-events-auto"
             onClick={() => {
-              console.log('Development: Simulating arrival at pass');
-              setArrivalNotified(true);
+              console.log('Development: Simulating close to pass');
+              setDistanceToPass(80); // Set distance to trigger Pass visibility check
             }}
             style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}
           >
             anlänt
           </button>
+        )}
+
+        {/* Pass Visibility Check - Show when close to pass */}
+        {distanceToPass <= 100 && !arrivalNotified && (
+          <div 
+            className="px-4 py-3 rounded-lg font-bold mt-4 text-center animate-bounce"
+            style={{
+              backgroundImage: `url(${CammoBackground})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
+          >
+            <div className="text-white" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
+              Ser du {currentHunt.passName}?
+            </div>
+            <div className="flex gap-3 mt-2 justify-center">
+              <button
+                className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-bold pointer-events-auto"
+                onClick={() => {
+                  console.log('User confirmed they can see the pass');
+                  setArrivalNotified(true);
+                }}
+                style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}
+              >
+                Ja
+              </button>
+              <button
+                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-bold pointer-events-auto"
+                onClick={() => {
+                  console.log('User cannot see the pass yet');
+                  // Keep navigating - don't mark as arrived
+                }}
+                style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}
+              >
+                Nej
+              </button>
+            </div>
+          </div>
         )}
 
         {/* Arrival Status - Show when arrived */}
