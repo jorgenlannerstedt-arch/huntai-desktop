@@ -3,7 +3,15 @@ import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
-const MAPBOX_TOKEN = "pk.eyJ1Ijoid2hvb29vcCIsImEiOiJjbWRkMWh0MGowMzQ2MmxxeHV4Zml4YnZyIn0.5RjkOoxIU_xefFZR60epOw";
+// Get Mapbox token from environment
+const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
+
+// Debug token availability
+if (!MAPBOX_TOKEN) {
+  console.error('❌ MAPBOX TOKEN MISSING - Check .env file for VITE_MAPBOX_ACCESS_TOKEN');
+} else {
+  console.log('✅ Mapbox token available, length:', MAPBOX_TOKEN.length);
+}
 
 // Bergvik coordinates (actual from database)
 const BERGVIK_COORDS: [number, number] = [18.388554, 59.290707];
@@ -122,6 +130,13 @@ export default function MapboxHuntingMap({
 
   useEffect(() => {
     if (!mapContainer.current) return;
+    
+    // Check token availability
+    if (!MAPBOX_TOKEN) {
+      console.error('❌ MAPBOX TOKEN MISSING - Check .env file for VITE_MAPBOX_ACCESS_TOKEN');
+      setError('Mapbox access token not found. Please check environment variables.');
+      return;
+    }
     
     // Set token
     mapboxgl.accessToken = MAPBOX_TOKEN;
