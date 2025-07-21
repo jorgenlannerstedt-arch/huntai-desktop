@@ -1657,19 +1657,11 @@ export default function HuntNavigation({
               <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
               <div className="absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               
-              {/* Cardinal directions - rotate with device heading */}
-              <div 
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  transform: `rotate(${-deviceHeading}deg)`,
-                  transition: 'transform 0.2s ease-out'
-                }}
-              >
-                <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>N</div>
-                <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>S</div>
-                <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>W</div>
-                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>E</div>
-              </div>
+              {/* Cardinal directions - fixed to true compass heading */}
+              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>N</div>
+              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>S</div>
+              <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>W</div>
+              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>E</div>
               
               {/* User position at center */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
@@ -1677,35 +1669,37 @@ export default function HuntNavigation({
                 <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
               
-              {/* Phone orientation indicator - stable red line showing North direction */}
+              {/* Compass needle - shows device heading direction */}
               <div 
                 className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
                 style={{
-                  transform: `translate(-50%, -50%) rotate(0deg)` // Always point North
+                  transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`,
+                  transition: 'transform 0.2s ease-out'
                 }}
               >
-                {/* Direction line - points to North (top of screen) */}
+                {/* Compass needle pointing to current heading */}
                 <div 
                   className="bg-red-500 origin-bottom pointer-events-none" 
                   style={{ 
                     width: '4px', 
-                    height: `${compassSize / 2 - 10}px`, 
-                    marginTop: '10px',
+                    height: `${compassSize / 2 - 15}px`, 
+                    marginTop: '15px',
                     borderRadius: '2px',
-                    transform: 'rotate(180deg)' // Point upward to North
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.3)'
                   }}
                 ></div>
-                {/* Arrow at end - positioned at tip of line */}
+                {/* Arrow tip */}
                 <div 
                   className="absolute bg-red-500 pointer-events-none" 
                   style={{
-                    top: '8px', // Position at top of line
+                    top: '0px',
                     left: '-4px',
                     width: '0',
                     height: '0',
                     borderLeft: '6px solid transparent',
                     borderRight: '6px solid transparent',
-                    borderBottom: '10px solid #ef4444'
+                    borderBottom: '12px solid #ef4444',
+                    filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.2))'
                   }}
                 ></div>
               </div>
@@ -1884,25 +1878,27 @@ export default function HuntNavigation({
           </div>
         </div>
 
-        {/* Compass Permission Button for iOS */}
+        {/* Compass Permission Button for iOS - Only show when needed */}
         {compassPermissionNeeded && (
           <button
             onClick={requestCompassPermission}
-            className="w-12 h-12 bg-blue-500 rounded-full shadow-lg flex items-center justify-center hover:bg-blue-600 transition-colors text-white"
+            className="w-12 h-12 bg-orange-500 rounded-full shadow-lg flex items-center justify-center hover:bg-orange-600 transition-colors text-white"
             title="Aktivera kompass för iOS"
           >
             <Navigation className="w-6 h-6" />
           </button>
         )}
 
-        {/* Find My Location / Manual GPS Refresh */}
-        <button
-          className="w-12 h-12 bg-blue-500 rounded-full shadow-lg flex items-center justify-center hover:bg-blue-600 transition-colors text-white"
-          onClick={() => findMyLocation(false)}
-          title="Hitta min position"
-        >
-          <MapPin className="w-6 h-6" />
-        </button>
+        {/* Find My Location - Single button */}
+        {!compassPermissionNeeded && (
+          <button
+            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+            onClick={() => findMyLocation(false)}
+            title="Hitta min position"
+          >
+            <MapPin className="w-6 h-6 text-black" />
+          </button>
+        )}
       </div>
 
       {/* Screen dimming will be implemented when Stör ej menu option is added */}
