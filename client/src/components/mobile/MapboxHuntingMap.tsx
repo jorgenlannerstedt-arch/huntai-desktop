@@ -305,10 +305,7 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         </div>
       )}
 
-      {/* Status indicator */}
-      <div className="absolute top-4 left-4 bg-black/70 text-white px-3 py-1 rounded text-xs">
-        {mapLoaded ? '✅ Ready' : '⏳ Loading...'}
-      </div>
+
     </div>
   );
 }
