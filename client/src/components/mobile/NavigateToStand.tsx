@@ -235,11 +235,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       setDirectionToPass(bearing);
 
-      // Mock logic: When user is within 50m, consider them at the pass
-      if (distance <= 50 && !huntStarted) {
-        console.log('User has arrived at pass! Hunt starting...');
-        setHuntStarted(true);
-      }
+      // Safety: Only show when user is close to pass, but never auto-start hunt
+      // Hunt leader controls when hunting actually begins
 
       // Calculate progress percentage (closer = higher percentage)
       // Assume max distance of 500m for 0% and 0m for 100%
@@ -709,6 +706,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         >
           <MapPin className="w-6 h-6 text-black" />
         </button>
+
+        {/* Hunt Start Control - Manual Control Only */}
+        {distanceToPass <= 100 && !huntStarted && (
+          <button
+            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-bold pointer-events-auto mt-4"
+            onClick={() => {
+              console.log('Hunt leader manually started hunt');
+              setHuntStarted(true);
+            }}
+            style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}
+          >
+            Starta Jakten
+          </button>
+        )}
       </div>
 
       {/* Wind Particle Animation - Only during hunt */}
