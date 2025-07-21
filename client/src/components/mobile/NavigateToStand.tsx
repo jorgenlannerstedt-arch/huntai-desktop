@@ -27,7 +27,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <img 
             src={HuntbaseLogo} 
             alt="Huntbase" 
-            className="h-8"
+            className="h-12"
           />
         </div>
 
