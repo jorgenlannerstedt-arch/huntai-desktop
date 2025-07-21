@@ -1685,21 +1685,21 @@ export default function HuntNavigation({
                   transition: 'transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Slower, smoother transition
                 }}
               >
-                {/* Compass needle - thick at center, narrow tip pointing forward */}
+                {/* Compass needle - broad base in middle, thin tip */}
                 <svg 
-                  width="12" 
+                  width="16" 
                   height={`${compassSize / 2 - 10}`} 
-                  viewBox={`0 0 12 ${compassSize / 2 - 10}`}
+                  viewBox={`0 0 16 ${compassSize / 2 - 10}`}
                   className="pointer-events-none"
                   style={{
                     position: 'absolute',
                     top: '10px',
-                    left: '-6px',
+                    left: '-8px',
                     filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
                   }}
                 >
                   <polygon
-                    points={`6,0 1,${Math.floor((compassSize / 2 - 25) * 0.8)} 11,${Math.floor((compassSize / 2 - 25) * 0.8)} 6,${compassSize / 2 - 25}`}
+                    points={`8,0 3,${compassSize / 2 - 25} 13,${compassSize / 2 - 25}`}
                     fill="#ef4444"
                     stroke="#dc2626"
                     strokeWidth="1"
