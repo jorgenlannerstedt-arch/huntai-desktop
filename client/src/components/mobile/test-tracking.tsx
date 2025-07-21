@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParticipantTracking } from '@/hooks/use-participant-tracking';
+import HuntNavigation from '@/components/mobile/hunt-navigation';
 
 interface TestTrackingProps {
   huntId: number;
@@ -104,96 +105,157 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
 
   const allLocations = participantTracking.getAllParticipantLocations();
 
+  // Test data for hunt navigation interface
+  const testUser = {
+    firstName: "Erik",
+    lastName: "Johansson"
+  };
+
+  const testHuntData = {
+    title: "Morgonjakten vid Bergvik",
+    assignedPass: "Hangaren",  
+    currentSat: 1,
+    totalSats: 3,
+    location: {
+      latitude: 59.290707,  
+      longitude: 18.388554
+    },
+    boundary: [
+      [59.303507, 18.380636], [59.305106, 18.355539], [59.304366, 18.355449], [59.30426, 18.353856], [59.303699, 18.354234], [59.301831, 18.352114], [59.301551, 18.350085], [59.302056, 18.348304], [59.301323, 18.347735], [59.300913, 18.347794], [59.300653, 18.348446], [59.299548, 18.346369], [59.298941, 18.348055], [59.298311, 18.348282], [59.297811, 18.343991], [59.295774, 18.344125], [59.291985, 18.355904], [59.289257, 18.371277], [59.287521, 18.370553], [59.286638, 18.362024], [59.285111, 18.362288], [59.282313, 18.363496], [59.280337, 18.366996], [59.276189, 18.371597], [59.275691, 18.37152], [59.272657, 18.377073], [59.274321, 18.381822], [59.271535, 18.393523], [59.269114, 18.401525], [59.268638, 18.408079], [59.269917, 18.411029], [59.268254, 18.416881], [59.270079, 18.423635], [59.27605560064646, 18.42716217041016], [59.27956350704184, 18.421840667724613], [59.28272031381474, 18.422012329101566], [59.28473700934552, 18.42063903808594], [59.285876827885154, 18.415489196777347], [59.286282, 18.409639], [59.287162, 18.406069], [59.288635, 18.404837], [59.289196, 18.400788], [59.289937, 18.400823], [59.289626, 18.405751], [59.290029, 18.410325], [59.289652, 18.413035], [59.289723, 18.431087], [59.292921, 18.430896], [59.29374, 18.435493], [59.295873, 18.440347], [59.297746, 18.439293], [59.299821, 18.423001], [59.301516, 18.420348], [59.301137, 18.419022], [59.301634, 18.417695], [59.303901, 18.403221], [59.305105, 18.402971], [59.306354, 18.387959], [59.303507, 18.380636]
+    ],
+    huntingStands: [
+      {
+        id: "1",
+        name: "Hangaren",
+        latitude: 59.279713,
+        longitude: 18.38733
+      },
+      {
+        id: "2", 
+        name: "S10",
+        latitude: 59.27406,
+        longitude: 18.401281
+      },
+      {
+        id: "3",
+        name: "72", 
+        latitude: 59.29738,
+        longitude: 18.360968
+      },
+      {
+        id: "4",
+        name: "Brasan",
+        latitude: 59.299152,
+        longitude: 18.365463
+      },
+      {
+        id: "5",
+        name: "Pass 7",
+        latitude: 59.29319,
+        longitude: 18.361395
+      }
+    ]
+  };
+
+  const handleMenuToggle = () => {
+    // Menu toggle functionality
+  };
+
+  const handleNavigateToPass = () => {
+    // Navigate to assigned pass
+  };
+
+  // Show full hunting interface
   return (
-    <div className="p-4 max-w-md mx-auto">
-      <Card>
-        <CardHeader>
-          <CardTitle>Live Participant Tracking Test</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="text-sm text-gray-600">
-            Hunt ID: {huntId} | User ID: {userId}
-          </div>
-          
-          <div className="space-y-2">
-            <div className="text-sm font-medium">Connection Status:</div>
-            <div className={`px-2 py-1 rounded text-xs ${
-              participantTracking.isConnected 
-                ? 'bg-green-100 text-green-800' 
-                : 'bg-yellow-100 text-yellow-800'
-            }`}>
-              {participantTracking.isConnected ? '🟢 WebSocket Connected' : '🔄 HTTP Polling Mode'}
+    <div>
+      <HuntNavigation 
+        user={testUser}
+        huntData={testHuntData}
+        onMenuToggle={handleMenuToggle}
+        onNavigateToPass={handleNavigateToPass}
+      />
+      
+      {/* Debug panel - can be toggled off for production */}
+      <div className="fixed bottom-4 left-4 right-4 z-[10000]" style={{ display: 'none' }}>
+        <Card className="bg-black/80 text-white">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm">Debug Panel</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2 text-xs">
+            <div className="text-gray-300">
+              Hunt ID: {huntId} | User ID: {userId}
             </div>
-            <div className="text-xs text-gray-500">
-              {participantTracking.isConnected 
-                ? 'Real-time updates via WebSocket'
-                : 'Fallback mode - updates every 3 seconds'}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <div className="text-sm font-medium">Current Position:</div>
-            <div className="text-xs bg-gray-100 p-2 rounded">
-              Lat: {currentPosition.lat.toFixed(6)}<br/>
-              Lng: {currentPosition.lng.toFixed(6)}
-              {useRealGPS && <div className="text-green-600 mt-1">📍 Using Real GPS</div>}
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <Button 
-              onClick={startRealGPSTracking}
-              disabled={isSharing}
-              className="w-full bg-green-600 hover:bg-green-700"
-            >
-              {isSharing && useRealGPS ? 'Sharing Real GPS Position...' : '📍 Share Real iPhone GPS (60s)'}
-            </Button>
             
-            <Button 
-              onClick={simulateMovement}
-              disabled={isSharing}
-              className="w-full"
-              variant="outline"
-            >
-              {isSharing && !useRealGPS ? 'Sharing Simulated Position...' : '🎯 Simulate Movement (30s)'}
-            </Button>
-          </div>
-
-          <div className="space-y-2">
-            <div className="text-sm font-medium">
-              Other Participants ({allLocations.length}):
+            <div className="space-y-1">
+              <div className="font-medium">Connection Status:</div>
+              <div className={`px-2 py-1 rounded ${
+                participantTracking.isConnected 
+                  ? 'bg-green-800 text-green-100' 
+                  : 'bg-yellow-800 text-yellow-100'
+              }`}>
+                {participantTracking.isConnected ? '🟢 WebSocket Connected' : '🔄 HTTP Polling Mode'}
+              </div>
             </div>
-            {allLocations.length === 0 ? (
-              <div className="text-xs text-gray-500 italic">
-                No other participants sharing location
-              </div>
-            ) : (
-              <div className="space-y-1">
-                {allLocations.map((location, index) => (
-                  <div key={index} className="text-xs bg-blue-50 p-2 rounded">
-                    <div className="font-medium">
-                      {location.participantName || `Participant ${location.hunterId}`}
-                    </div>
-                    <div>
-                      Lat: {location.latitude.toFixed(6)}<br/>
-                      Lng: {location.longitude.toFixed(6)}
-                    </div>
-                    <div className="text-gray-500">
-                      Updated: {new Date(location.lastUpdateTime).toLocaleTimeString()}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
 
-          <div className="text-xs text-gray-500">
-            <div>• Click "Start Position Sharing Test" to simulate GPS movement</div>
-            <div>• Position updates every 3 seconds for 30 seconds</div>
-            <div>• Open another browser tab/window to see live updates</div>
-          </div>
-        </CardContent>
-      </Card>
+            <div className="space-y-1">
+              <div className="font-medium">Position:</div>
+              <div className="bg-gray-800 p-2 rounded">
+                Lat: {currentPosition.lat.toFixed(6)}<br/>
+                Lng: {currentPosition.lng.toFixed(6)}
+                {useRealGPS && <div className="text-green-400 mt-1">📍 Real GPS</div>}
+              </div>
+            </div>
+
+            <div className="flex space-x-2">
+              <Button 
+                onClick={startRealGPSTracking}
+                disabled={isSharing}
+                size="sm"
+                className="bg-green-600 hover:bg-green-700"
+              >
+                {isSharing && useRealGPS ? 'GPS Active' : 'Real GPS'}
+              </Button>
+              
+              <Button 
+                onClick={simulateMovement}
+                disabled={isSharing}
+                size="sm"
+                variant="outline"
+              >
+                {isSharing && !useRealGPS ? 'Simulating' : 'Simulate'}
+              </Button>
+            </div>
+
+            <div className="space-y-1">
+              <div className="font-medium">
+                Other Participants ({allLocations.length}):
+              </div>
+              {allLocations.length === 0 ? (
+                <div className="text-gray-400 italic">
+                  No other participants
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  {allLocations.map((location, index) => (
+                    <div key={index} className="bg-blue-800 p-2 rounded">
+                      <div className="font-medium">
+                        {location.participantName || `Participant ${location.hunterId}`}
+                      </div>
+                      <div>
+                        Lat: {location.latitude.toFixed(6)}<br/>
+                        Lng: {location.longitude.toFixed(6)}
+                      </div>
+                      <div className="text-gray-400">
+                        Updated: {new Date(location.lastUpdateTime).toLocaleTimeString()}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
