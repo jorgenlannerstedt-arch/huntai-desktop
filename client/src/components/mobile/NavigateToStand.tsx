@@ -262,12 +262,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         // Track user position on screen for circle positioning
         const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
         setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
-        
-        // In active mode, force map to stay centered on user
-        if (selectedMode === 'active' && shouldCenterOnUser) {
-          console.log('Keeping map centered on user (active mode)');
-          mapInstance.setCenter([userLocation.lng, userLocation.lat]);
-        }
 
         // In active mode, use fixed circle sizes based on screen dimensions
         if (selectedMode === 'active') {
@@ -531,33 +525,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('active');
                           setHuntMode('selected');
                           
-                          // Center map on user and switch to outdoor view + force screen position
+                          // Switch to outdoor view for better hunting visibility
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            mapInstance.jumpTo({
-                              center: [userLocation.lng, userLocation.lat],
-                              zoom: 16.5
-                            });
-                            
-                            // Force user to exact screen center after map centers
-                            setTimeout(() => {
-                              // Double-check the map is perfectly centered on user location
-                              mapInstance.jumpTo({
-                                center: [userLocation.lng, userLocation.lat]
-                              });
-                              
-                              // Force screen position to exact center and keep it there
-                              const screenCenterX = window.innerWidth / 2;
-                              const screenCenterY = window.innerHeight / 2;
-                              console.log('Double-centering user position (waiting):', screenCenterX, screenCenterY);
-                              setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
-                              
-                              // Force map to be perfectly centered on user location
-                              mapInstance.setCenter([userLocation.lng, userLocation.lat]);
-                              
-                              // Keep user centered in active mode
-                              setShouldCenterOnUser(true);
-                            }, 300);
+                            // No automatic centering - allow free map panning
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -595,33 +566,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('active');
                           setHuntMode('selected');
                           
-                          // Center map on user and switch to outdoor view + force screen position
+                          // Switch to outdoor view for better hunting visibility
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            mapInstance.jumpTo({
-                              center: [userLocation.lng, userLocation.lat],
-                              zoom: 16.5
-                            });
-                            
-                            // Force user to exact screen center after map centers
-                            setTimeout(() => {
-                              // Double-check the map is perfectly centered on user location
-                              mapInstance.jumpTo({
-                                center: [userLocation.lng, userLocation.lat]
-                              });
-                              
-                              // Force screen position to exact center and keep it there
-                              const screenCenterX = window.innerWidth / 2;
-                              const screenCenterY = window.innerHeight / 2;
-                              console.log('Double-centering user position (started):', screenCenterX, screenCenterY);
-                              setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
-                              
-                              // Force map to be perfectly centered on user location
-                              mapInstance.setCenter([userLocation.lng, userLocation.lat]);
-                              
-                              // Keep user centered in active mode
-                              setShouldCenterOnUser(true);
-                            }, 300);
+                            // No automatic centering - allow free map panning
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
