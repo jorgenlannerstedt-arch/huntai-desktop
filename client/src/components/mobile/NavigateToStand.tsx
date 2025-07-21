@@ -457,7 +457,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             ) : (
               <div className="flex flex-col items-center justify-center h-full text-center">
                 {/* Help text when close */}
-                <div className="text-white mb-3" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                <div className="text-white mb-2" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
                   Är du framme vid {currentHunt.passName}?
                 </div>
                 
