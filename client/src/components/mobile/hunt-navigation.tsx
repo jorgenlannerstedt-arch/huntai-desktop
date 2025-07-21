@@ -1685,40 +1685,31 @@ export default function HuntNavigation({
                   transition: 'transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Slower, smoother transition
                 }}
               >
-                {/* Advanced compass needle - extends to outer ring with safety zone */}
+                {/* Professional compass needle - single polygon, wider at shooting end */}
                 <svg 
-                  width="20" 
+                  width="18" 
                   height={`${compassSize / 2}`} 
-                  viewBox={`0 0 20 ${compassSize / 2}`}
+                  viewBox={`0 0 18 ${compassSize / 2}`}
                   className="pointer-events-none"
                   style={{
                     position: 'absolute',
                     top: '0px',
-                    left: '-10px',
-                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))'
+                    left: '-9px',
+                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
                   }}
                 >
-                  {/* Main needle body - narrow at center, wider at shooting end */}
+                  {/* Single unified needle - narrow at center, wider safety zone at end */}
                   <path
-                    d={`M 10,0 
-                        L 6,${compassSize / 2 - 40} 
-                        L 8,${compassSize / 2 - 20}
-                        L 12,${compassSize / 2 - 20}
-                        L 14,${compassSize / 2 - 40}
+                    d={`M 9,0 
+                        L 6,${compassSize / 2 - 50} 
+                        L 4,${compassSize / 2 - 25}
+                        L 6,${compassSize / 2 - 8}
+                        L 12,${compassSize / 2 - 8}
+                        L 14,${compassSize / 2 - 25}
+                        L 12,${compassSize / 2 - 50}
                         Z`}
-                    fill="rgba(239, 68, 68, 0.85)"
-                    stroke="rgba(220, 38, 38, 0.9)"
-                    strokeWidth="1"
-                  />
-                  
-                  {/* Safety zone at shooting end - wider with rounded tip */}
-                  <ellipse
-                    cx="10"
-                    cy={`${compassSize / 2 - 15}`}
-                    rx="7"
-                    ry="15"
-                    fill="rgba(239, 68, 68, 0.6)"
-                    stroke="rgba(220, 38, 38, 0.7)"
+                    fill="rgba(239, 68, 68, 0.65)"
+                    stroke="rgba(220, 38, 38, 0.8)"
                     strokeWidth="1"
                   />
                 </svg>
