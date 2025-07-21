@@ -523,13 +523,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               zoom: 16.5
                             });
                             
-                            // Force user to screen center after map centers
+                            // Force user to exact screen center after map centers
                             setTimeout(() => {
+                              // Double-check the map is perfectly centered on user location
+                              mapInstance.jumpTo({
+                                center: [userLocation.lng, userLocation.lat]
+                              });
+                              
+                              // Force screen position to exact center
                               const screenCenterX = window.innerWidth / 2;
                               const screenCenterY = window.innerHeight / 2;
-                              console.log('Forcing user to screen center (waiting):', screenCenterX, screenCenterY);
+                              console.log('Double-centering user position (waiting):', screenCenterX, screenCenterY);
                               setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
-                            }, 200);
+                            }, 300);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -575,13 +581,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               zoom: 16.5
                             });
                             
-                            // Force user to screen center after map centers
+                            // Force user to exact screen center after map centers
                             setTimeout(() => {
+                              // Double-check the map is perfectly centered on user location
+                              mapInstance.jumpTo({
+                                center: [userLocation.lng, userLocation.lat]
+                              });
+                              
+                              // Force screen position to exact center
                               const screenCenterX = window.innerWidth / 2;
                               const screenCenterY = window.innerHeight / 2;
-                              console.log('Forcing user to screen center (started):', screenCenterX, screenCenterY);
+                              console.log('Double-centering user position (started):', screenCenterX, screenCenterY);
                               setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
-                            }, 200);
+                            }, 300);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
