@@ -327,13 +327,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           {/* Range Circles - Always Centered on User Location */}
           {userScreenPosition && (
-            <div className="absolute inset-0 pointer-events-none" style={{ margin: '50px' }}>
-              {/* Position circles at user's screen coordinates */}
+            <div className="absolute pointer-events-none" style={{ 
+              left: '50px', 
+              right: '50px', 
+              top: '50px', 
+              bottom: '50px' 
+            }}>
+              {/* Position circles at user's screen coordinates (adjusted for margin) */}
               <div 
                 className="absolute"
                 style={{
-                  left: `${userScreenPosition.x}px`,
-                  top: `${userScreenPosition.y}px`,
+                  left: `${userScreenPosition.x - 50}px`,
+                  top: `${userScreenPosition.y - 50}px`,
                   transform: 'translate(-50%, -50%)'
                 }}
               >
