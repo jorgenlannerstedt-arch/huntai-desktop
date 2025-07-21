@@ -520,8 +520,6 @@ export default function MapboxHuntingMap({
         // Add Bergvik property data
         if (map.current) {
           addPropertyToMap(bergvikProperty);
-          // Also add hunters to map
-          addHuntersToMap();
         }
 
         // Notify parent component that map is ready
@@ -554,10 +552,8 @@ export default function MapboxHuntingMap({
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
-      // Add hunters to map
-      addHuntersToMap();
     }
-  }, [mapLoaded, addHuntersToMap]);
+  }, [mapLoaded]);
 
   // Update user location marker
   useEffect(() => {
@@ -643,17 +639,15 @@ export default function MapboxHuntingMap({
         // Re-add all data when style changes - ensure boundaries are always restored
         map.current.once('style.load', () => {
           if (map.current) {
-            console.log('🔄 Re-adding property and hunters after style change');
+            console.log('🔄 Re-adding property and hunters after style change for style:', mapStyle);
+            // Always restore property boundaries first
             addPropertyToMap(bergvikProperty);
-            // Small delay to ensure property layers are added first
-            setTimeout(() => {
-              addHuntersToMap();
-            }, 100);
+            console.log('✅ Property boundaries restored after style change');
           }
         });
       }
     }
-  }, [mapStyle, mapLoaded, addHuntersToMap]);
+  }, [mapStyle, mapLoaded]);
 
 
 
@@ -721,6 +715,7 @@ export default function MapboxHuntingMap({
         }
 
         console.log('✅ Added property boundary layers to map');
+        console.log('🔍 Current map layers:', map.current.getStyle().layers?.map(l => l.id) || 'none');
       }
 
       // Add hunting stands if available - only show S1 with orange color
