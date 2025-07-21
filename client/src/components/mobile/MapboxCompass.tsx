@@ -31,16 +31,37 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
   useEffect(() => {
     if (!mapContainer.current) return;
 
-    // Initialize map
-    map.current = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: 'mapbox://styles/mapbox/outdoors-v12', // Perfect for hunting
-      center: userLocation ? [userLocation.longitude, userLocation.latitude] : [-122.4194, 37.7749],
-      zoom: 16,
-      bearing: 0,
-      pitch: 0,
-      attributionControl: false
-    });
+    // Check if token is available
+    const token = mapboxgl.accessToken;
+    console.log('Mapbox token available:', !!token);
+    
+    if (!token) {
+      console.error('Mapbox token not available');
+      return;
+    }
+
+    try {
+      // Initialize map
+      map.current = new mapboxgl.Map({
+        container: mapContainer.current,
+        style: 'mapbox://styles/mapbox/outdoors-v12', // Perfect for hunting
+        center: userLocation ? [userLocation.longitude, userLocation.latitude] : [18.388554, 59.290707], // Default to Bergvik
+        zoom: 16,
+        bearing: 0,
+        pitch: 0,
+        attributionControl: false
+      });
+
+      map.current.on('load', () => {
+        console.log('Mapbox map loaded successfully');
+      });
+
+      map.current.on('error', (e) => {
+        console.error('Mapbox error:', e);
+      });
+    } catch (error) {
+      console.error('Failed to initialize Mapbox:', error);
+    }
 
     // Add geolocation control with heading
     const geolocateControl = new mapboxgl.GeolocateControl({
@@ -55,7 +76,9 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
       showUserLocation: true
     });
 
-    map.current.addControl(geolocateControl);
+    if (map.current) {
+      map.current.addControl(geolocateControl);
+    }
 
     // Device orientation for compass navigation
     const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
@@ -112,8 +135,9 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
     });
 
     // Add hunting stand marker if provided
-    map.current.on('load', () => {
-      if (!map.current || !huntData?.standLatitude || !huntData?.standLongitude) return;
+    if (map.current) {
+      map.current.on('load', () => {
+        if (!map.current || !huntData?.standLatitude || !huntData?.standLongitude) return;
 
       // Add hunting stand marker
       map.current.addSource('hunting-stand', {
@@ -149,7 +173,8 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
           'text-halo-width': 2
         }
       });
-    });
+      });
+    }
 
     return () => {
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
