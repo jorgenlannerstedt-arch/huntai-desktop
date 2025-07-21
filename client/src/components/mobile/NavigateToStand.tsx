@@ -260,7 +260,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               top: '50%',
               left: '50%',
               transform: showViewOptions ? 'translate(0, -50%)' : 'translate(-8px, -50%)',
-              width: showViewOptions ? '140px' : '0px',
+              width: showViewOptions ? '150px' : '0px',
               height: '46px',
               zIndex: 9,
               borderTopRightRadius: '23px',
@@ -271,12 +271,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               {/* Text labels toggle */}
               <button
                 onClick={() => setShowTextLabels(!showTextLabels)}
-                className={`rounded-full w-9 h-9 flex items-center justify-center transition-colors ${
+                className={`rounded-full w-11 h-11 flex items-center justify-center transition-colors ${
                   showTextLabels ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
                 }`}
                 title="Toggle text labels"
               >
-                <Type className="w-4 h-4" />
+                <Type className="w-5 h-5" />
               </button>
 
               {/* Map style toggle */}
@@ -287,12 +287,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   const nextIndex = (currentIndex + 1) % styles.length;
                   setMapStyleType(styles[nextIndex]);
                 }}
-                className="rounded-full w-9 h-9 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+                className="rounded-full w-11 h-11 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
                 title={`Current: ${mapStyleType.charAt(0).toUpperCase() + mapStyleType.slice(1)}`}
               >
-                {mapStyleType === 'outdoors' && <Mountain className="w-4 h-4" />}
-                {mapStyleType === 'terrain' && <Mountain className="w-4 h-4" />}
-                {mapStyleType === 'light' && <Sun className="w-4 h-4" />}
+                {mapStyleType === 'outdoors' && <Mountain className="w-5 h-5" />}
+                {mapStyleType === 'terrain' && <Mountain className="w-5 h-5" />}
+                {mapStyleType === 'light' && <Sun className="w-5 h-5" />}
               </button>
             </div>
           </div>
