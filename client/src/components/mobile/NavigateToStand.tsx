@@ -497,7 +497,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         d="M32 6 L40 22 L32 16 L24 22 Z" 
                         fill="#f97316" 
                         stroke="white" 
-                        strokeWidth="3"
+                        strokeWidth="1"
                       />
                     </svg>
                   </div>
