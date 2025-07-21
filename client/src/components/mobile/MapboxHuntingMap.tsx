@@ -721,7 +721,7 @@ export default function MapboxHuntingMap({
               `))
               .addTo(map.current!);
 
-            // Add pass name label below the S1 marker at same distance as hunter labels
+            // Add pass name label below the S1 marker using same style as hunter labels
             const labelElement = document.createElement('div');
             labelElement.className = 'jaktpass-label';
             labelElement.innerHTML = `
@@ -730,23 +730,29 @@ export default function MapboxHuntingMap({
                 top: 15px;
                 left: 50%;
                 transform: translateX(-50%);
+                background-color: rgba(0, 0, 0, 0.4);
                 color: white;
-                font-family: 'Rockwell', serif;
+                padding: 1px 4px;
+                border-radius: 3px;
                 font-size: 11px;
                 font-weight: 500;
-                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
                 white-space: nowrap;
                 text-align: center;
-                pointer-events: none;
+                border: 1px solid rgba(255, 255, 255, 0.3);
                 z-index: 5;
+                pointer-events: none;
               ">
                 S1
               </div>
             `;
 
-            new mapboxgl.Marker({ element: labelElement })
+            const labelMarker = new mapboxgl.Marker({ element: labelElement })
               .setLngLat([stand.longitude, stand.latitude])
               .addTo(map.current!);
+            
+            // Set z-index for S1 label
+            const labelDomElement = labelMarker.getElement();
+            labelDomElement.style.zIndex = '6';
           }
         });
       }
