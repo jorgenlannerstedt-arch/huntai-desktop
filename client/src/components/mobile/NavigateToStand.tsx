@@ -265,6 +265,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const screenCenterY = window.innerHeight / 2;
           console.log('Keeping user at screen center (active mode):', { x: screenCenterX, y: screenCenterY });
           setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
+          
+          // Keep map centered on user location in active mode
+          if (shouldCenterOnUser) {
+            mapInstance.setCenter([userLocation.lng, userLocation.lat]);
+          }
         } else {
           const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
           console.log('Setting userScreenPosition (normal mode):', { x: screenPos.x, y: screenPos.y });
@@ -668,12 +673,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div 
                 className="absolute"
                 style={{
-                  left: selectedMode === 'active' 
-                    ? `${window.innerWidth / 2}px`
-                    : `${userScreenPosition.x}px`,
-                  top: selectedMode === 'active' 
-                    ? `${window.innerHeight / 2}px`
-                    : `${userScreenPosition.y}px`,
+                  left: '50%',
+                  top: '50%',
                   transform: 'translate(-50%, -50%)'
                 }}
               >
@@ -845,12 +846,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div
             className="absolute"
             style={{
-              left: selectedMode === 'active' 
-                ? `${window.innerWidth / 2}px`
-                : `${userScreenPosition.x}px`,
-              top: selectedMode === 'active' 
-                ? `${window.innerHeight / 2}px`
-                : `${userScreenPosition.y}px`,
+              left: '50%',
+              top: '50%',
               transform: 'translate(-50%, -50%)'
             }}
           >
