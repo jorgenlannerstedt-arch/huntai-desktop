@@ -519,20 +519,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                             
-                            // Force center to exact screen center after style loads
-                            mapInstance.once('styledata', () => {
-                              // Jump directly to location without animation
-                              mapInstance.jumpTo({
-                                center: [userLocation.lng, userLocation.lat],
-                                zoom: 16.5
-                              });
-                              
-                              // Force screen position to screen center since user is centered
-                              const centerX = window.innerWidth / 2;
-                              const centerY = window.innerHeight / 2;
-                              console.log('Forcing user to screen center:', { x: centerX, y: centerY });
-                              setUserScreenPosition({ x: centerX, y: centerY });
+                            // Center map immediately and keep it centered
+                            mapInstance.jumpTo({
+                              center: [userLocation.lng, userLocation.lat],
+                              zoom: 16.5
                             });
+                            
+                            // Add move listener to keep user centered
+                            const keepCentered = () => {
+                              const currentCenter = mapInstance.getCenter();
+                              if (Math.abs(currentCenter.lng - userLocation.lng) > 0.0001 || 
+                                  Math.abs(currentCenter.lat - userLocation.lat) > 0.0001) {
+                                mapInstance.jumpTo({
+                                  center: [userLocation.lng, userLocation.lat]
+                                });
+                              }
+                            };
+                            
+                            mapInstance.on('moveend', keepCentered);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -574,20 +578,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                             
-                            // Force center to exact screen center after style loads
-                            mapInstance.once('styledata', () => {
-                              // Jump directly to location without animation
-                              mapInstance.jumpTo({
-                                center: [userLocation.lng, userLocation.lat],
-                                zoom: 16.5
-                              });
-                              
-                              // Force screen position to screen center since user is centered
-                              const centerX = window.innerWidth / 2;
-                              const centerY = window.innerHeight / 2;
-                              console.log('Forcing user to screen center:', { x: centerX, y: centerY });
-                              setUserScreenPosition({ x: centerX, y: centerY });
+                            // Center map immediately and keep it centered
+                            mapInstance.jumpTo({
+                              center: [userLocation.lng, userLocation.lat],
+                              zoom: 16.5
                             });
+                            
+                            // Add move listener to keep user centered
+                            const keepCentered = () => {
+                              const currentCenter = mapInstance.getCenter();
+                              if (Math.abs(currentCenter.lng - userLocation.lng) > 0.0001 || 
+                                  Math.abs(currentCenter.lat - userLocation.lat) > 0.0001) {
+                                mapInstance.jumpTo({
+                                  center: [userLocation.lng, userLocation.lat]
+                                });
+                              }
+                            };
+                            
+                            mapInstance.on('moveend', keepCentered);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -802,8 +810,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
-      {/* Wind Cone Animation - Only active when All aktivitet is selected */}
-      {selectedMode === 'active' && (
+      {/* Directional View Cone - Shows where user is looking */}
+      {selectedMode === 'active' && deviceHeading !== null && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
           <div
             className="absolute"
@@ -813,57 +821,38 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               transform: 'translate(-50%, -50%)',
             }}
           >
-            {/* Wavy Yellow Cone showing wind direction */}
+            {/* Directional viewing cone similar to distance arcs */}
             <svg
-              width="200"
-              height="200" 
-              viewBox="0 0 200 200"
+              width="400"
+              height="400" 
+              viewBox="0 0 400 400"
               className="absolute"
               style={{
-                transform: `rotate(${windDirection}deg)`,
-                transition: 'transform 0.5s ease-out'
+                transform: `rotate(${deviceHeading}deg)`,
+                transition: 'transform 0.3s ease-out'
               }}
             >
-              {/* Wind cone with wavy edges */}
+              {/* 45-degree viewing cone */}
               <path
-                d="M100,100 
-                   Q90,80 85,60 
-                   Q88,50 85,40
-                   Q90,30 88,20
-                   Q95,10 100,5
-                   Q105,10 112,20
-                   Q110,30 115,40
-                   Q112,50 115,60
-                   Q110,80 100,100"
-                fill="rgba(255, 255, 0, 0.4)"
-                stroke="rgba(255, 255, 0, 0.8)"
-                strokeWidth="1.5"
-                style={{
-                  filter: 'drop-shadow(0 0 4px rgba(255, 255, 0, 0.6))'
-                }}
+                d="M200,200 
+                   L200,50
+                   A150,150 0 0,1 306.066,93.934
+                   Z"
+                fill="rgba(0, 123, 255, 0.2)"
+                stroke="rgba(0, 123, 255, 0.5)"
+                strokeWidth="2"
               />
               
-              {/* Wind speed indicator lines */}
-              {Array.from({ length: Math.min(5, Math.ceil(windSpeed)) }).map((_, i) => (
-                <line
-                  key={i}
-                  x1="100"
-                  y1={40 + i * 15}
-                  x2="100"
-                  y2={50 + i * 15}
-                  stroke="rgba(255, 255, 0, 0.7)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <animate
-                    attributeName="opacity"
-                    values="0.3;1;0.3"
-                    dur="2s"
-                    begin={`${i * 0.4}s`}
-                    repeatCount="indefinite"
-                  />
-                </line>
-              ))}
+              {/* Center line showing exact direction */}
+              <line
+                x1="200"
+                y1="200"
+                x2="200"
+                y2="50"
+                stroke="rgba(0, 123, 255, 0.8)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
             </svg>
           </div>
         </div>
