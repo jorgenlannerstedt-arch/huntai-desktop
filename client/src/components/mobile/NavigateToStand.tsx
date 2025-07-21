@@ -31,12 +31,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
-  // Wind animation states
-  const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
-  const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
-  const [weatherLoading, setWeatherLoading] = useState(false);
-  const [windParticles, setWindParticles] = useState<Array<{id: string, x: number, y: number, progress: number, direction: number}>>([]);
-  const windAnimationRef = useRef<number | null>(null);
+
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -325,107 +320,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, mapInstance, isNavigatingToPass]);
 
-  // Fetch real weather data for wind information (throttled to prevent excessive calls)
-  const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
-    if (weatherLoading) return;
-    
-    setWeatherLoading(true);
-    try {
-      const response = await fetch(`/api/weather?lat=${lat}&lng=${lng}`);
-      if (response.ok) {
-        const weatherData = await response.json();
-        if (weatherData.wind) {
-          setWindDirection(weatherData.wind.deg || 45);
-          setWindSpeed(weatherData.wind.speed || 3.2);
-        }
-      }
-    } catch (error) {
-      console.error('Failed to fetch weather data:', error);
-    } finally {
-      // Add delay to prevent excessive API calls
-      setTimeout(() => setWeatherLoading(false), 5000);
-    }
-  }, [weatherLoading]);
 
-  // Fetch weather data only once when hunt starts (controlled by hunt leader)
-  useEffect(() => {
-    if (userLocation && huntStarted && !weatherLoading) {
-      fetchWeatherData(userLocation.lat, userLocation.lng);
-    }
-  }, [huntStarted]);
 
-  // Wind particle creation and animation system
-  const createWindParticle = useCallback(() => {
-    if (!userScreenPosition) return null;
-    
-    const id = Math.random().toString(36).substr(2, 9);
-    
-    // Create wind spread based on wind speed
-    const baseSpread = 30; // Base spread in degrees
-    const speedMultiplier = Math.min(windSpeed / 15, 1);
-    const windSpread = baseSpread + (speedMultiplier * 40); // 30-70 degree spread
-    
-    // Add random spread around main wind direction
-    const spreadAngle = (Math.random() - 0.5) * windSpread;
-    const particleDirection = windDirection + spreadAngle;
-    const angle = (particleDirection - 90) * (Math.PI / 180); // Convert to radians
-    
-    const startRadius = 15; // Start particles close to user position
-    
-    return {
-      id,
-      x: userScreenPosition.x + Math.cos(angle) * startRadius,
-      y: userScreenPosition.y + Math.sin(angle) * startRadius,
-      progress: 0,
-      direction: angle // Store individual particle direction
-    };
-  }, [userScreenPosition, windDirection, windSpeed]);
 
-  const animateWindParticles = useCallback(() => {
-    setWindParticles(prev => {
-      const updated = prev.map(particle => ({
-        ...particle,
-        progress: particle.progress + Math.max(0.0002 * windSpeed, 0.0001) // Speed based on actual wind
-      })).filter(particle => particle.progress < 1); // Remove particles that have traveled full distance
-
-      // Add new particles based on actual wind speed
-      const spawnRate = Math.max(0.05 + (windSpeed / 30), 0.08); // 5-40% chance
-      if (Math.random() < spawnRate) {
-        const newParticle = createWindParticle();
-        if (newParticle) {
-          updated.push(newParticle);
-        }
-      }
-
-      return updated;
-    });
-
-    windAnimationRef.current = requestAnimationFrame(animateWindParticles);
-  }, [windSpeed, createWindParticle]);
-
-  // Start wind animation only when All aktivitet is selected
-  useEffect(() => {
-    console.log('Wind animation useEffect triggered:', { selectedMode, userScreenPosition, windParticlesLength: windParticles.length });
-    
-    if (selectedMode === 'active' && userScreenPosition) {
-      console.log('Starting wind animation!');
-      windAnimationRef.current = requestAnimationFrame(animateWindParticles);
-
-      return () => {
-        if (windAnimationRef.current) {
-          cancelAnimationFrame(windAnimationRef.current);
-        }
-      };
-    } else {
-      // Stop wind animation and clear particles when not in active mode
-      if (windAnimationRef.current) {
-        console.log('Stopping wind animation');
-        cancelAnimationFrame(windAnimationRef.current);
-        windAnimationRef.current = null;
-      }
-      setWindParticles([]);
-    }
-  }, [selectedMode, userScreenPosition, animateWindParticles]);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
@@ -997,42 +894,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         )}
       </div>
 
-      {/* Wind Particle Animation - Only during hunt */}
-      {huntStarted && userScreenPosition && (
-        <div className="fixed inset-0 pointer-events-none z-[5]">
-          {windParticles.map(particle => {
-            // Use individual particle direction for realistic wind spread
-            const maxDistance = 180 + (windSpeed * 8); // Particles die before reaching 200m
-            const currentDistance = particle.progress * maxDistance;
-            
-            const x = particle.x + Math.cos(particle.direction) * currentDistance;
-            const y = particle.y + Math.sin(particle.direction) * currentDistance;
-            
-            // Fade out particles before they reach 200m
-            const fadeRate = 1.2; // Faster fade to ensure particles die early
-            const opacity = Math.max(0, 1 - (particle.progress * fadeRate));
-            
-            return (
-              <div
-                key={particle.id}
-                className="absolute"
-                style={{
-                  left: `${x}px`,
-                  top: `${y}px`,
-                  width: '3px',
-                  height: '12px', // Elongated for wind streak effect
-                  background: 'linear-gradient(to bottom, rgba(255, 255, 0, 0.9), rgba(255, 255, 0, 0.3))',
-                  opacity: opacity,
-                  transform: `translate(-50%, -50%) rotate(${particle.direction * 180 / Math.PI + 90}deg)`, // Align with wind direction
-                  borderRadius: '1px',
-                  boxShadow: '0 0 4px rgba(255, 255, 0, 0.8)',
-                  filter: 'blur(0.5px)' // Slight blur for wind effect
-                }}
-              />
-            );
-          })}
-        </div>
-      )}
+
     </div>
   );
 }
