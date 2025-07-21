@@ -94,12 +94,16 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '3px', // Move S1 text down 2px more (from 5px to 3px)
-                  paddingBottom: '20px',
+                  paddingTop: '16px', // Center S1 text vertically in button
+                  paddingBottom: '16px',
                   paddingLeft: '12px',
                   paddingRight: '12px',
                   width: '100%', // Same width as help text container
-                  maxWidth: '400px'
+                  maxWidth: '400px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  textAlign: 'center'
                 }}
               >
                 {passName}
