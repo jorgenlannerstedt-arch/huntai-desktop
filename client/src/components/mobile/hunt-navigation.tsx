@@ -206,28 +206,14 @@ export default function HuntNavigation({
         const isIOS = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad');
         const isSafari = navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome');
         
-        let adjustedHeading;
-        if (isIOS && isSafari) {
-          // iOS Safari requires different handling
-          adjustedHeading = heading; // Use direct heading for iOS Safari
-        } else {
-          // Android and other browsers
-          adjustedHeading = 360 - heading; // Inverted for correct compass direction
-        }
+        // Use heading directly for safety-critical accuracy
+        let adjustedHeading = heading;
         
-        // Throttle updates to once every 200ms for smooth rotation
+        // Throttle updates to once every 300ms for ultra-smooth rotation
         const now = Date.now();
-        if (now - lastHeadingUpdate > 200) {
-          // Smooth device heading updates to reduce flickering
-          setDeviceHeading(prev => {
-            const diff = Math.abs(adjustedHeading - prev);
-            // Only update if change is significant (more than 3 degrees) to reduce jitter
-            if (diff > 3 && diff < 357) { // 357 = 360-3 to handle wrap-around
-              setLastHeadingUpdate(now);
-              return adjustedHeading;
-            }
-            return prev;
-          });
+        if (now - lastHeadingUpdate > 300) {
+          setLastHeadingUpdate(now);
+          setDeviceHeading(adjustedHeading);
         }
         
         // Enhanced cross-platform compass debugging
@@ -254,24 +240,32 @@ export default function HuntNavigation({
       }
     };
 
-    // Setup device orientation for all devices
+    // Auto-enable compass immediately for safety
     const setupDeviceOrientation = async () => {
-      console.log('[COMPASS-SETUP] Starting compass initialization');
+      console.log('[COMPASS-SETUP] Auto-enabling compass for safety');
       
       if (typeof DeviceOrientationEvent !== 'undefined') {
         // Check if permission is needed (iOS 13+ Safari)
         if ('requestPermission' in DeviceOrientationEvent) {
-          console.log('[COMPASS-SETUP] iOS permission required');
-          setCompassPermissionNeeded(true);
-          // Don't auto-request permission, wait for user interaction
+          try {
+            const permission = await (DeviceOrientationEvent as any).requestPermission();
+            if (permission === 'granted') {
+              window.addEventListener('deviceorientation', handleDeviceOrientation);
+              setCompassEnabled(true);
+              setCompassPermissionNeeded(false);
+            } else {
+              setCompassPermissionNeeded(true);
+            }
+          } catch (error) {
+            // Fall back to showing permission button
+            setCompassPermissionNeeded(true);
+          }
         } else {
           // For all other devices (Android, desktop, older iOS)
           window.addEventListener('deviceorientation', handleDeviceOrientation);
-          console.log('[COMPASS-SETUP] Non-iOS device, compass listener added');
-          setDeviceHeading(0); // Initialize compass
+          setCompassEnabled(true);
+          console.log('[COMPASS-SETUP] Compass auto-enabled');
         }
-      } else {
-        console.log('[COMPASS-SETUP] DeviceOrientationEvent not supported');
       }
     };
 
@@ -1675,55 +1669,34 @@ export default function HuntNavigation({
                 <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
               
-              {/* Compass needle - proper compass design with long front, short back */}
+              {/* Safety-critical direction needle - points exactly where user is facing */}
               <div 
                 className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
                 style={{
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`,
-                  transition: 'transform 0.5s ease-out' // Smoother, slower transition
+                  transition: 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Ultra smooth transition
                 }}
               >
-                {/* Front needle - long red arrow pointing forward */}
-                <div 
-                  className="absolute bg-red-500 origin-bottom pointer-events-none" 
-                  style={{ 
-                    width: '6px', 
-                    height: `${compassSize / 2 - 20}px`, 
-                    top: '20px',
-                    left: '-3px',
-                    borderRadius: '3px',
-                    boxShadow: '0 2px 6px rgba(0,0,0,0.4)'
-                  }}
-                ></div>
-                
-                {/* Front arrow tip */}
-                <div 
-                  className="absolute bg-red-500 pointer-events-none" 
+                {/* Single direction needle - wide base, narrow tip */}
+                <svg 
+                  width="20" 
+                  height={`${compassSize / 2 - 10}`} 
+                  viewBox={`0 0 20 ${compassSize / 2 - 10}`}
+                  className="pointer-events-none"
                   style={{
-                    top: '8px',
-                    left: '-8px',
-                    width: '0',
-                    height: '0',
-                    borderLeft: '8px solid transparent',
-                    borderRight: '8px solid transparent',
-                    borderBottom: '16px solid #ef4444',
-                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
+                    position: 'absolute',
+                    top: '10px',
+                    left: '-10px',
+                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
                   }}
-                ></div>
-                
-                {/* Back needle - short white tail */}
-                <div 
-                  className="absolute bg-white origin-top pointer-events-none" 
-                  style={{ 
-                    width: '4px', 
-                    height: `${compassSize / 4}px`, // Half the length of front
-                    bottom: '20px',
-                    left: '-2px',
-                    borderRadius: '2px',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
-                    border: '1px solid #ccc'
-                  }}
-                ></div>
+                >
+                  <polygon
+                    points={`10,0 18,${compassSize / 2 - 30} 10,${compassSize / 2 - 20} 2,${compassSize / 2 - 30}`}
+                    fill="#ef4444"
+                    stroke="#dc2626"
+                    strokeWidth="1"
+                  />
+                </svg>
               </div>
               
 
