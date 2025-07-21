@@ -1679,27 +1679,27 @@ export default function HuntNavigation({
               
               {/* Safety-critical direction needle - points exactly where user is facing */}
               <div 
-                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
+                className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[5] pointer-events-none"
                 style={{
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`,
                   transition: 'transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Slower, smoother transition
                 }}
               >
-                {/* Single direction needle - wide base, narrow tip */}
+                {/* Single direction needle - wide base at center, narrow tip pointing forward */}
                 <svg 
-                  width="20" 
+                  width="16" 
                   height={`${compassSize / 2 - 10}`} 
-                  viewBox={`0 0 20 ${compassSize / 2 - 10}`}
+                  viewBox={`0 0 16 ${compassSize / 2 - 10}`}
                   className="pointer-events-none"
                   style={{
                     position: 'absolute',
                     top: '10px',
-                    left: '-10px',
+                    left: '-8px',
                     filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
                   }}
                 >
                   <polygon
-                    points={`10,0 18,${compassSize / 2 - 30} 10,${compassSize / 2 - 20} 2,${compassSize / 2 - 30}`}
+                    points={`8,0 2,${compassSize / 2 - 25} 14,${compassSize / 2 - 25}`}
                     fill="#ef4444"
                     stroke="#dc2626"
                     strokeWidth="1"
