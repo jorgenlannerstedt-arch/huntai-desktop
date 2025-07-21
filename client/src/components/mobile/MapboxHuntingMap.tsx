@@ -721,13 +721,13 @@ export default function MapboxHuntingMap({
               `))
               .addTo(map.current!);
 
-            // Add "Jaktpass" label below the S1 marker
+            // Add pass name label below the S1 marker at same distance as hunter labels
             const labelElement = document.createElement('div');
             labelElement.className = 'jaktpass-label';
             labelElement.innerHTML = `
               <div style="
                 position: absolute;
-                top: 20px;
+                top: 15px;
                 left: 50%;
                 transform: translateX(-50%);
                 color: white;
@@ -740,7 +740,7 @@ export default function MapboxHuntingMap({
                 pointer-events: none;
                 z-index: 5;
               ">
-                Jaktpass
+                S1
               </div>
             `;
 
