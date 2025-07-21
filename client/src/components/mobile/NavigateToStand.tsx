@@ -516,18 +516,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setHuntMode('selected');
                           
                           // Center map on user and switch to outdoor view with 150m zoom
-                          // Account for cammo box by offsetting center point upward
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            
-                            // Calculate offset to account for cammo box (approximately 90px up from center)
-                            const pixelOffset = 90;
-                            const currentZoom = mapInstance.getZoom();
-                            const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, currentZoom);
-                            const latOffset = (pixelOffset * metersPerPixel) / 111320; // Convert pixels to lat degrees
-                            
                             mapInstance.flyTo({
-                              center: [userLocation.lng, userLocation.lat + latOffset],
+                              center: [userLocation.lng, userLocation.lat],
                               zoom: 16.5, // Approximately 150m view radius
                               essential: true
                             });
@@ -569,18 +561,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setHuntMode('selected');
                           
                           // Center map on user and switch to outdoor view with 150m zoom
-                          // Account for cammo box by offsetting center point upward
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            
-                            // Calculate offset to account for cammo box (approximately 90px up from center)
-                            const pixelOffset = 90;
-                            const currentZoom = mapInstance.getZoom();
-                            const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, currentZoom);
-                            const latOffset = (pixelOffset * metersPerPixel) / 111320; // Convert pixels to lat degrees
-                            
                             mapInstance.flyTo({
-                              center: [userLocation.lng, userLocation.lat + latOffset],
+                              center: [userLocation.lng, userLocation.lat],
                               zoom: 16.5, // Approximately 150m view radius
                               essential: true
                             });
@@ -796,21 +780,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="absolute inset-0 bg-black bg-opacity-60 z-30 pointer-events-none" />
       )}
 
-      {/* Debug indicator for active mode */}
-      {selectedMode === 'active' && (
-        <div className="fixed top-20 left-4 bg-red-500 text-white px-2 py-1 text-xs z-[100]">
-          Active Mode: {userScreenPosition ? 'Screen pos OK' : 'No screen pos'} | Particles: {windParticles.length}
-        </div>
-      )}
+
 
       {/* Wind Cone Animation - Only active when All aktivitet is selected */}
       {selectedMode === 'active' && userScreenPosition && (
-        <div className="fixed inset-0 pointer-events-none z-[5]">
+        <div className="absolute pointer-events-none z-[5]" style={{ 
+          left: '50px', 
+          right: '50px', 
+          top: '50px', 
+          bottom: '50px' 
+        }}>
           <div
             className="absolute"
             style={{
-              left: `${userScreenPosition.x}px`,
-              top: `${userScreenPosition.y}px`,
+              left: `${userScreenPosition.x - 50}px`,
+              top: `${userScreenPosition.y - 50}px`,
               transform: 'translate(-50%, -50%)',
             }}
           >
