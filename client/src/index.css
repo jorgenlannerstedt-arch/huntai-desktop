@@ -44,22 +44,7 @@
   animation: orange-frame-blink 0.8s ease-in-out;
 }
 
-/* Slide up and down animation for camouflage box */
-@keyframes slide-up-down {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
 
-.animate-slide-up-down {
-  animation: slide-up-down 2s ease-in-out infinite;
-}
 
 /* Force connection status to always be visible */
 .connection-status-persistent {

@@ -424,7 +424,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="absolute inset-0 z-40 pointer-events-none">
           {/* Navigation Info Box - Top Center */}
           <div 
-            className={`absolute top-0 left-0 right-0 z-50 ${distanceToPass <= 100 ? 'animate-slide-up-down' : ''}`}
+            className="absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out"
             style={{
               backgroundImage: `url(${CammoBackground})`,
               backgroundSize: 'cover',
@@ -458,7 +458,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div className="flex flex-col items-center justify-center h-full text-center">
                 {/* Help text when close */}
                 <div className="text-white mb-3" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
-                  Ser du {currentHunt.passName}?
+                  Du är i närheten av passet, ser du {currentHunt.passName}?
                 </div>
                 
                 {/* Ja/Nej buttons */}
