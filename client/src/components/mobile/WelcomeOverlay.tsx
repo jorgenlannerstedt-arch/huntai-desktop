@@ -36,19 +36,23 @@ export default function WelcomeOverlay({
           ? 'transform translate-y-0 opacity-100' 
           : 'transform -translate-y-full opacity-0'
       }`}
+      style={{ width: '100vw' }}
     >
-      {/* Background Container with SVG */}
-      <div className="relative mx-6">
-        {/* Camouflage Background - Full Width */}
+      {/* Background Container with SVG - Full Viewport Width */}
+      <div className="relative">
+        {/* Camouflage Background - Full Viewport Width, No Rounded Corners */}
         <img 
           src={CammoResource} 
           alt="Camouflage background"
-          className="w-full h-auto max-h-48 object-cover rounded-lg shadow-lg"
-          style={{ minWidth: '100%' }}
+          className="w-full h-auto max-h-48 object-cover shadow-lg"
+          style={{ 
+            width: '100vw',
+            minWidth: '100vw'
+          }}
         />
         
         {/* Content Overlay */}
-        <div className="absolute inset-0 flex flex-col justify-center p-6">
+        <div className="absolute inset-0 flex flex-col justify-center px-6 py-4">
           {/* Welcome Text - Left aligned, same size as user name */}
           <div className="text-white mb-2 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
             <div className="font-bold text-base mb-1">
