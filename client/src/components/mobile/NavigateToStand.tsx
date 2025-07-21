@@ -458,28 +458,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div className="flex flex-col items-center justify-center h-full text-center">
                 {/* Help text when close */}
                 <div className="text-white mb-3" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
-                  Du är i närheten av passet, ser du {currentHunt.passName}?
+                  Är du framme vid {currentHunt.passName}?
                 </div>
                 
                 {/* Ja/Nej buttons */}
                 <div className="flex gap-4">
                   <button
-                    className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
-                      console.log('User confirmed they can see the pass');
+                      console.log('User confirmed they are at the pass');
                       setArrivalNotified(true);
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}
                   >
                     Ja
                   </button>
                   <button
-                    className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                    className="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
-                      console.log('User cannot see the pass yet');
+                      console.log('User is not at the pass yet');
                       // Keep navigating - don't mark as arrived
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}
                   >
                     Nej
                   </button>
