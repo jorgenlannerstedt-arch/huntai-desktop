@@ -251,11 +251,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           {/* Horizontal Options Bar - Growing from eye center */}
           <div 
-            className={`absolute flex items-center bg-white rounded-r-lg shadow-lg transition-all duration-500 ease-out overflow-hidden ${
+            className={`absolute flex items-center bg-white shadow-lg transition-all duration-500 ease-out overflow-hidden ${
               showViewOptions 
                 ? 'opacity-100 translate-x-0 scale-100' 
                 : 'opacity-0 translate-x-8 scale-95 pointer-events-none'
             }`}
+            style={{
+              borderTopRightRadius: '23px',
+              borderBottomRightRadius: '23px'
+            }}
             style={{
               top: '50%',
               left: '50%',
