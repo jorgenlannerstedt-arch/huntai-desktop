@@ -1,26 +1,36 @@
-# MAPBOX TOKEN FIX - URGENT
+# MAPBOX TOKEN CONFIGURATION GUIDE
 
-## Current Status: 403 FORBIDDEN ERRORS
+## Current Issue: 403 Forbidden Errors
+Your Mapbox token has URL restrictions blocking Replit domains.
 
-Your Mapbox token is BLOCKED by URL restrictions. Here's how to fix it:
+## Step-by-Step Instructions:
 
-## FASTEST SOLUTION (30 seconds):
+1. **Go to:** https://account.mapbox.com/access-tokens/
+2. **Find your token:** Look for the one starting with `pk.eyJ1Ijoid2hvb29vcCIsImEiOiJjbWRjeG5uOGswMjYy...`
+3. **Click the token name or "Configure" button**
 
-1. **Open:** https://account.mapbox.com/access-tokens/
-2. **Find your token:** `pk.eyJ1Ijoid2hvb29vcCIsImEiOiJjbWRjeG5uOGswMjYyMmpzNmF3NjhmczR5In0...`
-3. **Click:** "Edit token" or gear icon
-4. **Find:** "URL restrictions" section
-5. **Select:** "No restrictions" (temporarily for testing)
-6. **Click:** "Save token"
+## Look for ONE of These Options:
 
-## THE MAP WILL WORK IMMEDIATELY AFTER SAVING
+### Option A: "URL Restrictions" Section
+- If you see "URL restrictions" with a toggle or dropdown
+- **Disable/turn off** URL restrictions entirely
+- OR add these domains: `*.replit.dev`, `*.replit.app`, `localhost:*`
 
-## Alternative: Add These Domains to Allowlist
-Instead of "No restrictions", add these specific URLs:
-- `*.replit.dev`
-- `*.replit.app`
-- `localhost:*`
-- `127.0.0.1:*`
+### Option B: "Allowed URLs" or "Referrer Restrictions" 
+- If you see a text box for allowed URLs
+- **Leave it empty** (unrestricted)
+- OR add: `*.replit.dev`, `*.replit.app`, `localhost:*`, `127.0.0.1:*`
+
+### Option C: "Public Token" vs "Restricted Token"
+- If you see token type options
+- Choose **"Public Token"** for unrestricted access
+
+### Option D: "Scopes" or "Permissions"
+- Make sure these are enabled:
+  - Maps API
+  - Styles API  
+  - Fonts API
+  - Sprites API
 
 ## Why This Happens
 Mapbox blocks map tiles from unauthorized domains for security. Your token validates but tiles are rejected.
