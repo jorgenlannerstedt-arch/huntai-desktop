@@ -793,46 +793,58 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Directional View Cone - Shows where user is looking */}
       {selectedMode === 'active' && (
-        <div className="fixed inset-0 pointer-events-none z-[5]">
+        <div className="fixed inset-0 pointer-events-none z-[15]" style={{ border: '2px solid red' }}>
           <div
             className="absolute"
             style={{
-              left: `${window.innerWidth / 2}px`,
-              top: `${window.innerHeight / 2}px`,
+              left: '50%',
+              top: '50%',
               transform: 'translate(-50%, -50%)',
+              border: '2px solid yellow'
             }}
           >
-            {/* Directional viewing cone similar to distance arcs */}
+            {/* Directional viewing cone - MUCH more visible */}
             <svg
-              width="400"
-              height="400" 
-              viewBox="0 0 400 400"
+              width="300"
+              height="300" 
+              viewBox="0 0 300 300"
               className="absolute"
               style={{
-                transform: `rotate(${deviceHeading || 0}deg)`,
-                transition: 'transform 0.3s ease-out'
+                transform: `rotate(${deviceHeading || 0}deg) translate(-50%, -50%)`,
+                transition: 'transform 0.3s ease-out',
+                border: '2px solid green'
               }}
             >
-              {/* 45-degree viewing cone */}
+              {/* Large 60-degree viewing cone */}
               <path
-                d="M200,200 
-                   L200,50
-                   A150,150 0 0,1 306.066,93.934
+                d="M150,150 
+                   L150,20
+                   A130,130 0 0,1 262.583,75
                    Z"
-                fill="rgba(0, 123, 255, 0.2)"
-                stroke="rgba(0, 123, 255, 0.5)"
-                strokeWidth="2"
+                fill="rgba(0, 123, 255, 0.4)"
+                stroke="rgba(0, 123, 255, 1.0)"
+                strokeWidth="4"
               />
               
               {/* Center line showing exact direction */}
               <line
-                x1="200"
-                y1="200"
-                x2="200"
-                y2="50"
-                stroke="rgba(0, 123, 255, 0.8)"
-                strokeWidth="3"
+                x1="150"
+                y1="150"
+                x2="150"
+                y2="20"
+                stroke="rgba(255, 0, 0, 1.0)"
+                strokeWidth="6"
                 strokeLinecap="round"
+              />
+              
+              {/* Center dot for debugging */}
+              <circle
+                cx="150"
+                cy="150"
+                r="8"
+                fill="rgba(255, 255, 0, 1.0)"
+                stroke="rgba(0, 0, 0, 1.0)"
+                strokeWidth="2"
               />
             </svg>
           </div>
