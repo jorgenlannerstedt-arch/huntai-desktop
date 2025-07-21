@@ -18,6 +18,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showTextLabels, setShowTextLabels] = useState(true);
   const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
+  const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
+  const [distanceToPass, setDistanceToPass] = useState<number>(0);
+  const [directionToPass, setDirectionToPass] = useState<number>(0);
+  const [progressPercentage, setProgressPercentage] = useState<number>(0);
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -29,8 +33,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const handleNavigateToPass = () => {
-    console.log('Navigate to pass S1 clicked');
-    // This will be implemented to show navigation to S1
+    console.log('Navigate to pass S1 clicked - entering navigation mode');
+    setIsNavigatingToPass(true);
+    setShouldCenterOnUser(true); // Center on user when entering navigation mode
+    
+    // Zoom to closer level for navigation
+    if (mapInstance && userLocation) {
+      mapInstance.easeTo({
+        center: [userLocation.lng, userLocation.lat],
+        zoom: 17, // Close zoom for navigation
+        duration: 1000
+      });
+    }
   };
 
   const findMyLocation = (centerMap = true) => {
@@ -182,6 +196,41 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       return () => clearTimeout(timer);
     }
   }, [shouldCenterOnUser]);
+
+  // Calculate distance and direction to S1 pass
+  useEffect(() => {
+    if (userLocation && isNavigatingToPass) {
+      const s1Location = { lat: 59.285876, lng: 18.395489 }; // S1 coordinates
+      
+      // Calculate distance using Haversine formula
+      const R = 6371e3; // Earth's radius in meters
+      const φ1 = userLocation.lat * Math.PI/180;
+      const φ2 = s1Location.lat * Math.PI/180;
+      const Δφ = (s1Location.lat - userLocation.lat) * Math.PI/180;
+      const Δλ = (s1Location.lng - userLocation.lng) * Math.PI/180;
+
+      const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+                Math.cos(φ1) * Math.cos(φ2) *
+                Math.sin(Δλ/2) * Math.sin(Δλ/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      const distance = R * c;
+
+      setDistanceToPass(Math.round(distance));
+
+      // Calculate bearing/direction
+      const y = Math.sin(Δλ) * Math.cos(φ2);
+      const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+      const bearing = (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
+      
+      setDirectionToPass(bearing);
+
+      // Calculate progress percentage (closer = higher percentage)
+      // Assume max distance of 500m for 0% and 0m for 100%
+      const maxDistance = 500;
+      const progress = Math.max(0, Math.min(100, ((maxDistance - distance) / maxDistance) * 100));
+      setProgressPercentage(progress);
+    }
+  }, [userLocation, isNavigatingToPass]);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
@@ -209,14 +258,113 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
 
       {/* Welcome Overlay */}
-      <WelcomeOverlay
-        huntName={currentHunt.name}
-        userName={currentHunt.userName}
-        currentSat={currentHunt.currentSat}
-        totalSats={currentHunt.totalSats}
-        passName={currentHunt.passName}
-        onNavigateToPass={handleNavigateToPass}
-      />
+      {!isNavigatingToPass && (
+        <WelcomeOverlay
+          huntName={currentHunt.name}
+          userName={currentHunt.userName}
+          currentSat={currentHunt.currentSat}
+          totalSats={currentHunt.totalSats}
+          passName={currentHunt.passName}
+          onNavigateToPass={handleNavigateToPass}
+        />
+      )}
+
+      {/* Navigation Mode Overlay */}
+      {isNavigatingToPass && (
+        <div className="absolute inset-0 z-40 pointer-events-none">
+          {/* Navigation Info Box - Top Center */}
+          <div 
+            className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4 z-50"
+            style={{
+              background: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\' viewBox=\'0 0 100 100\'%3E%3Cg fill-opacity=\'0.15\'%3E%3Cpolygon fill=\'%23000\' points=\'50 0 60 40 100 50 60 60 50 100 40 60 0 50 40 40\'/%3E%3C/g%3E%3C/svg%3E") #8B7355',
+              width: 'calc(100vw + 2px)',
+              left: '-1px',
+              height: '80px',
+              borderBottomLeftRadius: '16px',
+              borderBottomRightRadius: '16px',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
+            }}
+          >
+            {/* Left: Navigation Text */}
+            <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+              <span className="text-base">Navigerar till: </span>
+              <span className="text-base font-bold">{currentHunt.passName}</span>
+            </div>
+            
+            {/* Right: Distance */}
+            <div className="text-white text-right">
+              <span className="text-xl font-bold">{distanceToPass}m</span>
+            </div>
+          </div>
+          
+          {/* Range Circles - Centered on User */}
+          {userLocation && mapInstance && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              {/* 100m Circle */}
+              <div 
+                className="absolute border-2 border-white rounded-full"
+                style={{
+                  width: '200px',
+                  height: '200px',
+                  boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
+                }}
+              />
+              
+              {/* 200m Circle */}
+              <div 
+                className="absolute border-2 border-white rounded-full"
+                style={{
+                  width: '400px',
+                  height: '400px',
+                  boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
+                }}
+              />
+              
+              {/* Progress Ring - Outer Circle with Orange Progress Line */}
+              <div 
+                className="absolute"
+                style={{
+                  width: '450px',
+                  height: '450px'
+                }}
+              >
+                <svg 
+                  width="450" 
+                  height="450" 
+                  className="absolute inset-0"
+                  style={{ transform: `rotate(${directionToPass - 90}deg)` }}
+                >
+                  {/* Background ring */}
+                  <circle
+                    cx="225"
+                    cy="225"
+                    r="220"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.3)"
+                    strokeWidth="4"
+                  />
+                  
+                  {/* Progress ring */}
+                  <circle
+                    cx="225"
+                    cy="225"
+                    r="220"
+                    fill="none"
+                    stroke="#f97316"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                    strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 220} ${2 * Math.PI * 220}`}
+                    strokeDashoffset="0"
+                    style={{
+                      transition: 'stroke-dasharray 0.3s ease-out'
+                    }}
+                  />
+                </svg>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Bottom Navigation Bar */}
       <div 
