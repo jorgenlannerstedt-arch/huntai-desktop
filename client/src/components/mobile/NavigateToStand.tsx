@@ -802,40 +802,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
-      {/* DEBUG: Show user screen position */}
-      {selectedMode === 'active' && userScreenPosition && (
-        <div className="fixed top-4 left-4 bg-red-500 text-white p-2 text-xs z-[100] rounded">
-          Screen: {Math.round(userScreenPosition.x)}, {Math.round(userScreenPosition.y)}
-          <br/>
-          Center: {Math.round(window.innerWidth/2)}, {Math.round(window.innerHeight/2)}
-          <br/>
-          Window: {window.innerWidth}x{window.innerHeight}
-        </div>
-      )}
-
       {/* Wind Cone Animation - Only active when All aktivitet is selected */}
-      {selectedMode === 'active' && userScreenPosition && (
+      {selectedMode === 'active' && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
-          {/* Debug crosshair at calculated position */}
-          <div
-            className="absolute w-4 h-4 bg-red-500 rounded-full"
-            style={{
-              left: `${userScreenPosition.x}px`,
-              top: `${userScreenPosition.y}px`,
-              transform: 'translate(-50%, -50%)',
-              zIndex: 99
-            }}
-          />
-          {/* Debug crosshair at true screen center */}
-          <div
-            className="absolute w-4 h-4 bg-blue-500 rounded-full"
-            style={{
-              left: `${window.innerWidth / 2}px`,
-              top: `${window.innerHeight / 2}px`,
-              transform: 'translate(-50%, -50%)',
-              zIndex: 98
-            }}
-          />
           <div
             className="absolute"
             style={{
@@ -872,16 +841,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 style={{
                   filter: 'drop-shadow(0 0 4px rgba(255, 255, 0, 0.6))'
                 }}
-              >
-                {/* Wavy animation */}
-                <animateTransform
-                  attributeName="transform"
-                  type="scale"
-                  values="1,1;1.05,0.95;1,1;0.95,1.05;1,1"
-                  dur="3s"
-                  repeatCount="indefinite"
-                />
-              </path>
+              />
               
               {/* Wind speed indicator lines */}
               {Array.from({ length: Math.min(5, Math.ceil(windSpeed)) }).map((_, i) => (
