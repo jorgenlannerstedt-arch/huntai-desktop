@@ -97,8 +97,8 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '17px', // Move S1 text down 1px
-                  paddingBottom: '15px',
+                  paddingTop: '18px', // Move S1 text down 1px more
+                  paddingBottom: '14px',
                   paddingLeft: '12px',
                   paddingRight: '12px',
                   width: '100%', // Same width as help text container
