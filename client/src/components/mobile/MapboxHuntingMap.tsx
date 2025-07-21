@@ -720,6 +720,33 @@ export default function MapboxHuntingMap({
                 </div>
               `))
               .addTo(map.current!);
+
+            // Add "Jaktpass" label below the S1 marker
+            const labelElement = document.createElement('div');
+            labelElement.className = 'jaktpass-label';
+            labelElement.innerHTML = `
+              <div style="
+                position: absolute;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                color: white;
+                font-family: 'Rockwell', serif;
+                font-size: 11px;
+                font-weight: 500;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+                white-space: nowrap;
+                text-align: center;
+                pointer-events: none;
+                z-index: 5;
+              ">
+                Jaktpass
+              </div>
+            `;
+
+            new mapboxgl.Marker({ element: labelElement })
+              .setLngLat([stand.longitude, stand.latitude])
+              .addTo(map.current!);
           }
         });
       }
