@@ -257,9 +257,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update user screen position and range circle sizes when map moves or zooms
   useEffect(() => {
-    if (userLocation && mapInstance && isNavigatingToPass) {
+    if (userLocation && mapInstance) {
       const updatePositionAndRanges = () => {
         const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+        console.log('Setting userScreenPosition:', { x: screenPos.x, y: screenPos.y });
         setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
 
         // Calculate pixel distances for 50m, 100m and 200m at current zoom level
@@ -374,7 +375,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Start wind animation only when All aktivitet is selected
   useEffect(() => {
+    console.log('Wind animation useEffect triggered:', { selectedMode, userScreenPosition, windParticlesLength: windParticles.length });
+    
     if (selectedMode === 'active' && userScreenPosition) {
+      console.log('Starting wind animation!');
       windAnimationRef.current = requestAnimationFrame(animateWindParticles);
 
       return () => {
@@ -385,6 +389,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     } else {
       // Stop wind animation and clear particles when not in active mode
       if (windAnimationRef.current) {
+        console.log('Stopping wind animation');
         cancelAnimationFrame(windAnimationRef.current);
         windAnimationRef.current = null;
       }
@@ -580,8 +585,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           )}
           
-          {/* Range Circles - Always Centered on User Location - Hide if arrival notified or in selected mode */}
-          {userScreenPosition && !arrivalNotified && huntMode !== 'selected' && (
+          {/* Range Circles - Show only when All aktivitet is selected */}
+          {userScreenPosition && selectedMode === 'active' && (
             <div className="absolute pointer-events-none" style={{ 
               left: '50px', 
               right: '50px', 
@@ -748,6 +753,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Sleep Mode Overlay - Dims map when Stör ej is selected */}
       {selectedMode === 'sleep' && (
         <div className="absolute inset-0 bg-black bg-opacity-60 z-30 pointer-events-none" />
+      )}
+
+      {/* Debug indicator for active mode */}
+      {selectedMode === 'active' && (
+        <div className="fixed top-20 left-4 bg-red-500 text-white px-2 py-1 text-xs z-[100]">
+          Active Mode: {userScreenPosition ? 'Screen pos OK' : 'No screen pos'} | Particles: {windParticles.length}
+        </div>
       )}
 
       {/* Wind Particle Animation - Only active when All aktivitet is selected */}
