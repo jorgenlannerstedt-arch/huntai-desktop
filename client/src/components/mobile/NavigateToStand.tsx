@@ -310,12 +310,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [weatherLoading]);
 
-  // Fetch weather data only when hunt starts (not during navigation)
+  // Fetch weather data only once when hunt starts 
   useEffect(() => {
-    if (userLocation && huntStarted) {
+    if (userLocation && huntStarted && !weatherLoading) {
       fetchWeatherData(userLocation.lat, userLocation.lng);
     }
-  }, [userLocation, huntStarted, fetchWeatherData]);
+  }, [huntStarted]); // Only depend on huntStarted to prevent excessive calls
 
   // Wind particle creation and animation system
   const createWindParticle = useCallback(() => {
