@@ -713,8 +713,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <MapPin className="w-6 h-6 text-black" />
         </button>
 
-        {/* Arrival Status - Show when close to pass */}
-        {distanceToPass <= 50 && arrivalNotified && !huntStarted && (
+        {/* Development Button - Test Arrival */}
+        {!arrivalNotified && (
+          <button
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-bold mt-4 pointer-events-auto"
+            onClick={() => {
+              console.log('Development: Simulating arrival at pass');
+              setArrivalNotified(true);
+            }}
+            style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}
+          >
+            anlänt
+          </button>
+        )}
+
+        {/* Arrival Status - Show when arrived */}
+        {arrivalNotified && !huntStarted && (
           <div className="bg-yellow-500 text-black px-4 py-2 rounded-lg font-bold mt-4 text-center">
             <div style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}>
               Jaktledare meddelad
