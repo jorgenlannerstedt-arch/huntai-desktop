@@ -87,6 +87,7 @@ export default function HuntNavigation({
 
 
   const [deviceHeading, setDeviceHeading] = useState(0);
+  const [lastHeadingUpdate, setLastHeadingUpdate] = useState(0);
   const [hundForareWarning, setHundForareWarning] = useState<{show: boolean; name: string} | null>(null);
   const [warningBlink, setWarningBlink] = useState(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number; y: number} | null>(null);
@@ -214,15 +215,20 @@ export default function HuntNavigation({
           adjustedHeading = 360 - heading; // Inverted for correct compass direction
         }
         
-        // Smooth device heading updates to reduce flickering
-        setDeviceHeading(prev => {
-          const diff = Math.abs(adjustedHeading - prev);
-          // Only update if change is significant (more than 2 degrees) to reduce jitter
-          if (diff > 2 && diff < 358) { // 358 = 360-2 to handle wrap-around
-            return adjustedHeading;
-          }
-          return prev;
-        });
+        // Throttle updates to once every 200ms for smooth rotation
+        const now = Date.now();
+        if (now - lastHeadingUpdate > 200) {
+          // Smooth device heading updates to reduce flickering
+          setDeviceHeading(prev => {
+            const diff = Math.abs(adjustedHeading - prev);
+            // Only update if change is significant (more than 3 degrees) to reduce jitter
+            if (diff > 3 && diff < 357) { // 357 = 360-3 to handle wrap-around
+              setLastHeadingUpdate(now);
+              return adjustedHeading;
+            }
+            return prev;
+          });
+        }
         
         // Enhanced cross-platform compass debugging
         const timestamp = new Date().toLocaleTimeString();
@@ -1669,37 +1675,53 @@ export default function HuntNavigation({
                 <div className="absolute -top-1 -left-1 w-5 h-5 bg-blue-500/30 rounded-full animate-pulse"></div>
               </div>
               
-              {/* Compass needle - shows device heading direction */}
+              {/* Compass needle - proper compass design with long front, short back */}
               <div 
                 className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
                 style={{
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`,
-                  transition: 'transform 0.2s ease-out'
+                  transition: 'transform 0.5s ease-out' // Smoother, slower transition
                 }}
               >
-                {/* Compass needle pointing to current heading */}
+                {/* Front needle - long red arrow pointing forward */}
                 <div 
-                  className="bg-red-500 origin-bottom pointer-events-none" 
+                  className="absolute bg-red-500 origin-bottom pointer-events-none" 
                   style={{ 
-                    width: '4px', 
-                    height: `${compassSize / 2 - 15}px`, 
-                    marginTop: '15px',
-                    borderRadius: '2px',
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.3)'
+                    width: '6px', 
+                    height: `${compassSize / 2 - 20}px`, 
+                    top: '20px',
+                    left: '-3px',
+                    borderRadius: '3px',
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.4)'
                   }}
                 ></div>
-                {/* Arrow tip */}
+                
+                {/* Front arrow tip */}
                 <div 
                   className="absolute bg-red-500 pointer-events-none" 
                   style={{
-                    top: '0px',
-                    left: '-4px',
+                    top: '8px',
+                    left: '-8px',
                     width: '0',
                     height: '0',
-                    borderLeft: '6px solid transparent',
-                    borderRight: '6px solid transparent',
-                    borderBottom: '12px solid #ef4444',
-                    filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.2))'
+                    borderLeft: '8px solid transparent',
+                    borderRight: '8px solid transparent',
+                    borderBottom: '16px solid #ef4444',
+                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
+                  }}
+                ></div>
+                
+                {/* Back needle - short white tail */}
+                <div 
+                  className="absolute bg-white origin-top pointer-events-none" 
+                  style={{ 
+                    width: '4px', 
+                    height: `${compassSize / 4}px`, // Half the length of front
+                    bottom: '20px',
+                    left: '-2px',
+                    borderRadius: '2px',
+                    boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+                    border: '1px solid #ccc'
                   }}
                 ></div>
               </div>
