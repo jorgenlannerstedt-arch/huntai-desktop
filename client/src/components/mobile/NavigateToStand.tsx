@@ -16,7 +16,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
-  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('outdoors');
+  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -265,7 +265,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               zIndex: 10
             }}
           >
-            <div className="flex items-center gap-2 px-4">
+            <div className="flex items-center gap-2 px-6 pr-8">
               {/* Text labels toggle */}
               <button
                 onClick={() => setShowTextLabels(!showTextLabels)}

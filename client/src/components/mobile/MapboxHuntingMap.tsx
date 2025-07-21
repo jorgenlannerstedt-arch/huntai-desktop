@@ -34,7 +34,7 @@ export default function MapboxHuntingMap({
   deviceHeading = 0,
   onMapReady,
   showLabels: externalShowLabels = true,
-  mapStyle: externalMapStyle = 'outdoors'
+  mapStyle: externalMapStyle = 'light'
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -178,7 +178,7 @@ export default function MapboxHuntingMap({
         labelElement.innerHTML = `
           <div style="
             position: absolute;
-            top: 26px;
+            top: 22px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(0, 0, 0, 0.6);
@@ -635,17 +635,7 @@ export default function MapboxHuntingMap({
     }
   }, [mapStyle, mapLoaded, addHuntersToMap]);
 
-  const changeMapStyle = (style: string) => {
-    if (map.current && mapLoaded) {
-      setCurrentStyle(style);
-      map.current.setStyle(style);
-      
-      // Re-add property data after style change
-      map.current.once('style.load', () => {
-        addPropertyToMap(bergvikProperty);
-      });
-    }
-  };
+
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
@@ -718,51 +708,7 @@ export default function MapboxHuntingMap({
         });
       }
 
-      // Add hunting areas if available
-      if (property.huntingAreas) {
-        property.huntingAreas.forEach((area: any, index: number) => {
-          if (area.coordinates && area.coordinates.length > 0) {
-            const areaCoords = area.coordinates.map((point: any) => [point.longitude, point.latitude]);
-            areaCoords.push(areaCoords[0]); // Close polygon
-
-            const sourceId = `hunting-area-${index}`;
-            
-            if (!map.current!.getSource(sourceId)) {
-              map.current!.addSource(sourceId, {
-                type: 'geojson',
-                data: {
-                  type: 'Feature',
-                  properties: { name: area.name },
-                  geometry: {
-                    type: 'Polygon',
-                    coordinates: [areaCoords]
-                  }
-                }
-              });
-
-              map.current!.addLayer({
-                id: `${sourceId}-fill`,
-                type: 'fill',
-                source: sourceId,
-                paint: {
-                  'fill-color': '#dc6a00',  // Darker orange color for Såt areas
-                  'fill-opacity': 0.25
-                }
-              });
-
-              map.current!.addLayer({
-                id: `${sourceId}-line`,
-                type: 'line',
-                source: sourceId,
-                paint: {
-                  'line-color': '#dc6a00',  // Darker orange border
-                  'line-width': 2
-                }
-              });
-            }
-          }
-        });
-      }
+      // Skip adding Såt areas during pass navigation - not needed for hunting stand navigation
 
       console.log(`✅ Added ${property.name} property to map with boundaries and stands`);
 
