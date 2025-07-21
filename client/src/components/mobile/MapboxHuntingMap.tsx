@@ -30,8 +30,14 @@ export default function MapboxHuntingMap({ className = "" }: MapboxHuntingMapPro
         style: 'mapbox://styles/mapbox/outdoors-v12',
         center: BERGVIK_COORDS,
         zoom: 14,
-        attributionControl: true
+        attributionControl: false // Disable default attribution to avoid overlap
       });
+
+      // Add attribution in a custom position
+      map.current.addControl(new mapboxgl.AttributionControl({
+        compact: true,
+        customAttribution: ''
+      }), 'bottom-left');
 
       // Add event listeners
       map.current.on('load', () => {
