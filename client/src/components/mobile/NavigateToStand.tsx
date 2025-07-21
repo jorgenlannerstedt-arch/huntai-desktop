@@ -259,35 +259,64 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     if (userLocation && mapInstance) {
       const updatePositionAndRanges = () => {
-        // Track user position on screen for circle positioning
-        const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-        setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+        try {
+          // Track user position on screen for circle positioning
+          const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+          
+          // Validate screen position coordinates
+          if (screenPos && 
+              typeof screenPos.x === 'number' && 
+              typeof screenPos.y === 'number' && 
+              !isNaN(screenPos.x) && 
+              !isNaN(screenPos.y) &&
+              isFinite(screenPos.x) &&
+              isFinite(screenPos.y)) {
+            setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+          } else {
+            console.warn('Invalid screen position:', screenPos);
+            return; // Skip update if position is invalid
+          }
 
-        // In active mode, use fixed circle sizes based on screen dimensions
-        if (selectedMode === 'active') {
-          // Fixed circles for active mode - based on screen size for consistent safety zones
-          const screenRadius = Math.min(window.innerWidth, window.innerHeight) / 2;
-          const radius50m = screenRadius * 0.25;   // 25% of screen radius
-          const radius100m = screenRadius * 0.5;   // 50% of screen radius  
-          const radius200m = screenRadius * 0.9;   // 90% of screen radius
-          setRangeCircleSizes({ radius50m, radius100m, radius200m });
-        } else {
-          // Dynamic circles for normal mode based on map zoom
-          const metersPerDegree = 111320; // Approximate meters per degree at equator
-          const lat50m = userLocation.lat + (50 / metersPerDegree);
-          const lat100m = userLocation.lat + (100 / metersPerDegree);
-          const lat200m = userLocation.lat + (200 / metersPerDegree);
-          
-          const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
-          const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
-          const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
-          
-          const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-          const radius50m = Math.abs(userScreenPos.y - user50mPoint.y);
-          const radius100m = Math.abs(userScreenPos.y - user100mPoint.y);
-          const radius200m = Math.abs(userScreenPos.y - user200mPoint.y);
-          
-          setRangeCircleSizes({ radius50m, radius100m, radius200m });
+          // In active mode, use fixed circle sizes based on screen dimensions
+          if (selectedMode === 'active') {
+            // Fixed circles for active mode - based on screen size for consistent safety zones
+            const screenRadius = Math.min(window.innerWidth, window.innerHeight) / 2;
+            const radius50m = Math.max(screenRadius * 0.25, 25);   // Min 25px
+            const radius100m = Math.max(screenRadius * 0.5, 50);   // Min 50px  
+            const radius200m = Math.max(screenRadius * 0.9, 100);  // Min 100px
+            setRangeCircleSizes({ radius50m, radius100m, radius200m });
+          } else {
+            // Dynamic circles for normal mode based on map zoom
+            const metersPerDegree = 111320; // Approximate meters per degree at equator
+            const lat50m = userLocation.lat + (50 / metersPerDegree);
+            const lat100m = userLocation.lat + (100 / metersPerDegree);
+            const lat200m = userLocation.lat + (200 / metersPerDegree);
+            
+            const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
+            const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
+            const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
+            
+            // Validate all projected points
+            if (user50mPoint && user100mPoint && user200mPoint &&
+                typeof user50mPoint.y === 'number' && !isNaN(user50mPoint.y) &&
+                typeof user100mPoint.y === 'number' && !isNaN(user100mPoint.y) &&
+                typeof user200mPoint.y === 'number' && !isNaN(user200mPoint.y)) {
+              
+              const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+              const radius50m = Math.max(Math.abs(userScreenPos.y - user50mPoint.y), 25);
+              const radius100m = Math.max(Math.abs(userScreenPos.y - user100mPoint.y), 50);
+              const radius200m = Math.max(Math.abs(userScreenPos.y - user200mPoint.y), 100);
+              
+              setRangeCircleSizes({ radius50m, radius100m, radius200m });
+            } else {
+              console.warn('Invalid projected points during zoom');
+            }
+          }
+        } catch (error) {
+          console.error('Error updating position and ranges:', error);
+          // Fallback to prevent crash
+          setUserScreenPosition({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
+          setRangeCircleSizes({ radius50m: 50, radius100m: 100, radius200m: 200 });
         }
       };
 
@@ -608,7 +637,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
           
           {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival */}
-          {userScreenPosition && (isNavigatingToPass || (selectedMode === 'active' && arrivalNotified)) && (
+          {userScreenPosition && 
+           typeof userScreenPosition.x === 'number' && 
+           typeof userScreenPosition.y === 'number' &&
+           !isNaN(userScreenPosition.x) && 
+           !isNaN(userScreenPosition.y) &&
+           (isNavigatingToPass || (selectedMode === 'active' && arrivalNotified)) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
               <div 
@@ -782,7 +816,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
       {/* Directional View Cone - Shows where user is looking - follows user position */}
-      {selectedMode === 'active' && userScreenPosition && (
+      {selectedMode === 'active' && 
+       userScreenPosition && 
+       typeof userScreenPosition.x === 'number' && 
+       typeof userScreenPosition.y === 'number' &&
+       !isNaN(userScreenPosition.x) && 
+       !isNaN(userScreenPosition.y) && (
         <div className="fixed inset-0 pointer-events-none z-[15]">
           <div
             className="absolute"
