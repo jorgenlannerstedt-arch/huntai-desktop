@@ -1015,15 +1015,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             return (
               <div
                 key={particle.id}
-                className="absolute bg-yellow-300 rounded-full"
+                className="absolute"
                 style={{
                   left: `${x}px`,
                   top: `${y}px`,
-                  width: '1.5px',
-                  height: '1.5px',
+                  width: '3px',
+                  height: '12px', // Elongated for wind streak effect
+                  background: 'linear-gradient(to bottom, rgba(255, 255, 0, 0.9), rgba(255, 255, 0, 0.3))',
                   opacity: opacity,
-                  transform: 'translate(-50%, -50%)',
-                  boxShadow: '0 0 2px rgba(255, 255, 0, 0.7)'
+                  transform: `translate(-50%, -50%) rotate(${particle.direction * 180 / Math.PI + 90}deg)`, // Align with wind direction
+                  borderRadius: '1px',
+                  boxShadow: '0 0 4px rgba(255, 255, 0, 0.8)',
+                  filter: 'blur(0.5px)' // Slight blur for wind effect
                 }}
               />
             );
