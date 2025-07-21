@@ -1,5 +1,6 @@
 import { ChevronUp, Eye, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 
@@ -12,8 +13,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
+  const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
 
   const findMyLocation = (centerMap = true) => {
+    console.log('Find My Location button clicked, centerMap:', centerMap);
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -21,15 +24,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             lat: position.coords.latitude,
             lng: position.coords.longitude
           };
+          console.log('Got new location:', newLocation);
           setUserLocation(newLocation);
-          console.log('Got location:', newLocation);
-          // TODO: Center map on user location if centerMap is true
+          
+          // Center map on user location if requested and map is available
+          if (centerMap && mapInstance) {
+            console.log('Centering map on user location');
+            mapInstance.flyTo({
+              center: [newLocation.lng, newLocation.lat],
+              zoom: 15,
+              duration: 1000
+            });
+          }
         },
         (error) => {
           console.error('Location error:', error);
+          alert('Could not get your location. Please check location permissions.');
         },
         { timeout: 10000, enableHighAccuracy: true }
       );
+    } else {
+      alert('Geolocation is not supported by this browser.');
     }
   };
 
@@ -73,10 +88,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           propertyId={1} 
           userLocation={userLocation}
           deviceHeading={deviceHeading}
-          onMapReady={(mapInstance) => {
+          onMapReady={(mapRef) => {
+            console.log('Map is ready, storing reference');
+            setMapInstance(mapRef);
             // Center map on user location if available
             if (userLocation) {
-              mapInstance.flyTo({
+              mapRef.flyTo({
                 center: [userLocation.lng, userLocation.lat],
                 zoom: 15,
                 duration: 1000
