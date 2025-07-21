@@ -610,16 +610,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival */}
           {userScreenPosition && (isNavigatingToPass || (selectedMode === 'active' && arrivalNotified)) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
-              {/* Position circles at user's exact screen position */}
+              {/* Position circles at user's GPS position on screen */}
               <div 
                 className="absolute"
                 style={{
-                  left: selectedMode === 'active' 
-                    ? '50%'
-                    : `${userScreenPosition.x}px`,
-                  top: selectedMode === 'active' 
-                    ? '50%' 
-                    : `${userScreenPosition.y}px`,
+                  left: `${userScreenPosition.x}px`,
+                  top: `${userScreenPosition.y}px`,
                   transform: 'translate(-50%, -50%)'
                 }}
               >
@@ -791,12 +787,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div
             className="absolute"
             style={{
-              left: selectedMode === 'active' 
-                ? '50%'
-                : `${userScreenPosition.x}px`,
-              top: selectedMode === 'active' 
-                ? '50%'
-                : `${userScreenPosition.y}px`,
+              left: `${userScreenPosition.x}px`,
+              top: `${userScreenPosition.y}px`,
               transform: 'translate(-50%, -50%)'
             }}
           >
