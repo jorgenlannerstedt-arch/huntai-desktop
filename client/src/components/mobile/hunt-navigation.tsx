@@ -50,6 +50,13 @@ export default function HuntNavigation({
   onMenuToggle,
   onNavigateToPass
 }: HuntNavigationProps) {
+  // COMPONENT DISABLED - Using HuntNavigationSimple instead
+  return (
+    <div className="fixed inset-0 bg-red-500 flex items-center justify-center text-white">
+      <p>HuntNavigation component disabled - use HuntNavigationSimple</p>
+    </div>
+  );
+}
   // DISABLED: Live participant tracking system - using MapboxHuntNavigation instead
   // const participantTracking = useParticipantTracking(huntId, user.firstName + user.lastName);
 

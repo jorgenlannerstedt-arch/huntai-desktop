@@ -32,10 +32,13 @@ export default function HuntNavigationSimple({
   user,
   huntData
 }: HuntNavigationSimpleProps) {
+  console.log('HuntNavigationSimple: Component starting with props:', { user, huntData });
+  
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
   const [showOverlay, setShowOverlay] = useState(true);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [mapReady, setMapReady] = useState(false);
 
   // Setup geolocation tracking
   useEffect(() => {
@@ -121,7 +124,28 @@ export default function HuntNavigationSimple({
     iconAnchor: [8, 8]
   });
 
-  const mapCenter = userLocation || huntData.location || { lat: 59.290707, lng: 18.388554 };
+  const mapCenter = userLocation || 
+    (huntData.location ? { lat: huntData.location.latitude, lng: huntData.location.longitude } : null) || 
+    { lat: 59.290707, lng: 18.388554 };
+
+  console.log('HuntNavigationSimple: Rendering with mapCenter:', mapCenter);
+
+  // Simple fallback if map fails to load
+  if (!mapReady) {
+    setTimeout(() => setMapReady(true), 1000);
+    return (
+      <div className="fixed inset-0 bg-green-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 bg-green-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+            <MapPin className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-xl font-bold text-green-800 mb-2">{huntData.title}</h1>
+          <p className="text-green-700">Laddar karta...</p>
+          <p className="text-sm text-green-600 mt-2">Välkommen {user.firstName}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
@@ -133,9 +157,13 @@ export default function HuntNavigationSimple({
           style={{ height: '100%', width: '100%' }}
           zoomControl={false}
           attributionControl={false}
+          whenCreated={() => {
+            console.log('HuntNavigationSimple: Map created successfully');
+          }}
         >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            onLoad={() => console.log('HuntNavigationSimple: Tiles loaded')}
           />
           
           {/* Boundary polygon */}
