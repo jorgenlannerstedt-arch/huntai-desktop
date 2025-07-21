@@ -31,6 +31,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
+  // Wind data states (for future wind indication design)
+  const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
+  const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
+  const [weatherLoading, setWeatherLoading] = useState(false);
 
 
   // Mock hunt data for welcome overlay
@@ -320,8 +324,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, mapInstance, isNavigatingToPass]);
 
+  // Fetch real weather data for wind information (throttled to prevent excessive calls)
+  const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
+    if (weatherLoading) return;
+    
+    setWeatherLoading(true);
+    try {
+      const response = await fetch(`/api/weather?lat=${lat}&lng=${lng}`);
+      if (response.ok) {
+        const weatherData = await response.json();
+        if (weatherData.wind) {
+          setWindDirection(weatherData.wind.deg || 45);
+          setWindSpeed(weatherData.wind.speed || 3.2);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch weather data:', error);
+    } finally {
+      // Add delay to prevent excessive API calls
+      setTimeout(() => setWeatherLoading(false), 5000);
+    }
+  }, [weatherLoading]);
 
-
+  // Fetch weather data only once when hunt starts (controlled by hunt leader)
+  useEffect(() => {
+    if (userLocation && huntStarted && !weatherLoading) {
+      fetchWeatherData(userLocation.lat, userLocation.lng);
+    }
+  }, [huntStarted]);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden">
