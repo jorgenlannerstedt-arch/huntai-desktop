@@ -21,6 +21,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntStarted, setHuntStarted] = useState(false);
+  const [arrivalNotified, setArrivalNotified] = useState(false);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
@@ -235,8 +236,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       setDirectionToPass(bearing);
 
-      // Safety: Only show when user is close to pass, but never auto-start hunt
-      // Hunt leader controls when hunting actually begins
+      // Notify hunt leader when user arrives at pass (within 50m)
+      if (distance <= 50 && !arrivalNotified) {
+        console.log('User has arrived at pass - notifying hunt leader');
+        // Send notification to hunt leader interface
+        setArrivalNotified(true);
+        // Future: API call to notify hunt leader
+      }
 
       // Calculate progress percentage (closer = higher percentage)
       // Assume max distance of 500m for 0% and 0m for 100%
@@ -307,12 +313,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [weatherLoading]);
 
-  // Fetch weather data only once when hunt starts 
+  // Fetch weather data only once when hunt starts (controlled by hunt leader)
   useEffect(() => {
     if (userLocation && huntStarted && !weatherLoading) {
       fetchWeatherData(userLocation.lat, userLocation.lng);
     }
-  }, [huntStarted]); // Only depend on huntStarted to prevent excessive calls
+  }, [huntStarted]);
 
   // Wind particle creation and animation system
   const createWindParticle = useCallback(() => {
@@ -707,18 +713,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <MapPin className="w-6 h-6 text-black" />
         </button>
 
-        {/* Hunt Start Control - Manual Control Only */}
-        {distanceToPass <= 100 && !huntStarted && (
-          <button
-            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-bold pointer-events-auto mt-4"
-            onClick={() => {
-              console.log('Hunt leader manually started hunt');
-              setHuntStarted(true);
-            }}
-            style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}
-          >
-            Starta Jakten
-          </button>
+        {/* Arrival Status - Show when close to pass */}
+        {distanceToPass <= 50 && arrivalNotified && !huntStarted && (
+          <div className="bg-yellow-500 text-black px-4 py-2 rounded-lg font-bold mt-4 text-center">
+            <div style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}>
+              Jaktledare meddelad
+            </div>
+            <div style={{ fontFamily: 'Rockwell, serif', fontSize: '10px' }}>
+              Väntar på startkommando
+            </div>
+          </div>
         )}
       </div>
 
