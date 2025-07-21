@@ -4,8 +4,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 
 // Set your Mapbox access token using the configured secret
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
-console.log('DEBUG: Mapbox token value:', MAPBOX_TOKEN);
-console.log('DEBUG: All env vars:', import.meta.env);
+console.log('Setting Mapbox token, length:', MAPBOX_TOKEN?.length);
 mapboxgl.accessToken = MAPBOX_TOKEN || '';
 
 interface MapboxCompassProps {
@@ -32,12 +31,11 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
   const [isCompassActive, setIsCompassActive] = useState(false);
 
   useEffect(() => {
-    if (!mapContainer.current) return;
+    if (!mapContainer.current || map.current) return;
 
     // Check if token is available
     const token = mapboxgl.accessToken;
-    console.log('Mapbox token in useEffect:', token);
-    console.log('Token length:', token?.length);
+    console.log('Initializing Mapbox map with token length:', token?.length);
     
     if (!token || token.length === 0) {
       console.error('Mapbox token not available - cannot initialize map');
@@ -45,7 +43,7 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
     }
 
     try {
-      // Initialize map
+      // Initialize map only once
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
         style: 'mapbox://styles/mapbox/outdoors-v12', // Perfect for hunting
@@ -53,7 +51,8 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
         zoom: 16,
         bearing: 0,
         pitch: 0,
-        attributionControl: false
+        attributionControl: false,
+        logoPosition: 'bottom-left'
       });
 
       map.current.on('load', () => {
@@ -182,9 +181,12 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
 
     return () => {
       window.removeEventListener('deviceorientation', handleDeviceOrientation);
-      map.current?.remove();
+      if (map.current) {
+        map.current.remove();
+        map.current = null;
+      }
     };
-  }, [userLocation, huntData, onLocationUpdate, isCompassActive]);
+  }, [userLocation, huntData, onLocationUpdate]);
 
   return (
     <div className="relative w-full h-full overflow-hidden">
