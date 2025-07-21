@@ -40,10 +40,20 @@ export default function MapboxHuntingMap({
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [currentStyle, setCurrentStyle] = useState('mapbox://styles/mapbox/outdoors-v12');
+  
   // Use external props for label visibility and map style
   const showLabels = externalShowLabels;
   const mapStyle = externalMapStyle;
+
+  // Get current style URL based on mapStyle prop
+  const getStyleUrl = (style: 'outdoors' | 'terrain' | 'light') => {
+    const styleMap = {
+      outdoors: 'mapbox://styles/mapbox/outdoors-v12',
+      terrain: 'mapbox://styles/mapbox/satellite-streets-v12',
+      light: 'mapbox://styles/mapbox/light-v11'
+    };
+    return styleMap[style];
+  };
 
   // Mock hunt data
   const currentHunt = {
@@ -79,10 +89,16 @@ export default function MapboxHuntingMap({
     if (!map.current || !currentHunt.participants) return;
 
     // Clear existing hunter markers and labels first
-    const existingMarkers = document.querySelectorAll('.hunter-marker-0, .hunter-marker-1, .hunter-label');
+    const existingMarkers = document.querySelectorAll('[class*="hunter-marker"], .hunter-label');
     existingMarkers.forEach(marker => {
-      const parent = marker.parentElement;
-      if (parent) parent.remove();
+      // Find the mapbox marker container and remove it
+      let element = marker as Element;
+      while (element && !element.classList.contains('mapboxgl-marker')) {
+        element = element.parentElement!;
+      }
+      if (element) {
+        element.remove();
+      }
     });
 
     // Add hunters as individual markers
@@ -466,7 +482,7 @@ export default function MapboxHuntingMap({
       // Initialize map
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
-        style: currentStyle,
+        style: getStyleUrl(mapStyle),
         center: BERGVIK_COORDS,
         zoom: 12,
         minZoom: 1,
@@ -604,7 +620,8 @@ export default function MapboxHuntingMap({
       };
 
       const newStyleUrl = getStyleUrl(mapStyle);
-      if (map.current.getStyle().name !== newStyleUrl) {
+      const currentStyleUrl = map.current.getStyle().sprite;
+      if (!currentStyleUrl || !currentStyleUrl.includes(mapStyle)) {
         map.current.setStyle(newStyleUrl);
         
         // Re-add all data when style changes
