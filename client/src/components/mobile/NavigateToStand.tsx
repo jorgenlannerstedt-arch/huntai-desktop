@@ -528,6 +528,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             setTimeout(() => {
                               const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
                               console.log('Recalculated userScreenPosition after flyTo (waiting):', { x: screenPos.x, y: screenPos.y });
+                              console.log('Map center after flyTo:', mapInstance.getCenter());
+                              console.log('User location:', userLocation);
                               setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
                             }, 1000); // Wait for flyTo animation to complete
                           }
@@ -580,6 +582,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             setTimeout(() => {
                               const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
                               console.log('Recalculated userScreenPosition after flyTo (started):', { x: screenPos.x, y: screenPos.y });
+                              console.log('Map center after flyTo:', mapInstance.getCenter());
+                              console.log('User location:', userLocation);
                               setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
                             }, 1000); // Wait for flyTo animation to complete
                           }
@@ -796,9 +800,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
+      {/* DEBUG: Show user screen position */}
+      {selectedMode === 'active' && userScreenPosition && (
+        <div className="fixed top-4 left-4 bg-red-500 text-white p-2 text-xs z-[100] rounded">
+          Screen: {Math.round(userScreenPosition.x)}, {Math.round(userScreenPosition.y)}
+          <br/>
+          Window: {window.innerWidth}x{window.innerHeight}
+        </div>
+      )}
+
       {/* Wind Cone Animation - Only active when All aktivitet is selected */}
       {selectedMode === 'active' && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
+          {/* Debug crosshair at calculated position */}
+          <div
+            className="absolute w-4 h-4 bg-red-500 rounded-full"
+            style={{
+              left: `${userScreenPosition.x}px`,
+              top: `${userScreenPosition.y}px`,
+              transform: 'translate(-50%, -50%)',
+              zIndex: 99
+            }}
+          />
           <div
             className="absolute"
             style={{
