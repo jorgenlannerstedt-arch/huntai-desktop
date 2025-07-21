@@ -1665,11 +1665,11 @@ export default function HuntNavigation({
               <div className="absolute top-[25%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>100m</div>
               <div className="absolute top-1 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/40 text-xs pointer-events-none" style={{ fontFamily: 'Rockwell, serif' }}>200m</div>
               
-              {/* Cardinal directions - fixed to true compass heading */}
-              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>N</div>
-              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>S</div>
-              <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>W</div>
-              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>E</div>
+              {/* Cardinal directions - fixed to true compass heading, above needle */}
+              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none z-[15]" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>N</div>
+              <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 text-white text-sm font-bold pointer-events-none z-[15]" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>S</div>
+              <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none z-[15]" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>W</div>
+              <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-sm font-bold pointer-events-none z-[15]" style={{ fontFamily: 'Rockwell, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}>E</div>
               
               {/* User position at center */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
@@ -1685,23 +1685,40 @@ export default function HuntNavigation({
                   transition: 'transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Slower, smoother transition
                 }}
               >
-                {/* Compass needle - broad base in middle, thin tip */}
+                {/* Advanced compass needle - extends to outer ring with safety zone */}
                 <svg 
-                  width="16" 
-                  height={`${compassSize / 2 - 10}`} 
-                  viewBox={`0 0 16 ${compassSize / 2 - 10}`}
+                  width="20" 
+                  height={`${compassSize / 2}`} 
+                  viewBox={`0 0 20 ${compassSize / 2}`}
                   className="pointer-events-none"
                   style={{
                     position: 'absolute',
-                    top: '10px',
-                    left: '-8px',
-                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
+                    top: '0px',
+                    left: '-10px',
+                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.4))'
                   }}
                 >
-                  <polygon
-                    points={`8,0 3,${compassSize / 2 - 25} 13,${compassSize / 2 - 25}`}
-                    fill="#ef4444"
-                    stroke="#dc2626"
+                  {/* Main needle body - narrow at center, wider at shooting end */}
+                  <path
+                    d={`M 10,0 
+                        L 6,${compassSize / 2 - 40} 
+                        L 8,${compassSize / 2 - 20}
+                        L 12,${compassSize / 2 - 20}
+                        L 14,${compassSize / 2 - 40}
+                        Z`}
+                    fill="rgba(239, 68, 68, 0.85)"
+                    stroke="rgba(220, 38, 38, 0.9)"
+                    strokeWidth="1"
+                  />
+                  
+                  {/* Safety zone at shooting end - wider with rounded tip */}
+                  <ellipse
+                    cx="10"
+                    cy={`${compassSize / 2 - 15}`}
+                    rx="7"
+                    ry="15"
+                    fill="rgba(239, 68, 68, 0.6)"
+                    stroke="rgba(220, 38, 38, 0.7)"
                     strokeWidth="1"
                   />
                 </svg>
