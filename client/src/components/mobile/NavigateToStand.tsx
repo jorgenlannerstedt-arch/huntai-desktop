@@ -277,40 +277,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             return; // Skip update if position is invalid
           }
 
-          // In active mode, use fixed circle sizes based on screen dimensions
-          if (selectedMode === 'active') {
-            // Fixed circles for active mode - based on screen size for consistent safety zones
-            const screenRadius = Math.min(window.innerWidth, window.innerHeight) / 2;
-            const radius50m = Math.max(screenRadius * 0.25, 25);   // Min 25px
-            const radius100m = Math.max(screenRadius * 0.5, 50);   // Min 50px  
-            const radius200m = Math.max(screenRadius * 0.9, 100);  // Min 100px
+          // Always use accurate map-based scaling for both modes
+          const metersPerDegree = 111320; // Approximate meters per degree at equator
+          const lat50m = userLocation.lat + (50 / metersPerDegree);
+          const lat100m = userLocation.lat + (100 / metersPerDegree);
+          const lat200m = userLocation.lat + (200 / metersPerDegree);
+          
+          const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
+          const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
+          const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
+          
+          // Validate all projected points
+          if (user50mPoint && user100mPoint && user200mPoint &&
+              typeof user50mPoint.y === 'number' && !isNaN(user50mPoint.y) &&
+              typeof user100mPoint.y === 'number' && !isNaN(user100mPoint.y) &&
+              typeof user200mPoint.y === 'number' && !isNaN(user200mPoint.y)) {
+            
+            const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+            const radius50m = Math.max(Math.abs(userScreenPos.y - user50mPoint.y), 25);
+            const radius100m = Math.max(Math.abs(userScreenPos.y - user100mPoint.y), 50);
+            const radius200m = Math.max(Math.abs(userScreenPos.y - user200mPoint.y), 100);
+            
             setRangeCircleSizes({ radius50m, radius100m, radius200m });
           } else {
-            // Dynamic circles for normal mode based on map zoom
-            const metersPerDegree = 111320; // Approximate meters per degree at equator
-            const lat50m = userLocation.lat + (50 / metersPerDegree);
-            const lat100m = userLocation.lat + (100 / metersPerDegree);
-            const lat200m = userLocation.lat + (200 / metersPerDegree);
-            
-            const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
-            const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
-            const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
-            
-            // Validate all projected points
-            if (user50mPoint && user100mPoint && user200mPoint &&
-                typeof user50mPoint.y === 'number' && !isNaN(user50mPoint.y) &&
-                typeof user100mPoint.y === 'number' && !isNaN(user100mPoint.y) &&
-                typeof user200mPoint.y === 'number' && !isNaN(user200mPoint.y)) {
-              
-              const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-              const radius50m = Math.max(Math.abs(userScreenPos.y - user50mPoint.y), 25);
-              const radius100m = Math.max(Math.abs(userScreenPos.y - user100mPoint.y), 50);
-              const radius200m = Math.max(Math.abs(userScreenPos.y - user200mPoint.y), 100);
-              
-              setRangeCircleSizes({ radius50m, radius100m, radius200m });
-            } else {
-              console.warn('Invalid projected points during zoom');
-            }
+            console.warn('Invalid projected points during zoom');
           }
         } catch (error) {
           console.error('Error updating position and ranges:', error);
