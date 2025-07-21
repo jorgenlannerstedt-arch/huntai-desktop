@@ -277,30 +277,50 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             return; // Skip update if position is invalid
           }
 
-          // Always use accurate map-based scaling for both modes
-          const metersPerDegree = 111320; // Approximate meters per degree at equator
-          const lat50m = userLocation.lat + (50 / metersPerDegree);
-          const lat100m = userLocation.lat + (100 / metersPerDegree);
-          const lat200m = userLocation.lat + (200 / metersPerDegree);
-          
-          const user50mPoint = mapInstance.project([userLocation.lng, lat50m]);
-          const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
-          const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
-          
-          // Validate all projected points
-          if (user50mPoint && user100mPoint && user200mPoint &&
-              typeof user50mPoint.y === 'number' && !isNaN(user50mPoint.y) &&
-              typeof user100mPoint.y === 'number' && !isNaN(user100mPoint.y) &&
-              typeof user200mPoint.y === 'number' && !isNaN(user200mPoint.y)) {
+          // Calculate accurate circle sizes using proper distance projection
+          // Use bearing-based distance calculation for accurate circular measurements
+          const calculateRadius = (distanceMeters: number) => {
+            // Calculate a point north of the user location at the specified distance
+            const bearing = 0; // North direction
+            const earthRadius = 6371000; // Earth's radius in meters
+            const lat1Rad = (userLocation.lat * Math.PI) / 180;
+            const lng1Rad = (userLocation.lng * Math.PI) / 180;
+            const bearingRad = (bearing * Math.PI) / 180;
             
+            const lat2Rad = Math.asin(
+              Math.sin(lat1Rad) * Math.cos(distanceMeters / earthRadius) +
+              Math.cos(lat1Rad) * Math.sin(distanceMeters / earthRadius) * Math.cos(bearingRad)
+            );
+            
+            const lng2Rad = lng1Rad + Math.atan2(
+              Math.sin(bearingRad) * Math.sin(distanceMeters / earthRadius) * Math.cos(lat1Rad),
+              Math.cos(distanceMeters / earthRadius) - Math.sin(lat1Rad) * Math.sin(lat2Rad)
+            );
+            
+            const lat2 = (lat2Rad * 180) / Math.PI;
+            const lng2 = (lng2Rad * 180) / Math.PI;
+            
+            // Project both points to screen coordinates
             const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-            const radius50m = Math.max(Math.abs(userScreenPos.y - user50mPoint.y), 25);
-            const radius100m = Math.max(Math.abs(userScreenPos.y - user100mPoint.y), 50);
-            const radius200m = Math.max(Math.abs(userScreenPos.y - user200mPoint.y), 100);
+            const distanceScreenPos = mapInstance.project([lng2, lat2]);
             
+            // Calculate pixel distance (radius)
+            const deltaX = distanceScreenPos.x - userScreenPos.x;
+            const deltaY = distanceScreenPos.y - userScreenPos.y;
+            return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+          };
+          
+          // Calculate radii for each distance
+          const radius50m = Math.max(calculateRadius(50), 25);
+          const radius100m = Math.max(calculateRadius(100), 50);
+          const radius200m = Math.max(calculateRadius(200), 100);
+          
+          // Validate calculated radii
+          if (!isNaN(radius50m) && !isNaN(radius100m) && !isNaN(radius200m) &&
+              isFinite(radius50m) && isFinite(radius100m) && isFinite(radius200m)) {
             setRangeCircleSizes({ radius50m, radius100m, radius200m });
           } else {
-            console.warn('Invalid projected points during zoom');
+            console.warn('Invalid circle radii calculated');
           }
         } catch (error) {
           console.error('Error updating position and ranges:', error);
