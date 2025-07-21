@@ -1771,9 +1771,12 @@ export default function HuntNavigation({
               showWifiLabel ? 'translate-x-0 opacity-100 visible' : '-translate-x-full opacity-0 invisible'
             }`}>
               <div className="bg-black/80 text-white px-3 py-1 rounded-lg text-sm whitespace-nowrap">
-                Off-line läge
-                {huntbaseMode === 'minimal' && <span className="ml-2 text-gray-300">• Stör ej</span>}
-                {huntbaseMode === 'full' && <span className="ml-2 text-green-300">• Live tracking</span>}
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                  <span>HTTP Polling Mode</span>
+                  {huntbaseMode === 'minimal' && <span className="ml-2 text-gray-300">• Stör ej</span>}
+                  {huntbaseMode === 'full' && <span className="ml-2 text-green-300">• Live tracking</span>}
+                </div>
               </div>
             </div>
           </div>
