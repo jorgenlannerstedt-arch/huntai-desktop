@@ -38,11 +38,11 @@ export default function WelcomeOverlay({
   return (
     <>
       <div 
-        className={`absolute top-0 left-0 right-0 z-50 transition-all duration-700 ease-out ${
+        className={`absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
           isVisible 
             ? 'transform translate-y-0 opacity-100' 
             : 'transform -translate-y-full opacity-0'
-        }`}
+        } ${isExpanded ? '' : 'transform -translate-y-full'}`}
         style={{ width: '100vw' }}
       >
         {/* Background Container with SVG - Full Viewport Width */}
@@ -63,7 +63,7 @@ export default function WelcomeOverlay({
           {/* Content Overlay - Only show when expanded with safe area padding */}
           {isExpanded && (
             <div className="absolute inset-0 flex flex-col justify-center px-6 py-4" style={{ 
-              paddingTop: 'max(32px, calc(env(safe-area-inset-top) + 16px))',
+              paddingTop: 'max(48px, calc(env(safe-area-inset-top) + 32px))',
               paddingLeft: 'max(24px, calc(env(safe-area-inset-left) + 24px))',
               paddingRight: 'max(24px, calc(env(safe-area-inset-right) + 24px))'
             }}>
@@ -94,7 +94,7 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '5px', // Move S1 text down 2px more (from 7px to 5px)
+                  paddingTop: '3px', // Move S1 text down 2px more (from 5px to 3px)
                   paddingBottom: '20px',
                   paddingLeft: '12px',
                   paddingRight: '12px',

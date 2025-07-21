@@ -44,12 +44,46 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           // Center map on user location if requested and map is available
           if (centerMap && mapInstance) {
-            console.log('Centering map on user location');
+            console.log('Centering map on user location and adding marker');
             mapInstance.flyTo({
               center: [newLocation.lng, newLocation.lat],
               zoom: 15,
               duration: 1000
             });
+            
+            // Add Magnus marker directly at user's actual location
+            const magnusMarker = document.createElement('div');
+            magnusMarker.className = 'magnus-user-marker';
+            magnusMarker.innerHTML = `
+              <div style="
+                background-color: #3b82f6;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                border: 3px solid white;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                position: relative;
+              ">
+                <div style="
+                  position: absolute;
+                  top: 50%;
+                  left: 50%;
+                  transform: translate(-50%, -50%);
+                  color: white;
+                  font-size: 10px;
+                  font-weight: bold;
+                ">M</div>
+              </div>
+            `;
+            
+            // Remove existing Magnus markers
+            const existingMarkers = document.querySelectorAll('.magnus-user-marker');
+            existingMarkers.forEach(marker => marker.remove());
+            
+            // Add new marker to map
+            const marker = new mapboxgl.Marker(magnusMarker)
+              .setLngLat([newLocation.lng, newLocation.lat])
+              .addTo(mapInstance);
           }
         },
         (error) => {
