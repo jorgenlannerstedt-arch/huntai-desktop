@@ -56,18 +56,45 @@ function Router() {
 }
 
 function AuthenticatedRouter() {
+  const { isAuthenticated, isLoading, user } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Laddar...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
+
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>Huntbase Development Routes</h1>
-      <p><a href="/mobile" style={{ color: '#ff6b35', fontWeight: 'bold' }}>🎯 Huntbase Mobile App</a></p>
-      <p><a href="/test-tracking" style={{ color: '#059669', fontWeight: 'bold' }}>🗺️ Test Tracking (Full Interface)</a></p>
-      <p><a href="/simple-mobile-test" style={{ color: '#22c55e', fontWeight: 'bold' }}>📱 Simple Mobile Test</a></p>
-      <p><a href="/hunt-navigation-test">Hunt Navigation Test</a></p>
-      <p><a href="/mobile-showcase">Mobile Showcase</a></p>
-      <p style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
-        Mobile hunting interface with GPS tracking and HTTP polling
-      </p>
-    </div>
+    <HuntingModeProvider>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/nytt-vilt" component={AddHunt} />
+        <Route path="/jaktminnen" component={HuntList} />
+        <Route path="/jaktminnen/:id" component={HuntDetail} />
+        <Route path="/vanner" component={Friends} />
+        <Route path="/vanner/:userId" component={FriendTrophies} />
+        <Route path="/inställningar" component={Settings} />
+        <Route path="/admin" component={Admin} />
+        <Route path="/jaktmarker" component={Properties} />
+        <Route path="/skapa-jaktmark" component={CreateProperty} />
+        <Route path="/jaktmark/:id" component={PropertyDetail} />
+        <Route path="/jaktinbjudningar" component={HuntInvitations} />
+        <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
+        <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
+        <Route path="/hunt-start" component={HuntStart} />
+        <Route path="/statistik" component={Statistics} />
+        <Route component={NotFound} />
+      </Switch>
+    </HuntingModeProvider>
   );
 }
 
