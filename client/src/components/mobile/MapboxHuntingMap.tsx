@@ -124,6 +124,8 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         style: currentStyle,
         center: BERGVIK_COORDS,
         zoom: 12,
+        minZoom: 1,
+        maxZoom: 20,
         attributionControl: false // Disable default attribution to avoid overlap
       });
 
