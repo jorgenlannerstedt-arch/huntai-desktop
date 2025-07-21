@@ -982,6 +982,16 @@ export default function HuntNavigation({
   return (
     <div className={`fixed inset-0 bg-white overflow-hidden ${warningBlink > 0 ? 'orange-frame-blink' : ''}`}>
 
+      {/* Persistent Connection Status - Always visible in top-right corner */}
+      <div className="absolute top-2 right-2 z-[100]">
+        <div className="bg-black/70 text-white px-2 py-1 rounded text-xs">
+          <div className="flex items-center space-x-1">
+            <div className="w-2 h-2 rounded-full bg-green-500"></div>
+            <span>HTTP Polling</span>
+          </div>
+        </div>
+      </div>
+
       {/* Dimming overlay for "Stör ej" mode - excludes nav bar but dims behind toggle button */}
       {huntbaseMode === 'minimal' && (
         <div 
