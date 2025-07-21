@@ -99,6 +99,8 @@ export default function HuntNavigation({
   const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
   const [showDebugPanel, setShowDebugPanel] = useState(false);
   const [debugLogs, setDebugLogs] = useState<string[]>([]);
+  const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
+  const [compassEnabled, setCompassEnabled] = useState(false);
 
   const [windDirection, setWindDirection] = useState(45); // Wind direction in degrees (0 = North)
   const [windSpeed, setWindSpeed] = useState(3.2); // Wind speed in m/s
@@ -199,9 +201,20 @@ export default function HuntNavigation({
         let heading = event.alpha;
         if (heading < 0) heading += 360;
         
-        // For iOS, we need to adjust for the difference between magneticHeading and trueHeading
-        // On some devices, we may need to subtract 360 - heading to get correct rotation
-        setDeviceHeading(360 - heading); // Inverted for correct compass direction
+        // Cross-platform compass calibration
+        const isIOS = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad');
+        const isSafari = navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome');
+        
+        let adjustedHeading;
+        if (isIOS && isSafari) {
+          // iOS Safari requires different handling
+          adjustedHeading = heading; // Use direct heading for iOS Safari
+        } else {
+          // Android and other browsers
+          adjustedHeading = 360 - heading; // Inverted for correct compass direction
+        }
+        
+        setDeviceHeading(adjustedHeading);
         
         // Enhanced cross-platform compass debugging
         const timestamp = new Date().toLocaleTimeString();
@@ -229,31 +242,22 @@ export default function HuntNavigation({
 
     // Setup device orientation for all devices
     const setupDeviceOrientation = async () => {
+      console.log('[COMPASS-SETUP] Starting compass initialization');
+      
       if (typeof DeviceOrientationEvent !== 'undefined') {
         // Check if permission is needed (iOS 13+ Safari)
         if ('requestPermission' in DeviceOrientationEvent) {
-          try {
-            const permissionState = await (DeviceOrientationEvent as any).requestPermission();
-            if (permissionState === 'granted') {
-              window.addEventListener('deviceorientation', handleDeviceOrientation);
-              console.log('Device orientation permission granted (iOS)');
-            } else {
-              console.log('Device orientation permission denied');
-              // Try without permission for older iOS versions
-              window.addEventListener('deviceorientation', handleDeviceOrientation);
-            }
-          } catch (error) {
-            console.error('Error requesting device orientation permission:', error);
-            // Fallback: try to add listener anyway
-            window.addEventListener('deviceorientation', handleDeviceOrientation);
-          }
+          console.log('[COMPASS-SETUP] iOS permission required');
+          setCompassPermissionNeeded(true);
+          // Don't auto-request permission, wait for user interaction
         } else {
           // For all other devices (Android, desktop, older iOS)
           window.addEventListener('deviceorientation', handleDeviceOrientation);
-          console.log('Device orientation listener added (non-iOS)');
+          console.log('[COMPASS-SETUP] Non-iOS device, compass listener added');
+          setDeviceHeading(0); // Initialize compass
         }
       } else {
-        console.log('DeviceOrientationEvent not supported');
+        console.log('[COMPASS-SETUP] DeviceOrientationEvent not supported');
       }
     };
 
@@ -289,6 +293,53 @@ export default function HuntNavigation({
       }
     };
   }, []);
+
+  // Function to handle compass permission request for iOS
+  const requestCompassPermission = async () => {
+    if (typeof DeviceOrientationEvent !== 'undefined' && 'requestPermission' in DeviceOrientationEvent) {
+      try {
+        console.log('[COMPASS-MANUAL] Requesting iOS compass permission');
+        const permissionState = await (DeviceOrientationEvent as any).requestPermission();
+        console.log('[COMPASS-MANUAL] Permission result:', permissionState);
+        
+        if (permissionState === 'granted') {
+          const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
+            if (event.alpha !== null) {
+              let heading = event.alpha;
+              if (heading < 0) heading += 360;
+              const isIOS = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad');
+              const isSafari = navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome');
+              
+              let adjustedHeading;
+              if (isIOS && isSafari) {
+                adjustedHeading = heading;
+              } else {
+                adjustedHeading = 360 - heading;
+              }
+              
+              setDeviceHeading(adjustedHeading);
+              
+              const timestamp = new Date().toLocaleTimeString();
+              console.log(`[COMPASS-MANUAL-${timestamp}] iOS compass working:`, {
+                rawHeading: heading,
+                adjustedHeading: adjustedHeading,
+                compassEnabled: true
+              });
+            }
+          };
+          
+          window.addEventListener('deviceorientation', handleDeviceOrientation);
+          setCompassEnabled(true);
+          setCompassPermissionNeeded(false);
+          console.log('[COMPASS-MANUAL] iOS compass activated');
+        } else {
+          console.log('[COMPASS-MANUAL] iOS compass permission denied');
+        }
+      } catch (error) {
+        console.error('[COMPASS-MANUAL] Error requesting compass permission:', error);
+      }
+    }
+  };
 
   // Hundförare warning blinking effect
   useEffect(() => {
@@ -477,15 +528,23 @@ export default function HuntNavigation({
 
   const findMyLocation = (isInitial = false) => {
     if (navigator.geolocation) {
-      // GPS settings based on Huntbase mode
+      // Enhanced cross-platform GPS settings
       const isPowerSave = huntbaseMode === 'minimal';
       const isHighFrequency = huntbaseMode === 'full';
+      const isIOS = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad');
       
       const options = {
-        enableHighAccuracy: isHighFrequency || (!isPowerSave && !isInitial),
-        timeout: isPowerSave ? 20000 : (isHighFrequency ? 8000 : 10000),
-        maximumAge: isPowerSave ? 60000 : (isHighFrequency ? 0 : 10000)
+        enableHighAccuracy: true, // Always use high accuracy for hunting safety
+        timeout: isIOS ? 30000 : (isPowerSave ? 20000 : (isHighFrequency ? 8000 : 10000)),
+        maximumAge: isIOS ? 5000 : (isPowerSave ? 60000 : (isHighFrequency ? 0 : 10000))
       };
+
+      console.log(`[GPS-REQUEST] Starting location request with options:`, {
+        device: isIOS ? 'iOS' : 'Other',
+        options: options,
+        huntbaseMode: huntbaseMode,
+        isInitial: isInitial
+      });
 
       navigator.geolocation.getCurrentPosition(
         (position) => {
@@ -520,12 +579,16 @@ export default function HuntNavigation({
             timestamp: position.timestamp
           });
 
-          // Send live location update to other participants
-          participantTracking.sendLocationUpdate(
-            position.coords.latitude,
-            position.coords.longitude,
-            position.coords.accuracy
-          );
+          // Send live location update to other participants with auth check
+          try {
+            participantTracking.sendLocationUpdate(
+              position.coords.latitude,
+              position.coords.longitude,
+              position.coords.accuracy
+            );
+          } catch (error) {
+            console.log(`[MULTIUSER-ERROR-${timestamp}] Failed to send location:`, error);
+          }
 
           // Log participant tracking status for multi-user testing
           console.log(`[MULTIUSER-${timestamp}] Sent location to ${participantTracking.connectedParticipants?.length || 0} participants:`, {
@@ -606,20 +669,52 @@ export default function HuntNavigation({
           }
         },
         (error) => {
-          console.error('Error getting location:', error);
-          // For desktop testing, use Bergvik center as fallback
-          const fallbackLocation = {
-            lat: 59.290707,
-            lng: 18.388554
-          };
-          setUserLocation(fallbackLocation);
-          setLastGPSUpdate(new Date());
+          const timestamp = new Date().toLocaleTimeString();
+          console.error(`[GPS-ERROR-${timestamp}] Location error:`, {
+            code: error.code,
+            message: error.message,
+            timeout: error.code === 3,
+            permissionDenied: error.code === 1,
+            positionUnavailable: error.code === 2,
+            deviceInfo: {
+              iOS: navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad'),
+              Android: navigator.userAgent.includes('Android'),
+              browser: navigator.userAgent.includes('Safari') ? 'Safari' : 
+                      navigator.userAgent.includes('Chrome') ? 'Chrome' : 'Other'
+            }
+          });
+
+          // Try backup location service for iOS
+          if (navigator.userAgent.includes('iPhone') && error.code === 3) {
+            console.log('[GPS-FALLBACK] Trying iOS backup location with lower accuracy');
+            navigator.geolocation.getCurrentPosition(
+              (position) => {
+                const newLocation = {
+                  lat: position.coords.latitude,
+                  lng: position.coords.longitude
+                };
+                setUserLocation(newLocation);
+                setLastGPSUpdate(new Date());
+                console.log('[GPS-FALLBACK] iOS backup location successful:', newLocation);
+              },
+              () => {
+                console.log('[GPS-FALLBACK] iOS backup also failed, using test location');
+                const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
+                setUserLocation(fallbackLocation);
+                setLastGPSUpdate(new Date());
+              },
+              { enableHighAccuracy: false, timeout: 10000, maximumAge: 30000 }
+            );
+          } else {
+            // Use test location for development
+            const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
+            setUserLocation(fallbackLocation);
+            setLastGPSUpdate(new Date());
+          }
           
           // Only center map when user explicitly clicks "Find My Location" button
           if (mapRef.current && !isInitial) {
-            // Manual "Find My Location" button - center on user
-            mapRef.current.setView([fallbackLocation.lat, fallbackLocation.lng], 16);
-            // Manual location centering (fallback)
+            mapRef.current.setView([userLocation?.lat || 59.290707, userLocation?.lng || 18.388554], 16);
           }
         },
         options
@@ -1739,6 +1834,17 @@ export default function HuntNavigation({
             </button>
           </div>
         </div>
+
+        {/* Compass Permission Button for iOS */}
+        {compassPermissionNeeded && (
+          <button
+            onClick={requestCompassPermission}
+            className="w-12 h-12 bg-blue-500 rounded-full shadow-lg flex items-center justify-center hover:bg-blue-600 transition-colors text-white"
+            title="Aktivera kompass för iOS"
+          >
+            <Navigation className="w-6 h-6" />
+          </button>
+        )}
 
         {/* Find My Location / Manual GPS Refresh */}
         <button

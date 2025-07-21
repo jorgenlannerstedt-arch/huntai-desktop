@@ -20,20 +20,16 @@ export function useParticipantTracking(huntId: number, userId: string) {
   const wsRef = useRef<WebSocket | null>(null);
   const queryClient = useQueryClient();
 
-  // Mutation to send location updates
+  // Mutation to send location updates with proper authentication
   const sendLocationMutation = useMutation({
     mutationFn: async (location: { latitude: number; longitude: number; accuracy?: number }) => {
-      const response = await fetch(`/api/mobile-hunt/${huntId}/location`, {
+      return await apiRequest(`/api/mobile-hunt/${huntId}/location`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
           ...location,
           timestamp: new Date().toISOString(),
         }),
       });
-      return response.json();
     },
   });
 
