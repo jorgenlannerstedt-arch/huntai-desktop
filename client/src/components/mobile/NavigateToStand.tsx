@@ -437,8 +437,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Hide only after hunt starts and mode is selected */}
-          {!(huntMode === 'selected' && statusPulseCount >= 4) && (
+          {/* Navigation Info Box - Top Center - Always visible during navigation */}
+          {true && (
             <div 
               className="absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out"
             style={{
