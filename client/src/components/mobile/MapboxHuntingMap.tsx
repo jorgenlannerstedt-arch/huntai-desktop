@@ -23,6 +23,8 @@ interface MapboxHuntingMapProps {
   userLocation?: {lat: number; lng: number} | null;
   deviceHeading?: number;
   onMapReady?: (map: mapboxgl.Map) => void;
+  showLabels?: boolean;
+  mapStyle?: 'outdoors' | 'terrain' | 'light';
 }
 
 export default function MapboxHuntingMap({ 
@@ -30,16 +32,18 @@ export default function MapboxHuntingMap({
   propertyId = 1, 
   userLocation, 
   deviceHeading = 0,
-  onMapReady 
+  onMapReady,
+  showLabels: externalShowLabels = true,
+  mapStyle: externalMapStyle = 'outdoors'
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentStyle, setCurrentStyle] = useState('mapbox://styles/mapbox/outdoors-v12');
-  const [showLabels, setShowLabels] = useState(true);
-  const [mapStyle, setMapStyle] = useState<'outdoors' | 'terrain' | 'light'>('outdoors');
-  const [showEyeStrip, setShowEyeStrip] = useState(false);
+  // Use external props for label visibility and map style
+  const showLabels = externalShowLabels;
+  const mapStyle = externalMapStyle;
 
   // Mock hunt data
   const currentHunt = {
@@ -147,7 +151,7 @@ export default function MapboxHuntingMap({
             top: 30px;
             left: 50%;
             transform: translateX(-50%);
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.6);
             color: white;
             padding: 2px 6px;
             border-radius: 4px;
@@ -158,8 +162,8 @@ export default function MapboxHuntingMap({
             z-index: 1000;
             pointer-events: none;
           ">
-            <div style="font-size: 12px; font-weight: 500;">${participant.name}</div>
-            <div style="font-size: 10px; opacity: 0.8;">${participant.assignedPass}</div>
+            <div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.role === 'Hundförare' ? participant.name.split(' ')[0] : participant.name}</div>
+            <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>
           </div>
         `;
 
@@ -574,6 +578,33 @@ export default function MapboxHuntingMap({
     }
   }, [userLocation, deviceHeading, mapLoaded]);
 
+  // Update map style when external prop changes
+  useEffect(() => {
+    if (map.current && mapLoaded) {
+      const getStyleUrl = (style: 'outdoors' | 'terrain' | 'light') => {
+        const styleMap = {
+          outdoors: 'mapbox://styles/mapbox/outdoors-v12',
+          terrain: 'mapbox://styles/mapbox/satellite-streets-v12',
+          light: 'mapbox://styles/mapbox/light-v11'
+        };
+        return styleMap[style];
+      };
+
+      const newStyleUrl = getStyleUrl(mapStyle);
+      if (map.current.getStyle().name !== newStyleUrl) {
+        map.current.setStyle(newStyleUrl);
+        
+        // Re-add all data when style changes
+        map.current.once('style.load', () => {
+          if (map.current) {
+            addPropertyToMap(bergvikProperty);
+            addHuntersToMap();
+          }
+        });
+      }
+    }
+  }, [mapStyle, mapLoaded, addHuntersToMap]);
+
   const changeMapStyle = (style: string) => {
     if (map.current && mapLoaded) {
       setCurrentStyle(style);
@@ -722,33 +753,7 @@ export default function MapboxHuntingMap({
     );
   }
 
-  // Map style configuration
-  const availableMapStyles = {
-    outdoors: 'mapbox://styles/mapbox/outdoors-v12',
-    terrain: 'mapbox://styles/mapbox/satellite-streets-v12',
-    light: 'mapbox://styles/mapbox/light-v11'
-  };
 
-  // Toggle map style
-  const toggleMapStyle = () => {
-    const styles = ['outdoors', 'terrain', 'light'] as const;
-    const currentIndex = styles.indexOf(mapStyle);
-    const nextIndex = (currentIndex + 1) % styles.length;
-    const newStyle = styles[nextIndex];
-    
-    setMapStyle(newStyle);
-    
-    if (map.current) {
-      map.current.setStyle(availableMapStyles[newStyle]);
-      // Re-add all data when style changes
-      map.current.once('style.load', () => {
-        if (map.current) {
-          addPropertyToMap(bergvikProperty);
-          addHuntersToMap();
-        }
-      });
-    }
-  };
 
   return (
     <div className={`relative ${className}`}>
@@ -764,43 +769,7 @@ export default function MapboxHuntingMap({
         </div>
       )}
 
-      {/* Eye button and toggle strip */}
-      <div className="absolute bottom-4 right-4 z-50">
-        {/* Eye button */}
-        <button
-          onClick={() => setShowEyeStrip(!showEyeStrip)}
-          className="bg-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors mb-2"
-        >
-          <Eye className="w-6 h-6 text-gray-700" />
-        </button>
 
-        {/* Toggle strip - shows when eye button is pressed */}
-        {showEyeStrip && (
-          <div className="bg-white rounded-full px-2 py-1 shadow-lg flex space-x-1">
-            {/* Text labels toggle */}
-            <button
-              onClick={() => setShowLabels(!showLabels)}
-              className={`rounded-full w-10 h-10 flex items-center justify-center transition-colors ${
-                showLabels ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
-              }`}
-              title="Toggle text labels"
-            >
-              <Type className="w-5 h-5" />
-            </button>
-
-            {/* Map style toggle */}
-            <button
-              onClick={toggleMapStyle}
-              className="rounded-full w-10 h-10 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
-              title={`Current: ${mapStyle.charAt(0).toUpperCase() + mapStyle.slice(1)}`}
-            >
-              {mapStyle === 'outdoors' && <Mountain className="w-5 h-5" />}
-              {mapStyle === 'terrain' && <Mountain className="w-5 h-5" />}
-              {mapStyle === 'light' && <Sun className="w-5 h-5" />}
-            </button>
-          </div>
-        )}
-      </div>
 
     </div>
   );

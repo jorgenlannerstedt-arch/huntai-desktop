@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, MapPin } from 'lucide-react';
+import { ChevronUp, Eye, MapPin, Type, Mountain, Sun } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -15,6 +15,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
+  const [showTextLabels, setShowTextLabels] = useState(true);
+  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('outdoors');
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -181,6 +183,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           propertyId={1} 
           userLocation={userLocation}
           deviceHeading={deviceHeading}
+          showLabels={showTextLabels}
+          mapStyle={mapStyleType}
           onMapReady={(mapRef) => {
             console.log('Map is ready, storing reference');
             setMapInstance(mapRef);
@@ -262,25 +266,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
           >
             <div className="flex items-center gap-2 px-4">
+              {/* Text labels toggle */}
               <button
-                onClick={() => setMapViewType('street')}
-                className={`px-3 py-1 text-xs rounded font-medium transition-colors ${
-                  mapViewType === 'street'
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                onClick={() => setShowTextLabels(!showTextLabels)}
+                className={`rounded-full w-10 h-10 flex items-center justify-center transition-colors ${
+                  showTextLabels ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
                 }`}
+                title="Toggle text labels"
               >
-                Street
+                <Type className="w-5 h-5" />
               </button>
+
+              {/* Map style toggle */}
               <button
-                onClick={() => setMapViewType('satellite')}
-                className={`px-3 py-1 text-xs rounded font-medium transition-colors ${
-                  mapViewType === 'satellite'
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
+                onClick={() => {
+                  const styles = ['outdoors', 'terrain', 'light'] as const;
+                  const currentIndex = styles.indexOf(mapStyleType);
+                  const nextIndex = (currentIndex + 1) % styles.length;
+                  setMapStyleType(styles[nextIndex]);
+                }}
+                className="rounded-full w-10 h-10 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+                title={`Current: ${mapStyleType.charAt(0).toUpperCase() + mapStyleType.slice(1)}`}
               >
-                Satellite
+                {mapStyleType === 'outdoors' && <Mountain className="w-5 h-5" />}
+                {mapStyleType === 'terrain' && <Mountain className="w-5 h-5" />}
+                {mapStyleType === 'light' && <Sun className="w-5 h-5" />}
               </button>
             </div>
           </div>
