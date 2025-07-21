@@ -124,23 +124,36 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, []);
 
-  // Load user location on component mount - set Magnus default position
+  // Load Magnus's actual GPS position on component mount
   useEffect(() => {
-    // Set Magnus default position (S1 hunting stand location)
-    const magnusDefaultLocation = {
-      lat: 59.285876,
-      lng: 18.395489
-    };
-    console.log('Setting Magnus default position at S1:', magnusDefaultLocation);
-    setUserLocation(magnusDefaultLocation);
-    
-    // Center map on Magnus position when component loads
-    if (mapInstance) {
-      mapInstance.flyTo({
-        center: [magnusDefaultLocation.lng, magnusDefaultLocation.lat],
-        zoom: 15,
-        duration: 1000
-      });
+    // Get Magnus's actual GPS location - he needs to navigate TO S1
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const magnusActualLocation = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          console.log('Setting Magnus actual GPS position:', magnusActualLocation);
+          setUserLocation(magnusActualLocation);
+          
+          // Center map on Magnus actual position when component loads
+          if (mapInstance) {
+            mapInstance.flyTo({
+              center: [magnusActualLocation.lng, magnusActualLocation.lat],
+              zoom: 15,
+              duration: 1000
+            });
+          }
+        },
+        (error) => {
+          console.error('Could not get Magnus location:', error);
+          // Fallback to a reasonable location near Bergvik if GPS fails
+          const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
+          setUserLocation(fallbackLocation);
+        },
+        { timeout: 10000, enableHighAccuracy: true }
+      );
     }
   }, [mapInstance]);
   return (

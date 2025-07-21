@@ -39,21 +39,21 @@ export default function WelcomeOverlay({
     <>
       <div 
         className={`absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
-          isVisible && isExpanded
+          isVisible 
             ? 'transform translate-y-0 opacity-100' 
             : 'transform -translate-y-full opacity-0'
         }`}
         style={{ width: '100vw' }}
       >
         {/* Background Container with SVG - Full Viewport Width */}
-        <div className="relative">
+        <div className={`relative transition-all duration-500 ease-in-out ${
+          isExpanded ? 'transform translate-y-0 opacity-100' : 'transform -translate-y-full opacity-0'
+        }`}>
           {/* Camouflage Background - Full Viewport Width, No Rounded Corners */}
           <img 
             src={CammoResource} 
             alt="Camouflage background"
-            className={`w-full object-cover shadow-lg transition-all duration-500 ease-in-out ${
-              isExpanded ? 'h-auto max-h-48 opacity-100' : 'h-0 opacity-0'
-            }`}
+            className="w-full object-cover shadow-lg h-auto max-h-48"
             style={{ 
               width: '100vw',
               minWidth: '100vw'
