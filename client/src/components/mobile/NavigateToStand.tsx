@@ -2,6 +2,7 @@ import { ChevronUp, Eye, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
+import WelcomeOverlay from './WelcomeOverlay';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 
 interface NavigateToStandProps {
@@ -14,6 +15,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
+
+  // Mock hunt data for welcome overlay
+  const currentHunt = {
+    name: "Morgonjakten vid Bergvik",
+    userName: "Magnus Svensson",
+    currentSat: 1,
+    totalSats: 2,
+    passName: "S1"
+  };
+
+  const handleNavigateToPass = () => {
+    console.log('Navigate to pass S1 clicked');
+    // This will be implemented to show navigation to S1
+  };
 
   const findMyLocation = (centerMap = true) => {
     console.log('Find My Location button clicked, centerMap:', centerMap);
@@ -102,6 +117,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }}
         />
       </div>
+
+      {/* Welcome Overlay */}
+      <WelcomeOverlay
+        huntName={currentHunt.name}
+        userName={currentHunt.userName}
+        currentSat={currentHunt.currentSat}
+        totalSats={currentHunt.totalSats}
+        passName={currentHunt.passName}
+        onNavigateToPass={handleNavigateToPass}
+      />
 
       {/* Bottom Navigation Bar */}
       <div 

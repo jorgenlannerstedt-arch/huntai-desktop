@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -36,6 +36,42 @@ export default function MapboxHuntingMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentStyle, setCurrentStyle] = useState('mapbox://styles/mapbox/outdoors-v12');
+
+  // Mock hunt data
+  const currentHunt = {
+    id: 18,
+    name: "Morgonjakten vid Bergvik",
+    date: "2025-07-21",
+    participants: [
+      { 
+        name: "Magnus Svensson", 
+        role: "Skytt",
+        assignedPass: "S1",
+        latitude: 59.285876, 
+        longitude: 18.395489,
+        isCurrentUser: true
+      },
+      { 
+        name: "Lars Andersson", 
+        role: "Hundförare",
+        assignedPass: "T1",
+        latitude: 59.290029, 
+        longitude: 18.388554,
+        isCurrentUser: false
+      },
+      { 
+        name: "Erik Johansson", 
+        role: "Skytt",
+        assignedPass: "S54",
+        latitude: 59.295873, 
+        longitude: 18.390347,
+        isCurrentUser: false
+      }
+    ]
+  };
+
+  // Current user's assigned pass (S1)
+  const userAssignedPass = currentHunt.participants.find(p => p.isCurrentUser);
 
   const mapStyles = [
     { name: 'Outdoors', style: 'mapbox://styles/mapbox/outdoors-v12' },
@@ -111,9 +147,8 @@ export default function MapboxHuntingMap({
       { latitude: 59.306354, longitude: 18.387959 }
     ],
     huntingStands: [
-      { name: "T1", latitude: 59.290029, longitude: 18.388554 },
-      { name: "S1", latitude: 59.285876, longitude: 18.395489 },
-      { name: "S54", latitude: 59.295873, longitude: 18.390347 }
+      // Only show user's assigned pass (S1) during this development session
+      { name: "S1", latitude: 59.285876, longitude: 18.395489 }
     ],
     huntingAreas: [
       {
@@ -167,6 +202,8 @@ export default function MapboxHuntingMap({
         // Add Bergvik property data
         if (map.current) {
           addPropertyToMap(bergvikProperty);
+          // Also add hunters to map
+          addHuntersToMap();
         }
 
         // Notify parent component that map is ready
@@ -393,6 +430,58 @@ export default function MapboxHuntingMap({
       console.error('Error adding property to map:', error);
     }
   };
+
+  // Add hunters and Hundförare to map
+  const addHuntersToMap = useCallback(() => {
+    if (!map.current || !currentHunt.participants) return;
+
+    // Add hunters as individual markers
+    currentHunt.participants.forEach((participant, index) => {
+      // Different colors for different roles
+      let markerColor = '#dc2626'; // Red for regular hunters
+      if (participant.role === 'Hundförare') {
+        markerColor = '#ff8c00'; // Orange for dog handlers
+      } else if (participant.isCurrentUser) {
+        markerColor = '#3b82f6'; // Blue for current user
+      }
+
+      // Create marker element
+      const markerElement = document.createElement('div');
+      markerElement.className = `hunter-marker-${index}`;
+      markerElement.innerHTML = `
+        <div style="
+          background-color: ${markerColor};
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          border: 3px solid white;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 10px;
+          color: white;
+          font-weight: bold;
+        ">
+          ${participant.role === 'Hundförare' ? 'H' : participant.name.charAt(0)}
+        </div>
+      `;
+
+      // Add marker to map
+      new mapboxgl.Marker(markerElement)
+        .setLngLat([participant.longitude, participant.latitude])
+        .setPopup(new mapboxgl.Popup().setHTML(`
+          <div class="p-2">
+            <div class="font-bold">${participant.name}</div>
+            <div class="text-sm text-gray-600">${participant.role}</div>
+            <div class="text-sm text-gray-600">Pass: ${participant.assignedPass}</div>
+          </div>
+        `))
+        .addTo(map.current!);
+    });
+  }, [currentHunt]);
+
+
 
   if (error) {
     return (
