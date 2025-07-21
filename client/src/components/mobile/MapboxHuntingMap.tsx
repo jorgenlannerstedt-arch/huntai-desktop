@@ -260,23 +260,39 @@ export default function MapboxHuntingMap({
       {
         name: "Såt 1",
         coordinates: [
+          // Northern half of Bergvik property - natural division
           { latitude: 59.303507, longitude: 18.380636 },
           { latitude: 59.305106, longitude: 18.355539 },
+          { latitude: 59.304366, longitude: 18.355449 },
+          { latitude: 59.30426, longitude: 18.353856 },
+          { latitude: 59.303699, longitude: 18.354234 },
           { latitude: 59.301831, longitude: 18.352114 },
+          { latitude: 59.301551, longitude: 18.350085 },
+          { latitude: 59.302056, longitude: 18.348304 },
+          { latitude: 59.301323, longitude: 18.347735 },
+          { latitude: 59.300913, longitude: 18.347794 },
+          { latitude: 59.300653, longitude: 18.348446 },
           { latitude: 59.299548, longitude: 18.346369 },
+          { latitude: 59.298941, longitude: 18.348055 },
+          { latitude: 59.298311, longitude: 18.348282 },
+          { latitude: 59.297811, longitude: 18.343991 },
           { latitude: 59.295774, longitude: 18.344125 },
           { latitude: 59.291985, longitude: 18.355904 },
           { latitude: 59.289257, longitude: 18.371277 },
           { latitude: 59.287521, longitude: 18.370553 },
           { latitude: 59.286638, longitude: 18.362024 },
           { latitude: 59.285111, longitude: 18.362288 },
-          { latitude: 59.290029, longitude: 18.385325 },
-          { latitude: 59.295873, longitude: 18.390347 }
+          // Division line across middle
+          { latitude: 59.282313, longitude: 18.380000 },
+          { latitude: 59.290000, longitude: 18.390000 },
+          { latitude: 59.300000, longitude: 18.385000 },
+          { latitude: 59.306354, longitude: 18.387959 }
         ]
       },
       {
         name: "Såt 2", 
         coordinates: [
+          // Southern half of Bergvik property
           { latitude: 59.282313, longitude: 18.363496 },
           { latitude: 59.280337, longitude: 18.366996 },
           { latitude: 59.276189, longitude: 18.371597 },
@@ -297,7 +313,27 @@ export default function MapboxHuntingMap({
           { latitude: 59.286282, longitude: 18.409639 },
           { latitude: 59.287162, longitude: 18.406069 },
           { latitude: 59.288635, longitude: 18.404837 },
-          { latitude: 59.289196, longitude: 18.400788 }
+          { latitude: 59.289196, longitude: 18.400788 },
+          { latitude: 59.289937, longitude: 18.400823 },
+          { latitude: 59.289626, longitude: 18.405751 },
+          { latitude: 59.290029, longitude: 18.410325 },
+          { latitude: 59.289652, longitude: 18.413035 },
+          { latitude: 59.289723, longitude: 18.431087 },
+          { latitude: 59.292921, longitude: 18.430896 },
+          { latitude: 59.29374, longitude: 18.435493 },
+          { latitude: 59.295873, longitude: 18.440347 },
+          { latitude: 59.297746, longitude: 18.439293 },
+          { latitude: 59.299821, longitude: 18.423001 },
+          { latitude: 59.301516, longitude: 18.420348 },
+          { latitude: 59.301137, longitude: 18.419022 },
+          { latitude: 59.301634, longitude: 18.417695 },
+          { latitude: 59.303901, longitude: 18.403221 },
+          { latitude: 59.305105, longitude: 18.402971 },
+          { latitude: 59.306354, longitude: 18.387959 },
+          // Division line back to southern boundary
+          { latitude: 59.300000, longitude: 18.385000 },
+          { latitude: 59.290000, longitude: 18.390000 },
+          { latitude: 59.282313, longitude: 18.380000 }
         ]
       }
     ]
