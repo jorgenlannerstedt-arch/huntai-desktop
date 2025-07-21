@@ -181,7 +181,10 @@ export default function HuntNavigationMapbox({
           <div className="mt-2 p-2 bg-red-900/50 rounded">
             <p className="text-red-300 text-xs">⚠ {mapError}</p>
             <p className="text-yellow-300 text-xs mt-1">
-              Check URL allowlist in Mapbox account
+              Solution: Set token to "No restrictions" in Mapbox account
+            </p>
+            <p className="text-blue-300 text-xs mt-1">
+              Domain: {window.location.hostname}
             </p>
           </div>
         )}
