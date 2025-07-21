@@ -582,15 +582,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                         onClick={() => {
-                          console.log('User selected active mode - started state - removing recentering');
+                          console.log('User selected active mode - no map changes');
                           setSelectedMode('active');
                           setHuntMode('selected');
-                          
-                          // Switch to outdoor view for better hunting visibility
-                          if (mapInstance && userLocation) {
-                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            // No automatic centering - allow free map panning
-                          }
+                          // No automatic map style or positioning changes
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
