@@ -78,6 +78,13 @@ export default function MapboxHuntingMap({
   const addHuntersToMap = useCallback(() => {
     if (!map.current || !currentHunt.participants) return;
 
+    // Clear existing hunter markers and labels first
+    const existingMarkers = document.querySelectorAll('.hunter-marker-0, .hunter-marker-1, .hunter-label');
+    existingMarkers.forEach(marker => {
+      const parent = marker.parentElement;
+      if (parent) parent.remove();
+    });
+
     // Add hunters as individual markers
     currentHunt.participants.forEach((participant, index) => {
       
@@ -145,16 +152,23 @@ export default function MapboxHuntingMap({
       if (showLabels) {
         const labelElement = document.createElement('div');
         labelElement.className = 'hunter-label';
+        
+        // Different content for Hundförare (no pass) vs others
+        const labelContent = participant.role === 'Hundförare' 
+          ? `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name.split(' ')[0]}</div>`
+          : `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>
+             <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>`;
+        
         labelElement.innerHTML = `
           <div style="
             position: absolute;
-            top: 30px;
+            top: 26px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(0, 0, 0, 0.6);
             color: white;
-            padding: 2px 6px;
-            border-radius: 4px;
+            padding: 1px 4px;
+            border-radius: 3px;
             font-size: 11px;
             white-space: nowrap;
             text-align: center;
@@ -162,8 +176,7 @@ export default function MapboxHuntingMap({
             z-index: 1000;
             pointer-events: none;
           ">
-            <div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.role === 'Hundförare' ? participant.name.split(' ')[0] : participant.name}</div>
-            <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>
+            ${labelContent}
           </div>
         `;
 
