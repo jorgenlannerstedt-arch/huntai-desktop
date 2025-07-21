@@ -44,10 +44,8 @@ export default function WelcomeOverlay({
             : 'transform -translate-y-full opacity-0'
         }`}
         style={{ 
-          width: '100vw',
-          left: '0',
-          marginLeft: '-1px',
-          marginRight: '-1px'
+          width: 'calc(100vw + 2px)',
+          left: '-1px'
         }}
       >
         {/* Background Container with SVG - Full Viewport Width */}
@@ -60,9 +58,9 @@ export default function WelcomeOverlay({
             alt="Camouflage background"
             className="object-cover shadow-lg h-auto max-h-48"
             style={{ 
-              width: 'calc(100vw + 2px)',
-              minWidth: 'calc(100vw + 2px)',
-              marginLeft: '-1px'
+              width: 'calc(100vw + 4px)',
+              minWidth: 'calc(100vw + 4px)',
+              marginLeft: '-2px'
             }}
           />
           
