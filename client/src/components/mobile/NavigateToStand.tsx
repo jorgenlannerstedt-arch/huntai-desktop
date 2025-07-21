@@ -174,8 +174,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('Setting Magnus actual GPS position:', magnusActualLocation);
           setUserLocation(magnusActualLocation);
           
-          // Zoom map to show both Magnus position and S1 target (unless user has pressed "Find my location" or selected "All aktivitet")
-          if (mapInstance && !shouldCenterOnUser && selectedMode !== 'active') {
+          // Only show both positions on initial overview screen (before navigation starts)
+          if (mapInstance && !shouldCenterOnUser && selectedMode !== 'active' && !isNavigatingToPass) {
             const s1Location: [number, number] = [18.395489, 59.285876]; // S1 hunting stand coordinates
             const magnusCoords: [number, number] = [magnusActualLocation.lng, magnusActualLocation.lat];
             
@@ -184,14 +184,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               .extend(magnusCoords)
               .extend(s1Location);
             
-            // Use special padding only for overview screen (before navigation starts)
-            const isOverviewScreen = !isNavigatingToPass;
-            const padding = isOverviewScreen 
-              ? { top: 180, bottom: 120, left: 80, right: 80 } // Account for camouflage box on overview
-              : { top: 50, bottom: 50, left: 50, right: 50 };  // Standard padding during navigation
-            
+            // Use special padding for overview screen to account for camouflage box
             mapInstance.fitBounds(bounds, {
-              padding,
+              padding: { top: 180, bottom: 120, left: 80, right: 80 }, // Account for camouflage box on overview only
               maxZoom: 14, // Prevent excessive zooming
               duration: 1000
             });
