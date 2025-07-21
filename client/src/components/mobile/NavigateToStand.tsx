@@ -201,14 +201,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         { timeout: 10000, enableHighAccuracy: true }
       );
     }
-  }, [mapInstance, shouldCenterOnUser]);
+  }, [mapInstance, shouldCenterOnUser, selectedMode, isNavigatingToPass]);
 
-  // Reset centering mode after some time (but not during navigation or when "All aktivitet" is selected)
+  // Reset centering mode after some time (only on overview screen, not during navigation)
   useEffect(() => {
     if (shouldCenterOnUser && !isNavigatingToPass && selectedMode !== 'active') {
       const timer = setTimeout(() => {
         setShouldCenterOnUser(false);
-        console.log('Reset to default view showing both Magnus and S1');
+        console.log('Reset to overview view showing both Magnus and S1');
+        // Only trigger bounds reset on overview screen, not during navigation
       }, 5000); // Reset after 5 seconds
       
       return () => clearTimeout(timer);
