@@ -516,10 +516,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setHuntMode('selected');
                           
                           // Center map on user and switch to outdoor view with 150m zoom
+                          // Account for cammo box by offsetting center point upward
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            
+                            // Calculate offset to account for cammo box (approximately 90px up from center)
+                            const pixelOffset = 90;
+                            const currentZoom = mapInstance.getZoom();
+                            const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, currentZoom);
+                            const latOffset = (pixelOffset * metersPerPixel) / 111320; // Convert pixels to lat degrees
+                            
                             mapInstance.flyTo({
-                              center: [userLocation.lng, userLocation.lat],
+                              center: [userLocation.lng, userLocation.lat + latOffset],
                               zoom: 16.5, // Approximately 150m view radius
                               essential: true
                             });
@@ -561,10 +569,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setHuntMode('selected');
                           
                           // Center map on user and switch to outdoor view with 150m zoom
+                          // Account for cammo box by offsetting center point upward
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            
+                            // Calculate offset to account for cammo box (approximately 90px up from center)
+                            const pixelOffset = 90;
+                            const currentZoom = mapInstance.getZoom();
+                            const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, currentZoom);
+                            const latOffset = (pixelOffset * metersPerPixel) / 111320; // Convert pixels to lat degrees
+                            
                             mapInstance.flyTo({
-                              center: [userLocation.lng, userLocation.lat],
+                              center: [userLocation.lng, userLocation.lat + latOffset],
                               zoom: 16.5, // Approximately 150m view radius
                               essential: true
                             });
@@ -787,35 +803,79 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Wind Particle Animation - Only active when All aktivitet is selected */}
+      {/* Wind Cone Animation - Only active when All aktivitet is selected */}
       {selectedMode === 'active' && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
-          {windParticles.map(particle => {
-            const maxDistance = 180 + (windSpeed * 8);
-            const currentDistance = particle.progress * maxDistance;
-            
-            const x = particle.x + Math.cos(particle.direction) * currentDistance;
-            const y = particle.y + Math.sin(particle.direction) * currentDistance;
-            
-            const fadeRate = 1.2;
-            const opacity = Math.max(0, 1 - (particle.progress * fadeRate));
-            
-            return (
-              <div
-                key={particle.id}
-                className="absolute bg-yellow-300 rounded-full"
+          <div
+            className="absolute"
+            style={{
+              left: `${userScreenPosition.x}px`,
+              top: `${userScreenPosition.y}px`,
+              transform: 'translate(-50%, -50%)',
+            }}
+          >
+            {/* Wavy Yellow Cone showing wind direction */}
+            <svg
+              width="200"
+              height="200" 
+              viewBox="0 0 200 200"
+              className="absolute"
+              style={{
+                transform: `rotate(${windDirection}deg)`,
+                transition: 'transform 0.5s ease-out'
+              }}
+            >
+              {/* Wind cone with wavy edges */}
+              <path
+                d="M100,100 
+                   Q90,80 85,60 
+                   Q88,50 85,40
+                   Q90,30 88,20
+                   Q95,10 100,5
+                   Q105,10 112,20
+                   Q110,30 115,40
+                   Q112,50 115,60
+                   Q110,80 100,100"
+                fill="rgba(255, 255, 0, 0.4)"
+                stroke="rgba(255, 255, 0, 0.8)"
+                strokeWidth="1.5"
                 style={{
-                  left: `${x}px`,
-                  top: `${y}px`,
-                  width: '1.5px',
-                  height: '1.5px',
-                  opacity: opacity,
-                  transform: 'translate(-50%, -50%)',
-                  boxShadow: '0 0 2px rgba(255, 255, 0, 0.7)'
+                  filter: 'drop-shadow(0 0 4px rgba(255, 255, 0, 0.6))'
                 }}
-              />
-            );
-          })}
+              >
+                {/* Wavy animation */}
+                <animateTransform
+                  attributeName="transform"
+                  type="scale"
+                  values="1,1;1.05,0.95;1,1;0.95,1.05;1,1"
+                  dur="3s"
+                  repeatCount="indefinite"
+                />
+              </path>
+              
+              {/* Wind speed indicator lines */}
+              {Array.from({ length: Math.min(5, Math.ceil(windSpeed)) }).map((_, i) => (
+                <line
+                  key={i}
+                  x1="100"
+                  y1={40 + i * 15}
+                  x2="100"
+                  y2={50 + i * 15}
+                  stroke="rgba(255, 255, 0, 0.7)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <animate
+                    attributeName="opacity"
+                    values="0.3;1;0.3"
+                    dur="2s"
+                    begin={`${i * 0.4}s`}
+                    repeatCount="indefinite"
+                  />
+                </line>
+              ))}
+            </svg>
+          </div>
         </div>
       )}
 
