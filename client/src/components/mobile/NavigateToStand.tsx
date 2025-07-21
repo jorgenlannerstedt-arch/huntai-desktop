@@ -52,8 +52,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setIsNavigatingToPass(true);
     setShouldCenterOnUser(true); // Center on user when entering navigation mode
     
-    // Zoom to closer level for navigation
-    if (mapInstance && userLocation) {
+    // Zoom to closer level for navigation (but not if "All aktivitet" is selected)
+    if (mapInstance && userLocation && selectedMode !== 'active') {
       mapInstance.easeTo({
         center: [userLocation.lng, userLocation.lat],
         zoom: 17, // Close zoom for navigation
@@ -172,8 +172,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('Setting Magnus actual GPS position:', magnusActualLocation);
           setUserLocation(magnusActualLocation);
           
-          // Zoom map to show both Magnus position and S1 target (unless user has pressed "Find my location")
-          if (mapInstance && !shouldCenterOnUser) {
+          // Zoom map to show both Magnus position and S1 target (unless user has pressed "Find my location" or selected "All aktivitet")
+          if (mapInstance && !shouldCenterOnUser && selectedMode !== 'active') {
             const s1Location: [number, number] = [18.395489, 59.285876]; // S1 hunting stand coordinates
             const magnusCoords: [number, number] = [magnusActualLocation.lng, magnusActualLocation.lat];
             
@@ -200,9 +200,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [mapInstance, shouldCenterOnUser]);
 
-  // Reset centering mode after some time (but not during navigation)
+  // Reset centering mode after some time (but not during navigation or when "All aktivitet" is selected)
   useEffect(() => {
-    if (shouldCenterOnUser && !isNavigatingToPass) {
+    if (shouldCenterOnUser && !isNavigatingToPass && selectedMode !== 'active') {
       const timer = setTimeout(() => {
         setShouldCenterOnUser(false);
         console.log('Reset to default view showing both Magnus and S1');
@@ -210,7 +210,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       return () => clearTimeout(timer);
     }
-  }, [shouldCenterOnUser, isNavigatingToPass]);
+  }, [shouldCenterOnUser, isNavigatingToPass, selectedMode]);
 
   // Calculate distance and direction to S1 pass
   useEffect(() => {
