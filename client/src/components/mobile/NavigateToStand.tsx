@@ -76,7 +76,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           // Center map on user location if requested and map is available
           if (centerMap && mapInstance) {
-            console.log('Centering map on user location only');
+            console.log('Centering map on user location and positioning rings at screen center');
             setShouldCenterOnUser(true);
             
             // Center directly on user location when "Find my location" is pressed
@@ -85,6 +85,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               zoom: 16, // Close zoom on user
               duration: 1000
             });
+            
+            // Position rings at screen center after centering map
+            setTimeout(() => {
+              const screenCenterX = window.innerWidth / 2;
+              const screenCenterY = window.innerHeight / 2;
+              console.log('Positioning rings at screen center:', screenCenterX, screenCenterY);
+              setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
+            }, 1100); // Slightly after map animation completes
             
             // Add Magnus marker directly at user's actual location
             const magnusMarker = document.createElement('div');
