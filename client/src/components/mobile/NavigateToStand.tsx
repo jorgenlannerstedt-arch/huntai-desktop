@@ -184,9 +184,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               .extend(magnusCoords)
               .extend(s1Location);
             
-            // Fit map to show both positions with generous padding to see both points clearly
+            // Fit map to show both positions accounting for camouflage box overlay
             mapInstance.fitBounds(bounds, {
-              padding: { top: 100, bottom: 100, left: 100, right: 100 }, // Generous padding to show both Magnus and S1
+              padding: { top: 180, bottom: 120, left: 80, right: 80 }, // Extra top padding for camouflage box, generous bottom/side padding
               maxZoom: 14, // Prevent excessive zooming
               duration: 1000
             });
