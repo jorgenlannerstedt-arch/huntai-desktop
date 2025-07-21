@@ -23,6 +23,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
+  const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -232,6 +233,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setProgressPercentage(progress);
     }
   }, [userLocation, isNavigatingToPass]);
+
+  // Update user screen position when map moves or user location changes
+  useEffect(() => {
+    if (userLocation && mapInstance && isNavigatingToPass) {
+      const updateUserScreenPosition = () => {
+        const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+        setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+      };
+
+      // Update position immediately
+      updateUserScreenPosition();
+
+      // Update position when map moves
+      mapInstance.on('move', updateUserScreenPosition);
+      mapInstance.on('zoom', updateUserScreenPosition);
+
+      return () => {
+        mapInstance.off('move', updateUserScreenPosition);
+        mapInstance.off('zoom', updateUserScreenPosition);
+      };
+    }
+  }, [userLocation, mapInstance, isNavigatingToPass]);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
@@ -303,21 +326,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </div>
           
           {/* Range Circles - Always Centered on User Location */}
-          {userLocation && mapInstance && (() => {
-            // Get user's screen position
-            const userScreenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
-            
-            return (
-              <div className="absolute inset-0 pointer-events-none">
-                {/* Position circles at user's screen coordinates */}
-                <div 
-                  className="absolute"
-                  style={{
-                    left: `${userScreenPos.x}px`,
-                    top: `${userScreenPos.y}px`,
-                    transform: 'translate(-50%, -50%)'
-                  }}
-                >
+          {userScreenPosition && (
+            <div className="absolute inset-0 pointer-events-none" style={{ margin: '50px' }}>
+              {/* Position circles at user's screen coordinates */}
+              <div 
+                className="absolute"
+                style={{
+                  left: `${userScreenPosition.x}px`,
+                  top: `${userScreenPosition.y}px`,
+                  transform: 'translate(-50%, -50%)'
+                }}
+              >
                   {/* 100m Circle */}
                   <div 
                     className="absolute border-2 border-white rounded-full"
@@ -435,8 +454,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </div>
                 </div>
               </div>
-            );
-          })()}
+            )
+          }
         </div>
       )}
 
