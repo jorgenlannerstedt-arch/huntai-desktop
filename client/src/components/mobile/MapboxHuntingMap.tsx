@@ -520,6 +520,7 @@ export default function MapboxHuntingMap({
         // Add Bergvik property data
         if (map.current) {
           addPropertyToMap(bergvikProperty);
+          addHuntersToMap();
         }
 
         // Notify parent component that map is ready
@@ -552,8 +553,9 @@ export default function MapboxHuntingMap({
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
+      addHuntersToMap();
     }
-  }, [mapLoaded]);
+  }, [mapLoaded, addHuntersToMap]);
 
   // Update user location marker
   useEffect(() => {
@@ -642,6 +644,10 @@ export default function MapboxHuntingMap({
             console.log('🔄 Re-adding property and hunters after style change for style:', mapStyle);
             // Always restore property boundaries first
             addPropertyToMap(bergvikProperty);
+            // Add hunters back after style change
+            setTimeout(() => {
+              addHuntersToMap();
+            }, 100);
             console.log('✅ Property boundaries restored after style change');
           }
         });
