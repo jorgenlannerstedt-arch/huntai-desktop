@@ -515,13 +515,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('active');
                           setHuntMode('selected');
                           
-                          // Center map on user and switch to outdoor view (no forced recentering)
+                          // Center map on user and switch to outdoor view + force screen position
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                             mapInstance.jumpTo({
                               center: [userLocation.lng, userLocation.lat],
                               zoom: 16.5
                             });
+                            
+                            // Force user to screen center after map centers
+                            setTimeout(() => {
+                              const screenCenterX = window.innerWidth / 2;
+                              const screenCenterY = window.innerHeight / 2;
+                              console.log('Forcing user to screen center (waiting):', screenCenterX, screenCenterY);
+                              setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
+                            }, 200);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -559,13 +567,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setSelectedMode('active');
                           setHuntMode('selected');
                           
-                          // Center map on user and switch to outdoor view (no forced recentering)
+                          // Center map on user and switch to outdoor view + force screen position
                           if (mapInstance && userLocation) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                             mapInstance.jumpTo({
                               center: [userLocation.lng, userLocation.lat],
                               zoom: 16.5
                             });
+                            
+                            // Force user to screen center after map centers
+                            setTimeout(() => {
+                              const screenCenterX = window.innerWidth / 2;
+                              const screenCenterY = window.innerHeight / 2;
+                              console.log('Forcing user to screen center (started):', screenCenterX, screenCenterY);
+                              setUserScreenPosition({ x: screenCenterX, y: screenCenterY });
+                            }, 200);
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -780,30 +796,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
-      {/* Debug info for cone visibility */}
-      {selectedMode === 'active' && (
-        <div className="fixed top-16 left-4 bg-green-500 text-white p-2 text-xs z-[100] rounded">
-          Mode: {selectedMode}
-          <br/>
-          DeviceHeading: {deviceHeading}
-          <br/>
-          Cone visible: {deviceHeading !== null ? 'YES' : 'NO'}
-        </div>
-      )}
+
 
       {/* Directional View Cone - Shows where user is looking */}
       {selectedMode === 'active' && (
-        <div className="fixed inset-0 pointer-events-none z-[15]" style={{ border: '2px solid red' }}>
+        <div className="fixed inset-0 pointer-events-none z-[15]">
           <div
             className="absolute"
             style={{
               left: '50%',
               top: '50%',
-              transform: 'translate(-50%, -50%)',
-              border: '2px solid yellow'
+              transform: 'translate(-50%, -50%)'
             }}
           >
-            {/* Directional viewing cone - MUCH more visible */}
+            {/* Professional directional viewing cone */}
             <svg
               width="300"
               height="300" 
@@ -811,40 +817,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               className="absolute"
               style={{
                 transform: `rotate(${deviceHeading || 0}deg) translate(-50%, -50%)`,
-                transition: 'transform 0.3s ease-out',
-                border: '2px solid green'
+                transition: 'transform 0.3s ease-out'
               }}
             >
-              {/* Large 60-degree viewing cone */}
+              {/* 45-degree viewing cone with professional styling */}
               <path
                 d="M150,150 
-                   L150,20
-                   A130,130 0 0,1 262.583,75
+                   L150,30
+                   A120,120 0 0,1 244.264,94.264
                    Z"
-                fill="rgba(0, 123, 255, 0.4)"
-                stroke="rgba(0, 123, 255, 1.0)"
-                strokeWidth="4"
+                fill="rgba(0, 123, 255, 0.25)"
+                stroke="rgba(0, 123, 255, 0.7)"
+                strokeWidth="2"
+                strokeDasharray="5,3"
               />
               
-              {/* Center line showing exact direction */}
+              {/* Center direction line */}
               <line
                 x1="150"
                 y1="150"
                 x2="150"
-                y2="20"
-                stroke="rgba(255, 0, 0, 1.0)"
-                strokeWidth="6"
+                y2="30"
+                stroke="rgba(0, 123, 255, 0.8)"
+                strokeWidth="3"
                 strokeLinecap="round"
-              />
-              
-              {/* Center dot for debugging */}
-              <circle
-                cx="150"
-                cy="150"
-                r="8"
-                fill="rgba(255, 255, 0, 1.0)"
-                stroke="rgba(0, 0, 0, 1.0)"
-                strokeWidth="2"
               />
             </svg>
           </div>
