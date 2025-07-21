@@ -249,9 +249,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <Eye className="w-6 h-6 text-black" />
           </button>
           
-          {/* Horizontal Options Bar - Positioned under Eye circle */}
+          {/* Horizontal Options Bar - Growing from eye center */}
           <div 
-            className={`absolute flex items-center justify-end bg-white rounded-r-lg shadow-lg transition-all duration-500 ease-out overflow-hidden ${
+            className={`absolute flex items-center bg-white rounded-r-lg shadow-lg transition-all duration-500 ease-out overflow-hidden ${
               showViewOptions 
                 ? 'opacity-100 translate-x-0 scale-100' 
                 : 'opacity-0 translate-x-8 scale-95 pointer-events-none'
@@ -260,21 +260,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               top: '50%',
               left: '50%',
               transform: showViewOptions ? 'translate(0, -50%)' : 'translate(-8px, -50%)',
-              width: showViewOptions ? '180px' : '0px',
+              width: showViewOptions ? '140px' : '0px',
               height: '46px',
               zIndex: 9
             }}
           >
-            <div className="flex items-center gap-2 px-4 justify-end w-full">
+            <div className="flex items-center justify-evenly w-full px-4">
               {/* Text labels toggle */}
               <button
                 onClick={() => setShowTextLabels(!showTextLabels)}
-                className={`rounded-full w-10 h-10 flex items-center justify-center transition-colors ${
+                className={`rounded-full w-9 h-9 flex items-center justify-center transition-colors ${
                   showTextLabels ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
                 }`}
                 title="Toggle text labels"
               >
-                <Type className="w-5 h-5" />
+                <Type className="w-4 h-4" />
               </button>
 
               {/* Map style toggle */}
@@ -285,12 +285,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   const nextIndex = (currentIndex + 1) % styles.length;
                   setMapStyleType(styles[nextIndex]);
                 }}
-                className="rounded-full w-10 h-10 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+                className="rounded-full w-9 h-9 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
                 title={`Current: ${mapStyleType.charAt(0).toUpperCase() + mapStyleType.slice(1)}`}
               >
-                {mapStyleType === 'outdoors' && <Mountain className="w-5 h-5" />}
-                {mapStyleType === 'terrain' && <Mountain className="w-5 h-5" />}
-                {mapStyleType === 'light' && <Sun className="w-5 h-5" />}
+                {mapStyleType === 'outdoors' && <Mountain className="w-4 h-4" />}
+                {mapStyleType === 'terrain' && <Mountain className="w-4 h-4" />}
+                {mapStyleType === 'light' && <Sun className="w-4 h-4" />}
               </button>
             </div>
           </div>
