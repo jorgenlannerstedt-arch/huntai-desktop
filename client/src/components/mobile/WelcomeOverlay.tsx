@@ -31,7 +31,7 @@ export default function WelcomeOverlay({
 
   return (
     <div 
-      className={`absolute top-6 left-0 right-0 z-50 transition-all duration-700 ease-out ${
+      className={`absolute top-0 left-0 right-0 z-50 transition-all duration-700 ease-out ${
         isVisible 
           ? 'transform translate-y-0 opacity-100' 
           : 'transform -translate-y-full opacity-0'
