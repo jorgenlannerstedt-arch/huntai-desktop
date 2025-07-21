@@ -124,11 +124,7 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         style: currentStyle,
         center: BERGVIK_COORDS,
         zoom: 12,
-        attributionControl: false, // Disable default attribution to avoid overlap
-        maxBounds: [
-          [18.34, 59.26], // Southwest coordinates
-          [18.45, 59.32]  // Northeast coordinates  
-        ]
+        attributionControl: false // Disable default attribution to avoid overlap
       });
 
       // Add attribution in a custom position
