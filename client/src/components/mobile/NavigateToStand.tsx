@@ -45,9 +45,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           // Center map on user location if requested and map is available
           if (centerMap && mapInstance) {
             console.log('Centering map on user location and adding marker');
-            mapInstance.flyTo({
-              center: [newLocation.lng, newLocation.lat],
-              zoom: 15,
+            
+            // Zoom to show both Magnus and S1 with proper padding for cammo box
+            const s1Location: [number, number] = [18.395489, 59.285876];
+            const magnusCoords: [number, number] = [newLocation.lng, newLocation.lat];
+            
+            const bounds = new mapboxgl.LngLatBounds()
+              .extend(magnusCoords)
+              .extend(s1Location);
+            
+            mapInstance.fitBounds(bounds, {
+              padding: { top: 250, bottom: 100, left: 50, right: 50 },
               duration: 1000
             });
             
@@ -147,9 +155,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               .extend(magnusCoords)
               .extend(s1Location);
             
-            // Fit map to show both positions with padding
+            // Fit map to show both positions with padding - account for cammo box overlay
             mapInstance.fitBounds(bounds, {
-              padding: { top: 100, bottom: 100, left: 50, right: 50 },
+              padding: { top: 250, bottom: 100, left: 50, right: 50 }, // Extra top padding for cammo box
               duration: 1000
             });
           }
