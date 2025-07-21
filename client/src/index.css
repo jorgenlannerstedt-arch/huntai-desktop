@@ -44,6 +44,48 @@
   animation: orange-frame-blink 0.8s ease-in-out;
 }
 
+/* Force connection status to always be visible */
+.connection-status-persistent {
+  position: fixed !important;
+  top: 8px !important;
+  right: 8px !important;
+  z-index: 999999 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  transform: none !important;
+  transition: none !important;
+  -webkit-transform: none !important;
+  -webkit-transition: none !important;
+}
+
+/* Mobile-specific overrides for connection status */
+@media (max-width: 768px) {
+  .connection-status-persistent {
+    position: fixed !important;
+    top: 8px !important;
+    right: 8px !important;
+    z-index: 999999 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    transform: none !important;
+    transition: none !important;
+    -webkit-transform: none !important;
+    -webkit-transition: none !important;
+    animation: none !important;
+    -webkit-animation: none !important;
+  }
+  
+  .connection-status-persistent * {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+  }
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
