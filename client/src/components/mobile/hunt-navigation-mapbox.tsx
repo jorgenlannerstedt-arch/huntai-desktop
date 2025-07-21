@@ -18,9 +18,12 @@ export default function HuntNavigationMapbox({
   const [mapError, setMapError] = useState<string | null>(null);
 
   useEffect(() => {
+    console.log('=== MAPBOX INITIALIZATION DEBUG ===');
+    console.log('Component mounted');
     console.log('Mapbox token available:', !!mapboxToken);
-    console.log('Mapbox token length:', mapboxToken?.length);
+    console.log('Mapbox token value:', mapboxToken);
     console.log('Map container ref:', !!mapContainer.current);
+    console.log('mapboxgl object:', typeof mapboxgl);
 
     if (!mapContainer.current) {
       console.error('Map container ref is null');
@@ -118,15 +121,23 @@ export default function HuntNavigationMapbox({
     );
   }
 
+  console.log('HuntNavigationMapbox render - mapLoaded:', mapLoaded, 'mapError:', mapError);
+
   return (
-    <div className="fixed inset-0 bg-gray-900">
+    <div className="fixed inset-0 bg-red-500">
+      {/* Always visible test element */}
+      <div className="fixed top-0 left-0 bg-yellow-500 text-black p-2 z-[9999]">
+        MAPBOX COMPONENT RENDERED
+      </div>
+      
       {/* Mapbox Map Container */}
       <div 
         ref={mapContainer} 
         className="absolute inset-0"
         style={{ 
           width: '100%', 
-          height: '100%'
+          height: '100%',
+          backgroundColor: 'blue'
         }}
       />
       
@@ -198,18 +209,32 @@ export default function HuntNavigationMapbox({
         </div>
       )}
 
-      {/* Error state */}
+      {/* Error state with detailed debugging */}
       {mapError && (
         <div className="fixed inset-0 bg-red-900/90 flex items-center justify-center text-white z-40">
-          <div className="text-center bg-black/80 p-6 rounded">
-            <h3 className="text-xl mb-2">⚠️ Map Error</h3>
-            <p className="mb-4">{mapError}</p>
-            <button 
-              className="bg-red-600 px-4 py-2 rounded"
-              onClick={() => window.location.reload()}
-            >
-              Retry
-            </button>
+          <div className="text-center bg-black/90 p-6 rounded max-w-md">
+            <h3 className="text-xl mb-2">⚠️ Mapbox Error</h3>
+            <p className="mb-2 text-sm">Error: {mapError}</p>
+            <p className="mb-2 text-xs">Token: {mapboxToken ? `${mapboxToken.substring(0, 12)}...` : 'NOT FOUND'}</p>
+            <p className="mb-4 text-xs">This is likely a token authentication issue</p>
+            
+            <div className="space-y-2">
+              <button 
+                className="bg-red-600 px-4 py-2 rounded block w-full"
+                onClick={() => window.location.reload()}
+              >
+                Retry Mapbox
+              </button>
+              <button 
+                className="bg-blue-600 px-4 py-2 rounded block w-full text-xs"
+                onClick={() => {
+                  console.log('Full token:', mapboxToken);
+                  console.log('Environment check:', import.meta.env);
+                }}
+              >
+                Debug Token in Console
+              </button>
+            </div>
           </div>
         </div>
       )}
