@@ -164,12 +164,12 @@ export default function MapboxHuntingMap({
         `))
         .addTo(map.current!);
       
-      // Set z-index for Hundförare to be above regular hunters
+      // Set z-index for Hundförare to be above regular hunters but below overlays
       const markerDomElement = marker.getElement();
       if (participant.role === 'Hundförare') {
-        markerDomElement.style.zIndex = '1002'; // Higher than hunters
+        markerDomElement.style.zIndex = '102'; // Higher than hunters
       } else {
-        markerDomElement.style.zIndex = '1001'; // Standard hunter z-index
+        markerDomElement.style.zIndex = '101'; // Standard hunter z-index
       }
 
       // Add text label below hunter marker (if showLabels is true)
@@ -189,7 +189,7 @@ export default function MapboxHuntingMap({
             top: 15px;
             left: 50%;
             transform: translateX(-50%);
-            background-color: rgba(0, 0, 0, 0.6);
+            background-color: rgba(0, 0, 0, 0.4);
             color: white;
             padding: 1px 4px;
             border-radius: 3px;
@@ -211,9 +211,9 @@ export default function MapboxHuntingMap({
         // Set z-index for labels to match their corresponding markers
         const labelDomElement = labelMarker.getElement();
         if (participant.role === 'Hundförare') {
-          labelDomElement.style.zIndex = '1004'; // Higher than hunter labels
+          labelDomElement.style.zIndex = '104'; // Higher than hunter labels
         } else {
-          labelDomElement.style.zIndex = '1003'; // Standard hunter label z-index
+          labelDomElement.style.zIndex = '103'; // Standard hunter label z-index
         }
       }
     });
