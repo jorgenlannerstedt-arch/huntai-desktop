@@ -185,12 +185,83 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
   }, [userLocation, huntData, onLocationUpdate, isCompassActive]);
 
   return (
-    <div className="relative w-full h-full">
-      {/* Map container */}
-      <div ref={mapContainer} className="w-full h-full" />
+    <div className="relative w-full h-full overflow-hidden">
+      {/* Map Container with explicit sizing */}
+      <div 
+        ref={mapContainer} 
+        className="absolute inset-0 w-full h-full"
+        style={{ 
+          minHeight: '100vh',
+          minWidth: '100vw'
+        }}
+      />
       
-      {/* Compass status indicator */}
-      <div className="absolute top-4 left-4 z-10">
+      {/* Compass Circle with 200m radius */}
+      <div 
+        className="absolute border-2 border-white/70 rounded-full pointer-events-none z-10"
+        style={{
+          width: '80vmin',
+          height: '80vmin',
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-50%, -50%)'
+        }}
+      />
+      
+      {/* Cardinal Directions */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <div 
+          className="text-white font-bold text-lg drop-shadow-lg"
+          style={{
+            position: 'absolute',
+            top: '10%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            fontFamily: 'Rockwell, serif'
+          }}
+        >
+          N
+        </div>
+        <div 
+          className="text-white font-bold text-lg drop-shadow-lg"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            right: '10%',
+            transform: 'translate(50%, -50%)',
+            fontFamily: 'Rockwell, serif'
+          }}
+        >
+          E
+        </div>
+        <div 
+          className="text-white font-bold text-lg drop-shadow-lg"
+          style={{
+            position: 'absolute',
+            bottom: '10%',
+            left: '50%',
+            transform: 'translate(-50%, 50%)',
+            fontFamily: 'Rockwell, serif'
+          }}
+        >
+          S
+        </div>
+        <div 
+          className="text-white font-bold text-lg drop-shadow-lg"
+          style={{
+            position: 'absolute',
+            top: '50%',
+            left: '10%',
+            transform: 'translate(-50%, -50%)',
+            fontFamily: 'Rockwell, serif'
+          }}
+        >
+          W
+        </div>
+      </div>
+      
+      {/* Compass Status */}
+      <div className="absolute top-4 left-4 z-20">
         <div 
           className={`px-3 py-2 rounded-lg text-white text-sm font-bold ${
             isCompassActive ? 'bg-green-600' : 'bg-red-600'
@@ -201,32 +272,20 @@ const MapboxCompass: React.FC<MapboxCompassProps> = ({
         </div>
       </div>
 
-      {/* Compass direction indicator */}
+      {/* Device Heading Display */}
       {isCompassActive && (
-        <div className="absolute top-4 right-4 z-10">
+        <div className="absolute top-4 right-4 z-20">
           <div 
-            className="w-16 h-16 bg-black/50 rounded-full flex items-center justify-center text-white font-bold"
+            className="w-16 h-16 bg-black/70 rounded-full flex items-center justify-center text-white font-bold border-2 border-white/50"
             style={{ fontFamily: 'Rockwell, serif' }}
           >
             <div className="text-center">
-              <div className="text-xs">N</div>
-              <div className="text-lg">{Math.round(deviceHeading)}°</div>
+              <div className="text-xs">°</div>
+              <div className="text-sm">{Math.round(deviceHeading)}</div>
             </div>
           </div>
         </div>
       )}
-
-      {/* Toggle compass button */}
-      <div className="absolute bottom-4 right-4 z-10">
-        <button
-          onClick={() => setIsCompassActive(!isCompassActive)}
-          className={`w-12 h-12 rounded-full flex items-center justify-center ${
-            isCompassActive ? 'bg-green-600' : 'bg-gray-600'
-          } text-white shadow-lg`}
-        >
-          🧭
-        </button>
-      </div>
     </div>
   );
 };
