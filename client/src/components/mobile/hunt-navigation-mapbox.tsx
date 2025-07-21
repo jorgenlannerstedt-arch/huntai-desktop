@@ -102,35 +102,81 @@ export default function HuntNavigationMapbox({
   }
 
   return (
-    <div className="fixed inset-0 bg-blue-500">
-      {/* Debug Info Always Visible */}
-      <div className="fixed top-4 left-4 bg-black/90 text-white p-3 rounded z-50 text-xs">
-        <p>Hunt Navigation Mapbox</p>
-        <p>Hunt ID: {huntId}</p>
-        <p>User: {userId}</p>
-        <p>Token: {mapboxToken ? `${mapboxToken.substring(0, 10)}...` : 'MISSING'}</p>
-        <p>Container: {mapContainer.current ? 'Ready' : 'Not Ready'}</p>
-        <p>Map Loaded: {mapLoaded ? 'YES' : 'NO'}</p>
-        {mapError && <p className="text-red-300">Error: {mapError}</p>}
-      </div>
-
+    <div className="fixed inset-0 bg-gray-900">
       {/* Mapbox Map Container */}
       <div 
         ref={mapContainer} 
         className="absolute inset-0"
         style={{ 
           width: '100%', 
-          height: '100%',
-          backgroundColor: 'green'
+          height: '100%'
         }}
       />
       
+      {/* Debug Info - Top Right Corner */}
+      <div className="fixed top-4 right-4 bg-black/80 text-white p-2 rounded z-50 text-xs">
+        <p>Mapbox Hunt Navigation</p>
+        <p>Token: {mapboxToken ? '✓ Available' : '✗ Missing'}</p>
+        <p>Map: {mapLoaded ? '✓ Loaded' : '⏳ Loading'}</p>
+        {mapError && <p className="text-red-300">⚠ {mapError}</p>}
+      </div>
+
+      {/* Basic Control Buttons */}
+      {mapLoaded && (
+        <div className="fixed bottom-4 left-4 flex flex-col space-y-2 z-40">
+          <button 
+            className="bg-blue-600 text-white px-3 py-2 rounded text-sm"
+            onClick={() => {
+              if (map.current) {
+                map.current.flyTo({
+                  center: [18.388554, 59.290707],
+                  zoom: 15
+                });
+              }
+            }}
+          >
+            📍 Bergvik
+          </button>
+          <button 
+            className="bg-green-600 text-white px-3 py-2 rounded text-sm"
+            onClick={() => {
+              if (map.current) {
+                const currentStyle = map.current.getStyle().name;
+                const newStyle = currentStyle === 'Mapbox Outdoors' 
+                  ? 'mapbox://styles/mapbox/satellite-v9' 
+                  : 'mapbox://styles/mapbox/outdoors-v12';
+                map.current.setStyle(newStyle);
+              }
+            }}
+          >
+            🗺️ Toggle Style
+          </button>
+        </div>
+      )}
+      
       {/* Loading indicator */}
       {!mapLoaded && !mapError && (
-        <div className="fixed inset-0 bg-black/30 flex items-center justify-center text-white z-40">
-          <div className="text-center bg-black/80 p-4 rounded">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-2"></div>
-            <p>Loading Mapbox...</p>
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center text-white z-40">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+            <p className="text-lg">Loading Mapbox terrain...</p>
+            <p className="text-sm opacity-75">Perfect for hunting navigation</p>
+          </div>
+        </div>
+      )}
+
+      {/* Error state */}
+      {mapError && (
+        <div className="fixed inset-0 bg-red-900/90 flex items-center justify-center text-white z-40">
+          <div className="text-center bg-black/80 p-6 rounded">
+            <h3 className="text-xl mb-2">⚠️ Map Error</h3>
+            <p className="mb-4">{mapError}</p>
+            <button 
+              className="bg-red-600 px-4 py-2 rounded"
+              onClick={() => window.location.reload()}
+            >
+              Retry
+            </button>
           </div>
         </div>
       )}
