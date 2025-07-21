@@ -38,19 +38,41 @@ export default function HuntNavigationMapbox({
     }
 
     try {
-      console.log('Initializing Mapbox with token length:', mapboxToken.length);
+      console.log('🔧 TROUBLESHOOTING MAPBOX TOKEN...');
+      console.log('Token length:', mapboxToken.length);
+      console.log('Token format check:', mapboxToken.startsWith('pk.'));
+      console.log('Current domain:', window.location.hostname);
+      console.log('Full URL:', window.location.href);
+      
+      // Test token validity first
+      fetch(`https://api.mapbox.com/styles/v1/mapbox/outdoors-v12?access_token=${mapboxToken}`)
+        .then(response => {
+          console.log('🧪 Token test response status:', response.status);
+          if (response.status === 401) {
+            console.error('❌ Token is invalid or expired');
+          } else if (response.status === 403) {
+            console.error('❌ Token access denied - URL restrictions?');
+          } else if (response.status === 200) {
+            console.log('✅ Token is valid - issue may be URL restrictions');
+          }
+        })
+        .catch(e => console.error('Token test failed:', e));
       
       // Set the access token
       mapboxgl.accessToken = mapboxToken;
       
-      // Create the map
+      // Create the map with additional debugging
+      console.log('🗺️ Creating Mapbox map...');
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
         style: 'mapbox://styles/mapbox/outdoors-v12',
         center: [18.388554, 59.290707], // Bergvik coordinates
         zoom: 15,
         bearing: 0,
-        pitch: 0
+        pitch: 0,
+        // Add debug options
+        localIdeographFontFamily: 'sans-serif',
+        preserveDrawingBuffer: true
       });
 
       map.current.on('load', () => {
@@ -141,15 +163,22 @@ export default function HuntNavigationMapbox({
         }}
       />
       
-      {/* Mapbox Verification Panel */}
-      <div className="fixed top-4 right-4 bg-black/90 text-white p-3 rounded z-50 text-xs border border-blue-500">
-        <div className="text-blue-300 font-bold mb-1">🗺️ MAPBOX GL JS</div>
-        <p>Hunt ID: {huntId} | User: {userId}</p>
-        <p>Token: {mapboxToken ? `✓ ${mapboxToken.substring(0, 8)}...` : '✗ Missing'}</p>
-        <p>Status: {mapLoaded ? '✅ MAPBOX LOADED' : '⏳ Initializing'}</p>
-        <p>Style: {mapLoaded ? 'Outdoors v12' : 'Loading...'}</p>
-        {mapError && <p className="text-red-300">⚠ {mapError}</p>}
-        {mapLoaded && <p className="text-green-300">🎯 Red marker at Bergvik</p>}
+      {/* Mapbox Troubleshooting Panel */}
+      <div className="fixed top-4 right-4 bg-black/90 text-white p-3 rounded z-50 text-xs border border-blue-500 max-w-xs">
+        <div className="text-blue-300 font-bold mb-1">🔧 MAPBOX TROUBLESHOOT</div>
+        <p>Domain: {window.location.hostname}</p>
+        <p>Token: {mapboxToken ? `${mapboxToken.substring(0, 12)}...` : '✗ Missing'}</p>
+        <p>Format: {mapboxToken?.startsWith('pk.') ? '✅ Valid' : '❌ Invalid'}</p>
+        <p>Status: {mapLoaded ? '✅ LOADED' : mapError ? '❌ ERROR' : '⏳ Loading'}</p>
+        {mapError && (
+          <div className="mt-2 p-2 bg-red-900/50 rounded">
+            <p className="text-red-300 text-xs">⚠ {mapError}</p>
+            <p className="text-yellow-300 text-xs mt-1">
+              Check URL allowlist in Mapbox account
+            </p>
+          </div>
+        )}
+        {mapLoaded && <p className="text-green-300">🎯 Success!</p>}
       </div>
 
       {/* Basic Control Buttons */}
