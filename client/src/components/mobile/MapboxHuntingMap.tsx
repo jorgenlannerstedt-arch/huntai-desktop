@@ -152,8 +152,8 @@ export default function MapboxHuntingMap({
         `;
       }
 
-      // Add marker to map
-      new mapboxgl.Marker(markerElement)
+      // Add marker to map with role-specific z-index
+      const marker = new mapboxgl.Marker(markerElement)
         .setLngLat([participant.longitude, participant.latitude])
         .setPopup(new mapboxgl.Popup().setHTML(`
           <div class="p-2">
@@ -163,6 +163,14 @@ export default function MapboxHuntingMap({
           </div>
         `))
         .addTo(map.current!);
+      
+      // Set z-index for Hundförare to be above regular hunters
+      const markerDomElement = marker.getElement();
+      if (participant.role === 'Hundförare') {
+        markerDomElement.style.zIndex = '1002'; // Higher than hunters
+      } else {
+        markerDomElement.style.zIndex = '1001'; // Standard hunter z-index
+      }
 
       // Add text label below hunter marker (if showLabels is true)
       if (showLabels) {
@@ -196,9 +204,17 @@ export default function MapboxHuntingMap({
           </div>
         `;
 
-        new mapboxgl.Marker({ element: labelElement })
+        const labelMarker = new mapboxgl.Marker({ element: labelElement })
           .setLngLat([participant.longitude, participant.latitude])
           .addTo(map.current!);
+        
+        // Set z-index for labels to match their corresponding markers
+        const labelDomElement = labelMarker.getElement();
+        if (participant.role === 'Hundförare') {
+          labelDomElement.style.zIndex = '1004'; // Higher than hunter labels
+        } else {
+          labelDomElement.style.zIndex = '1003'; // Standard hunter label z-index
+        }
       }
     });
   }, [currentHunt, showLabels]);
