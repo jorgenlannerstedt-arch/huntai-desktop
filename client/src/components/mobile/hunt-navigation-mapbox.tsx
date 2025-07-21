@@ -44,26 +44,27 @@ export default function HuntNavigationMapbox({
       console.log('Current domain:', window.location.hostname);
       console.log('Full URL:', window.location.href);
       
-      // Test token validity and get detailed error info
-      fetch(`https://api.mapbox.com/styles/v1/mapbox/outdoors-v12?access_token=${mapboxToken}`)
-        .then(response => {
-          console.log('🧪 Token test response status:', response.status);
-          if (response.status === 401) {
-            console.error('❌ Token is invalid or expired');
-          } else if (response.status === 403) {
-            console.error('❌ Token access denied - URL restrictions?');
-            console.log('Current domain:', window.location.hostname);
-            console.log('Full URL:', window.location.href);
-            console.log('Referrer:', document.referrer);
-          } else if (response.status === 200) {
-            console.log('✅ Token is valid - issue may be URL restrictions');
+      // Test new token validity
+      const testNewToken = async () => {
+        try {
+          const response = await fetch(`https://api.mapbox.com/styles/v1/mapbox/outdoors-v12?access_token=${mapboxToken}`);
+          console.log('🧪 NEW TOKEN test status:', response.status);
+          
+          if (response.status === 200) {
+            console.log('✅ NEW TOKEN is valid and unrestricted!');
+            const data = await response.text();
+            console.log('Token response length:', data.length);
+          } else {
+            console.error('❌ NEW TOKEN failed:', response.status, response.statusText);
+            const errorText = await response.text();
+            console.log('Error details:', errorText);
           }
-          return response.text();
-        })
-        .then(responseText => {
-          console.log('API Response body:', responseText);
-        })
-        .catch(e => console.error('Token test failed:', e));
+        } catch (error) {
+          console.error('Token validation failed:', error);
+        }
+      };
+      
+      testNewToken();
       
       // Set the access token
       mapboxgl.accessToken = mapboxToken;
