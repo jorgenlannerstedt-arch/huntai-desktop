@@ -137,11 +137,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('Setting Magnus actual GPS position:', magnusActualLocation);
           setUserLocation(magnusActualLocation);
           
-          // Center map on Magnus actual position when component loads
+          // Zoom map to show both Magnus position and S1 target
           if (mapInstance) {
-            mapInstance.flyTo({
-              center: [magnusActualLocation.lng, magnusActualLocation.lat],
-              zoom: 15,
+            const s1Location: [number, number] = [18.395489, 59.285876]; // S1 hunting stand coordinates
+            const magnusCoords: [number, number] = [magnusActualLocation.lng, magnusActualLocation.lat];
+            
+            // Create bounds that include both Magnus and S1
+            const bounds = new mapboxgl.LngLatBounds()
+              .extend(magnusCoords)
+              .extend(s1Location);
+            
+            // Fit map to show both positions with padding
+            mapInstance.fitBounds(bounds, {
+              padding: { top: 100, bottom: 100, left: 50, right: 50 },
               duration: 1000
             });
           }

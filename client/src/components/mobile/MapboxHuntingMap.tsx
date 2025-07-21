@@ -265,6 +265,33 @@ export default function MapboxHuntingMap({
           { latitude: 59.290029, longitude: 18.395325 },
           { latitude: 59.287162, longitude: 18.390069 }
         ]
+      },
+      {
+        name: "Såt 2", 
+        coordinates: [
+          { latitude: 59.295873, longitude: 18.390347 },
+          { latitude: 59.298635, longitude: 18.394837 },
+          { latitude: 59.296746, longitude: 18.399293 },
+          { latitude: 59.294821, longitude: 18.395001 }
+        ]
+      },
+      {
+        name: "Såt 3",
+        coordinates: [
+          { latitude: 59.280337, longitude: 18.386996 },
+          { latitude: 59.283313, longitude: 18.390496 },
+          { latitude: 59.281189, longitude: 18.394597 },
+          { latitude: 59.278254, longitude: 18.391881 }
+        ]
+      },
+      {
+        name: "Såt 4", 
+        coordinates: [
+          { latitude: 59.275691, longitude: 18.40152 },
+          { latitude: 59.278657, longitude: 18.405073 },
+          { latitude: 59.276321, longitude: 18.409822 },
+          { latitude: 59.273535, longitude: 18.406523 }
+        ]
       }
     ]
   };
