@@ -17,6 +17,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
   const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
+  const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -46,18 +47,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           // Center map on user location if requested and map is available
           if (centerMap && mapInstance) {
-            console.log('Centering map on user location and adding marker');
+            console.log('Centering map on user location only');
+            setShouldCenterOnUser(true);
             
-            // Zoom to show both Magnus and S1 with proper padding for cammo box
-            const s1Location: [number, number] = [18.395489, 59.285876];
-            const magnusCoords: [number, number] = [newLocation.lng, newLocation.lat];
-            
-            const bounds = new mapboxgl.LngLatBounds()
-              .extend(magnusCoords)
-              .extend(s1Location);
-            
-            mapInstance.fitBounds(bounds, {
-              padding: { top: 250, bottom: 100, left: 50, right: 50 },
+            // Center directly on user location when "Find my location" is pressed
+            mapInstance.easeTo({
+              center: [newLocation.lng, newLocation.lat],
+              zoom: 16, // Close zoom on user
               duration: 1000
             });
             
@@ -147,8 +143,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('Setting Magnus actual GPS position:', magnusActualLocation);
           setUserLocation(magnusActualLocation);
           
-          // Zoom map to show both Magnus position and S1 target
-          if (mapInstance) {
+          // Zoom map to show both Magnus position and S1 target (unless user has pressed "Find my location")
+          if (mapInstance && !shouldCenterOnUser) {
             const s1Location: [number, number] = [18.395489, 59.285876]; // S1 hunting stand coordinates
             const magnusCoords: [number, number] = [magnusActualLocation.lng, magnusActualLocation.lat];
             
@@ -173,7 +169,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         { timeout: 10000, enableHighAccuracy: true }
       );
     }
-  }, [mapInstance]);
+  }, [mapInstance, shouldCenterOnUser]);
+
+  // Reset centering mode after some time or when user interacts with map
+  useEffect(() => {
+    if (shouldCenterOnUser) {
+      const timer = setTimeout(() => {
+        setShouldCenterOnUser(false);
+        console.log('Reset to default view showing both Magnus and S1');
+      }, 5000); // Reset after 5 seconds
+      
+      return () => clearTimeout(timer);
+    }
+  }, [shouldCenterOnUser]);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
