@@ -11,7 +11,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
       <div className="absolute inset-0">
-        <MapboxHuntingMap className="w-full h-full" />
+        <MapboxHuntingMap className="w-full h-full" propertyId={1} />
       </div>
 
       {/* Bottom Navigation Bar */}

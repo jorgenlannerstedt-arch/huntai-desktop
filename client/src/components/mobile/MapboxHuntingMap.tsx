@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 
@@ -9,13 +10,20 @@ const BERGVIK_COORDS: [number, number] = [17.4506, 59.7249];
 
 interface MapboxHuntingMapProps {
   className?: string;
+  propertyId?: number;
 }
 
-export default function MapboxHuntingMap({ className = "" }: MapboxHuntingMapProps) {
+export default function MapboxHuntingMap({ className = "", propertyId = 1 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Fetch Bergvik property data
+  const { data: propertyData } = useQuery({
+    queryKey: [`/api/properties/${propertyId}`],
+    enabled: !!propertyId
+  });
 
   useEffect(() => {
     if (!mapContainer.current) return;
@@ -44,12 +52,9 @@ export default function MapboxHuntingMap({ className = "" }: MapboxHuntingMapPro
         console.log('✅ Mapbox map loaded successfully!');
         setMapLoaded(true);
         
-        // Add red marker at Bergvik
-        if (map.current) {
-          new mapboxgl.Marker({ color: 'red' })
-            .setLngLat(BERGVIK_COORDS)
-            .setPopup(new mapboxgl.Popup().setText('Bergvik Hunting Area'))
-            .addTo(map.current);
+        // Add property data when available
+        if (propertyData && map.current) {
+          addPropertyToMap(propertyData);
         }
       });
 
@@ -70,6 +75,129 @@ export default function MapboxHuntingMap({ className = "" }: MapboxHuntingMapPro
       }
     };
   }, []);
+
+  // Add property data when it loads
+  useEffect(() => {
+    if (propertyData && map.current && mapLoaded) {
+      addPropertyToMap(propertyData);
+    }
+  }, [propertyData, mapLoaded]);
+
+  const addPropertyToMap = (property: any) => {
+    if (!map.current) return;
+
+    try {
+      // Add property boundary if available
+      if (property.boundaries && property.boundaries.length > 0) {
+        const coordinates = property.boundaries.map((point: any) => [point.longitude, point.latitude]);
+        
+        // Close the polygon
+        coordinates.push(coordinates[0]);
+
+        // Add boundary source and layer
+        if (!map.current.getSource('property-boundary')) {
+          map.current.addSource('property-boundary', {
+            type: 'geojson',
+            data: {
+              type: 'Feature',
+              properties: { name: property.name },
+              geometry: {
+                type: 'Polygon',
+                coordinates: [coordinates]
+              }
+            }
+          });
+
+          // Add boundary fill
+          map.current.addLayer({
+            id: 'property-boundary-fill',
+            type: 'fill',
+            source: 'property-boundary',
+            paint: {
+              'fill-color': '#f97315',
+              'fill-opacity': 0.2
+            }
+          });
+
+          // Add boundary outline
+          map.current.addLayer({
+            id: 'property-boundary-line',
+            type: 'line',
+            source: 'property-boundary',
+            paint: {
+              'line-color': '#f97315',
+              'line-width': 3
+            }
+          });
+
+          // Fit map to boundary
+          const bounds = coordinates.reduce((bounds, coord) => bounds.extend(coord), new mapboxgl.LngLatBounds());
+          map.current.fitBounds(bounds, { padding: 50 });
+        }
+      }
+
+      // Add hunting stands if available
+      if (property.huntingStands) {
+        property.huntingStands.forEach((stand: any) => {
+          new mapboxgl.Marker({ color: '#22c55e' })
+            .setLngLat([stand.longitude, stand.latitude])
+            .setPopup(new mapboxgl.Popup().setText(stand.name || 'Hunting Stand'))
+            .addTo(map.current!);
+        });
+      }
+
+      // Add hunting areas if available
+      if (property.huntingAreas) {
+        property.huntingAreas.forEach((area: any, index: number) => {
+          if (area.coordinates && area.coordinates.length > 0) {
+            const areaCoords = area.coordinates.map((point: any) => [point.longitude, point.latitude]);
+            areaCoords.push(areaCoords[0]); // Close polygon
+
+            const sourceId = `hunting-area-${index}`;
+            
+            if (!map.current!.getSource(sourceId)) {
+              map.current!.addSource(sourceId, {
+                type: 'geojson',
+                data: {
+                  type: 'Feature',
+                  properties: { name: area.name },
+                  geometry: {
+                    type: 'Polygon',
+                    coordinates: [areaCoords]
+                  }
+                }
+              });
+
+              map.current!.addLayer({
+                id: `${sourceId}-fill`,
+                type: 'fill',
+                source: sourceId,
+                paint: {
+                  'fill-color': '#22c55e',
+                  'fill-opacity': 0.3
+                }
+              });
+
+              map.current!.addLayer({
+                id: `${sourceId}-line`,
+                type: 'line',
+                source: sourceId,
+                paint: {
+                  'line-color': '#22c55e',
+                  'line-width': 2
+                }
+              });
+            }
+          }
+        });
+      }
+
+      console.log(`✅ Added ${property.name} property to map with boundaries and stands`);
+
+    } catch (error) {
+      console.error('Error adding property to map:', error);
+    }
+  };
 
   if (error) {
     return (
