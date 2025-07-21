@@ -33,6 +33,7 @@ import MobileBasic from "@/pages/mobile-basic";
 import MobileShowcase from "@/pages/mobile-showcase";
 import HuntNavigationTest from "@/pages/hunt-navigation-test";
 import { TestTracking } from "@/components/mobile/test-tracking";
+import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
 
 function Router() {
   console.log('Router component rendered');
@@ -47,6 +48,7 @@ function Router() {
       <Route path="/test-tracking">
         {() => <TestTracking huntId={25} userId="test-user-123" />}
       </Route>
+      <Route path="/simple-mobile-test" component={SimpleMobileTest} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
@@ -56,13 +58,14 @@ function Router() {
 function AuthenticatedRouter() {
   return (
     <div style={{ padding: '20px' }}>
-      <h1>Authenticated Router</h1>
-      <p>This would normally check authentication</p>
+      <h1>Huntbase Development Routes</h1>
       <p><a href="/mobile" style={{ color: '#ff6b35', fontWeight: 'bold' }}>🎯 Huntbase Mobile App</a></p>
-      <p><a href="/mobile-showcase">Mobile Showcase (Development)</a></p>
-      <p><a href="/hunt-navigation-test" style={{ color: '#059669', fontWeight: 'bold' }}>🗺️ Hunt Navigation Test</a></p>
+      <p><a href="/test-tracking" style={{ color: '#059669', fontWeight: 'bold' }}>🗺️ Test Tracking (Full Interface)</a></p>
+      <p><a href="/simple-mobile-test" style={{ color: '#22c55e', fontWeight: 'bold' }}>📱 Simple Mobile Test</a></p>
+      <p><a href="/hunt-navigation-test">Hunt Navigation Test</a></p>
+      <p><a href="/mobile-showcase">Mobile Showcase</a></p>
       <p style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
-        Complete mobile authentication system with offline capabilities
+        Mobile hunting interface with GPS tracking and HTTP polling
       </p>
     </div>
   );

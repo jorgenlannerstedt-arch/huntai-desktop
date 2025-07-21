@@ -165,15 +165,29 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
     // Navigate to assigned pass
   };
 
-  // Show full hunting interface
-  return (
-    <div>
-      <HuntNavigation 
-        user={testUser}
-        huntData={testHuntData}
-        onMenuToggle={handleMenuToggle}
-        onNavigateToPass={handleNavigateToPass}
-      />
+  // Show full hunting interface with error boundary
+  try {
+    return (
+      <div>
+        <div style={{ 
+          position: 'fixed', 
+          top: '50px', 
+          left: '8px', 
+          zIndex: 999999,
+          backgroundColor: 'rgba(0, 255, 0, 0.8)',
+          color: 'black',
+          padding: '4px 8px',
+          borderRadius: '4px',
+          fontSize: '12px'
+        }}>
+          TestTracking Loaded
+        </div>
+        <HuntNavigation 
+          user={testUser}
+          huntData={testHuntData}
+          onMenuToggle={handleMenuToggle}
+          onNavigateToPass={handleNavigateToPass}
+        />
       
       {/* Debug panel - can be toggled off for production */}
       <div className="fixed bottom-4 left-4 right-4 z-[10000]" style={{ display: 'none' }}>
@@ -258,4 +272,22 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
       </div>
     </div>
   );
+  } catch (error) {
+    console.error('TestTracking error:', error);
+    return (
+      <div style={{ 
+        position: 'fixed', 
+        inset: 0,
+        backgroundColor: 'red',
+        color: 'white',
+        padding: '20px',
+        fontSize: '18px',
+        zIndex: 999999
+      }}>
+        <h1>TestTracking Error</h1>
+        <p>Error: {error instanceof Error ? error.message : 'Unknown error'}</p>
+        <p>Check console for details</p>
+      </div>
+    );
+  }
 }
