@@ -605,8 +605,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           )}
           
-          {/* Range Circles - Show only when All aktivitet is selected */}
-          {userScreenPosition && selectedMode === 'active' && (
+          {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival */}
+          {userScreenPosition && (isNavigatingToPass || (selectedMode === 'active' && arrivalNotified)) && (
             <div className="absolute pointer-events-none" style={{ 
               left: '50px', 
               right: '50px', 
@@ -700,8 +700,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                   </div>
                   
-                  {/* Progress Ring and Arrow - Hide in active mode */}
-                  {selectedMode !== 'active' && (
+                  {/* Progress Ring and Arrow - Hide only when active mode is selected after arrival */}
+                  {!(selectedMode === 'active' && arrivalNotified) && (
                     <>
                       {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
                       <div 
