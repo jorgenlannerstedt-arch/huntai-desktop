@@ -258,82 +258,147 @@ export default function MapboxHuntingMap({
     ],
     huntingAreas: [
       {
-        name: "Såt 1",
+        name: "Storängsudde",
         coordinates: [
-          // Northern half of Bergvik property - natural division
-          { latitude: 59.303507, longitude: 18.380636 },
-          { latitude: 59.305106, longitude: 18.355539 },
-          { latitude: 59.304366, longitude: 18.355449 },
-          { latitude: 59.30426, longitude: 18.353856 },
-          { latitude: 59.303699, longitude: 18.354234 },
-          { latitude: 59.301831, longitude: 18.352114 },
-          { latitude: 59.301551, longitude: 18.350085 },
-          { latitude: 59.302056, longitude: 18.348304 },
-          { latitude: 59.301323, longitude: 18.347735 },
-          { latitude: 59.300913, longitude: 18.347794 },
-          { latitude: 59.300653, longitude: 18.348446 },
-          { latitude: 59.299548, longitude: 18.346369 },
-          { latitude: 59.298941, longitude: 18.348055 },
-          { latitude: 59.298311, longitude: 18.348282 },
-          { latitude: 59.297811, longitude: 18.343991 },
-          { latitude: 59.295774, longitude: 18.344125 },
-          { latitude: 59.291985, longitude: 18.355904 },
-          { latitude: 59.289257, longitude: 18.371277 },
-          { latitude: 59.287521, longitude: 18.370553 },
-          { latitude: 59.286638, longitude: 18.362024 },
-          { latitude: 59.285111, longitude: 18.362288 },
-          // Division line across middle
-          { latitude: 59.282313, longitude: 18.380000 },
-          { latitude: 59.290000, longitude: 18.390000 },
-          { latitude: 59.300000, longitude: 18.385000 },
-          { latitude: 59.306354, longitude: 18.387959 }
+          { latitude: 59.298127, longitude: 18.355021 },
+          { latitude: 59.296133, longitude: 18.358798 },
+          { latitude: 59.294972, longitude: 18.351846 },
+          { latitude: 59.29514, longitude: 18.346095 },
+          { latitude: 59.295488, longitude: 18.345013 },
+          { latitude: 59.297755, longitude: 18.344336 },
+          { latitude: 59.299475, longitude: 18.353992 }
         ]
       },
       {
-        name: "Såt 2", 
+        name: "Herrskapsdrevet", 
         coordinates: [
-          // Southern half of Bergvik property
-          { latitude: 59.282313, longitude: 18.363496 },
-          { latitude: 59.280337, longitude: 18.366996 },
-          { latitude: 59.276189, longitude: 18.371597 },
-          { latitude: 59.275691, longitude: 18.37152 },
-          { latitude: 59.272657, longitude: 18.377073 },
-          { latitude: 59.274321, longitude: 18.381822 },
-          { latitude: 59.271535, longitude: 18.393523 },
-          { latitude: 59.269114, longitude: 18.401525 },
-          { latitude: 59.268638, longitude: 18.408079 },
-          { latitude: 59.269917, longitude: 18.411029 },
-          { latitude: 59.268254, longitude: 18.416881 },
-          { latitude: 59.270079, longitude: 18.423635 },
-          { latitude: 59.27605560064646, longitude: 18.42716217041016 },
-          { latitude: 59.27956350704184, longitude: 18.421840667724613 },
-          { latitude: 59.28272031381474, longitude: 18.422012329101566 },
-          { latitude: 59.28473700934552, longitude: 18.42063903808594 },
-          { latitude: 59.285876827885154, longitude: 18.415489196777347 },
-          { latitude: 59.286282, longitude: 18.409639 },
-          { latitude: 59.287162, longitude: 18.406069 },
-          { latitude: 59.288635, longitude: 18.404837 },
-          { latitude: 59.289196, longitude: 18.400788 },
-          { latitude: 59.289937, longitude: 18.400823 },
-          { latitude: 59.289626, longitude: 18.405751 },
-          { latitude: 59.290029, longitude: 18.410325 },
-          { latitude: 59.289652, longitude: 18.413035 },
-          { latitude: 59.289723, longitude: 18.431087 },
-          { latitude: 59.292921, longitude: 18.430896 },
-          { latitude: 59.29374, longitude: 18.435493 },
-          { latitude: 59.295873, longitude: 18.440347 },
-          { latitude: 59.297746, longitude: 18.439293 },
-          { latitude: 59.299821, longitude: 18.423001 },
-          { latitude: 59.301516, longitude: 18.420348 },
-          { latitude: 59.301137, longitude: 18.419022 },
-          { latitude: 59.301634, longitude: 18.417695 },
-          { latitude: 59.303901, longitude: 18.403221 },
-          { latitude: 59.305105, longitude: 18.402971 },
-          { latitude: 59.306354, longitude: 18.387959 },
-          // Division line back to southern boundary
-          { latitude: 59.300000, longitude: 18.385000 },
-          { latitude: 59.290000, longitude: 18.390000 },
-          { latitude: 59.282313, longitude: 18.380000 }
+          { latitude: 59.278117, longitude: 18.376393 },
+          { latitude: 59.276626, longitude: 18.380342 },
+          { latitude: 59.274367, longitude: 18.38165 },
+          { latitude: 59.272679, longitude: 18.377059 },
+          { latitude: 59.275546, longitude: 18.371984 },
+          { latitude: 59.277733, longitude: 18.370042 },
+          { latitude: 59.277508, longitude: 18.373818 }
+        ]
+      },
+      {
+        name: "Vinterkärret",
+        coordinates: [
+          { latitude: 59.287543, longitude: 18.391929 },
+          { latitude: 59.286162, longitude: 18.392808 },
+          { latitude: 59.27895, longitude: 18.386006 },
+          { latitude: 59.277941, longitude: 18.3706 },
+          { latitude: 59.284321, longitude: 18.362746 },
+          { latitude: 59.289537, longitude: 18.376694 }
+        ]
+      },
+      {
+        name: "Bergvik-Askarvik",
+        coordinates: [
+          { latitude: 59.279125, longitude: 18.386049 },
+          { latitude: 59.287828, longitude: 18.392487 },
+          { latitude: 59.285899, longitude: 18.395662 },
+          { latitude: 59.279191, longitude: 18.397121 },
+          { latitude: 59.272218, longitude: 18.392401 },
+          { latitude: 59.274564, longitude: 18.381887 },
+          { latitude: 59.277525, longitude: 18.380384 },
+          { latitude: 59.278851, longitude: 18.381886 }
+        ]
+      },
+      {
+        name: "Södersved",
+        coordinates: [
+          { latitude: 59.296221, longitude: 18.403495 },
+          { latitude: 59.297613, longitude: 18.41257 },
+          { latitude: 59.296309, longitude: 18.419352 },
+          { latitude: 59.294819, longitude: 18.419266 },
+          { latitude: 59.290874, longitude: 18.422012 },
+          { latitude: 59.290085, longitude: 18.407292 },
+          { latitude: 59.290392, longitude: 18.402014 },
+          { latitude: 59.294106, longitude: 18.40342 }
+        ]
+      },
+      {
+        name: "Ponystallet",
+        coordinates: [
+          { latitude: 59.301279, longitude: 18.390259 },
+          { latitude: 59.299779, longitude: 18.398499 },
+          { latitude: 59.299669, longitude: 18.40794 },
+          { latitude: 59.302057, longitude: 18.405988 },
+          { latitude: 59.305289, longitude: 18.399786 },
+          { latitude: 59.306198, longitude: 18.388135 },
+          { latitude: 59.304927, longitude: 18.386161 }
+        ]
+      },
+      {
+        name: "Soptippen",
+        coordinates: [
+          { latitude: 59.297711, longitude: 18.368626 },
+          { latitude: 59.296451, longitude: 18.369827 },
+          { latitude: 59.293619, longitude: 18.369216 },
+          { latitude: 59.292792, longitude: 18.367274 },
+          { latitude: 59.292967, longitude: 18.361802 },
+          { latitude: 59.295739, longitude: 18.3606 }
+        ]
+      },
+      {
+        name: "Långdalen",
+        coordinates: [
+          { latitude: 59.27816, longitude: 18.396778 },
+          { latitude: 59.269828, longitude: 18.410597 },
+          { latitude: 59.26769, longitude: 18.406005 },
+          { latitude: 59.268946, longitude: 18.404181 },
+          { latitude: 59.269236, longitude: 18.404117 },
+          { latitude: 59.269378, longitude: 18.403656 },
+          { latitude: 59.269225, longitude: 18.402835 },
+          { latitude: 59.268468, longitude: 18.403176 },
+          { latitude: 59.268408, longitude: 18.402166 },
+          { latitude: 59.268652, longitude: 18.401854 },
+          { latitude: 59.269137, longitude: 18.401542 },
+          { latitude: 59.269444, longitude: 18.400984 },
+          { latitude: 59.269357, longitude: 18.400791 },
+          { latitude: 59.271199, longitude: 18.394675 }
+        ]
+      },
+      {
+        name: "Vidsjöbergen",
+        coordinates: [
+          { latitude: 59.289471, longitude: 18.393774 },
+          { latitude: 59.288794, longitude: 18.402825 },
+          { latitude: 59.286189, longitude: 18.409473 },
+          { latitude: 59.277995, longitude: 18.424657 },
+          { latitude: 59.277743, longitude: 18.425124 },
+          { latitude: 59.270146, longitude: 18.423525 },
+          { latitude: 59.268276, longitude: 18.416804 },
+          { latitude: 59.270004, longitude: 18.410769 },
+          { latitude: 59.278555, longitude: 18.397121 },
+          { latitude: 59.285789, longitude: 18.395748 },
+          { latitude: 59.287893, longitude: 18.392572 }
+        ]
+      },
+      {
+        name: "Bovikshage",
+        coordinates: [
+          { latitude: 59.299001, longitude: 18.407801 },
+          { latitude: 59.299275, longitude: 18.414968 },
+          { latitude: 59.300852, longitude: 18.421319 },
+          { latitude: 59.30335, longitude: 18.406342 },
+          { latitude: 59.301893, longitude: 18.404496 }
+        ]
+      },
+      {
+        name: "Våtängen",
+        coordinates: [
+          { latitude: 59.301315, longitude: 18.35691 },
+          { latitude: 59.301951, longitude: 18.36324 },
+          { latitude: 59.298971, longitude: 18.365064 },
+          { latitude: 59.297947, longitude: 18.363143 },
+          { latitude: 59.29712, longitude: 18.358605 },
+          { latitude: 59.298215, longitude: 18.354764 },
+          { latitude: 59.299511, longitude: 18.354023 },
+          { latitude: 59.299513, longitude: 18.354033 },
+          { latitude: 59.299608, longitude: 18.353968 },
+          { latitude: 59.300242, longitude: 18.353605 }
         ]
       }
     ]

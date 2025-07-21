@@ -78,10 +78,13 @@ export default function WelcomeOverlay({
                 </div>
               </div>
 
-              {/* Help Text - Closer to user info */}
+              {/* Help Text - Closer to user info with pulsing animation */}
               <div 
-                className="text-white font-bold text-base mb-1 text-left"
-                style={{ fontFamily: 'Rockwell, serif' }}
+                className="text-white font-bold text-base mb-1 text-left animate-pulse"
+                style={{ 
+                  fontFamily: 'Rockwell, serif',
+                  animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                }}
               >
                 Klicka nedan för att navigera till ditt pass
               </div>
@@ -94,8 +97,8 @@ export default function WelcomeOverlay({
                   fontFamily: 'Rockwell, serif',
                   fontSize: '20px',
                   borderRadius: '10px',
-                  paddingTop: '16px', // Center S1 text vertically in button
-                  paddingBottom: '16px',
+                  paddingTop: '17px', // Move S1 text down 1px
+                  paddingBottom: '15px',
                   paddingLeft: '12px',
                   paddingRight: '12px',
                   width: '100%', // Same width as help text container
