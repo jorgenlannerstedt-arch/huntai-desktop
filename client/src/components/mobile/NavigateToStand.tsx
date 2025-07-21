@@ -468,7 +468,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             ) : arrivalNotified ? (
               <div className="flex flex-col h-full px-4 py-2">
                 {/* Status Text - Left aligned */}
-                <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
                   <span>Status: </span>
                   <span 
                     className={huntMode === 'started' && statusPulseCount < 4 ? 'animate-pulse' : ''}
@@ -483,7 +483,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 {huntMode === 'waiting' ? (
                   <>
                     {/* Help text */}
-                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
+                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
                       Hur vill du använda Huntbase?
                     </div>
                     
@@ -539,7 +539,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 ) : huntMode === 'started' ? (
                   <>
                     {/* Help text */}
-                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
+                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
                       Hur vill du använda Huntbase?
                     </div>
                     
