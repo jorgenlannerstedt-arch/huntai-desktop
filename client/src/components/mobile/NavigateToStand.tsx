@@ -523,6 +523,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               zoom: 16.5, // Approximately 150m view radius
                               essential: true
                             });
+                            
+                            // Recalculate screen position after map movement
+                            setTimeout(() => {
+                              const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+                              console.log('Recalculated userScreenPosition after flyTo (waiting):', { x: screenPos.x, y: screenPos.y });
+                              setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+                            }, 1000); // Wait for flyTo animation to complete
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -568,6 +575,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               zoom: 16.5, // Approximately 150m view radius
                               essential: true
                             });
+                            
+                            // Recalculate screen position after map movement
+                            setTimeout(() => {
+                              const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
+                              console.log('Recalculated userScreenPosition after flyTo (started):', { x: screenPos.x, y: screenPos.y });
+                              setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+                            }, 1000); // Wait for flyTo animation to complete
                           }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
@@ -784,17 +798,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Wind Cone Animation - Only active when All aktivitet is selected */}
       {selectedMode === 'active' && userScreenPosition && (
-        <div className="absolute pointer-events-none z-[5]" style={{ 
-          left: '50px', 
-          right: '50px', 
-          top: '50px', 
-          bottom: '50px' 
-        }}>
+        <div className="fixed inset-0 pointer-events-none z-[5]">
           <div
             className="absolute"
             style={{
-              left: `${userScreenPosition.x - 50}px`,
-              top: `${userScreenPosition.y - 50}px`,
+              left: `${userScreenPosition.x}px`,
+              top: `${userScreenPosition.y}px`,
               transform: 'translate(-50%, -50%)',
             }}
           >
