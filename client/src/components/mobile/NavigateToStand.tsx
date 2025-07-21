@@ -286,10 +286,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const latRad = (userLocation.lat * Math.PI) / 180;
           const metersPerPixel = (40075016.686 * Math.cos(latRad)) / Math.pow(2, zoom + 8);
           
-          // Calculate pixel radii for each distance
-          const radius50m = Math.max(50 / metersPerPixel, 25);
-          const radius100m = Math.max(100 / metersPerPixel, 50);  
-          const radius200m = Math.max(200 / metersPerPixel, 100);
+          // Calculate pixel radii for each distance (no artificial minimums - let them scale naturally)
+          const radius50m = 50 / metersPerPixel;
+          const radius100m = 100 / metersPerPixel;  
+          const radius200m = 200 / metersPerPixel;
           
           console.log(`Zoom: ${zoom.toFixed(1)}, MetersPerPixel: ${metersPerPixel.toFixed(2)}, Radii: 50m=${radius50m.toFixed(0)}px, 100m=${radius100m.toFixed(0)}px, 200m=${radius200m.toFixed(0)}px`);
           
