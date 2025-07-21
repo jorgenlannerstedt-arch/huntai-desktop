@@ -458,7 +458,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     className="absolute w-16 h-16 pointer-events-none"
                     style={{
                       left: '-32px',
-                      top: `-${rangeCircleSizes.radius200m + 35}px`, // Position just outside the orange progress arc
+                      top: `-${rangeCircleSizes.radius200m + 15}px`, // Position just outside the orange progress arc, closer to center
                       transform: `rotate(${directionToPass}deg)`,
                       transition: 'transform 0.3s ease-out'
                     }}
