@@ -20,6 +20,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
+  const [huntStarted, setHuntStarted] = useState(false);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
@@ -234,6 +235,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       setDirectionToPass(bearing);
 
+      // Mock logic: When user is within 50m, consider them at the pass
+      if (distance <= 50 && !huntStarted) {
+        console.log('User has arrived at pass! Hunt starting...');
+        setHuntStarted(true);
+      }
+
       // Calculate progress percentage (closer = higher percentage)
       // Assume max distance of 500m for 0% and 0m for 100%
       const maxDistance = 500;
@@ -281,7 +288,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, mapInstance, isNavigatingToPass]);
 
-  // Fetch real weather data for wind information
+  // Fetch real weather data for wind information (throttled to prevent excessive calls)
   const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
     if (weatherLoading) return;
     
@@ -298,16 +305,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     } catch (error) {
       console.error('Failed to fetch weather data:', error);
     } finally {
-      setWeatherLoading(false);
+      // Add delay to prevent excessive API calls
+      setTimeout(() => setWeatherLoading(false), 5000);
     }
   }, [weatherLoading]);
 
-  // Fetch weather data when user location changes
+  // Fetch weather data only when hunt starts (not during navigation)
   useEffect(() => {
-    if (userLocation && isNavigatingToPass) {
+    if (userLocation && huntStarted) {
       fetchWeatherData(userLocation.lat, userLocation.lng);
     }
-  }, [userLocation, isNavigatingToPass, fetchWeatherData]);
+  }, [userLocation, huntStarted, fetchWeatherData]);
 
   // Wind particle creation and animation system
   const createWindParticle = useCallback(() => {
@@ -358,9 +366,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     windAnimationRef.current = requestAnimationFrame(animateWindParticles);
   }, [windSpeed, createWindParticle]);
 
-  // Start wind animation when navigating to pass
+  // Start wind animation only when hunt has started
   useEffect(() => {
-    if (isNavigatingToPass && userScreenPosition) {
+    if (huntStarted && userScreenPosition) {
       windAnimationRef.current = requestAnimationFrame(animateWindParticles);
 
       return () => {
@@ -369,7 +377,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         }
       };
     }
-  }, [isNavigatingToPass, userScreenPosition, animateWindParticles]);
+  }, [huntStarted, userScreenPosition, animateWindParticles]);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
@@ -703,8 +711,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </button>
       </div>
 
-      {/* Wind Particle Animation */}
-      {isNavigatingToPass && userScreenPosition && (
+      {/* Wind Particle Animation - Only during hunt */}
+      {huntStarted && userScreenPosition && (
         <div className="fixed inset-0 pointer-events-none z-[5]">
           {windParticles.map(particle => {
             // Use individual particle direction for realistic wind spread
