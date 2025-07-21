@@ -673,8 +673,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div 
                 className="absolute"
                 style={{
-                  left: `${userScreenPosition.x - 50}px`,
-                  top: `${userScreenPosition.y - 50}px`,
+                  left: selectedMode === 'active' 
+                    ? `${(window.innerWidth / 2) - 50}px`
+                    : `${userScreenPosition.x - 50}px`,
+                  top: selectedMode === 'active' 
+                    ? `${(window.innerHeight / 2) - 50}px`
+                    : `${userScreenPosition.y - 50}px`,
                   transform: 'translate(-50%, -50%)'
                 }}
               >
@@ -846,8 +850,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div
             className="absolute"
             style={{
-              left: `${userScreenPosition.x}px`,
-              top: `${userScreenPosition.y}px`,
+              left: selectedMode === 'active' 
+                ? `${window.innerWidth / 2}px`
+                : `${userScreenPosition.x}px`,
+              top: selectedMode === 'active' 
+                ? `${window.innerHeight / 2}px`
+                : `${userScreenPosition.y}px`,
               transform: 'translate(-50%, -50%)'
             }}
           >
