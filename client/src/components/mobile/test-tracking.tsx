@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useParticipantTracking } from '@/hooks/use-participant-tracking';
-import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
+import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 
 interface TestTrackingProps {
   huntId: number;
@@ -162,7 +162,19 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
   };
 
   const handleNavigateToPass = () => {
-    // Navigate to assigned pass
+    console.log('Navigation to pass:', testHuntData.assignedPass);
+    // Find the assigned hunting stand coordinates
+    const assignedStand = testHuntData.huntingStands.find(stand => 
+      stand.name === testHuntData.assignedPass
+    );
+    if (assignedStand) {
+      console.log('Found assigned stand:', assignedStand);
+      // This would trigger navigation to the stand coordinates
+      alert(`Navigering till ${testHuntData.assignedPass}\nKoordinater: ${assignedStand.latitude}, ${assignedStand.longitude}`);
+    } else {
+      console.log('Stand not found for:', testHuntData.assignedPass);
+      alert(`Jaktpass ${testHuntData.assignedPass} hittades inte i standlistan`);
+    }
   };
 
   // Show full hunting interface with error boundary
@@ -182,9 +194,11 @@ export function TestTracking({ huntId, userId }: TestTrackingProps) {
         }}>
           TestTracking Loaded
         </div>
-        <HuntNavigationSimple 
+        <MapboxHuntNavigation 
           user={testUser}
           huntData={testHuntData}
+          onMenuToggle={handleMenuToggle}
+          onNavigateToPass={handleNavigateToPass}
         />
       
       {/* Debug panel - can be toggled off for production */}
