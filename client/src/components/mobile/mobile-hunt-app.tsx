@@ -68,17 +68,17 @@ export default function MobileHuntApp({ huntId, userId }: MobileHuntAppProps) {
     }
   }, [toast]);
 
-  const { data: huntData } = useQuery({
+  const { data: huntData = {} } = useQuery({
     queryKey: [`/api/mobile-hunt/${huntId}`],
     enabled: !!huntId,
   });
 
-  const { data: myAssignments } = useQuery({
+  const { data: myAssignments = {} } = useQuery({
     queryKey: [`/api/mobile-hunt/${huntId}/my-assignments`],
     enabled: !!huntId,
   });
 
-  const { data: activeHunters } = useQuery({
+  const { data: activeHunters = [] } = useQuery({
     queryKey: [`/api/mobile-hunt/${huntId}/active-hunters`],
     enabled: !!huntId,
     refetchInterval: 5000, // Update every 5 seconds
