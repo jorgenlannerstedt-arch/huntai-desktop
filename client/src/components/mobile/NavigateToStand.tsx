@@ -184,9 +184,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               .extend(magnusCoords)
               .extend(s1Location);
             
-            // Use special padding for overview screen to account for camouflage box
+            // Standard padding for overview screen
             mapInstance.fitBounds(bounds, {
-              padding: { top: 180, bottom: 120, left: 80, right: 80 }, // Account for camouflage box on overview only
+              padding: { top: 50, bottom: 50, left: 50, right: 50 }, // Standard padding, no camouflage offset
               maxZoom: 14, // Prevent excessive zooming
               duration: 1000
             });
@@ -582,10 +582,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                         onClick={() => {
-                          console.log('User selected active mode - no map changes');
+                          console.log('User selected active mode - started state - switching to outdoors');
                           setSelectedMode('active');
                           setHuntMode('selected');
-                          // No automatic map style or positioning changes
+                          
+                          // Switch to outdoor view for better hunting visibility
+                          if (mapInstance && userLocation) {
+                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            // No automatic centering - allow free map panning
+                          }
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
