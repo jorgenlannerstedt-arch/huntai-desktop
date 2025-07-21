@@ -11,9 +11,18 @@ const BERGVIK_COORDS: [number, number] = [18.388554, 59.290707];
 interface MapboxHuntingMapProps {
   className?: string;
   propertyId?: number;
+  userLocation?: {lat: number; lng: number} | null;
+  deviceHeading?: number;
+  onMapReady?: (map: mapboxgl.Map) => void;
 }
 
-export default function MapboxHuntingMap({ className = "", propertyId = 1 }: MapboxHuntingMapProps) {
+export default function MapboxHuntingMap({ 
+  className = "", 
+  propertyId = 1, 
+  userLocation, 
+  deviceHeading = 0,
+  onMapReady 
+}: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -144,6 +153,11 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
         if (map.current) {
           addPropertyToMap(bergvikProperty);
         }
+
+        // Notify parent component that map is ready
+        if (onMapReady && map.current) {
+          onMapReady(map.current);
+        }
       });
 
       map.current.on('error', (e) => {
@@ -172,6 +186,70 @@ export default function MapboxHuntingMap({ className = "", propertyId = 1 }: Map
       addPropertyToMap(bergvikProperty);
     }
   }, [mapLoaded]);
+
+  // Update user location marker
+  useEffect(() => {
+    if (map.current && mapLoaded && userLocation) {
+      // Remove existing user marker
+      const existingMarker = document.querySelector('.user-location-marker');
+      if (existingMarker) {
+        existingMarker.remove();
+      }
+
+      // Add new user location marker with direction indicator
+      const markerElement = document.createElement('div');
+      markerElement.className = 'user-location-marker';
+      markerElement.innerHTML = `
+        <div style="
+          position: relative;
+          width: 20px; 
+          height: 20px;
+        ">
+          <!-- Blue accuracy circle -->
+          <div style="
+            background-color: rgba(59, 130, 246, 0.2);
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+          "></div>
+          
+          <!-- Direction indicator (pie slice) -->
+          <div style="
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 50px;
+            height: 50px;
+            background: conic-gradient(from ${deviceHeading - 30}deg, rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 60deg, transparent 60deg);
+            border-radius: 50%;
+            z-index: 1;
+          "></div>
+          
+          <!-- Center blue dot -->
+          <div style="
+            background-color: #3b82f6; 
+            width: 16px; 
+            height: 16px; 
+            border-radius: 50%; 
+            border: 3px solid white; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            z-index: 2;
+          "></div>
+        </div>
+      `;
+
+      new mapboxgl.Marker(markerElement)
+        .setLngLat([userLocation.lng, userLocation.lat])
+        .addTo(map.current);
+    }
+  }, [userLocation, deviceHeading, mapLoaded]);
 
   const changeMapStyle = (style: string) => {
     if (map.current && mapLoaded) {

@@ -1,5 +1,5 @@
 import { ChevronUp, Eye, MapPin } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 
@@ -10,13 +10,20 @@ interface NavigateToStandProps {
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showViewOptions, setShowViewOptions] = useState(false);
   const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
+  const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
+  const [deviceHeading, setDeviceHeading] = useState(0);
 
-  const findMyLocation = () => {
+  const findMyLocation = (centerMap = true) => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          console.log('Got location:', position.coords);
-          // Here you would typically center the map on user's location
+          const newLocation = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          setUserLocation(newLocation);
+          console.log('Got location:', newLocation);
+          // TODO: Center map on user location if centerMap is true
         },
         (error) => {
           console.error('Location error:', error);
@@ -25,11 +32,58 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       );
     }
   };
+
+  // Device orientation tracking for direction indicator
+  useEffect(() => {
+    const handleDeviceOrientation = (event: DeviceOrientationEvent) => {
+      if (event.alpha !== null) {
+        setDeviceHeading(360 - event.alpha); // Adjust for Mapbox coordinate system
+      }
+    };
+
+    // Request permission for iOS devices
+    if (typeof (DeviceOrientationEvent as any).requestPermission === 'function') {
+      (DeviceOrientationEvent as any).requestPermission()
+        .then((response: string) => {
+          if (response === 'granted') {
+            window.addEventListener('deviceorientation', handleDeviceOrientation);
+          }
+        })
+        .catch(console.error);
+    } else {
+      // Non-iOS devices
+      window.addEventListener('deviceorientation', handleDeviceOrientation);
+    }
+
+    return () => {
+      window.removeEventListener('deviceorientation', handleDeviceOrientation);
+    };
+  }, []);
+
+  // Load user location on component mount
+  useEffect(() => {
+    findMyLocation(false);
+  }, []);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
       <div className="absolute inset-0">
-        <MapboxHuntingMap className="w-full h-full" propertyId={1} />
+        <MapboxHuntingMap 
+          className="w-full h-full" 
+          propertyId={1} 
+          userLocation={userLocation}
+          deviceHeading={deviceHeading}
+          onMapReady={(mapInstance) => {
+            // Center map on user location if available
+            if (userLocation) {
+              mapInstance.flyTo({
+                center: [userLocation.lng, userLocation.lat],
+                zoom: 15,
+                duration: 1000
+              });
+            }
+          }}
+        />
       </div>
 
       {/* Bottom Navigation Bar */}
@@ -115,7 +169,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         {/* Find My Location Button */}
         <button
           className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-          onClick={findMyLocation}
+          onClick={() => findMyLocation(true)}
           title="Find My Location"
         >
           <MapPin className="w-6 h-6 text-black" />
