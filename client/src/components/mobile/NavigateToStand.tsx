@@ -257,19 +257,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 : 'opacity-0 translate-x-8 scale-95 pointer-events-none'
             }`}
             style={{
-              borderTopRightRadius: '23px',
-              borderBottomRightRadius: '23px'
-            }}
-            style={{
               top: '50%',
               left: '50%',
               transform: showViewOptions ? 'translate(0, -50%)' : 'translate(-8px, -50%)',
               width: showViewOptions ? '140px' : '0px',
               height: '46px',
-              zIndex: 9
+              zIndex: 9,
+              borderTopRightRadius: '23px',
+              borderBottomRightRadius: '23px'
             }}
           >
-            <div className="flex items-center justify-end w-full px-4 gap-3 ml-8">
+            <div className="flex items-center justify-end w-full px-3 gap-2 ml-4">
               {/* Text labels toggle */}
               <button
                 onClick={() => setShowTextLabels(!showTextLabels)}
