@@ -206,14 +206,22 @@ export default function HuntNavigation({
         const isIOS = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad');
         const isSafari = navigator.userAgent.includes('Safari') && !navigator.userAgent.includes('Chrome');
         
-        // Use heading directly for safety-critical accuracy
-        let adjustedHeading = heading;
+        // Invert heading for correct needle direction (needle points where you're looking)
+        let adjustedHeading = 360 - heading;
         
-        // Throttle updates to once every 300ms for ultra-smooth rotation
+        // Ultra-aggressive smoothing to eliminate flickering
         const now = Date.now();
-        if (now - lastHeadingUpdate > 300) {
-          setLastHeadingUpdate(now);
-          setDeviceHeading(adjustedHeading);
+        if (now - lastHeadingUpdate > 500) { // Slower updates
+          // Only update if change is significant (>5 degrees) to reduce jitter
+          setDeviceHeading(prev => {
+            const diff = Math.abs(adjustedHeading - prev);
+            const normalizedDiff = Math.min(diff, 360 - diff); // Handle wrap-around
+            if (normalizedDiff > 5) {
+              setLastHeadingUpdate(now);
+              return adjustedHeading;
+            }
+            return prev;
+          });
         }
         
         // Enhanced cross-platform compass debugging
@@ -1674,7 +1682,7 @@ export default function HuntNavigation({
                 className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none"
                 style={{
                   transform: `translate(-50%, -50%) rotate(${deviceHeading}deg)`,
-                  transition: 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Ultra smooth transition
+                  transition: 'transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)' // Slower, smoother transition
                 }}
               >
                 {/* Single direction needle - wide base, narrow tip */}
