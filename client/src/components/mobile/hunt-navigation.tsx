@@ -552,25 +552,15 @@ export default function HuntNavigation({
   }, [huntStarted, userScreenPosition, windDirection, windSpeed]);
 
   const findMyLocation = (isInitial = false) => {
+    console.log('[GPS-DISABLED] Location requests disabled in legacy hunt-navigation component');
+    // GPS functionality disabled - using MapboxHuntNavigation instead
+    return;
+  };
+
+  // DISABLED: Old GPS function code kept for reference but commented out
+  /*
+  const findMyLocationOLD = (isInitial = false) => {
     if (navigator.geolocation) {
-      // Enhanced cross-platform GPS settings
-      const isPowerSave = huntbaseMode === 'minimal';
-      const isHighFrequency = huntbaseMode === 'full';
-      const isIOS = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad');
-      
-      const options = {
-        enableHighAccuracy: true, // Always use high accuracy for hunting safety
-        timeout: isIOS ? 30000 : (isPowerSave ? 20000 : (isHighFrequency ? 8000 : 10000)),
-        maximumAge: isIOS ? 5000 : (isPowerSave ? 60000 : (isHighFrequency ? 0 : 10000))
-      };
-
-      console.log(`[GPS-REQUEST] Starting location request with options:`, {
-        device: isIOS ? 'iOS' : 'Other',
-        options: options,
-        huntbaseMode: huntbaseMode,
-        isInitial: isInitial
-      });
-
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const newLocation = {
@@ -763,34 +753,9 @@ export default function HuntNavigation({
   };
 
   const startGPSTracking = () => {
-    // Clear existing interval
-    if (gpsUpdateInterval) {
-      clearInterval(gpsUpdateInterval);
-    }
-
-    // Set update frequency based on Huntbase mode
-    let updateFrequency;
-    let description;
-    
-    switch (huntbaseMode) {
-      case 'minimal': // "Stör ej" - Only essential updates
-        updateFrequency = 60000; // 1 minute - minimal battery use
-        description = '60s intervals (Stör ej)';
-        break;
-      case 'full': // "Visa alla aktiviteter" - High frequency for live tracking
-        updateFrequency = 3000; // 3 seconds - live dog/hunter tracking
-        description = '3s intervals (Live tracking)';
-        break;
-      default: // Navigation mode - balanced
-        updateFrequency = 5000; // 5 seconds - standard navigation
-        description = '5s intervals (Navigation)';
-    }
-    
-    const interval = setInterval(() => {
-      findMyLocation(true); // Use true to prevent map centering during GPS tracking
-    }, updateFrequency);
-    
-    setGpsUpdateInterval(interval);
+    console.log('[GPS-DISABLED] GPS tracking disabled in legacy hunt-navigation component');
+    // GPS tracking functionality disabled - using MapboxHuntNavigation instead
+    return;
     // GPS tracking started
   };
 
