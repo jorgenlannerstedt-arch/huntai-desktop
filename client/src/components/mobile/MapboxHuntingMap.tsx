@@ -178,7 +178,7 @@ export default function MapboxHuntingMap({
         labelElement.innerHTML = `
           <div style="
             position: absolute;
-            top: 19px;
+            top: 17px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(0, 0, 0, 0.6);

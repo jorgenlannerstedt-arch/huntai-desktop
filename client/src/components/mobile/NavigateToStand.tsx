@@ -249,23 +249,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <Eye className="w-6 h-6 text-black" />
           </button>
           
-          {/* Horizontal Options Bar */}
+          {/* Horizontal Options Bar - Positioned under Eye circle */}
           <div 
-            className={`absolute flex items-center gap-3 bg-white rounded-r-lg shadow-lg transition-all duration-500 ease-out overflow-hidden ${
+            className={`absolute flex items-center justify-end bg-white rounded-r-lg shadow-lg transition-all duration-500 ease-out overflow-hidden ${
               showViewOptions 
                 ? 'opacity-100 translate-x-0 scale-100' 
                 : 'opacity-0 translate-x-8 scale-95 pointer-events-none'
             }`}
             style={{
               top: '50%',
-              left: '100%',
-              transform: showViewOptions ? 'translate(0, -50%)' : 'translate(-8px, -50%)',
-              width: showViewOptions ? 'auto' : '0px',
+              left: '50%',
+              transform: showViewOptions ? 'translate(-24px, -50%)' : 'translate(-16px, -50%)',
+              width: showViewOptions ? '200px' : '0px',
               height: '46px',
-              zIndex: 10
+              zIndex: 9
             }}
           >
-            <div className="flex items-center gap-2 px-6 pr-8">
+            <div className="flex items-center gap-2 px-4 justify-end w-full">
               {/* Text labels toggle */}
               <button
                 onClick={() => setShowTextLabels(!showTextLabels)}
