@@ -24,6 +24,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
+  const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius100m: number, radius200m: number}>({ radius100m: 100, radius200m: 200 });
 
   // Mock hunt data for welcome overlay
   const currentHunt = {
@@ -234,24 +235,38 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, isNavigatingToPass]);
 
-  // Update user screen position when map moves or user location changes
+  // Update user screen position and range circle sizes when map moves or zooms
   useEffect(() => {
     if (userLocation && mapInstance && isNavigatingToPass) {
-      const updateUserScreenPosition = () => {
+      const updatePositionAndRanges = () => {
         const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
         setUserScreenPosition({ x: screenPos.x, y: screenPos.y });
+
+        // Calculate pixel distances for 100m and 200m at current zoom level
+        // Create points 100m and 200m north of user location
+        const metersPerDegree = 111320; // Approximate meters per degree at equator
+        const lat100m = userLocation.lat + (100 / metersPerDegree);
+        const lat200m = userLocation.lat + (200 / metersPerDegree);
+        
+        const user100mPoint = mapInstance.project([userLocation.lng, lat100m]);
+        const user200mPoint = mapInstance.project([userLocation.lng, lat200m]);
+        
+        const radius100m = Math.abs(screenPos.y - user100mPoint.y);
+        const radius200m = Math.abs(screenPos.y - user200mPoint.y);
+        
+        setRangeCircleSizes({ radius100m, radius200m });
       };
 
-      // Update position immediately
-      updateUserScreenPosition();
+      // Update position and ranges immediately
+      updatePositionAndRanges();
 
-      // Update position when map moves
-      mapInstance.on('move', updateUserScreenPosition);
-      mapInstance.on('zoom', updateUserScreenPosition);
+      // Update when map moves or zooms
+      mapInstance.on('move', updatePositionAndRanges);
+      mapInstance.on('zoom', updatePositionAndRanges);
 
       return () => {
-        mapInstance.off('move', updateUserScreenPosition);
-        mapInstance.off('zoom', updateUserScreenPosition);
+        mapInstance.off('move', updatePositionAndRanges);
+        mapInstance.off('zoom', updatePositionAndRanges);
       };
     }
   }, [userLocation, mapInstance, isNavigatingToPass]);
@@ -346,10 +361,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <div 
                     className="absolute border-2 border-white rounded-full"
                     style={{
-                      width: '200px',
-                      height: '200px',
-                      left: '-100px',
-                      top: '-100px',
+                      width: `${rangeCircleSizes.radius100m * 2}px`,
+                      height: `${rangeCircleSizes.radius100m * 2}px`,
+                      left: `-${rangeCircleSizes.radius100m}px`,
+                      top: `-${rangeCircleSizes.radius100m}px`,
                       boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
                     }}
                   >
@@ -372,10 +387,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <div 
                     className="absolute border-2 border-white rounded-full"
                     style={{
-                      width: '400px',
-                      height: '400px',
-                      left: '-200px',
-                      top: '-200px',
+                      width: `${rangeCircleSizes.radius200m * 2}px`,
+                      height: `${rangeCircleSizes.radius200m * 2}px`,
+                      left: `-${rangeCircleSizes.radius200m}px`,
+                      top: `-${rangeCircleSizes.radius200m}px`,
                       boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
                     }}
                   >
@@ -398,23 +413,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <div 
                     className="absolute"
                     style={{
-                      width: '440px',
-                      height: '440px',
-                      left: '-220px',
-                      top: '-220px'
+                      width: `${(rangeCircleSizes.radius200m + 20) * 2}px`,
+                      height: `${(rangeCircleSizes.radius200m + 20) * 2}px`,
+                      left: `-${rangeCircleSizes.radius200m + 20}px`,
+                      top: `-${rangeCircleSizes.radius200m + 20}px`
                     }}
                   >
                     <svg 
-                      width="440" 
-                      height="440" 
+                      width={`${(rangeCircleSizes.radius200m + 20) * 2}`} 
+                      height={`${(rangeCircleSizes.radius200m + 20) * 2}`} 
                       className="absolute inset-0"
                       style={{ transform: `rotate(${directionToPass - 90}deg)` }}
                     >
                       {/* Background ring */}
                       <circle
-                        cx="220"
-                        cy="220"
-                        r="210"
+                        cx={rangeCircleSizes.radius200m + 20}
+                        cy={rangeCircleSizes.radius200m + 20}
+                        r={rangeCircleSizes.radius200m + 10}
                         fill="none"
                         stroke="rgba(255,255,255,0.3)"
                         strokeWidth="4"
@@ -422,14 +437,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       
                       {/* Progress ring */}
                       <circle
-                        cx="220"
-                        cy="220"
-                        r="210"
+                        cx={rangeCircleSizes.radius200m + 20}
+                        cy={rangeCircleSizes.radius200m + 20}
+                        r={rangeCircleSizes.radius200m + 10}
                         fill="none"
                         stroke="#f97316"
                         strokeWidth="6"
                         strokeLinecap="round"
-                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 210} ${2 * Math.PI * 210}`}
+                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * (rangeCircleSizes.radius200m + 10)} ${2 * Math.PI * (rangeCircleSizes.radius200m + 10)}`}
                         strokeDashoffset="0"
                         style={{
                           transition: 'stroke-dasharray 0.3s ease-out'
@@ -440,20 +455,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   
                   {/* Arrow pointing to target */}
                   <div 
-                    className="absolute w-12 h-12 pointer-events-none"
+                    className="absolute w-16 h-16 pointer-events-none"
                     style={{
-                      left: '-24px',
-                      top: '-245px', // Position just outside the tighter outer ring
+                      left: '-32px',
+                      top: `-${rangeCircleSizes.radius200m + 50}px`, // Position just outside the outer ring
                       transform: `rotate(${directionToPass}deg)`,
                       transition: 'transform 0.3s ease-out'
                     }}
                   >
-                    <svg width="48" height="48" viewBox="0 0 48 48" className="drop-shadow-lg">
+                    <svg width="64" height="64" viewBox="0 0 64 64" className="drop-shadow-lg">
                       <path 
-                        d="M24 4 L30 16 L24 12 L18 16 Z" 
+                        d="M32 6 L40 22 L32 16 L24 22 Z" 
                         fill="#f97316" 
                         stroke="white" 
-                        strokeWidth="2"
+                        strokeWidth="3"
                       />
                     </svg>
                   </div>
