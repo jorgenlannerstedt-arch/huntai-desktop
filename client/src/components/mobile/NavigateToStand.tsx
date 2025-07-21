@@ -186,9 +186,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [mapInstance, shouldCenterOnUser]);
 
-  // Reset centering mode after some time or when user interacts with map
+  // Reset centering mode after some time (but not during navigation)
   useEffect(() => {
-    if (shouldCenterOnUser) {
+    if (shouldCenterOnUser && !isNavigatingToPass) {
       const timer = setTimeout(() => {
         setShouldCenterOnUser(false);
         console.log('Reset to default view showing both Magnus and S1');
@@ -196,7 +196,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       return () => clearTimeout(timer);
     }
-  }, [shouldCenterOnUser]);
+  }, [shouldCenterOnUser, isNavigatingToPass]);
 
   // Calculate distance and direction to S1 pass
   useEffect(() => {
@@ -328,7 +328,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       top: '-100px',
                       boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
                     }}
-                  />
+                  >
+                    {/* 100m Label */}
+                    <div 
+                      className="absolute text-white text-sm font-bold"
+                      style={{
+                        top: '-20px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        textShadow: '0 1px 3px rgba(0,0,0,0.8)',
+                        fontFamily: 'Rockwell, serif'
+                      }}
+                    >
+                      100m
+                    </div>
+                  </div>
                   
                   {/* 200m Circle */}
                   <div 
@@ -340,29 +354,43 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       top: '-200px',
                       boxShadow: '0 0 10px rgba(255,255,255,0.5), inset 0 0 10px rgba(255,255,255,0.2)'
                     }}
-                  />
+                  >
+                    {/* 200m Label */}
+                    <div 
+                      className="absolute text-white text-sm font-bold"
+                      style={{
+                        top: '-20px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        textShadow: '0 1px 3px rgba(0,0,0,0.8)',
+                        fontFamily: 'Rockwell, serif'
+                      }}
+                    >
+                      200m
+                    </div>
+                  </div>
                   
                   {/* Progress Ring - Outer Circle with Orange Progress Line */}
                   <div 
                     className="absolute"
                     style={{
-                      width: '450px',
-                      height: '450px',
-                      left: '-225px',
-                      top: '-225px'
+                      width: '480px',
+                      height: '480px',
+                      left: '-240px',
+                      top: '-240px'
                     }}
                   >
                     <svg 
-                      width="450" 
-                      height="450" 
+                      width="480" 
+                      height="480" 
                       className="absolute inset-0"
                       style={{ transform: `rotate(${directionToPass - 90}deg)` }}
                     >
                       {/* Background ring */}
                       <circle
-                        cx="225"
-                        cy="225"
-                        r="220"
+                        cx="240"
+                        cy="240"
+                        r="235"
                         fill="none"
                         stroke="rgba(255,255,255,0.3)"
                         strokeWidth="4"
@@ -370,14 +398,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       
                       {/* Progress ring */}
                       <circle
-                        cx="225"
-                        cy="225"
-                        r="220"
+                        cx="240"
+                        cy="240"
+                        r="235"
                         fill="none"
                         stroke="#f97316"
                         strokeWidth="6"
                         strokeLinecap="round"
-                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 220} ${2 * Math.PI * 220}`}
+                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 235} ${2 * Math.PI * 235}`}
                         strokeDashoffset="0"
                         style={{
                           transition: 'stroke-dasharray 0.3s ease-out'
@@ -388,20 +416,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   
                   {/* Arrow pointing to target */}
                   <div 
-                    className="absolute w-8 h-8 pointer-events-none"
+                    className="absolute w-12 h-12 pointer-events-none"
                     style={{
-                      left: '-16px',
-                      top: '-240px', // Position just outside the outer ring
+                      left: '-24px',
+                      top: '-270px', // Position just outside the outer ring
                       transform: `rotate(${directionToPass}deg)`,
                       transition: 'transform 0.3s ease-out'
                     }}
                   >
-                    <svg width="32" height="32" viewBox="0 0 32 32" className="drop-shadow-lg">
+                    <svg width="48" height="48" viewBox="0 0 48 48" className="drop-shadow-lg">
                       <path 
-                        d="M16 2 L20 10 L16 8 L12 10 Z" 
+                        d="M24 4 L30 16 L24 12 L18 16 Z" 
                         fill="#f97316" 
                         stroke="white" 
-                        strokeWidth="1"
+                        strokeWidth="2"
                       />
                     </svg>
                   </div>
