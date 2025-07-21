@@ -424,31 +424,68 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="absolute inset-0 z-40 pointer-events-none">
           {/* Navigation Info Box - Top Center */}
           <div 
-            className="absolute top-0 left-0 right-0 flex items-center justify-between z-50"
+            className={`absolute top-0 left-0 right-0 z-50 ${distanceToPass <= 100 ? 'animate-bounce' : ''}`}
             style={{
               backgroundImage: `url(${CammoBackground})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               width: 'calc(100vw + 2px)',
               left: '-1px',
-              height: '100px',
+              height: distanceToPass <= 100 ? '140px' : '100px', // Taller when close to pass
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
               paddingLeft: '24px',
               paddingRight: '24px',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
+              boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+              transition: 'height 0.3s ease-in-out'
             }}
           >
-            {/* Left: Navigation Text */}
-            <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-              <span className="text-base">Navigerar till: </span>
-              <span className="text-base font-bold">{currentHunt.passName}</span>
-            </div>
-            
-            {/* Right: Distance */}
-            <div className="text-white text-right">
-              <span className="text-xl font-bold">{distanceToPass}m</span>
-            </div>
+            {/* Navigation Text */}
+            {distanceToPass > 100 ? (
+              <div className="flex items-center justify-between h-full">
+                {/* Left: Navigation Text */}
+                <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                  <span className="text-base">Navigerar till: </span>
+                  <span className="text-base font-bold">{currentHunt.passName}</span>
+                </div>
+                
+                {/* Right: Distance */}
+                <div className="text-white text-right">
+                  <span className="text-xl font-bold">{distanceToPass}m</span>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center h-full text-center">
+                {/* Help text when close */}
+                <div className="text-white mb-3" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                  Ser du {currentHunt.passName}?
+                </div>
+                
+                {/* Ja/Nej buttons */}
+                <div className="flex gap-4">
+                  <button
+                    className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                    onClick={() => {
+                      console.log('User confirmed they can see the pass');
+                      setArrivalNotified(true);
+                    }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}
+                  >
+                    Ja
+                  </button>
+                  <button
+                    className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                    onClick={() => {
+                      console.log('User cannot see the pass yet');
+                      // Keep navigating - don't mark as arrived
+                    }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}
+                  >
+                    Nej
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
           
           {/* Range Circles - Always Centered on User Location */}
@@ -727,43 +764,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </button>
         )}
 
-        {/* Pass Visibility Check - Show when close to pass */}
-        {distanceToPass <= 100 && !arrivalNotified && (
-          <div 
-            className="px-4 py-3 rounded-lg font-bold mt-4 text-center animate-bounce"
-            style={{
-              backgroundImage: `url(${CammoBackground})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center'
-            }}
-          >
-            <div className="text-white" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
-              Ser du {currentHunt.passName}?
-            </div>
-            <div className="flex gap-3 mt-2 justify-center">
-              <button
-                className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-bold pointer-events-auto"
-                onClick={() => {
-                  console.log('User confirmed they can see the pass');
-                  setArrivalNotified(true);
-                }}
-                style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}
-              >
-                Ja
-              </button>
-              <button
-                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-bold pointer-events-auto"
-                onClick={() => {
-                  console.log('User cannot see the pass yet');
-                  // Keep navigating - don't mark as arrived
-                }}
-                style={{ fontFamily: 'Rockwell, serif', fontSize: '12px' }}
-              >
-                Nej
-              </button>
-            </div>
-          </div>
-        )}
+
 
         {/* Arrival Status - Show when arrived */}
         {arrivalNotified && !huntStarted && (
