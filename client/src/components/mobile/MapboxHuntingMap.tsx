@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import { Eye, Type, Mountain, Sun } from 'lucide-react';
 
 // Get Mapbox token from environment
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
@@ -36,6 +37,9 @@ export default function MapboxHuntingMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentStyle, setCurrentStyle] = useState('mapbox://styles/mapbox/outdoors-v12');
+  const [showLabels, setShowLabels] = useState(true);
+  const [mapStyle, setMapStyle] = useState<'outdoors' | 'terrain' | 'light'>('outdoors');
+  const [showEyeStrip, setShowEyeStrip] = useState(false);
 
   // Mock hunt data
   const currentHunt = {
@@ -64,14 +68,7 @@ export default function MapboxHuntingMap({
   // Current user's assigned pass (S1) - Magnus is not in participants list
   const userAssignedPass = { name: "Magnus Svensson", assignedPass: "S1", latitude: 59.285876, longitude: 18.395489 };
 
-  const mapStyles = [
-    { name: 'Outdoors', style: 'mapbox://styles/mapbox/outdoors-v12' },
-    { name: 'Satellite', style: 'mapbox://styles/mapbox/satellite-v9' },
-    { name: 'Streets', style: 'mapbox://styles/mapbox/streets-v12' },
-    { name: 'Light', style: 'mapbox://styles/mapbox/light-v11' },
-    { name: 'Dark', style: 'mapbox://styles/mapbox/dark-v11' },
-    { name: 'Terrain', style: 'mapbox://styles/mapbox/satellite-streets-v12' }
-  ];
+
 
   // Add hunters and Hundförare to map
   const addHuntersToMap = useCallback(() => {
@@ -139,8 +136,39 @@ export default function MapboxHuntingMap({
           </div>
         `))
         .addTo(map.current!);
+
+      // Add text label below hunter marker (if showLabels is true)
+      if (showLabels) {
+        const labelElement = document.createElement('div');
+        labelElement.className = 'hunter-label';
+        labelElement.innerHTML = `
+          <div style="
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            pointer-events: none;
+          ">
+            <div style="font-size: 12px; font-weight: 500;">${participant.name}</div>
+            <div style="font-size: 10px; opacity: 0.8;">${participant.assignedPass}</div>
+          </div>
+        `;
+
+        new mapboxgl.Marker({ element: labelElement })
+          .setLngLat([participant.longitude, participant.latitude])
+          .addTo(map.current!);
+      }
     });
-  }, [currentHunt]);
+  }, [currentHunt, showLabels]);
 
   // Add user location marker when location is available
   useEffect(() => {
@@ -694,6 +722,34 @@ export default function MapboxHuntingMap({
     );
   }
 
+  // Map style configuration
+  const availableMapStyles = {
+    outdoors: 'mapbox://styles/mapbox/outdoors-v12',
+    terrain: 'mapbox://styles/mapbox/satellite-streets-v12',
+    light: 'mapbox://styles/mapbox/light-v11'
+  };
+
+  // Toggle map style
+  const toggleMapStyle = () => {
+    const styles = ['outdoors', 'terrain', 'light'] as const;
+    const currentIndex = styles.indexOf(mapStyle);
+    const nextIndex = (currentIndex + 1) % styles.length;
+    const newStyle = styles[nextIndex];
+    
+    setMapStyle(newStyle);
+    
+    if (map.current) {
+      map.current.setStyle(availableMapStyles[newStyle]);
+      // Re-add all data when style changes
+      map.current.once('style.load', () => {
+        if (map.current) {
+          addPropertyToMap(bergvikProperty);
+          addHuntersToMap();
+        }
+      });
+    }
+  };
+
   return (
     <div className={`relative ${className}`}>
       <div ref={mapContainer} className="w-full h-full" />
@@ -708,7 +764,43 @@ export default function MapboxHuntingMap({
         </div>
       )}
 
+      {/* Eye button and toggle strip */}
+      <div className="absolute bottom-4 right-4 z-50">
+        {/* Eye button */}
+        <button
+          onClick={() => setShowEyeStrip(!showEyeStrip)}
+          className="bg-white rounded-full w-12 h-12 flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors mb-2"
+        >
+          <Eye className="w-6 h-6 text-gray-700" />
+        </button>
 
+        {/* Toggle strip - shows when eye button is pressed */}
+        {showEyeStrip && (
+          <div className="bg-white rounded-full px-2 py-1 shadow-lg flex space-x-1">
+            {/* Text labels toggle */}
+            <button
+              onClick={() => setShowLabels(!showLabels)}
+              className={`rounded-full w-10 h-10 flex items-center justify-center transition-colors ${
+                showLabels ? 'bg-blue-500 text-white' : 'bg-gray-100 text-gray-700'
+              }`}
+              title="Toggle text labels"
+            >
+              <Type className="w-5 h-5" />
+            </button>
+
+            {/* Map style toggle */}
+            <button
+              onClick={toggleMapStyle}
+              className="rounded-full w-10 h-10 flex items-center justify-center bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors"
+              title={`Current: ${mapStyle.charAt(0).toUpperCase() + mapStyle.slice(1)}`}
+            >
+              {mapStyle === 'outdoors' && <Mountain className="w-5 h-5" />}
+              {mapStyle === 'terrain' && <Mountain className="w-5 h-5" />}
+              {mapStyle === 'light' && <Sun className="w-5 h-5" />}
+            </button>
+          </div>
+        )}
+      </div>
 
     </div>
   );
