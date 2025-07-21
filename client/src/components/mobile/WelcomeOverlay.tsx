@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import CammoResource from '@assets/Figma/cammoResurs 1.svg';
+import { ChevronDown } from 'lucide-react';
 
 interface WelcomeOverlayProps {
   huntName: string;
@@ -19,6 +20,7 @@ export default function WelcomeOverlay({
   onNavigateToPass
 }: WelcomeOverlayProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   useEffect(() => {
     // Trigger slide-down animation after mount
@@ -29,66 +31,102 @@ export default function WelcomeOverlay({
     return () => clearTimeout(timer);
   }, []);
 
+  const toggleDrawer = () => {
+    setIsExpanded(!isExpanded);
+  };
+
   return (
-    <div 
-      className={`absolute top-0 left-0 right-0 z-50 transition-all duration-700 ease-out ${
-        isVisible 
-          ? 'transform translate-y-0 opacity-100' 
-          : 'transform -translate-y-full opacity-0'
-      }`}
-      style={{ width: '100vw' }}
-    >
-      {/* Background Container with SVG - Full Viewport Width */}
-      <div className="relative">
-        {/* Camouflage Background - Full Viewport Width, No Rounded Corners */}
-        <img 
-          src={CammoResource} 
-          alt="Camouflage background"
-          className="w-full h-auto max-h-48 object-cover shadow-lg"
-          style={{ 
-            width: '100vw',
-            minWidth: '100vw'
-          }}
-        />
-        
-        {/* Content Overlay */}
-        <div className="absolute inset-0 flex flex-col justify-center px-6 py-4">
-          {/* Welcome Text - Left aligned, same size as user name */}
-          <div className="text-white mb-2 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
-            <div className="font-bold text-base mb-1">
-              Välkommen till: {huntName}
-            </div>
-            
-            {/* User info and Såt info - Left aligned */}
-            <div className="flex justify-between items-center w-full text-base font-normal mb-3">
-              <span>{userName}</span>
-              <span>Såt {currentSat} av {totalSats}</span>
-            </div>
-          </div>
-
-          {/* Help Text */}
-          <div 
-            className="text-white font-bold text-base mb-4 text-left"
-            style={{ fontFamily: 'Rockwell, serif' }}
-          >
-            Klicka nedan för att navigera till ditt pass
-          </div>
-
-          {/* Navigation Button - Larger size */}
-          <button
-            onClick={onNavigateToPass}
-            className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-12 rounded-lg transition-colors shadow-lg self-start"
+    <>
+      <div 
+        className={`absolute top-0 left-0 right-0 z-50 transition-all duration-700 ease-out ${
+          isVisible 
+            ? 'transform translate-y-0 opacity-100' 
+            : 'transform -translate-y-full opacity-0'
+        }`}
+        style={{ width: '100vw' }}
+      >
+        {/* Background Container with SVG - Full Viewport Width */}
+        <div className="relative">
+          {/* Camouflage Background - Full Viewport Width, No Rounded Corners */}
+          <img 
+            src={CammoResource} 
+            alt="Camouflage background"
+            className={`w-full object-cover shadow-lg transition-all duration-500 ${
+              isExpanded ? 'h-auto max-h-48' : 'h-16'
+            }`}
             style={{ 
-              fontFamily: 'Rockwell, serif',
-              fontSize: '20px',
-              borderRadius: '10px',
-              paddingTop: '20px'
+              width: '100vw',
+              minWidth: '100vw'
             }}
-          >
-            {passName}
-          </button>
+          />
+          
+          {/* Content Overlay - Only show when expanded */}
+          {isExpanded && (
+            <div className="absolute inset-0 flex flex-col justify-center px-6 py-4">
+              {/* Welcome Text - Reduced size, single line */}
+              <div className="text-white mb-2 text-left" style={{ fontFamily: 'Rockwell, serif' }}>
+                <div className="font-bold text-sm mb-3">
+                  Välkommen till: {huntName}, {userName}, Såt {currentSat} av {totalSats}
+                </div>
+              </div>
+
+              {/* Help Text */}
+              <div 
+                className="text-white font-bold text-base mb-4 text-left"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                Klicka nedan för att navigera till ditt pass
+              </div>
+
+              {/* Navigation Button - Same width as help text, text moved up 4px */}
+              <button
+                onClick={onNavigateToPass}
+                className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-lg transition-colors shadow-lg self-start"
+                style={{ 
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '20px',
+                  borderRadius: '10px',
+                  paddingTop: '12px', // Reduced to move text up by 4px
+                  paddingBottom: '20px',
+                  paddingLeft: '12px',
+                  paddingRight: '12px',
+                  width: '100%', // Same width as help text container
+                  maxWidth: '400px'
+                }}
+              >
+                {passName}
+              </button>
+            </div>
+          )}
+
+          {/* Drawer indicator line at bottom */}
+          <div 
+            className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-12 h-0.5 bg-white bg-opacity-50"
+          />
         </div>
       </div>
-    </div>
+
+      {/* Collapsed state - White circle with chevron */}
+      {!isExpanded && (
+        <div 
+          className="absolute top-4 left-1/2 transform -translate-x-1/2 z-50"
+        >
+          <button
+            onClick={toggleDrawer}
+            className="bg-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg hover:bg-gray-100 transition-colors"
+          >
+            <ChevronDown className="w-5 h-5 text-gray-700" />
+          </button>
+        </div>
+      )}
+
+      {/* Collapsed drawer toggle area */}
+      {isExpanded && (
+        <div 
+          className="absolute top-0 left-0 right-0 z-40 h-48 cursor-pointer"
+          onClick={toggleDrawer}
+        />
+      )}
+    </>
   );
 }

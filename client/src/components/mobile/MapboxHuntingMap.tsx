@@ -96,32 +96,12 @@ export default function MapboxHuntingMap({
       markerElement.className = `hunter-marker-${index}`;
       
       if (participant.role === 'Hundförare') {
-        // Hundförare: Red marker with thin white outline
+        // Hundförare: Red marker with thin white outline, bigger circle
         markerElement.innerHTML = `
           <div style="
             background-color: #dc2626;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            color: white;
-            font-weight: bold;
-          ">
-            H
-          </div>
-        `;
-      } else {
-        // Other hunters: Black with avatar symbol and thin white outline
-        markerElement.innerHTML = `
-          <div style="
-            background-color: #000000;
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             border: 2px solid white;
             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
@@ -132,7 +112,27 @@ export default function MapboxHuntingMap({
             color: white;
             font-weight: bold;
           ">
-            👤
+            H
+          </div>
+        `;
+      } else {
+        // Other hunters: Black with white avatar symbol, bigger circle to avoid clipping
+        markerElement.innerHTML = `
+          <div style="
+            background-color: #000000;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            font-weight: bold;
+          ">
+            &#128100;
           </div>
         `;
       }
