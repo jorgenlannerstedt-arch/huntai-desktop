@@ -107,7 +107,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       <div 
         className="absolute bottom-0 left-0 right-0 flex items-center justify-between px-6 z-50"
         style={{
-          height: '60px',
+          height: '72px',
           backgroundColor: '#EFEDDE'
         }}
       >
