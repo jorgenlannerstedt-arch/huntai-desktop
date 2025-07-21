@@ -374,23 +374,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <div 
                     className="absolute"
                     style={{
-                      width: '480px',
-                      height: '480px',
-                      left: '-240px',
-                      top: '-240px'
+                      width: '440px',
+                      height: '440px',
+                      left: '-220px',
+                      top: '-220px'
                     }}
                   >
                     <svg 
-                      width="480" 
-                      height="480" 
+                      width="440" 
+                      height="440" 
                       className="absolute inset-0"
                       style={{ transform: `rotate(${directionToPass - 90}deg)` }}
                     >
                       {/* Background ring */}
                       <circle
-                        cx="240"
-                        cy="240"
-                        r="235"
+                        cx="220"
+                        cy="220"
+                        r="210"
                         fill="none"
                         stroke="rgba(255,255,255,0.3)"
                         strokeWidth="4"
@@ -398,14 +398,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       
                       {/* Progress ring */}
                       <circle
-                        cx="240"
-                        cy="240"
-                        r="235"
+                        cx="220"
+                        cy="220"
+                        r="210"
                         fill="none"
                         stroke="#f97316"
                         strokeWidth="6"
                         strokeLinecap="round"
-                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 235} ${2 * Math.PI * 235}`}
+                        strokeDasharray={`${(progressPercentage / 100) * 2 * Math.PI * 210} ${2 * Math.PI * 210}`}
                         strokeDashoffset="0"
                         style={{
                           transition: 'stroke-dasharray 0.3s ease-out'
@@ -419,7 +419,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     className="absolute w-12 h-12 pointer-events-none"
                     style={{
                       left: '-24px',
-                      top: '-270px', // Position just outside the outer ring
+                      top: '-245px', // Position just outside the tighter outer ring
                       transform: `rotate(${directionToPass}deg)`,
                       transition: 'transform 0.3s ease-out'
                     }}
