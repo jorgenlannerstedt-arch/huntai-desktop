@@ -51,18 +51,35 @@ export default function HuntNavigationMapbox({
       });
 
       map.current.on('load', () => {
-        console.log('Mapbox map loaded successfully');
+        console.log('✅ MAPBOX MAP LOADED SUCCESSFULLY');
+        console.log('Map style:', map.current?.getStyle().name);
+        console.log('Map center:', map.current?.getCenter());
+        console.log('Map zoom:', map.current?.getZoom());
         setMapLoaded(true);
         setMapError(null);
+        
+        // Add a simple marker to confirm Mapbox is working
+        if (map.current) {
+          new mapboxgl.Marker({ color: 'red' })
+            .setLngLat([18.388554, 59.290707])
+            .setPopup(new mapboxgl.Popup().setHTML('<h3>Bergvik Hunting Area</h3><p>Mapbox GL JS is working!</p>'))
+            .addTo(map.current);
+        }
       });
 
       map.current.on('error', (e) => {
-        console.error('Mapbox error:', e);
-        setMapError(`Map error: ${e.error?.message || 'Unknown error'}`);
+        console.error('❌ MAPBOX ERROR:', e);
+        setMapError(`Mapbox error: ${e.error?.message || 'Unknown error'}`);
       });
 
       map.current.on('styledata', () => {
-        console.log('Mapbox style loaded');
+        console.log('🎨 Mapbox style loaded:', map.current?.getStyle().name);
+      });
+
+      map.current.on('sourcedata', (e) => {
+        if (e.isSourceLoaded) {
+          console.log('📡 Mapbox source data loaded:', e.sourceId);
+        }
       });
 
       // Cleanup on unmount
@@ -113,12 +130,15 @@ export default function HuntNavigationMapbox({
         }}
       />
       
-      {/* Debug Info - Top Right Corner */}
-      <div className="fixed top-4 right-4 bg-black/80 text-white p-2 rounded z-50 text-xs">
-        <p>Mapbox Hunt Navigation</p>
-        <p>Token: {mapboxToken ? '✓ Available' : '✗ Missing'}</p>
-        <p>Map: {mapLoaded ? '✓ Loaded' : '⏳ Loading'}</p>
+      {/* Mapbox Verification Panel */}
+      <div className="fixed top-4 right-4 bg-black/90 text-white p-3 rounded z-50 text-xs border border-blue-500">
+        <div className="text-blue-300 font-bold mb-1">🗺️ MAPBOX GL JS</div>
+        <p>Hunt ID: {huntId} | User: {userId}</p>
+        <p>Token: {mapboxToken ? `✓ ${mapboxToken.substring(0, 8)}...` : '✗ Missing'}</p>
+        <p>Status: {mapLoaded ? '✅ MAPBOX LOADED' : '⏳ Initializing'}</p>
+        <p>Style: {mapLoaded ? 'Outdoors v12' : 'Loading...'}</p>
         {mapError && <p className="text-red-300">⚠ {mapError}</p>}
+        {mapLoaded && <p className="text-green-300">🎯 Red marker at Bergvik</p>}
       </div>
 
       {/* Basic Control Buttons */}
@@ -142,14 +162,27 @@ export default function HuntNavigationMapbox({
             onClick={() => {
               if (map.current) {
                 const currentStyle = map.current.getStyle().name;
-                const newStyle = currentStyle === 'Mapbox Outdoors' 
+                console.log('Current style:', currentStyle);
+                const newStyle = currentStyle?.includes('outdoors') || currentStyle?.includes('Outdoors')
                   ? 'mapbox://styles/mapbox/satellite-v9' 
                   : 'mapbox://styles/mapbox/outdoors-v12';
+                console.log('Switching to:', newStyle);
                 map.current.setStyle(newStyle);
               }
             }}
           >
-            🗺️ Toggle Style
+            🛰️ Satellite/Terrain
+          </button>
+          <button 
+            className="bg-purple-600 text-white px-3 py-2 rounded text-sm"
+            onClick={() => {
+              if (map.current) {
+                console.log('Testing Mapbox rotation...');
+                map.current.rotateTo(map.current.getBearing() + 45);
+              }
+            }}
+          >
+            🧭 Rotate 45°
           </button>
         </div>
       )}
