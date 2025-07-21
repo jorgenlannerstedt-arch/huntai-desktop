@@ -22,6 +22,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntStarted, setHuntStarted] = useState(false);
   const [arrivalNotified, setArrivalNotified] = useState(false);
+  const [huntMode, setHuntMode] = useState<'waiting' | 'started' | 'selected'>('waiting');
+  const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
+  const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
@@ -369,9 +372,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     windAnimationRef.current = requestAnimationFrame(animateWindParticles);
   }, [windSpeed, createWindParticle]);
 
-  // Start wind animation only when hunt has started
+  // Start wind animation only when All aktivitet is selected
   useEffect(() => {
-    if (huntStarted && userScreenPosition) {
+    if (selectedMode === 'active' && userScreenPosition) {
       windAnimationRef.current = requestAnimationFrame(animateWindParticles);
 
       return () => {
@@ -379,8 +382,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           cancelAnimationFrame(windAnimationRef.current);
         }
       };
+    } else {
+      // Stop wind animation and clear particles when not in active mode
+      if (windAnimationRef.current) {
+        cancelAnimationFrame(windAnimationRef.current);
+        windAnimationRef.current = null;
+      }
+      setWindParticles([]);
     }
-  }, [huntStarted, userScreenPosition, animateWindParticles]);
+  }, [selectedMode, userScreenPosition, animateWindParticles]);
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       {/* Map Background - Full Screen */}
@@ -422,9 +432,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center */}
-          <div 
-            className="absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out"
+          {/* Navigation Info Box - Top Center - Only show if not in selected mode */}
+          {huntMode !== 'selected' && (
+            <div 
+              className="absolute top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out"
             style={{
               backgroundImage: `url(${CammoBackground})`,
               backgroundSize: 'cover',
@@ -454,6 +465,112 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <span className="text-xl font-bold">{distanceToPass}m</span>
                 </div>
               </div>
+            ) : arrivalNotified ? (
+              <div className="flex flex-col h-full px-4 py-2">
+                {/* Status Text - Left aligned */}
+                <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                  <span>Status: </span>
+                  <span 
+                    className={huntMode === 'started' && statusPulseCount < 4 ? 'animate-pulse' : ''}
+                    style={{
+                      animation: huntMode === 'started' && statusPulseCount < 4 ? 'pulse 0.8s ease-in-out' : 'none'
+                    }}
+                  >
+                    {huntMode === 'waiting' ? 'Avvaktar jaktstart' : 'Jakten startad'}
+                  </span>
+                </div>
+                
+                {huntMode === 'waiting' ? (
+                  <>
+                    {/* Help text */}
+                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
+                      Hur vill du använda Huntbase?
+                    </div>
+                    
+                    {/* Two orange buttons side by side */}
+                    <div className="flex gap-3">
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                        onClick={() => {
+                          console.log('User selected sleep mode');
+                          setSelectedMode('sleep');
+                          setHuntMode('selected');
+                        }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                      >
+                        Stör ej
+                      </button>
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                        onClick={() => {
+                          console.log('User selected active mode');
+                          setSelectedMode('active');
+                          setHuntMode('selected');
+                        }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                      >
+                        All aktivitet
+                      </button>
+                    </div>
+                    
+                    {/* Development button to simulate hunt start */}
+                    <button
+                      className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm pointer-events-auto"
+                      onClick={() => {
+                        console.log('Hunt leader started the hunt');
+                        setHuntMode('started');
+                        setStatusPulseCount(0);
+                        // Pulse 4 times
+                        const pulseInterval = setInterval(() => {
+                          setStatusPulseCount(prev => {
+                            if (prev >= 3) {
+                              clearInterval(pulseInterval);
+                              return 4;
+                            }
+                            return prev + 1;
+                          });
+                        }, 800);
+                      }}
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      [DEV] Jaktledare startar
+                    </button>
+                  </>
+                ) : huntMode === 'started' ? (
+                  <>
+                    {/* Help text */}
+                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
+                      Hur vill du använda Huntbase?
+                    </div>
+                    
+                    {/* Two orange buttons side by side */}
+                    <div className="flex gap-3">
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                        onClick={() => {
+                          console.log('User selected sleep mode');
+                          setSelectedMode('sleep');
+                          setHuntMode('selected');
+                        }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                      >
+                        Stör ej
+                      </button>
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                        onClick={() => {
+                          console.log('User selected active mode');
+                          setSelectedMode('active');
+                          setHuntMode('selected');
+                        }}
+                        style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '16px', textAlign: 'center' }}
+                      >
+                        All aktivitet
+                      </button>
+                    </div>
+                  </>
+                ) : null}
+              </div>
             ) : (
               <div className="flex flex-col items-center justify-center h-full text-center">
                 {/* Help text when close */}
@@ -467,7 +584,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     className="bg-green-600 hover:bg-green-700 text-white px-12 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
                       console.log('User confirmed they are at the pass and ready');
+                      console.log('Sending arrival notification to hunt leader');
                       setArrivalNotified(true);
+                      // TODO: Send actual ping to hunt leader via API
                     }}
                     style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px', textAlign: 'center' }}
                   >
@@ -476,10 +595,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 </div>
               </div>
             )}
-          </div>
+            </div>
+          )}
           
-          {/* Range Circles - Always Centered on User Location */}
-          {userScreenPosition && (
+          {/* Range Circles - Always Centered on User Location - Hide if arrival notified or in selected mode */}
+          {userScreenPosition && !arrivalNotified && huntMode !== 'selected' && (
             <div className="absolute pointer-events-none" style={{ 
               left: '50px', 
               right: '50px', 
@@ -640,6 +760,43 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
             )
           }
+        </div>
+      )}
+
+      {/* Sleep Mode Overlay - Dims map when Stör ej is selected */}
+      {selectedMode === 'sleep' && (
+        <div className="absolute inset-0 bg-black bg-opacity-60 z-30 pointer-events-none" />
+      )}
+
+      {/* Wind Particle Animation - Only active when All aktivitet is selected */}
+      {selectedMode === 'active' && userScreenPosition && (
+        <div className="fixed inset-0 pointer-events-none z-[5]">
+          {windParticles.map(particle => {
+            const maxDistance = 180 + (windSpeed * 8);
+            const currentDistance = particle.progress * maxDistance;
+            
+            const x = particle.x + Math.cos(particle.direction) * currentDistance;
+            const y = particle.y + Math.sin(particle.direction) * currentDistance;
+            
+            const fadeRate = 1.2;
+            const opacity = Math.max(0, 1 - (particle.progress * fadeRate));
+            
+            return (
+              <div
+                key={particle.id}
+                className="absolute bg-yellow-300 rounded-full"
+                style={{
+                  left: `${x}px`,
+                  top: `${y}px`,
+                  width: '1.5px',
+                  height: '1.5px',
+                  opacity: opacity,
+                  transform: 'translate(-50%, -50%)',
+                  boxShadow: '0 0 2px rgba(255, 255, 0, 0.7)'
+                }}
+              />
+            );
+          })}
         </div>
       )}
 
