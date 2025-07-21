@@ -178,7 +178,7 @@ export default function MapboxHuntingMap({
         labelElement.innerHTML = `
           <div style="
             position: absolute;
-            top: 17px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(0, 0, 0, 0.6);
@@ -558,28 +558,28 @@ export default function MapboxHuntingMap({
       markerElement.innerHTML = `
         <div style="
           position: relative;
-          width: 20px; 
-          height: 20px;
+          width: 24px; 
+          height: 24px;
         ">
           <!-- Blue accuracy circle -->
           <div style="
             background-color: rgba(59, 130, 246, 0.2);
-            width: 40px; 
-            height: 40px; 
+            width: 48px; 
+            height: 48px; 
             border-radius: 50%; 
             position: absolute;
-            top: -10px;
-            left: -10px;
-            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+            top: -12px;
+            left: -12px;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
           "></div>
           
           <!-- Direction indicator (pie slice) -->
           <div style="
             position: absolute;
-            top: -15px;
-            left: -15px;
-            width: 50px;
-            height: 50px;
+            top: -18px;
+            left: -18px;
+            width: 60px;
+            height: 60px;
             background: conic-gradient(from ${deviceHeading - 30}deg, rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 60deg, transparent 60deg);
             border-radius: 50%;
             z-index: 1;
@@ -588,14 +588,14 @@ export default function MapboxHuntingMap({
           <!-- Center blue dot -->
           <div style="
             background-color: #3b82f6; 
-            width: 16px; 
-            height: 16px; 
+            width: 18px; 
+            height: 18px; 
             border-radius: 50%; 
             border: 3px solid white; 
             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
             position: absolute;
-            top: 2px;
-            left: 2px;
+            top: 3px;
+            left: 3px;
             z-index: 2;
           "></div>
         </div>
