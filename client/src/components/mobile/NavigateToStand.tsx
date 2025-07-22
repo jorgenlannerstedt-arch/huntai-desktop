@@ -440,7 +440,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         animation: statusPulseCount < 4 ? 'textPulse 0.8s ease-in-out infinite' : 'none'
                       }}
                     >
-                      Jakten startad
+                      Jakten har startat
                     </span>
                   )}
                 </div>
@@ -480,7 +480,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
-                        All aktivitet
+                        Visa aktivitet
                       </button>
                     </div>
                     
@@ -521,7 +521,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         }}
                         style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
                       >
-                        All aktivitet
+                        Visa aktivitet
                       </button>
                     </div>
                   </>
