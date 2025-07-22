@@ -729,12 +729,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
           
-          {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival */}
+          {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival - Hide in "Visa allt" mode */}
           {userScreenPosition && 
            typeof userScreenPosition.x === 'number' && 
            typeof userScreenPosition.y === 'number' &&
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
+           !(buttonChoice === null && selectedMode === null && huntMode === 'started') &&
            (isNavigatingToPass || (selectedMode === 'active' && arrivalNotified)) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
@@ -824,8 +825,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                   </div>
                   
-                  {/* Progress Ring and Arrow - Hide only when active mode is selected after arrival */}
-                  {!(selectedMode === 'active' && arrivalNotified) && (
+                  {/* Progress Ring and Arrow - Hide in active mode after arrival AND in "Visa allt" mode */}
+                  {!(selectedMode === 'active' && arrivalNotified) && !(buttonChoice === null && selectedMode === null && huntMode === 'started') && (
                     <>
                       {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
                       <div 
