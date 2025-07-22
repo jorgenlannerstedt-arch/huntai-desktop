@@ -630,9 +630,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className={`${buttonChoice === 'active' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
-                          console.log('User selected "Visa aktivitet" mode in waiting screen - showing "Behåll Visa allt"/"Återgå till Stör ej" interface');
-                          setButtonChoice('active'); // Set to active to show the two-button interface
-                          setSelectedMode('active'); // Set selectedMode to active
+                          console.log('User selected "Visa aktivitet" mode in waiting screen - showing clean map');
+                          setButtonChoice(null); // Clear button choice to remove camo box entirely
+                          setSelectedMode(null); // Clear selected mode to show clean map
                           setIsPaused(false); // Resume GPS and map activity immediately
                           // Set outdoors map style for "Visa aktivitet" mode
                           setMapStyleType('outdoors');
@@ -653,63 +653,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       </button>
                     </div>
                     
-                  </>
-                ) : buttonChoice === 'active' && selectedMode === 'active' ? (
-                  <>
-                    {/* Security-Critical Status Text */}
-                    <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                      <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Inväntar jaktstart</span>
-                    </div>
-                    
-                    {/* Two buttons when user chose "Visa aktivitet" in waiting screen */}
-                    <div className="flex flex-col items-center justify-center h-full">
-                      <div className="flex items-center justify-center gap-3">
-                        <button
-                          className="bg-orange-400 hover:bg-orange-500 text-white px-6 py-2 rounded font-bold pointer-events-auto opacity-70"
-                          onClick={() => {
-                            console.log('User chose to keep "Visa aktivitet" mode permanently during waiting - removing camo box');
-                            setSelectedMode(null); // Clear the temporary state
-                            setButtonChoice(null); // Reset button choice to allow normal operation
-                            // Ensure correct map style for "Behåll Visa allt" mode
-                            if (mapInstance) {
-                              mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            }
-                            // This will hide the entire camo box overlay by making the condition false
-                          }}
-                          style={{ 
-                            fontFamily: 'Rockwell, serif', 
-                            fontSize: '14px', 
-                            paddingTop: '12px', 
-                            textAlign: 'center'
-                          }}
-                        >
-                          Behåll Visa allt
-                        </button>
-                        <button
-                          className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
-                          onClick={() => {
-                            console.log('Switching back from "Visa aktivitet" to "Stör ej" mode during waiting');
-                            setButtonChoice('sleep');
-                            setSelectedMode('sleep');
-                            setIsPaused(true);
-                            // Return to light map style for navigation
-                            setMapStyleType('light');
-                            if (mapInstance) {
-                              mapInstance.setStyle('mapbox://styles/mapbox/light-v11');
-                            }
-                          }}
-                          style={{ 
-                            fontFamily: 'Rockwell, serif', 
-                            fontSize: '14px', 
-                            paddingTop: '12px', 
-                            textAlign: 'center'
-                          }}
-                        >
-                          Återgå till Stör ej
-                        </button>
-                      </div>
-                    </div>
                   </>
                 ) : huntMode === 'started' ? (
                   <>
@@ -880,7 +823,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' &&
-           ((huntMode === 'waiting' && buttonChoice === 'active' && selectedMode === 'active') || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
+           ((huntMode === 'waiting' && buttonChoice === null && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
             <div className="fixed inset-0 pointer-events-none z-[8]">
               {/* Position wind cone at user's GPS position on screen */}
               <div 
@@ -937,7 +880,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' &&
-           (isNavigatingToPass || (huntMode === 'waiting' && buttonChoice === 'active' && selectedMode === 'active') || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
+           (isNavigatingToPass || (huntMode === 'waiting' && buttonChoice === null && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
               <div 
