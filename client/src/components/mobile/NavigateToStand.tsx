@@ -31,6 +31,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
+  const [showHuntStartedStatus, setShowHuntStartedStatus] = useState(false);
 
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
@@ -414,8 +415,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Hide only when "Behåll Visa allt" is chosen */}
-          {!(buttonChoice === null && selectedMode === null && huntMode === 'started') && (
+          {/* Navigation Info Box - Top Center - Hide only when "Behåll Visa allt" is chosen, but show for "Jakt startad" status */}
+          {(!(buttonChoice === null && selectedMode === null && huntMode === 'started') || showHuntStartedStatus) && (
             <div 
               className="absolute top-0 left-0 right-0 z-[60]"
             style={{
@@ -587,6 +588,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       >
                         Återgå till Stör ej
                       </button>
+                    </div>
+                  </div>
+                ) : showHuntStartedStatus ? (
+                  // Show "Jakt startad" status for 5 seconds when hunt leader starts hunt during clean map mode
+                  <div className="flex flex-col items-center justify-center h-full">
+                    <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                      <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt startad</span>
                     </div>
                   </div>
                 ) : null}
@@ -1225,6 +1234,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm pointer-events-auto mt-4"
             onClick={() => {
               console.log('Hunt leader started the hunt');
+              // If user was in "Visa aktivitet" mode (clean map), show "Jakt startad" status for 5 seconds
+              if (buttonChoice === null && selectedMode === null) {
+                setShowHuntStartedStatus(true);
+                // Hide status after 5 seconds
+                setTimeout(() => {
+                  setShowHuntStartedStatus(false);
+                }, 5000);
+              }
               setHuntMode('started');
               setStatusPulseCount(0);
               // Don't reset button choice - preserve user's previous mode selection
