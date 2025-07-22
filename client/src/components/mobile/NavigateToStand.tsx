@@ -417,7 +417,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           {/* Navigation Info Box - Top Center - Hide when active mode selected, except for "Återgå till Stör ej" button */}
           {(selectedMode !== 'active' || (selectedMode === 'active' && buttonChoice === 'active' && huntMode === 'started')) && (
             <div 
-              className="absolute top-0 left-0 right-0 z-50"
+              className="absolute top-0 left-0 right-0 z-[60]"
             style={{
               backgroundImage: `url(${CammoBackground})`,
               backgroundSize: 'cover',
@@ -429,7 +429,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   (selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 72px)' : 
                    selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px') : 
                   '160px'
-              ) : '100px', // Full screen in "Stör ej", small box (120px) for "Återgå till Stör ej"
+              ) : '100px', // Full screen covering circular buttons in "Stör ej", small box for "Återgå till Stör ej"
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
               paddingLeft: '24px',
