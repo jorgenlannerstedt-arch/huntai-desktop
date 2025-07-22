@@ -30,6 +30,20 @@
   animation: pulse-green 2s infinite;
 }
 
+/* Opacity-only pulse animation for status text */
+@keyframes pulse-opacity {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.pulse-opacity {
+  animation: pulse-opacity 2s ease-in-out infinite;
+}
+
 /* Orange frame blinking animation for Hundförare warnings */
 @keyframes orange-frame-blink {
   0%, 100% {

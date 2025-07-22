@@ -17,7 +17,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
-  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
+  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('outdoors');
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntStarted, setHuntStarted] = useState(false);
@@ -482,6 +482,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         console.log('User chose to keep "Visa aktivitet" mode permanently - removing camo box');
                         setSelectedMode(null); // Clear the temporary state
                         setButtonChoice(null); // Reset button choice to allow normal operation
+                        // Ensure correct map style for "Behåll Visa allt" mode
+                        if (mapInstance) {
+                          mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                        }
                         // This will hide the entire camo box overlay by making the condition false
                       }}
                       style={{ 
@@ -595,7 +599,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                       <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                      <span className="animate-pulse" style={{ transform: 'translateY(3px)' }}>Inväntar jaktstart</span>
+                      <span style={{ transform: 'translateY(3px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Inväntar jaktstart</span>
                     </div>
                     
                     {/* Help text */}
@@ -629,6 +633,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           console.log('User selected "Visa aktivitet" mode - resuming GPS and map activity');
                           setButtonChoice('active');
                           setIsPaused(false); // Resume GPS and map activity immediately
+                          // Set correct map style for "Visa aktivitet" mode
+                          if (mapInstance) {
+                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                          }
                           // Don't change huntMode yet - wait for hunt leader
                         }}
                         style={{ 
@@ -650,7 +658,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                       <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                      <span className="animate-pulse" style={{ transform: 'translateY(3px)' }}>Jakt startad</span>
+                      <span style={{ transform: 'translateY(3px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt startad</span>
                     </div>
                     
                     {/* Hunt started - show mode-specific interface */}

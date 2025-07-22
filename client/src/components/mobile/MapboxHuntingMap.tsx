@@ -34,7 +34,7 @@ export default function MapboxHuntingMap({
   deviceOrientation = 0,
   onMapReady,
   showLabels: externalShowLabels = true,
-  mapStyle: externalMapStyle = 'light'
+  mapStyle: externalMapStyle = 'outdoors'
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
