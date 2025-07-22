@@ -17,7 +17,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
-  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('outdoors');
+  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntStarted, setHuntStarted] = useState(false);
@@ -633,7 +633,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           console.log('User selected "Visa aktivitet" mode - resuming GPS and map activity');
                           setButtonChoice('active');
                           setIsPaused(false); // Resume GPS and map activity immediately
-                          // Set correct map style for "Visa aktivitet" mode
+                          // Set outdoors map style for "Visa aktivitet" mode
+                          setMapStyleType('outdoors');
                           if (mapInstance) {
                             mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                           }
@@ -666,6 +667,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <div className="flex flex-col items-center justify-center h-full">
                         {/* "Stör ej" mode - show "Visa aktivitet" button centered in full-screen camo */}
                         <div className="flex flex-col items-center justify-center space-y-6">
+                          {/* Security-Critical Status Text - visible in sleep mode */}
+                          <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                            <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                            <span style={{ transform: 'translateY(3px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt pågår</span>
+                          </div>
                           <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
                             Du är i "Stör ej"-läge
                           </div>
@@ -679,6 +685,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               setButtonChoice('active'); // Mark that user came from "Stör ej" mode
                               setSelectedMode('active');
                               setIsPaused(false); // Resume GPS and map activity
+                              // Set outdoors map style when exiting sleep mode
+                              setMapStyleType('outdoors');
                               if (mapInstance && userLocation) {
                                 mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                               }
@@ -705,6 +713,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                               setButtonChoice('sleep');
                               setSelectedMode('sleep');
                               setIsPaused(true); // Pause GPS and map activity
+                              // Return to light map style for navigation
+                              setMapStyleType('light');
+                              if (mapInstance) {
+                                mapInstance.setStyle('mapbox://styles/mapbox/light-v11');
+                              }
                             }}
                             style={{ 
                               fontFamily: 'Rockwell, serif', 
