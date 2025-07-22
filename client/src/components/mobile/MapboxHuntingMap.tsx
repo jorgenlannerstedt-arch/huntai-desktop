@@ -255,7 +255,7 @@ export default function MapboxHuntingMap({
       </div>
     `;
 
-    new mapboxgl.Marker(userMarkerElement)
+    const userMarker = new mapboxgl.Marker(userMarkerElement)
       .setLngLat([userLocation.lng, userLocation.lat])
       .setPopup(new mapboxgl.Popup().setHTML(`
         <div class="p-2">
@@ -264,6 +264,10 @@ export default function MapboxHuntingMap({
         </div>
       `))
       .addTo(map.current!);
+    
+    // Set highest z-index for user position to always be on top
+    const userMarkerDomElement = userMarker.getElement();
+    userMarkerDomElement.style.zIndex = '10'; // Higher than all hunter markers
   }, [userLocation]);
 
   // Actual Bergvik property data from database (complete boundary)
