@@ -24,7 +24,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [arrivalNotified, setArrivalNotified] = useState(false);
   const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
-  const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | 'waiting_active' | null>(null);
+  const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | 'waiting_active' | 'waiting_sleep' | null>(null);
   const [isPaused, setIsPaused] = useState(false); // Pause GPS and map activity in "Stör ej" mode
   const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
@@ -618,10 +618,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {/* Two orange buttons side by side */}
                     <div className="flex gap-3">
                       <button
-                        className={`${buttonChoice === 'sleep' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
+                        className={`${buttonChoice === 'waiting_sleep' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
                           console.log('User selected "Stör ej" mode - will wait for hunt leader start');
-                          setButtonChoice('sleep');
+                          setButtonChoice('waiting_sleep');
                           setIsPaused(true); // Pause GPS and map activity immediately
                           // Keep huntMode as 'waiting' - don't go to sleep mode until hunt starts
                         }}
@@ -654,7 +654,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           fontSize: '16px', 
                           paddingTop: '16px', 
                           textAlign: 'center',
-                          opacity: buttonChoice === 'sleep' ? 0.5 : 1
+                          opacity: buttonChoice === 'waiting_sleep' ? 0.5 : 1
                         }}
                       >
                         Visa aktivitet
@@ -725,7 +725,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     ) : buttonChoice === 'waiting_active' ? (
                       // This case is no longer used - using 'active' instead
                       null
-                    ) : buttonChoice === 'sleep' && huntMode === 'waiting' ? (
+                    ) : buttonChoice === 'waiting_sleep' ? (
                       <div className="flex flex-col h-full px-4 py-2">
                         {/* "Stör ej" mode during waiting - still show "Inväntar jaktstart" in same position */}
                         {/* Security-Critical Status Text - keep in same position as before */}
@@ -873,7 +873,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            typeof userScreenPosition.y === 'number' &&
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
-           buttonChoice !== 'sleep' &&
+           buttonChoice !== 'sleep' && buttonChoice !== 'waiting_sleep' &&
            huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
             <div className="fixed inset-0 pointer-events-none z-[8]">
               {/* Position wind cone at user's GPS position on screen */}
@@ -932,7 +932,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            typeof userScreenPosition.y === 'number' &&
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
-           buttonChoice !== 'sleep' &&
+           buttonChoice !== 'sleep' && buttonChoice !== 'waiting_sleep' &&
            huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
@@ -1288,7 +1288,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }
               setHuntMode('started');
               setStatusPulseCount(0);
-              // Don't reset button choice - preserve user's previous mode selection
+              
+              // If user was in waiting_sleep mode, transition to full sleep mode
+              if (buttonChoice === 'waiting_sleep') {
+                setButtonChoice('sleep');
+              }
+              
+              // Don't reset other button choices - preserve user's previous mode selection
               // Don't change map style - keep current terrain/outdoors view
               // Pulse 4 times
               const pulseInterval = setInterval(() => {
