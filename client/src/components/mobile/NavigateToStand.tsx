@@ -602,7 +602,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             ) : arrivalNotified ? (
               <div className="flex flex-col h-full px-4 py-2">
                 
-                {huntMode === 'waiting' ? (
+                {huntMode === 'waiting' && buttonChoice !== 'waiting_sleep' ? (
                   <>
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
@@ -661,6 +661,43 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       </button>
                     </div>
                     
+                  </>
+                ) : huntMode === 'waiting' && buttonChoice === 'waiting_sleep' ? (
+                  <>
+                    {/* Security-Critical Status Text - same position */}
+                    <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                      <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Inväntar jaktstart</span>
+                    </div>
+                    
+                    {/* Show "Stör ej" mode text but stay in waiting */}
+                    <div className="text-white mb-3 text-left font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
+                      Du är i "Stör ej"-läge
+                    </div>
+                    
+                    <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
+                      GPS och kartaktivitet är pausad
+                    </div>
+                    
+                    {/* Single button to switch back to "Visa aktivitet" */}
+                    <div className="flex justify-start">
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto"
+                        onClick={() => {
+                          console.log('Switching from "Stör ej" back to choice buttons in waiting');
+                          setButtonChoice(null); // Go back to showing both buttons
+                          setIsPaused(false); // Resume GPS and map activity
+                        }}
+                        style={{ 
+                          fontFamily: 'Rockwell, serif', 
+                          fontSize: '16px', 
+                          paddingTop: '16px', 
+                          textAlign: 'center'
+                        }}
+                      >
+                        Visa aktivitet
+                      </button>
+                    </div>
                   </>
                 ) : huntMode === 'started' ? (
                   <>
