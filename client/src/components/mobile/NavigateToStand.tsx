@@ -740,7 +740,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         </div>
                         
                         <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
-                          GPS och kartaktivitet är pausad för att spara batteri
+                          GPS och kartaktivitet är pausad
                         </div>
                         
                         {/* Single button to switch back to "Visa aktivitet" */}
@@ -782,7 +782,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             Du är i "Stör ej"-läge
                           </div>
                           <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
-                            GPS och kartaktivitet är pausad för att spara batteri
+                            GPS och kartaktivitet är pausad
                           </div>
                           <button
                             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
