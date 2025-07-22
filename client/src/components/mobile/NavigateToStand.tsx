@@ -415,8 +415,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Hide only when "Behåll Visa allt" is chosen, but show for "Jakt startad" status */}
-          {(!(buttonChoice === null && selectedMode === null && huntMode === 'started') || showHuntStartedStatus) && (
+          {/* Navigation Info Box - Top Center - Hide when in sleep mode, when "Behåll Visa allt" is chosen, but show for "Jakt startad" status */}
+          {buttonChoice !== 'sleep' && ((!(buttonChoice === null && selectedMode === null && huntMode === 'started') || showHuntStartedStatus)) && (
             <div 
               className="absolute top-0 left-0 right-0 z-[60]"
             style={{
@@ -726,46 +726,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       // This case is no longer used - using 'active' instead
                       null
                     ) : buttonChoice === 'sleep' ? (
-                      <div className="flex flex-col items-center justify-center h-full">
-                        {/* "Stör ej" mode during active hunt - full screen camo */}
-                        <div className="flex flex-col items-center justify-center space-y-6">
-                          {/* Security-Critical Status Text - visible in sleep mode */}
-                          <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-                            <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                            <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>
-                              {huntMode === 'waiting' ? 'Inväntar jaktstart' : 'Jakten har startat'}
-                            </span>
-                          </div>
-                          <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
-                            Du är i "Stör ej"-läge
-                          </div>
-                          <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
-                            GPS och kartaktivitet är pausad
-                          </div>
-                          <button
-                            className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
-                            onClick={() => {
-                              console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
-                              setButtonChoice(null); // Clear button choice to remove camo box entirely
-                              setSelectedMode(null); // Clear selected mode
-                              setIsPaused(false); // Resume GPS and map activity
-                              // Set outdoors map style when exiting sleep mode
-                              setMapStyleType('outdoors');
-                              if (mapInstance && userLocation) {
-                                mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                              }
-                            }}
-                            style={{ 
-                              fontFamily: 'Rockwell, serif', 
-                              fontSize: '16px', 
-                              paddingTop: '16px', 
-                              textAlign: 'center'
-                            }}
-                          >
-                            Visa aktivitet
-                          </button>
-                        </div>
-                      </div>
+                      // Sleep mode - content now handled by full-screen overlay
+                      null
                     ) : buttonChoice === 'active' && selectedMode === 'active' ? (
                       <div className="flex flex-col items-center justify-center h-full">
                         {/* Small camo box when user switched from "Stör ej" to "Visa aktivitet" */}
@@ -1055,9 +1017,62 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Sleep Mode Overlay - Dims map when Stör ej is selected */}
-      {selectedMode === 'sleep' && (
-        <div className="absolute inset-0 bg-black bg-opacity-60 z-30 pointer-events-none" />
+      {/* Sleep Mode Full-Screen Camo Overlay - Exclude navigation bar */}
+      {buttonChoice === 'sleep' && (
+        <div 
+          className="absolute top-0 left-0 right-0 z-[70] flex flex-col items-center justify-center"
+          style={{
+            backgroundImage: `url(${CammoBackground})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            bottom: '72px', // Leave space for navigation bar (72px height)
+            paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)',
+            paddingBottom: '16px',
+            paddingLeft: '24px',
+            paddingRight: '24px'
+          }}
+        >
+          {/* Sleep Mode Content */}
+          <div className="flex flex-col items-center justify-center space-y-6">
+            {/* Security-Critical Status Text */}
+            <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+              <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+              <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>
+                {huntMode === 'waiting' ? 'Inväntar jaktstart' : 'Jakten har startat'}
+              </span>
+            </div>
+            
+            <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
+              Du är i "Stör ej"-läge
+            </div>
+            
+            <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
+              GPS och kartaktivitet är pausad
+            </div>
+            
+            <button
+              className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+              onClick={() => {
+                console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
+                setButtonChoice(null);
+                setSelectedMode(null);
+                setIsPaused(false);
+                setMapStyleType('outdoors');
+                if (mapInstance) {
+                  mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                }
+              }}
+              style={{ 
+                fontFamily: 'Rockwell, serif', 
+                fontSize: '16px', 
+                paddingTop: '16px', 
+                textAlign: 'center'
+              }}
+            >
+              Visa aktivitet
+            </button>
+          </div>
+        </div>
       )}
 
 
