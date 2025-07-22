@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map, Satellite } from 'lucide-react';
+import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -591,6 +591,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 
                 {huntMode === 'waiting' ? (
                   <>
+                    {/* Security-Critical Status Text */}
+                    <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(-2px)' }} />
+                      <span>Inväntar jaktstart</span>
+                    </div>
+                    
                     {/* Help text */}
                     <div className="text-white mb-3 text-left font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
                       Hur vill du använda Huntbase?
@@ -640,6 +646,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </>
                 ) : huntMode === 'started' ? (
                   <>
+                    {/* Security-Critical Status Text */}
+                    <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(-2px)' }} />
+                      <span>Jakt startad</span>
+                    </div>
+                    
                     {/* Hunt started - show mode-specific interface */}
                     {buttonChoice === 'sleep' ? (
                       <div className="flex flex-col items-center justify-center h-full">
@@ -1083,6 +1095,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log('Hunt leader started the hunt');
               setHuntMode('started');
               setStatusPulseCount(0);
+              // Don't change map style - keep current terrain/outdoors view
               // Pulse 4 times
               const pulseInterval = setInterval(() => {
                 setStatusPulseCount(prev => {
