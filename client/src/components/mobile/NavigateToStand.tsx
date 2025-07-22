@@ -22,9 +22,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntStarted, setHuntStarted] = useState(false);
   const [arrivalNotified, setArrivalNotified] = useState(false);
-  const [huntMode, setHuntMode] = useState<'waiting' | 'started' | 'selected'>('waiting');
+  const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
-  const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | null>(null);
+  const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | 'waiting_active' | null>(null);
   const [isPaused, setIsPaused] = useState(false); // Pause GPS and map activity in "Stör ej" mode
   const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
@@ -631,7 +631,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         className={`${buttonChoice === 'active' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
                           console.log('User selected "Visa aktivitet" mode in waiting screen - showing clean outdoors map');
-                          setButtonChoice(null); // Clear button choice to remove camo box entirely
+                          setButtonChoice('waiting_active'); // Mark that user chose activity mode during waiting
                           setSelectedMode(null); // Clear selected mode to show clean map
                           setIsPaused(false); // Resume GPS and map activity immediately
                           // Set outdoors map style for "Visa aktivitet" mode
@@ -715,6 +715,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           </button>
                         </div>
                       </div>
+                    ) : buttonChoice === 'waiting_active' ? (
+                      // User chose "Visa aktivitet" during waiting - show clean map with no camo box
+                      null // No overlay needed - just show clean map with rings and wind
                     ) : buttonChoice === 'sleep' ? (
                       <div className="flex flex-col items-center justify-center h-full">
                         {/* "Stör ej" mode - show "Visa aktivitet" button centered in full-screen camo */}
@@ -821,7 +824,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' &&
-           ((huntMode === 'waiting' && buttonChoice === null && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || (buttonChoice === null && selectedMode === null)))) && (
+           ((huntMode === 'waiting' && buttonChoice === 'waiting_active' && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
             <div className="fixed inset-0 pointer-events-none z-[8]">
               {/* Position wind cone at user's GPS position on screen */}
               <div 
@@ -878,7 +881,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' &&
-           (isNavigatingToPass || (huntMode === 'waiting' && buttonChoice === null && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || (buttonChoice === null && selectedMode === null)))) && (
+           (isNavigatingToPass || (huntMode === 'waiting' && buttonChoice === 'waiting_active' && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
               <div 
@@ -1225,6 +1228,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log('Hunt leader started the hunt');
               setHuntMode('started');
               setStatusPulseCount(0);
+              // Don't reset button choice - preserve user's previous mode selection
               // Don't change map style - keep current terrain/outdoors view
               // Pulse 4 times
               const pulseInterval = setInterval(() => {
