@@ -654,7 +654,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     
 
                   </>
-                ) : (huntMode as string) === 'started' ? (
+                ) : huntMode === 'started' ? (
                   <>
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
