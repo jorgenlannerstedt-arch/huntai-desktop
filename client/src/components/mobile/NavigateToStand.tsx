@@ -599,7 +599,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                       <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                      <span style={{ transform: 'translateY(3px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Inväntar jaktstart</span>
+                      <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Inväntar jaktstart</span>
                     </div>
                     
                     {/* Help text */}
@@ -659,7 +659,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                       <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                      <span style={{ transform: 'translateY(3px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt startad</span>
+                      <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt startad</span>
                     </div>
                     
                     {/* Hunt started - show mode-specific interface */}
@@ -720,7 +720,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           {/* Security-Critical Status Text - visible in sleep mode */}
                           <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                             <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                            <span style={{ transform: 'translateY(3px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt pågår</span>
+                            <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt pågår</span>
                           </div>
                           <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
                             Du är i "Stör ej"-läge
