@@ -33,10 +33,11 @@ import MobileBasic from "@/pages/mobile-basic";
 import MobileShowcase from "@/pages/mobile-showcase";
 import HuntNavigationTest from "@/pages/hunt-navigation-test";
 import { TestTracking } from "@/components/mobile/test-tracking";
-import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
-import MapboxTest from "@/components/mobile/MapboxTest";
-import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
-import NavigateToStandPage from "@/pages/navigate-to-stand";
+// Temporarily commenting out problematic imports
+// import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
+// import MapboxTest from "@/components/mobile/MapboxTest";
+// import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
+// import NavigateToStandPage from "@/pages/navigate-to-stand";
 import MinimalTest from "@/pages/minimal-test";
 
 function Router() {
@@ -52,9 +53,11 @@ function Router() {
       <Route path="/test-tracking">
         {() => <TestTracking huntId={25} userId="test-user-123" />}
       </Route>
+      {/* Temporarily disabled problematic routes
       <Route path="/simple-mobile-test" component={SimpleMobileTest} />
       <Route path="/mapbox-test" component={MapboxTest} />
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
+      */}
       <Route path="/navigate-to-stand" component={MinimalTest} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
