@@ -595,7 +595,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // Show "Jakten har startat" status for 5 seconds when hunt leader starts hunt during clean map mode
                   <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                     <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                    <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakten har startat</span>
+                    <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 1s ease-in-out infinite' }}>Jakten har startat</span>
                   </div>
                 ) : null}
               </>
@@ -630,7 +630,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           fontSize: '16px', 
                           paddingTop: '16px', 
                           textAlign: 'center',
-                          opacity: (buttonChoice === null && selectedMode === null) ? 0.5 : 1
+                          opacity: buttonChoice === 'active' ? 0.5 : 1
                         }}
                       >
                         Stör ej
@@ -824,14 +824,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
 
 
-          {/* Wind Cone - Show during waiting screen "Visa aktivitet" and when hunt has started (not in "Stör ej" mode) */}
+          {/* Wind Cone - Show only when hunt has started (not during navigation or waiting) */}
           {userScreenPosition && 
            typeof userScreenPosition.x === 'number' && 
            typeof userScreenPosition.y === 'number' &&
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' &&
-           ((huntMode === 'waiting' && buttonChoice === null && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
+           huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
             <div className="fixed inset-0 pointer-events-none z-[8]">
               {/* Position wind cone at user's GPS position on screen */}
               <div 
@@ -839,18 +839,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 style={{
                   left: `${userScreenPosition.x}px`,
                   top: `${userScreenPosition.y}px`,
-                  transform: 'translate(-50%, -50%)'
+                  transform: 'translate(-50%, -50%)',
+                  transformOrigin: 'center center',
+                  pointerEvents: 'none'
                 }}
               >
-                {/* Wind direction cone */}
+                {/* Wind direction cone - scales with zoom */}
                 <svg
-                  width="120"
-                  height="120" 
+                  width={Math.max(80, rangeCircleSizes.radius50m * 2.4)}
+                  height={Math.max(80, rangeCircleSizes.radius50m * 2.4)}
                   viewBox="0 0 120 120"
                   className="absolute"
                   style={{
                     transform: `rotate(${windDirection}deg) translate(-50%, -50%)`,
-                    transition: 'transform 0.5s ease-out'
+                    transition: 'transform 0.5s ease-out',
+                    transformOrigin: 'center center'
                   }}
                 >
                   {/* Wind cone showing direction - narrow 30-degree cone */}
@@ -888,7 +891,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' &&
-           (isNavigatingToPass || (huntMode === 'waiting' && buttonChoice === null && selectedMode === null) || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
+           huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
               <div 
