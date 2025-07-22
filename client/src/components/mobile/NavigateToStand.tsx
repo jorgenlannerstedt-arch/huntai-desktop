@@ -537,7 +537,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 {/* Single confirmation button */}
                 <div className="flex justify-center">
                   <button
-                    className="bg-black hover:bg-gray-800 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                    className="bg-orange-600 hover:bg-orange-700 text-white px-12 py-4 rounded font-bold pointer-events-auto"
                     onClick={() => {
                       console.log('User confirmed they are at the pass and ready');
                       console.log('Sending arrival notification to hunt leader');
