@@ -438,7 +438,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               transition: 'height 0.3s ease-in-out'
             }}
           >
-            {/* Navigation Text */}
+            {/* Content based on mode and hunt status */}
             {distanceToPass > 100 ? (
               <div className="flex items-center justify-between h-full">
                 {/* Left: Navigation Text */}
@@ -454,27 +454,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
             ) : arrivalNotified ? (
               <div className="flex flex-col h-full px-4 py-2">
-                {/* Status Text - Left aligned */}
-                <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
-                  <span>Status: </span>
-                  {huntMode === 'waiting' ? (
-                    <span 
-                      style={{
-                        animation: 'opacityPulse 2s ease-in-out infinite'
-                      }}
-                    >
-                      Avvaktar jaktstart
-                    </span>
-                  ) : (
-                    <span 
-                      style={{
-                        animation: statusPulseCount < 4 ? 'textPulse 0.8s ease-in-out infinite' : 'none'
-                      }}
-                    >
-                      Jakten har startat
-                    </span>
-                  )}
-                </div>
                 
                 {huntMode === 'waiting' ? (
                   <>
@@ -876,8 +855,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </button>
       </div>
 
-      {/* Round Navigation Buttons - Bottom Left with safe area padding */}
-      <div className="absolute left-6 flex flex-col gap-4 z-50" style={{ bottom: 'max(96px, env(safe-area-inset-bottom) + 96px)' }}>
+      {/* Round Navigation Buttons - Bottom Left with safe area padding - Hide in "Stör ej" mode */}
+      {!(selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started')) && (
+        <div className="absolute left-6 flex flex-col gap-4 z-50" style={{ bottom: 'max(96px, env(safe-area-inset-bottom) + 96px)' }}>
         {/* Eye Button - Map Options */}
         <div className="relative">
           <button
@@ -985,6 +965,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </button>
         )}
       </div>
+      )}
 
 
     </div>
