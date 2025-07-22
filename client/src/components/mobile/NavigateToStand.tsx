@@ -430,8 +430,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                    selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px') : 
                   '160px'
               ) : huntMode === 'started' ? (
-                selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 72px)' : 
-                selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px'
+                buttonChoice === 'sleep' ? 'calc(100vh - 72px)' : 
+                buttonChoice === 'active' && selectedMode === 'active' ? '120px' : '100px'
               ) : '100px', // Navigation mode before hunt starts
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
@@ -442,19 +442,74 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
           >
             {/* Content based on mode and hunt status */}
-            {distanceToPass > 100 && huntMode !== 'started' ? (
-              <div className="flex items-center justify-between h-full">
-                {/* Left: Navigation Text */}
-                <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                  <span className="text-base">Navigerar till: </span>
-                  <span className="text-base font-bold">{currentHunt.passName}</span>
+            {distanceToPass > 100 ? (
+              huntMode === 'started' && buttonChoice === 'sleep' ? (
+                // "Stör ej" mode - full screen camo even when far away
+                <div className="flex flex-col items-center justify-center h-full">
+                  <div className="flex flex-col items-center justify-center space-y-6">
+                    <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
+                      Du är i "Stör ej"-läge
+                    </div>
+                    <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
+                      GPS och kartaktivitet är pausad för att spara batteri
+                    </div>
+                    <button
+                      className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                      onClick={() => {
+                        console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
+                        setButtonChoice('active');
+                        setSelectedMode('active');
+                        setIsPaused(false);
+                      }}
+                      style={{ 
+                        fontFamily: 'Rockwell, serif', 
+                        fontSize: '16px', 
+                        paddingTop: '16px', 
+                        textAlign: 'center'
+                      }}
+                    >
+                      Visa aktivitet
+                    </button>
+                  </div>
                 </div>
-                
-                {/* Right: Distance */}
-                <div className="text-white text-right">
-                  <span className="text-xl font-bold">{distanceToPass}m</span>
+              ) : huntMode === 'started' && buttonChoice === 'active' && selectedMode === 'active' ? (
+                // Small "Återgå till Stör ej" button when user switched from sleep to active
+                <div className="flex flex-col items-center justify-center h-full">
+                  <div className="flex items-center justify-center">
+                    <button
+                      className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                      onClick={() => {
+                        console.log('Switching back from "Visa aktivitet" to "Stör ej" mode');
+                        setButtonChoice('sleep');
+                        setSelectedMode('sleep');
+                        setIsPaused(true);
+                      }}
+                      style={{ 
+                        fontFamily: 'Rockwell, serif', 
+                        fontSize: '14px', 
+                        paddingTop: '12px', 
+                        textAlign: 'center'
+                      }}
+                    >
+                      Återgå till Stör ej
+                    </button>
+                  </div>
                 </div>
-              </div>
+              ) : (
+                // Normal navigation display when not in "Stör ej" mode
+                <div className="flex items-center justify-between h-full">
+                  {/* Left: Navigation Text */}
+                  <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                    <span className="text-base">Navigerar till: </span>
+                    <span className="text-base font-bold">{currentHunt.passName}</span>
+                  </div>
+                  
+                  {/* Right: Distance */}
+                  <div className="text-white text-right">
+                    <span className="text-xl font-bold">{distanceToPass}m</span>
+                  </div>
+                </div>
+              )
             ) : huntMode === 'started' ? (
               <>
                 {/* Hunt started - show mode-specific interface regardless of distance */}
