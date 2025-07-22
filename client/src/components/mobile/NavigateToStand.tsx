@@ -404,7 +404,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               backgroundPosition: 'center',
               width: 'calc(100vw + 2px)',
               left: '-1px',
-              height: distanceToPass <= 100 ? (huntMode === 'started' ? '180px' : '140px') : '100px', // Extra tall for mode selection buttons
+              height: distanceToPass <= 100 ? (huntMode === 'started' ? '200px' : '160px') : '100px', // Extra tall for mode selection buttons
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
               paddingLeft: '24px',
