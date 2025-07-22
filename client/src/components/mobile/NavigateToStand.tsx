@@ -25,6 +25,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntMode, setHuntMode] = useState<'waiting' | 'started' | 'selected'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | null>(null);
+  const [isPaused, setIsPaused] = useState(false); // Pause GPS and map activity in "Stör ej" mode
   const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
@@ -164,8 +165,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, []);
 
-  // Load Magnus's actual GPS position on component mount
+  // Load Magnus's actual GPS position on component mount (pause in "Stör ej" mode)
   useEffect(() => {
+    // Skip GPS updates if paused in "Stör ej" mode
+    if (isPaused) {
+      console.log('GPS tracking paused in "Stör ej" mode');
+      return;
+    }
+    
     // Get Magnus's actual GPS location - he needs to navigate TO S1
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -204,7 +211,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         { timeout: 10000, enableHighAccuracy: true }
       );
     }
-  }, [mapInstance, shouldCenterOnUser, selectedMode, isNavigatingToPass]);
+  }, [mapInstance, shouldCenterOnUser, selectedMode, isNavigatingToPass, isPaused]);
 
   // Reset centering mode after some time (only on overview screen, not during navigation)
   useEffect(() => {
@@ -262,8 +269,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, isNavigatingToPass]);
 
-  // Update user screen position and range circle sizes when map moves or zooms
+  // Update user screen position and range circle sizes when map moves or zooms (pause in "Stör ej" mode)
   useEffect(() => {
+    // Skip map updates if paused in "Stör ej" mode
+    if (isPaused || !userLocation || !mapInstance) {
+      return;
+    }
+    
     if (userLocation && mapInstance) {
       const updatePositionAndRanges = () => {
         try {
@@ -330,7 +342,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         mapInstance.off('zoom', updatePositionAndRanges);
       };
     }
-  }, [userLocation, mapInstance, isNavigatingToPass]);
+  }, [userLocation, mapInstance, isNavigatingToPass, isPaused]);
 
   // Fetch real weather data for wind information (throttled to prevent excessive calls)
   const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
@@ -471,8 +483,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className={`${buttonChoice === 'sleep' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
-                          console.log('User selected sleep mode');
+                          console.log('User selected "Stör ej" mode - pausing GPS and map activity');
                           setButtonChoice('sleep');
+                          setIsPaused(true); // Pause GPS and map activity immediately
                           // Don't change huntMode yet - wait for hunt leader
                         }}
                         style={{ 
@@ -488,8 +501,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className={`${buttonChoice === 'active' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
-                          console.log('User selected active mode - waiting for hunt leader to start hunt');
+                          console.log('User selected "Visa aktivitet" mode - resuming GPS and map activity');
                           setButtonChoice('active');
+                          setIsPaused(false); // Resume GPS and map activity immediately
                           // Don't change huntMode yet - wait for hunt leader
                         }}
                         style={{ 
@@ -508,21 +522,57 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </>
                 ) : huntMode === 'started' ? (
                   <>
-                    {/* Hunt started - automatically apply previously selected mode */}
-                    {(() => {
-                      // Apply the user's choice when hunt starts
-                      if (buttonChoice === 'active') {
-                        setSelectedMode('active');
-                        setHuntMode('selected');
-                        if (mapInstance && userLocation) {
-                          mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                        }
-                      } else if (buttonChoice === 'sleep') {
-                        setSelectedMode('sleep');
-                        setHuntMode('selected');
-                      }
-                      return null;
-                    })()}
+                    {/* Hunt started - show mode-specific interface */}
+                    {buttonChoice === 'sleep' ? (
+                      <div className="flex flex-col items-center justify-center">
+                        {/* "Stör ej" mode - show "Visa aktivitet" button */}
+                        <div className="text-white mb-4 text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                          Du är i "Stör ej"-läge
+                        </div>
+                        <button
+                          className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                          onClick={() => {
+                            console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
+                            setSelectedMode('active');
+                            setIsPaused(false); // Resume GPS and map activity
+                            if (mapInstance && userLocation) {
+                              mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            }
+                          }}
+                          style={{ 
+                            fontFamily: 'Rockwell, serif', 
+                            fontSize: '16px', 
+                            paddingTop: '16px', 
+                            textAlign: 'center'
+                          }}
+                        >
+                          Visa aktivitet
+                        </button>
+                      </div>
+                    ) : buttonChoice === 'active' ? (
+                      <div className="flex flex-col items-center justify-center">
+                        {/* "Visa aktivitet" mode - show "Återgå till Stör ej" button */}
+                        <div className="text-white mb-4 text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
+                          Du ser all aktivitet
+                        </div>
+                        <button
+                          className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                          onClick={() => {
+                            console.log('Switching from "Visa aktivitet" to "Stör ej" mode');
+                            setSelectedMode('sleep');
+                            setIsPaused(true); // Pause GPS and map activity
+                          }}
+                          style={{ 
+                            fontFamily: 'Rockwell, serif', 
+                            fontSize: '16px', 
+                            paddingTop: '16px', 
+                            textAlign: 'center'
+                          }}
+                        >
+                          Återgå till Stör ej
+                        </button>
+                      </div>
+                    ) : null}
                   </>
                 ) : null}
               </div>
