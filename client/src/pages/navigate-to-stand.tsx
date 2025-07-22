@@ -1,11 +1,7 @@
-import NavigateToStand from '@/components/mobile/NavigateToStand';
+import NavigateToStandSimple from '@/components/mobile/NavigateToStandSimple';
 
 export default function NavigateToStandPage() {
-  const handleMenuOpen = () => {
-    console.log('Menu button clicked - slide up menu to be implemented');
-  };
-
   return (
-    <NavigateToStand onMenuOpen={handleMenuOpen} />
+    <NavigateToStandSimple />
   );
 }
