@@ -30,7 +30,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [directionToPass, setDirectionToPass] = useState<number>(0);
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
-  const [passScreenPosition, setPassScreenPosition] = useState<{x: number, y: number} | null>(null);
+
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
   // Wind data states (for future wind indication design)
@@ -48,11 +48,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     passName: "S1"
   };
 
-  // S1 pass coordinates
-  const s1PassLocation = {
-    lat: 59.285876,
-    lng: 18.395489
-  };
+
 
   const handleNavigateToPass = () => {
     console.log('Navigate to pass S1 clicked - entering navigation mode');
@@ -274,8 +270,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           // Track user position on screen for circle positioning
           const screenPos = mapInstance.project([userLocation.lng, userLocation.lat]);
           
-          // Track pass position on screen for dotted line
-          const passPos = mapInstance.project([s1PassLocation.lng, s1PassLocation.lat]);
+
           
           // Validate screen position coordinates
           if (screenPos && 
@@ -291,19 +286,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             return; // Skip update if position is invalid
           }
 
-          // Validate and set pass screen position for dotted line
-          if (passPos && 
-              typeof passPos.x === 'number' && 
-              typeof passPos.y === 'number' && 
-              !isNaN(passPos.x) && 
-              !isNaN(passPos.y) &&
-              isFinite(passPos.x) &&
-              isFinite(passPos.y)) {
-            console.log('Pass screen position calculated:', passPos);
-            setPassScreenPosition({ x: passPos.x, y: passPos.y });
-          } else {
-            console.warn('Invalid pass position:', passPos);
-          }
+
 
           // Calculate accurate circle sizes using Mapbox's built-in distance scaling
           // Get current zoom level for distance calculations  
@@ -570,85 +553,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           )}
 
-          {/* Dotted Line from User to Pass - Show in welcome screen only */}
-          {(() => {
-            console.log('Dotted line conditions:', {
-              userScreenPosition: userScreenPosition,
-              passScreenPosition: passScreenPosition,
-              isNavigatingToPass: isNavigatingToPass,
-              arrivalNotified: arrivalNotified,
-              shouldShow: userScreenPosition && passScreenPosition && !isNavigatingToPass && !arrivalNotified
-            });
-            return userScreenPosition && 
-                   passScreenPosition && 
-                   !isNavigatingToPass && 
-                   !arrivalNotified;
-          })() && (
-            <div className="fixed inset-0 pointer-events-none z-[15]" style={{ backgroundColor: 'rgba(255,0,0,0.1)' }}>
-              <svg 
-                className="absolute inset-0 w-full h-full"
-                style={{ pointerEvents: 'none', border: '2px solid red' }}
-              >
-                {/* Test line to verify SVG is working */}
-                <line
-                  x1="50"
-                  y1="50"
-                  x2="200"
-                  y2="200"
-                  stroke="red"
-                  strokeWidth="5"
-                  opacity="1"
-                />
-                <line
-                  x1={userScreenPosition.x}
-                  y1={userScreenPosition.y}
-                  x2={passScreenPosition.x}
-                  y2={passScreenPosition.y}
-                  stroke="white"
-                  strokeWidth="3"
-                  strokeDasharray="10,8"
-                  strokeLinecap="round"
-                  opacity="0.8"
-                  style={{
-                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
-                  }}
-                />
-                {/* Arrow at the end pointing to pass */}
-                <defs>
-                  <marker
-                    id="arrowhead"
-                    markerWidth="10"
-                    markerHeight="7" 
-                    refX="9"
-                    refY="3.5"
-                    orient="auto"
-                  >
-                    <polygon
-                      points="0 0, 10 3.5, 0 7"
-                      fill="white"
-                      stroke="white"
-                      strokeWidth="1"
-                    />
-                  </marker>
-                </defs>
-                <line
-                  x1={userScreenPosition.x}
-                  y1={userScreenPosition.y}
-                  x2={passScreenPosition.x}
-                  y2={passScreenPosition.y}
-                  stroke="white"
-                  strokeWidth="3"
-                  strokeDasharray="10,8"
-                  strokeLinecap="round"
-                  opacity="0.8"
-                  markerEnd="url(#arrowhead)"
-                  style={{
-                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
-                  }}
-                />
-              </svg>
-            </div>
-          )}
+
           
           {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival */}
           {userScreenPosition && 
