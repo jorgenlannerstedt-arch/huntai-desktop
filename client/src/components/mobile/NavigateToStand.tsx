@@ -620,10 +620,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className={`${buttonChoice === 'sleep' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
-                          console.log('User selected "Stör ej" mode - pausing GPS and map activity');
+                          console.log('User selected "Stör ej" mode - will wait for hunt leader start');
                           setButtonChoice('sleep');
                           setIsPaused(true); // Pause GPS and map activity immediately
-                          // Don't change huntMode yet - wait for hunt leader
+                          // Keep huntMode as 'waiting' - don't go to sleep mode until hunt starts
                         }}
                         style={{ 
                           fontFamily: 'Rockwell, serif', 
@@ -639,7 +639,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         className={`${buttonChoice === 'active' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
                           console.log('User selected "Visa aktivitet" mode in waiting screen - showing clean map');
-                          setButtonChoice(null); // Clear button choice to remove camo box entirely
+                          setButtonChoice('active'); // Set as active to dim the other button
                           setSelectedMode(null); // Clear selected mode to show clean map
                           setIsPaused(false); // Resume GPS and map activity immediately
                           // Set outdoors map style for "Visa aktivitet" mode
@@ -732,7 +732,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           {/* Security-Critical Status Text - visible in sleep mode */}
                           <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                             <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                            <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt pågår</span>
+                            <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>
+                              {huntMode === 'waiting' ? 'Inväntar jaktstart' : 'Jakten har startat'}
+                            </span>
                           </div>
                           <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
                             Du är i "Stör ej"-läge
@@ -823,10 +825,65 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
           )}
 
+          {/* Wind Cone - Show when hunt has started and not in "Stör ej" mode */}
+          {userScreenPosition && 
+           typeof userScreenPosition.x === 'number' && 
+           typeof userScreenPosition.y === 'number' &&
+           !isNaN(userScreenPosition.x) && 
+           !isNaN(userScreenPosition.y) &&
+           buttonChoice !== 'sleep' &&
+           huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
+            <div className="fixed inset-0 pointer-events-none z-[8]">
+              {/* Position wind cone at user's GPS position on screen */}
+              <div 
+                className="absolute"
+                style={{
+                  left: `${userScreenPosition.x}px`,
+                  top: `${userScreenPosition.y}px`,
+                  transform: 'translate(-50%, -50%)',
+                  transformOrigin: 'center center',
+                  pointerEvents: 'none'
+                }}
+              >
+                {/* Wind direction cone - scales with zoom */}
+                <svg
+                  width={Math.max(80, rangeCircleSizes.radius50m * 2.4)}
+                  height={Math.max(80, rangeCircleSizes.radius50m * 2.4)}
+                  viewBox="0 0 120 120"
+                  className="absolute"
+                  style={{
+                    transform: `rotate(${windDirection}deg) translate(-50%, -50%)`,
+                    transition: 'transform 0.5s ease-out',
+                    transformOrigin: 'center center'
+                  }}
+                >
+                  {/* Wind cone showing direction - narrow 30-degree cone */}
+                  <path
+                    d="M60,60 
+                       L60,20
+                       A40,40 0 0,1 84.64,44.64
+                       Z"
+                    fill="rgba(255, 255, 0, 0.3)"
+                    stroke="rgba(255, 255, 0, 0.8)"
+                    strokeWidth="1.5"
+                    strokeDasharray="3,2"
+                  />
+                  
+                  {/* Wind speed indicator - line length based on wind speed */}
+                  <line
+                    x1="60"
+                    y1="60"
+                    x2="60"
+                    y2={60 - Math.min(windSpeed * 6, 35)} // Scale wind speed to line length
+                    stroke="rgba(255, 255, 0, 0.9)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            </div>
+          )}
 
-
-
-          
           {/* Range Circles - Show during navigation OR in active modes (not in "Stör ej" mode) */}
           {userScreenPosition && 
            typeof userScreenPosition.x === 'number' && 
