@@ -429,7 +429,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   (selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 72px)' : 
                    selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px') : 
                   '160px'
-              ) : '100px', // Full screen covering circular buttons in "Stör ej", small box for "Återgå till Stör ej"
+              ) : huntMode === 'started' ? (
+                selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 72px)' : 
+                selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px'
+              ) : '100px', // Navigation mode before hunt starts
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
               paddingLeft: '24px',
@@ -439,7 +442,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }}
           >
             {/* Content based on mode and hunt status */}
-            {distanceToPass > 100 ? (
+            {distanceToPass > 100 && huntMode !== 'started' ? (
               <div className="flex items-center justify-between h-full">
                 {/* Left: Navigation Text */}
                 <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
@@ -452,6 +455,66 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <span className="text-xl font-bold">{distanceToPass}m</span>
                 </div>
               </div>
+            ) : huntMode === 'started' ? (
+              <>
+                {/* Hunt started - show mode-specific interface regardless of distance */}
+                {buttonChoice === 'sleep' ? (
+                  <div className="flex flex-col items-center justify-center h-full">
+                    {/* "Stör ej" mode - show "Visa aktivitet" button centered in full-screen camo */}
+                    <div className="flex flex-col items-center justify-center space-y-6">
+                      <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
+                        Du är i "Stör ej"-läge
+                      </div>
+                      <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
+                        GPS och kartaktivitet är pausad för att spara batteri
+                      </div>
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                        onClick={() => {
+                          console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
+                          setButtonChoice('active');
+                          setSelectedMode('active');
+                          setIsPaused(false);
+                          if (mapInstance && userLocation) {
+                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                          }
+                        }}
+                        style={{ 
+                          fontFamily: 'Rockwell, serif', 
+                          fontSize: '16px', 
+                          paddingTop: '16px', 
+                          textAlign: 'center'
+                        }}
+                      >
+                        Visa aktivitet
+                      </button>
+                    </div>
+                  </div>
+                ) : buttonChoice === 'active' && selectedMode === 'active' ? (
+                  <div className="flex flex-col items-center justify-center h-full">
+                    {/* Small camo box when user switched from "Stör ej" to "Visa aktivitet" */}
+                    <div className="flex items-center justify-center">
+                      <button
+                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                        onClick={() => {
+                          console.log('Switching back from "Visa aktivitet" to "Stör ej" mode');
+                          setButtonChoice('sleep');
+                          setSelectedMode('sleep');
+                          setIsPaused(true);
+                        }}
+                        style={{ 
+                          fontFamily: 'Rockwell, serif', 
+                          fontSize: '14px', 
+                          paddingTop: '12px', 
+                          textAlign: 'center'
+                        }}
+                      >
+                        Återgå till Stör ej
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+              </>
             ) : arrivalNotified ? (
               <div className="flex flex-col h-full px-4 py-2">
                 
