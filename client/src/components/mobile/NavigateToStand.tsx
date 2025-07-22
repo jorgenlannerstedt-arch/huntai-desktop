@@ -663,7 +663,57 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                     
                     {/* Hunt started - show mode-specific interface */}
-                    {buttonChoice === 'sleep' ? (
+                    {buttonChoice === null ? (
+                      // Initial mode selection when hunt just started
+                      <div className="flex flex-col items-center justify-center h-full">
+                        <div className="text-white mb-3 text-center font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
+                          Hur vill du använda Huntbase?
+                        </div>
+                        
+                        {/* Two orange buttons side by side */}
+                        <div className="flex gap-3 w-full px-4">
+                          <button
+                            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                            onClick={() => {
+                              console.log('User selected "Stör ej" mode at hunt start');
+                              setButtonChoice('sleep');
+                              setIsPaused(true); // Pause GPS and map activity immediately
+                              // Keep light map style for navigation
+                              setMapStyleType('light');
+                            }}
+                            style={{ 
+                              fontFamily: 'Rockwell, serif', 
+                              fontSize: '16px', 
+                              paddingTop: '16px', 
+                              textAlign: 'center'
+                            }}
+                          >
+                            Stör ej
+                          </button>
+                          <button
+                            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                            onClick={() => {
+                              console.log('User selected "Visa aktivitet" mode at hunt start');
+                              setButtonChoice('active');
+                              setIsPaused(false); // Resume GPS and map activity immediately
+                              // Set outdoors map style for "Visa aktivitet" mode
+                              setMapStyleType('outdoors');
+                              if (mapInstance) {
+                                mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                              }
+                            }}
+                            style={{ 
+                              fontFamily: 'Rockwell, serif', 
+                              fontSize: '16px', 
+                              paddingTop: '16px', 
+                              textAlign: 'center'
+                            }}
+                          >
+                            Visa aktivitet
+                          </button>
+                        </div>
+                      </div>
+                    ) : buttonChoice === 'sleep' ? (
                       <div className="flex flex-col items-center justify-center h-full">
                         {/* "Stör ej" mode - show "Visa aktivitet" button centered in full-screen camo */}
                         <div className="flex flex-col items-center justify-center space-y-6">
