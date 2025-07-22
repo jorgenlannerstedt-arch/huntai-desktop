@@ -1053,13 +1053,25 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <button
               className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
               onClick={() => {
-                console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
-                setButtonChoice(null);
-                setSelectedMode(null);
-                setIsPaused(false);
-                setMapStyleType('outdoors');
-                if (mapInstance) {
-                  mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                console.log('Switching from "Stör ej" to show mode selection when hunt has started');
+                if (huntMode === 'started') {
+                  // Show two-button choice interface when exiting sleep mode during active hunt
+                  setButtonChoice(null);
+                  setSelectedMode(null);
+                  setIsPaused(false);
+                  setMapStyleType('outdoors');
+                  if (mapInstance) {
+                    mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                  }
+                } else {
+                  // In waiting mode, go back to waiting interface
+                  setButtonChoice('active');
+                  setSelectedMode(null);
+                  setIsPaused(false);
+                  setMapStyleType('light');
+                  if (mapInstance) {
+                    mapInstance.setStyle('mapbox://styles/mapbox/light-v11');
+                  }
                 }
               }}
               style={{ 
