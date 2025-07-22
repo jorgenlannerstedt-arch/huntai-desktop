@@ -414,8 +414,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Hide completely when user chose "Behåll Visa allt" */}
-          {!(buttonChoice === null && selectedMode === null && huntMode === 'started') && (selectedMode !== 'active' || (selectedMode === 'active' && buttonChoice === 'active' && huntMode === 'started')) && (
+          {/* Navigation Info Box - Top Center - Show only in "Stör ej" mode and during navigation */}
+          {(buttonChoice === 'sleep' || huntMode !== 'started') && (
             <div 
               className="absolute top-0 left-0 right-0 z-[60]"
             style={{
@@ -729,14 +729,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
           
-          {/* Range Circles - Show during navigation OR when All aktivitet is selected after arrival - Hide in "Visa allt" mode */}
+          {/* Range Circles - Show during navigation OR in active modes (not in "Stör ej" mode) */}
           {userScreenPosition && 
            typeof userScreenPosition.x === 'number' && 
            typeof userScreenPosition.y === 'number' &&
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
-           !(buttonChoice === null && selectedMode === null && huntMode === 'started') &&
-           (isNavigatingToPass || (selectedMode === 'active' && arrivalNotified)) && (
+           buttonChoice !== 'sleep' &&
+           (isNavigatingToPass || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || (buttonChoice === null && selectedMode === null)))) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
               <div 
@@ -825,8 +825,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                   </div>
                   
-                  {/* Progress Ring and Arrow - Hide in active mode after arrival AND in "Visa allt" mode */}
-                  {!(selectedMode === 'active' && arrivalNotified) && !(buttonChoice === null && selectedMode === null && huntMode === 'started') && (
+                  {/* Progress Ring and Arrow - Show during navigation, hide when hunt starts and user is at pass */}
+                  {!(huntMode === 'started' && arrivalNotified) && (
                     <>
                       {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
                       <div 
