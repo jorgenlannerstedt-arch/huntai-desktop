@@ -53,6 +53,33 @@ app.use((req, res, next) => {
     res.redirect('/mobile');
   });
 
+  // Emergency HTML test route
+  app.get('/emergency-test', (req, res) => {
+    res.send(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <title>Emergency Server Test</title>
+          <style>
+              body { 
+                  background: red; 
+                  color: white; 
+                  font-size: 3rem; 
+                  display: flex; 
+                  justify-content: center; 
+                  align-items: center; 
+                  height: 100vh; 
+                  margin: 0; 
+              }
+          </style>
+      </head>
+      <body>
+          <div>SERVER WORKING - REACT ISSUE CONFIRMED</div>
+      </body>
+      </html>
+    `);
+  });
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
