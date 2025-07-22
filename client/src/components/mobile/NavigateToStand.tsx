@@ -477,6 +477,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <div className="flex flex-col items-center justify-center h-full">
                   <div className="flex items-center justify-center gap-3">
                     <button
+                      className="bg-orange-400 hover:bg-orange-500 text-white px-6 py-2 rounded font-bold pointer-events-auto opacity-70"
+                      onClick={() => {
+                        console.log('User chose to keep "Visa aktivitet" mode permanently');
+                        setSelectedMode(null); // Clear the temporary state
+                        setButtonChoice(null); // Reset button choice to allow normal operation
+                      }}
+                      style={{ 
+                        fontFamily: 'Rockwell, serif', 
+                        fontSize: '14px', 
+                        paddingTop: '12px', 
+                        textAlign: 'center'
+                      }}
+                    >
+                      Behåll Visa allt
+                    </button>
+                    <button
                       className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
                       onClick={() => {
                         console.log('Switching back from "Visa aktivitet" to "Stör ej" mode');
@@ -492,22 +508,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       }}
                     >
                       Återgå till Stör ej
-                    </button>
-                    <button
-                      className="bg-orange-400 hover:bg-orange-500 text-white px-6 py-2 rounded font-bold pointer-events-auto opacity-70"
-                      onClick={() => {
-                        console.log('User chose to keep "Visa aktivitet" mode permanently');
-                        setSelectedMode(null); // Clear the temporary state
-                        setButtonChoice(null); // Reset button choice to allow normal operation
-                      }}
-                      style={{ 
-                        fontFamily: 'Rockwell, serif', 
-                        fontSize: '14px', 
-                        paddingTop: '12px', 
-                        textAlign: 'center'
-                      }}
-                    >
-                      Behåll Visa allt
                     </button>
                   </div>
                 </div>
