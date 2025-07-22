@@ -299,7 +299,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               !isNaN(passPos.y) &&
               isFinite(passPos.x) &&
               isFinite(passPos.y)) {
+            console.log('Pass screen position calculated:', passPos);
             setPassScreenPosition({ x: passPos.x, y: passPos.y });
+          } else {
+            console.warn('Invalid pass position:', passPos);
           }
 
           // Calculate accurate circle sizes using Mapbox's built-in distance scaling
@@ -568,15 +571,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
 
           {/* Dotted Line from User to Pass - Show in welcome screen only */}
-          {userScreenPosition && 
-           passScreenPosition && 
-           !isNavigatingToPass && 
-           !arrivalNotified && (
-            <div className="fixed inset-0 pointer-events-none z-[5]">
+          {(() => {
+            console.log('Dotted line conditions:', {
+              userScreenPosition: userScreenPosition,
+              passScreenPosition: passScreenPosition,
+              isNavigatingToPass: isNavigatingToPass,
+              arrivalNotified: arrivalNotified,
+              shouldShow: userScreenPosition && passScreenPosition && !isNavigatingToPass && !arrivalNotified
+            });
+            return userScreenPosition && 
+                   passScreenPosition && 
+                   !isNavigatingToPass && 
+                   !arrivalNotified;
+          })() && (
+            <div className="fixed inset-0 pointer-events-none z-[15]" style={{ backgroundColor: 'rgba(255,0,0,0.1)' }}>
               <svg 
                 className="absolute inset-0 w-full h-full"
-                style={{ pointerEvents: 'none' }}
+                style={{ pointerEvents: 'none', border: '2px solid red' }}
               >
+                {/* Test line to verify SVG is working */}
+                <line
+                  x1="50"
+                  y1="50"
+                  x2="200"
+                  y2="200"
+                  stroke="red"
+                  strokeWidth="5"
+                  opacity="1"
+                />
                 <line
                   x1={userScreenPosition.x}
                   y1={userScreenPosition.y}
