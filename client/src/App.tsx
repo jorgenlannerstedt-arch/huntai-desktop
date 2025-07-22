@@ -54,7 +54,15 @@ function Router() {
       <Route path="/simple-mobile-test" component={SimpleMobileTest} />
       <Route path="/mapbox-test" component={MapboxTest} />
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
-      <Route path="/navigate-to-stand" component={NavigateToStandPage} />
+      <Route path="/navigate-to-stand">
+        {() => (
+          <div className="min-h-screen bg-green-500 flex items-center justify-center">
+            <h1 className="text-white text-4xl font-bold">
+              DIRECT ROUTE TEST - WORKING
+            </h1>
+          </div>
+        )}
+      </Route>
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
