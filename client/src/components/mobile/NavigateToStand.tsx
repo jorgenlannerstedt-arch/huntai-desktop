@@ -544,7 +544,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       setArrivalNotified(true);
                       // TODO: Send actual ping to hunt leader via API
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '14px', textAlign: 'center', whiteSpace: 'nowrap' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', paddingTop: '18px', textAlign: 'center', whiteSpace: 'nowrap', fontWeight: 'bold' }}
                   >
                     Jag bekräftar och är redo för jakt
                   </button>
