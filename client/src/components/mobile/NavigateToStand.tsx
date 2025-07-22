@@ -415,9 +415,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Show for mode selection and status messages */}
-          {(buttonChoice !== 'sleep' && 
-           !(buttonChoice === null && selectedMode === null && huntMode === 'started' && !showHuntStartedStatus && statusPulseCount >= 4)) && (
+          {/* Navigation Info Box - Top Center - Always show when hunt started with null buttonChoice */}
+          {(huntMode === 'started' && buttonChoice === null) || 
+           (buttonChoice !== 'sleep') || 
+           showHuntStartedStatus ? (
             <div 
               className="absolute top-0 left-0 right-0 z-[60]"
             style={{
@@ -672,7 +673,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                             onClick={() => {
                               console.log('User selected "Visa aktivitet" mode at hunt start - showing status first');
-                              setButtonChoice('activity_selected'); // Set specific choice to show status
+                              setButtonChoice('active'); // Set specific choice to show status
                               setSelectedMode(null); 
                               setIsPaused(false); // Resume GPS and map activity immediately
                               setShowHuntStartedStatus(true); // Show "Jakten har startat" status
@@ -700,7 +701,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           </button>
                         </div>
                       </div>
-                    ) : buttonChoice === 'activity_selected' ? (
+                    ) : buttonChoice === 'active' && showHuntStartedStatus ? (
                       // Show "Jakten har startat" status before revealing clean map
                       <div className="flex flex-col items-center justify-center h-full">
                         <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
