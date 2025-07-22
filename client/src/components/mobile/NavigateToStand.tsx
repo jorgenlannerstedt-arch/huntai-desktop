@@ -694,7 +694,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                             onClick={() => {
                               console.log('User selected "Visa aktivitet" mode at hunt start');
-                              setButtonChoice('active');
+                              setButtonChoice(null); // Clear button choice to remove camo box entirely
+                              setSelectedMode(null); // Clear selected mode 
                               setIsPaused(false); // Resume GPS and map activity immediately
                               // Set outdoors map style for "Visa aktivitet" mode
                               setMapStyleType('outdoors');
@@ -732,8 +733,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
                             onClick={() => {
                               console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
-                              setButtonChoice('active'); // Mark that user came from "Stör ej" mode
-                              setSelectedMode('active');
+                              setButtonChoice(null); // Clear button choice to remove camo box entirely
+                              setSelectedMode(null); // Clear selected mode
                               setIsPaused(false); // Resume GPS and map activity
                               // Set outdoors map style when exiting sleep mode
                               setMapStyleType('outdoors');
