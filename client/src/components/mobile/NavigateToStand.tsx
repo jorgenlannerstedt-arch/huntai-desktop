@@ -479,9 +479,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     <button
                       className="bg-orange-400 hover:bg-orange-500 text-white px-6 py-2 rounded font-bold pointer-events-auto opacity-70"
                       onClick={() => {
-                        console.log('User chose to keep "Visa aktivitet" mode permanently');
+                        console.log('User chose to keep "Visa aktivitet" mode permanently - removing camo box');
                         setSelectedMode(null); // Clear the temporary state
                         setButtonChoice(null); // Reset button choice to allow normal operation
+                        // This will hide the entire camo box overlay by making the condition false
                       }}
                       style={{ 
                         fontFamily: 'Rockwell, serif', 
@@ -593,8 +594,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <>
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(-2px)' }} />
-                      <span>Inväntar jaktstart</span>
+                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                      <span className="animate-pulse" style={{ transform: 'translateY(3px)' }}>Inväntar jaktstart</span>
                     </div>
                     
                     {/* Help text */}
@@ -648,8 +649,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <>
                     {/* Security-Critical Status Text */}
                     <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(-2px)' }} />
-                      <span>Jakt startad</span>
+                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                      <span className="animate-pulse" style={{ transform: 'translateY(3px)' }}>Jakt startad</span>
                     </div>
                     
                     {/* Hunt started - show mode-specific interface */}
