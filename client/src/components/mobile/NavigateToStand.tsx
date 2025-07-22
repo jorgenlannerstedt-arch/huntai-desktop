@@ -537,14 +537,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 {/* Single confirmation button */}
                 <div className="flex justify-center">
                   <button
-                    className="bg-black hover:bg-gray-800 text-white px-12 py-3 rounded font-bold pointer-events-auto"
+                    className="bg-black hover:bg-gray-800 text-white px-8 py-3 rounded font-bold pointer-events-auto"
                     onClick={() => {
                       console.log('User confirmed they are at the pass and ready');
                       console.log('Sending arrival notification to hunt leader');
                       setArrivalNotified(true);
                       // TODO: Send actual ping to hunt leader via API
                     }}
-                    style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '14px', textAlign: 'center' }}
+                    style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', paddingTop: '14px', textAlign: 'center', whiteSpace: 'nowrap' }}
                   >
                     Jag bekräftar och är redo för jakt
                   </button>
