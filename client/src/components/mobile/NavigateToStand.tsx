@@ -725,16 +725,58 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     ) : buttonChoice === 'waiting_active' ? (
                       // This case is no longer used - using 'active' instead
                       null
-                    ) : buttonChoice === 'sleep' ? (
+                    ) : buttonChoice === 'sleep' && huntMode === 'waiting' ? (
+                      <div className="flex flex-col h-full px-4 py-2">
+                        {/* "Stör ej" mode during waiting - still show "Inväntar jaktstart" in same position */}
+                        {/* Security-Critical Status Text - keep in same position as before */}
+                        <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                          <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                          <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Inväntar jaktstart</span>
+                        </div>
+                        
+                        {/* Help text */}
+                        <div className="text-white mb-3 text-left font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
+                          Du är i "Stör ej"-läge
+                        </div>
+                        
+                        <div className="text-white mb-3 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
+                          GPS och kartaktivitet är pausad för att spara batteri
+                        </div>
+                        
+                        {/* Single button to switch back to "Visa aktivitet" */}
+                        <div className="flex justify-start">
+                          <button
+                            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto"
+                            onClick={() => {
+                              console.log('Switching from "Stör ej" back to "Visa aktivitet" mode in waiting');
+                              setButtonChoice('active'); // Set as active to dim the sleep button
+                              setSelectedMode(null); // Clear selected mode to show clean map
+                              setIsPaused(false); // Resume GPS and map activity
+                              // Set outdoors map style for "Visa aktivitet" mode
+                              setMapStyleType('outdoors');
+                              if (mapInstance) {
+                                mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                              }
+                            }}
+                            style={{ 
+                              fontFamily: 'Rockwell, serif', 
+                              fontSize: '16px', 
+                              paddingTop: '16px', 
+                              textAlign: 'center'
+                            }}
+                          >
+                            Visa aktivitet
+                          </button>
+                        </div>
+                      </div>
+                    ) : buttonChoice === 'sleep' && huntMode === 'started' ? (
                       <div className="flex flex-col items-center justify-center h-full">
-                        {/* "Stör ej" mode - show "Visa aktivitet" button centered in full-screen camo */}
+                        {/* "Stör ej" mode during active hunt - full screen camo */}
                         <div className="flex flex-col items-center justify-center space-y-6">
                           {/* Security-Critical Status Text - visible in sleep mode */}
                           <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
                             <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                            <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>
-                              {huntMode === 'waiting' ? 'Inväntar jaktstart' : 'Jakten har startat'}
-                            </span>
+                            <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakten har startat</span>
                           </div>
                           <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
                             Du är i "Stör ej"-läge
