@@ -824,64 +824,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
 
 
-          {/* Wind Cone - Show only when hunt has started (not during navigation or waiting) */}
-          {userScreenPosition && 
-           typeof userScreenPosition.x === 'number' && 
-           typeof userScreenPosition.y === 'number' &&
-           !isNaN(userScreenPosition.x) && 
-           !isNaN(userScreenPosition.y) &&
-           buttonChoice !== 'sleep' &&
-           huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
-            <div className="fixed inset-0 pointer-events-none z-[8]">
-              {/* Position wind cone at user's GPS position on screen */}
-              <div 
-                className="absolute"
-                style={{
-                  left: `${userScreenPosition.x}px`,
-                  top: `${userScreenPosition.y}px`,
-                  transform: 'translate(-50%, -50%)',
-                  transformOrigin: 'center center',
-                  pointerEvents: 'none'
-                }}
-              >
-                {/* Wind direction cone - scales with zoom */}
-                <svg
-                  width={Math.max(80, rangeCircleSizes.radius50m * 2.4)}
-                  height={Math.max(80, rangeCircleSizes.radius50m * 2.4)}
-                  viewBox="0 0 120 120"
-                  className="absolute"
-                  style={{
-                    transform: `rotate(${windDirection}deg) translate(-50%, -50%)`,
-                    transition: 'transform 0.5s ease-out',
-                    transformOrigin: 'center center'
-                  }}
-                >
-                  {/* Wind cone showing direction - narrow 30-degree cone */}
-                  <path
-                    d="M60,60 
-                       L60,20
-                       A40,40 0 0,1 84.64,44.64
-                       Z"
-                    fill="rgba(255, 255, 0, 0.3)"
-                    stroke="rgba(255, 255, 0, 0.8)"
-                    strokeWidth="1.5"
-                    strokeDasharray="3,2"
-                  />
-                  
-                  {/* Wind speed indicator - line length based on wind speed */}
-                  <line
-                    x1="60"
-                    y1="60"
-                    x2="60"
-                    y2={60 - Math.min(windSpeed * 6, 35)} // Scale wind speed to line length
-                    stroke="rgba(255, 255, 0, 0.9)"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-            </div>
-          )}
+
 
           
           {/* Range Circles - Show during navigation OR in active modes (not in "Stör ej" mode) */}
