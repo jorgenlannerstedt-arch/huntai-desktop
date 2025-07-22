@@ -414,8 +414,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Hide instantly when active mode selected */}
-          {selectedMode !== 'active' && (
+          {/* Navigation Info Box - Top Center - Hide when active mode selected, except for "Återgå till Stör ej" button */}
+          {(selectedMode !== 'active' || (selectedMode === 'active' && buttonChoice === 'active' && huntMode === 'started')) && (
             <div 
               className="absolute top-0 left-0 right-0 z-50"
             style={{
@@ -426,9 +426,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               left: '-1px',
               height: distanceToPass <= 100 ? (
                 huntMode === 'started' ? 
-                  (selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 80px)' : '200px') : 
+                  (selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 72px)' : 
+                   selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px') : 
                   '160px'
-              ) : '100px', // Full screen height minus nav bar in "Stör ej" mode
+              ) : '100px', // Full screen in "Stör ej", small box (120px) for "Återgå till Stör ej"
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
               paddingLeft: '24px',
@@ -541,6 +542,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
                             onClick={() => {
                               console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
+                              setButtonChoice('active'); // Mark that user came from "Stör ej" mode
                               setSelectedMode('active');
                               setIsPaused(false); // Resume GPS and map activity
                               if (mapInstance && userLocation) {
@@ -558,28 +560,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           </button>
                         </div>
                       </div>
-                    ) : buttonChoice === 'active' ? (
-                      <div className="flex flex-col items-center justify-center">
-                        {/* "Visa aktivitet" mode - show "Återgå till Stör ej" button */}
-                        <div className="text-white mb-4 text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
-                          Du ser all aktivitet
+                    ) : buttonChoice === 'active' && selectedMode === 'active' ? (
+                      <div className="flex flex-col items-center justify-center h-full">
+                        {/* Small camo box when user switched from "Stör ej" to "Visa aktivitet" */}
+                        <div className="flex items-center justify-center">
+                          <button
+                            className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
+                            onClick={() => {
+                              console.log('Switching back from "Visa aktivitet" to "Stör ej" mode');
+                              setButtonChoice('sleep');
+                              setSelectedMode('sleep');
+                              setIsPaused(true); // Pause GPS and map activity
+                            }}
+                            style={{ 
+                              fontFamily: 'Rockwell, serif', 
+                              fontSize: '14px', 
+                              paddingTop: '12px', 
+                              textAlign: 'center'
+                            }}
+                          >
+                            Återgå till Stör ej
+                          </button>
                         </div>
-                        <button
-                          className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
-                          onClick={() => {
-                            console.log('Switching from "Visa aktivitet" to "Stör ej" mode');
-                            setSelectedMode('sleep');
-                            setIsPaused(true); // Pause GPS and map activity
-                          }}
-                          style={{ 
-                            fontFamily: 'Rockwell, serif', 
-                            fontSize: '16px', 
-                            paddingTop: '16px', 
-                            textAlign: 'center'
-                          }}
-                        >
-                          Återgå till Stör ej
-                        </button>
                       </div>
                     ) : null}
                   </>
