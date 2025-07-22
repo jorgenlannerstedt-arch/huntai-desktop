@@ -474,62 +474,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </button>
                   </div>
                 </div>
-              ) : huntMode === 'started' && buttonChoice === 'active' && selectedMode === 'active' ? (
-                // Two buttons when user switched from sleep to active
-                <div className="flex flex-col items-center justify-center h-full">
-                  <div className="flex items-center justify-center gap-3">
-                    <button
-                      className="bg-orange-400 hover:bg-orange-500 text-white px-6 py-2 rounded font-bold pointer-events-auto opacity-70"
-                      onClick={() => {
-                        console.log('User chose to keep "Visa aktivitet" mode permanently - removing camo box');
-                        setSelectedMode(null); // Clear the temporary state
-                        setButtonChoice(null); // Reset button choice to allow normal operation
-                        // Ensure correct map style for "Behåll Visa allt" mode
-                        if (mapInstance) {
-                          mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                        }
-                        // This will hide the entire camo box overlay by making the condition false
-                      }}
-                      style={{ 
-                        fontFamily: 'Rockwell, serif', 
-                        fontSize: '14px', 
-                        paddingTop: '12px', 
-                        textAlign: 'center'
-                      }}
-                    >
-                      Behåll Visa allt
-                    </button>
-                    <button
-                      className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded font-bold pointer-events-auto"
-                      onClick={() => {
-                        console.log('Switching back from "Visa aktivitet" to "Stör ej" mode');
-                        setButtonChoice('sleep');
-                        setSelectedMode('sleep');
-                        setIsPaused(true);
-                      }}
-                      style={{ 
-                        fontFamily: 'Rockwell, serif', 
-                        fontSize: '14px', 
-                        paddingTop: '12px', 
-                        textAlign: 'center'
-                      }}
-                    >
-                      Återgå till Stör ej
-                    </button>
-                  </div>
-                </div>
               ) : (
-                // Normal navigation display when not in "Stör ej" mode
+                // Navigation text and distance when hunt is started and no specific mode
                 <div className="flex items-center justify-between h-full">
                   {/* Left: Navigation Text */}
                   <div className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                     <span className="text-base">Navigerar till: </span>
-                    <span className="text-base font-bold">{currentHunt.passName}</span>
+                    <span className="text-base font-bold">S1</span>
                   </div>
                   
                   {/* Right: Distance */}
                   <div className="text-white text-right">
-                    <span className="text-xl font-bold">{distanceToPass}m</span>
+                    <span className="text-xl font-bold">{Math.round(distanceToPass)}m</span>
                   </div>
                 </div>
               )
@@ -549,12 +505,25 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       <button
                         className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
                         onClick={() => {
-                          console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
-                          setButtonChoice('active');
-                          setSelectedMode('active');
-                          setIsPaused(false);
-                          if (mapInstance && userLocation) {
-                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                          console.log('Switching from "Stör ej" to show mode selection when hunt has started');
+                          if (huntMode === 'started') {
+                            // Show two-button choice interface when exiting sleep mode during active hunt
+                            setButtonChoice(null);
+                            setSelectedMode(null);
+                            setIsPaused(false);
+                            setMapStyleType('outdoors');
+                            if (mapInstance) {
+                              mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            }
+                          } else {
+                            // In waiting mode, go back to waiting interface
+                            setButtonChoice('active');
+                            setSelectedMode(null);
+                            setIsPaused(false);
+                            setMapStyleType('light');
+                            if (mapInstance) {
+                              mapInstance.setStyle('mapbox://styles/mapbox/light-v11');
+                            }
                           }
                         }}
                         style={{ 
