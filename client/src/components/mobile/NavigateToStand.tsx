@@ -535,7 +535,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 </div>
                 
                 {/* Single confirmation button */}
-                <div className="flex justify-center">
+                <div className="flex justify-center px-4">
                   <button
                     className="bg-orange-600 hover:bg-orange-700 text-white px-16 py-4 rounded font-bold pointer-events-auto"
                     onClick={() => {
