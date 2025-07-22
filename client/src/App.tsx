@@ -1,134 +1,37 @@
+// Emergency minimal imports only
 import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { useAuth } from "@/hooks/useAuth";
-import { HuntingModeProvider } from "@/contexts/HuntingModeContext";
-import NotFound from "@/pages/not-found";
-import Landing from "@/pages/landing";
-import Home from "@/pages/home";
-import AddHunt from "@/pages/add-hunt";
-import HuntList from "@/pages/hunt-list";
-import HuntDetail from "@/pages/hunt-detail";
-import Friends from "@/pages/friends";
-import FriendTrophies from "@/pages/friend-trophies";
-
-import Settings from "@/pages/settings";
-import Admin from "@/pages/admin";
-import Properties from "@/pages/properties";
-import CreateProperty from "@/pages/create-property";
-import PropertyDetail from "@/pages/property-detail";
-
-import GuestAccess from "@/pages/guest-access-simple";
-
-import HuntInvitations from "@/pages/hunt-invitations";
-import HuntPassAssignment from "@/pages/hunt-pass-assignment";
-import MobileHunt from "@/pages/mobile-hunt";
-import HuntStart from "@/pages/hunt-start";
-import Statistics from "@/pages/statistics";
-import MobileApp from "@/pages/mobile-app";
-import MobileAppSimple from "@/pages/mobile-app-simple";
-import MobileBasic from "@/pages/mobile-basic";
-import MobileShowcase from "@/pages/mobile-showcase";
-import HuntNavigationTest from "@/pages/hunt-navigation-test";
-import { TestTracking } from "@/components/mobile/test-tracking";
-// Temporarily commenting out problematic imports
-// import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
-// import MapboxTest from "@/components/mobile/MapboxTest";
-// import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
-// import NavigateToStandPage from "@/pages/navigate-to-stand";
-import MinimalTest from "@/pages/minimal-test";
 
 function Router() {
-  console.log('Router component rendered');
+  console.log('Emergency Router - minimal test');
   
-  // Skip authentication check for /mobile route
   return (
     <Switch>
-      <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={MobileBasic} />
-      <Route path="/mobile-showcase" component={MobileShowcase} />
-      <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
-      <Route path="/test-tracking">
-        {() => <TestTracking huntId={25} userId="test-user-123" />}
+      <Route path="/navigate-to-stand">
+        <div style={{ backgroundColor: 'blue', height: '100vh', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3rem' }}>
+          EMERGENCY ROUTE WORKING
+        </div>
       </Route>
-      {/* Temporarily disabled problematic routes
-      <Route path="/simple-mobile-test" component={SimpleMobileTest} />
-      <Route path="/mapbox-test" component={MapboxTest} />
-      <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
-      */}
-      <Route path="/navigate-to-stand" component={MinimalTest} />
-      <Route path="/" component={AuthenticatedRouter} />
-      <Route component={NotFound} />
+      <Route path="/">
+        <div style={{ backgroundColor: 'green', height: '100vh', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem' }}>
+          HOME ROUTE WORKING
+        </div>
+      </Route>
     </Switch>
   );
 }
 
-function AuthenticatedRouter() {
-  const { isAuthenticated, isLoading, user } = useAuth();
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Laddar...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <Landing />;
-  }
-
-  return (
-    <HuntingModeProvider>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/nytt-vilt" component={AddHunt} />
-        <Route path="/jaktminnen" component={HuntList} />
-        <Route path="/jaktminnen/:id" component={HuntDetail} />
-        <Route path="/vanner" component={Friends} />
-        <Route path="/vanner/:userId" component={FriendTrophies} />
-        <Route path="/inställningar" component={Settings} />
-        <Route path="/admin" component={Admin} />
-        <Route path="/jaktmarker" component={Properties} />
-        <Route path="/skapa-jaktmark" component={CreateProperty} />
-        <Route path="/jaktmark/:id" component={PropertyDetail} />
-        <Route path="/jaktinbjudningar" component={HuntInvitations} />
-        <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
-        <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
-        <Route path="/hunt-start" component={HuntStart} />
-        <Route path="/statistik" component={Statistics} />
-        <Route component={NotFound} />
-      </Switch>
-    </HuntingModeProvider>
-  );
-}
+// Removed AuthenticatedRouter to eliminate all dependencies
 
 function App() {
-  console.log('App component rendered');
+  console.log('EMERGENCY APP - MINIMAL TEST');
   
   try {
-    return (
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <HuntingModeProvider>
-            <div style={{ minHeight: '100vh' }}>
-              <Router />
-            </div>
-            <Toaster />
-          </HuntingModeProvider>
-        </TooltipProvider>
-      </QueryClientProvider>
-    );
+    return <Router />;
   } catch (error) {
-    console.error('App component error:', error);
+    console.error('EMERGENCY App error:', error);
     return (
-      <div style={{ color: 'red', padding: '20px' }}>
-        <h1>App Error</h1>
+      <div style={{ color: 'red', padding: '20px', fontSize: '2rem' }}>
+        <h1>EMERGENCY ERROR</h1>
         <p>{error instanceof Error ? error.message : 'Unknown error'}</p>
       </div>
     );
