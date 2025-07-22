@@ -54,7 +54,44 @@ function Router() {
       <Route path="/simple-mobile-test" component={SimpleMobileTest} />
       <Route path="/mapbox-test" component={MapboxTest} />
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
-      <Route path="/navigate-to-stand" component={NavigateToStandPage} />
+      <Route path="/navigate-to-stand">
+        {() => {
+          // Direct HTML rendering to bypass React component issues
+          return (
+            <div 
+              style={{
+                minHeight: '100vh',
+                backgroundColor: '#1f2937',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'white',
+                fontFamily: 'Arial, sans-serif'
+              }}
+            >
+              <div style={{ textAlign: 'center' }}>
+                <h1 style={{ fontSize: '2rem', marginBottom: '1rem' }}>
+                  DIRECT HTML TEST
+                </h1>
+                <p style={{ fontSize: '1.2rem', marginBottom: '2rem' }}>
+                  If you see this, React routing works
+                </p>
+                <div 
+                  style={{
+                    backgroundColor: '#f97316',
+                    color: 'white',
+                    padding: '1rem 2rem',
+                    borderRadius: '0.5rem',
+                    fontWeight: 'bold'
+                  }}
+                >
+                  Mobile Hunt Interface - Basic Test
+                </div>
+              </div>
+            </div>
+          );
+        }}
+      </Route>
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
