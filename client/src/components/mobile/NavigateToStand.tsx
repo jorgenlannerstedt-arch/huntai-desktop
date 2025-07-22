@@ -24,6 +24,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [arrivalNotified, setArrivalNotified] = useState(false);
   const [huntMode, setHuntMode] = useState<'waiting' | 'started' | 'selected'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
+  const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | null>(null);
   const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
@@ -433,7 +434,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <div className="text-white mb-1 text-left" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px' }}>
                   <span>Status: </span>
                   {huntMode === 'waiting' ? (
-                    <span>Avvaktar jaktstart</span>
+                    <span 
+                      style={{
+                        animation: 'opacityPulse 2s ease-in-out infinite'
+                      }}
+                    >
+                      Avvaktar jaktstart
+                    </span>
                   ) : (
                     <span 
                       style={{
@@ -455,30 +462,36 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {/* Two orange buttons side by side */}
                     <div className="flex gap-3">
                       <button
-                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                        className={`${buttonChoice === 'sleep' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
                           console.log('User selected sleep mode');
-                          setSelectedMode('sleep');
-                          setHuntMode('selected');
+                          setButtonChoice('sleep');
+                          // Don't change huntMode yet - wait for hunt leader
                         }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
+                        style={{ 
+                          fontFamily: 'Rockwell, serif', 
+                          fontSize: '16px', 
+                          paddingTop: '16px', 
+                          textAlign: 'center',
+                          opacity: buttonChoice === 'active' ? 0.5 : 1
+                        }}
                       >
                         Stör ej
                       </button>
                       <button
-                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
+                        className={`${buttonChoice === 'active' || buttonChoice === null ? 'bg-orange-600 hover:bg-orange-700' : 'bg-orange-300'} text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1`}
                         onClick={() => {
-                          console.log('User selected active mode - waiting state - removing recentering');
-                          setSelectedMode('active');
-                          setHuntMode('selected');
-                          
-                          // Switch to outdoor view for better hunting visibility
-                          if (mapInstance && userLocation) {
-                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            // No automatic centering - allow free map panning
-                          }
+                          console.log('User selected active mode - waiting for hunt leader to start hunt');
+                          setButtonChoice('active');
+                          // Don't change huntMode yet - wait for hunt leader
                         }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
+                        style={{ 
+                          fontFamily: 'Rockwell, serif', 
+                          fontSize: '16px', 
+                          paddingTop: '16px', 
+                          textAlign: 'center',
+                          opacity: buttonChoice === 'sleep' ? 0.5 : 1
+                        }}
                       >
                         Visa aktivitet
                       </button>
@@ -488,42 +501,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </>
                 ) : huntMode === 'started' ? (
                   <>
-                    {/* Help text */}
-                    <div className="text-white mb-3 text-left font-bold" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px' }}>
-                      Hur vill du använda Huntbase?
-                    </div>
-                    
-                    {/* Two orange buttons side by side */}
-                    <div className="flex gap-3">
-                      <button
-                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
-                        onClick={() => {
-                          console.log('User selected sleep mode');
-                          setSelectedMode('sleep');
-                          setHuntMode('selected');
-                        }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
-                      >
-                        Stör ej
-                      </button>
-                      <button
-                        className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
-                        onClick={() => {
-                          console.log('User selected active mode - started state - switching to outdoors');
-                          setSelectedMode('active');
-                          setHuntMode('selected');
-                          
-                          // Switch to outdoor view for better hunting visibility
-                          if (mapInstance && userLocation) {
-                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            // No automatic centering - allow free map panning
-                          }
-                        }}
-                        style={{ fontFamily: 'Rockwell, serif', fontSize: '16px', paddingTop: '16px', textAlign: 'center' }}
-                      >
-                        Visa aktivitet
-                      </button>
-                    </div>
+                    {/* Hunt started - automatically apply previously selected mode */}
+                    {(() => {
+                      // Apply the user's choice when hunt starts
+                      if (buttonChoice === 'active') {
+                        setSelectedMode('active');
+                        setHuntMode('selected');
+                        if (mapInstance && userLocation) {
+                          mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                        }
+                      } else if (buttonChoice === 'sleep') {
+                        setSelectedMode('sleep');
+                        setHuntMode('selected');
+                      }
+                      return null;
+                    })()}
                   </>
                 ) : null}
               </div>

@@ -107,6 +107,15 @@
   }
 }
 
+@keyframes opacityPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
 /* Safe area support for mobile devices */
 :root {
   --safe-area-inset-top: env(safe-area-inset-top);
