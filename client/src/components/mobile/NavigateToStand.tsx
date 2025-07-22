@@ -416,7 +416,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
           {/* Navigation Info Box - Top Center - Show for mode selection and status messages */}
-          {(buttonChoice !== 'sleep' && !(buttonChoice === null && selectedMode === null && huntMode === 'started' && !showHuntStartedStatus)) || 
+          {((buttonChoice !== 'sleep' && !(buttonChoice === null && selectedMode === null && huntMode === 'started' && !showHuntStartedStatus)) || 
            (huntMode === 'started' && buttonChoice === null) || 
            showHuntStartedStatus) && (
             <div 
