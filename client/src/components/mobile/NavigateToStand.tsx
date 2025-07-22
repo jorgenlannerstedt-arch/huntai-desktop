@@ -414,8 +414,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Navigation Mode Overlay */}
       {isNavigatingToPass && (
         <div className="absolute inset-0 z-40 pointer-events-none">
-          {/* Navigation Info Box - Top Center - Hide when active mode selected, except for "Återgå till Stör ej" button */}
-          {(selectedMode !== 'active' || (selectedMode === 'active' && buttonChoice === 'active' && huntMode === 'started')) && (
+          {/* Navigation Info Box - Top Center - Hide completely when user chose "Behåll Visa allt" */}
+          {!(buttonChoice === null && selectedMode === null && huntMode === 'started') && (selectedMode !== 'active' || (selectedMode === 'active' && buttonChoice === 'active' && huntMode === 'started')) && (
             <div 
               className="absolute top-0 left-0 right-0 z-[60]"
             style={{
