@@ -1251,22 +1251,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm pointer-events-auto mt-4"
             onClick={() => {
               console.log('Hunt leader started the hunt');
-              // If user was in "Visa aktivitet" mode (clean map), show "Jakt startad" status for 5 seconds
-              if (buttonChoice === null && selectedMode === null) {
+              
+              // If user was in "Visa aktivitet" mode during waiting, handle the transition
+              if (buttonChoice === 'active' && selectedMode === null) {
+                console.log('User was in "Visa aktivitet" mode during waiting - showing hunt start status');
                 setShowHuntStartedStatus(true);
-                // Hide status after 5 seconds
+                
+                // Switch to outdoors map style now that hunt has started
+                setMapStyleType('outdoors');
+                if (mapInstance) {
+                  mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                }
+                
+                // Hide status and slide away camo box after 4 seconds
                 setTimeout(() => {
                   setShowHuntStartedStatus(false);
-                }, 5000);
+                  // Clear button choice to hide camo box entirely - clean map mode
+                  setButtonChoice(null);
+                  setSelectedMode(null);
+                }, 4000);
               }
+              // If user was in clean map mode already
+              else if (buttonChoice === null && selectedMode === null) {
+                setShowHuntStartedStatus(true);
+                // Hide status after 4 seconds
+                setTimeout(() => {
+                  setShowHuntStartedStatus(false);
+                }, 4000);
+              }
+              
               setHuntMode('started');
               setStatusPulseCount(0);
               
-              // buttonChoice and selectedMode are already set correctly
-              
-              // Don't reset other button choices - preserve user's previous mode selection
-              // Don't change map style - keep current terrain/outdoors view
-              // Pulse 4 times
+              // Pulse 4 times for visual feedback
               const pulseInterval = setInterval(() => {
                 setStatusPulseCount(prev => {
                   if (prev >= 3) {
