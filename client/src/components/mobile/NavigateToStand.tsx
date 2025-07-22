@@ -546,7 +546,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     }}
                     style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', paddingTop: '18px', textAlign: 'center', whiteSpace: 'nowrap', fontWeight: 'bold' }}
                   >
-                    Jag bekräftar och är redo för jakt
+                    Jag bekräftar, redo för jakt
                   </button>
                 </div>
               </div>
