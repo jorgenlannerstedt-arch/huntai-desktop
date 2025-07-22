@@ -424,7 +424,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               backgroundPosition: 'center',
               width: 'calc(100vw + 2px)',
               left: '-1px',
-              height: distanceToPass <= 100 ? (huntMode === 'started' ? '200px' : '160px') : '100px', // Extra tall for mode selection buttons
+              height: distanceToPass <= 100 ? (
+                huntMode === 'started' ? 
+                  (selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 80px)' : '200px') : 
+                  '160px'
+              ) : '100px', // Full screen height minus nav bar in "Stör ej" mode
               paddingTop: 'max(48px, env(safe-area-inset-top) + 16px)', // Account for Dynamic Island
               paddingBottom: '16px',
               paddingLeft: '24px',
@@ -524,30 +528,35 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <>
                     {/* Hunt started - show mode-specific interface */}
                     {buttonChoice === 'sleep' ? (
-                      <div className="flex flex-col items-center justify-center">
-                        {/* "Stör ej" mode - show "Visa aktivitet" button */}
-                        <div className="text-white mb-4 text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '16px' }}>
-                          Du är i "Stör ej"-läge
+                      <div className="flex flex-col items-center justify-center h-full">
+                        {/* "Stör ej" mode - show "Visa aktivitet" button centered in full-screen camo */}
+                        <div className="flex flex-col items-center justify-center space-y-6">
+                          <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '18px', fontWeight: 'bold' }}>
+                            Du är i "Stör ej"-läge
+                          </div>
+                          <div className="text-white text-center" style={{ fontFamily: 'Rockwell, serif', fontSize: '14px', opacity: 0.9 }}>
+                            GPS och kartaktivitet är pausad för att spara batteri
+                          </div>
+                          <button
+                            className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
+                            onClick={() => {
+                              console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
+                              setSelectedMode('active');
+                              setIsPaused(false); // Resume GPS and map activity
+                              if (mapInstance && userLocation) {
+                                mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                              }
+                            }}
+                            style={{ 
+                              fontFamily: 'Rockwell, serif', 
+                              fontSize: '16px', 
+                              paddingTop: '16px', 
+                              textAlign: 'center'
+                            }}
+                          >
+                            Visa aktivitet
+                          </button>
                         </div>
-                        <button
-                          className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 rounded font-bold pointer-events-auto"
-                          onClick={() => {
-                            console.log('Switching from "Stör ej" to "Visa aktivitet" mode');
-                            setSelectedMode('active');
-                            setIsPaused(false); // Resume GPS and map activity
-                            if (mapInstance && userLocation) {
-                              mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                            }
-                          }}
-                          style={{ 
-                            fontFamily: 'Rockwell, serif', 
-                            fontSize: '16px', 
-                            paddingTop: '16px', 
-                            textAlign: 'center'
-                          }}
-                        >
-                          Visa aktivitet
-                        </button>
                       </div>
                     ) : buttonChoice === 'active' ? (
                       <div className="flex flex-col items-center justify-center">
