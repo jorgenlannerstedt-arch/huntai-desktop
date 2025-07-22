@@ -891,7 +891,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
            !isNaN(userScreenPosition.x) && 
            !isNaN(userScreenPosition.y) &&
            buttonChoice !== 'sleep' && buttonChoice !== 'waiting_sleep' &&
-           huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)) && (
+           (isNavigatingToPass || (huntMode === 'started' && (selectedMode === 'active' || buttonChoice === 'active' || buttonChoice === 'waiting_active' || (buttonChoice === null && selectedMode === null)))) && (
             <div className="fixed inset-0 pointer-events-none z-[10]">
               {/* Position circles at user's GPS position on screen */}
               <div 
@@ -981,7 +981,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </div>
                   
                   {/* Progress Ring and Arrow - Show during navigation, hide when hunt starts and user is at pass */}
-                  {!(huntMode === 'started' && arrivalNotified) && (
+                  {isNavigatingToPass && !(huntMode === 'started' && arrivalNotified) && (
                     <>
                       {/* Progress Ring - Around 50m Circle with Orange Progress Line */}
                       <div 
