@@ -642,10 +642,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           setButtonChoice('active'); // Set as active to dim the other button
                           setSelectedMode(null); // Clear selected mode to show clean map
                           setIsPaused(false); // Resume GPS and map activity immediately
-                          // Set outdoors map style for "Visa aktivitet" mode
-                          setMapStyleType('outdoors');
+                          // Keep light map style in waiting room until hunt starts
+                          setMapStyleType('light');
                           if (mapInstance) {
-                            mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
+                            mapInstance.setStyle('mapbox://styles/mapbox/light-v11');
                           }
                           // Don't change huntMode yet - wait for hunt leader
                         }}
