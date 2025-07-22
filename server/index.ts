@@ -263,10 +263,10 @@ app.use((req, res, next) => {
 </html>`);
   });
   
-  // Redirect navigate-to-stand to working mobile interface
+  // Redirect navigate-to-stand to static HTML
   app.get('/navigate-to-stand', (req, res) => {
-    console.log('Redirecting navigate-to-stand to mobile interface');
-    res.redirect('/mobile');
+    console.log('Redirecting to static hunt navigation');
+    res.redirect('/hunt-nav.html');
   });
   
   // Redirect mobile-app to existing mobile authentication system
