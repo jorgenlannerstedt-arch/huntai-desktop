@@ -425,7 +425,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               backgroundPosition: 'center',
               width: 'calc(100vw + 2px)',
               left: '-1px',
-              height: distanceToPass <= 100 ? (
+              height: showHuntStartedStatus ? '100px' : // Keep consistent size for "Jakten har startat" status
+                distanceToPass <= 100 ? (
                 huntMode === 'started' ? 
                   (selectedMode === 'sleep' || (buttonChoice === 'sleep' && huntMode === 'started') ? 'calc(100vh - 72px)' : 
                    selectedMode === 'active' && buttonChoice === 'active' ? '120px' : '200px') : 
@@ -591,12 +592,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     </div>
                   </div>
                 ) : showHuntStartedStatus ? (
-                  // Show "Jakt startad" status for 5 seconds when hunt leader starts hunt during clean map mode
-                  <div className="flex flex-col items-center justify-center h-full">
-                    <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-                      <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
-                      <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakt startad</span>
-                    </div>
+                  // Show "Jakten har startat" status for 5 seconds when hunt leader starts hunt during clean map mode
+                  <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                    <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                    <span style={{ transform: 'translateY(5px)', animation: 'pulse-opacity 2s ease-in-out infinite' }}>Jakten har startat</span>
                   </div>
                 ) : null}
               </>
@@ -631,7 +630,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           fontSize: '16px', 
                           paddingTop: '16px', 
                           textAlign: 'center',
-                          opacity: buttonChoice === 'active' ? 0.5 : 1
+                          opacity: (buttonChoice === null && selectedMode === null) ? 0.5 : 1
                         }}
                       >
                         Stör ej
