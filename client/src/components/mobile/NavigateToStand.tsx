@@ -670,15 +670,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           <button
                             className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded font-bold pointer-events-auto flex-1"
                             onClick={() => {
-                              console.log('User selected "Visa aktivitet" mode at hunt start');
-                              setButtonChoice(null); // Clear button choice to remove camo box entirely
-                              setSelectedMode(null); // Clear selected mode 
+                              console.log('User selected "Visa aktivitet" mode at hunt start - showing status first');
+                              setButtonChoice('activity_selected'); // Set specific choice to show status
+                              setSelectedMode(null); 
                               setIsPaused(false); // Resume GPS and map activity immediately
+                              setShowHuntStartedStatus(true); // Show "Jakten har startat" status
                               // Set outdoors map style for "Visa aktivitet" mode
                               setMapStyleType('outdoors');
                               if (mapInstance) {
                                 mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
                               }
+                              
+                              // After 4 seconds, completely remove camo box for clean map
+                              setTimeout(() => {
+                                setShowHuntStartedStatus(false);
+                                setButtonChoice(null); // Now clear to show clean map
+                                setSelectedMode(null);
+                              }, 4000);
                             }}
                             style={{ 
                               fontFamily: 'Rockwell, serif', 
@@ -691,9 +699,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                           </button>
                         </div>
                       </div>
-                    ) : buttonChoice === 'waiting_active' ? (
-                      // This case is no longer used - using 'active' instead
-                      null
+                    ) : buttonChoice === 'activity_selected' ? (
+                      // Show "Jakten har startat" status before revealing clean map
+                      <div className="flex flex-col items-center justify-center h-full">
+                        <div className="flex items-center text-lg text-white/80 mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+                          <MessageCircle className="w-5 h-5 mr-2" style={{ transform: 'translateY(1px)' }} />
+                          <span style={{ 
+                            transform: 'translateY(5px)', 
+                            animation: statusPulseCount < 4 ? 'pulse-opacity 0.8s ease-in-out infinite' : 'none'
+                          }}>
+                            Jakten har startat
+                          </span>
+                        </div>
+                      </div>
                     ) : buttonChoice === 'sleep' ? (
                       // Sleep mode - content now handled by full-screen overlay
                       null
@@ -1231,37 +1249,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <button
             className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm pointer-events-auto mt-4"
             onClick={() => {
-              console.log('Hunt leader started the hunt');
+              console.log('Hunt leader started the hunt - waiting for user mode selection');
               
-              // If user was in "Visa aktivitet" mode during waiting, handle the transition
-              if (buttonChoice === 'active' && selectedMode === null) {
-                console.log('User was in "Visa aktivitet" mode during waiting - showing hunt start status');
-                setShowHuntStartedStatus(true);
-                
-                // Switch to outdoors map style now that hunt has started
-                setMapStyleType('outdoors');
-                if (mapInstance) {
-                  mapInstance.setStyle('mapbox://styles/mapbox/outdoors-v12');
-                }
-                
-                // Hide status and slide away camo box after 4 seconds
-                setTimeout(() => {
-                  setShowHuntStartedStatus(false);
-                  // Clear button choice to hide camo box entirely - clean map mode
-                  setButtonChoice(null);
-                  setSelectedMode(null);
-                }, 4000);
-              }
-              // If user was in clean map mode already
-              else if (buttonChoice === null && selectedMode === null) {
-                setShowHuntStartedStatus(true);
-                // Hide status after 4 seconds
-                setTimeout(() => {
-                  setShowHuntStartedStatus(false);
-                }, 4000);
-              }
-              
+              // Simply change hunt mode to started and reset button choices
+              // This will trigger the two-button choice interface ("Stör ej" / "Visa aktivitet")
               setHuntMode('started');
+              setButtonChoice(null); // Reset to show mode selection interface
+              setSelectedMode(null); // Clear any previous mode selection
               setStatusPulseCount(0);
               
               // Pulse 4 times for visual feedback
