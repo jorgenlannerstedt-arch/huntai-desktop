@@ -211,7 +211,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
           </div>
         )}
 
-        {/* Central GPS marker with wind cone (when applicable) */}
+        {/* Central GPS marker */}
         <div 
           className="absolute w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg"
           style={{
@@ -821,14 +821,14 @@ export default function MapboxHuntingMap({
             box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
           "></div>
           
-          <!-- Extended direction cone to 50m ring -->
+          <!-- Device viewing direction cone (like Google Maps) -->
           <div style="
             position: absolute;
-            top: -25px;
-            left: -25px;
+            top: -50px;
+            left: -50px;
             width: 100px;
             height: 100px;
-            background: conic-gradient(from ${deviceHeading - 15}deg, rgba(59, 130, 246, 0.3) 0deg, rgba(59, 130, 246, 0.3) 30deg, transparent 30deg);
+            background: conic-gradient(from ${(deviceHeading || 0) - 22.5}deg, rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 45deg, transparent 45deg);
             border-radius: 50%;
             z-index: 1;
           "></div>
