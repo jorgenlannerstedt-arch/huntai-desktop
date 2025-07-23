@@ -886,6 +886,76 @@ export default function MapboxHuntingMap({
     }
   }, [mapLoaded, addHuntersToMap]);
 
+  // Function to update wind cone scaling
+  const updateWindCone = useCallback(() => {
+    if (!map.current || !userLocation || !activeMode) return;
+    
+    const existingWindCone = document.querySelector('.wind-cone-overlay');
+    if (existingWindCone) {
+      existingWindCone.remove();
+    }
+
+    try {
+      const zoomLevel = map.current.getZoom() || 16;
+      const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, zoomLevel);
+      
+      const windConeLength = Math.max(50 / metersPerPixel, 30);
+      const windConeWidth = windConeLength * 0.4;
+      const containerSize = Math.max(windConeLength * 2.2, 120);
+      
+      const windConeElement = document.createElement('div');
+      windConeElement.className = 'wind-cone-overlay';
+      windConeElement.innerHTML = `
+        <div style="
+          position: absolute;
+          top: 12px;
+          left: 12px;
+          width: ${containerSize}px;
+          height: ${containerSize}px;
+          transform: translate(-50%, -50%) rotate(${windDirection}deg);
+          z-index: 10;
+          pointer-events: none;
+        ">
+          <svg width="${containerSize}" height="${containerSize}" viewBox="0 0 ${containerSize} ${containerSize}" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path 
+              d="M${containerSize/2} ${containerSize/2} 
+                 L${containerSize/2 - windConeWidth/2} ${containerSize/2 - windConeLength}
+                 Q${containerSize/2} ${containerSize/2 - windConeLength - 4} ${containerSize/2 + windConeWidth/2} ${containerSize/2 - windConeLength}
+                 Z" 
+              fill="#fbbf24" 
+              opacity="0.4"
+              stroke="#fbbf24"
+              stroke-width="1"
+            />
+          </svg>
+        </div>
+      `;
+      
+      const userMarker = document.querySelector('.user-location-marker');
+      if (userMarker) {
+        userMarker.appendChild(windConeElement);
+      }
+    } catch (error) {
+      console.warn('Wind cone update failed:', error);
+    }
+  }, [userLocation, activeMode, windDirection]);
+
+  // Add zoom event listener for wind cone scaling
+  useEffect(() => {
+    if (map.current && mapLoaded) {
+      const handleZoom = () => {
+        updateWindCone();
+      };
+      
+      map.current.on('zoom', handleZoom);
+      return () => {
+        if (map.current) {
+          map.current.off('zoom', handleZoom);
+        }
+      };
+    }
+  }, [mapLoaded, updateWindCone]);
+
   // Update user location marker - always show when location is available
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
@@ -899,60 +969,7 @@ export default function MapboxHuntingMap({
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
       
-      // Debug activeMode and build wind cone HTML
       console.log('MapboxHuntingMap: activeMode =', activeMode, 'windDirection =', windDirection);
-      
-      // Calculate scaling for wind cone based on zoom level (similar to range circles)
-      // Only calculate scaling if we have valid data
-      let windConeLength = 60; // Default size
-      let windConeWidth = 24; // Default width
-      let containerSize = 120; // Default container
-      
-      if (map.current && userLocation) {
-        try {
-          const zoomLevel = map.current.getZoom() || 16;
-          const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, zoomLevel);
-          
-          // Scale wind cone to represent 50m distance
-          windConeLength = Math.max(50 / metersPerPixel, 30); // Minimum 30px for visibility
-          windConeWidth = windConeLength * 0.4; // Width proportional to length
-          containerSize = Math.max(windConeLength * 2.2, 120); // Container must be larger than cone length
-        } catch (error) {
-          console.warn('Wind cone scaling calculation failed, using defaults:', error);
-        }
-      }
-      
-      const windConeHTML = activeMode ? `
-          <!-- Wind direction cone - only in active mode -->
-          <div style="
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            width: ${containerSize}px;
-            height: ${containerSize}px;
-            transform: translate(-50%, -50%) rotate(${windDirection}deg);
-            z-index: 10;
-            pointer-events: none;
-          ">
-            <svg width="${containerSize}" height="${containerSize}" viewBox="0 0 ${containerSize} ${containerSize}" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Wind cone extending exactly 50m with softened tip -->
-              <path 
-                d="M${containerSize/2} ${containerSize/2} 
-                   L${containerSize/2 - windConeWidth/2} ${containerSize/2 - windConeLength}
-                   Q${containerSize/2} ${containerSize/2 - windConeLength - 4} ${containerSize/2 + windConeWidth/2} ${containerSize/2 - windConeLength}
-                   Z" 
-                fill="#fbbf24" 
-                opacity="0.4"
-                stroke="#fbbf24"
-                stroke-width="1"
-              />
-            </svg>
-          </div>
-      ` : '';
-      
-      if (activeMode) {
-        console.log('MapboxHuntingMap: Wind cone generated for direction:', windDirection);
-      }
       
       markerElement.innerHTML = `
         <div style="
@@ -986,15 +1003,18 @@ export default function MapboxHuntingMap({
             z-index: 2;
           "></div>
           
-          ${windConeHTML}
+
         </div>
       `;
 
       new mapboxgl.Marker(markerElement)
         .setLngLat([userLocation.lng, userLocation.lat])
         .addTo(map.current);
+      
+      // Update wind cone after marker is added
+      setTimeout(() => updateWindCone(), 100);
     }
-  }, [userLocation, deviceHeading, mapLoaded, activeMode]);
+  }, [userLocation, deviceHeading, mapLoaded, activeMode, updateWindCone]);
 
   // Device orientation tracking for map rotation
   useEffect(() => {
