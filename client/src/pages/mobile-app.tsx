@@ -47,6 +47,13 @@ export default function MobileApp() {
     // Enable offline functionality
     enableOfflineMode();
 
+    // Check URL for direct access to NavigateToStand for iPhone testing
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('test') === 'navigate') {
+      setCurrentScreen('navigate-to-stand');
+      return;
+    }
+
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {
       setCurrentScreen('authenticated');
@@ -377,11 +384,7 @@ export default function MobileApp() {
     return (
       <div className="fixed inset-0 bg-white overflow-hidden">
         <div className="absolute inset-0">
-          <img 
-            src={MobSplashBg} 
-            alt="Huntbase Mobile Background" 
-            className="w-full h-full object-cover min-h-screen"
-          />
+          <div className="w-full h-full bg-gradient-to-br from-orange-100 to-orange-200"></div>
         </div>
         
         <div className="relative z-10 flex flex-col h-full justify-center items-center px-4">
@@ -406,7 +409,7 @@ export default function MobileApp() {
             
             <div className="space-y-4">
               <button
-                onClick={() => initiateWebAuthentication()}
+                onClick={() => setCurrentScreen('welcome')}
                 className="w-full bg-black text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-gray-800"
                 style={{
                   fontFamily: 'Rockwell, serif',
