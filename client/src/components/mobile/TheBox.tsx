@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
+import CammoResource from '@assets/Figma/cammoResurs 1.svg';
 
 interface TheBoxProps {
   huntName: string;
@@ -34,8 +35,11 @@ export default function TheBox({
     <div className="absolute top-0 left-0 right-0 z-40">
       {/* Full-width box that spans edge to edge */}
       <div 
-        className="w-full bg-black bg-opacity-90 text-white transition-all duration-300"
+        className="w-full text-white transition-all duration-300"
         style={{
+          backgroundImage: `url(${CammoResource})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
           height: isMinimized ? '60px' : '160px'
         }}
       >
