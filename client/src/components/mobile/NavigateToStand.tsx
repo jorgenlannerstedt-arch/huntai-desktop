@@ -255,7 +255,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         deviceOrientation={deviceHeading}
         showLabels={activeMode ? false : showTextLabels}
         mapStyle={activeMode ? "outdoors" : mapStyleType}
-        className="absolute inset-0"
+        className={activeMode ? "absolute inset-0 show-rings" : "absolute inset-0"}
         isNavigatingToPass={activeMode ? false : isNavigatingToPass}
         passLocation={s1PassLocation}
         distanceToPass={distanceToPass}

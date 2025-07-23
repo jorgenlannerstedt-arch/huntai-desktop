@@ -1100,8 +1100,8 @@ export default function MapboxHuntingMap({
         style={{ minHeight: '100vh' }}
       />
       
-      {/* GPS-Locked Compass Rings - Your original sophisticated system */}
-      {isNavigatingToPass && userLocation && passLocation && map.current && (
+      {/* GPS-Locked Compass Rings - Show in navigation mode OR when explicitly requested */}
+      {userLocation && passLocation && map.current && (isNavigatingToPass || className?.includes('show-rings')) && (
         <CompassOverlay 
           map={map.current}
           userLocation={userLocation}
