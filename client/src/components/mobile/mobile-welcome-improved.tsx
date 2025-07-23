@@ -5,11 +5,13 @@ import HuntbaseLogoVertical from '@assets/Figma/Huntbase_logo_vert.svg';
 interface MobileWelcomeImprovedProps {
   onCreateAccount: () => void;
   onLogin: () => void;
+  onDevActiveHunt?: () => void;
 }
 
 export default function MobileWelcomeImproved({ 
   onCreateAccount, 
-  onLogin 
+  onLogin,
+  onDevActiveHunt
 }: MobileWelcomeImprovedProps) {
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
@@ -84,6 +86,23 @@ export default function MobileWelcomeImproved({
           >
             Skapa konto
           </button>
+          
+          {/* DEV: Direct to Active Hunt button */}
+          {onDevActiveHunt && (
+            <button
+              onClick={onDevActiveHunt}
+              className="w-full bg-orange-500 text-white font-bold rounded-md mt-6 mobile-touch-target transition-colors hover:bg-orange-600 active:bg-orange-700 flex items-center justify-center"
+              style={{
+                fontFamily: 'Rockwell, serif',
+                fontSize: '16px',
+                maxWidth: '320px',
+                height: '52px',
+                paddingTop: '4px'
+              }}
+            >
+              DEV: Active Hunt
+            </button>
+          )}
         </div>
         
         {/* Middle 2/3 empty space */}

@@ -274,6 +274,11 @@ export default function MobileApp() {
     setCurrentScreen('auth-error');
   };
 
+  const handleDevActiveHunt = () => {
+    console.log('DEV: Jumping directly to active hunt navigation');
+    setCurrentScreen('hunt-navigation');
+  };
+
   // Second useEffect to handle authentication state changes after initial load
   useEffect(() => {
     // Skip if we're still loading or in development mode
@@ -314,6 +319,7 @@ export default function MobileApp() {
       <MobileWelcomeImproved 
         onCreateAccount={handleCreateAccount}
         onLogin={handleLogin}
+        onDevActiveHunt={handleDevActiveHunt}
       />
     );
   }
