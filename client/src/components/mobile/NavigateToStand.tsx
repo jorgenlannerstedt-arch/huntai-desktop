@@ -183,9 +183,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         {/* Logo */}
         <div className="flex items-center">
           <img 
-            src="/attached_assets/Figma/Huntbase_liggande.svg"
+            src={HuntbaseLogo}
             alt="Huntbase"
             className="h-10 w-auto"
+            onError={(e) => {
+              console.error('Logo failed to load:', e);
+              // Fallback to text if image fails
+              e.currentTarget.style.display = 'none';
+              e.currentTarget.parentElement!.innerHTML = '<div class="text-black font-bold text-lg">Huntbase</div>';
+            }}
           />
         </div>
 
