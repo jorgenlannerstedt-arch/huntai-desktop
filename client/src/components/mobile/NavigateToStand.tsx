@@ -266,11 +266,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   return (
     <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: '100vh' }}>
-      {/* Mapbox Hunt Map Component */}
+      {/* Mapbox Hunt Map Component - DO NOT pass deviceHeading to prevent map flickering */}
       <MapboxHuntingMap 
         userLocation={userLocation}
         onMapReady={setMapInstance}
-        deviceOrientation={deviceHeading}
         showLabels={showTextLabels}
         mapStyle={mapStyleType}
         className="absolute inset-0"

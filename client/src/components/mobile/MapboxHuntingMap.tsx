@@ -964,20 +964,13 @@ export default function MapboxHuntingMap({
     }
   }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]); // Only re-render when coordinates actually change
 
-  // Use parent component's device orientation instead of internal tracking
+  // REMOVED: Map rotation causes flickering. Only compass overlay should rotate, not the map itself.
+  // Update internal device heading for compass display (if needed by internal components)
   useEffect(() => {
-    if (map.current && mapLoaded && typeof deviceOrientation === 'number') {
-      // Rotate map to match device orientation with smooth animation
-      map.current.easeTo({
-        bearing: -deviceOrientation, // Negative because map bearing is counter-clockwise
-        duration: 200 // Smooth 200ms animation
-      });
-      
-      // Update internal device heading for compass display
+    if (typeof deviceOrientation === 'number') {
       setDeviceHeading(deviceOrientation);
-
     }
-  }, [deviceOrientation, mapLoaded]);
+  }, [deviceOrientation]);
 
   // Update map style when external prop changes
   useEffect(() => {
