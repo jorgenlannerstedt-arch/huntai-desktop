@@ -181,11 +181,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
             <div 
               className="absolute text-sm text-white font-medium pointer-events-none"
               style={{
-                left: '0px',
-                top: `-${radius100m + 20}px`,
-                transform: 'translateX(-50%)',
+                left: `-6px`, // Half width of text for centering
+                top: `-${radius100m + 25}px`,
                 zIndex: 31,
-                textShadow: '1px 1px 2px rgba(0,0,0,0.6)'
+                textShadow: '1px 1px 2px rgba(0,0,0,0.6)',
+                width: '12px',
+                textAlign: 'center'
               }}
             >
               N
@@ -195,11 +196,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
             <div 
               className="absolute text-sm text-white font-medium pointer-events-none"
               style={{
-                left: `${radius100m + 20}px`,
-                top: '0px',
-                transform: 'translateY(-50%)',
+                left: `${radius100m + 15}px`,
+                top: `-6px`, // Half height of text for centering
                 zIndex: 31,
-                textShadow: '1px 1px 2px rgba(0,0,0,0.6)'
+                textShadow: '1px 1px 2px rgba(0,0,0,0.6)',
+                width: '12px',
+                textAlign: 'center'
               }}
             >
               E
@@ -209,11 +211,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
             <div 
               className="absolute text-sm text-white font-medium pointer-events-none"
               style={{
-                left: '0px',
-                top: `${radius100m + 20}px`,
-                transform: 'translateX(-50%)',
+                left: `-6px`, // Half width of text for centering
+                top: `${radius100m + 15}px`,
                 zIndex: 31,
-                textShadow: '1px 1px 2px rgba(0,0,0,0.6)'
+                textShadow: '1px 1px 2px rgba(0,0,0,0.6)',
+                width: '12px',
+                textAlign: 'center'
               }}
             >
               S
@@ -223,11 +226,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
             <div 
               className="absolute text-sm text-white font-medium pointer-events-none"
               style={{
-                left: `-${radius100m + 20}px`,
-                top: '0px',
-                transform: 'translateY(-50%)',
+                left: `-${radius100m + 25}px`,
+                top: `-6px`, // Half height of text for centering
                 zIndex: 31,
-                textShadow: '1px 1px 2px rgba(0,0,0,0.6)'
+                textShadow: '1px 1px 2px rgba(0,0,0,0.6)',
+                width: '12px',
+                textAlign: 'center'
               }}
             >
               W
