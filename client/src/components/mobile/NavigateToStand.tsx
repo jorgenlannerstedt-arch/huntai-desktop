@@ -253,7 +253,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         userLocation={userLocation}
         onMapReady={setMapInstance}
         deviceOrientation={deviceHeading}
-        showLabels={activeMode ? false : showTextLabels}
+        showLabels={showTextLabels}
         mapStyle={mapStyleType}
         className={activeMode ? "absolute inset-0 show-rings" : "absolute inset-0"}
         isNavigatingToPass={activeMode ? false : isNavigatingToPass}
@@ -380,7 +380,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
         {/* Labels Toggle Button */}
         <button
-          onClick={() => setShowTextLabels(!showTextLabels)}
+          onClick={() => {
+            console.log('Labels toggle clicked, current state:', showTextLabels);
+            setShowTextLabels(!showTextLabels);
+            console.log('Labels toggle switched to:', !showTextLabels);
+          }}
           className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
           title="Toggle labels"
         >
