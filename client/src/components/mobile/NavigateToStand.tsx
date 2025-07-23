@@ -33,6 +33,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [isNearPass, setIsNearPass] = useState(false);
   const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
+  const [showModeSelection, setShowModeSelection] = useState(false);
   const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
 
   // Hunt data
@@ -372,6 +373,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     console.log('Arrival confirmed by user');
   };
 
+  // Show mode selection after hunt start blink animation
+  useEffect(() => {
+    if (huntMode === 'started' && hasConfirmedArrival) {
+      // Wait for blink animation to complete (5 blinks = 2.5 seconds)
+      const timer = setTimeout(() => {
+        setShowModeSelection(true);
+      }, 2500);
+      return () => clearTimeout(timer);
+    } else {
+      setShowModeSelection(false);
+    }
+  }, [huntMode, hasConfirmedArrival]);
+
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
       {/* Mapbox Hunt Map Component - DO NOT pass deviceHeading to prevent map flickering */}
@@ -454,6 +468,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isNearPass={isNearPass}
           hasConfirmedArrival={hasConfirmedArrival}
           onConfirmArrival={handleConfirmArrival}
+          showModeSelection={showModeSelection}
           onModeSelect={(mode: 'sleep' | 'active') => {
             setSelectedMode(mode);
             if (mode === 'sleep') {
