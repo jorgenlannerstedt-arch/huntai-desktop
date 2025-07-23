@@ -543,7 +543,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Separate Safety Warning Box */}
       {showSafetyWarning && nearbyHundforare.length > 0 && (
-        <div className="absolute top-28 left-4 right-4 bg-red-600 bg-opacity-30 backdrop-blur-sm text-white px-4 py-1 rounded-lg z-[1001] shadow-lg h-10 flex items-center">
+        <div className="absolute left-4 right-4 bg-red-600 bg-opacity-50 backdrop-blur-sm text-white px-4 py-1 rounded-lg z-[1001] shadow-lg h-10 flex items-center" style={{ top: '116px' }}>
           <div className="flex items-center justify-between w-full">
             <div className="flex items-center space-x-2">
               <span className="text-base">⚠️</span>
