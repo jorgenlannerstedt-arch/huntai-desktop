@@ -1043,11 +1043,20 @@ export default function MapboxHuntingMap({
   // Update user location marker - always show when location is available
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
-      // Remove existing user marker
-      const existingMarker = document.querySelector('.user-location-marker');
-      if (existingMarker) {
-        existingMarker.remove();
-      }
+      // Remove ALL existing user markers - fix duplicate blue dots
+      const existingMarkers = document.querySelectorAll('.user-location-marker');
+      existingMarkers.forEach(marker => {
+        // Find the mapbox marker container and remove it properly
+        let element = marker as Element;
+        while (element && !element.classList.contains('mapboxgl-marker')) {
+          element = element.parentElement!;
+        }
+        if (element) {
+          element.remove();
+        } else {
+          marker.remove(); // Fallback
+        }
+      });
 
       // Add new user location marker with direction indicator
       const markerElement = document.createElement('div');

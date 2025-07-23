@@ -205,11 +205,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading to 0-360 range
       heading = ((heading % 360) + 360) % 360;
       
-      // Smooth heading changes to reduce jitter (only update if change > 3 degrees)
+      // Smooth heading changes to reduce jitter (only update if change > 10 degrees)
       const headingDiff = Math.abs(heading - deviceHeading);
       const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
       
-      if (normalizedDiff > 3) {
+      if (normalizedDiff > 10) {
         setDeviceHeading(heading);
         console.log(`🧭 ${mobileOS} heading updated: ${Math.round(heading)}°`);
       }
@@ -233,7 +233,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const headingDiff = Math.abs(heading - deviceHeading);
         const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
         
-        if (normalizedDiff > 3) {
+        if (normalizedDiff > 10) {
           setDeviceHeading(heading);
           console.log(`🧭 ${mobileOS} absolute heading updated: ${Math.round(heading)}°`);
         }
@@ -766,7 +766,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       const headingDiff = Math.abs(heading - deviceHeading);
                       const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
                       
-                      if (normalizedDiff > 3) {
+                      if (normalizedDiff > 10) {
                         setDeviceHeading(heading);
                         setDebugInfo(prev => prev.replace('Permission Granted', `Heading: ${Math.round(heading)}°`));
                         console.log(`🧭 iOS heading updated: ${Math.round(heading)}°`);
