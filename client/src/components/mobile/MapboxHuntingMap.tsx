@@ -369,6 +369,18 @@ export default function MapboxHuntingMap({
   // Fetch live weather data for wind direction
   const { data: weatherData } = useQuery({
     queryKey: ['/api/weather', userLocation?.lat, userLocation?.lng],
+    queryFn: async () => {
+      if (!userLocation) return null;
+      console.log('🌬️ Fetching weather for:', userLocation.lat, userLocation.lng);
+      const response = await fetch(`/api/weather?lat=${userLocation.lat}&lng=${userLocation.lng}`);
+      if (!response.ok) {
+        console.error('🌬️ Weather API error:', response.status, response.statusText);
+        throw new Error('Weather fetch failed');
+      }
+      const data = await response.json();
+      console.log('🌬️ Weather API response:', data);
+      return data;
+    },
     enabled: !!userLocation && activeMode, // Only fetch when in active mode
     refetchInterval: 30000, // Update every 30 seconds
   });
@@ -895,7 +907,8 @@ export default function MapboxHuntingMap({
 
   // Update wind direction from live weather data
   useEffect(() => {
-    if (weatherData?.windDirection && activeMode) {
+    console.log('🌬️ Weather data received:', weatherData, 'activeMode:', activeMode);
+    if (weatherData?.windDirection !== undefined && activeMode) {
       // Convert wind direction to scent direction (add 180 degrees to show where scent goes)
       const scentDirection = (weatherData.windDirection + 180) % 360;
       setWindDirection(scentDirection);
