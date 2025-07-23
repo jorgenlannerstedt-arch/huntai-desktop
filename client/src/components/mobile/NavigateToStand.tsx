@@ -95,10 +95,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const newLocation = { lat, lng };
           setUserLocation(newLocation);
           
-          // Calculate distance to pass
+          // Calculate distance and direction to pass
           if (s1PassLocation) {
             const distance = calculateDistance(newLocation, s1PassLocation);
+            const bearing = calculateBearing(newLocation, s1PassLocation);
             setDistanceToPass(distance);
+            setDirectionToPass(bearing);
             
             // Check if near pass (within 50m)
             if (distance <= 50) {
@@ -159,6 +161,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 
     return R * c; // Distance in meters
+  };
+
+  // Calculate bearing (direction) from point1 to point2
+  const calculateBearing = (point1: {lat: number, lng: number}, point2: {lat: number, lng: number}) => {
+    const φ1 = point1.lat * Math.PI/180;
+    const φ2 = point2.lat * Math.PI/180;
+    const Δλ = (point2.lng - point1.lng) * Math.PI/180;
+
+    const y = Math.sin(Δλ) * Math.cos(φ2);
+    const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+
+    const bearing = Math.atan2(y, x) * 180/Math.PI;
+    return (bearing + 360) % 360; // Normalize to 0-360 degrees
   };
 
   // Device orientation setup with reduced jitter
@@ -239,10 +254,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             const newLocation = { lat, lng };
             setUserLocation(newLocation);
             
-            // Calculate distance to pass
+            // Calculate distance and direction to pass
             if (s1PassLocation) {
               const distance = calculateDistance(newLocation, s1PassLocation);
+              const bearing = calculateBearing(newLocation, s1PassLocation);
               setDistanceToPass(distance);
+              setDirectionToPass(bearing);
               
               // Check if near pass (within 50m)
               if (distance <= 50) {
@@ -339,6 +356,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           mapInstance={mapInstance}
           showRings={showTextLabels}
           deviceHeading={deviceHeading}
+          isNavigatingToPass={isNavigatingToPass}
+          passLocation={s1PassLocation}
+          distanceToPass={distanceToPass}
+          directionToPass={directionToPass}
         />
       )}
 

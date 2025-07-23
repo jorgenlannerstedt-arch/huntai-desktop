@@ -5,9 +5,22 @@ interface GPSLockedCompassProps {
   mapInstance: any;
   showRings: boolean;
   deviceHeading: number;
+  isNavigatingToPass?: boolean;
+  passLocation?: { lat: number; lng: number };
+  distanceToPass?: number;
+  directionToPass?: number;
 }
 
-function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, deviceHeading }: GPSLockedCompassProps) {
+function GPSLockedCompassComponent({ 
+  userLocation, 
+  mapInstance, 
+  showRings, 
+  deviceHeading,
+  isNavigatingToPass = false,
+  passLocation,
+  distanceToPass = 0,
+  directionToPass = 0
+}: GPSLockedCompassProps) {
   const [screenPosition, setScreenPosition] = useState<{ x: number; y: number } | null>(null);
   const compassRef = useRef<HTMLDivElement>(null);
   const lastUpdateTime = useRef<number>(0);
@@ -188,6 +201,61 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
             />
           </svg>
         </div>
+
+        {/* Navigation Arrow to S1 Pass */}
+        {isNavigatingToPass && passLocation && (
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              transform: `rotate(${directionToPass}deg)`,
+              transition: 'transform 0.3s ease-out'
+            }}
+          >
+            <svg 
+              width="120" 
+              height="120" 
+              viewBox="0 0 120 120" 
+              className="absolute"
+              style={{
+                left: -60,
+                top: -60,
+              }}
+            >
+              <defs>
+                {/* Gradient for navigation arrow */}
+                <linearGradient id="navArrowGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stopColor="rgba(34, 197, 94, 0.9)" stopOpacity="1" />
+                  <stop offset="50%" stopColor="rgba(34, 197, 94, 0.8)" stopOpacity="1" />
+                  <stop offset="100%" stopColor="rgba(34, 197, 94, 0.6)" stopOpacity="1" />
+                </linearGradient>
+              </defs>
+              {/* Green navigation arrow pointing to S1 */}
+              <path
+                d="M60 60 L50 10 L60 5 L70 10 Z"
+                fill="url(#navArrowGradient)"
+                stroke="rgba(34, 197, 94, 1)"
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+        )}
+
+        {/* Distance Display to S1 Pass */}
+        {isNavigatingToPass && passLocation && (
+          <div 
+            className="absolute text-green-500 font-bold text-lg bg-black/70 px-3 py-1 rounded-full border-2 border-green-500 shadow-lg"
+            style={{
+              left: '50%',
+              top: '-40px',
+              transform: 'translateX(-50%)',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            S1: {distanceToPass >= 1000 
+              ? `${(distanceToPass / 1000).toFixed(1)}km` 
+              : `${Math.round(distanceToPass)}m`}
+          </div>
+        )}
       </div>
     </div>
   );
