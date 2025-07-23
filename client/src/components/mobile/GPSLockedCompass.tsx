@@ -198,6 +198,24 @@ function GPSLockedCompassComponent({
             <path
               d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5 L${ring120Size + 18} 5 Z`}
               fill="url(#coneGradient)"
+              stroke="rgba(255, 255, 255, 0.6)"
+              strokeWidth="2"
+              strokeLinejoin="miter"
+            />
+            {/* White outline for cone sides only - not the front edge */}
+            <path
+              d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5`}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.8)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <path
+              d={`M${ring120Size} ${ring120Size} L${ring120Size + 18} 5`}
+              fill="none"
+              stroke="rgba(255, 255, 255, 0.8)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
             />
           </svg>
         </div>
