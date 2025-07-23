@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle } from 'lucide-react';
+import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -306,14 +306,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         {/* Labels Toggle Button */}
         <button
           onClick={() => setShowTextLabels(!showTextLabels)}
-          className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all ${
-            showTextLabels 
-              ? 'bg-orange-500 text-white' 
-              : 'bg-white bg-opacity-90 text-gray-700 hover:bg-opacity-100'
-          }`}
+          className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
           title="Toggle labels"
         >
-          <Eye className="w-6 h-6" />
+          {showTextLabels ? (
+            <Eye className="w-6 h-6 text-gray-700" />
+          ) : (
+            <EyeOff className="w-6 h-6 text-gray-700" />
+          )}
         </button>
       </div>
 

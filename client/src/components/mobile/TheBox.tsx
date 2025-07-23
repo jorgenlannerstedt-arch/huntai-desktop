@@ -34,12 +34,12 @@ export default function TheBox({
     // When minimized, show only a small round button with chevron down
     return (
       <div className="absolute top-0 left-0 right-0 z-40">
-        <div className="flex justify-center pt-12"> {/* Safe spacing from dynamic island */}
+        <div className="flex justify-end px-4 pt-12"> {/* Align to right side like the close button */}
           <button
             onClick={toggleMinimize}
             className="w-12 h-12 bg-gray-600 bg-opacity-90 rounded-full flex items-center justify-center hover:bg-opacity-100 transition-all shadow-lg"
           >
-            <ChevronDown className="w-6 h-6 text-white" />
+            <ChevronDown className="w-6 h-6 text-gray-800" />
           </button>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function TheBox({
       <div 
         className="w-full text-white transition-all duration-300"
         style={{
-          backgroundColor: 'rgba(64, 64, 64, 0.9)', // Dark grey background
+          backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
           minHeight: '180px'
         }}
