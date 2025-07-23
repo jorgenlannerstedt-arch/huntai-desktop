@@ -352,16 +352,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Circular Navigation Controls - Left aligned above logo - always visible and clickable */}
       <div className="absolute bottom-24 left-4 z-[9000] flex flex-col space-y-6">
-        {/* Find My Location Button */}
+        {/* Labels Toggle Button - moved to top */}
         <button
-          onClick={() => findMyLocation(true)}
+          onClick={() => {
+            console.log('Labels toggle clicked, current state:', showTextLabels);
+            setShowTextLabels(!showTextLabels);
+            console.log('Labels toggle switched to:', !showTextLabels);
+          }}
           className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
-          title="Find my location"
+          title="Toggle labels"
         >
-          <MapPin className="w-6 h-6 text-gray-700" />
+          {showTextLabels ? (
+            <Eye className="w-6 h-6 text-gray-700" />
+          ) : (
+            <EyeOff className="w-6 h-6 text-gray-700" />
+          )}
         </button>
 
-        {/* Map Style Toggle Button */}
+        {/* Map Style Toggle Button - stays in middle */}
         <button
           onClick={() => {
             console.log('Map style toggle clicked, current style:', mapStyleType);
@@ -389,21 +397,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
         </button>
 
-        {/* Labels Toggle Button */}
+        {/* Find My Location Button - moved to bottom */}
         <button
-          onClick={() => {
-            console.log('Labels toggle clicked, current state:', showTextLabels);
-            setShowTextLabels(!showTextLabels);
-            console.log('Labels toggle switched to:', !showTextLabels);
-          }}
+          onClick={() => findMyLocation(true)}
           className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
-          title="Toggle labels"
+          title="Find my location"
         >
-          {showTextLabels ? (
-            <Eye className="w-6 h-6 text-gray-700" />
-          ) : (
-            <EyeOff className="w-6 h-6 text-gray-700" />
-          )}
+          <MapPin className="w-6 h-6 text-gray-700" />
         </button>
       </div>
 
