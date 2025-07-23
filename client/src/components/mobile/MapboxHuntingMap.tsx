@@ -1128,13 +1128,19 @@ export default function MapboxHuntingMap({
           if (stand.name === 'S1') {
             const s1MarkerElement = document.createElement('div');
             s1MarkerElement.className = 's1-marker';
-            s1MarkerElement.style.backgroundColor = '#f97316';
-            s1MarkerElement.style.width = '14px';
-            s1MarkerElement.style.height = '14px';
-            s1MarkerElement.style.borderRadius = '50% 50% 50% 0';
-            s1MarkerElement.style.transform = 'rotate(-45deg)';
-            s1MarkerElement.style.border = '2px solid white';
-            s1MarkerElement.style.boxShadow = '0 2px 4px rgba(0,0,0,0.3)';
+            s1MarkerElement.innerHTML = `
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Flagpole -->
+                <line x1="2" y1="3" x2="2" y2="23" stroke="#8B4513" stroke-width="2" stroke-linecap="round"/>
+                <!-- Flag -->
+                <path d="M2 3 L16 3 L14 8 L16 13 L2 13 Z" fill="#f97316" stroke="white" stroke-width="1"/>
+                <!-- Flag text -->
+                <text x="9" y="9" text-anchor="middle" fill="white" font-size="6" font-weight="bold" font-family="Arial">S1</text>
+              </svg>
+            `;
+            s1MarkerElement.style.display = 'flex';
+            s1MarkerElement.style.alignItems = 'center';
+            s1MarkerElement.style.justifyContent = 'center';
 
             new mapboxgl.Marker({ element: s1MarkerElement })
               .setLngLat([stand.longitude, stand.latitude])
@@ -1146,35 +1152,7 @@ export default function MapboxHuntingMap({
               `))
               .addTo(map.current!);
 
-            // Always add S1 pass name label (independent of showLabels prop) - only when not hiding current stand
-            const labelElement = document.createElement('div');
-            labelElement.className = 'jaktpass-label';
-            labelElement.innerHTML = `
-              <div style="
-                position: absolute;
-                top: 15px;
-                left: 50%;
-                transform: translateX(-50%);
-                color: white;
-                font-family: 'Rockwell', serif;
-                font-size: 11px;
-                font-weight: 500;
-                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-                white-space: nowrap;
-                text-align: center;
-                pointer-events: none;
-                z-index: 5;
-              ">
-                S1
-              </div>
-            `;
-
-            new mapboxgl.Marker({ 
-              element: labelElement,
-              anchor: 'top'
-            })
-              .setLngLat([stand.longitude, stand.latitude])
-              .addTo(map.current!);
+            // No separate label needed - flagpole includes S1 text
           }
         });
       }
