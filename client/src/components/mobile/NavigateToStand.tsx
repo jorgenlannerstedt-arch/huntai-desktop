@@ -315,20 +315,52 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // DEV button handlers
   const handleDevNearPass = () => {
+    // Move user very close to S1 pass to trigger arrival detection
+    const nearS1Location = {
+      lat: s1PassLocation.lat + 0.0002, // About 20m north of S1
+      lng: s1PassLocation.lng + 0.0001  // About 10m east of S1
+    };
+    
+    setUserLocation(nearS1Location);
     setSimulateNearPass(true);
     setIsNearPass(true);
     setDistanceToPass(25); // Simulate being 25m from pass
-    // console.log('DEV: Simulating near pass (25m away)');
+    
+    // Update map to show new location
+    if (mapInstance) {
+      mapInstance.jumpTo({
+        center: [nearS1Location.lng, nearS1Location.lat],
+        zoom: 17
+      });
+    }
+    
+    // console.log('DEV: Moving user near S1 pass and simulating arrival');
   };
 
   const handleDevActiveHunt = () => {
+    // Move user very close to S1 pass for active hunt
+    const nearS1Location = {
+      lat: s1PassLocation.lat + 0.0002, // About 20m north of S1
+      lng: s1PassLocation.lng + 0.0001  // About 10m east of S1
+    };
+    
+    setUserLocation(nearS1Location);
     setSimulateNearPass(true);
     setIsNearPass(true);
     setDistanceToPass(25);
     setHuntMode('started');
     setActiveMode(true);
     setMapStyleType('outdoors');
-    // console.log('DEV: Simulating full active hunt workflow');
+    
+    // Update map to show new location
+    if (mapInstance) {
+      mapInstance.jumpTo({
+        center: [nearS1Location.lng, nearS1Location.lat],
+        zoom: 17
+      });
+    }
+    
+    // console.log('DEV: Moving user near S1 and starting active hunt');
   };
 
   return (
