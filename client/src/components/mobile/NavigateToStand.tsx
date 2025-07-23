@@ -113,33 +113,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       // For iOS, we need explicit permission
       if (mobileOS === 'iOS') {
-        try {
-          if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
-            console.log('🧭 iOS 13+ detected - requesting permission');
-            const permission = await (DeviceOrientationEvent as any).requestPermission();
-            if (permission === 'granted') {
-              orientationSupported = true;
-              setCompassPermissionNeeded(false);
-              console.log('🧭 iOS permission granted - compass enabled');
-              setDebugInfo(prev => prev + ' - Permission Granted');
-            } else {
-              console.log('🧭 iOS permission denied - showing button');
-              setCompassPermissionNeeded(true);
-              setDebugInfo(prev => prev + ' - Permission Needed');
-              return; // Don't set up listeners without permission
-            }
-          } else {
-            // Older iOS versions - try without permission
-            console.log('🧭 Older iOS detected - trying without permission');
-            orientationSupported = true;
-            setCompassPermissionNeeded(false);
-            setDebugInfo(prev => prev + ' - Legacy iOS');
-          }
-        } catch (error) {
-          console.error('🧭 iOS permission error:', error);
+        // Check if permission API exists (iOS 13+)
+        if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
+          console.log('🧭 iOS 13+ detected - permission required');
           setCompassPermissionNeeded(true);
-          setDebugInfo(prev => prev + ' - Permission Error');
-          return;
+          setDebugInfo(prev => prev + ' - Tap Orange Button');
+          return; // Wait for user to tap the button
+        } else {
+          // Older iOS versions - try without permission
+          console.log('🧭 Older iOS detected - trying without permission');
+          orientationSupported = true;
+          setCompassPermissionNeeded(false);
+          setDebugInfo(prev => prev + ' - Legacy iOS');
         }
       } else {
         // Android and other browsers - no permission needed
@@ -744,46 +729,63 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         {compassPermissionNeeded && (
           <button
             onClick={async () => {
+              console.log('🧭 Permission button clicked');
+              
               try {
-                console.log('🧭 Permission button clicked');
+                // Must be called in direct user interaction context
                 if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
-                  console.log('🧭 Requesting iOS permission...');
+                  console.log('🧭 Requesting iOS permission in user gesture...');
+                  
                   const permission = await (DeviceOrientationEvent as any).requestPermission();
                   console.log('🧭 Permission result:', permission);
                   
                   if (permission === 'granted') {
                     setCompassPermissionNeeded(false);
-                    setDebugInfo(prev => prev.replace('Permission Needed', 'Permission Granted'));
-                    console.log('🧭 iOS compass permission granted via button');
+                    setDebugInfo(prev => prev.replace('Tap Orange Button', 'Permission Granted'));
+                    console.log('🧭 iOS compass permission granted!');
                     
-                    // Set up listeners immediately after permission granted
-                    const orientationHandler = (event: DeviceOrientationEvent) => {
-                      let heading = 0;
-                      if (typeof (event as any).webkitCompassHeading === 'number') {
-                        heading = (event as any).webkitCompassHeading;
-                      } else if (typeof event.alpha === 'number' && event.alpha !== null) {
-                        heading = 360 - event.alpha;
-                      }
-                      
-                      if (heading !== deviceHeading && Math.abs(heading - deviceHeading) > 3) {
-                        setDeviceHeading(heading);
-                        console.log(`🧭 iOS heading after permission: ${Math.round(heading)}°`);
-                      }
-                    };
+                    // Force page reload to properly initialize compass
+                    window.location.reload();
                     
-                    window.addEventListener('deviceorientation', orientationHandler, true);
-                    console.log('🧭 iOS orientation listener added after permission grant');
+                  } else if (permission === 'denied') {
+                    console.log('🧭 Permission explicitly denied');
+                    setDebugInfo(prev => prev.replace('Tap Orange Button', 'Permission Denied'));
+                    alert('🧭 Kompass nekas. Gå till Safari Inställningar > Sekretess & Säkerhet > Rörelse & Orientering och aktivera för denna webbplats.');
                   } else {
-                    console.log('🧭 iOS permission denied again');
-                    alert('Kompass behöver enhetsorienteringsrättigheter för att fungera. Tillåt i Safari-inställningar.');
+                    console.log('🧭 Permission not determined:', permission);
+                    setDebugInfo(prev => prev.replace('Tap Orange Button', 'Try Again'));
                   }
+                  
                 } else {
-                  console.log('🧭 No permission API available');
-                  alert('Device orientation inte tillgänglig på denna enhet');
+                  console.log('🧭 No permission API - older iOS');
+                  setCompassPermissionNeeded(false);
+                  setDebugInfo(prev => prev.replace('Tap Orange Button', 'Legacy Mode'));
+                  
+                  // Try to set up listeners anyway for older iOS
+                  const orientationHandler = (event: DeviceOrientationEvent) => {
+                    if (typeof event.alpha === 'number' && event.alpha !== null) {
+                      const heading = 360 - event.alpha;
+                      if (Math.abs(heading - deviceHeading) > 3) {
+                        setDeviceHeading(heading);
+                        console.log(`🧭 Legacy iOS heading: ${Math.round(heading)}°`);
+                      }
+                    }
+                  };
+                  
+                  window.addEventListener('deviceorientation', orientationHandler);
                 }
+                
               } catch (error) {
-                console.error('🧭 Error requesting compass permission:', error);
-                alert('Fel vid begäran om kompasstillstånd: ' + error);
+                console.error('🧭 Permission error:', error);
+                const errorMsg = error instanceof Error ? error.message : String(error);
+                setDebugInfo(prev => prev.replace('Tap Orange Button', 'Error: ' + errorMsg));
+                
+                // Show specific error guidance
+                if (errorMsg.includes('must be handling a user gesture')) {
+                  alert('🧭 Safari kräver användarinteraktion. Tryck på knappen igen.');
+                } else {
+                  alert('🧭 Kompassfel: ' + errorMsg + '\n\nPröva att gå till Safari Inställningar och aktivera "Rörelse & Orientering".');
+                }
               }
             }}
             className="w-12 h-12 bg-orange-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all animate-pulse"
