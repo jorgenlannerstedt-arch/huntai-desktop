@@ -60,6 +60,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [sleepMode]);
 
+  // Automatically switch to outdoors map style when active mode is enabled
+  useEffect(() => {
+    if (activeMode && mapStyleType !== 'outdoors') {
+      console.log('🗺️ Switching to outdoors terrain map for active hunt mode');
+      setMapStyleType('outdoors');
+    }
+  }, [activeMode, mapStyleType]);
+
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
 
