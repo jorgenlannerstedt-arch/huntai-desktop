@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle, Moon, Activity } from 'lucide-react';
+import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle, Moon, Activity, AlertTriangle } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -52,6 +52,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [windSpeed, setWindSpeed] = useState(3.2);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
+  // Hundförare proximity states
+  const [showHundforareAlert, setShowHundforareAlert] = useState(false);
+  const [nearbyHundforare, setNearbyHundforare] = useState<string | null>(null);
+
   // Initialize GPS location on component mount - always get location for marker display
   useEffect(() => {
     if (!sleepMode) {
@@ -68,8 +72,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [activeMode, mapStyleType]);
 
+  // Check for Hundförare proximity during active hunt mode
+  useEffect(() => {
+    if (!userLocation || !activeMode) {
+      setShowHundforareAlert(false);
+      setNearbyHundforare(null);
+      return;
+    }
+
+    try {
+      // Calculate distance to test Hundförare using Haversine formula
+      const R = 6371000; // Earth's radius in meters
+      const φ1 = userLocation.lat * Math.PI/180;
+      const φ2 = testHundforare.lat * Math.PI/180;
+      const Δφ = (testHundforare.lat - userLocation.lat) * Math.PI/180;
+      const Δλ = (testHundforare.lng - userLocation.lng) * Math.PI/180;
+
+      const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+                Math.cos(φ1) * Math.cos(φ2) *
+                Math.sin(Δλ/2) * Math.sin(Δλ/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+      const distance = R * c; // Distance in meters
+
+      // Check if Hundförare is within 100m
+      if (distance <= 100) {
+        console.log(`⚠️ Hundförare "${testHundforare.name}" detected within 100m (${distance.toFixed(0)}m)`);
+        setShowHundforareAlert(true);
+        setNearbyHundforare(testHundforare.name);
+      } else {
+        setShowHundforareAlert(false);
+        setNearbyHundforare(null);
+      }
+    } catch (error) {
+      console.error('Error calculating Hundförare proximity:', error);
+    }
+  }, [userLocation, activeMode]);
+
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
+
+  // Test Hundförare within 100m for development - positioned ~80m from typical user location
+  const testHundforare = {
+    name: "Lars Andersson",
+    lat: 59.276400, // ~80m from typical user GPS position  
+    lng: 18.398500,
+    role: "Hundförare"
+  };
 
   // Mock hunt data
   const currentHunt = {
@@ -278,6 +327,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="absolute top-16 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Pass: {currentHunt.passName}
+          </span>
+        </div>
+      )}
+
+      {/* Hundförare proximity alert - appears under Pass indicator */}
+      {activeMode && showHundforareAlert && nearbyHundforare && (
+        <div className="absolute top-28 left-4 bg-red-600 bg-opacity-90 text-white px-3 py-2 rounded-lg z-[1000] flex items-center space-x-2 shadow-lg">
+          <AlertTriangle className="w-4 h-4 text-yellow-300" />
+          <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+            Hundförare i din närhet
           </span>
         </div>
       )}
