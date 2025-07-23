@@ -250,7 +250,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
           <div 
             className="absolute"
             style={{
-              transform: `rotate(${directionToPass}deg)`,
+              transform: 'none',
               transformOrigin: 'center',
               zIndex: 28
             }}
@@ -1150,8 +1150,8 @@ export default function MapboxHuntingMap({
             s1MarkerElement.style.backgroundColor = '#f97316';
             s1MarkerElement.style.width = '14px';
             s1MarkerElement.style.height = '14px';
-            s1MarkerElement.style.borderRadius = '50% 50% 50% 0';
-            s1MarkerElement.style.transform = 'rotate(-45deg)';
+            s1MarkerElement.style.borderRadius = '50%';
+            s1MarkerElement.style.transform = 'none';
             s1MarkerElement.style.border = '2px solid white';
             s1MarkerElement.style.boxShadow = '0 2px 4px rgba(0,0,0,0.3)';
 
