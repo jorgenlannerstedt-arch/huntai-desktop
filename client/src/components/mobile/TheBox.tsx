@@ -130,7 +130,10 @@ export default function TheBox({
               {/* Status display after arrival confirmation */}
               {hasConfirmedArrival && (
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
-                  <div className="text-base text-white text-center" style={{ fontFamily: 'Rockwell, serif' }}>
+                  <div 
+                    className={`text-base text-white text-center ${huntMode === 'waiting' ? 'breathe' : ''}`}
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
                     Status: {huntMode === 'started' ? 'Jakten har startat' : 'Avvaktar jaktstart'}
                   </div>
                 </div>
