@@ -364,6 +364,7 @@ export default function MapboxHuntingMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
+  const [windDirection, setWindDirection] = useState<number>(180); // Default southwest wind
   
   // Use external props for label visibility and map style
   const showLabels = externalShowLabels;
@@ -930,6 +931,27 @@ export default function MapboxHuntingMap({
             left: 3px;
             z-index: 2;
           "></div>
+          
+          ${activeMode ? `
+          <!-- Wind direction arrow - only in active mode -->
+          <div style="
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 32px;
+            height: 32px;
+            transform: translate(-50%, -50%) rotate(${windDirection}deg);
+            z-index: 3;
+            pointer-events: none;
+          ">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Arrow shaft -->
+              <line x1="16" y1="24" x2="16" y2="8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <!-- Arrow head -->
+              <path d="M16 8 L12 12 L20 12 Z" fill="#fbbf24"/>
+            </svg>
+          </div>
+          ` : ''}
         </div>
       `;
 
