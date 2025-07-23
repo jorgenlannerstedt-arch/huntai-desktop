@@ -334,9 +334,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* DEV button to simulate near pass - placed at bottom of map with higher z-index - hidden in active mode */}
+      {/* DEV buttons - placed at bottom of map with higher z-index - hidden in active mode */}
       {!activeMode && (
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-50">
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-50 flex gap-2">
         <button
           className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-xs font-bold shadow-lg"
           onClick={() => {
@@ -346,6 +346,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           style={{ fontFamily: 'Rockwell, serif' }}
         >
           [DEV] {simulateNearPass ? 'Stop' : 'Near Pass'}
+        </button>
+        <button
+          className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-1 rounded text-xs font-bold shadow-lg"
+          onClick={() => {
+            console.log('[DEV] Quick Active Hunt - simulating full flow');
+            // Simulate near pass, arrival, and hunt start in one click
+            setSimulateNearPass(true);
+            setHasConfirmedArrival(true);
+            setHuntLeaderStarted(true);
+            setHuntMode('started');
+            setShowModeSelection(true);
+            setActiveMode(true);
+            setSelectedMode('active');
+            setButtonChoice('active');
+          }}
+          style={{ fontFamily: 'Rockwell, serif' }}
+        >
+          [DEV] Active Hunt
         </button>
       </div>
       )}
