@@ -1040,6 +1040,24 @@ export default function MapboxHuntingMap({
     }
   }, [hideCurrentStand, mapLoaded]);
 
+  // Add map tilt effect when navigating to pass
+  useEffect(() => {
+    if (map.current && mapLoaded) {
+      const targetPitch = isNavigatingToPass ? 45 : 0; // 45 degrees tilt when navigating, flat when hunting
+      const currentPitch = map.current.getPitch();
+      
+      if (Math.abs(currentPitch - targetPitch) > 1) { // Only animate if significant change
+        console.log(`🗺️ ${isNavigatingToPass ? 'Tilting' : 'Flattening'} map for ${isNavigatingToPass ? 'navigation' : 'hunting'} mode`);
+        
+        map.current.easeTo({
+          pitch: targetPitch,
+          duration: 1000, // 1 second smooth transition
+          easing: (t: number) => t * (2 - t) // Ease-out function for smooth deceleration
+        });
+      }
+    }
+  }, [isNavigatingToPass, mapLoaded]);
+
 
 
   const addPropertyToMap = (property: any) => {
