@@ -17,16 +17,52 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
   const [zoom, setZoom] = useState(15);
 
   useEffect(() => {
+    let updateTimeout: NodeJS.Timeout | null = null;
+    
     const updatePosition = () => {
-      try {
-        // Get screen coordinates of user's GPS position
-        const point = map.project([userLocation.lng, userLocation.lat]);
-        const currentZoom = map.getZoom();
-        setScreenPosition({ x: point.x, y: point.y });
-        setZoom(currentZoom);
-      } catch (error) {
-        console.error('Error calculating screen position:', error);
+      // Clear any pending updates to throttle for performance
+      if (updateTimeout) {
+        clearTimeout(updateTimeout);
       }
+      
+      updateTimeout = setTimeout(() => {
+        try {
+          // SAFETY: Validate GPS coordinates before projection
+          if (!userLocation || 
+              typeof userLocation.lat !== 'number' || 
+              typeof userLocation.lng !== 'number' ||
+              !isFinite(userLocation.lat) || 
+              !isFinite(userLocation.lng) ||
+              Math.abs(userLocation.lat) > 90 ||
+              Math.abs(userLocation.lng) > 180) {
+            console.warn('Invalid GPS coordinates for compass overlay');
+            setScreenPosition(null);
+            return;
+          }
+
+          // SAFETY: Validate map state before projection
+          if (!map || typeof map.project !== 'function') {
+            console.warn('Map not ready for coordinate projection');
+            return;
+          }
+
+          const point = map.project([userLocation.lng, userLocation.lat]);
+          const currentZoom = map.getZoom();
+          
+          // SAFETY: Validate projection results
+          if (!point || typeof point.x !== 'number' || typeof point.y !== 'number' ||
+              !isFinite(point.x) || !isFinite(point.y)) {
+            console.warn('Invalid map projection result');
+            return;
+          }
+
+          setScreenPosition({ x: point.x, y: point.y });
+          setZoom(Math.max(Math.min(currentZoom, 20), 1)); // Clamp zoom to safe range
+        } catch (error) {
+          console.error('GPS compass positioning error:', error);
+          // Keep last known position rather than crashing
+        }
+      }, 50); // 50ms throttle for performance
     };
 
     // Update position when map moves or user location changes
@@ -35,6 +71,9 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
     updatePosition(); // Initial calculation
 
     return () => {
+      if (updateTimeout) {
+        clearTimeout(updateTimeout);
+      }
       map.off('move', updatePosition);
       map.off('zoom', updatePosition);
     };
@@ -42,12 +81,24 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
 
   if (!screenPosition) return null;
 
-  // Calculate ring sizes based on zoom level for accurate distance measurement
-  // Your original system: rings scale naturally with zoom for hunting-grade accuracy
-  const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, zoom);
-  const radius50m = Math.max(50 / metersPerPixel, 25); // 50m radius with minimum size
-  const radius100m = Math.max(100 / metersPerPixel, 50); // 100m radius 
-  const radius200m = Math.max(200 / metersPerPixel, 100); // 200m radius
+  // SAFETY: Calculate ring sizes with comprehensive error handling
+  let radius50m = 25, radius100m = 50, radius200m = 100; // Safe fallback values
+  
+  try {
+    // Validate latitude for cosine calculation
+    if (userLocation && typeof userLocation.lat === 'number' && isFinite(userLocation.lat)) {
+      const latRad = Math.max(Math.min(userLocation.lat, 85), -85) * Math.PI / 180; // Clamp to prevent projection issues
+      const metersPerPixel = Math.max(156543.03392 * Math.cos(latRad) / Math.pow(2, zoom), 0.1); // Prevent division by zero
+      
+      // Calculate with safety bounds
+      radius50m = Math.max(Math.min(50 / metersPerPixel, 500), 15); // 15-500px bounds
+      radius100m = Math.max(Math.min(100 / metersPerPixel, 800), 25); // 25-800px bounds  
+      radius200m = Math.max(Math.min(200 / metersPerPixel, 1200), 50); // 50-1200px bounds
+    }
+  } catch (error) {
+    console.error('Ring calculation error, using fallback values:', error);
+    // Keep safe fallback values
+  }
 
   return (
     <div className="absolute inset-0 pointer-events-none z-30">

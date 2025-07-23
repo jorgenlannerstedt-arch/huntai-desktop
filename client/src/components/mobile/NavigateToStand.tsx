@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import MobileHuntingInterface from './MobileHuntingInterface';
+import { ErrorBoundary } from './ErrorBoundary';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 
@@ -67,8 +68,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setIsNavigatingToPass(true);
     setShouldCenterOnUser(true);
     
-    // Center map on S1 pass location first, then show navigation route
-    if (mapInstance) {
+    // SAFETY: Validate map instance before operations
+    if (!mapInstance || typeof mapInstance.easeTo !== 'function') {
+      console.warn('Map not ready for navigation');
+      return;
+    }
+
+    try {
+      // Center map on S1 pass location first, then show navigation route
       mapInstance.easeTo({
         center: [s1PassLocation.lng, s1PassLocation.lat],
         zoom: 17,
@@ -77,84 +84,150 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
       // After a moment, center on user to show navigation
       setTimeout(() => {
-        if (userLocation) {
-          mapInstance.easeTo({
-            center: [userLocation.lng, userLocation.lat],
-            zoom: 16,
-            duration: 1000
-          });
+        if (userLocation && mapInstance && typeof mapInstance.easeTo === 'function') {
+          try {
+            mapInstance.easeTo({
+              center: [userLocation.lng, userLocation.lat],
+              zoom: 16,
+              duration: 1000
+            });
+          } catch (error) {
+            console.error('Error centering on user location:', error);
+          }
         }
       }, 2000);
+    } catch (error) {
+      console.error('Error in navigation setup:', error);
     }
   };
 
-  // Calculate distance and direction to pass when user location or navigation state changes
+  // SAFETY: Calculate distance and direction with comprehensive error handling
   useEffect(() => {
-    if (isNavigatingToPass && userLocation && s1PassLocation) {
-      // Calculate distance using Haversine formula
+    if (!isNavigatingToPass) {
+      setDistanceToPass(0);
+      setDirectionToPass(0);
+      return;
+    }
+
+    try {
+      // SAFETY: Validate GPS coordinates before calculations
+      if (!userLocation || !s1PassLocation ||
+          typeof userLocation.lat !== 'number' || typeof userLocation.lng !== 'number' ||
+          typeof s1PassLocation.lat !== 'number' || typeof s1PassLocation.lng !== 'number' ||
+          !isFinite(userLocation.lat) || !isFinite(userLocation.lng) ||
+          !isFinite(s1PassLocation.lat) || !isFinite(s1PassLocation.lng) ||
+          Math.abs(userLocation.lat) > 90 || Math.abs(userLocation.lng) > 180 ||
+          Math.abs(s1PassLocation.lat) > 90 || Math.abs(s1PassLocation.lng) > 180) {
+        console.warn('Invalid GPS coordinates for distance calculation');
+        return;
+      }
+
+      // Calculate distance using Haversine formula with safety bounds
       const R = 6371e3; // Earth's radius in meters
-      const φ1 = userLocation.lat * Math.PI/180;
-      const φ2 = s1PassLocation.lat * Math.PI/180;
+      const φ1 = Math.max(Math.min(userLocation.lat, 85), -85) * Math.PI/180; // Clamp latitude
+      const φ2 = Math.max(Math.min(s1PassLocation.lat, 85), -85) * Math.PI/180;
       const Δφ = (s1PassLocation.lat - userLocation.lat) * Math.PI/180;
       const Δλ = (s1PassLocation.lng - userLocation.lng) * Math.PI/180;
 
       const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
                 Math.cos(φ1) * Math.cos(φ2) *
                 Math.sin(Δλ/2) * Math.sin(Δλ/2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      const c = 2 * Math.atan2(Math.sqrt(Math.max(a, 0)), Math.sqrt(Math.max(1-a, 0)));
 
       const distance = R * c; // Distance in meters
+      
+      // SAFETY: Validate calculated distance
+      if (!isFinite(distance) || distance < 0 || distance > 20000000) { // 20,000km max reasonable
+        console.warn('Invalid calculated distance:', distance);
+        return;
+      }
+      
       setDistanceToPass(distance);
 
-      // Calculate bearing (direction)
+      // Calculate bearing (direction) with safety checks
       const y = Math.sin(Δλ) * Math.cos(φ2);
       const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
-      const bearing = (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
+      let bearing = (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
+      
+      // SAFETY: Validate bearing
+      if (!isFinite(bearing)) {
+        bearing = 0; // Default to North if calculation fails
+      }
+      
       setDirectionToPass(bearing);
 
       console.log(`📍 Navigation: Distance to S1: ${distance.toFixed(0)}m, Direction: ${bearing.toFixed(0)}°`);
+    } catch (error) {
+      console.error('Distance calculation error:', error);
+      // Keep previous values rather than crashing
     }
   }, [isNavigatingToPass, userLocation, s1PassLocation]);
 
   const findMyLocation = (centerMap = true) => {
     console.log('Find My Location button clicked, centerMap:', centerMap);
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const newLocation = {
-            lat: position.coords.latitude,
-            lng: position.coords.longitude
-          };
+    
+    // SAFETY: Check geolocation availability
+    if (!navigator.geolocation) {
+      console.error('Geolocation not supported by this browser');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        try {
+          // SAFETY: Validate GPS coordinates
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          
+          if (typeof lat !== 'number' || typeof lng !== 'number' ||
+              !isFinite(lat) || !isFinite(lng) ||
+              Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+            console.error('Invalid GPS coordinates received:', { lat, lng });
+            return;
+          }
+
+          const newLocation = { lat, lng };
           console.log('Got new location:', newLocation);
           setUserLocation(newLocation);
           
-          if (centerMap && mapInstance) {
+          if (centerMap && mapInstance && typeof mapInstance.easeTo === 'function') {
             console.log('Centering map on user location');
             setShouldCenterOnUser(true);
             
-            mapInstance.easeTo({
-              center: [newLocation.lng, newLocation.lat],
-              zoom: 16,
-              duration: 1000
-            });
+            try {
+              mapInstance.easeTo({
+                center: [newLocation.lng, newLocation.lat],
+                zoom: 16,
+                duration: 1000
+              });
+            } catch (error) {
+              console.error('Error centering map:', error);
+            }
           }
-        },
-        (error) => {
-          console.error('📍 GPS error:', error);
-          // Use test location near Bergvik for development
-          const testLocation = { lat: 59.290707, lng: 18.388554 };
-          console.log('📍 Using test location:', testLocation);
-          setUserLocation(testLocation);
-        },
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
-      );
-    }
+        } catch (error) {
+          console.error('Error processing GPS location:', error);
+        }
+      },
+      (error) => {
+        console.error('📍 GPS error:', error);
+        // SAFETY: Use test location near Bergvik for development/fallback
+        const testLocation = { lat: 59.290707, lng: 18.388554 };
+        console.log('📍 Using fallback test location:', testLocation);
+        setUserLocation(testLocation);
+      },
+      { 
+        enableHighAccuracy: true, 
+        timeout: 20000,  // Increased timeout for hunting conditions
+        maximumAge: 300000 
+      }
+    );
   };
 
   console.log('NavigateToStand: About to render with full interface, currentHunt:', currentHunt);
   
-  // Full mobile hunting interface  
+  // Full mobile hunting interface wrapped in safety boundary
   return (
+    <ErrorBoundary>
     <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: '100vh' }}>
       {/* Mapbox Hunt Map Component */}
       <MapboxHuntingMap 
@@ -276,5 +349,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </button>
       </div>
     </div>
+    </ErrorBoundary>
   );
 }
