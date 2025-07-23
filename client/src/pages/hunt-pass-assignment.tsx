@@ -13,7 +13,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2, Wind } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
-import WindIndicator from "@/components/WindIndicator";
+
 
 // Fix Leaflet icon issue
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -382,14 +382,7 @@ export default function HuntPassAssignment() {
     <div className="h-screen flex bg-gray-50">
       {/* Left Column - Fullscreen Map */}
       <div className="flex-1 relative">
-        {/* Wind indicator - positioned on right side */}
-        {weatherData && (
-          <WindIndicator 
-            windSpeed={weatherData.windSpeed} 
-            windDirection={weatherData.windDirection} 
-            huntDate="2025-07-25"
-          />
-        )}
+
         
         <MapContainer
           center={
@@ -559,14 +552,7 @@ export default function HuntPassAssignment() {
             })}
         </MapContainer>
         
-        {/* Wind indicator */}
-        {weatherData && invitation?.huntDate && (
-          <WindIndicator 
-            windSpeed={weatherData.windSpeed} 
-            windDirection={weatherData.windDirection} 
-            huntDate={invitation.huntDate}
-          />
-        )}
+
         
         {/* Loading overlay */}
         {isPropertyLoading && (
