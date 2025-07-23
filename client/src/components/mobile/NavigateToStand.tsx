@@ -88,6 +88,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
+  // Calculate distance and direction to pass when user location or navigation state changes
+  useEffect(() => {
+    if (isNavigatingToPass && userLocation && s1PassLocation) {
+      // Calculate distance using Haversine formula
+      const R = 6371e3; // Earth's radius in meters
+      const φ1 = userLocation.lat * Math.PI/180;
+      const φ2 = s1PassLocation.lat * Math.PI/180;
+      const Δφ = (s1PassLocation.lat - userLocation.lat) * Math.PI/180;
+      const Δλ = (s1PassLocation.lng - userLocation.lng) * Math.PI/180;
+
+      const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
+                Math.cos(φ1) * Math.cos(φ2) *
+                Math.sin(Δλ/2) * Math.sin(Δλ/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+
+      const distance = R * c; // Distance in meters
+      setDistanceToPass(distance);
+
+      // Calculate bearing (direction)
+      const y = Math.sin(Δλ) * Math.cos(φ2);
+      const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+      const bearing = (Math.atan2(y, x) * 180/Math.PI + 360) % 360;
+      setDirectionToPass(bearing);
+
+      console.log(`📍 Navigation: Distance to S1: ${distance.toFixed(0)}m, Direction: ${bearing.toFixed(0)}°`);
+    }
+  }, [isNavigatingToPass, userLocation, s1PassLocation]);
+
   const findMyLocation = (centerMap = true) => {
     console.log('Find My Location button clicked, centerMap:', centerMap);
     if (navigator.geolocation) {
@@ -136,6 +164,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         showLabels={showTextLabels}
         mapStyle={mapStyleType}
         className="absolute inset-0"
+        isNavigatingToPass={isNavigatingToPass}
+        passLocation={s1PassLocation}
+        distanceToPass={distanceToPass}
+        directionToPass={directionToPass}
       />
       
       {/* Welcome Overlay */}

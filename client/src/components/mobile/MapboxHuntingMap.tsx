@@ -25,6 +25,10 @@ interface MapboxHuntingMapProps {
   onMapReady?: (map: mapboxgl.Map) => void;
   showLabels?: boolean;
   mapStyle?: 'outdoors' | 'terrain' | 'light';
+  isNavigatingToPass?: boolean;
+  passLocation?: {lat: number; lng: number};
+  distanceToPass?: number;
+  directionToPass?: number;
 }
 
 export default function MapboxHuntingMap({ 
@@ -34,7 +38,11 @@ export default function MapboxHuntingMap({
   deviceOrientation = 0,
   onMapReady,
   showLabels: externalShowLabels = true,
-  mapStyle: externalMapStyle = 'light'
+  mapStyle: externalMapStyle = 'light',
+  isNavigatingToPass = false,
+  passLocation,
+  distanceToPass = 0,
+  directionToPass = 0
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -873,6 +881,83 @@ export default function MapboxHuntingMap({
         className="w-full h-full"
         style={{ minHeight: '100vh' }}
       />
+      
+      {/* Navigation Overlay - Distance Rings and Arrow */}
+      {isNavigatingToPass && userLocation && passLocation && (
+        <div className="absolute inset-0 pointer-events-none z-30">
+          {/* Distance rings centered on user location */}
+          <div className="absolute" style={{
+            left: '50%',
+            top: '50%',
+            transform: 'translate(-50%, -50%)',
+            zIndex: 25
+          }}>
+            {/* 50m ring */}
+            <div 
+              className="absolute border-2 border-yellow-400 rounded-full opacity-70"
+              style={{
+                width: '100px',
+                height: '100px',
+                left: '-50px',
+                top: '-50px'
+              }}
+            />
+            {/* 100m ring */}
+            <div 
+              className="absolute border-2 border-orange-400 rounded-full opacity-60"
+              style={{
+                width: '200px',
+                height: '200px',
+                left: '-100px',
+                top: '-100px'
+              }}
+            />
+            {/* 200m ring */}
+            <div 
+              className="absolute border-2 border-red-500 rounded-full opacity-50"
+              style={{
+                width: '400px',
+                height: '400px',
+                left: '-200px',
+                top: '-200px'
+              }}
+            />
+            
+            {/* Navigation arrow pointing to pass */}
+            <div 
+              className="absolute w-8 h-8 flex items-center justify-center"
+              style={{
+                left: '-16px',
+                top: '-16px',
+                transform: `rotate(${directionToPass}deg)`,
+                zIndex: 30
+              }}
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-orange-500">
+                <path 
+                  d="M12 2L20 22L12 18L4 22L12 2Z" 
+                  fill="currentColor" 
+                  stroke="white"
+                  strokeWidth="1"
+                />
+              </svg>
+            </div>
+            
+            {/* Distance display */}
+            <div 
+              className="absolute bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-bold"
+              style={{
+                left: '50%',
+                top: '-40px',
+                transform: 'translateX(-50%)',
+                zIndex: 30
+              }}
+            >
+              {distanceToPass.toFixed(0)}m till S1
+            </div>
+          </div>
+        </div>
+      )}
       
       {/* Loading indicator */}
       {!mapLoaded && (
