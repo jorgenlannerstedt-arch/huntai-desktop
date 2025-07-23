@@ -367,23 +367,8 @@ export default function MapboxHuntingMap({
 
   
 
-  const { data: weatherData } = useQuery({
-    queryKey: ['/api/weather', userLocation?.lat, userLocation?.lng],
-    queryFn: async () => {
-      if (!userLocation) return null;
-      console.log('🌬️ Fetching weather for:', userLocation.lat, userLocation.lng);
-      const response = await fetch(`/api/weather?lat=${userLocation.lat}&lng=${userLocation.lng}`);
-      if (!response.ok) {
-        console.error('🌬️ Weather API error:', response.status, response.statusText);
-        throw new Error('Weather fetch failed');
-      }
-      const data = await response.json();
-      console.log('🌬️ Weather API response:', data);
-      return data;
-    },
-    enabled: !!userLocation && activeMode, // Only fetch when in active mode
-    refetchInterval: 30000, // Update every 30 seconds
-  });
+  // Weather API disabled - wind functionality removed per user request
+  // const { data: weatherData } = useQuery(...);
   
   // Use external props for label visibility and map style
   const showLabels = externalShowLabels;
@@ -567,7 +552,7 @@ export default function MapboxHuntingMap({
   useEffect(() => {
     if (!map.current || !userLocation) return;
 
-    console.log('Adding user location marker:', userLocation);
+
     
     // Remove existing user marker if any
     const existingMarkers = document.querySelectorAll('.user-location-marker');
@@ -903,7 +888,7 @@ export default function MapboxHuntingMap({
       addPropertyToMap(bergvikProperty);
       addHuntersToMap();
     }
-  }, [mapLoaded, addHuntersToMap]);
+  }, [mapLoaded]); // Remove addHuntersToMap from deps to prevent constant re-renders
 
 
 
@@ -933,7 +918,7 @@ export default function MapboxHuntingMap({
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
       
-      console.log('MapboxHuntingMap: activeMode =', activeMode);
+
       
       markerElement.innerHTML = `
         <div style="
@@ -975,10 +960,9 @@ export default function MapboxHuntingMap({
         .setLngLat([userLocation.lng, userLocation.lat])
         .addTo(map.current);
       
-      // Wind cone disabled for debugging
-      // setTimeout(() => updateWindCone(), 100);
+
     }
-  }, [userLocation, mapLoaded, activeMode]); // Removed updateWindCone and deviceHeading to reduce updates
+  }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]); // Only re-render when coordinates actually change
 
   // Use parent component's device orientation instead of internal tracking
   useEffect(() => {
@@ -991,7 +975,7 @@ export default function MapboxHuntingMap({
       
       // Update internal device heading for compass display
       setDeviceHeading(deviceOrientation);
-      console.log(`🗺️ Map rotated to bearing: ${-deviceOrientation}° (from device heading: ${deviceOrientation}°)`);
+
     }
   }, [deviceOrientation, mapLoaded]);
 
@@ -1022,7 +1006,7 @@ export default function MapboxHuntingMap({
             setTimeout(() => {
               addHuntersToMap();
             }, 100);
-            console.log('✅ Property boundaries restored after style change');
+
           }
         });
       }
@@ -1118,8 +1102,7 @@ export default function MapboxHuntingMap({
           map.current.fitBounds(bounds, { padding: 50 });
         }
 
-        console.log('✅ Added property boundary layers to map');
-        console.log('🔍 Current map layers:', map.current.getStyle().layers?.map(l => l.id) || 'none');
+
       }
 
       // Add hunting stands if available - only show S1 with orange color (unless hideCurrentStand is true)
@@ -1170,7 +1153,7 @@ export default function MapboxHuntingMap({
 
       // Skip adding Såt areas during pass navigation - not needed for hunting stand navigation
 
-      console.log(`✅ Added ${property.name} property to map with boundaries and stands`);
+
 
     } catch (error) {
       console.error('Error adding property to map:', error);
@@ -1191,15 +1174,7 @@ export default function MapboxHuntingMap({
 
 
 
-  // Debug render state
-  console.log('🗺️ MapboxHuntingMap rendering:', {
-    mapLoaded,
-    error,
-    hasToken: !!MAPBOX_TOKEN,
-    tokenLength: MAPBOX_TOKEN?.length || 0,
-    mapInstance: !!map.current,
-    containerRef: !!mapContainer.current
-  });
+
 
   return (
     <div className={`relative ${className}`} style={{ backgroundColor: '#1f2937' }}>
