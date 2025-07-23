@@ -824,8 +824,8 @@ export default function MapboxHuntingMap({
           <!-- Device viewing direction cone (like Google Maps) -->
           <div style="
             position: absolute;
-            top: -50px;
-            left: -50px;
+            top: -38px;
+            left: -38px;
             width: 100px;
             height: 100px;
             background: conic-gradient(from ${(deviceHeading || 0) - 22.5}deg, rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 45deg, transparent 45deg);
