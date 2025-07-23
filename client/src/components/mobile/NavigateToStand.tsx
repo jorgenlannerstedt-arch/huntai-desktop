@@ -543,11 +543,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Separate Safety Warning Box */}
       {showSafetyWarning && nearbyHundforare.length > 0 && (
-        <div className="absolute top-28 left-4 right-4 bg-red-600 bg-opacity-40 backdrop-blur-sm text-white px-4 py-3 rounded-lg z-[1001] shadow-lg">
+        <div className="absolute top-28 left-4 right-4 bg-red-600 bg-opacity-70 backdrop-blur-sm text-white px-3 py-2 rounded-lg z-[1001] shadow-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <span className="text-lg">⚠️</span>
-              <span className="text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+              <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
                 Hundförare i närheten
               </span>
             </div>
