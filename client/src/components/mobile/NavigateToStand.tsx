@@ -16,7 +16,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
-  const [showTextLabels, setShowTextLabels] = useState(true);
+  // const [showTextLabels, setShowTextLabels] = useState(true); // REMOVED - always show labels
+  const showTextLabels = true; // Always visible to prevent flickering from state changes
   const lastOrientationUpdate = useRef<number>(0);
   
   // Remove debug logging to reduce console spam
@@ -303,20 +304,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Circular Control Buttons - Above Logo */}
       <div className="absolute left-4 bottom-24 z-30">
         <div className="flex flex-col space-y-3">
-          {/* Eye/Labels Toggle */}
-          <button
-            onClick={() => {
-              console.log('Eye button clicked, current showTextLabels:', showTextLabels);
-              setShowTextLabels(!showTextLabels);
-            }}
-            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-          >
-            {showTextLabels ? (
-              <Eye className="w-6 h-6 text-gray-700" />
-            ) : (
-              <EyeOff className="w-6 h-6 text-gray-700" />
-            )}
-          </button>
+          {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
 
           {/* Map Style Toggle - Re-enabled with throttling */}
           <button

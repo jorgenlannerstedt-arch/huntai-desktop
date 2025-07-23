@@ -884,18 +884,14 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
-  // Re-enabled with throttling - hunters need to re-render when showLabels changes
+  // Simplified - no more showLabels changes since labels are always visible
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
-      // Throttled hunter re-rendering when showLabels changes
-      const hunterTimeout = setTimeout(() => {
-        addHuntersToMap();
-      }, 100);
-      
-      return () => clearTimeout(hunterTimeout);
+      // Add hunters immediately without timeout since showLabels never changes
+      addHuntersToMap();
     }
-  }, [mapLoaded, showLabels, addHuntersToMap]); // Re-added showLabels dependency
+  }, [mapLoaded, addHuntersToMap]); // Removed showLabels dependency
 
 
 
