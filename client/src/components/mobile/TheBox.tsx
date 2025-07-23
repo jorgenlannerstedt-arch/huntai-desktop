@@ -68,10 +68,10 @@ export default function TheBox({
             <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • {passName}</p>
           </div>
           
-          {/* Minimize button */}
+          {/* Minimize button - aligned with header middle */}
           <button
             onClick={toggleMinimize}
-            className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
+            className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors self-center"
           >
             <ChevronUp className="w-6 h-6" />
           </button>
