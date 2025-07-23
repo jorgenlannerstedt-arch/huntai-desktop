@@ -43,7 +43,7 @@ export default function TheBox({
             onClick={toggleMinimize}
             className="w-12 h-12 bg-gray-600 bg-opacity-90 rounded-full flex items-center justify-center hover:bg-opacity-100 transition-all shadow-lg"
           >
-            <ChevronDown className="w-8 h-8 text-gray-800" />
+            <ChevronDown className="w-6 h-6 text-gray-800" />
           </button>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function TheBox({
               onClick={toggleMinimize}
               className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors self-center"
             >
-              <ChevronUp className="w-8 h-8" />
+              <ChevronUp className="w-6 h-6" />
             </button>
           )}
         </div>
@@ -96,7 +96,7 @@ export default function TheBox({
                 onClick={toggleMinimize}
                 className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
               >
-                <ChevronUp className="w-8 h-8" />
+                <ChevronUp className="w-6 h-6" />
               </button>
             </div>
           )}
