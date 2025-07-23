@@ -216,7 +216,7 @@ interface MapboxHuntingMapProps {
   deviceOrientation?: number;
   onMapReady?: (map: mapboxgl.Map) => void;
   showLabels?: boolean;
-  mapStyle?: 'outdoors' | 'terrain' | 'light';
+  mapStyle?: 'outdoors' | 'satellite' | 'light';
   isNavigatingToPass?: boolean;
   passLocation?: {lat: number; lng: number};
   distanceToPass?: number;
@@ -247,10 +247,10 @@ export default function MapboxHuntingMap({
   const mapStyle = externalMapStyle;
 
   // Get current style URL based on mapStyle prop
-  const getStyleUrl = (style: 'outdoors' | 'terrain' | 'light') => {
+  const getStyleUrl = (style: 'outdoors' | 'satellite' | 'light') => {
     const styleMap = {
       outdoors: 'mapbox://styles/mapbox/outdoors-v12',
-      terrain: 'mapbox://styles/mapbox/satellite-streets-v12',
+      satellite: 'mapbox://styles/mapbox/satellite-streets-v12',
       light: 'mapbox://styles/mapbox/light-v11'
     };
     return styleMap[style];
@@ -884,10 +884,10 @@ export default function MapboxHuntingMap({
   // Update map style when external prop changes
   useEffect(() => {
     if (map.current && mapLoaded) {
-      const getStyleUrl = (style: 'outdoors' | 'terrain' | 'light') => {
+      const getStyleUrl = (style: 'outdoors' | 'satellite' | 'light') => {
         const styleMap = {
           outdoors: 'mapbox://styles/mapbox/outdoors-v12',
-          terrain: 'mapbox://styles/mapbox/satellite-streets-v12',
+          satellite: 'mapbox://styles/mapbox/satellite-streets-v12',
           light: 'mapbox://styles/mapbox/light-v11'
         };
         return styleMap[style];
