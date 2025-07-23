@@ -146,6 +146,17 @@
   animation: breathe 3s ease-in-out infinite;
 }
 
+@keyframes slideInLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 /* Hunt started blinking animation - 4 blinks */
 @keyframes huntStartedBlink {
   0%, 12.5%, 25%, 37.5%, 50%, 62.5%, 75%, 87.5%, 100% {
