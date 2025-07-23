@@ -44,6 +44,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [windSpeed, setWindSpeed] = useState(3.2);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
+  // Initialize GPS location on component mount
+  useEffect(() => {
+    console.log('📍 Initializing GPS location...');
+    findMyLocation(false); // Get initial location without centering map
+  }, []);
+
+  // S1 pass coordinates (user's assigned hunting stand)
+  const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
+
   // Mock hunt data
   const currentHunt = {
     name: "Morgonjakten vid Bergvik",
@@ -54,16 +63,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const handleNavigateToPass = () => {
-    console.log('Navigate to pass S1 clicked - entering navigation mode');
+    console.log('🎯 Navigate to pass S1 clicked - entering navigation mode');
     setIsNavigatingToPass(true);
     setShouldCenterOnUser(true);
     
-    if (mapInstance && userLocation && selectedMode !== 'active') {
+    // Center map on S1 pass location first, then show navigation route
+    if (mapInstance) {
       mapInstance.easeTo({
-        center: [userLocation.lng, userLocation.lat],
+        center: [s1PassLocation.lng, s1PassLocation.lat],
         zoom: 17,
-        duration: 1000
+        duration: 1500
       });
+      
+      // After a moment, center on user to show navigation
+      setTimeout(() => {
+        if (userLocation) {
+          mapInstance.easeTo({
+            center: [userLocation.lng, userLocation.lat],
+            zoom: 16,
+            duration: 1000
+          });
+        }
+      }, 2000);
     }
   };
 
@@ -91,8 +112,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }
         },
         (error) => {
-          console.error('Error getting location:', error);
-        }
+          console.error('📍 GPS error:', error);
+          // Use test location near Bergvik for development
+          const testLocation = { lat: 59.290707, lng: 18.388554 };
+          console.log('📍 Using test location:', testLocation);
+          setUserLocation(testLocation);
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
       );
     }
   };
