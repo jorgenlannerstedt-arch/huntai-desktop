@@ -916,7 +916,7 @@ export default function MapboxHuntingMap({
           // Scale wind cone to represent 50m distance
           windConeLength = Math.max(50 / metersPerPixel, 30); // Minimum 30px for visibility
           windConeWidth = windConeLength * 0.4; // Width proportional to length
-          containerSize = Math.max(windConeLength * 1.5, 120); // Container scales with cone
+          containerSize = Math.max(windConeLength * 2.2, 120); // Container must be larger than cone length
         } catch (error) {
           console.warn('Wind cone scaling calculation failed, using defaults:', error);
         }
@@ -938,8 +938,8 @@ export default function MapboxHuntingMap({
               <!-- Wind cone extending exactly 50m with softened tip -->
               <path 
                 d="M${containerSize/2} ${containerSize/2} 
-                   L${(containerSize - windConeWidth)/2} ${(containerSize - windConeLength)/2}
-                   Q${containerSize/2} ${(containerSize - windConeLength)/2 - 4} ${(containerSize + windConeWidth)/2} ${(containerSize - windConeLength)/2}
+                   L${containerSize/2 - windConeWidth/2} ${containerSize/2 - windConeLength}
+                   Q${containerSize/2} ${containerSize/2 - windConeLength - 4} ${containerSize/2 + windConeWidth/2} ${containerSize/2 - windConeLength}
                    Z" 
                 fill="#fbbf24" 
                 opacity="0.4"
