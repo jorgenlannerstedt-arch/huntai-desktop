@@ -849,7 +849,7 @@ export default function MapboxHuntingMap({
 
       // Add event listeners
       map.current.on('load', () => {
-        console.log('Map loaded - adding initial data');
+        // console.log('Map loaded - adding initial data');
         setMapLoaded(true);
         
         // Add Bergvik property data ONCE on load
@@ -902,7 +902,7 @@ export default function MapboxHuntingMap({
   // Re-enabled user location marker with heavy throttling to prevent flickering
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
-      console.log('User location marker update - heavily throttled');
+      // console.log('User location marker update - heavily throttled');
       
       // Heavy throttling: only update every 3 seconds to prevent flickering
 
@@ -982,7 +982,7 @@ export default function MapboxHuntingMap({
   useEffect(() => {
     if (typeof deviceOrientation === 'number') {
       setDeviceHeading(deviceOrientation);
-      console.log('Device heading updated (map rotation disabled):', deviceOrientation);
+      // console.log('Device heading updated (map rotation disabled):', deviceOrientation);
       // Map rotation causes flickering due to complete re-render
       // Only compass overlay should rotate, not the underlying map
     }
@@ -1000,29 +1000,10 @@ export default function MapboxHuntingMap({
         return styleMap[style];
       };
 
-      // Re-enabled map style changes with optimized reload handling
-      console.log('Map style change requested:', mapStyle);
-      const newStyleUrl = getStyleUrl(mapStyle);
-      const currentStyleUrl = map.current.getStyle().sprite;
-      
-      // Only change style if it's actually different
-      if (!currentStyleUrl || !currentStyleUrl.includes(mapStyle)) {
-        console.log('Applying new map style:', newStyleUrl);
-        map.current.setStyle(newStyleUrl);
-        
-        // Re-add all data when style changes - with throttling to prevent flickering
-        map.current.once('style.load', () => {
-          if (map.current) {
-            console.log('Style loaded - re-adding property and hunters');
-            // Always restore property boundaries first
-            addPropertyToMap(bergvikProperty);
-            // Add hunters back after style change with delay
-            setTimeout(() => {
-              addHuntersToMap();
-            }, 200); // Increased delay to prevent flickering
-          }
-        });
-      }
+      // DISABLED: Map style changes cause complete reload and flickering
+      // console.log('Map style change requested but DISABLED to prevent flickering:', mapStyle);
+      // const newStyleUrl = getStyleUrl(mapStyle);
+      // map.current.setStyle(newStyleUrl); // This causes flickering!
     }
   }, [mapStyle, mapLoaded]);
 
@@ -1030,7 +1011,7 @@ export default function MapboxHuntingMap({
   // Re-add property data when hideCurrentStand changes to handle S1 visibility
   useEffect(() => {
     if (map.current && mapLoaded) {
-      console.log('Property data re-add triggered - DISABLED to prevent flickering');
+      // console.log('Property data re-add triggered - DISABLED to prevent flickering');
       // addPropertyToMap(bergvikProperty); // DISABLED
       // addHuntersToMap(); // DISABLED
     }
