@@ -299,14 +299,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
           }}
         />
 
-        {/* Central GPS marker */}
-        <div 
-          className="absolute w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg z-50"
-          style={{
-            left: '-8px',
-            top: '-8px',
-          }}
-        />
+        {/* Central GPS marker removed - using Mapbox marker instead */}
       </div>
     </div>
   );
