@@ -58,7 +58,7 @@ export default function TheBox({
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
-          minHeight: isNavigatingToPass ? '120px' : '180px' // Welcome screen larger, navigation compact
+          minHeight: isNavigatingToPass ? '100px' : '180px' // Even more compact navigation mode
         }}
       >
         {/* Top bar with minimize button */}
@@ -71,22 +71,33 @@ export default function TheBox({
             </div>
           )}
           
-          {/* Minimize button - aligned based on content */}
-          <button
-            onClick={toggleMinimize}
-            className={`p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors ${!isNavigatingToPass ? 'self-center' : ''}`}
-          >
-            <ChevronUp className="w-6 h-6" />
-          </button>
+          {/* Minimize button - only show when not navigating */}
+          {!isNavigatingToPass && (
+            <button
+              onClick={toggleMinimize}
+              className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors self-center"
+            >
+              <ChevronUp className="w-6 h-6" />
+            </button>
+          )}
         </div>
 
         {/* Content */}
         <div className="px-4 pb-4">
-          {/* Distance display - compact single line when navigating */}
+          {/* Distance display with chevron on same line when navigating */}
           {isNavigatingToPass && (
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
-              <span className="text-2xl font-bold">{distanceToPass.toFixed(0)}m</span>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
+                <span className="text-2xl font-bold">{distanceToPass.toFixed(0)}m</span>
+              </div>
+              {/* Minimize button inline with distance */}
+              <button
+                onClick={toggleMinimize}
+                className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
+              >
+                <ChevronUp className="w-6 h-6" />
+              </button>
             </div>
           )}
 
