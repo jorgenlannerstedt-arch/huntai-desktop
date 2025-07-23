@@ -154,7 +154,7 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
           W
         </div>
 
-        {/* Direction indicator (looking cone) */}
+        {/* Direction cone extending to 100m ring */}
         <div
           className="absolute pointer-events-none"
           style={{
@@ -163,21 +163,21 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
           }}
         >
           <svg 
-            width="60" 
-            height="60" 
-            viewBox="0 0 60 60" 
+            width={ring100Size * 2} 
+            height={ring100Size * 2} 
+            viewBox={`0 0 ${ring100Size * 2} ${ring100Size * 2}`}
             className="absolute"
             style={{
-              left: -30,
-              top: -30,
+              left: -ring100Size,
+              top: -ring100Size,
             }}
           >
-            {/* Red direction triangle pointing forward */}
+            {/* Red directional cone extending to 100m */}
             <path
-              d="M30 5 L22 25 L38 25 Z"
-              fill="rgba(239, 68, 68, 0.8)"
-              stroke="rgba(239, 68, 68, 1)"
-              strokeWidth="1"
+              d={`M${ring100Size} ${ring100Size} L${ring100Size - 15} 5 L${ring100Size + 15} 5 Z`}
+              fill="rgba(239, 68, 68, 0.3)"
+              stroke="rgba(239, 68, 68, 0.6)"
+              strokeWidth="2"
             />
           </svg>
         </div>
