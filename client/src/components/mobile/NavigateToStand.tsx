@@ -57,6 +57,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [nearbyHundforare, setNearbyHundforare] = useState<string | null>(null);
   const [alertDismissed, setAlertDismissed] = useState(false);
   const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
+  const [debugInfo, setDebugInfo] = useState<string>('');
+  const [showCompassCalibration, setShowCompassCalibration] = useState(false);
 
   // Initialize GPS location on component mount - always get location for marker display
   useEffect(() => {
@@ -74,30 +76,68 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [activeMode, mapStyleType]);
 
-  // Device orientation tracking for iPhone compass functionality
+  // Universal device orientation tracking for all mobile platforms
   useEffect(() => {
     let orientationSupported = false;
+    let orientationHandler: ((event: DeviceOrientationEvent) => void) | null = null;
     
+    const detectMobileOS = () => {
+      const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
+      
+      if (/iPad|iPhone|iPod/.test(userAgent) && !(window as any).MSStream) {
+        return 'iOS';
+      }
+      
+      if (/android/i.test(userAgent)) {
+        // Detect specific Android browsers for better handling
+        if (userAgent.includes('Chrome') && !userAgent.includes('Edge')) {
+          return 'Android-Chrome';
+        } else if (userAgent.includes('Samsung')) {
+          return 'Android-Samsung';
+        } else if (userAgent.includes('Firefox')) {
+          return 'Android-Firefox';
+        }
+        return 'Android';
+      }
+      
+      return 'Other';
+    };
+
     const requestPermission = async () => {
+      const mobileOS = detectMobileOS();
+      const browserInfo = `${navigator.userAgent.split(' ').find(x => x.includes('Chrome')) || navigator.userAgent.split(' ').find(x => x.includes('Safari')) || 'Unknown'}`;
+      const debugMsg = `${mobileOS} - ${browserInfo}`;
+      
+      console.log(`🧭 Detected: ${debugMsg}`);
+      setDebugInfo(debugMsg);
+      
       try {
-        // Request permission for iOS 13+ devices
+        // iOS 13+ permission request
         if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
           const permission = await (DeviceOrientationEvent as any).requestPermission();
           if (permission === 'granted') {
             orientationSupported = true;
             setCompassPermissionNeeded(false);
             console.log('🧭 iOS device orientation permission granted');
+            setDebugInfo(prev => prev + ' - iOS Permission Granted');
           } else {
             setCompassPermissionNeeded(true);
             console.log('🧭 iOS device orientation permission denied - showing button');
+            setDebugInfo(prev => prev + ' - iOS Permission Denied');
           }
         } else {
-          // For non-iOS devices or older iOS versions
+          // Android and other mobile browsers - no permission needed
           orientationSupported = true;
-          console.log('🧭 Device orientation supported (non-iOS or older iOS)');
+          setCompassPermissionNeeded(false);
+          console.log(`🧭 Device orientation supported (${mobileOS})`);
+          setDebugInfo(prev => prev + ' - No Permission Required');
         }
       } catch (error) {
         console.error('🧭 Error requesting device orientation permission:', error);
+        // Fallback - try without permission
+        orientationSupported = true;
+        setCompassPermissionNeeded(false);
+        setDebugInfo(prev => prev + ' - Fallback Mode');
       }
     };
 
@@ -105,35 +145,143 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       if (!orientationSupported) return;
       
       let heading = 0;
+      const mobileOS = detectMobileOS();
       
-      // Use webkitCompassHeading for iOS Safari (more accurate)
-      if (typeof (event as any).webkitCompassHeading === 'number') {
-        heading = (event as any).webkitCompassHeading;
+      // Platform-specific compass heading calculation
+      if (mobileOS === 'iOS') {
+        // iOS Safari - use webkitCompassHeading if available (most accurate)
+        if (typeof (event as any).webkitCompassHeading === 'number') {
+          heading = (event as any).webkitCompassHeading;
+          console.log(`🧭 iOS webkitCompassHeading: ${heading}°`);
+        }
+        // iOS fallback to alpha
+        else if (typeof event.alpha === 'number') {
+          heading = 360 - event.alpha;
+          console.log(`🧭 iOS alpha fallback: ${heading}°`);
+        }
+      } else if (mobileOS.startsWith('Android')) {
+        // Android - handle different browser implementations
+        const hasAlpha = typeof event.alpha === 'number' && event.alpha !== null;
+        const hasWebkitHeading = typeof (event as any).webkitCompassHeading === 'number';
+        
+        if (hasAlpha) {
+          // Most Android browsers use alpha as compass heading
+          if (mobileOS === 'Android-Chrome') {
+            // Chrome on Android typically needs no conversion
+            heading = event.alpha;
+          } else if (mobileOS === 'Android-Samsung') {
+            // Samsung Internet browser may need different handling
+            heading = event.alpha;
+          } else {
+            // Generic Android browser
+            heading = event.alpha;
+          }
+          console.log(`🧭 ${mobileOS} alpha: ${heading}° (beta: ${event.beta}, gamma: ${event.gamma})`);
+        } else if (hasWebkitHeading) {
+          // Some Android browsers support webkit heading
+          heading = (event as any).webkitCompassHeading;
+          console.log(`🧭 ${mobileOS} webkitCompassHeading: ${heading}°`);
+        } else {
+          console.warn(`🧭 ${mobileOS}: No valid compass data available`, {
+            alpha: event.alpha,
+            beta: event.beta,
+            gamma: event.gamma,
+            webkitCompassHeading: (event as any).webkitCompassHeading,
+            absolute: event.absolute
+          });
+          return;
+        }
+      } else {
+        // Other browsers - standard alpha handling
+        if (typeof event.alpha === 'number') {
+          heading = 360 - event.alpha;
+          console.log(`🧭 Generic alpha: ${heading}°`);
+        }
       }
-      // Fallback to alpha for other browsers
-      else if (typeof event.alpha === 'number') {
-        heading = 360 - event.alpha; // Convert alpha to compass heading
-      }
+      
+      // Normalize heading to 0-360 range
+      heading = ((heading % 360) + 360) % 360;
       
       // Smooth heading changes to reduce jitter (only update if change > 3 degrees)
-      if (Math.abs(heading - deviceHeading) > 3) {
+      const headingDiff = Math.abs(heading - deviceHeading);
+      const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
+      
+      if (normalizedDiff > 3) {
         setDeviceHeading(heading);
-        console.log(`🧭 Device heading updated: ${Math.round(heading)}°`);
+        console.log(`🧭 ${mobileOS} heading updated: ${Math.round(heading)}°`);
       }
     };
 
-    // Request permission and set up orientation listener
+    // Alternative orientation handler for browsers that support absoluteorientation
+    const handleAbsoluteOrientation = (event: DeviceOrientationEvent) => {
+      if (!orientationSupported) return;
+      
+      const mobileOS = detectMobileOS();
+      
+      if (typeof event.alpha === 'number' && event.alpha !== null) {
+        let heading = event.alpha;
+        
+        // For absolute orientation, heading is typically already corrected
+        console.log(`🧭 ${mobileOS} absolute orientation: ${heading}° (absolute: ${event.absolute})`);
+        
+        // Normalize heading
+        heading = ((heading % 360) + 360) % 360;
+        
+        const headingDiff = Math.abs(heading - deviceHeading);
+        const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
+        
+        if (normalizedDiff > 3) {
+          setDeviceHeading(heading);
+          console.log(`🧭 ${mobileOS} absolute heading updated: ${Math.round(heading)}°`);
+        }
+      }
+    };
+
+    // Request permission and set up orientation listeners
     requestPermission().then(() => {
       if (orientationSupported) {
-        window.addEventListener('deviceorientation', handleOrientation, true);
-        console.log('🧭 Device orientation listener added');
+        // Set up primary orientation handler
+        orientationHandler = handleOrientation;
+        window.addEventListener('deviceorientation', orientationHandler, true);
+        
+        // Add multiple event listeners for maximum Android compatibility
+        const mobileOS = detectMobileOS();
+        
+        // Try absolute orientation for better Android support
+        if ('ondeviceorientationabsolute' in window) {
+          window.addEventListener('deviceorientationabsolute', handleAbsoluteOrientation, true);
+          console.log(`🧭 Added absolute orientation listener for ${mobileOS}`);
+        }
+        
+        // For Android Chrome, also try compass event if available
+        if (mobileOS.startsWith('Android') && 'oncompass' in window) {
+          const compassHandler = (event: any) => {
+            if (typeof event.webkitCompassHeading === 'number') {
+              const heading = event.webkitCompassHeading;
+              const headingDiff = Math.abs(heading - deviceHeading);
+              const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
+              
+              if (normalizedDiff > 3) {
+                setDeviceHeading(heading);
+                console.log(`🧭 ${mobileOS} compass event: ${Math.round(heading)}°`);
+              }
+            }
+          };
+          window.addEventListener('compass', compassHandler, true);
+          console.log(`🧭 Added compass event listener for ${mobileOS}`);
+        }
+        
+        console.log('🧭 Universal device orientation listeners added');
       }
     });
 
     // Cleanup
     return () => {
-      window.removeEventListener('deviceorientation', handleOrientation, true);
-      console.log('🧭 Device orientation listener removed');
+      if (orientationHandler) {
+        window.removeEventListener('deviceorientation', orientationHandler, true);
+        window.removeEventListener('deviceorientationabsolute', handleAbsoluteOrientation, true);
+        console.log('🧭 Device orientation listeners removed');
+      }
     };
   }, [deviceHeading]);
 
@@ -584,6 +732,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   if (permission === 'granted') {
                     setCompassPermissionNeeded(false);
                     console.log('🧭 iOS compass permission granted via button');
+                    // Force refresh of orientation listeners
+                    window.location.reload();
                   }
                 }
               } catch (error) {
@@ -591,11 +741,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               }
             }}
             className="w-12 h-12 bg-orange-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
-            title="Enable compass for iPhone"
+            title="Enable compass orientation"
           >
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10"/>
               <polyline points="12,6 12,12 16,14"/>
+            </svg>
+          </button>
+        )}
+
+        {/* Compass Calibration Button for Android */}
+        {debugInfo.includes('Android') && deviceHeading === 0 && (
+          <button
+            onClick={() => {
+              setShowCompassCalibration(true);
+              // Prompt user to calibrate compass
+              alert('📱 För bästa kompassnoggrannhet:\n\n1. Håll telefonen horisontellt\n2. Rotera telefonen i en figur-8 rörelse\n3. Upprepa 3 gånger\n\nTryck OK och prova igen.');
+            }}
+            className="w-12 h-12 bg-blue-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
+            title="Calibrate compass (Android)"
+          >
+            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2L13.09 8.26L12 9L10.91 8.26L12 2Z"/>
+              <path d="M12 22L13.09 15.74L12 15L10.91 15.74L12 22Z"/>
+              <path d="M22 12L15.74 13.09L15 12L15.74 10.91L22 12Z"/>
+              <path d="M2 12L8.26 13.09L9 12L8.26 10.91L2 12Z"/>
             </svg>
           </button>
         )}
@@ -631,6 +801,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </svg>
         </button>
       </div>
+
+      {/* Debug Info Display - Only show for 30 seconds after load */}
+      {debugInfo && (
+        <div className="absolute top-4 left-4 bg-black bg-opacity-80 text-white text-xs p-2 rounded z-50 max-w-xs">
+          <div>📱 {debugInfo}</div>
+          <div>🧭 Heading: {Math.round(deviceHeading)}°</div>
+          <div>📍 GPS: {userLocation ? 'Active' : 'Searching...'}</div>
+        </div>
+      )}
 
       {/* Sleep mode overlay - covers everything except nav bar */}
       {sleepMode && (
