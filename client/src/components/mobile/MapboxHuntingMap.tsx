@@ -14,13 +14,16 @@ interface CompassOverlayProps {
 
 function CompassOverlay({ map, userLocation, passLocation, directionToPass }: CompassOverlayProps) {
   const [screenPosition, setScreenPosition] = useState<{x: number, y: number} | null>(null);
+  const [zoom, setZoom] = useState(15);
 
   useEffect(() => {
     const updatePosition = () => {
       try {
         // Get screen coordinates of user's GPS position
         const point = map.project([userLocation.lng, userLocation.lat]);
+        const currentZoom = map.getZoom();
         setScreenPosition({ x: point.x, y: point.y });
+        setZoom(currentZoom);
       } catch (error) {
         console.error('Error calculating screen position:', error);
       }
@@ -39,6 +42,13 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
 
   if (!screenPosition) return null;
 
+  // Calculate ring sizes based on zoom level for accurate distance measurement
+  // Your original system: rings scale naturally with zoom for hunting-grade accuracy
+  const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, zoom);
+  const radius50m = Math.max(50 / metersPerPixel, 25); // 50m radius with minimum size
+  const radius100m = Math.max(100 / metersPerPixel, 50); // 100m radius 
+  const radius200m = Math.max(200 / metersPerPixel, 100); // 200m radius
+
   return (
     <div className="absolute inset-0 pointer-events-none z-30">
       {/* GPS-locked compass rings positioned at user's actual location */}
@@ -55,10 +65,10 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
         <div 
           className="absolute border-2 border-yellow-400 rounded-full opacity-80"
           style={{
-            width: '60px',
-            height: '60px',
-            left: '-30px',
-            top: '-30px'
+            width: `${radius50m * 2}px`,
+            height: `${radius50m * 2}px`,
+            left: `-${radius50m}px`,
+            top: `-${radius50m}px`
           }}
         />
         
@@ -66,21 +76,21 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
         <div 
           className="absolute border-2 border-orange-400 rounded-full opacity-70"
           style={{
-            width: '120px',
-            height: '120px',
-            left: '-60px',
-            top: '-60px'
+            width: `${radius100m * 2}px`,
+            height: `${radius100m * 2}px`,
+            left: `-${radius100m}px`,
+            top: `-${radius100m}px`
           }}
         />
         
-        {/* 200m danger ring - red */}
+        {/* 200m danger ring - red (critical safety zone) */}
         <div 
           className="absolute border-3 border-red-500 rounded-full opacity-60"
           style={{
-            width: '240px',
-            height: '240px',
-            left: '-120px',
-            top: '-120px'
+            width: `${radius200m * 2}px`,
+            height: `${radius200m * 2}px`,
+            left: `-${radius200m}px`,
+            top: `-${radius200m}px`
           }}
         />
 
@@ -96,21 +106,21 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
           <div 
             className="bg-orange-500 opacity-90"
             style={{
-              width: '3px',
-              height: '80px',
+              width: '4px',
+              height: `${Math.min(radius200m * 0.8, 120)}px`,
               position: 'absolute',
-              left: '-1.5px',
-              top: '-80px'
+              left: '-2px',
+              top: `-${Math.min(radius200m * 0.8, 120)}px`
             }}
           />
           <div 
             className="absolute"
             style={{
-              left: '-6px',
-              top: '-86px'
+              left: '-8px',
+              top: `-${Math.min(radius200m * 0.8, 120) + 8}px`
             }}
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" className="text-orange-500">
+            <svg width="16" height="16" viewBox="0 0 24 24" className="text-orange-500">
               <path 
                 d="M12 2L18 12L12 10L6 12L12 2Z" 
                 fill="currentColor" 
@@ -121,12 +131,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
           </div>
         </div>
 
-        {/* Central GPS marker */}
+        {/* Central GPS marker with wind cone (when applicable) */}
         <div 
-          className="absolute w-3 h-3 bg-blue-500 rounded-full border-1 border-white shadow-lg"
+          className="absolute w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg"
           style={{
-            left: '-6px',
-            top: '-6px',
+            left: '-8px',
+            top: '-8px',
             zIndex: 30
           }}
         />

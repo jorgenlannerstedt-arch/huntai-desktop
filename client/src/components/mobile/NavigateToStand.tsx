@@ -207,6 +207,44 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
+      {/* Circular Navigation Controls - Above logo as in your original design */}
+      <div className="absolute bottom-24 right-4 z-40 flex flex-col space-y-3">
+        {/* Find My Location Button */}
+        <button
+          onClick={() => findMyLocation(true)}
+          className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
+          title="Find my location"
+        >
+          <MapPin className="w-6 h-6 text-gray-700" />
+        </button>
+
+        {/* Map Style Toggle Button */}
+        <button
+          onClick={() => setMapStyleType(mapStyleType === 'light' ? 'outdoors' : 'light')}
+          className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
+          title="Toggle map style"
+        >
+          {mapStyleType === 'light' ? (
+            <Mountain className="w-6 h-6 text-gray-700" />
+          ) : (
+            <Sun className="w-6 h-6 text-gray-700" />
+          )}
+        </button>
+
+        {/* Labels Toggle Button */}
+        <button
+          onClick={() => setShowTextLabels(!showTextLabels)}
+          className={`w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all ${
+            showTextLabels 
+              ? 'bg-orange-500 text-white' 
+              : 'bg-white bg-opacity-90 text-gray-700 hover:bg-opacity-100'
+          }`}
+          title="Toggle labels"
+        >
+          <Eye className="w-6 h-6" />
+        </button>
+      </div>
+
       {/* Bottom Menu Bar - Your original navigation */}
       <div 
         className="absolute bottom-0 left-0 right-0 h-20 flex items-center justify-between px-4 z-30"
