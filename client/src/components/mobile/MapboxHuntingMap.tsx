@@ -365,6 +365,8 @@ export default function MapboxHuntingMap({
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
   const [windDirection, setWindDirection] = useState<number>(180); // Default southwest wind
+  const [isWindConeFirstTime, setIsWindConeFirstTime] = useState(true); // Track first wind cone appearance
+  const [animatedWindDirection, setAnimatedWindDirection] = useState<number>(0); // Start animation from 0 degrees
   
   // Fetch live weather data for wind direction
   const { data: weatherData } = useQuery({
@@ -905,16 +907,56 @@ export default function MapboxHuntingMap({
     }
   }, [mapLoaded, addHuntersToMap]);
 
-  // Update wind direction from live weather data
+  // Update wind direction from live weather data with spinning animation
   useEffect(() => {
     console.log('🌬️ Weather data received:', weatherData, 'activeMode:', activeMode);
     if (weatherData?.windDirection !== undefined && activeMode) {
       // Convert wind direction to scent direction (add 180 degrees to show where scent goes)
       const scentDirection = (weatherData.windDirection + 180) % 360;
-      setWindDirection(scentDirection);
+      
+      if (isWindConeFirstTime) {
+        // First time showing wind cone - animate from 0 to target direction like an hour hand
+        console.log('🌬️ First wind cone - animating from 0° to', scentDirection, '°');
+        setIsWindConeFirstTime(false);
+        
+        // Start animation from 0 degrees
+        setAnimatedWindDirection(0);
+        
+        // Animate to target direction over 2 seconds
+        const startTime = Date.now();
+        const duration = 2000; // 2 seconds
+        const startAngle = 0;
+        const targetAngle = scentDirection;
+        
+        const animate = () => {
+          const elapsed = Date.now() - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          
+          // Easing function for smooth hour-hand like motion
+          const easeProgress = 1 - Math.pow(1 - progress, 3); // Ease out cubic
+          
+          const currentAngle = startAngle + (targetAngle - startAngle) * easeProgress;
+          setAnimatedWindDirection(currentAngle);
+          
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            // Animation complete - set final direction
+            setWindDirection(scentDirection);
+            setAnimatedWindDirection(scentDirection);
+          }
+        };
+        
+        requestAnimationFrame(animate);
+      } else {
+        // Subsequent updates - no animation, direct update
+        setWindDirection(scentDirection);
+        setAnimatedWindDirection(scentDirection);
+      }
+      
       console.log('🌬️ Wind from:', weatherData.windDirection, '° → Scent travels to:', scentDirection, '°');
     }
-  }, [weatherData, activeMode]);
+  }, [weatherData, activeMode, isWindConeFirstTime]);
 
   // Function to update wind cone scaling
   const updateWindCone = useCallback(() => {
@@ -942,7 +984,8 @@ export default function MapboxHuntingMap({
           left: 12px;
           width: ${containerSize}px;
           height: ${containerSize}px;
-          transform: translate(-50%, -50%) rotate(${windDirection}deg);
+          transform: translate(-50%, -50%) rotate(${animatedWindDirection}deg);
+          transition: ${isWindConeFirstTime ? 'none' : 'transform 0.3s ease'};  /* Smooth transitions after initial animation */
           z-index: 10;
           pointer-events: none;
         ">
@@ -979,7 +1022,7 @@ export default function MapboxHuntingMap({
     } catch (error) {
       console.warn('Wind cone update failed:', error);
     }
-  }, [userLocation, activeMode, windDirection]);
+  }, [userLocation, activeMode, animatedWindDirection, isWindConeFirstTime]);
 
   // Add zoom event listener for wind cone scaling
   useEffect(() => {
