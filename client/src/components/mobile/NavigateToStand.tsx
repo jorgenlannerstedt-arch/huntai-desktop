@@ -187,8 +187,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with 15-degree threshold
-      if (Math.abs(heading - deviceHeading) > 15) {
+      // Reduce jitter with 5-degree threshold and throttling
+      if (Math.abs(heading - deviceHeading) > 5) {
         setDeviceHeading(heading);
       }
     };
@@ -207,7 +207,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       window.removeEventListener('deviceorientation', handleOrientation);
       window.removeEventListener('deviceorientationabsolute', handleOrientation);
     };
-  }, [deviceHeading]);
+  }, []); // Remove deviceHeading dependency to prevent circular re-renders
 
   // Auto-start GPS and set up continuous tracking  
   useEffect(() => {
