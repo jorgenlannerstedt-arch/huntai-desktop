@@ -11,8 +11,7 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
   const [screenPosition, setScreenPosition] = useState<{ x: number; y: number } | null>(null);
   const compassRef = useRef<HTMLDivElement>(null);
   
-  // Debug re-renders
-  console.log('GPSLockedCompass render - deviceHeading:', deviceHeading);
+  // Component render tracking removed
 
   // Update screen position when map moves or user location changes
   useEffect(() => {

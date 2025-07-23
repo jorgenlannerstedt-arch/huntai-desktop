@@ -984,25 +984,10 @@ export default function MapboxHuntingMap({
         return styleMap[style];
       };
 
-      const newStyleUrl = getStyleUrl(mapStyle);
-      const currentStyleUrl = map.current.getStyle().sprite;
-      if (!currentStyleUrl || !currentStyleUrl.includes(mapStyle)) {
-        map.current.setStyle(newStyleUrl);
-        
-        // Re-add all data when style changes - ensure boundaries are always restored
-        map.current.once('style.load', () => {
-          if (map.current) {
-            console.log('🔄 Re-adding property and hunters after style change for style:', mapStyle);
-            // Always restore property boundaries first
-            addPropertyToMap(bergvikProperty);
-            // Add hunters back after style change
-            setTimeout(() => {
-              addHuntersToMap();
-            }, 100);
-
-          }
-        });
-      }
+      // DISABLED: Map style changes cause complete reload and flickering
+      console.log('Map style change requested but DISABLED to prevent flickering:', mapStyle);
+      // const newStyleUrl = getStyleUrl(mapStyle);
+      // map.current.setStyle(newStyleUrl); // This causes flickering!
     }
   }, [mapStyle, mapLoaded]);
 

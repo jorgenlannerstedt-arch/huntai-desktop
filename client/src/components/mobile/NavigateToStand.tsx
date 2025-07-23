@@ -18,8 +18,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
   
-  // Debug re-renders - check what's causing constant re-renders
-  console.log('NavigateToStand render - deviceHeading:', deviceHeading, 'showTextLabels:', showTextLabels, 'userLocation:', userLocation ? 'present' : 'null');
+  // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
@@ -313,15 +312,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             )}
           </button>
 
-          {/* Map Style Toggle */}
+          {/* Map Style Toggle - DISABLED to prevent flickering */}
           <button
             onClick={() => {
-              console.log('Map style button clicked, current:', mapStyleType);
-              const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
-              const currentIndex = styles.indexOf(mapStyleType);
-              const nextIndex = (currentIndex + 1) % styles.length;
-              setMapStyleType(styles[nextIndex]);
-              console.log('New map style:', styles[nextIndex]);
+              console.log('Map style button DISABLED - was causing flickering by reloading entire map');
+              // Temporarily disabled - map style changes cause complete map reload
+              // const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
+              // const currentIndex = styles.indexOf(mapStyleType);
+              // const nextIndex = (currentIndex + 1) % styles.length;
+              // setMapStyleType(styles[nextIndex]);
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
