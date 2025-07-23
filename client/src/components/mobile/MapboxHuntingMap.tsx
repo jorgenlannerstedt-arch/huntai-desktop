@@ -958,8 +958,11 @@ export default function MapboxHuntingMap({
     }
   }, [weatherData, activeMode, isWindConeFirstTime]);
 
-  // Function to update wind cone scaling
+  // Function to update wind cone scaling - DISABLED to debug blinking
   const updateWindCone = useCallback(() => {
+    console.log('Wind cone disabled for debugging');
+    return; // Early return to disable wind cone
+    
     if (!map.current || !userLocation || !activeMode) return;
     
     // Remove ALL existing wind cones to prevent duplicates
@@ -1103,8 +1106,8 @@ export default function MapboxHuntingMap({
         .setLngLat([userLocation.lng, userLocation.lat])
         .addTo(map.current);
       
-      // Update wind cone after marker is added
-      setTimeout(() => updateWindCone(), 100);
+      // Wind cone disabled for debugging
+      // setTimeout(() => updateWindCone(), 100);
     }
   }, [userLocation, mapLoaded, activeMode]); // Removed updateWindCone and deviceHeading to reduce updates
 
