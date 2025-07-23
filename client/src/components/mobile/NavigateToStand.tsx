@@ -1,7 +1,8 @@
 import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
-import mapboxgl from 'mapbox-gl';
-import MapboxHuntingMap from './MapboxHuntingMap';
+import { MapContainer, TileLayer, Marker, Polygon } from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import WelcomeOverlay from './WelcomeOverlay';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
@@ -13,11 +14,21 @@ interface NavigateToStandProps {
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   console.log('NavigateToStand: Component starting to render');
   
+  // Fix Leaflet default marker icons
+  useEffect(() => {
+    delete (L.Icon.Default.prototype as any)._getIconUrl;
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+      iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+      shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+    });
+  }, []);
+  
   const [showViewOptions, setShowViewOptions] = useState(false);
   const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
-  const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
+  const [mapInstance, setMapInstance] = useState<L.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
   const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
@@ -100,15 +111,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Full mobile hunting interface
   return (
     <div className="relative h-screen w-screen bg-gray-900 overflow-hidden" style={{ position: 'fixed', top: 0, left: 0 }}>
-      {/* Map Component with error handling */}
-      <div className="absolute inset-0 bg-gray-800">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="bg-blue-600 text-white p-4 rounded-lg text-center">
-            <div className="text-lg font-bold mb-2">🗺️ Hunt Map Loading</div>
-            <div className="text-sm">Bergvik Hunting Area</div>
-            <div className="text-xs mt-2 opacity-75">Mapbox integration in progress</div>
-          </div>
-        </div>
+      {/* Leaflet Map Component */}
+      <div className="absolute inset-0">
+        <MapContainer
+          center={[59.290707, 18.388554]} // Bergvik coordinates
+          zoom={15}
+          style={{ height: '100%', width: '100%' }}
+          zoomControl={false}
+          attributionControl={false}
+        >
+          <TileLayer
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          
+          {/* User location marker if available */}
+          {userLocation && (
+            <Marker
+              position={[userLocation.lat, userLocation.lng]}
+            />
+          )}
+        </MapContainer>
       </div>
       
       {/* Welcome Overlay */}
