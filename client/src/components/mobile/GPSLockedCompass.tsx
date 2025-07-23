@@ -9,6 +9,7 @@ interface GPSLockedCompassProps {
   passLocation?: { lat: number; lng: number };
   distanceToPass?: number;
   directionToPass?: number;
+  hasConfirmedArrival?: boolean;
 }
 
 function GPSLockedCompassComponent({ 
@@ -19,7 +20,8 @@ function GPSLockedCompassComponent({
   isNavigatingToPass = false,
   passLocation,
   distanceToPass = 0,
-  directionToPass = 0
+  directionToPass = 0,
+  hasConfirmedArrival = false
 }: GPSLockedCompassProps) {
   const [screenPosition, setScreenPosition] = useState<{ x: number; y: number } | null>(null);
   const compassRef = useRef<HTMLDivElement>(null);
@@ -217,8 +219,8 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Line to S1 Pass - 200m directional line */}
-        {isNavigatingToPass && passLocation && (
+        {/* Navigation Line to S1 Pass - 200m directional line - hide after arrival confirmation */}
+        {isNavigatingToPass && passLocation && !hasConfirmedArrival && (
           <div
             className="absolute pointer-events-none"
             style={{

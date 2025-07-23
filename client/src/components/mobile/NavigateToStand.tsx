@@ -401,6 +401,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           passLocation={s1PassLocation}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
+          hasConfirmedArrival={hasConfirmedArrival}
         />
       )}
 
