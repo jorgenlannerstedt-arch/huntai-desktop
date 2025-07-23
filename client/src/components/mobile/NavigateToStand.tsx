@@ -55,8 +55,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     {
       id: 1,
       name: "Lars Andersson",
-      lat: 59.285776, // About 70m south of S1
-      lng: 18.395389,
+      lat: 59.285876, // Same as S1 for testing - should trigger immediately
+      lng: 18.395489,
       role: "Hundförare"
     }
   ];
@@ -405,17 +405,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     if (!userLocation || !activeMode) {
       setNearbyHundforare([]);
+      setShowSafetyWarning(false);
       return;
     }
+
+    console.log('Checking Hundförare proximity - User location:', userLocation, 'Active mode:', activeMode);
 
     const nearby = hundforareData.filter(hundforare => {
       const distance = calculateDistance(
         userLocation,
         { lat: hundforare.lat, lng: hundforare.lng }
       );
+      console.log(`Distance to ${hundforare.name}:`, distance, 'meters');
       return distance <= 100; // 100m safety range
     }).map(h => h.name);
 
+    console.log('Nearby Hundförare:', nearby);
     setNearbyHundforare(nearby);
     setShowSafetyWarning(nearby.length > 0);
   }, [userLocation, activeMode]);
