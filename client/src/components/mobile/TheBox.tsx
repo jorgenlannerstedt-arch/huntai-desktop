@@ -112,15 +112,15 @@ export default function TheBox({
               <div className="space-y-3">
                 <button
                   onClick={() => onModeSelect('sleep')}
-                  className={`w-full px-4 py-3 rounded-lg font-bold text-base transition-colors ${
+                  className={`w-full px-4 rounded-lg font-bold text-base transition-colors ${
                     selectedMode === 'sleep' 
-                      ? 'bg-gray-600 text-white' 
-                      : 'bg-white/20 text-white hover:bg-white/30'
+                      ? 'bg-orange-700 text-white' 
+                      : 'bg-orange-600 text-white hover:bg-orange-700'
                   }`}
                   style={{ 
                     fontFamily: 'Rockwell, serif',
-                    paddingTop: '15px',
-                    paddingBottom: '9px'
+                    paddingTop: '20px',
+                    paddingBottom: '18px'
                   }}
                 >
                   Stör ej
@@ -128,15 +128,15 @@ export default function TheBox({
                 
                 <button
                   onClick={() => onModeSelect('active')}
-                  className={`w-full px-4 py-3 rounded-lg font-bold text-base transition-colors ${
+                  className={`w-full px-4 rounded-lg font-bold text-base transition-colors ${
                     selectedMode === 'active' 
-                      ? 'bg-gray-600 text-white' 
-                      : 'bg-white/20 text-white hover:bg-white/30'
+                      ? 'bg-orange-700 text-white' 
+                      : 'bg-orange-600 text-white hover:bg-orange-700'
                   }`}
                   style={{ 
                     fontFamily: 'Rockwell, serif',
-                    paddingTop: '15px',
-                    paddingBottom: '9px'
+                    paddingTop: '20px',
+                    paddingBottom: '18px'
                   }}
                 >
                   Visa aktivitet
