@@ -60,23 +60,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [sleepMode]);
 
-  // Automatically switch map style when entering/exiting active mode
-  useEffect(() => {
-    if (activeMode) {
-      // Active hunting mode: Use outdoors (open terrain) style
-      if (mapStyleType !== 'outdoors') {
-        console.log('🗺️ Auto-switching to outdoors style for active hunting mode');
-        setMapStyleType('outdoors');
-      }
-    } else {
-      // Navigation mode: Keep current style or default to light
-      if (mapStyleType === 'outdoors' && !activeMode) {
-        console.log('🗺️ Returning to light style for navigation mode');
-        setMapStyleType('light');
-      }
-    }
-  }, [activeMode]);
-
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
 
@@ -310,9 +293,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setSleepMode(true);
             } else if (mode === 'active') {
               setActiveMode(true);
-              // Automatically switch to outdoors map style for active hunting mode
-              setMapStyleType('outdoors');
-              console.log('🗺️ Switching to outdoors map style for active hunting mode');
             }
           }}
           currentSat={currentHunt.currentSat}
