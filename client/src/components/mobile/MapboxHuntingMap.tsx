@@ -10,9 +10,10 @@ interface CompassOverlayProps {
   userLocation: {lat: number; lng: number};
   passLocation: {lat: number; lng: number};
   directionToPass: number;
+  isNavigatingToPass?: boolean;
 }
 
-function CompassOverlay({ map, userLocation, passLocation, directionToPass }: CompassOverlayProps) {
+function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNavigatingToPass = true }: CompassOverlayProps) {
   const [screenPosition, setScreenPosition] = useState<{x: number, y: number} | null>(null);
   const [zoom, setZoom] = useState(15);
 
@@ -171,42 +172,44 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
           200m
         </div>
 
-        {/* Orange navigation arrow pointing to S1 pass */}
-        <div 
-          className="absolute"
-          style={{
-            transform: `rotate(${directionToPass}deg)`,
-            transformOrigin: 'center',
-            zIndex: 28
-          }}
-        >
-          <div 
-            className="bg-orange-500 opacity-90"
-            style={{
-              width: '4px',
-              height: `${Math.min(radius200m * 0.8, 120)}px`,
-              position: 'absolute',
-              left: '-2px',
-              top: `-${Math.min(radius200m * 0.8, 120)}px`
-            }}
-          />
+        {/* Orange navigation arrow pointing to S1 pass - only show when navigating */}
+        {isNavigatingToPass && (
           <div 
             className="absolute"
             style={{
-              left: '-16px',
-              top: `-${Math.min(radius200m * 0.8, 120) + 16}px`
+              transform: `rotate(${directionToPass}deg)`,
+              transformOrigin: 'center',
+              zIndex: 28
             }}
           >
-            <svg width="32" height="32" viewBox="0 0 32 32" className="text-orange-500">
-              <path 
-                d="M16 2L24 16L16 13L8 16L16 2Z" 
-                fill="currentColor" 
-                stroke="white"
-                strokeWidth="1"
-              />
-            </svg>
+            <div 
+              className="bg-orange-500 opacity-90"
+              style={{
+                width: '4px',
+                height: `${Math.min(radius200m * 0.8, 120)}px`,
+                position: 'absolute',
+                left: '-2px',
+                top: `-${Math.min(radius200m * 0.8, 120)}px`
+              }}
+            />
+            <div 
+              className="absolute"
+              style={{
+                left: '-16px',
+                top: `-${Math.min(radius200m * 0.8, 120) + 16}px`
+              }}
+            >
+              <svg width="32" height="32" viewBox="0 0 32 32" className="text-orange-500">
+                <path 
+                  d="M16 2L24 16L16 13L8 16L16 2Z" 
+                  fill="currentColor" 
+                  stroke="white"
+                  strokeWidth="1"
+                />
+              </svg>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Central GPS marker with wind cone (when applicable) */}
         <div 
@@ -818,14 +821,14 @@ export default function MapboxHuntingMap({
             box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
           "></div>
           
-          <!-- Direction indicator (pie slice) -->
+          <!-- Extended direction cone to 50m ring -->
           <div style="
             position: absolute;
-            top: -18px;
-            left: -18px;
-            width: 60px;
-            height: 60px;
-            background: conic-gradient(from ${deviceHeading - 30}deg, rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 60deg, transparent 60deg);
+            top: -25px;
+            left: -25px;
+            width: 100px;
+            height: 100px;
+            background: conic-gradient(from ${deviceHeading - 15}deg, rgba(59, 130, 246, 0.3) 0deg, rgba(59, 130, 246, 0.3) 30deg, transparent 30deg);
             border-radius: 50%;
             z-index: 1;
           "></div>
@@ -1107,6 +1110,7 @@ export default function MapboxHuntingMap({
           userLocation={userLocation}
           passLocation={passLocation}
           directionToPass={directionToPass}
+          isNavigatingToPass={isNavigatingToPass}
         />
       )}
       
