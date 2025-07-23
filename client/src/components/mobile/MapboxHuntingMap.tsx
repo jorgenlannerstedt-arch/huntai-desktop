@@ -501,8 +501,8 @@ export default function MapboxHuntingMap({
         markerDomElement.style.zIndex = '1'; // Standard hunter z-index
       }
 
-      // Add text label below hunter marker (if showLabels is true AND showCompassElements is true)
-      if (showLabels && showCompassElements) {
+      // Add text label below hunter marker (controlled by showLabels - same as rings)
+      if (showLabels) {
         const labelElement = document.createElement('div');
         labelElement.className = 'hunter-label';
         
@@ -546,7 +546,7 @@ export default function MapboxHuntingMap({
         }
       }
     });
-  }, [currentHunt, showLabels, showCompassElements]);
+  }, [currentHunt, showLabels]);
 
   // Add user location marker when location is available
   useEffect(() => {
