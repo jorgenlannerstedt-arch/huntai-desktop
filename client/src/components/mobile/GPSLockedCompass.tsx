@@ -185,8 +185,6 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
             <path
               d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5 L${ring120Size + 18} 5 Z`}
               fill="url(#coneGradient)"
-              stroke="rgba(239, 68, 68, 0.5)"
-              strokeWidth="1"
             />
           </svg>
         </div>
