@@ -342,7 +342,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {activeMode && showHundforareAlert && nearbyHundforare && (
         <div className="absolute top-28 left-4 bg-red-600 bg-opacity-75 text-white px-3 py-2 rounded-lg z-[1000] flex items-center space-x-2 shadow-lg h-10">
           <AlertTriangle className="w-4 h-4 text-yellow-300" />
-          <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+          <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif', paddingTop: '2px' }}>
             Hundförare i din närhet
           </span>
           <button 
