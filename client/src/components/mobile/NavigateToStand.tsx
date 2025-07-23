@@ -2,7 +2,7 @@ import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, Me
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
-import { TheBox } from './TheBox';
+import TheBox from './TheBox';
 import { ErrorBoundary } from './ErrorBoundary';
 import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
@@ -217,7 +217,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             onNavigateToPass={() => setIsNavigatingToPass(true)}
             huntMode={huntMode}
             selectedMode={selectedMode}
-            onModeSelect={(mode) => {
+            onModeSelect={(mode: 'sleep' | 'active') => {
               setSelectedMode(mode);
               setButtonChoice(mode);
               if (mode === 'sleep') {
