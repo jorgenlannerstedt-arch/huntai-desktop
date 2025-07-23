@@ -90,8 +90,61 @@ export default function TheBox({
 
         {/* Content */}
         <div className="px-4 pb-4">
-          {/* Distance display with chevron on same line when navigating */}
-          {isNavigatingToPass && (
+          {/* Hunt started - Show mode selection */}
+          {huntMode === 'started' && hasConfirmedArrival && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Välj läge
+                </div>
+                {/* Minimize button */}
+                <button
+                  onClick={toggleMinimize}
+                  className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
+                >
+                  <ChevronUp className="w-6 h-6" />
+                </button>
+              </div>
+              
+              {/* Mode selection buttons */}
+              <div className="space-y-3">
+                <button
+                  onClick={() => onModeSelect('sleep')}
+                  className={`w-full px-4 py-3 rounded-lg font-bold text-base transition-colors ${
+                    selectedMode === 'sleep' 
+                      ? 'bg-gray-600 text-white' 
+                      : 'bg-white/20 text-white hover:bg-white/30'
+                  }`}
+                  style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    paddingTop: '15px',
+                    paddingBottom: '9px'
+                  }}
+                >
+                  Stör ej
+                </button>
+                
+                <button
+                  onClick={() => onModeSelect('active')}
+                  className={`w-full px-4 py-3 rounded-lg font-bold text-base transition-colors ${
+                    selectedMode === 'active' 
+                      ? 'bg-gray-600 text-white' 
+                      : 'bg-white/20 text-white hover:bg-white/30'
+                  }`}
+                  style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    paddingTop: '15px',
+                    paddingBottom: '9px'
+                  }}
+                >
+                  Visa aktivitet
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Distance display with chevron on same line when navigating and hunt not started */}
+          {isNavigatingToPass && huntMode === 'waiting' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
