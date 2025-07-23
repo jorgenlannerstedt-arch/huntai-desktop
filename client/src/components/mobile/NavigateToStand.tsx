@@ -148,14 +148,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         onNavigateToPass={handleNavigateToPass}
       />
 
-      {/* Status overlay for debugging - only show when needed */}
-      {huntMode !== 'waiting' && (
-        <div className="absolute top-4 left-4 right-4 z-50 pointer-events-none">
-          <div className="bg-black/60 text-white p-2 rounded text-xs">
-            <div>Hunt: {huntMode} | Mode: {selectedMode || 'none'}</div>
-          </div>
-        </div>
-      )}
+
 
       {/* Dev button to test hunt start - only show after navigation to pass */}
       {huntMode === 'waiting' && selectedMode && (
