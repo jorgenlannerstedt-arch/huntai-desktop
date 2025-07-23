@@ -190,11 +190,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with 5-degree threshold for smoother map rotation
-      if (Math.abs(heading - deviceHeading) > 5) {
-        // Throttle updates for smooth performance - every 100ms for responsive rotation
+      // Reduce jitter with 10-degree threshold - map rotation disabled to prevent flickering
+      if (Math.abs(heading - deviceHeading) > 10) {
+        // Throttle updates to prevent flickering - back to 200ms for stability
         const now = Date.now();
-        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 100) {
+        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 200) {
           setDeviceHeading(heading);
           lastOrientationUpdate.current = now;
         }

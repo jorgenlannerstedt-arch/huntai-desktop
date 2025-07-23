@@ -982,27 +982,15 @@ export default function MapboxHuntingMap({
     }
   }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]); // Only re-render when coordinates actually change
 
-  // Re-enabled map rotation with heavy throttling to prevent flickering
+  // DISABLED: Map rotation causes flickering - keeping only compass overlay rotation
   useEffect(() => {
-    if (typeof deviceOrientation === 'number' && map.current && mapLoaded) {
+    if (typeof deviceOrientation === 'number') {
       setDeviceHeading(deviceOrientation);
-      
-      // Throttle map rotation to prevent flickering - only rotate every 500ms and 15+ degree changes
-      const now = Date.now();
-      const headingDiff = Math.abs(deviceOrientation - (map.current.getBearing() || 0));
-      
-      if (headingDiff > 15 && (!lastMapRotation.current || (now - lastMapRotation.current) > 500)) {
-        try {
-          // Smooth map rotation to match device heading
-          map.current.rotateTo(-deviceOrientation, { duration: 300 });
-          lastMapRotation.current = now;
-          console.log('Map rotated to heading:', deviceOrientation);
-        } catch (error) {
-          console.error('Map rotation error:', error);
-        }
-      }
+      console.log('Device heading updated (map rotation disabled):', deviceOrientation);
+      // Map rotation causes flickering due to complete re-render
+      // Only compass overlay should rotate, not the underlying map
     }
-  }, [deviceOrientation, mapLoaded]);
+  }, [deviceOrientation]);
 
   // Update map style when external prop changes
   useEffect(() => {
