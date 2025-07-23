@@ -935,11 +935,11 @@ export default function MapboxHuntingMap({
             pointer-events: none;
           ">
             <svg width="${containerSize}" height="${containerSize}" viewBox="0 0 ${containerSize} ${containerSize}" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Wind cone extending 50m with softened tip -->
+              <!-- Wind cone extending exactly 50m with softened tip -->
               <path 
                 d="M${containerSize/2} ${containerSize/2} 
-                   L${(containerSize - windConeWidth)/2} ${(containerSize - windConeLength)/2 + 8}
-                   Q${containerSize/2} ${(containerSize - windConeLength)/2 - 2} ${(containerSize + windConeWidth)/2} ${(containerSize - windConeLength)/2 + 8}
+                   L${(containerSize - windConeWidth)/2} ${(containerSize - windConeLength)/2}
+                   Q${containerSize/2} ${(containerSize - windConeLength)/2 - 4} ${(containerSize + windConeWidth)/2} ${(containerSize - windConeLength)/2}
                    Z" 
                 fill="#fbbf24" 
                 opacity="0.4"
