@@ -112,7 +112,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
         style={{
           left: `${screenPosition.x}px`,
           top: `${screenPosition.y}px`,
-          transform: `translate(-50%, -50%) ${isNavigatingToPass ? 'perspective(600px) rotateX(45deg) scale(0.85)' : ''}`,
+          transform: 'translate(-50%, -50%)',
           transformStyle: 'preserve-3d',
           zIndex: 25
         }}
@@ -1237,12 +1237,7 @@ export default function MapboxHuntingMap({
       <div 
         ref={mapContainer} 
         className="w-full h-full"
-        style={{ 
-          minHeight: '100vh',
-          transform: isNavigatingToPass ? 'perspective(600px) rotateX(45deg) scale(0.85)' : 'none',
-          transformStyle: 'preserve-3d',
-          transformOrigin: 'center center'
-        }}
+        style={{ minHeight: '100vh' }}
       />
       
       {/* GPS-Locked Compass Rings - Show in navigation mode OR when explicitly requested */}
