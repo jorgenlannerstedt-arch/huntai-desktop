@@ -2,7 +2,7 @@ import { ChevronUp, Eye, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCir
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
-import WelcomeOverlay from './WelcomeOverlay';
+import MobileHuntingInterface from './MobileHuntingInterface';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 
@@ -170,13 +170,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         directionToPass={directionToPass}
       />
       
-      {/* Welcome Overlay */}
-      <WelcomeOverlay 
-        huntName={currentHunt.name}
-        userName={currentHunt.userName}
-        currentSat={currentHunt.currentSat}
-        totalSats={currentHunt.totalSats}
+      {/* Mobile Hunting Interface - Your sophisticated interface from yesterday */}
+      <MobileHuntingInterface 
+        isNavigatingToPass={isNavigatingToPass}
+        huntMode={huntMode}
+        selectedMode={selectedMode}
+        buttonChoice={buttonChoice}
+        distanceToPass={distanceToPass}
         passName={currentHunt.passName}
+        userName={currentHunt.userName}
+        huntName={currentHunt.name}
+        onModeSelect={(mode) => {
+          setSelectedMode(mode);
+          setButtonChoice(mode);
+        }}
         onNavigateToPass={handleNavigateToPass}
       />
 
