@@ -134,6 +134,18 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
           }}
         />
         
+        {/* 100m label */}
+        <div 
+          className="absolute text-xs text-orange-400 font-bold bg-black bg-opacity-60 px-1 rounded pointer-events-none"
+          style={{
+            left: `${radius100m * 0.7}px`,
+            top: `-${radius100m * 0.7}px`,
+            zIndex: 29
+          }}
+        >
+          100m
+        </div>
+        
         {/* 200m danger ring - red (critical safety zone) */}
         <div 
           className="absolute border-3 border-red-500 rounded-full opacity-60"
@@ -144,6 +156,18 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
             top: `-${radius200m}px`
           }}
         />
+        
+        {/* 200m label */}
+        <div 
+          className="absolute text-xs text-red-500 font-bold bg-black bg-opacity-60 px-1 rounded pointer-events-none"
+          style={{
+            left: `${radius200m * 0.7}px`,
+            top: `-${radius200m * 0.7}px`,
+            zIndex: 29
+          }}
+        >
+          200m
+        </div>
 
         {/* Orange navigation arrow pointing to S1 pass */}
         <div 

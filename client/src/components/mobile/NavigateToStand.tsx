@@ -91,7 +91,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           try {
             mapInstance.easeTo({
               center: [userLocation.lng, userLocation.lat],
-              zoom: 18, // Zoomed in more for navigation
+              zoom: 16.5, // Balanced zoom to keep 200m ring visible
               duration: 1000
             });
           } catch (error) {
@@ -204,7 +204,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             try {
               mapInstance.easeTo({
                 center: [newLocation.lng, newLocation.lat],
-                zoom: isNavigatingToPass ? 18 : 16, // Higher zoom during navigation
+                zoom: isNavigatingToPass ? 16.5 : 16, // Balanced zoom to keep rings visible during navigation
                 duration: 1000
               });
             } catch (error) {
@@ -306,10 +306,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* DEV button to simulate near pass - placed at bottom of map */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30">
+      {/* DEV button to simulate near pass - placed at bottom of map with higher z-index */}
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-50">
         <button
-          className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-xs font-bold"
+          className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-xs font-bold shadow-lg"
           onClick={() => {
             setSimulateNearPass(!simulateNearPass);
             console.log('DEV: Simulate near pass toggled:', !simulateNearPass);
