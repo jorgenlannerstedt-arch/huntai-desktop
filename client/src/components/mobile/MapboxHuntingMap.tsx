@@ -899,27 +899,33 @@ export default function MapboxHuntingMap({
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
       
-      // Build the wind arrow HTML if in active mode
+      // Debug activeMode and build wind arrow HTML
+      console.log('MapboxHuntingMap: activeMode =', activeMode, 'windDirection =', windDirection);
+      
       const windArrowHTML = activeMode ? `
           <!-- Wind direction arrow - only in active mode -->
           <div style="
             position: absolute;
             top: 12px;
             left: 12px;
-            width: 32px;
-            height: 32px;
+            width: 40px;
+            height: 40px;
             transform: translate(-50%, -50%) rotate(${windDirection}deg);
-            z-index: 3;
+            z-index: 10;
             pointer-events: none;
           ">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Arrow shaft -->
-              <line x1="16" y1="24" x2="16" y2="8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+              <line x1="20" y1="30" x2="20" y2="10" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
               <!-- Arrow head -->
-              <path d="M16 8 L12 12 L20 12 Z" fill="#fbbf24"/>
+              <path d="M20 10 L15 16 L25 16 Z" fill="#fbbf24"/>
             </svg>
           </div>
       ` : '';
+      
+      if (activeMode) {
+        console.log('MapboxHuntingMap: Wind arrow HTML generated:', windArrowHTML.length, 'characters');
+      }
       
       markerElement.innerHTML = `
         <div style="
