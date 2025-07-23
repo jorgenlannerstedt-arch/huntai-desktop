@@ -505,6 +505,8 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Development Reminders
 
+**STABLE ROLLBACK POINT - July 23, 2025:** Project is in excellent stable state with complete wind cone spinning animation, automatic terrain map switching in active mode, enhanced DEV button system, and all core mobile hunting features working. This represents a perfect baseline for future development with wind cone smoothly animating from 0° to real wind direction over 2 seconds, map automatically switching to outdoors terrain when active mode enabled, and dual DEV buttons (purple "[DEV] Near Pass" + orange "[DEV] Active Hunt") for comprehensive testing workflow.
+
 **Menu System Development:** When working on the mobile hunting menu system, add a setting to disable wind particle animations for users who want maximum battery conservation. The wind particles currently use minimal battery (1-3% additional drain) but some users may prefer to disable all non-essential animations during extended hunting sessions.
 
 **Hunt Leader Interface Development:** Hunt leader receives notification when participants arrive at their assigned passes (within 50m). Hunt leader then controls hunt start timing through separate interface. Participants see "Jaktledare meddelad - Väntar på startkommando" status when arrived. All hunt coordination controlled by hunt leader for maximum safety.
