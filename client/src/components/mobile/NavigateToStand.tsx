@@ -91,10 +91,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           if (mapInstance && centerMap) {
             try {
-              mapInstance.easeTo({
+              // Use jumpTo for immediate positioning, no slow animation
+              mapInstance.jumpTo({
                 center: [lng, lat],
-                zoom: 16,
-                duration: 1000
+                zoom: 16
               });
             } catch (error) {
               console.error('Error centering map:', error);
@@ -186,7 +186,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Auto-start GPS and set up continuous tracking
   useEffect(() => {
-    findMyLocation();
+    // Get location immediately on mount without centering map
+    findMyLocation(false);
     
     const gpsInterval = setInterval(() => {
       if (!sleepMode) {
@@ -195,7 +196,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }, 5000);
     
     return () => clearInterval(gpsInterval);
-  }, [findMyLocation, sleepMode]);
+  }, [sleepMode]); // Remove findMyLocation from deps to prevent excessive re-renders
 
   // Handle navigation to pass
   const handleNavigateToPass = () => {
@@ -287,7 +288,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <button
             onClick={() => {
               console.log('Find location button clicked');
-              findMyLocation(true);
+              findMyLocation(true); // Only center map when user explicitly clicks
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >

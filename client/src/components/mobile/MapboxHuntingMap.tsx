@@ -833,7 +833,7 @@ export default function MapboxHuntingMap({
         container: mapContainer.current,
         style: getStyleUrl(mapStyle),
         center: BERGVIK_COORDS,
-        zoom: 12,
+        zoom: 15, // Start closer for faster initial load
         minZoom: 1,
         maxZoom: 20,
         attributionControl: false // Disable default attribution to avoid overlap
