@@ -275,8 +275,8 @@ export default function MobileApp() {
   };
 
   const handleDevActiveHunt = () => {
-    console.log('DEV: Jumping directly to active hunt navigation');
-    setCurrentScreen('hunt-navigation');
+    console.log('DEV: Jumping directly to hunt pass assignment (Morgonjakten vid Bergvik)');
+    setCurrentScreen('hunt-verification');
   };
 
   // Second useEffect to handle authentication state changes after initial load
