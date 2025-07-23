@@ -898,16 +898,17 @@ export default function MapboxHuntingMap({
 
 
 
-  // COMPLETELY DISABLED: User location marker updates to test if this causes flickering
+  // Re-enabled user location marker with heavy throttling to prevent flickering
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
-      console.log('User location marker update DISABLED - testing if this causes flickering');
-      return; // COMPLETELY DISABLED
+      console.log('User location marker update - heavily throttled');
+      
+      // Heavy throttling: only update every 3 seconds to prevent flickering
 
-      // Throttle updates to prevent excessive DOM manipulation
+      // Heavy throttling to prevent excessive DOM manipulation and flickering
       const now = Date.now();
-      if (userLocationMarkerLastUpdate.current && (now - userLocationMarkerLastUpdate.current) < 1000) {
-        return; // Skip update if less than 1 second since last update
+      if (userLocationMarkerLastUpdate.current && (now - userLocationMarkerLastUpdate.current) < 3000) {
+        return; // Skip update if less than 3 seconds since last update
       }
       userLocationMarkerLastUpdate.current = now;
 

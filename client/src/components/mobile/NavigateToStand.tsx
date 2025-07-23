@@ -17,6 +17,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
+  const lastOrientationUpdate = useRef<number>(0);
   
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
@@ -189,11 +190,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // DISABLED: Device heading updates to test if this causes flickering
-      console.log('Device heading update DISABLED - heading would be:', heading);
-      // if (Math.abs(heading - deviceHeading) > 5) {
-      //   setDeviceHeading(heading);
-      // }
+      // Reduce jitter with 10-degree threshold and throttling to prevent excessive re-renders
+      if (Math.abs(heading - deviceHeading) > 10) {
+        // Throttle updates to prevent flickering - only update every 200ms
+        const now = Date.now();
+        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 200) {
+          setDeviceHeading(heading);
+          lastOrientationUpdate.current = now;
+        }
+      }
     };
 
     // Set up orientation listeners
@@ -285,8 +290,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         showCompassElements={showTextLabels}
       />
       
-      {/* GPS-Locked Distance Rings and Direction Cone - COMPLETELY DISABLED to test flickering */}
-      {false && showTextLabels && mapInstance && userLocation && (
+      {/* GPS-Locked Distance Rings and Direction Cone - Re-enabled with optimization */}
+      {showTextLabels && mapInstance && userLocation && (
         <GPSLockedCompass 
           userLocation={userLocation}
           mapInstance={mapInstance}

@@ -10,6 +10,7 @@ interface GPSLockedCompassProps {
 function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, deviceHeading }: GPSLockedCompassProps) {
   const [screenPosition, setScreenPosition] = useState<{ x: number; y: number } | null>(null);
   const compassRef = useRef<HTMLDivElement>(null);
+  const lastUpdateTime = useRef<number>(0);
   
   // Component render tracking removed
 
@@ -22,6 +23,13 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
 
     const updatePosition = () => {
       try {
+        // Throttle updates to prevent flickering - only update every 100ms
+        const now = Date.now();
+        if (lastUpdateTime.current && (now - lastUpdateTime.current) < 100) {
+          return;
+        }
+        lastUpdateTime.current = now;
+
         // Convert GPS coordinates to screen coordinates
         const point = mapInstance.project([userLocation.lng, userLocation.lat]);
         setScreenPosition({ x: point.x, y: point.y });
