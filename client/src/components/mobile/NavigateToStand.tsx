@@ -315,16 +315,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // DEV button handlers
   const handleDevNearPass = () => {
-    // Move user very close to S1 pass to trigger arrival detection
+    // Move user very close to S1 pass to trigger arrival detection (5m away)
     const nearS1Location = {
-      lat: s1PassLocation.lat + 0.0002, // About 20m north of S1
-      lng: s1PassLocation.lng + 0.0001  // About 10m east of S1
+      lat: s1PassLocation.lat + 0.00005, // About 5m north of S1
+      lng: s1PassLocation.lng + 0.00002  // About 2m east of S1
     };
     
     setUserLocation(nearS1Location);
     setSimulateNearPass(true);
     setIsNearPass(true);
-    setDistanceToPass(25); // Simulate being 25m from pass
+    setDistanceToPass(5); // Simulate being 5m from pass
     
     // Update map to show new location
     if (mapInstance) {
@@ -338,16 +338,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const handleDevActiveHunt = () => {
-    // Move user very close to S1 pass for active hunt
+    // Move user very close to S1 pass for active hunt (5m away)
     const nearS1Location = {
-      lat: s1PassLocation.lat + 0.0002, // About 20m north of S1
-      lng: s1PassLocation.lng + 0.0001  // About 10m east of S1
+      lat: s1PassLocation.lat + 0.00005, // About 5m north of S1
+      lng: s1PassLocation.lng + 0.00002  // About 2m east of S1
     };
     
     setUserLocation(nearS1Location);
     setSimulateNearPass(true);
     setIsNearPass(true);
-    setDistanceToPass(25);
+    setDistanceToPass(5);
     setHuntMode('started');
     setActiveMode(true);
     setMapStyleType('outdoors');
