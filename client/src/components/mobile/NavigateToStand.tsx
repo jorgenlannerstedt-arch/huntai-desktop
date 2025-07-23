@@ -441,6 +441,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           onNavigateToPass={handleNavigateToPass}
           huntMode={huntMode}
           selectedMode={selectedMode}
+          isNearPass={isNearPass}
           onModeSelect={(mode: 'sleep' | 'active') => {
             setSelectedMode(mode);
             if (mode === 'sleep') {
