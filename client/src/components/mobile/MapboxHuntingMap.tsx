@@ -1129,14 +1129,24 @@ export default function MapboxHuntingMap({
             const s1MarkerElement = document.createElement('div');
             s1MarkerElement.className = 's1-marker';
             s1MarkerElement.innerHTML = `
-              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Flagpole -->
-                <line x1="2" y1="3" x2="2" y2="23" stroke="#8B4513" stroke-width="2" stroke-linecap="round"/>
-                <!-- Flag -->
-                <path d="M2 3 L16 3 L14 8 L16 13 L2 13 Z" fill="#f97316" stroke="white" stroke-width="1"/>
-                <!-- Flag text -->
-                <text x="9" y="9" text-anchor="middle" fill="white" font-size="6" font-weight="bold" font-family="Arial">S1</text>
-              </svg>
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <svg width="30" height="36" viewBox="0 0 30 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Flagpole -->
+                  <line x1="3" y1="4" x2="3" y2="34" stroke="#8B4513" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Flag -->
+                  <path d="M3 4 L24 4 L21 12 L24 20 L3 20 Z" fill="#f97316" stroke="white" stroke-width="1.5"/>
+                </svg>
+                <div style="
+                  color: white;
+                  font-family: 'Rockwell', serif;
+                  font-size: 10px;
+                  font-weight: bold;
+                  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+                  white-space: nowrap;
+                  text-align: center;
+                  margin-top: 2px;
+                ">${stand.name}</div>
+              </div>
             `;
             s1MarkerElement.style.display = 'flex';
             s1MarkerElement.style.alignItems = 'center';
