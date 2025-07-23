@@ -32,6 +32,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [isNearPass, setIsNearPass] = useState(false);
+  const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
   const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
 
   // Hunt data
@@ -363,6 +364,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // console.log('DEV: Moving user near S1 and starting active hunt');
   };
 
+  // Handle arrival confirmation
+  const handleConfirmArrival = () => {
+    setHasConfirmedArrival(true);
+    console.log('Arrival confirmed by user');
+  };
+
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
       {/* Mapbox Hunt Map Component - DO NOT pass deviceHeading to prevent map flickering */}
@@ -442,6 +449,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           huntMode={huntMode}
           selectedMode={selectedMode}
           isNearPass={isNearPass}
+          hasConfirmedArrival={hasConfirmedArrival}
+          onConfirmArrival={handleConfirmArrival}
           onModeSelect={(mode: 'sleep' | 'active') => {
             setSelectedMode(mode);
             if (mode === 'sleep') {
