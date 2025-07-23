@@ -37,7 +37,7 @@ export default function TheBox({
         <div className="flex justify-center pt-12"> {/* Safe spacing from dynamic island */}
           <button
             onClick={toggleMinimize}
-            className="w-12 h-12 bg-black bg-opacity-90 rounded-full flex items-center justify-center hover:bg-opacity-70 transition-all"
+            className="w-12 h-12 bg-gray-600 bg-opacity-90 rounded-full flex items-center justify-center hover:bg-opacity-100 transition-all shadow-lg"
           >
             <ChevronDown className="w-6 h-6 text-white" />
           </button>
