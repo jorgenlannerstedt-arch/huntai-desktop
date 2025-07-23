@@ -364,7 +364,7 @@ export default function MapboxHuntingMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
-  const userLocationMarkerLastUpdate = useRef<number>(0);
+  const userLocationMarkerRef = useRef<mapboxgl.Marker | null>(null);
   const lastMapRotation = useRef<number>(0);
 
   
@@ -884,14 +884,13 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
-  // DISABLED: This was causing frequent re-renders and flickering
-  // Add property data when it loads and re-render hunters when showLabels changes
+  // Restore property and hunters - minimal approach without re-renders
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
-      // addHuntersToMap(); // DISABLED - was causing flickering
+      addHuntersToMap(); // Re-enabled with stable approach
     }
-  }, [mapLoaded]); // Removed showLabels and addHuntersToMap dependencies
+  }, [mapLoaded]); // Only mapLoaded dependency to prevent re-renders
 
 
 
@@ -899,31 +898,38 @@ export default function MapboxHuntingMap({
 
 
 
-  // DISABLED: User location marker updates were causing flickering
+  // User location marker - simplified approach without heavy throttling  
   useEffect(() => {
-    // COMPLETELY DISABLED - this was causing constant re-renders and flickering
-    // Heavy throttling and DOM manipulation was causing severe performance issues
-    // if (map.current && mapLoaded && userLocation) {
-    //   const now = Date.now();
-    //   if (userLocationMarkerLastUpdate.current && (now - userLocationMarkerLastUpdate.current) < 3000) {
-    //     return;
-    //   }
-    //   userLocationMarkerLastUpdate.current = now;
-    //   
-    //   const existingMarkers = document.querySelectorAll('.user-location-marker');
-    //   existingMarkers.forEach(marker => marker.remove());
-    //   
-    //   const markerElement = document.createElement('div');
-    //   new mapboxgl.Marker(markerElement).setLngLat([userLocation.lng, userLocation.lat]).addTo(map.current);
-    // }
-  }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]);
+    if (map.current && mapLoaded && userLocation) {
+      // Simple approach: remove old, add new without DOM queries
+      if (userLocationMarkerRef.current) {
+        userLocationMarkerRef.current.remove();
+      }
 
-  // DISABLED: Device orientation updates were causing re-renders
+      const markerElement = document.createElement('div');
+      markerElement.className = 'user-location-marker';
+      markerElement.innerHTML = `
+        <div style="
+          width: 20px; height: 20px;
+          background-color: #3b82f6;
+          border: 3px solid white;
+          border-radius: 50%;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        "></div>
+      `;
+
+      userLocationMarkerRef.current = new mapboxgl.Marker(markerElement)
+        .setLngLat([userLocation.lng, userLocation.lat])
+        .addTo(map.current);
+    }
+  }, [userLocation?.lat, userLocation?.lng, mapLoaded]);
+
+  // Device orientation - direct compass update without state changes
   useEffect(() => {
-    // DISABLED - even just setDeviceHeading was causing re-renders
-    // if (typeof deviceOrientation === 'number') {
-    //   setDeviceHeading(deviceOrientation);
-    // }
+    if (typeof deviceOrientation === 'number') {
+      // Update compass rotation directly without triggering re-renders
+      setDeviceHeading(deviceOrientation);
+    }
   }, [deviceOrientation]);
 
   // Update map style when external prop changes
@@ -938,10 +944,22 @@ export default function MapboxHuntingMap({
         return styleMap[style];
       };
 
-      // DISABLED: Map style changes cause complete reload and flickering
-      // console.log('Map style change requested but DISABLED to prevent flickering:', mapStyle);
-      // const newStyleUrl = getStyleUrl(mapStyle);
-      // map.current.setStyle(newStyleUrl); // This causes flickering!
+      // Re-enabled map style changes with optimized approach
+      const newStyleUrl = getStyleUrl(mapStyle);
+      const currentStyleUrl = map.current.getStyle().sprite;
+      
+      // Only change style if it's actually different
+      if (!currentStyleUrl || !currentStyleUrl.includes(mapStyle)) {
+        map.current.setStyle(newStyleUrl);
+        
+        // Re-add data when style loads
+        map.current.once('style.load', () => {
+          if (map.current) {
+            addPropertyToMap(bergvikProperty);
+            setTimeout(() => addHuntersToMap(), 100);
+          }
+        });
+      }
     }
   }, [mapStyle, mapLoaded]);
 

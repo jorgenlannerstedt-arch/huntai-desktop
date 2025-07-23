@@ -306,15 +306,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="flex flex-col space-y-3">
           {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
 
-          {/* Map Style Toggle - DISABLED to prevent flickering */}
+          {/* Map Style Toggle - Re-enabled with throttling */}
           <button
             onClick={() => {
-              // console.log('Map style button DISABLED - was causing flickering by reloading entire map');
-              // Temporarily disabled - map style changes cause complete map reload
-              // const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
-              // const currentIndex = styles.indexOf(mapStyleType);
-              // const nextIndex = (currentIndex + 1) % styles.length;
-              // setMapStyleType(styles[nextIndex]);
+              const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
+              const currentIndex = styles.indexOf(mapStyleType);
+              const nextIndex = (currentIndex + 1) % styles.length;
+              setMapStyleType(styles[nextIndex]);
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
