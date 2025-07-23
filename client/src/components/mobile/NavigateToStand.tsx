@@ -64,6 +64,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Fallback to test location in Bergvik area
       const testLocation = { lat: 59.290707, lng: 18.388554 };
       setUserLocation(testLocation);
+      
+      // Center map on fallback location if requested
+      if (mapInstance && centerMap) {
+        try {
+          mapInstance.jumpTo({
+            center: [testLocation.lng, testLocation.lat],
+            zoom: 16
+          });
+        } catch (error) {
+          console.error('Error centering map on fallback location:', error);
+        }
+      }
       return;
     }
 
@@ -108,6 +120,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         // Fallback test location
         const testLocation = { lat: 59.290707, lng: 18.388554 };
         setUserLocation(testLocation);
+        
+        // Center map on fallback location if requested
+        if (mapInstance && centerMap) {
+          try {
+            mapInstance.jumpTo({
+              center: [testLocation.lng, testLocation.lat],
+              zoom: 16
+            });
+          } catch (error) {
+            console.error('Error centering map on fallback location:', error);
+          }
+        }
       },
       { 
         enableHighAccuracy: true, 
@@ -310,8 +334,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           {/* Find My Location */}
           <button
             onClick={() => {
-              console.log('Find location button clicked');
-              findMyLocation(true); // Only center map when user explicitly clicks
+              console.log('Find location button clicked - forcing map center');
+              findMyLocation(true); // Force center map when user explicitly clicks
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
