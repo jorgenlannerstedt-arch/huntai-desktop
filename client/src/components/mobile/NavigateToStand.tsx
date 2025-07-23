@@ -40,6 +40,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [isNearPass, setIsNearPass] = useState(false);
   const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
+  const [huntLeaderStarted, setHuntLeaderStarted] = useState(false);
 
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
@@ -279,20 +280,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
-      {/* Dev button to test hunt start - only show after navigation to pass */}
-      {huntMode === 'waiting' && selectedMode && (
+      {/* Dev button to test hunt leader starting hunt - only show after arrival confirmation */}
+      {hasConfirmedArrival && !huntLeaderStarted && (
         <div className="absolute bottom-24 left-4 right-4 z-50">
           <button
             className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded font-bold w-full"
             onClick={() => {
-              console.log('Starting hunt for testing');
+              console.log('[DEV] Hunt leader starting hunt');
+              setHuntLeaderStarted(true);
               setHuntMode('started');
-              setButtonChoice(null);
-              setSelectedMode(null);
             }}
             style={{ fontFamily: 'Rockwell, serif' }}
           >
-            [DEV] Start Hunt
+            [DEV] Jaktledare startar jakten
           </button>
         </div>
       )}
