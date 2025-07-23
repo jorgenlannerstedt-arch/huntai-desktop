@@ -167,16 +167,16 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
           <div 
             className="absolute"
             style={{
-              left: '-8px',
-              top: `-${Math.min(radius200m * 0.8, 120) + 8}px`
+              left: '-12px',
+              top: `-${Math.min(radius200m * 0.8, 120) + 12}px`
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" className="text-orange-500">
+            <svg width="24" height="24" viewBox="0 0 24 24" className="text-orange-500">
               <path 
                 d="M12 2L18 12L12 10L6 12L12 2Z" 
                 fill="currentColor" 
                 stroke="white"
-                strokeWidth="1"
+                strokeWidth="2"
               />
             </svg>
           </div>
