@@ -88,6 +88,7 @@ export default function TheBox({
             <button
               onClick={onNavigateToPass}
               className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 px-4 rounded-lg font-bold transition-colors"
+              style={{ paddingTop: '15px', paddingBottom: '9px' }}
             >
               Navigera till {passName}
             </button>
