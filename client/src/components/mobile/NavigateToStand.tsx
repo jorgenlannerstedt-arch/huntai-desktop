@@ -28,6 +28,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [isNearPass, setIsNearPass] = useState(false);
+  const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
+
   // Hunt data
   const currentHunt = {
     name: "Morgonjakten vid Bergvik",
