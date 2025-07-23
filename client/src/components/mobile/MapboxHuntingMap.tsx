@@ -136,11 +136,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
         
         {/* 100m label */}
         <div 
-          className="absolute text-xs text-orange-400 font-bold bg-black bg-opacity-60 px-1 rounded pointer-events-none"
+          className="absolute text-xs text-white font-bold pointer-events-none"
           style={{
             left: `${radius100m * 0.7}px`,
             top: `-${radius100m * 0.7}px`,
-            zIndex: 29
+            zIndex: 29,
+            textShadow: '1px 1px 2px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8)'
           }}
         >
           100m
@@ -159,11 +160,12 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
         
         {/* 200m label */}
         <div 
-          className="absolute text-xs text-red-500 font-bold bg-black bg-opacity-60 px-1 rounded pointer-events-none"
+          className="absolute text-xs text-white font-bold pointer-events-none"
           style={{
             left: `${radius200m * 0.7}px`,
             top: `-${radius200m * 0.7}px`,
-            zIndex: 29
+            zIndex: 29,
+            textShadow: '1px 1px 2px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8)'
           }}
         >
           200m
@@ -191,16 +193,16 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
           <div 
             className="absolute"
             style={{
-              left: '-12px',
-              top: `-${Math.min(radius200m * 0.8, 120) + 12}px`
+              left: '-16px',
+              top: `-${Math.min(radius200m * 0.8, 120) + 16}px`
             }}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" className="text-orange-500">
+            <svg width="32" height="32" viewBox="0 0 32 32" className="text-orange-500">
               <path 
-                d="M12 2L18 12L12 10L6 12L12 2Z" 
+                d="M16 2L24 16L16 13L8 16L16 2Z" 
                 fill="currentColor" 
                 stroke="white"
-                strokeWidth="2"
+                strokeWidth="1"
               />
             </svg>
           </div>
