@@ -127,7 +127,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   
   // Full mobile hunting interface
   return (
-    <div className="relative h-screen w-screen bg-gray-900 overflow-hidden" style={{ position: 'fixed', top: 0, left: 0 }}>
+    <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: 'calc(100vh - 80px)', marginTop: '80px' }}>
       {/* Mapbox Hunt Map Component */}
       <MapboxHuntingMap 
         userLocation={userLocation}
