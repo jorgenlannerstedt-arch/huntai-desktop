@@ -323,6 +323,7 @@ interface MapboxHuntingMapProps {
   propertyId?: number;
   userLocation?: {lat: number; lng: number} | null;
   deviceOrientation?: number;
+  hundforareData?: Array<{id: number; name: string; lat: number; lng: number; role: string}>;
   onMapReady?: (map: mapboxgl.Map) => void;
   showLabels?: boolean;
   mapStyle?: 'outdoors' | 'satellite' | 'light';

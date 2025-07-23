@@ -35,6 +35,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
   const [showModeSelection, setShowModeSelection] = useState(false);
   const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
+  const [nearbyHundforare, setNearbyHundforare] = useState<string[]>([]);
 
   // Hunt data
   const currentHunt = {
@@ -47,6 +48,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // S1 pass location (from image coordinates)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
+
+  // Hundförare locations for safety warnings
+  const hundforareData = [
+    {
+      id: 1,
+      name: "Lars Andersson",
+      lat: 59.285776, // About 70m south of S1
+      lng: 18.395389,
+      role: "Hundförare"
+    }
+  ];
 
   // Device orientation detection
   const detectMobileOS = () => {
@@ -386,6 +398,26 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [huntMode, hasConfirmedArrival]);
 
+
+
+  // Check for nearby Hundförare within 100m range
+  useEffect(() => {
+    if (!userLocation || !activeMode) {
+      setNearbyHundforare([]);
+      return;
+    }
+
+    const nearby = hundforareData.filter(hundforare => {
+      const distance = calculateDistance(
+        userLocation,
+        { lat: hundforare.lat, lng: hundforare.lng }
+      );
+      return distance <= 100; // 100m safety range
+    }).map(h => h.name);
+
+    setNearbyHundforare(nearby);
+  }, [userLocation, activeMode]);
+
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
       {/* Mapbox Hunt Map Component - DO NOT pass deviceHeading to prevent map flickering */}
@@ -402,6 +434,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         directionToPass={directionToPass}
         activeMode={activeMode}
         showCompassElements={showTextLabels}
+        hundforareData={hundforareData}
       />
       
       {/* GPS-Locked Distance Rings and Direction Cone - Re-enabled with optimization */}
@@ -488,6 +521,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Pass: {currentHunt.passName}
           </span>
+          
+          {/* Safety warning for nearby Hundförare */}
+          {nearbyHundforare.length > 0 && (
+            <div className="mt-1 text-red-400 text-xs font-bold">
+              ⚠️ Hundförare i närheten: {nearbyHundforare[0]}
+            </div>
+          )}
         </div>
       )}
 
