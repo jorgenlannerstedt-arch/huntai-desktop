@@ -22,7 +22,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
-  const [mapStyleType, setMapStyleType] = useState<'outdoors' | 'terrain' | 'light'>('light');
+  const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [shouldCenterOnUser, setShouldCenterOnUser] = useState(false);
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntStarted, setHuntStarted] = useState(false);
@@ -292,12 +292,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
         {/* Map Style Toggle Button */}
         <button
-          onClick={() => setMapStyleType(mapStyleType === 'light' ? 'outdoors' : 'light')}
+          onClick={() => {
+            // Cycle through: light -> outdoors -> satellite -> light
+            if (mapStyleType === 'light') {
+              setMapStyleType('outdoors');
+            } else if (mapStyleType === 'outdoors') {
+              setMapStyleType('satellite');
+            } else {
+              setMapStyleType('light');
+            }
+          }}
           className="w-12 h-12 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
           title="Toggle map style"
         >
           {mapStyleType === 'light' ? (
             <Mountain className="w-6 h-6 text-gray-700" />
+          ) : mapStyleType === 'outdoors' ? (
+            <Satellite className="w-6 h-6 text-gray-700" />
           ) : (
             <Sun className="w-6 h-6 text-gray-700" />
           )}
