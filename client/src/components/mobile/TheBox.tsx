@@ -123,10 +123,7 @@ export default function TheBox({
                     paddingBottom: '18px'
                   }}
                 >
-                  <div className="flex items-center justify-center space-x-2">
-                    <Moon className="w-5 h-5" />
-                    <span>Stör ej</span>
-                  </div>
+                  Stör ej
                 </button>
                 
                 <button
@@ -142,10 +139,7 @@ export default function TheBox({
                     paddingBottom: '18px'
                   }}
                 >
-                  <div className="flex items-center justify-center space-x-2">
-                    <Activity className="w-5 h-5" />
-                    <span>Visa aktivitet</span>
-                  </div>
+                  Visa aktivitet
                 </button>
               </div>
             </div>
