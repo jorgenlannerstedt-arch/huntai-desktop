@@ -24,8 +24,6 @@ export default function MobileHuntInterface({
   const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | null>(null);
   const [showModeChoice, setShowModeChoice] = useState(false);
   const [deviceHeading, setDeviceHeading] = useState(0);
-  const [windDirection, setWindDirection] = useState(45);
-  const [windSpeed, setWindSpeed] = useState(3.2);
 
   // Initialize GPS
   useEffect(() => {
@@ -187,37 +185,7 @@ export default function MobileHuntInterface({
         </div>
       )}
 
-      {/* Wind Cone - Show when hunt started and not in sleep mode */}
-      {huntMode === 'started' && selectedMode !== 'sleep' && userLocation && (
-        <div 
-          className="absolute pointer-events-none z-30"
-          style={{
-            left: '50%',
-            top: '50%',
-            transform: `translate(-50%, -50%) rotate(${windDirection}deg)`
-          }}
-        >
-          <div className="relative">
-            <div 
-              className="bg-yellow-400 opacity-60"
-              style={{
-                width: '4px',
-                height: '80px',
-                transformOrigin: 'bottom center',
-                borderRadius: '2px'
-              }}
-            />
-            <div 
-              className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0"
-              style={{
-                borderLeft: '8px solid transparent',
-                borderRight: '8px solid transparent', 
-                borderTop: '12px solid rgba(250, 204, 21, 0.6)'
-              }}
-            />
-          </div>
-        </div>
-      )}
+
 
       {/* Camo Overlay for Sleep Mode */}
       {selectedMode === 'sleep' && (

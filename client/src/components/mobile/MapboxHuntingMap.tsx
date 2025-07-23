@@ -364,11 +364,9 @@ export default function MapboxHuntingMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
-  const [windDirection, setWindDirection] = useState<number>(180); // Default southwest wind
-  const [isWindConeFirstTime, setIsWindConeFirstTime] = useState(true); // Track first wind cone appearance
-  const [animatedWindDirection, setAnimatedWindDirection] = useState<number>(0); // Start animation from 0 degrees
+
   
-  // Fetch live weather data for wind direction
+
   const { data: weatherData } = useQuery({
     queryKey: ['/api/weather', userLocation?.lat, userLocation?.lng],
     queryFn: async () => {
@@ -907,140 +905,11 @@ export default function MapboxHuntingMap({
     }
   }, [mapLoaded, addHuntersToMap]);
 
-  // Update wind direction from live weather data with spinning animation
-  useEffect(() => {
-    console.log('🌬️ Weather data received:', weatherData, 'activeMode:', activeMode);
-    if (weatherData?.windDirection !== undefined && activeMode) {
-      // Convert wind direction to scent direction (add 180 degrees to show where scent goes)
-      const scentDirection = (weatherData.windDirection + 180) % 360;
-      
-      if (isWindConeFirstTime) {
-        // First time showing wind cone - animate from 0 to target direction like an hour hand
-        console.log('🌬️ First wind cone - animating from 0° to', scentDirection, '°');
-        setIsWindConeFirstTime(false);
-        
-        // Start animation from 0 degrees
-        setAnimatedWindDirection(0);
-        
-        // Animate to target direction over 2 seconds
-        const startTime = Date.now();
-        const duration = 2000; // 2 seconds
-        const startAngle = 0;
-        const targetAngle = scentDirection;
-        
-        const animate = () => {
-          const elapsed = Date.now() - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          
-          // Easing function for smooth hour-hand like motion
-          const easeProgress = 1 - Math.pow(1 - progress, 3); // Ease out cubic
-          
-          const currentAngle = startAngle + (targetAngle - startAngle) * easeProgress;
-          setAnimatedWindDirection(currentAngle);
-          
-          if (progress < 1) {
-            requestAnimationFrame(animate);
-          } else {
-            // Animation complete - set final direction
-            setWindDirection(scentDirection);
-            setAnimatedWindDirection(scentDirection);
-          }
-        };
-        
-        requestAnimationFrame(animate);
-      } else {
-        // Subsequent updates - no animation, direct update
-        setWindDirection(scentDirection);
-        setAnimatedWindDirection(scentDirection);
-      }
-      
-      console.log('🌬️ Wind from:', weatherData.windDirection, '° → Scent travels to:', scentDirection, '°');
-    }
-  }, [weatherData, activeMode, isWindConeFirstTime]);
 
-  // Function to update wind cone scaling - DISABLED to debug blinking
-  const updateWindCone = useCallback(() => {
-    console.log('Wind cone disabled for debugging');
-    return; // Early return to disable wind cone
-    
-    if (!map.current || !userLocation || !activeMode) return;
-    
-    // Remove ALL existing wind cones to prevent duplicates
-    const existingWindCones = document.querySelectorAll('.wind-cone-overlay');
-    existingWindCones.forEach(cone => cone.remove());
 
-    try {
-      const zoomLevel = map.current.getZoom() || 16;
-      const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, zoomLevel);
-      
-      const windConeLength = Math.max(50 / metersPerPixel, 30);
-      const windConeWidth = windConeLength * 0.4;
-      const containerSize = Math.max(windConeLength * 2.2, 120);
-      
-      const windConeElement = document.createElement('div');
-      windConeElement.className = 'wind-cone-overlay';
-      windConeElement.innerHTML = `
-        <div style="
-          position: absolute;
-          top: 12px;
-          left: 12px;
-          width: ${containerSize}px;
-          height: ${containerSize}px;
-          transform: translate(-50%, -50%) rotate(${animatedWindDirection}deg);
-          transition: ${isWindConeFirstTime ? 'none' : 'transform 0.8s ease'};  /* Longer, smoother transitions to reduce blinking */
-          z-index: 10;
-          pointer-events: none;
-        ">
-          <svg width="${containerSize}" height="${containerSize}" viewBox="0 0 ${containerSize} ${containerSize}" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="windConeGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.4"/>
-                <stop offset="80%" stop-color="#fbbf24" stop-opacity="0.2"/>
-                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="windConeStroke" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/>
-                <stop offset="80%" stop-color="#fbbf24" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <path 
-              d="M${containerSize/2} ${containerSize/2} 
-                 L${containerSize/2 - windConeWidth/2} ${containerSize/2 - windConeLength}
-                 Q${containerSize/2} ${containerSize/2 - windConeLength - 4} ${containerSize/2 + windConeWidth/2} ${containerSize/2 - windConeLength}
-                 Z" 
-              fill="url(#windConeGradient)" 
-              stroke="url(#windConeStroke)"
-              stroke-width="1"
-            />
-          </svg>
-        </div>
-      `;
-      
-      const userMarker = document.querySelector('.user-location-marker');
-      if (userMarker) {
-        userMarker.appendChild(windConeElement);
-      }
-    } catch (error) {
-      console.warn('Wind cone update failed:', error);
-    }
-  }, [userLocation, activeMode, animatedWindDirection, isWindConeFirstTime]);
 
-  // Add zoom event listener for wind cone scaling
-  useEffect(() => {
-    if (map.current && mapLoaded) {
-      const handleZoom = () => {
-        updateWindCone();
-      };
-      
-      map.current.on('zoom', handleZoom);
-      return () => {
-        if (map.current) {
-          map.current.off('zoom', handleZoom);
-        }
-      };
-    }
-  }, [mapLoaded, updateWindCone]);
+
+
 
   // Update user location marker - always show when location is available
   useEffect(() => {
@@ -1064,7 +933,7 @@ export default function MapboxHuntingMap({
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
       
-      console.log('MapboxHuntingMap: activeMode =', activeMode, 'windDirection =', windDirection);
+      console.log('MapboxHuntingMap: activeMode =', activeMode);
       
       markerElement.innerHTML = `
         <div style="
