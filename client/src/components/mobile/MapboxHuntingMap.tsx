@@ -882,13 +882,13 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
-  // Add property data when it loads
+  // Add property data when it loads and re-render hunters when showLabels changes
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
       addHuntersToMap();
     }
-  }, [mapLoaded]); // Remove addHuntersToMap from deps to prevent constant re-renders
+  }, [mapLoaded, showLabels, addHuntersToMap]); // Include showLabels to trigger re-render
 
 
 
