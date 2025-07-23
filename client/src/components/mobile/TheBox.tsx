@@ -65,7 +65,7 @@ export default function TheBox({
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex-1">
             <h2 className="text-lg font-bold">{huntName}</h2>
-            <p className="text-sm text-gray-300">{userName} • [Såt {currentSat} av {totalSats}] • {passName}</p>
+            <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • {passName}</p>
           </div>
           
           {/* Minimize button */}
