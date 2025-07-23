@@ -908,16 +908,16 @@ export default function MapboxHuntingMap({
             position: absolute;
             top: 12px;
             left: 12px;
-            width: 120px;
-            height: 120px;
+            width: 200px;
+            height: 200px;
             transform: translate(-50%, -50%) rotate(${windDirection}deg);
             z-index: 10;
             pointer-events: none;
           ">
-            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Wind cone extending 50m -->
+            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Wind cone extending to 50m ring with rounded arc tip -->
               <path 
-                d="M60 60 L45 10 L75 10 Z" 
+                d="M100 100 L85 50 A15 15 0 0 1 115 50 Z" 
                 fill="#fbbf24" 
                 opacity="0.4"
                 stroke="#fbbf24"
