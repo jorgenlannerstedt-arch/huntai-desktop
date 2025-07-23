@@ -260,6 +260,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         passLocation={s1PassLocation}
         distanceToPass={distanceToPass}
         directionToPass={directionToPass}
+        activeMode={activeMode}
       />
       
       {/* TheBox - only show when not in active mode */}

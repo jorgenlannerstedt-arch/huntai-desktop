@@ -250,6 +250,7 @@ interface MapboxHuntingMapProps {
   passLocation?: {lat: number; lng: number};
   distanceToPass?: number;
   directionToPass?: number;
+  activeMode?: boolean;
 }
 
 export default function MapboxHuntingMap({ 
@@ -263,7 +264,8 @@ export default function MapboxHuntingMap({
   isNavigatingToPass = false,
   passLocation,
   distanceToPass = 0,
-  directionToPass = 0
+  directionToPass = 0,
+  activeMode = false
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -824,11 +826,13 @@ export default function MapboxHuntingMap({
           <!-- Device viewing direction cone (like Google Maps) -->
           <div style="
             position: absolute;
-            top: -38px;
-            left: -38px;
-            width: 100px;
-            height: 100px;
-            background: conic-gradient(from ${(deviceHeading || 0) - 22.5}deg, rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 45deg, transparent 45deg);
+            top: ${activeMode ? '-75px' : '-38px'};
+            left: ${activeMode ? '-75px' : '-38px'};
+            width: ${activeMode ? '200px' : '100px'};
+            height: ${activeMode ? '200px' : '100px'};
+            background: conic-gradient(from ${(deviceHeading || 0) - 22.5}deg, ${activeMode 
+              ? 'rgba(239, 68, 68, 0.4) 0deg, rgba(239, 68, 68, 0.4) 45deg, transparent 45deg'
+              : 'rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 45deg, transparent 45deg'});
             border-radius: 50%;
             z-index: 1;
           "></div>
