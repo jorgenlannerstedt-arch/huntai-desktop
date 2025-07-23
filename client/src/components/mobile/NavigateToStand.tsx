@@ -111,33 +111,42 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log(`🧭 Detected: ${debugMsg}`);
       setDebugInfo(debugMsg);
       
-      try {
-        // iOS 13+ permission request
-        if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
-          const permission = await (DeviceOrientationEvent as any).requestPermission();
-          if (permission === 'granted') {
+      // For iOS, we need explicit permission
+      if (mobileOS === 'iOS') {
+        try {
+          if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
+            console.log('🧭 iOS 13+ detected - requesting permission');
+            const permission = await (DeviceOrientationEvent as any).requestPermission();
+            if (permission === 'granted') {
+              orientationSupported = true;
+              setCompassPermissionNeeded(false);
+              console.log('🧭 iOS permission granted - compass enabled');
+              setDebugInfo(prev => prev + ' - Permission Granted');
+            } else {
+              console.log('🧭 iOS permission denied - showing button');
+              setCompassPermissionNeeded(true);
+              setDebugInfo(prev => prev + ' - Permission Needed');
+              return; // Don't set up listeners without permission
+            }
+          } else {
+            // Older iOS versions - try without permission
+            console.log('🧭 Older iOS detected - trying without permission');
             orientationSupported = true;
             setCompassPermissionNeeded(false);
-            console.log('🧭 iOS device orientation permission granted');
-            setDebugInfo(prev => prev + ' - iOS Permission Granted');
-          } else {
-            setCompassPermissionNeeded(true);
-            console.log('🧭 iOS device orientation permission denied - showing button');
-            setDebugInfo(prev => prev + ' - iOS Permission Denied');
+            setDebugInfo(prev => prev + ' - Legacy iOS');
           }
-        } else {
-          // Android and other mobile browsers - no permission needed
-          orientationSupported = true;
-          setCompassPermissionNeeded(false);
-          console.log(`🧭 Device orientation supported (${mobileOS})`);
-          setDebugInfo(prev => prev + ' - No Permission Required');
+        } catch (error) {
+          console.error('🧭 iOS permission error:', error);
+          setCompassPermissionNeeded(true);
+          setDebugInfo(prev => prev + ' - Permission Error');
+          return;
         }
-      } catch (error) {
-        console.error('🧭 Error requesting device orientation permission:', error);
-        // Fallback - try without permission
+      } else {
+        // Android and other browsers - no permission needed
         orientationSupported = true;
         setCompassPermissionNeeded(false);
-        setDebugInfo(prev => prev + ' - Fallback Mode');
+        console.log(`🧭 ${mobileOS} - no permission required`);
+        setDebugInfo(prev => prev + ' - Ready');
       }
     };
 
@@ -150,14 +159,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Platform-specific compass heading calculation
       if (mobileOS === 'iOS') {
         // iOS Safari - use webkitCompassHeading if available (most accurate)
-        if (typeof (event as any).webkitCompassHeading === 'number') {
+        if (typeof (event as any).webkitCompassHeading === 'number' && (event as any).webkitCompassHeading !== null) {
           heading = (event as any).webkitCompassHeading;
           console.log(`🧭 iOS webkitCompassHeading: ${heading}°`);
         }
-        // iOS fallback to alpha
-        else if (typeof event.alpha === 'number') {
+        // iOS fallback to alpha (must check for null explicitly)
+        else if (typeof event.alpha === 'number' && event.alpha !== null) {
           heading = 360 - event.alpha;
           console.log(`🧭 iOS alpha fallback: ${heading}°`);
+        }
+        else {
+          console.warn('🧭 iOS: No compass data available', {
+            webkitCompassHeading: (event as any).webkitCompassHeading,
+            alpha: event.alpha,
+            beta: event.beta,
+            gamma: event.gamma
+          });
+          return;
         }
       } else if (mobileOS.startsWith('Android')) {
         // Android - handle different browser implementations
@@ -727,21 +745,49 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <button
             onClick={async () => {
               try {
+                console.log('🧭 Permission button clicked');
                 if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
+                  console.log('🧭 Requesting iOS permission...');
                   const permission = await (DeviceOrientationEvent as any).requestPermission();
+                  console.log('🧭 Permission result:', permission);
+                  
                   if (permission === 'granted') {
                     setCompassPermissionNeeded(false);
+                    setDebugInfo(prev => prev.replace('Permission Needed', 'Permission Granted'));
                     console.log('🧭 iOS compass permission granted via button');
-                    // Force refresh of orientation listeners
-                    window.location.reload();
+                    
+                    // Set up listeners immediately after permission granted
+                    const orientationHandler = (event: DeviceOrientationEvent) => {
+                      let heading = 0;
+                      if (typeof (event as any).webkitCompassHeading === 'number') {
+                        heading = (event as any).webkitCompassHeading;
+                      } else if (typeof event.alpha === 'number' && event.alpha !== null) {
+                        heading = 360 - event.alpha;
+                      }
+                      
+                      if (heading !== deviceHeading && Math.abs(heading - deviceHeading) > 3) {
+                        setDeviceHeading(heading);
+                        console.log(`🧭 iOS heading after permission: ${Math.round(heading)}°`);
+                      }
+                    };
+                    
+                    window.addEventListener('deviceorientation', orientationHandler, true);
+                    console.log('🧭 iOS orientation listener added after permission grant');
+                  } else {
+                    console.log('🧭 iOS permission denied again');
+                    alert('Kompass behöver enhetsorienteringsrättigheter för att fungera. Tillåt i Safari-inställningar.');
                   }
+                } else {
+                  console.log('🧭 No permission API available');
+                  alert('Device orientation inte tillgänglig på denna enhet');
                 }
               } catch (error) {
                 console.error('🧭 Error requesting compass permission:', error);
+                alert('Fel vid begäran om kompasstillstånd: ' + error);
               }
             }}
-            className="w-12 h-12 bg-orange-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
-            title="Enable compass orientation"
+            className="w-12 h-12 bg-orange-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all animate-pulse"
+            title="Aktivera kompass för iPhone"
           >
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10"/>
