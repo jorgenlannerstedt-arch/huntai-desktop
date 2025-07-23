@@ -61,101 +61,92 @@ export default function MobileHuntingInterface({
 
   return (
     <>
-      {/* Initial Navigation Button - Show until navigation starts */}
-      {!isNavigatingToPass && (
-        <div className="absolute top-16 left-4 right-4 z-50">
-          <div 
-            className="relative w-full"
-            style={{
-              backgroundImage: `url(${CammoResource})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              borderRadius: '12px',
-              overflow: 'hidden'
-            }}
-          >
-            <div className="bg-black bg-opacity-40 p-6 text-center">
-              <h2 className="text-white text-lg font-bold mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+      {/* Camo Box - Always visible with your sophisticated interface */}
+      <div className="absolute top-16 left-4 right-4 z-50">
+        <div 
+          className="relative w-full transition-all duration-300"
+          style={{
+            backgroundImage: `url(${CammoResource})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            borderRadius: '12px',
+            overflow: 'hidden'
+          }}
+        >
+          <div className="bg-black bg-opacity-50 p-4">
+            {/* Hunt Info Display */}
+            <div className="text-center mb-4">
+              <div className="text-white text-lg font-bold mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
                 {huntName}
-              </h2>
-              <p className="text-white mb-4" style={{ fontFamily: 'Rockwell, serif' }}>
+              </div>
+              <div className="text-white text-sm mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
                 {userName} - {passName}
-              </p>
+              </div>
+              {distanceToPass > 0 && isNavigatingToPass && (
+                <div className="text-orange-300 text-sm" style={{ fontFamily: 'Rockwell, serif' }}>
+                  {distanceToPass.toFixed(0)}m till {passName}
+                </div>
+              )}
+            </div>
+
+            {/* Navigation Button - Show when not navigating */}
+            {!isNavigatingToPass && (
+              <div className="text-center mb-4">
+                <button
+                  onClick={onNavigateToPass}
+                  className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-bold"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  Navigera till {passName}
+                </button>
+              </div>
+            )}
+
+            {/* Status Display - Show when navigating */}
+            {isNavigatingToPass && (
+              <div className="text-center mb-4">
+                <div className="text-white text-sm" style={{ fontFamily: 'Rockwell, serif' }}>
+                  {getStatusText()}
+                </div>
+              </div>
+            )}
+
+            {/* Mode Selection Buttons - Show when at pass */}
+            {shouldShowModeButtons && (
+              <div className="space-y-3 mb-4">
+                <button
+                  onClick={() => onModeSelect('sleep')}
+                  className="w-full bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  Stör ej
+                </button>
+                <button
+                  onClick={() => onModeSelect('active')}
+                  className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+                  style={{ fontFamily: 'Rockwell, serif' }}
+                >
+                  Visa aktivitet
+                </button>
+              </div>
+            )}
+
+            {/* Toggle Button */}
+            <div className="flex justify-center">
               <button
-                onClick={onNavigateToPass}
-                className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-lg font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
+                onClick={() => setShowOverlay(!showOverlay)}
+                className="text-white hover:text-orange-300 transition-colors"
               >
-                Navigera till {passName}
+                {showOverlay ? (
+                  <ChevronUp className="w-6 h-6" />
+                ) : (
+                  <ChevronDown className="w-6 h-6" />
+                )}
               </button>
             </div>
           </div>
         </div>
-      )}
-
-      {/* Camo Box - Your sophisticated interface from yesterday */}
-      {isNavigatingToPass && (
-        <div className="absolute top-16 left-4 right-4 z-50">
-          <div 
-            className="relative w-full transition-all duration-300"
-            style={{
-              backgroundImage: `url(${CammoResource})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              borderRadius: '12px',
-              overflow: 'hidden'
-            }}
-          >
-            <div className="bg-black bg-opacity-50 p-4">
-              {/* Status and Distance Display */}
-              <div className="text-center mb-4">
-                <div className="text-white text-lg font-bold mb-1" style={{ fontFamily: 'Rockwell, serif' }}>
-                  {getStatusText()}
-                </div>
-                {distanceToPass > 0 && (
-                  <div className="text-orange-300 text-sm" style={{ fontFamily: 'Rockwell, serif' }}>
-                    {distanceToPass.toFixed(0)}m till {passName}
-                  </div>
-                )}
-              </div>
-
-              {/* Mode Selection Buttons - Show when at pass */}
-              {shouldShowModeButtons && (
-                <div className="space-y-3 mb-4">
-                  <button
-                    onClick={() => onModeSelect('sleep')}
-                    className="w-full bg-gray-700 hover:bg-gray-600 text-white py-3 px-4 rounded-lg font-medium transition-colors"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Stör ej
-                  </button>
-                  <button
-                    onClick={() => onModeSelect('active')}
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Visa aktivitet
-                  </button>
-                </div>
-              )}
-
-              {/* Toggle Button */}
-              <div className="flex justify-center">
-                <button
-                  onClick={() => setShowOverlay(!showOverlay)}
-                  className="text-white hover:text-orange-300 transition-colors"
-                >
-                  {showOverlay ? (
-                    <ChevronUp className="w-6 h-6" />
-                  ) : (
-                    <ChevronDown className="w-6 h-6" />
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
 
       {/* Full-screen "Stör ej" overlay */}
       {selectedMode === 'sleep' && huntMode === 'waiting' && (

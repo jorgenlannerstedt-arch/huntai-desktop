@@ -4,6 +4,137 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { Eye, Type, Mountain, Sun } from 'lucide-react';
 
+// GPS-locked compass overlay component - your original sophisticated system
+interface CompassOverlayProps {
+  map: mapboxgl.Map;
+  userLocation: {lat: number; lng: number};
+  passLocation: {lat: number; lng: number};
+  directionToPass: number;
+}
+
+function CompassOverlay({ map, userLocation, passLocation, directionToPass }: CompassOverlayProps) {
+  const [screenPosition, setScreenPosition] = useState<{x: number, y: number} | null>(null);
+
+  useEffect(() => {
+    const updatePosition = () => {
+      try {
+        // Get screen coordinates of user's GPS position
+        const point = map.project([userLocation.lng, userLocation.lat]);
+        setScreenPosition({ x: point.x, y: point.y });
+      } catch (error) {
+        console.error('Error calculating screen position:', error);
+      }
+    };
+
+    // Update position when map moves or user location changes
+    map.on('move', updatePosition);
+    map.on('zoom', updatePosition);
+    updatePosition(); // Initial calculation
+
+    return () => {
+      map.off('move', updatePosition);
+      map.off('zoom', updatePosition);
+    };
+  }, [map, userLocation]);
+
+  if (!screenPosition) return null;
+
+  return (
+    <div className="absolute inset-0 pointer-events-none z-30">
+      {/* GPS-locked compass rings positioned at user's actual location */}
+      <div 
+        className="absolute"
+        style={{
+          left: `${screenPosition.x}px`,
+          top: `${screenPosition.y}px`,
+          transform: 'translate(-50%, -50%)',
+          zIndex: 25
+        }}
+      >
+        {/* 50m safety ring - yellow */}
+        <div 
+          className="absolute border-2 border-yellow-400 rounded-full opacity-80"
+          style={{
+            width: '60px',
+            height: '60px',
+            left: '-30px',
+            top: '-30px'
+          }}
+        />
+        
+        {/* 100m warning ring - orange */}
+        <div 
+          className="absolute border-2 border-orange-400 rounded-full opacity-70"
+          style={{
+            width: '120px',
+            height: '120px',
+            left: '-60px',
+            top: '-60px'
+          }}
+        />
+        
+        {/* 200m danger ring - red */}
+        <div 
+          className="absolute border-3 border-red-500 rounded-full opacity-60"
+          style={{
+            width: '240px',
+            height: '240px',
+            left: '-120px',
+            top: '-120px'
+          }}
+        />
+
+        {/* Orange navigation arrow pointing to S1 pass */}
+        <div 
+          className="absolute"
+          style={{
+            transform: `rotate(${directionToPass}deg)`,
+            transformOrigin: 'center',
+            zIndex: 28
+          }}
+        >
+          <div 
+            className="bg-orange-500 opacity-90"
+            style={{
+              width: '3px',
+              height: '80px',
+              position: 'absolute',
+              left: '-1.5px',
+              top: '-80px'
+            }}
+          />
+          <div 
+            className="absolute"
+            style={{
+              left: '-6px',
+              top: '-86px'
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" className="text-orange-500">
+              <path 
+                d="M12 2L18 12L12 10L6 12L12 2Z" 
+                fill="currentColor" 
+                stroke="white"
+                strokeWidth="1"
+              />
+            </svg>
+          </div>
+        </div>
+
+        {/* Central GPS marker */}
+        <div 
+          className="absolute w-3 h-3 bg-blue-500 rounded-full border-1 border-white shadow-lg"
+          style={{
+            left: '-6px',
+            top: '-6px',
+            zIndex: 30
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
 // Get Mapbox token from environment
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 
@@ -882,115 +1013,14 @@ export default function MapboxHuntingMap({
         style={{ minHeight: '100vh' }}
       />
       
-      {/* Navigation Overlay - Professional hunting-grade compass with safety rings */}
-      {isNavigatingToPass && userLocation && passLocation && (
-        <>
-          {/* Full-screen circular compass overlay centered on user GPS */}
-          <div className="absolute inset-0 pointer-events-none z-30 flex items-center justify-center">
-            {/* Safety distance rings - scaled to screen for accuracy */}
-            <div className="relative" style={{ width: '100vmin', height: '100vmin' }}>
-              {/* 50m safety ring - yellow */}
-              <div 
-                className="absolute border-2 border-yellow-400 rounded-full opacity-80"
-                style={{
-                  width: '25vmin',
-                  height: '25vmin',
-                  left: '50%',
-                  top: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 25
-                }}
-              />
-              
-              {/* 100m warning ring - orange */}
-              <div 
-                className="absolute border-2 border-orange-400 rounded-full opacity-70"
-                style={{
-                  width: '50vmin',
-                  height: '50vmin',
-                  left: '50%',
-                  top: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 25
-                }}
-              />
-              
-              {/* 200m danger ring - red (full screen border) */}
-              <div 
-                className="absolute border-4 border-red-500 rounded-full opacity-60"
-                style={{
-                  width: '100vmin',
-                  height: '100vmin',
-                  left: '50%',
-                  top: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 25
-                }}
-              />
-
-              {/* Central user position marker */}
-              <div 
-                className="absolute w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg"
-                style={{
-                  left: '50%',
-                  top: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 30
-                }}
-              />
-
-              {/* Orange navigation arrow pointing to hunting stand */}
-              <div 
-                className="absolute flex items-center justify-center"
-                style={{
-                  left: '50%',
-                  top: '50%',
-                  transform: `translate(-50%, -50%) rotate(${directionToPass}deg)`,
-                  zIndex: 28
-                }}
-              >
-                {/* Arrow line extending from center toward pass */}
-                <div 
-                  className="bg-orange-500 opacity-90"
-                  style={{
-                    width: '3px',
-                    height: '40vmin',
-                    transformOrigin: 'bottom center',
-                    position: 'absolute',
-                    bottom: '0'
-                  }}
-                />
-                
-                {/* Arrow head */}
-                <div 
-                  className="absolute"
-                  style={{
-                    top: '-40vmin',
-                    left: '50%',
-                    transform: 'translateX(-50%)'
-                  }}
-                >
-                  <svg width="24" height="24" viewBox="0 0 24 24" className="text-orange-500">
-                    <path 
-                      d="M12 2L18 12L12 10L6 12L12 2Z" 
-                      fill="currentColor" 
-                      stroke="white"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Distance and direction info overlay */}
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-40 pointer-events-none">
-            <div className="bg-black bg-opacity-80 text-white px-4 py-2 rounded-lg text-center">
-              <div className="text-lg font-bold">{distanceToPass.toFixed(0)}m</div>
-              <div className="text-sm opacity-90">till {passLocation ? 'S1' : 'pass'}</div>
-            </div>
-          </div>
-        </>
+      {/* GPS-Locked Compass Rings - Your original sophisticated system */}
+      {isNavigatingToPass && userLocation && passLocation && map.current && (
+        <CompassOverlay 
+          map={map.current}
+          userLocation={userLocation}
+          passLocation={passLocation}
+          directionToPass={directionToPass}
+        />
       )}
       
       {/* Loading indicator */}
