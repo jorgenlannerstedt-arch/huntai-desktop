@@ -37,6 +37,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [progressPercentage, setProgressPercentage] = useState<number>(0);
   const [userScreenPosition, setUserScreenPosition] = useState<{x: number, y: number} | null>(null);
   const [showHuntStartedStatus, setShowHuntStartedStatus] = useState(false);
+  const [isNearPass, setIsNearPass] = useState(false);
+  const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
+  const [simulateNearPass, setSimulateNearPass] = useState(false);
 
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
@@ -143,6 +146,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
       
       setDistanceToPass(distance);
+
+      // Check proximity (10m threshold or simulated)
+      const nearPass = distance <= 10 || simulateNearPass;
+      setIsNearPass(nearPass);
 
       // Calculate bearing (direction) with safety checks
       const y = Math.sin(Δλ) * Math.cos(φ2);
@@ -259,9 +266,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         }}
         currentSat={currentHunt.currentSat}
         totalSats={currentHunt.totalSats}
+        hasConfirmedArrival={hasConfirmedArrival}
       />
 
 
+
+      {/* Arrival Confirmation Button - show when user is near pass */}
+      {isNavigatingToPass && isNearPass && !hasConfirmedArrival && (
+        <div className="absolute bottom-32 left-4 right-4 z-50">
+          <button
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-bold w-full text-lg shadow-lg"
+            onClick={() => {
+              console.log('User confirmed arrival at pass');
+              setHasConfirmedArrival(true);
+              setIsNavigatingToPass(false);
+            }}
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            Bekräfta ankomst till {currentHunt.passName}
+          </button>
+        </div>
+      )}
 
       {/* Dev button to test hunt start - only show after navigation to pass */}
       {huntMode === 'waiting' && selectedMode && (
@@ -280,6 +305,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </button>
         </div>
       )}
+
+      {/* DEV button to simulate near pass - placed at bottom of map */}
+      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30">
+        <button
+          className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-xs font-bold"
+          onClick={() => {
+            setSimulateNearPass(!simulateNearPass);
+            console.log('DEV: Simulate near pass toggled:', !simulateNearPass);
+          }}
+          style={{ fontFamily: 'Rockwell, serif' }}
+        >
+          [DEV] {simulateNearPass ? 'Stop' : 'Near Pass'}
+        </button>
+      </div>
 
       {/* Circular Navigation Controls - Left aligned above logo */}
       <div className="absolute bottom-24 left-4 z-40 flex flex-col space-y-3">

@@ -13,6 +13,7 @@ interface TheBoxProps {
   onModeSelect: (mode: 'sleep' | 'active') => void;
   currentSat: number;
   totalSats: number;
+  hasConfirmedArrival?: boolean;
 }
 
 export default function TheBox({
@@ -26,7 +27,8 @@ export default function TheBox({
   selectedMode,
   onModeSelect,
   currentSat,
-  totalSats
+  totalSats,
+  hasConfirmedArrival = false
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
 
