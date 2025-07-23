@@ -114,11 +114,12 @@ export default function TheBox({
                     Bekräfta din ankomst till: {passName}
                   </div>
                   <button
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 py-3 rounded-lg font-bold text-sm shadow-lg"
+                    className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold text-sm shadow-lg"
                     onClick={onConfirmArrival}
                     style={{ 
                       fontFamily: 'Rockwell, serif',
-                      paddingTop: '15px' // Move text down 3px from default 12px
+                      paddingTop: '18px', // Move text down 3px from default and increase height
+                      paddingBottom: '18px' // Increase bottom padding for bigger button
                     }}
                   >
                     Jag är framme och redo för jakt
