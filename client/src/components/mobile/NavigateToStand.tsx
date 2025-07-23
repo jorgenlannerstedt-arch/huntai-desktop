@@ -56,6 +56,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showHundforareAlert, setShowHundforareAlert] = useState(false);
   const [nearbyHundforare, setNearbyHundforare] = useState<string | null>(null);
   const [alertDismissed, setAlertDismissed] = useState(false);
+  const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
 
   // Initialize GPS location on component mount - always get location for marker display
   useEffect(() => {
@@ -72,6 +73,69 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setMapStyleType('outdoors');
     }
   }, [activeMode, mapStyleType]);
+
+  // Device orientation tracking for iPhone compass functionality
+  useEffect(() => {
+    let orientationSupported = false;
+    
+    const requestPermission = async () => {
+      try {
+        // Request permission for iOS 13+ devices
+        if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
+          const permission = await (DeviceOrientationEvent as any).requestPermission();
+          if (permission === 'granted') {
+            orientationSupported = true;
+            setCompassPermissionNeeded(false);
+            console.log('🧭 iOS device orientation permission granted');
+          } else {
+            setCompassPermissionNeeded(true);
+            console.log('🧭 iOS device orientation permission denied - showing button');
+          }
+        } else {
+          // For non-iOS devices or older iOS versions
+          orientationSupported = true;
+          console.log('🧭 Device orientation supported (non-iOS or older iOS)');
+        }
+      } catch (error) {
+        console.error('🧭 Error requesting device orientation permission:', error);
+      }
+    };
+
+    const handleOrientation = (event: DeviceOrientationEvent) => {
+      if (!orientationSupported) return;
+      
+      let heading = 0;
+      
+      // Use webkitCompassHeading for iOS Safari (more accurate)
+      if (typeof (event as any).webkitCompassHeading === 'number') {
+        heading = (event as any).webkitCompassHeading;
+      }
+      // Fallback to alpha for other browsers
+      else if (typeof event.alpha === 'number') {
+        heading = 360 - event.alpha; // Convert alpha to compass heading
+      }
+      
+      // Smooth heading changes to reduce jitter (only update if change > 3 degrees)
+      if (Math.abs(heading - deviceHeading) > 3) {
+        setDeviceHeading(heading);
+        console.log(`🧭 Device heading updated: ${Math.round(heading)}°`);
+      }
+    };
+
+    // Request permission and set up orientation listener
+    requestPermission().then(() => {
+      if (orientationSupported) {
+        window.addEventListener('deviceorientation', handleOrientation, true);
+        console.log('🧭 Device orientation listener added');
+      }
+    });
+
+    // Cleanup
+    return () => {
+      window.removeEventListener('deviceorientation', handleOrientation, true);
+      console.log('🧭 Device orientation listener removed');
+    };
+  }, [deviceHeading]);
 
   // Check for Hundförare proximity during active hunt mode
   useEffect(() => {
@@ -509,6 +573,32 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         >
           <MapPin className="w-6 h-6 text-gray-700" />
         </button>
+
+        {/* Compass Permission Button for iOS */}
+        {compassPermissionNeeded && (
+          <button
+            onClick={async () => {
+              try {
+                if (typeof (DeviceOrientationEvent as any)?.requestPermission === 'function') {
+                  const permission = await (DeviceOrientationEvent as any).requestPermission();
+                  if (permission === 'granted') {
+                    setCompassPermissionNeeded(false);
+                    console.log('🧭 iOS compass permission granted via button');
+                  }
+                }
+              } catch (error) {
+                console.error('🧭 Error requesting compass permission:', error);
+              }
+            }}
+            className="w-12 h-12 bg-orange-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all"
+            title="Enable compass for iPhone"
+          >
+            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12,6 12,12 16,14"/>
+            </svg>
+          </button>
+        )}
       </div>
 
       {/* Bottom Menu Bar - Your original navigation */}
