@@ -45,7 +45,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={MobileBasic} />
+      <Route path="/mobile" component={NavigateToStandPage} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/test-tracking">
