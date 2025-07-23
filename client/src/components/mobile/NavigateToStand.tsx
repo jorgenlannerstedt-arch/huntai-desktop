@@ -279,8 +279,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Circular Navigation Controls - Above logo as in your original design */}
-      <div className="absolute bottom-24 right-4 z-40 flex flex-col space-y-3">
+      {/* Circular Navigation Controls - Aligned with logo */}
+      <div className="absolute bottom-5 right-4 z-40 flex flex-col space-y-3">
         {/* Find My Location Button */}
         <button
           onClick={() => findMyLocation(true)}
