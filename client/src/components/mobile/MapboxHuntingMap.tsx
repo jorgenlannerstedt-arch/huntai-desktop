@@ -896,8 +896,10 @@ export default function MapboxHuntingMap({
   // Update wind direction from live weather data
   useEffect(() => {
     if (weatherData?.windDirection && activeMode) {
-      setWindDirection(weatherData.windDirection);
-      console.log('🌬️ Live wind direction updated:', weatherData.windDirection, 'degrees');
+      // Convert wind direction to scent direction (add 180 degrees to show where scent goes)
+      const scentDirection = (weatherData.windDirection + 180) % 360;
+      setWindDirection(scentDirection);
+      console.log('🌬️ Wind from:', weatherData.windDirection, '° → Scent travels to:', scentDirection, '°');
     }
   }, [weatherData, activeMode]);
 
