@@ -122,7 +122,7 @@ export default function TheBox({
                       paddingBottom: '18px' // Increase bottom padding for bigger button
                     }}
                   >
-                    Jag är framme och redo för jakt
+                    Jag är på plats och redo för jakt
                   </button>
                 </div>
               )}
