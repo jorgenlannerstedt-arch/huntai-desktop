@@ -58,15 +58,23 @@ export default function TheBox({
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
-          minHeight: isNavigatingToPass ? '120px' : '140px' // Compact sizes for minimal content
+          minHeight: isNavigatingToPass ? '120px' : '180px' // Welcome screen larger, navigation compact
         }}
       >
-        {/* Top bar with minimize button - minimal header */}
-        <div className="flex items-center justify-end px-4 py-2">
-          {/* Minimize button */}
+        {/* Top bar with minimize button */}
+        <div className="flex items-center justify-between px-4 py-3">
+          {/* Show hunt info only when not navigating */}
+          {!isNavigatingToPass && (
+            <div className="flex-1">
+              <h2 className="text-lg font-bold">{huntName}</h2>
+              <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • {passName}</p>
+            </div>
+          )}
+          
+          {/* Minimize button - aligned based on content */}
           <button
             onClick={toggleMinimize}
-            className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
+            className={`p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors ${!isNavigatingToPass ? 'self-center' : ''}`}
           >
             <ChevronUp className="w-6 h-6" />
           </button>
