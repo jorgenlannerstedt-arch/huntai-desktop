@@ -16,6 +16,7 @@ interface TheBoxProps {
   hasConfirmedArrival?: boolean;
   isNearPass?: boolean;
   onConfirmArrival?: () => void;
+  showModeSelection?: boolean;
 }
 
 export default function TheBox({
@@ -32,7 +33,8 @@ export default function TheBox({
   totalSats,
   hasConfirmedArrival = false,
   isNearPass = false,
-  onConfirmArrival
+  onConfirmArrival,
+  showModeSelection = false
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -90,8 +92,8 @@ export default function TheBox({
 
         {/* Content */}
         <div className="px-4 pb-4">
-          {/* Hunt started - Show mode selection */}
-          {huntMode === 'started' && hasConfirmedArrival && (
+          {/* Hunt started - Show mode selection after blink completes */}
+          {huntMode === 'started' && hasConfirmedArrival && showModeSelection && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="text-lg text-white font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
@@ -143,8 +145,8 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Distance display with chevron on same line when navigating and hunt not started */}
-          {isNavigatingToPass && huntMode === 'waiting' && (
+          {/* Distance display with chevron on same line when navigating and hunt not started, or hunt started but mode selection not shown yet */}
+          {isNavigatingToPass && (huntMode === 'waiting' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">

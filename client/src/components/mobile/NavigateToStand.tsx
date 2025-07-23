@@ -41,6 +41,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [hasConfirmedArrival, setHasConfirmedArrival] = useState(false);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [huntLeaderStarted, setHuntLeaderStarted] = useState(false);
+  const [showModeSelection, setShowModeSelection] = useState(false);
 
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
@@ -269,6 +270,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         totalSats={currentHunt.totalSats}
         hasConfirmedArrival={hasConfirmedArrival}
         isNearPass={isNearPass}
+        showModeSelection={showModeSelection}
         onConfirmArrival={() => {
           console.log('User confirmed arrival at pass');
           setHasConfirmedArrival(true);
@@ -290,6 +292,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log('[DEV] Hunt leader starting hunt');
               setHuntLeaderStarted(true);
               setHuntMode('started');
+              // Wait for blink animation to complete (2 seconds) before showing mode selection
+              setTimeout(() => {
+                setShowModeSelection(true);
+              }, 2000);
             }}
             style={{ fontFamily: 'Rockwell, serif' }}
           >
