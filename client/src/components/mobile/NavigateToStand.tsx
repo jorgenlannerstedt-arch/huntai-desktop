@@ -184,9 +184,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, [deviceHeading]);
 
-  // Auto-start GPS and set up continuous tracking
+  // Auto-start GPS and set up continuous tracking  
   useEffect(() => {
-    // Get location immediately on mount without centering map
+    // Get location immediately on mount
     findMyLocation(false);
     
     const gpsInterval = setInterval(() => {
@@ -196,7 +196,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }, 5000);
     
     return () => clearInterval(gpsInterval);
-  }, [sleepMode]); // Remove findMyLocation from deps to prevent excessive re-renders
+  }, [sleepMode]);
+
+  // Fit map to show both user location and target pass when both are available
+  useEffect(() => {
+    if (mapInstance && userLocation && s1PassLocation) {
+      try {
+        // Create bounds that include both user location and target pass
+        const bounds = new mapboxgl.LngLatBounds();
+        bounds.extend([userLocation.lng, userLocation.lat]);
+        bounds.extend([s1PassLocation.lng, s1PassLocation.lat]);
+        
+        // Fit map to bounds with padding for optimal view
+        mapInstance.fitBounds(bounds, {
+          padding: { top: 100, bottom: 200, left: 80, right: 80 },
+          maxZoom: 16 // Don't zoom too close
+        });
+      } catch (error) {
+        console.error('Error fitting bounds:', error);
+      }
+    }
+  }, [mapInstance, userLocation, s1PassLocation]);
 
   // Handle navigation to pass
   const handleNavigateToPass = () => {
@@ -238,7 +258,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         distanceToPass={distanceToPass}
         directionToPass={directionToPass}
         activeMode={activeMode}
-        showCompassElements={false}
+        showCompassElements={showTextLabels}
       />
       
       {/* GPS-Locked Distance Rings and Direction Cone */}
