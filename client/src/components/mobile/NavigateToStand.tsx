@@ -267,26 +267,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         currentSat={currentHunt.currentSat}
         totalSats={currentHunt.totalSats}
         hasConfirmedArrival={hasConfirmedArrival}
+        isNearPass={isNearPass}
+        onConfirmArrival={() => {
+          console.log('User confirmed arrival at pass');
+          setHasConfirmedArrival(true);
+          setIsNavigatingToPass(false);
+        }}
       />
 
 
 
-      {/* Arrival Confirmation Button - show when user is near pass */}
-      {isNavigatingToPass && isNearPass && !hasConfirmedArrival && (
-        <div className="absolute bottom-32 left-4 right-4 z-50">
-          <button
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-bold w-full text-lg shadow-lg"
-            onClick={() => {
-              console.log('User confirmed arrival at pass');
-              setHasConfirmedArrival(true);
-              setIsNavigatingToPass(false);
-            }}
-            style={{ fontFamily: 'Rockwell, serif' }}
-          >
-            Bekräfta ankomst till {currentHunt.passName}
-          </button>
-        </div>
-      )}
+
 
       {/* Dev button to test hunt start - only show after navigation to pass */}
       {huntMode === 'waiting' && selectedMode && (

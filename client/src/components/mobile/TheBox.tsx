@@ -14,6 +14,8 @@ interface TheBoxProps {
   currentSat: number;
   totalSats: number;
   hasConfirmedArrival?: boolean;
+  isNearPass?: boolean;
+  onConfirmArrival?: () => void;
 }
 
 export default function TheBox({
@@ -28,7 +30,9 @@ export default function TheBox({
   onModeSelect,
   currentSat,
   totalSats,
-  hasConfirmedArrival = false
+  hasConfirmedArrival = false,
+  isNearPass = false,
+  onConfirmArrival
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -88,18 +92,39 @@ export default function TheBox({
         <div className="px-4 pb-4">
           {/* Distance display with chevron on same line when navigating */}
           {isNavigatingToPass && (
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
-                <span className="text-2xl font-bold">{distanceToPass.toFixed(0)}m</span>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4">
+                  <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
+                  <span className="text-2xl font-bold">{distanceToPass.toFixed(0)}m</span>
+                </div>
+                {/* Minimize button inline with distance */}
+                <button
+                  onClick={toggleMinimize}
+                  className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
+                >
+                  <ChevronUp className="w-6 h-6" />
+                </button>
               </div>
-              {/* Minimize button inline with distance */}
-              <button
-                onClick={toggleMinimize}
-                className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
-              >
-                <ChevronUp className="w-6 h-6" />
-              </button>
+              
+              {/* Arrival confirmation section */}
+              {isNearPass && !hasConfirmedArrival && onConfirmArrival && (
+                <div className="space-y-2">
+                  <div className="text-sm text-gray-300" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Bekräfta din ankomst till: {passName}
+                  </div>
+                  <button
+                    className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 py-3 rounded-lg font-bold text-sm shadow-lg"
+                    onClick={onConfirmArrival}
+                    style={{ 
+                      fontFamily: 'Rockwell, serif',
+                      paddingTop: '15px' // Move text down 3px from default 12px
+                    }}
+                  >
+                    Jag är framme och redo för jakt
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
