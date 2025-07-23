@@ -112,8 +112,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
         style={{
           left: `${screenPosition.x}px`,
           top: `${screenPosition.y}px`,
-          transform: `translate(-50%, -50%) ${isNavigatingToPass ? 'perspective(600px) rotateX(45deg) scale(0.85)' : ''}`,
-          transformStyle: 'preserve-3d',
+          transform: 'translate(-50%, -50%)',
           zIndex: 25
         }}
       >
