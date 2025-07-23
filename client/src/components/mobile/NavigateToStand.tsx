@@ -55,8 +55,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     {
       id: 1,
       name: "Lars Andersson",
-      lat: 59.285876, // Same as S1 for testing - should trigger immediately
-      lng: 18.395489,
+      lat: 59.285776, // About 70m south of S1 for realistic testing
+      lng: 18.395389,
       role: "Hundförare"
     }
   ];
@@ -422,8 +422,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
     console.log('Nearby Hundförare:', nearby);
     setNearbyHundforare(nearby);
-    setShowSafetyWarning(nearby.length > 0);
-  }, [userLocation, activeMode]);
+    // Only show warning if there are nearby Hundförare AND warning hasn't been manually dismissed
+    if (nearby.length > 0 && !showSafetyWarning) {
+      setShowSafetyWarning(true);
+    } else if (nearby.length === 0) {
+      setShowSafetyWarning(false); // Auto-hide when out of range
+    }
+  }, [userLocation, activeMode, showSafetyWarning]);
 
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
@@ -533,12 +538,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Separate Safety Warning Box */}
       {showSafetyWarning && nearbyHundforare.length > 0 && (
-        <div className="absolute top-28 left-4 right-4 bg-red-600 bg-opacity-80 backdrop-blur-sm text-white px-4 py-3 rounded-lg z-[1001] shadow-lg">
+        <div className="absolute top-28 left-4 right-4 bg-red-600 bg-opacity-40 backdrop-blur-sm text-white px-4 py-3 rounded-lg z-[1001] shadow-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <span className="text-lg">⚠️</span>
               <span className="text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
-                Hundförare i närheten: {nearbyHundforare[0]}
+                Hundförare i närheten
               </span>
             </div>
             <button
