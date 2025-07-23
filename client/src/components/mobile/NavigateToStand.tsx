@@ -30,6 +30,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | 'waiting_active' | 'waiting_sleep' | null>(null);
+  const [sleepMode, setSleepMode] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
@@ -50,11 +51,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [windSpeed, setWindSpeed] = useState(3.2);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
-  // Initialize GPS location on component mount
+  // Initialize GPS location on component mount (disabled in sleep mode)
   useEffect(() => {
-    console.log('📍 Initializing GPS location...');
-    findMyLocation(false); // Get initial location without centering map
-  }, []);
+    if (!sleepMode) {
+      console.log('📍 Initializing GPS location...');
+      findMyLocation(false); // Get initial location without centering map
+    }
+  }, [sleepMode]);
 
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
@@ -106,9 +109,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
-  // SAFETY: Calculate distance and direction with comprehensive error handling
+  // SAFETY: Calculate distance and direction with comprehensive error handling (disabled in sleep mode)
   useEffect(() => {
-    if (!isNavigatingToPass) {
+    if (!isNavigatingToPass || sleepMode) {
       setDistanceToPass(0);
       setDirectionToPass(0);
       return;
@@ -170,9 +173,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.error('Distance calculation error:', error);
       // Keep previous values rather than crashing
     }
-  }, [isNavigatingToPass, userLocation, s1PassLocation]);
+  }, [isNavigatingToPass, userLocation, s1PassLocation, sleepMode, simulateNearPass]);
 
   const findMyLocation = (centerMap = true) => {
+    // Don't update GPS location when in sleep mode
+    if (sleepMode) {
+      console.log('GPS disabled in sleep mode');
+      return;
+    }
+    
     console.log('Find My Location button clicked, centerMap:', centerMap);
     
     // SAFETY: Check geolocation availability
@@ -265,6 +274,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         onModeSelect={(mode) => {
           setSelectedMode(mode);
           setButtonChoice(mode);
+          // Enter sleep mode if "Stör ej" is selected
+          if (mode === 'sleep') {
+            setSleepMode(true);
+          }
         }}
         currentSat={currentHunt.currentSat}
         totalSats={currentHunt.totalSats}
@@ -397,6 +410,47 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </svg>
         </button>
       </div>
+
+      {/* Full-screen sleep mode overlay */}
+      {sleepMode && (
+        <div 
+          className="absolute inset-0 z-[9999] flex flex-col items-center justify-center"
+          style={{
+            background: '#452f19',
+            height: '100vh',
+            width: '100vw',
+            top: 0,
+            left: 0
+          }}
+        >
+          {/* Camo background pattern */}
+          <div 
+            className="absolute inset-0 opacity-20"
+            style={{
+              backgroundImage: `url(${CammoBackground})`,
+              backgroundSize: 'cover',
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center'
+            }}
+          />
+          
+          {/* Wake up button at bottom center */}
+          <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2">
+            <button
+              onClick={() => setSleepMode(false)}
+              className="p-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+            >
+              <ChevronUp className="w-8 h-8 text-white" />
+            </button>
+            <div 
+              className="text-white text-sm text-center"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              Väck skärmen
+            </div>
+          </div>
+        </div>
+      )}
     </div>
     </ErrorBoundary>
   );
