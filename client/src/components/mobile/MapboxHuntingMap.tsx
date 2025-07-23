@@ -917,14 +917,25 @@ export default function MapboxHuntingMap({
           pointer-events: none;
         ">
           <svg width="${containerSize}" height="${containerSize}" viewBox="0 0 ${containerSize} ${containerSize}" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="windConeGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.4"/>
+                <stop offset="80%" stop-color="#fbbf24" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="windConeStroke" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/>
+                <stop offset="80%" stop-color="#fbbf24" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
             <path 
               d="M${containerSize/2} ${containerSize/2} 
                  L${containerSize/2 - windConeWidth/2} ${containerSize/2 - windConeLength}
                  Q${containerSize/2} ${containerSize/2 - windConeLength - 4} ${containerSize/2 + windConeWidth/2} ${containerSize/2 - windConeLength}
                  Z" 
-              fill="#fbbf24" 
-              opacity="0.4"
-              stroke="#fbbf24"
+              fill="url(#windConeGradient)" 
+              stroke="url(#windConeStroke)"
               stroke-width="1"
             />
           </svg>
