@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Moon, Activity } from 'lucide-react';
 import { useState } from 'react';
 
 interface TheBoxProps {
@@ -123,7 +123,10 @@ export default function TheBox({
                     paddingBottom: '18px'
                   }}
                 >
-                  Stör ej
+                  <div className="flex items-center justify-center space-x-2">
+                    <Moon className="w-5 h-5" />
+                    <span>Stör ej</span>
+                  </div>
                 </button>
                 
                 <button
@@ -139,7 +142,10 @@ export default function TheBox({
                     paddingBottom: '18px'
                   }}
                 >
-                  Visa aktivitet
+                  <div className="flex items-center justify-center space-x-2">
+                    <Activity className="w-5 h-5" />
+                    <span>Visa aktivitet</span>
+                  </div>
                 </button>
               </div>
             </div>

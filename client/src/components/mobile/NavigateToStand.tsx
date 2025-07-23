@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle } from 'lucide-react';
+import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle, Moon, Activity } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -339,8 +339,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
       )}
 
-      {/* Circular Navigation Controls - Left aligned above logo */}
-      <div className="absolute bottom-24 left-4 z-40 flex flex-col space-y-4">
+      {/* Circular Navigation Controls - Left aligned above logo - always visible and clickable */}
+      <div className="absolute bottom-24 left-4 z-[9000] flex flex-col space-y-4">
         {/* Find My Location Button */}
         <button
           onClick={() => findMyLocation(true)}
