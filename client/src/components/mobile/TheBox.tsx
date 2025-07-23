@@ -52,7 +52,7 @@ export default function TheBox({
       <div 
         className="w-full text-white transition-all duration-300"
         style={{
-          backgroundColor: 'rgba(0, 0, 0, 0.9)', // Dark background
+          backgroundColor: 'rgba(64, 64, 64, 0.9)', // Dark grey background
           paddingTop: '48px', // Safe spacing from dynamic island
           minHeight: '180px'
         }}
