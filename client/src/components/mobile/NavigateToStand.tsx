@@ -48,18 +48,63 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
-  // Wind data states
+  // Wind data states - now using live data
   const [windDirection, setWindDirection] = useState(45);
   const [windSpeed, setWindSpeed] = useState(3.2);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
-  // Initialize GPS location on component mount - always get location for marker display
+  // Fetch real weather data for wind information
+  const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
+    if (weatherLoading) return;
+    
+    console.log('🌤️ Fetching live wind data for:', { lat, lng });
+    setWeatherLoading(true);
+    try {
+      const response = await fetch(`/api/weather?lat=${lat}&lng=${lng}`);
+      if (response.ok) {
+        const weatherData = await response.json();
+        console.log('🌤️ Weather data received:', weatherData);
+        if (weatherData.wind) {
+          const newWindDirection = weatherData.wind.deg || 45;
+          const newWindSpeed = weatherData.wind.speed || 3.2;
+          console.log('🌬️ Wind update:', { direction: newWindDirection, speed: newWindSpeed });
+          setWindDirection(newWindDirection);
+          setWindSpeed(newWindSpeed);
+        }
+      } else {
+        console.warn('🌤️ Weather API response not OK:', response.status);
+      }
+    } catch (error) {
+      console.error('🌤️ Failed to fetch weather data:', error);
+    } finally {
+      setWeatherLoading(false);
+    }
+  }, [weatherLoading]);
+
+  // Initialize GPS location and fetch weather data
   useEffect(() => {
     if (!sleepMode) {
       console.log('📍 Initializing GPS location for immediate marker display...');
       findMyLocation(false); // Get initial location without centering map - ensures red cone appears immediately
     }
   }, [sleepMode]);
+
+  // Fetch weather data when user location is available
+  useEffect(() => {
+    if (userLocation && !sleepMode) {
+      console.log('🌤️ User location available, fetching weather data...');
+      fetchWeatherData(userLocation.lat, userLocation.lng);
+      
+      // Set up interval to update weather every 5 minutes
+      const weatherInterval = setInterval(() => {
+        if (userLocation && !sleepMode) {
+          fetchWeatherData(userLocation.lat, userLocation.lng);
+        }
+      }, 300000); // 5 minutes
+      
+      return () => clearInterval(weatherInterval);
+    }
+  }, [userLocation, sleepMode, fetchWeatherData]);
 
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
@@ -264,6 +309,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         directionToPass={directionToPass}
         activeMode={activeMode}
         showCompassElements={showTextLabels} // Use showLabels to control compass elements in active mode
+        windDirection={windDirection}
+        windSpeed={windSpeed}
       />
       
       {/* Active Hunt Mode Interface */}
@@ -273,8 +320,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           passName={currentHunt.passName}
           userName={currentHunt.userName}
           huntName={currentHunt.huntName}
-          windDirection={270} // Mock wind direction - replace with real data
-          windSpeed={3.5} // Mock wind speed - replace with real data
+          windDirection={windDirection} // Live wind direction from weather API
+          windSpeed={windSpeed} // Live wind speed from weather API
           onShotDetected={(position) => {
             console.log('Shot detected at:', position);
             // Handle shot detection
