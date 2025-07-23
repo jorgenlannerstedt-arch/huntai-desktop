@@ -339,7 +339,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const handleDevActiveHunt = () => {
-    // Move user very close to S1 pass for active hunt (5m away)
+    // Move user very close to S1 pass and trigger full hunt workflow
     const nearS1Location = {
       lat: s1PassLocation.lat + 0.00005, // About 5m north of S1
       lng: s1PassLocation.lng + 0.00002  // About 2m east of S1
@@ -348,10 +348,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setUserLocation(nearS1Location);
     setSimulateNearPass(true);
     setIsNearPass(true);
+    setHasConfirmedArrival(true); // Auto-confirm arrival
     setDistanceToPass(5);
-    setHuntMode('started');
-    setActiveMode(true);
-    setMapStyleType('outdoors');
+    setHuntMode('started'); // Start the hunt
+    setSelectedMode(null); // Reset mode selection to show buttons
+    setActiveMode(false); // Don't skip to active mode
+    setMapStyleType('light'); // Keep light map until mode selected
     
     // Update map to show new location
     if (mapInstance) {
@@ -361,7 +363,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       });
     }
     
-    // console.log('DEV: Moving user near S1 and starting active hunt');
+    // console.log('DEV: Starting hunt workflow with mode selection buttons');
   };
 
   // Handle arrival confirmation
