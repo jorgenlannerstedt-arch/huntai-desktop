@@ -904,27 +904,19 @@ export default function MapboxHuntingMap({
       
       const windConeHTML = activeMode ? `
           <!-- Wind direction cone - only in active mode -->
-          <div style="
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            width: 200px;
-            height: 200px;
-            transform: translate(-50%, -50%) rotate(${windDirection}deg);
-            z-index: 10;
-            pointer-events: none;
-          ">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Wind cone extending to 50m ring with rounded arc tip -->
-              <path 
-                d="M100 100 L88 50 A12 12 0 0 1 112 50 Z" 
-                fill="#fbbf24" 
-                opacity="0.4"
-                stroke="#fbbf24"
-                stroke-width="1"
-              />
-            </svg>
-          </div>
+          <div 
+            style="
+              position: absolute;
+              left: -${radius50m}px;
+              top: -${radius50m}px;
+              width: ${radius50m * 2}px;
+              height: ${radius50m * 2}px;
+              background: conic-gradient(from ${windDirection - 22.5}deg, rgba(251, 191, 36, 0.4) 0deg, rgba(251, 191, 36, 0.4) 45deg, transparent 45deg);
+              border-radius: 50%;
+              z-index: 10;
+              pointer-events: none;
+            "
+          ></div>
       ` : '';
       
       if (activeMode) {
