@@ -1114,12 +1114,12 @@ export default function MapboxHuntingMap({
 
 
   return (
-    <div className={`relative ${className}`} style={{ backgroundColor: '#1f2937' }}>
+    <div className={`relative w-full h-full ${className}`} style={{ backgroundColor: '#1f2937' }}>
       {/* Map container */}
       <div 
         ref={mapContainer} 
         className="w-full h-full"
-        style={{ minHeight: '100vh' }}
+        style={{ width: '100vw', height: '100vh', minHeight: '100vh', minWidth: '100vw' }}
       />
       
       {/* CompassOverlay disabled to prevent duplicate GPS markers - handled in NavigateToStand */}

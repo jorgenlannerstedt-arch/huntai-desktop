@@ -559,7 +559,11 @@ export default function MobileApp() {
 
   // Navigate to Stand screen (Navigera till S1)
   if (currentScreen === 'navigate-to-stand') {
-    return <NavigateToStand />;
+    return (
+      <div className="w-full h-screen overflow-hidden">
+        <NavigateToStand />
+      </div>
+    );
   }
 
   // Authenticated user screen - navigation options
