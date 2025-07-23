@@ -879,14 +879,16 @@ export default function MapboxHuntingMap({
 
 
 
-  // User location marker - simplified approach without heavy throttling  
+  // User location marker - stable approach with proper updates
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
-      // Simple approach: remove old, add new without DOM queries
+      // If marker exists, just update its position
       if (userLocationMarkerRef.current) {
-        userLocationMarkerRef.current.remove();
+        userLocationMarkerRef.current.setLngLat([userLocation.lng, userLocation.lat]);
+        return;
       }
 
+      // Create new marker only if it doesn't exist
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
       markerElement.style.zIndex = '9999';
@@ -906,12 +908,45 @@ export default function MapboxHuntingMap({
         .addTo(map.current);
       
       // Force high z-index on the marker container after it's added
-      const markerContainer = markerElement.parentElement;
-      if (markerContainer) {
-        markerContainer.style.zIndex = '9999';
-      }
+      setTimeout(() => {
+        const markerContainer = markerElement.parentElement;
+        if (markerContainer) {
+          markerContainer.style.zIndex = '9999';
+        }
+      }, 100);
     }
   }, [userLocation?.lat, userLocation?.lng, mapLoaded]);
+
+  // Ensure marker stays visible during map movements
+  useEffect(() => {
+    if (!map.current || !userLocationMarkerRef.current) return;
+
+    const handleMapMove = () => {
+      // Ensure marker remains visible and properly positioned
+      if (userLocationMarkerRef.current && userLocation) {
+        const markerElement = userLocationMarkerRef.current.getElement();
+        if (markerElement) {
+          const markerContainer = markerElement.parentElement;
+          if (markerContainer) {
+            markerContainer.style.zIndex = '9999';
+            markerContainer.style.visibility = 'visible';
+          }
+        }
+      }
+    };
+
+    map.current.on('move', handleMapMove);
+    map.current.on('zoom', handleMapMove);
+    map.current.on('drag', handleMapMove);
+
+    return () => {
+      if (map.current) {
+        map.current.off('move', handleMapMove);
+        map.current.off('zoom', handleMapMove);
+        map.current.off('drag', handleMapMove);
+      }
+    };
+  }, [userLocation, mapLoaded]);
 
   // Device orientation - direct compass update without state changes
   useEffect(() => {
