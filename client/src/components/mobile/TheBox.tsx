@@ -58,20 +58,15 @@ export default function TheBox({
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
-          minHeight: isNavigatingToPass ? '140px' : '180px' // Smaller when navigating
+          minHeight: isNavigatingToPass ? '120px' : '140px' // Compact sizes for minimal content
         }}
       >
-        {/* Top bar with minimize button */}
-        <div className="flex items-center justify-between px-4 py-3">
-          <div className="flex-1">
-            <h2 className="text-lg font-bold">{huntName}</h2>
-            <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • {passName}</p>
-          </div>
-          
-          {/* Minimize button - aligned with header middle */}
+        {/* Top bar with minimize button - minimal header */}
+        <div className="flex items-center justify-end px-4 py-2">
+          {/* Minimize button */}
           <button
             onClick={toggleMinimize}
-            className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors self-center"
+            className="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors"
           >
             <ChevronUp className="w-6 h-6" />
           </button>
@@ -87,8 +82,8 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Navigation button or mode selection */}
-          {!isNavigatingToPass ? (
+          {/* Navigation button */}
+          {!isNavigatingToPass && (
             <button
               onClick={onNavigateToPass}
               className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 px-4 rounded-lg font-bold transition-colors"
@@ -96,37 +91,6 @@ export default function TheBox({
             >
               Navigera till {passName}
             </button>
-          ) : huntMode === 'waiting' ? (
-            selectedMode ? (
-              <div className="text-center">
-                <p className="text-sm text-gray-300 mb-2">Valt läge:</p>
-                <p className="text-lg font-bold">
-                  {selectedMode === 'sleep' ? 'Stör ej' : 'Visa aktivitet'}
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <p className="text-sm text-gray-300 text-center mb-3">Välj läge:</p>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => onModeSelect('sleep')}
-                    className="bg-gray-700 hover:bg-gray-600 text-white py-2 px-3 rounded font-bold transition-colors"
-                  >
-                    Stör ej
-                  </button>
-                  <button
-                    onClick={() => onModeSelect('active')}
-                    className="bg-blue-600 hover:bg-blue-500 text-white py-2 px-3 rounded font-bold transition-colors"
-                  >
-                    Visa aktivitet
-                  </button>
-                </div>
-              </div>
-            )
-          ) : (
-            <div className="text-center">
-              <p className="text-lg font-bold text-green-400">Jakten har startat</p>
-            </div>
           )}
         </div>
       </div>
