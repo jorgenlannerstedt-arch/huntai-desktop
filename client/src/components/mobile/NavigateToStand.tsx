@@ -248,12 +248,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         deviceHeading={deviceHeading}
       />
 
-      {/* Circular Control Buttons - Left Side Vertical Layout */}
-      <div className="absolute left-4 z-30" style={{ top: '100px' }}>
+      {/* Circular Control Buttons - Above Logo */}
+      <div className="absolute left-4 bottom-24 z-30">
         <div className="flex flex-col space-y-3">
           {/* Eye/Labels Toggle */}
           <button
-            onClick={() => setShowTextLabels(!showTextLabels)}
+            onClick={() => {
+              console.log('Eye button clicked, current showTextLabels:', showTextLabels);
+              setShowTextLabels(!showTextLabels);
+            }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
             {showTextLabels ? (
@@ -266,10 +269,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           {/* Map Style Toggle */}
           <button
             onClick={() => {
+              console.log('Map style button clicked, current:', mapStyleType);
               const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
               const currentIndex = styles.indexOf(mapStyleType);
               const nextIndex = (currentIndex + 1) % styles.length;
               setMapStyleType(styles[nextIndex]);
+              console.log('New map style:', styles[nextIndex]);
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
@@ -280,7 +285,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
           {/* Find My Location */}
           <button
-            onClick={() => findMyLocation(true)}
+            onClick={() => {
+              console.log('Find location button clicked');
+              findMyLocation(true);
+            }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
             <MapPin className="w-6 h-6 text-gray-700" />
@@ -294,6 +302,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           huntName={currentHunt.name}
           passName={currentHunt.passName}
           userName={currentHunt.userName}
+          currentSat={currentHunt.currentSat}
+          totalSats={currentHunt.totalSats}
           distanceToPass={distanceToPass}
           isNavigatingToPass={isNavigatingToPass}
           onNavigateToPass={handleNavigateToPass}
@@ -308,11 +318,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setActiveMode(true);
               setMapStyleType('outdoors');
             }
-          }}
-          onHuntStart={() => {
-            setHuntMode('started');
-            setActiveMode(true);
-            setMapStyleType('outdoors');
           }}
         />
       )}
