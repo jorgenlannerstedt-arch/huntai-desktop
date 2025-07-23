@@ -66,7 +66,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
           console.error('GPS compass positioning error:', error);
           // Keep last known position rather than crashing
         }
-      }, 50); // 50ms throttle for performance
+      }, 200); // Increased to 200ms throttle to reduce map updates and blinking
     };
 
     // Update position when map moves or user location changes
@@ -984,7 +984,7 @@ export default function MapboxHuntingMap({
           width: ${containerSize}px;
           height: ${containerSize}px;
           transform: translate(-50%, -50%) rotate(${animatedWindDirection}deg);
-          transition: ${isWindConeFirstTime ? 'none' : 'transform 0.3s ease'};  /* Smooth transitions after initial animation */
+          transition: ${isWindConeFirstTime ? 'none' : 'transform 0.8s ease'};  /* Longer, smoother transitions to reduce blinking */
           z-index: 10;
           pointer-events: none;
         ">
@@ -1106,7 +1106,7 @@ export default function MapboxHuntingMap({
       // Update wind cone after marker is added
       setTimeout(() => updateWindCone(), 100);
     }
-  }, [userLocation, deviceHeading, mapLoaded, activeMode, updateWindCone]);
+  }, [userLocation, mapLoaded, activeMode]); // Removed updateWindCone and deviceHeading to reduce updates
 
   // Use parent component's device orientation instead of internal tracking
   useEffect(() => {
