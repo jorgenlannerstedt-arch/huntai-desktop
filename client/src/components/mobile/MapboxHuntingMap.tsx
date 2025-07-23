@@ -908,84 +908,103 @@ export default function MapboxHuntingMap({
             position: absolute;
             top: 12px;
             left: 12px;
-            width: 200px;
-            height: 200px;
+            width: 120px;
+            height: 120px;
             transform: translate(-50%, -50%) rotate(${windDirection}deg);
             z-index: 10;
             pointer-events: none;
             overflow: hidden;
           ">
-            <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Chevron 1 - starts at center, animates outward -->
-              <path d="M90 100 L100 90 L110 100" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.8">
+            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Chevron 1 - random offset left -->
+              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
                 <animateTransform
                   attributeName="transform"
                   type="translate"
-                  values="0,0; 0,-80"
-                  dur="2s"
+                  values="0,0; -2,-50"
+                  dur="4s"
                   repeatCount="indefinite"
                 />
                 <animate
                   attributeName="opacity"
-                  values="0.8; 0"
-                  dur="2s"
+                  values="0.6; 0"
+                  dur="4s"
                   repeatCount="indefinite"
                 />
               </path>
               
-              <!-- Chevron 2 - delayed start -->
-              <path d="M90 100 L100 90 L110 100" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.8">
+              <!-- Chevron 2 - random offset right -->
+              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
                 <animateTransform
                   attributeName="transform"
                   type="translate"
-                  values="0,0; 0,-80"
-                  dur="2s"
-                  begin="0.5s"
+                  values="0,0; 3,-50"
+                  dur="4.2s"
+                  begin="0.8s"
                   repeatCount="indefinite"
                 />
                 <animate
                   attributeName="opacity"
-                  values="0.8; 0"
-                  dur="2s"
-                  begin="0.5s"
+                  values="0.6; 0"
+                  dur="4.2s"
+                  begin="0.8s"
                   repeatCount="indefinite"
                 />
               </path>
               
-              <!-- Chevron 3 - more delayed -->
-              <path d="M90 100 L100 90 L110 100" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.8">
+              <!-- Chevron 3 - random offset center -->
+              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
                 <animateTransform
                   attributeName="transform"
                   type="translate"
-                  values="0,0; 0,-80"
-                  dur="2s"
-                  begin="1s"
+                  values="0,0; 0,-50"
+                  dur="3.8s"
+                  begin="1.6s"
                   repeatCount="indefinite"
                 />
                 <animate
                   attributeName="opacity"
-                  values="0.8; 0"
-                  dur="2s"
-                  begin="1s"
+                  values="0.6; 0"
+                  dur="3.8s"
+                  begin="1.6s"
                   repeatCount="indefinite"
                 />
               </path>
               
-              <!-- Chevron 4 - most delayed -->
-              <path d="M90 100 L100 90 L110 100" stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.8">
+              <!-- Chevron 4 - random offset far left -->
+              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
                 <animateTransform
                   attributeName="transform"
                   type="translate"
-                  values="0,0; 0,-80"
-                  dur="2s"
-                  begin="1.5s"
+                  values="0,0; -4,-50"
+                  dur="4.5s"
+                  begin="2.4s"
                   repeatCount="indefinite"
                 />
                 <animate
                   attributeName="opacity"
-                  values="0.8; 0"
-                  dur="2s"
-                  begin="1.5s"
+                  values="0.6; 0"
+                  dur="4.5s"
+                  begin="2.4s"
+                  repeatCount="indefinite"
+                />
+              </path>
+              
+              <!-- Chevron 5 - random offset far right -->
+              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
+                <animateTransform
+                  attributeName="transform"
+                  type="translate"
+                  values="0,0; 5,-50"
+                  dur="3.6s"
+                  begin="3.2s"
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="opacity"
+                  values="0.6; 0"
+                  dur="3.6s"
+                  begin="3.2s"
                   repeatCount="indefinite"
                 />
               </path>
