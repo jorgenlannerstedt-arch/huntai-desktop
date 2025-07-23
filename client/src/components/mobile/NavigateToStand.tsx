@@ -264,9 +264,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         activeMode={activeMode}
       />
       
-      {/* Pass indicator in active mode - upper corner */}
+      {/* Pass indicator in active mode - positioned below status bar */}
       {activeMode && (
-        <div className="absolute top-4 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
+        <div className="absolute top-16 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Pass: {currentHunt.passName}
           </span>
