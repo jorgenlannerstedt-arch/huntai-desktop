@@ -207,7 +207,8 @@ function GPSLockedCompassComponent({
           <div
             className="absolute pointer-events-none"
             style={{
-              transform: `rotate(${directionToPass}deg)`,
+              // Convert geographic bearing to CSS rotation (North = -90°, East = 0°, South = 90°, West = 180°)
+              transform: `rotate(${directionToPass - 90}deg)`,
               transformOrigin: 'center center',
             }}
           >
