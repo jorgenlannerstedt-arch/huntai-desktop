@@ -1028,12 +1028,36 @@ export default function MapboxHuntingMap({
     }
   }, [mapStyle, mapLoaded]);
 
+  // Re-add property data when hideCurrentStand changes to handle S1 visibility
+  useEffect(() => {
+    if (map.current && mapLoaded) {
+      console.log('🔄 Updating property display due to hideCurrentStand change:', hideCurrentStand);
+      addPropertyToMap(bergvikProperty);
+      // Re-add hunters to ensure they're still visible
+      setTimeout(() => {
+        addHuntersToMap();
+      }, 100);
+    }
+  }, [hideCurrentStand, mapLoaded]);
+
 
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
 
     try {
+      // Clean up existing S1 markers and labels when hideCurrentStand changes
+      const existingS1Markers = document.querySelectorAll('.s1-marker, .jaktpass-label');
+      existingS1Markers.forEach(marker => {
+        // Find the mapbox marker container and remove it
+        let element = marker as Element;
+        while (element && !element.classList.contains('mapboxgl-marker')) {
+          element = element.parentElement!;
+        }
+        if (element) {
+          element.remove();
+        }
+      });
       // Add property boundary if available
       if (property.boundaries && property.boundaries.length > 0) {
         const coordinates = property.boundaries.map((point: any) => [point.longitude, point.latitude]);
@@ -1102,7 +1126,17 @@ export default function MapboxHuntingMap({
         property.huntingStands.forEach((stand: any) => {
           // Only show S1 stand with orange marker matching button color
           if (stand.name === 'S1') {
-            new mapboxgl.Marker({ color: '#f97316' }) // Orange-500 matching button
+            const s1MarkerElement = document.createElement('div');
+            s1MarkerElement.className = 's1-marker';
+            s1MarkerElement.style.backgroundColor = '#f97316';
+            s1MarkerElement.style.width = '14px';
+            s1MarkerElement.style.height = '14px';
+            s1MarkerElement.style.borderRadius = '50% 50% 50% 0';
+            s1MarkerElement.style.transform = 'rotate(-45deg)';
+            s1MarkerElement.style.border = '2px solid white';
+            s1MarkerElement.style.boxShadow = '0 2px 4px rgba(0,0,0,0.3)';
+
+            new mapboxgl.Marker({ element: s1MarkerElement })
               .setLngLat([stand.longitude, stand.latitude])
               .setPopup(new mapboxgl.Popup().setHTML(`
                 <div class="p-2">
@@ -1112,7 +1146,7 @@ export default function MapboxHuntingMap({
               `))
               .addTo(map.current!);
 
-            // Always add S1 pass name label (independent of showLabels prop)
+            // Always add S1 pass name label (independent of showLabels prop) - only when not hiding current stand
             const labelElement = document.createElement('div');
             labelElement.className = 'jaktpass-label';
             labelElement.innerHTML = `
