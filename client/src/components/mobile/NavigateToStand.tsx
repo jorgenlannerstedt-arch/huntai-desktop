@@ -125,9 +125,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   console.log('NavigateToStand: About to render with full interface, currentHunt:', currentHunt);
   
-  // Full mobile hunting interface
+  // Full mobile hunting interface  
   return (
-    <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: 'calc(100vh - 80px)', marginTop: '80px' }}>
+    <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: '100vh' }}>
       {/* Mapbox Hunt Map Component */}
       <MapboxHuntingMap 
         userLocation={userLocation}
@@ -148,26 +148,55 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         onNavigateToPass={handleNavigateToPass}
       />
 
-      {/* Status overlay for debugging */}
-      <div className="absolute top-4 left-4 right-4 z-50 pointer-events-none">
-        <div className="bg-black/60 text-white p-2 rounded text-xs">
-          <div>Hunt: {huntMode} | Mode: {selectedMode || 'none'}</div>
+      {/* Status overlay for debugging - only show when needed */}
+      {huntMode !== 'waiting' && (
+        <div className="absolute top-4 left-4 right-4 z-50 pointer-events-none">
+          <div className="bg-black/60 text-white p-2 rounded text-xs">
+            <div>Hunt: {huntMode} | Mode: {selectedMode || 'none'}</div>
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Dev button to test hunt start */}
-      <div className="absolute bottom-20 left-4 right-4 z-50">
+      {/* Dev button to test hunt start - only show after navigation to pass */}
+      {huntMode === 'waiting' && selectedMode && (
+        <div className="absolute bottom-24 left-4 right-4 z-50">
+          <button
+            className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded font-bold w-full"
+            onClick={() => {
+              console.log('Starting hunt for testing');
+              setHuntMode('started');
+              setButtonChoice(null);
+              setSelectedMode(null);
+            }}
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            [DEV] Start Hunt
+          </button>
+        </div>
+      )}
+
+      {/* Bottom Menu Bar - Your original navigation */}
+      <div 
+        className="absolute bottom-0 left-0 right-0 h-20 flex items-center justify-between px-4 z-30"
+        style={{ backgroundColor: '#EFEDDE' }}
+      >
+        {/* Logo */}
+        <div className="flex items-center">
+          <img 
+            src="/attached_assets/Figma/Huntbase_liggande.svg"
+            alt="Huntbase"
+            className="h-10 w-auto"
+          />
+        </div>
+
+        {/* Menu Toggle */}
         <button
-          className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded font-bold w-full"
-          onClick={() => {
-            console.log('Starting hunt for testing');
-            setHuntMode('started');
-            setButtonChoice(null);
-            setSelectedMode(null);
-          }}
-          style={{ fontFamily: 'Rockwell, serif' }}
+          onClick={() => console.log('Menu button clicked - slide up menu to be implemented')}
+          className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors"
         >
-          [DEV] Start Hunt
+          <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+          </svg>
         </button>
       </div>
     </div>
