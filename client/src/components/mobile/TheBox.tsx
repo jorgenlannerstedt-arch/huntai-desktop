@@ -75,7 +75,7 @@ export default function TheBox({
           {!isNavigatingToPass && (
             <div className="flex-1">
               <h2 className="text-lg font-bold">{huntName}</h2>
-              <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • {passName}</p>
+              <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • <span className="font-bold">{passName}</span></p>
             </div>
           )}
           
