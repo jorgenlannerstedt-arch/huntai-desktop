@@ -320,7 +320,7 @@ const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 if (!MAPBOX_TOKEN) {
   console.error('❌ MAPBOX TOKEN MISSING - Check .env file for VITE_MAPBOX_ACCESS_TOKEN');
 } else {
-  console.log('✅ Mapbox token available, length:', MAPBOX_TOKEN.length);
+
 }
 
 // Bergvik coordinates (actual from database)
@@ -847,7 +847,7 @@ export default function MapboxHuntingMap({
 
       // Add event listeners
       map.current.on('load', () => {
-        console.log('✅ Mapbox map loaded successfully!');
+
         setMapLoaded(true);
         
         // Add Bergvik property data
@@ -1016,7 +1016,7 @@ export default function MapboxHuntingMap({
   // Re-add property data when hideCurrentStand changes to handle S1 visibility
   useEffect(() => {
     if (map.current && mapLoaded) {
-      console.log('🔄 Updating property display due to hideCurrentStand change:', hideCurrentStand);
+
       addPropertyToMap(bergvikProperty);
       // Re-add hunters to ensure they're still visible
       setTimeout(() => {
