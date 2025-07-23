@@ -179,13 +179,6 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
               stroke="rgba(239, 68, 68, 1)"
               strokeWidth="1"
             />
-            {/* White tail pointing backward */}
-            <path
-              d="M30 55 L26 35 L34 35 Z"
-              fill="rgba(255, 255, 255, 0.6)"
-              stroke="rgba(255, 255, 255, 0.8)"
-              strokeWidth="1"
-            />
           </svg>
         </div>
       </div>
