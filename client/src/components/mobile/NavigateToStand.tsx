@@ -248,73 +248,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   return (
     <ErrorBoundary>
     <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: '100vh' }}>
-      {/* Active Mode - Terrain map with rings */}
-      {activeMode ? (
-        <div className="relative w-full h-full">
-          {/* Mapbox Hunt Map Component with terrain style */}
-          <MapboxHuntingMap 
-            userLocation={userLocation}
-            onMapReady={setMapInstance}
-            deviceOrientation={deviceHeading}
-            showLabels={false}
-            mapStyle="outdoors" // Force terrain/outdoors style
-            className="absolute inset-0"
-            isNavigatingToPass={false} // No navigation mode in active view
-            passLocation={s1PassLocation}
-            distanceToPass={distanceToPass}
-            directionToPass={directionToPass}
-          />
-        </div>
-      ) : (
-        <>
-          {/* Normal interface with TheBox */}
-          {/* Mapbox Hunt Map Component */}
-          <MapboxHuntingMap 
-            userLocation={userLocation}
-            onMapReady={setMapInstance}
-            deviceOrientation={deviceHeading}
-            showLabels={showTextLabels}
-            mapStyle={mapStyleType}
-            className="absolute inset-0"
-            isNavigatingToPass={isNavigatingToPass}
-            passLocation={s1PassLocation}
-            distanceToPass={distanceToPass}
-            directionToPass={directionToPass}
-          />
-          
-          {/* The Box - Clean top interface component */}
-          <TheBox 
-            huntName={currentHunt.name}
-            passName={currentHunt.passName}
-            userName={currentHunt.userName}
-            distanceToPass={distanceToPass}
-            isNavigatingToPass={isNavigatingToPass}
-            onNavigateToPass={handleNavigateToPass}
-            huntMode={huntMode}
-            selectedMode={selectedMode}
-            onModeSelect={(mode) => {
-              setSelectedMode(mode);
-              setButtonChoice(mode);
-              // Enter sleep mode if "Stör ej" is selected
-              if (mode === 'sleep') {
-                setSleepMode(true);
-              } else if (mode === 'active') {
-                setActiveMode(true);
-              }
-            }}
-            currentSat={currentHunt.currentSat}
-            totalSats={currentHunt.totalSats}
-            hasConfirmedArrival={hasConfirmedArrival}
-            isNearPass={isNearPass}
-            showModeSelection={showModeSelection}
-            onConfirmArrival={() => {
-              console.log('User confirmed arrival at pass');
-              setHasConfirmedArrival(true);
-              // Keep navigation mode active to stay on current screen
-              // setIsNavigatingToPass(false); // Commented out to prevent screen change
-            }}
-          />
-        </>
+      {/* Mapbox Hunt Map Component - always present */}
+      <MapboxHuntingMap 
+        userLocation={userLocation}
+        onMapReady={setMapInstance}
+        deviceOrientation={deviceHeading}
+        showLabels={activeMode ? false : showTextLabels}
+        mapStyle={activeMode ? "outdoors" : mapStyleType}
+        className="absolute inset-0"
+        isNavigatingToPass={activeMode ? false : isNavigatingToPass}
+        passLocation={s1PassLocation}
+        distanceToPass={distanceToPass}
+        directionToPass={directionToPass}
+      />
+      
+      {/* TheBox - only show when not in active mode */}
+      {!activeMode && (
+        <TheBox 
+          huntName={currentHunt.name}
+          passName={currentHunt.passName}
+          userName={currentHunt.userName}
+          distanceToPass={distanceToPass}
+          isNavigatingToPass={isNavigatingToPass}
+          onNavigateToPass={handleNavigateToPass}
+          huntMode={huntMode}
+          selectedMode={selectedMode}
+          onModeSelect={(mode) => {
+            setSelectedMode(mode);
+            setButtonChoice(mode);
+            // Enter sleep mode if "Stör ej" is selected
+            if (mode === 'sleep') {
+              setSleepMode(true);
+            } else if (mode === 'active') {
+              setActiveMode(true);
+            }
+          }}
+          currentSat={currentHunt.currentSat}
+          totalSats={currentHunt.totalSats}
+          hasConfirmedArrival={hasConfirmedArrival}
+          isNearPass={isNearPass}
+          showModeSelection={showModeSelection}
+          onConfirmArrival={() => {
+            console.log('User confirmed arrival at pass');
+            setHasConfirmedArrival(true);
+            // Keep navigation mode active to stay on current screen
+            // setIsNavigatingToPass(false); // Commented out to prevent screen change
+          }}
+        />
       )}
 
 
@@ -358,8 +338,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
       )}
 
-      {/* Circular Navigation Controls - Left aligned above logo - hidden in active mode */}
-      {!activeMode && (
+      {/* Circular Navigation Controls - Left aligned above logo */}
       <div className="absolute bottom-24 left-4 z-40 flex flex-col space-y-3">
         {/* Find My Location Button */}
         <button
@@ -407,7 +386,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
         </button>
       </div>
-      )}
 
       {/* Bottom Menu Bar - Your original navigation */}
       <div 
