@@ -272,7 +272,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         onConfirmArrival={() => {
           console.log('User confirmed arrival at pass');
           setHasConfirmedArrival(true);
-          setIsNavigatingToPass(false);
+          // Keep navigation mode active to stay on current screen
+          // setIsNavigatingToPass(false); // Commented out to prevent screen change
         }}
       />
 
