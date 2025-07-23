@@ -867,22 +867,11 @@ export default function MapboxHuntingMap({
 
   return (
     <div className={`relative ${className}`} style={{ backgroundColor: '#1f2937' }}>
-      {/* Debug overlay */}
-      <div className="absolute top-2 right-2 bg-black bg-opacity-80 text-white text-xs p-2 rounded z-50">
-        <div>Token: {MAPBOX_TOKEN ? '✅' : '❌'}</div>
-        <div>Container: {mapContainer.current ? '✅' : '❌'}</div>
-        <div>Map: {map.current ? '✅' : '❌'}</div>
-        <div>Loaded: {mapLoaded ? '✅' : '❌'}</div>
-        {error && <div className="text-red-400">Error!</div>}
-      </div>
-
+      {/* Map container */}
       <div 
         ref={mapContainer} 
-        className="w-full h-full" 
-        style={{ 
-          minHeight: '100vh',
-          backgroundColor: '#374151'
-        }}
+        className="w-full h-full"
+        style={{ minHeight: '100vh' }}
       />
       
       {/* Loading indicator */}
@@ -890,12 +879,13 @@ export default function MapboxHuntingMap({
         <div className="absolute inset-0 bg-gray-800 bg-opacity-90 flex items-center justify-center z-40">
           <div className="text-center text-white">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
-            <p className="text-lg font-bold mb-2">🗺️ Loading Bergvik Hunt Map</p>
-            <p className="text-sm opacity-75">Initializing Mapbox GL JS...</p>
-            <p className="text-xs mt-2 opacity-50">Token: {MAPBOX_TOKEN?.substring(0, 10)}...{MAPBOX_TOKEN?.substring(-5)}</p>
+            <p className="text-lg font-bold mb-2">Loading Hunt Map</p>
+            <p className="text-sm opacity-75">Initializing map...</p>
           </div>
         </div>
       )}
+      
+      {error && <div className="text-red-400">Error!</div>}
     </div>
   );
 }
