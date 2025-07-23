@@ -31,6 +31,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [buttonChoice, setButtonChoice] = useState<'sleep' | 'active' | 'waiting_active' | 'waiting_sleep' | null>(null);
   const [sleepMode, setSleepMode] = useState(false);
+  const [activeMode, setActiveMode] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [statusPulseCount, setStatusPulseCount] = useState(0);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
@@ -247,57 +248,81 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   return (
     <ErrorBoundary>
     <div className="relative w-full bg-gray-900 overflow-hidden" style={{ height: '100vh' }}>
-      {/* Mapbox Hunt Map Component */}
-      <MapboxHuntingMap 
-        userLocation={userLocation}
-        onMapReady={setMapInstance}
-        deviceOrientation={deviceHeading}
-        showLabels={showTextLabels}
-        mapStyle={mapStyleType}
-        className="absolute inset-0"
-        isNavigatingToPass={isNavigatingToPass}
-        passLocation={s1PassLocation}
-        distanceToPass={distanceToPass}
-        directionToPass={directionToPass}
-      />
-      
-      {/* The Box - Clean top interface component */}
-      <TheBox 
-        huntName={currentHunt.name}
-        passName={currentHunt.passName}
-        userName={currentHunt.userName}
-        distanceToPass={distanceToPass}
-        isNavigatingToPass={isNavigatingToPass}
-        onNavigateToPass={handleNavigateToPass}
-        huntMode={huntMode}
-        selectedMode={selectedMode}
-        onModeSelect={(mode) => {
-          setSelectedMode(mode);
-          setButtonChoice(mode);
-          // Enter sleep mode if "Stör ej" is selected
-          if (mode === 'sleep') {
-            setSleepMode(true);
-          }
-        }}
-        currentSat={currentHunt.currentSat}
-        totalSats={currentHunt.totalSats}
-        hasConfirmedArrival={hasConfirmedArrival}
-        isNearPass={isNearPass}
-        showModeSelection={showModeSelection}
-        onConfirmArrival={() => {
-          console.log('User confirmed arrival at pass');
-          setHasConfirmedArrival(true);
-          // Keep navigation mode active to stay on current screen
-          // setIsNavigatingToPass(false); // Commented out to prevent screen change
-        }}
-      />
+      {/* Active Mode - Terrain map with rings */}
+      {activeMode ? (
+        <div className="relative w-full h-full">
+          {/* Mapbox Hunt Map Component with terrain style */}
+          <MapboxHuntingMap 
+            userLocation={userLocation}
+            onMapReady={setMapInstance}
+            deviceOrientation={deviceHeading}
+            showLabels={false}
+            mapStyle="outdoors" // Force terrain/outdoors style
+            className="absolute inset-0"
+            isNavigatingToPass={false} // No navigation mode in active view
+            passLocation={s1PassLocation}
+            distanceToPass={distanceToPass}
+            directionToPass={directionToPass}
+          />
+        </div>
+      ) : (
+        <>
+          {/* Normal interface with TheBox */}
+          {/* Mapbox Hunt Map Component */}
+          <MapboxHuntingMap 
+            userLocation={userLocation}
+            onMapReady={setMapInstance}
+            deviceOrientation={deviceHeading}
+            showLabels={showTextLabels}
+            mapStyle={mapStyleType}
+            className="absolute inset-0"
+            isNavigatingToPass={isNavigatingToPass}
+            passLocation={s1PassLocation}
+            distanceToPass={distanceToPass}
+            directionToPass={directionToPass}
+          />
+          
+          {/* The Box - Clean top interface component */}
+          <TheBox 
+            huntName={currentHunt.name}
+            passName={currentHunt.passName}
+            userName={currentHunt.userName}
+            distanceToPass={distanceToPass}
+            isNavigatingToPass={isNavigatingToPass}
+            onNavigateToPass={handleNavigateToPass}
+            huntMode={huntMode}
+            selectedMode={selectedMode}
+            onModeSelect={(mode) => {
+              setSelectedMode(mode);
+              setButtonChoice(mode);
+              // Enter sleep mode if "Stör ej" is selected
+              if (mode === 'sleep') {
+                setSleepMode(true);
+              } else if (mode === 'active') {
+                setActiveMode(true);
+              }
+            }}
+            currentSat={currentHunt.currentSat}
+            totalSats={currentHunt.totalSats}
+            hasConfirmedArrival={hasConfirmedArrival}
+            isNearPass={isNearPass}
+            showModeSelection={showModeSelection}
+            onConfirmArrival={() => {
+              console.log('User confirmed arrival at pass');
+              setHasConfirmedArrival(true);
+              // Keep navigation mode active to stay on current screen
+              // setIsNavigatingToPass(false); // Commented out to prevent screen change
+            }}
+          />
+        </>
+      )}
 
 
 
 
 
-      {/* Dev button to test hunt leader starting hunt - only show after arrival confirmation */}
-      {hasConfirmedArrival && !huntLeaderStarted && (
+      {/* Dev button to test hunt leader starting hunt - only show after arrival confirmation and not in active mode */}
+      {hasConfirmedArrival && !huntLeaderStarted && !activeMode && (
         <div className="absolute bottom-24 left-4 right-4 z-50">
           <button
             className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded font-bold w-full"
@@ -317,7 +342,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* DEV button to simulate near pass - placed at bottom of map with higher z-index */}
+      {/* DEV button to simulate near pass - placed at bottom of map with higher z-index - hidden in active mode */}
+      {!activeMode && (
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-50">
         <button
           className="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-xs font-bold shadow-lg"
@@ -330,8 +356,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           [DEV] {simulateNearPass ? 'Stop' : 'Near Pass'}
         </button>
       </div>
+      )}
 
-      {/* Circular Navigation Controls - Left aligned above logo */}
+      {/* Circular Navigation Controls - Left aligned above logo - hidden in active mode */}
+      {!activeMode && (
       <div className="absolute bottom-24 left-4 z-40 flex flex-col space-y-3">
         {/* Find My Location Button */}
         <button
@@ -379,6 +407,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
         </button>
       </div>
+      )}
 
       {/* Bottom Menu Bar - Your original navigation */}
       <div 
