@@ -149,7 +149,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass }: Co
         
         {/* 200m danger ring - red (critical safety zone) */}
         <div 
-          className="absolute border-3 border-red-500 rounded-full opacity-60"
+          className="absolute border-4 border-red-500 rounded-full opacity-80"
           style={{
             width: `${radius200m * 2}px`,
             height: `${radius200m * 2}px`,
