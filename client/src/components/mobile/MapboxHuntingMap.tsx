@@ -571,18 +571,7 @@ export default function MapboxHuntingMap({
         border-radius: 50%;
         border: 3px solid white;
         box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        position: relative;
-      ">
-        <div style="
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          color: white;
-          font-size: 10px;
-          font-weight: bold;
-        ">M</div>
-      </div>
+      "></div>
     `;
 
     const userMarker = new mapboxgl.Marker(userMarkerElement)

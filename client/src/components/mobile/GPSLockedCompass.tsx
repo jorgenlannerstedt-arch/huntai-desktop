@@ -116,6 +116,44 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
           100m
         </div>
 
+        {/* Cardinal directions (N, E, S, W) around 200m ring */}
+        <div 
+          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+          style={{
+            top: -ring200Size - 8,
+            left: 0,
+          }}
+        >
+          N
+        </div>
+        <div 
+          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+          style={{
+            top: 0,
+            left: ring200Size + 8,
+          }}
+        >
+          E
+        </div>
+        <div 
+          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+          style={{
+            top: ring200Size + 8,
+            left: 0,
+          }}
+        >
+          S
+        </div>
+        <div 
+          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+          style={{
+            top: 0,
+            left: -ring200Size - 8,
+          }}
+        >
+          W
+        </div>
+
         {/* Direction indicator (looking cone) */}
         <div
           className="absolute pointer-events-none"
