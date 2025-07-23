@@ -276,6 +276,11 @@ export default function MobileApp() {
   };
 
   const handleDevActiveHunt = () => {
+    console.log('DEV: Jumping directly to hunt verification');
+    setCurrentScreen('hunt-verification');
+  };
+
+  const handleDevNavigate = () => {
     console.log('DEV: Jumping directly to NavigateToStand (Navigera till S1)');
     setCurrentScreen('navigate-to-stand');
   };
@@ -321,6 +326,7 @@ export default function MobileApp() {
         onCreateAccount={handleCreateAccount}
         onLogin={handleLogin}
         onDevActiveHunt={handleDevActiveHunt}
+        onDevNavigate={handleDevNavigate}
       />
     );
   }

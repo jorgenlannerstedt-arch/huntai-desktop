@@ -6,12 +6,14 @@ interface MobileWelcomeImprovedProps {
   onCreateAccount: () => void;
   onLogin: () => void;
   onDevActiveHunt?: () => void;
+  onDevNavigate?: () => void;
 }
 
 export default function MobileWelcomeImproved({ 
   onCreateAccount, 
   onLogin,
-  onDevActiveHunt
+  onDevActiveHunt,
+  onDevNavigate
 }: MobileWelcomeImprovedProps) {
   return (
     <div className="fixed inset-0 bg-white overflow-hidden">
@@ -87,21 +89,34 @@ export default function MobileWelcomeImproved({
             Skapa konto
           </button>
           
-          {/* DEV: Direct to Active Hunt button */}
+          {/* DEV: Development buttons */}
           {onDevActiveHunt && (
-            <button
-              onClick={onDevActiveHunt}
-              className="w-full bg-orange-500 text-white font-bold rounded-md mt-6 mobile-touch-target transition-colors hover:bg-orange-600 active:bg-orange-700 flex items-center justify-center"
-              style={{
-                fontFamily: 'Rockwell, serif',
-                fontSize: '16px',
-                maxWidth: '320px',
-                height: '52px',
-                paddingTop: '4px'
-              }}
-            >
-              DEV: Active Hunt
-            </button>
+            <div className="flex gap-3 w-full max-w-80 mt-6">
+              <button
+                onClick={onDevActiveHunt}
+                className="flex-1 bg-orange-500 text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-orange-600 active:bg-orange-700 flex items-center justify-center"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '14px',
+                  height: '52px',
+                  paddingTop: '4px'
+                }}
+              >
+                DEV: Active Hunt
+              </button>
+              <button
+                onClick={onDevNavigate}
+                className="flex-1 bg-purple-500 text-white font-bold rounded-md mobile-touch-target transition-colors hover:bg-purple-600 active:bg-purple-700 flex items-center justify-center"
+                style={{
+                  fontFamily: 'Rockwell, serif',
+                  fontSize: '14px',
+                  height: '52px',
+                  paddingTop: '4px'
+                }}
+              >
+                DEV: Navigate
+              </button>
+            </div>
           )}
         </div>
         
