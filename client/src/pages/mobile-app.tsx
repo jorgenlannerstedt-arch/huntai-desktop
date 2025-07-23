@@ -8,7 +8,7 @@ import OfflineCredentialsSetup from '@/components/mobile/offline-credentials-set
 import HuntVerification from '@/components/mobile/hunt-verification';
 import MapboxHuntNavigation from '@/components/mobile/MapboxHuntNavigation';
 import HuntNavigationSimple from '@/components/mobile/hunt-navigation-simple';
-import HuntPassAssignment from '@/pages/hunt-pass-assignment';
+import NavigateToStand from '@/components/mobile/NavigateToStand';
 
 
 import { 
@@ -24,7 +24,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'hunt-pass-assignment'>('loading');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -276,8 +276,8 @@ export default function MobileApp() {
   };
 
   const handleDevActiveHunt = () => {
-    console.log('DEV: Jumping directly to hunt pass assignment (Navigera till S1)');
-    setCurrentScreen('hunt-pass-assignment');
+    console.log('DEV: Jumping directly to NavigateToStand (Navigera till S1)');
+    setCurrentScreen('navigate-to-stand');
   };
 
   // Second useEffect to handle authentication state changes after initial load
@@ -548,9 +548,9 @@ export default function MobileApp() {
     }
   }
 
-  // Hunt pass assignment screen (Navigera till S1)
-  if (currentScreen === 'hunt-pass-assignment') {
-    return <HuntPassAssignment />;
+  // Navigate to Stand screen (Navigera till S1)
+  if (currentScreen === 'navigate-to-stand') {
+    return <NavigateToStand />;
   }
 
   // Authenticated user screen - navigation options
