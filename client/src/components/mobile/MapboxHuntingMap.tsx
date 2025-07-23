@@ -11,9 +11,11 @@ interface CompassOverlayProps {
   passLocation: {lat: number; lng: number};
   directionToPass: number;
   isNavigatingToPass?: boolean;
+  activeMode?: boolean;
+  deviceHeading?: number;
 }
 
-function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNavigatingToPass = true }: CompassOverlayProps) {
+function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNavigatingToPass = true, activeMode = false, deviceHeading = 0 }: CompassOverlayProps) {
   const [screenPosition, setScreenPosition] = useState<{x: number, y: number} | null>(null);
   const [zoom, setZoom] = useState(15);
 
@@ -210,6 +212,22 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
             </div>
           </div>
         )}
+
+        {/* Device viewing direction cone (scales with zoom) */}
+        <div 
+          className="absolute"
+          style={{
+            left: activeMode ? `-${radius100m}px` : `-${radius50m}px`,
+            top: activeMode ? `-${radius100m}px` : `-${radius50m}px`,
+            width: activeMode ? `${radius100m * 2}px` : `${radius50m * 2}px`,
+            height: activeMode ? `${radius100m * 2}px` : `${radius50m * 2}px`,
+            background: `conic-gradient(from ${deviceHeading - 22.5}deg, ${activeMode 
+              ? 'rgba(239, 68, 68, 0.4) 0deg, rgba(239, 68, 68, 0.4) 45deg, transparent 45deg'
+              : 'rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 45deg, transparent 45deg'})`,
+            borderRadius: '50%',
+            zIndex: 27
+          }}
+        />
 
         {/* Central GPS marker */}
         <div 
@@ -823,19 +841,7 @@ export default function MapboxHuntingMap({
             box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
           "></div>
           
-          <!-- Device viewing direction cone (like Google Maps) -->
-          <div style="
-            position: absolute;
-            top: ${activeMode ? '-88px' : '-38px'};
-            left: ${activeMode ? '-88px' : '-38px'};
-            width: ${activeMode ? '200px' : '100px'};
-            height: ${activeMode ? '200px' : '100px'};
-            background: conic-gradient(from ${(deviceHeading || 0) - 22.5}deg, ${activeMode 
-              ? 'rgba(239, 68, 68, 0.4) 0deg, rgba(239, 68, 68, 0.4) 45deg, transparent 45deg'
-              : 'rgba(59, 130, 246, 0.4) 0deg, rgba(59, 130, 246, 0.4) 45deg, transparent 45deg'});
-            border-radius: 50%;
-            z-index: 1;
-          "></div>
+
           
           <!-- Center blue dot -->
           <div style="
@@ -1115,6 +1121,8 @@ export default function MapboxHuntingMap({
           passLocation={passLocation}
           directionToPass={directionToPass}
           isNavigatingToPass={isNavigatingToPass}
+          activeMode={activeMode}
+          deviceHeading={deviceHeading}
         />
       )}
       
