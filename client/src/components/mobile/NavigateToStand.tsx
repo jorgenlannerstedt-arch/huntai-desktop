@@ -36,6 +36,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showModeSelection, setShowModeSelection] = useState(false);
   const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
   const [nearbyHundforare, setNearbyHundforare] = useState<string[]>([]);
+  const [showSafetyWarning, setShowSafetyWarning] = useState(false);
 
   // Hunt data
   const currentHunt = {
@@ -416,6 +417,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }).map(h => h.name);
 
     setNearbyHundforare(nearby);
+    setShowSafetyWarning(nearby.length > 0);
   }, [userLocation, activeMode]);
 
   return (
@@ -521,13 +523,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Pass: {currentHunt.passName}
           </span>
-          
-          {/* Safety warning for nearby Hundförare */}
-          {nearbyHundforare.length > 0 && (
-            <div className="mt-1 text-red-400 text-xs font-bold">
-              ⚠️ Hundförare i närheten: {nearbyHundforare[0]}
+        </div>
+      )}
+
+      {/* Separate Safety Warning Box */}
+      {showSafetyWarning && nearbyHundforare.length > 0 && (
+        <div className="absolute top-28 left-4 right-4 bg-red-600 bg-opacity-80 backdrop-blur-sm text-white px-4 py-3 rounded-lg z-[1001] shadow-lg">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">⚠️</span>
+              <span className="text-sm font-bold" style={{ fontFamily: 'Rockwell, serif' }}>
+                Hundförare i närheten: {nearbyHundforare[0]}
+              </span>
             </div>
-          )}
+            <button
+              onClick={() => setShowSafetyWarning(false)}
+              className="ml-3 text-white hover:text-red-200 transition-colors"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
         </div>
       )}
 
