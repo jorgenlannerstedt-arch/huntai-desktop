@@ -896,6 +896,8 @@ export default function MapboxHuntingMap({
 
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
+      markerElement.style.zIndex = '9999';
+      markerElement.style.position = 'relative';
       markerElement.innerHTML = `
         <div style="
           width: 20px; height: 20px;
@@ -903,14 +905,18 @@ export default function MapboxHuntingMap({
           border: 3px solid white;
           border-radius: 50%;
           box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-          z-index: 9999;
-          position: relative;
         "></div>
       `;
 
       userLocationMarkerRef.current = new mapboxgl.Marker(markerElement)
         .setLngLat([userLocation.lng, userLocation.lat])
         .addTo(map.current);
+      
+      // Force high z-index on the marker container after it's added
+      const markerContainer = markerElement.parentElement;
+      if (markerContainer) {
+        markerContainer.style.zIndex = '9999';
+      }
     }
   }, [userLocation?.lat, userLocation?.lng, mapLoaded]);
 

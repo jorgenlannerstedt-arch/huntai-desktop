@@ -77,7 +77,7 @@ function GPSLockedCompassComponent({
   const ring200Size = Math.max(40, 200 / metersPerPixel); // 200m ring, min 40px
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-10">
+    <div className="absolute inset-0 pointer-events-none z-[5]">
       {/* GPS-locked compass rings */}
       <div
         ref={compassRef}
