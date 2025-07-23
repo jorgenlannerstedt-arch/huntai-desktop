@@ -149,9 +149,13 @@ export default function TheBox({
           {isNavigatingToPass && (huntMode === 'waiting' || (huntMode === 'started' && !showModeSelection)) && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2">
                   <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
-                  <span className="text-2xl font-bold">{distanceToPass.toFixed(0)}m</span>
+                  <span className="text-3xl font-bold text-green-400">
+                    {distanceToPass >= 1000 
+                      ? `${(distanceToPass / 1000).toFixed(1)}km` 
+                      : `${Math.round(distanceToPass)}m`}
+                  </span>
                 </div>
                 {/* Minimize button inline with distance */}
                 <button

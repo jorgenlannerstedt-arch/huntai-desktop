@@ -240,22 +240,7 @@ function GPSLockedCompassComponent({
           </div>
         )}
 
-        {/* Distance Display to S1 Pass */}
-        {isNavigatingToPass && passLocation && (
-          <div 
-            className="absolute text-green-500 font-bold text-lg bg-black/70 px-3 py-1 rounded-full border-2 border-green-500 shadow-lg"
-            style={{
-              left: '50%',
-              top: '-40px',
-              transform: 'translateX(-50%)',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            S1: {distanceToPass >= 1000 
-              ? `${(distanceToPass / 1000).toFixed(1)}km` 
-              : `${Math.round(distanceToPass)}m`}
-          </div>
-        )}
+
       </div>
     </div>
   );
