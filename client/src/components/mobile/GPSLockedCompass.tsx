@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, memo } from 'react';
 
 interface GPSLockedCompassProps {
   userLocation: { lat: number; lng: number } | null;
@@ -7,9 +7,12 @@ interface GPSLockedCompassProps {
   deviceHeading: number;
 }
 
-export function GPSLockedCompass({ userLocation, mapInstance, showRings, deviceHeading }: GPSLockedCompassProps) {
+function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, deviceHeading }: GPSLockedCompassProps) {
   const [screenPosition, setScreenPosition] = useState<{ x: number; y: number } | null>(null);
   const compassRef = useRef<HTMLDivElement>(null);
+  
+  // Debug re-renders
+  console.log('GPSLockedCompass render - deviceHeading:', deviceHeading);
 
   // Update screen position when map moves or user location changes
   useEffect(() => {
@@ -144,3 +147,17 @@ export function GPSLockedCompass({ userLocation, mapInstance, showRings, deviceH
     </div>
   );
 }
+
+// Memoize component to prevent unnecessary re-renders
+export const GPSLockedCompass = memo(GPSLockedCompassComponent, (prevProps, nextProps) => {
+  // Only re-render if significant changes occur
+  const significantHeadingChange = Math.abs(nextProps.deviceHeading - prevProps.deviceHeading) > 10;
+  const otherPropsChanged = 
+    prevProps.showRings !== nextProps.showRings ||
+    prevProps.mapInstance !== nextProps.mapInstance ||
+    prevProps.userLocation?.lat !== nextProps.userLocation?.lat ||
+    prevProps.userLocation?.lng !== nextProps.userLocation?.lng;
+  
+  // Re-render only if significant heading change or other props changed
+  return !significantHeadingChange && !otherPropsChanged;
+});

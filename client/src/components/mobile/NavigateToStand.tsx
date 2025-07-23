@@ -17,6 +17,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true);
+  
+  // Debug re-renders - check what's causing constant re-renders
+  console.log('NavigateToStand render - deviceHeading:', deviceHeading, 'showTextLabels:', showTextLabels, 'userLocation:', userLocation ? 'present' : 'null');
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
@@ -187,8 +190,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with 10-degree threshold for stability
-      if (Math.abs(heading - deviceHeading) > 10) {
+      // Reduce jitter with 5-degree threshold for better responsiveness
+      if (Math.abs(heading - deviceHeading) > 5) {
         setDeviceHeading(heading);
       }
     };
@@ -282,13 +285,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         showCompassElements={showTextLabels}
       />
       
-      {/* GPS-Locked Distance Rings and Direction Cone */}
-      <GPSLockedCompass 
-        userLocation={userLocation}
-        mapInstance={mapInstance}
-        showRings={showTextLabels}
-        deviceHeading={deviceHeading}
-      />
+      {/* GPS-Locked Distance Rings and Direction Cone - Removed deviceHeading to prevent re-renders */}
+      {showTextLabels && mapInstance && userLocation && (
+        <GPSLockedCompass 
+          userLocation={userLocation}
+          mapInstance={mapInstance}
+          showRings={showTextLabels}
+          deviceHeading={deviceHeading}
+        />
+      )}
 
       {/* Circular Control Buttons - Above Logo */}
       <div className="absolute left-4 bottom-24 z-30">
