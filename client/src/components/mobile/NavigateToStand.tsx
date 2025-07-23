@@ -318,15 +318,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             )}
           </button>
 
-          {/* Map Style Toggle - DISABLED to prevent flickering */}
+          {/* Map Style Toggle - Re-enabled with throttling */}
           <button
             onClick={() => {
-              console.log('Map style button DISABLED - was causing flickering by reloading entire map');
-              // Temporarily disabled - map style changes cause complete map reload
-              // const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
-              // const currentIndex = styles.indexOf(mapStyleType);
-              // const nextIndex = (currentIndex + 1) % styles.length;
-              // setMapStyleType(styles[nextIndex]);
+              console.log('Map style button clicked, current:', mapStyleType);
+              const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
+              const currentIndex = styles.indexOf(mapStyleType);
+              const nextIndex = (currentIndex + 1) % styles.length;
+              setMapStyleType(styles[nextIndex]);
+              console.log('New map style:', styles[nextIndex]);
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
           >

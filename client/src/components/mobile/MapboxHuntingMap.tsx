@@ -883,14 +883,18 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
-  // DISABLED: This was causing frequent re-renders and flickering
-  // Add property data when it loads and re-render hunters when showLabels changes
+  // Re-enabled with throttling - hunters need to re-render when showLabels changes
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
-      // addHuntersToMap(); // DISABLED - was causing flickering
+      // Throttled hunter re-rendering when showLabels changes
+      const hunterTimeout = setTimeout(() => {
+        addHuntersToMap();
+      }, 100);
+      
+      return () => clearTimeout(hunterTimeout);
     }
-  }, [mapLoaded]); // Removed showLabels and addHuntersToMap dependencies
+  }, [mapLoaded, showLabels, addHuntersToMap]); // Re-added showLabels dependency
 
 
 
@@ -997,10 +1001,29 @@ export default function MapboxHuntingMap({
         return styleMap[style];
       };
 
-      // DISABLED: Map style changes cause complete reload and flickering
-      console.log('Map style change requested but DISABLED to prevent flickering:', mapStyle);
-      // const newStyleUrl = getStyleUrl(mapStyle);
-      // map.current.setStyle(newStyleUrl); // This causes flickering!
+      // Re-enabled map style changes with optimized reload handling
+      console.log('Map style change requested:', mapStyle);
+      const newStyleUrl = getStyleUrl(mapStyle);
+      const currentStyleUrl = map.current.getStyle().sprite;
+      
+      // Only change style if it's actually different
+      if (!currentStyleUrl || !currentStyleUrl.includes(mapStyle)) {
+        console.log('Applying new map style:', newStyleUrl);
+        map.current.setStyle(newStyleUrl);
+        
+        // Re-add all data when style changes - with throttling to prevent flickering
+        map.current.once('style.load', () => {
+          if (map.current) {
+            console.log('Style loaded - re-adding property and hunters');
+            // Always restore property boundaries first
+            addPropertyToMap(bergvikProperty);
+            // Add hunters back after style change with delay
+            setTimeout(() => {
+              addHuntersToMap();
+            }, 200); // Increased delay to prevent flickering
+          }
+        });
+      }
     }
   }, [mapStyle, mapLoaded]);
 
