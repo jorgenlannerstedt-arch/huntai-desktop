@@ -202,23 +202,23 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Arrow to S1 Pass - positioned under user location */}
+        {/* Navigation Arrow to S1 Pass - larger arrow positioned away from user location */}
         {isNavigatingToPass && passLocation && (
           <div
             className="absolute pointer-events-none"
             style={{
               transform: `rotate(${directionToPass}deg)`,
               left: '0px',
-              top: '15px', // Position arrow below the user location dot
+              top: '-50px', // Position arrow above the user location
             }}
           >
             <svg 
-              width="40" 
-              height="60" 
-              viewBox="0 0 40 60"
+              width="80" 
+              height="100" 
+              viewBox="0 0 80 100"
               className="absolute pointer-events-none"
               style={{
-                left: -20,
+                left: -40,
                 top: 0,
               }}
             >
@@ -230,12 +230,14 @@ function GPSLockedCompassComponent({
                   <stop offset="100%" stopColor="rgba(249, 115, 22, 0.6)" stopOpacity="1" />
                 </linearGradient>
               </defs>
-              {/* Orange navigation arrow pointing to S1 - classic arrow shape */}
+              {/* Orange navigation arrow pointing to S1 - larger classic arrow shape */}
               <path
-                d="M20 5 L15 25 L20 20 L25 25 Z"
+                d="M40 10 L25 40 L35 35 L40 55 L45 35 L55 40 Z"
                 fill="url(#navArrowGradient)"
                 stroke="rgba(249, 115, 22, 1)"
-                strokeWidth="2"
+                strokeWidth="3"
+                strokeLinejoin="round"
+                strokeLinecap="round"
               />
             </svg>
           </div>
