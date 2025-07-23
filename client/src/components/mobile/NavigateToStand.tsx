@@ -28,7 +28,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [isNearPass, setIsNearPass] = useState(false);
-
   // Hunt data
   const currentHunt = {
     name: "Morgonjakten vid Bergvik",
@@ -186,37 +185,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Auto-start GPS and set up continuous tracking  
   useEffect(() => {
-    // Get location immediately on mount
+    // Get location immediately on mount without centering map
     findMyLocation(false);
     
     const gpsInterval = setInterval(() => {
       if (!sleepMode) {
-        findMyLocation(false); // Don't center map on periodic updates
+        findMyLocation(false); // Never center map on periodic updates
       }
     }, 5000);
     
     return () => clearInterval(gpsInterval);
   }, [sleepMode]);
 
-  // Fit map to show both user location and target pass when both are available
+  // Fit map to show both user location and target pass - only once when first loaded
   useEffect(() => {
-    if (mapInstance && userLocation && s1PassLocation) {
+    if (mapInstance && userLocation && s1PassLocation && !hasSetInitialBounds) {
       try {
         // Create bounds that include both user location and target pass
         const bounds = new mapboxgl.LngLatBounds();
         bounds.extend([userLocation.lng, userLocation.lat]);
         bounds.extend([s1PassLocation.lng, s1PassLocation.lat]);
         
-        // Fit map to bounds with padding for optimal view
+        // Fit map to bounds with more padding to avoid TheBox covering the pass
         mapInstance.fitBounds(bounds, {
-          padding: { top: 100, bottom: 200, left: 80, right: 80 },
-          maxZoom: 16 // Don't zoom too close
+          padding: { top: 150, bottom: 350, left: 100, right: 100 }, // Increased padding
+          maxZoom: 15 // Zoom out further to prevent box coverage
         });
+        
+        setHasSetInitialBounds(true); // Prevent further automatic bounds fitting
       } catch (error) {
         console.error('Error fitting bounds:', error);
       }
     }
-  }, [mapInstance, userLocation, s1PassLocation]);
+  }, [mapInstance, userLocation, s1PassLocation, hasSetInitialBounds]);
 
   // Handle navigation to pass
   const handleNavigateToPass = () => {
