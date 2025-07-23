@@ -341,8 +341,6 @@ interface MapboxHuntingMapProps {
   activeMode?: boolean;
   hideCurrentStand?: boolean;
   showCompassElements?: boolean;
-  windDirection?: number;
-  windSpeed?: number;
 }
 
 export default function MapboxHuntingMap({ 
@@ -359,24 +357,14 @@ export default function MapboxHuntingMap({
   directionToPass = 0,
   activeMode = false,
   hideCurrentStand = false,
-  showCompassElements = true,
-  windDirection: propWindDirection,
-  windSpeed: propWindSpeed
+  showCompassElements = true
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
-  const [windDirection, setWindDirection] = useState<number>(propWindDirection || 180); // Use live data or default southwest wind
-  
-  // Update wind direction when prop changes (live data updates)
-  useEffect(() => {
-    if (propWindDirection !== undefined) {
-      console.log('🌬️ Wind direction updated from live data:', propWindDirection);
-      setWindDirection(propWindDirection);
-    }
-  }, [propWindDirection]);
+  const [windDirection, setWindDirection] = useState<number>(180); // Default southwest wind
   
   // Use external props for label visibility and map style
   const showLabels = externalShowLabels;
@@ -924,7 +912,7 @@ export default function MapboxHuntingMap({
           left: 12px;
           width: ${containerSize}px;
           height: ${containerSize}px;
-          transform: translate(-50%, -50%) rotate(${windDirection || 45}deg);
+          transform: translate(-50%, -50%) rotate(${windDirection}deg);
           z-index: 10;
           pointer-events: none;
         ">

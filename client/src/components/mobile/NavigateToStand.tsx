@@ -3,7 +3,6 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
-import ActiveHuntMode from './ActiveHuntMode';
 import { ErrorBoundary } from './ErrorBoundary';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
@@ -48,63 +47,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   const [rangeCircleSizes, setRangeCircleSizes] = useState<{radius50m: number, radius100m: number, radius200m: number}>({ radius50m: 50, radius100m: 100, radius200m: 200 });
   
-  // Wind data states - now using live data
+  // Wind data states
   const [windDirection, setWindDirection] = useState(45);
   const [windSpeed, setWindSpeed] = useState(3.2);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
-  // Fetch real weather data for wind information
-  const fetchWeatherData = useCallback(async (lat: number, lng: number) => {
-    if (weatherLoading) return;
-    
-    console.log('🌤️ Fetching live wind data for:', { lat, lng });
-    setWeatherLoading(true);
-    try {
-      const response = await fetch(`/api/weather?lat=${lat}&lng=${lng}`);
-      if (response.ok) {
-        const weatherData = await response.json();
-        console.log('🌤️ Weather data received:', weatherData);
-        if (weatherData.wind) {
-          const newWindDirection = weatherData.wind.deg || 45;
-          const newWindSpeed = weatherData.wind.speed || 3.2;
-          console.log('🌬️ Wind update:', { direction: newWindDirection, speed: newWindSpeed });
-          setWindDirection(newWindDirection);
-          setWindSpeed(newWindSpeed);
-        }
-      } else {
-        console.warn('🌤️ Weather API response not OK:', response.status);
-      }
-    } catch (error) {
-      console.error('🌤️ Failed to fetch weather data:', error);
-    } finally {
-      setWeatherLoading(false);
-    }
-  }, [weatherLoading]);
-
-  // Initialize GPS location and fetch weather data
+  // Initialize GPS location on component mount - always get location for marker display
   useEffect(() => {
     if (!sleepMode) {
       console.log('📍 Initializing GPS location for immediate marker display...');
       findMyLocation(false); // Get initial location without centering map - ensures red cone appears immediately
     }
   }, [sleepMode]);
-
-  // Fetch weather data when user location is available
-  useEffect(() => {
-    if (userLocation && !sleepMode) {
-      console.log('🌤️ User location available, fetching weather data...');
-      fetchWeatherData(userLocation.lat, userLocation.lng);
-      
-      // Set up interval to update weather every 5 minutes
-      const weatherInterval = setInterval(() => {
-        if (userLocation && !sleepMode) {
-          fetchWeatherData(userLocation.lat, userLocation.lng);
-        }
-      }, 300000); // 5 minutes
-      
-      return () => clearInterval(weatherInterval);
-    }
-  }, [userLocation, sleepMode, fetchWeatherData]);
 
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
@@ -309,36 +263,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         directionToPass={directionToPass}
         activeMode={activeMode}
         showCompassElements={showTextLabels} // Use showLabels to control compass elements in active mode
-        windDirection={windDirection}
-        windSpeed={windSpeed}
       />
       
-      {/* Active Hunt Mode Interface */}
-      {huntMode === 'started' && selectedMode === 'active' && (
-        <ActiveHuntMode
-          userLocation={userLocation}
-          passName={currentHunt.passName}
-          userName={currentHunt.userName}
-          huntName={currentHunt.huntName}
-          windDirection={windDirection} // Live wind direction from weather API
-          windSpeed={windSpeed} // Live wind speed from weather API
-          onShotDetected={(position) => {
-            console.log('Shot detected at:', position);
-            // Handle shot detection
-          }}
-          onRadioCall={(message) => {
-            console.log('Radio call:', message);
-            // Handle radio communication
-          }}
-          onEmergency={() => {
-            console.log('Emergency activated');
-            // Handle emergency situations
-          }}
-        />
-      )}
-
-      {/* Pass indicator in active mode - positioned below active hunt interface */}
-      {activeMode && !(huntMode === 'started' && selectedMode === 'active') && (
+      {/* Pass indicator in active mode - positioned below status bar */}
+      {activeMode && (
         <div className="absolute top-16 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Pass: {currentHunt.passName}
@@ -346,15 +274,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
       
-      {/* TheBox - only show when not in active hunt mode */}
-      {!(huntMode === 'started' && selectedMode === 'active') && (
+      {/* TheBox - only show when not in active mode */}
+      {!activeMode && (
         <TheBox 
-          huntName={currentHunt.huntName}
+          huntName={currentHunt.name}
           passName={currentHunt.passName}
           userName={currentHunt.userName}
           distanceToPass={distanceToPass}
           isNavigatingToPass={isNavigatingToPass}
-          onNavigateToPass={() => setIsNavigatingToPass(true)}
+          onNavigateToPass={handleNavigateToPass}
           huntMode={huntMode}
           selectedMode={selectedMode}
           onModeSelect={(mode) => {
