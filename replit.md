@@ -141,7 +141,6 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog  
-- July 23, 2025: ✓ MAP TILT DISABLED: Removed all map tilt functionality - map and compass elements remain completely flat at all times for optimal hunting accuracy and stability, no 3D perspective transforms applied in any mode
 - July 23, 2025: ✓ MOBILE INTERFACE REBUILT FROM SCRATCH: Created clean "TheBox" component with full-width dark background (#452f19), complete hide state with minimized chevron button, proper dynamic island spacing (48px), circular control buttons aligned left above logo (vertical layout), three-way map toggle (light/outdoors/satellite with Mountain/Satellite/Sun icons), eye icon toggle (Eye/EyeOff states), updated user display format "Magnus Svensson • [Såt 1 av 2] • S1", navigation text positioning adjustments, professional hunting interface foundation established
 - July 23, 2025: ✓ CRITICAL HUNTING SAFETY FIXES IMPLEMENTED: Comprehensive safety architecture for GPS calculations and navigation functions including GPS coordinate validation (lat/lng bounds checking, finite number validation), Mapbox projection error handling with try-catch blocks, division by zero prevention in distance calculations, ring size safety bounds (15-1200px limits), 50ms throttling for map events to prevent battery drain, 20-second GPS timeout for hunting conditions, comprehensive Haversine formula error handling, map instance validation before operations, ErrorBoundary component for crash prevention during hunting sessions, fallback values for all critical measurements - hunting security is now rock-solid
 - July 22, 2025: ✓ DEV BUTTON INTERFACE VISIBILITY FIXED: Fixed critical bug where two-button choice interface disappeared after DEV button press - corrected complex visibility logic that was hiding camo box when huntMode='started' and buttonChoice=null (exactly when interface should be shown), users can now properly choose between "Stör ej" / "Visa aktivitet" after hunt leader starts hunt
@@ -501,7 +500,6 @@ Preferred communication style: Simple, everyday language.
 Background preferences: No SVG illustrations or fallbacks - use custom uploaded images only for backgrounds.
 Text handling workflow: When user describes text that needs to be changed to another font, remove the original text from the SVG file and implement it as a React component overlay with proper styling. This approach provides better control over typography and prevents visual conflicts between SVG text and React components.
 Design workflow: Import individual assets from Figma and build layouts in Replit for better positioning control - background images separate from interactive elements. This approach provides better responsive design and maintainability than trying to position elements over complete Figma screens.
-3D Interface Preference: Do not use tilt - map and compass elements must remain completely flat and stable at all times for hunting accuracy and safety. No 3D perspective transforms should be applied in any mode.
 
 ## Development Reminders
 
