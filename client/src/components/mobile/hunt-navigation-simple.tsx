@@ -157,13 +157,12 @@ export default function HuntNavigationSimple({
           style={{ height: '100%', width: '100%' }}
           zoomControl={false}
           attributionControl={false}
-          whenCreated={() => {
+          whenReady={() => {
             console.log('HuntNavigationSimple: Map created successfully');
           }}
         >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            onLoad={() => console.log('HuntNavigationSimple: Tiles loaded')}
           />
           
           {/* Boundary polygon */}

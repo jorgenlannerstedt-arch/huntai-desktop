@@ -37,21 +37,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  // Mobile route must be registered before other routes to avoid conflicts
-  app.get('/mobile', (req, res) => {
-    console.log('Mobile route accessed:', req.url);
-    res.setHeader('Content-Type', 'text/html');
-    res.setHeader('Cache-Control', 'no-cache');
-    
-    // Force a simple response without any dynamic content
-    res.send(`<!DOCTYPE html><html><head><title>Mobile Test</title><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>body{margin:0;padding:0;background:#3b82f6;color:white;font-family:Arial;display:flex;align-items:center;justify-content:center;min-height:100vh;}.container{text-align:center;padding:20px;}h1{font-size:28px;margin-bottom:20px;}button{background:#1e40af;color:white;padding:15px 30px;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin:10px;}</style></head><body><div class="container"><h1>🎯 Mobile App Working!</h1><p>This is the mobile interface</p><button onclick="window.location.href='/test-tracking'">Test Live Tracking</button><button onclick="window.location.href='/mobile-showcase'">Hunt Interface</button><button onclick="window.location.href='/'">Back to Main</button></div></body></html>`);
-  });
-  
-  // Redirect mobile-app to existing mobile authentication system
-  app.get('/mobile-app', (req, res) => {
-    console.log('Mobile-app redirecting to existing mobile auth system');
-    res.redirect('/mobile');
-  });
+  // Mobile routes are now handled by React Router
 
   const server = await registerRoutes(app);
 
