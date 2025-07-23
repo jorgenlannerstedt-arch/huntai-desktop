@@ -85,13 +85,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         duration: 1500
       });
       
-      // After a moment, center on user to show navigation
+      // After a moment, center on user to show navigation with higher zoom
       setTimeout(() => {
         if (userLocation && mapInstance && typeof mapInstance.easeTo === 'function') {
           try {
             mapInstance.easeTo({
               center: [userLocation.lng, userLocation.lat],
-              zoom: 16,
+              zoom: 18, // Zoomed in more for navigation
               duration: 1000
             });
           } catch (error) {
@@ -204,7 +204,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             try {
               mapInstance.easeTo({
                 center: [newLocation.lng, newLocation.lat],
-                zoom: 16,
+                zoom: isNavigatingToPass ? 18 : 16, // Higher zoom during navigation
                 duration: 1000
               });
             } catch (error) {
