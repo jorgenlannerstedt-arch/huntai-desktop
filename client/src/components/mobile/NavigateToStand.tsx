@@ -220,16 +220,57 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Auto-start GPS and set up continuous tracking  
   useEffect(() => {
-    // Get location immediately on mount without centering map
+    let watchId: number | null = null;
+    
+    // Initial location fetch when component mounts
     findMyLocation(false);
     
-    const gpsInterval = setInterval(() => {
-      if (!sleepMode) {
-        findMyLocation(false); // Never center map on periodic updates
-      }
-    }, 5000);
+    // Set up continuous GPS tracking with watchPosition for real-time updates
+    if (navigator.geolocation && !sleepMode) {
+      watchId = navigator.geolocation.watchPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          
+          if (typeof lat === 'number' && typeof lng === 'number' && 
+              isFinite(lat) && isFinite(lng) &&
+              Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+            
+            const newLocation = { lat, lng };
+            setUserLocation(newLocation);
+            
+            // Calculate distance to pass
+            if (s1PassLocation) {
+              const distance = calculateDistance(newLocation, s1PassLocation);
+              setDistanceToPass(distance);
+              
+              // Check if near pass (within 50m)
+              if (distance <= 50) {
+                setIsNearPass(true);
+              }
+            }
+          }
+        },
+        (error) => {
+          console.warn('GPS watch error:', error);
+          // Fallback to test location on GPS error
+          const testLocation = { lat: 59.290707, lng: 18.388554 };
+          setUserLocation(testLocation);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 2000 // Accept cached position if less than 2 seconds old
+        }
+      );
+    }
     
-    return () => clearInterval(gpsInterval);
+    // Cleanup on unmount or when sleep mode changes
+    return () => {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+      }
+    };
   }, [sleepMode]);
 
   // Set map to show entire hunting ground - only once when first loaded
