@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle, Moon, Activity, AlertTriangle } from 'lucide-react';
+import { ChevronUp, Eye, EyeOff, MapPin, Type, Mountain, Sun, Map, Satellite, MessageCircle, Moon, Activity, AlertTriangle, X } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -55,6 +55,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Hundförare proximity states
   const [showHundforareAlert, setShowHundforareAlert] = useState(false);
   const [nearbyHundforare, setNearbyHundforare] = useState<string | null>(null);
+  const [alertDismissed, setAlertDismissed] = useState(false);
 
   // Initialize GPS location on component mount - always get location for marker display
   useEffect(() => {
@@ -77,6 +78,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     if (!userLocation || !activeMode) {
       setShowHundforareAlert(false);
       setNearbyHundforare(null);
+      setAlertDismissed(false); // Reset dismissal when leaving active mode
       return;
     }
 
@@ -95,11 +97,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       const distance = R * c; // Distance in meters
 
-      // Check if Hundförare is within 100m
-      if (distance <= 100) {
+      // Check if Hundförare is within 100m and alert hasn't been dismissed
+      if (distance <= 100 && !alertDismissed) {
         console.log(`⚠️ Hundförare "${testHundforare.name}" detected within 100m (${distance.toFixed(0)}m)`);
         setShowHundforareAlert(true);
         setNearbyHundforare(testHundforare.name);
+      } else if (distance > 100) {
+        // Reset dismissal when Hundförare moves away
+        setShowHundforareAlert(false);
+        setNearbyHundforare(null);
+        setAlertDismissed(false);
       } else {
         setShowHundforareAlert(false);
         setNearbyHundforare(null);
@@ -107,7 +114,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     } catch (error) {
       console.error('Error calculating Hundförare proximity:', error);
     }
-  }, [userLocation, activeMode]);
+  }, [userLocation, activeMode, alertDismissed]);
 
   // S1 pass coordinates (user's assigned hunting stand)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
@@ -338,6 +345,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Hundförare i din närhet
           </span>
+          <button 
+            onClick={() => {
+              setAlertDismissed(true);
+              setShowHundforareAlert(false);
+            }}
+            className="ml-2 hover:bg-red-700 hover:bg-opacity-50 rounded-full p-1 transition-colors"
+          >
+            <X className="w-3 h-3 text-white" />
+          </button>
         </div>
       )}
       
