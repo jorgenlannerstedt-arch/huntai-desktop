@@ -257,11 +257,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         mapStyle={mapStyleType}
         className={activeMode ? "absolute inset-0 show-rings" : "absolute inset-0"}
         isNavigatingToPass={activeMode ? false : isNavigatingToPass}
+        hideCurrentStand={activeMode}
         passLocation={s1PassLocation}
         distanceToPass={distanceToPass}
         directionToPass={directionToPass}
         activeMode={activeMode}
       />
+      
+      {/* Pass indicator in active mode - upper corner */}
+      {activeMode && (
+        <div className="absolute top-4 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
+          <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+            Pass: {currentHunt.passName}
+          </span>
+        </div>
+      )}
       
       {/* TheBox - only show when not in active mode */}
       {!activeMode && (

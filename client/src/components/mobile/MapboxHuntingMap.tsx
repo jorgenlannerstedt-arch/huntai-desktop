@@ -174,6 +174,67 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
           200m
         </div>
 
+        {/* Compass directions outside 100m ring - only in active mode */}
+        {activeMode && (
+          <>
+            {/* North */}
+            <div 
+              className="absolute text-lg text-white font-bold pointer-events-none"
+              style={{
+                left: '0px',
+                top: `-${radius100m + 20}px`,
+                transform: 'translateX(-50%)',
+                zIndex: 31,
+                textShadow: '2px 2px 4px rgba(0,0,0,0.9), -2px -2px 4px rgba(0,0,0,0.9), 2px -2px 4px rgba(0,0,0,0.9), -2px 2px 4px rgba(0,0,0,0.9)'
+              }}
+            >
+              N
+            </div>
+            
+            {/* East */}
+            <div 
+              className="absolute text-lg text-white font-bold pointer-events-none"
+              style={{
+                left: `${radius100m + 20}px`,
+                top: '0px',
+                transform: 'translateY(-50%)',
+                zIndex: 31,
+                textShadow: '2px 2px 4px rgba(0,0,0,0.9), -2px -2px 4px rgba(0,0,0,0.9), 2px -2px 4px rgba(0,0,0,0.9), -2px 2px 4px rgba(0,0,0,0.9)'
+              }}
+            >
+              E
+            </div>
+            
+            {/* South */}
+            <div 
+              className="absolute text-lg text-white font-bold pointer-events-none"
+              style={{
+                left: '0px',
+                top: `${radius100m + 20}px`,
+                transform: 'translateX(-50%)',
+                zIndex: 31,
+                textShadow: '2px 2px 4px rgba(0,0,0,0.9), -2px -2px 4px rgba(0,0,0,0.9), 2px -2px 4px rgba(0,0,0,0.9), -2px 2px 4px rgba(0,0,0,0.9)'
+              }}
+            >
+              S
+            </div>
+            
+            {/* West */}
+            <div 
+              className="absolute text-lg text-white font-bold pointer-events-none"
+              style={{
+                left: `-${radius100m + 20}px`,
+                top: '0px',
+                transform: 'translateY(-50%)',
+                zIndex: 31,
+                textShadow: '2px 2px 4px rgba(0,0,0,0.9), -2px -2px 4px rgba(0,0,0,0.9), 2px -2px 4px rgba(0,0,0,0.9), -2px 2px 4px rgba(0,0,0,0.9)'
+              }}
+            >
+              W
+            </div>
+          </>
+        )}
+
         {/* Orange navigation arrow pointing to S1 pass - only show when navigating */}
         {isNavigatingToPass && (
           <div 
@@ -269,6 +330,7 @@ interface MapboxHuntingMapProps {
   distanceToPass?: number;
   directionToPass?: number;
   activeMode?: boolean;
+  hideCurrentStand?: boolean;
 }
 
 export default function MapboxHuntingMap({ 
@@ -283,7 +345,8 @@ export default function MapboxHuntingMap({
   passLocation,
   distanceToPass = 0,
   directionToPass = 0,
-  activeMode = false
+  activeMode = false,
+  hideCurrentStand = false
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -1023,8 +1086,8 @@ export default function MapboxHuntingMap({
         console.log('🔍 Current map layers:', map.current.getStyle().layers?.map(l => l.id) || 'none');
       }
 
-      // Add hunting stands if available - only show S1 with orange color
-      if (property.huntingStands) {
+      // Add hunting stands if available - only show S1 with orange color (unless hideCurrentStand is true)
+      if (property.huntingStands && !hideCurrentStand) {
         property.huntingStands.forEach((stand: any) => {
           // Only show S1 stand with orange marker matching button color
           if (stand.name === 'S1') {
