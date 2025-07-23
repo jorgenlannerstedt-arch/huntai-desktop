@@ -37,6 +37,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [hasSetInitialBounds, setHasSetInitialBounds] = useState(false);
   const [nearbyHundforare, setNearbyHundforare] = useState<string[]>([]);
   const [showSafetyWarning, setShowSafetyWarning] = useState(false);
+  const [warningManuallyDismissed, setWarningManuallyDismissed] = useState(false);
 
   // Hunt data
   const currentHunt = {
@@ -422,13 +423,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
     console.log('Nearby Hundförare:', nearby);
     setNearbyHundforare(nearby);
-    // Only show warning if there are nearby Hundförare AND warning hasn't been manually dismissed
-    if (nearby.length > 0 && !showSafetyWarning) {
+    
+    // Auto-show warning when Hundförare enters range (unless manually dismissed)
+    if (nearby.length > 0 && !warningManuallyDismissed) {
       setShowSafetyWarning(true);
-    } else if (nearby.length === 0) {
-      setShowSafetyWarning(false); // Auto-hide when out of range
+    } 
+    // Auto-hide when out of range and reset manual dismissal
+    else if (nearby.length === 0) {
+      setShowSafetyWarning(false);
+      setWarningManuallyDismissed(false); // Reset dismissal when out of range
     }
-  }, [userLocation, activeMode, showSafetyWarning]);
+  }, [userLocation, activeMode, warningManuallyDismissed]);
 
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
@@ -547,7 +552,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </span>
             </div>
             <button
-              onClick={() => setShowSafetyWarning(false)}
+              onClick={() => {
+                setShowSafetyWarning(false);
+                setWarningManuallyDismissed(true);
+              }}
               className="ml-3 text-white hover:text-red-200 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -628,6 +636,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               onClick={() => {
                 setShowSafetyWarning(true);
                 setNearbyHundforare(['Lars Andersson']);
+                setWarningManuallyDismissed(false); // Reset dismissal for testing
                 console.log('DEV: Forcing safety warning to appear');
               }}
               className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded text-sm font-bold"
