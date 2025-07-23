@@ -189,12 +189,12 @@ function GPSLockedCompassComponent({
             <defs>
               {/* Gradient for fade-out effect */}
               <linearGradient id="coneGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="rgba(239, 68, 68, 0.4)" stopOpacity="1" />
-                <stop offset="70%" stopColor="rgba(239, 68, 68, 0.3)" stopOpacity="1" />
-                <stop offset="100%" stopColor="rgba(239, 68, 68, 0.1)" stopOpacity="0.2" />
+                <stop offset="0%" stopColor="rgba(59, 130, 246, 0.4)" stopOpacity="1" />
+                <stop offset="70%" stopColor="rgba(59, 130, 246, 0.3)" stopOpacity="1" />
+                <stop offset="100%" stopColor="rgba(59, 130, 246, 0.1)" stopOpacity="0.2" />
               </linearGradient>
             </defs>
-            {/* Red directional cone extending to 120m with fade-out */}
+            {/* Blue directional cone extending to 120m with fade-out */}
             <path
               d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5 L${ring120Size + 18} 5 Z`}
               fill="url(#coneGradient)"
@@ -224,16 +224,16 @@ function GPSLockedCompassComponent({
               <defs>
                 {/* Gradient for navigation arrow */}
                 <linearGradient id="navArrowGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="rgba(34, 197, 94, 0.9)" stopOpacity="1" />
-                  <stop offset="50%" stopColor="rgba(34, 197, 94, 0.8)" stopOpacity="1" />
-                  <stop offset="100%" stopColor="rgba(34, 197, 94, 0.6)" stopOpacity="1" />
+                  <stop offset="0%" stopColor="rgba(249, 115, 22, 0.9)" stopOpacity="1" />
+                  <stop offset="50%" stopColor="rgba(249, 115, 22, 0.8)" stopOpacity="1" />
+                  <stop offset="100%" stopColor="rgba(249, 115, 22, 0.6)" stopOpacity="1" />
                 </linearGradient>
               </defs>
-              {/* Green navigation arrow pointing to S1 */}
+              {/* Orange navigation arrow pointing to S1 */}
               <path
                 d="M60 60 L50 10 L60 5 L70 10 Z"
                 fill="url(#navArrowGradient)"
-                stroke="rgba(34, 197, 94, 1)"
+                stroke="rgba(249, 115, 22, 1)"
                 strokeWidth="2"
               />
             </svg>
