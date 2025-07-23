@@ -11,6 +11,8 @@ interface TheBoxProps {
   huntMode: 'waiting' | 'started';
   selectedMode: 'sleep' | 'active' | null;
   onModeSelect: (mode: 'sleep' | 'active') => void;
+  currentSat: number;
+  totalSats: number;
 }
 
 export default function TheBox({
@@ -22,7 +24,9 @@ export default function TheBox({
   onNavigateToPass,
   huntMode,
   selectedMode,
-  onModeSelect
+  onModeSelect,
+  currentSat,
+  totalSats
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -61,7 +65,7 @@ export default function TheBox({
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex-1">
             <h2 className="text-lg font-bold">{huntName}</h2>
-            <p className="text-sm text-gray-300">{userName} • [Såt 1 av 2] • {passName}</p>
+            <p className="text-sm text-gray-300">{userName} • [Såt {currentSat} av {totalSats}] • {passName}</p>
           </div>
           
           {/* Minimize button */}

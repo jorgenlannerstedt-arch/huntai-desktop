@@ -257,6 +257,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           setSelectedMode(mode);
           setButtonChoice(mode);
         }}
+        currentSat={currentHunt.currentSat}
+        totalSats={currentHunt.totalSats}
       />
 
 
