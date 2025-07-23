@@ -340,7 +340,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Hundförare proximity alert - appears under Pass indicator */}
       {activeMode && showHundforareAlert && nearbyHundforare && (
-        <div className="absolute top-28 left-4 bg-red-600 bg-opacity-75 text-white px-3 py-2 rounded-lg z-[1000] flex items-center space-x-2 shadow-lg">
+        <div className="absolute top-28 left-4 bg-red-600 bg-opacity-75 text-white px-3 py-2 rounded-lg z-[1000] flex items-center space-x-2 shadow-lg h-10">
           <AlertTriangle className="w-4 h-4 text-yellow-300" />
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Hundförare i din närhet
@@ -350,7 +350,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setAlertDismissed(true);
               setShowHundforareAlert(false);
             }}
-            className="ml-2 hover:bg-red-700 hover:bg-opacity-50 rounded-full p-1 transition-colors"
+            className="ml-2 hover:bg-red-700 hover:bg-opacity-50 rounded-full w-6 h-6 flex items-center justify-center transition-colors"
           >
             <X className="w-3 h-3 text-white" />
           </button>
