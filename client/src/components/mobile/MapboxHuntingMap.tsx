@@ -364,6 +364,7 @@ export default function MapboxHuntingMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
+  const userLocationMarkerLastUpdate = useRef<number>(0);
 
   
 
@@ -847,13 +848,13 @@ export default function MapboxHuntingMap({
 
       // Add event listeners
       map.current.on('load', () => {
-
+        console.log('Map loaded - adding initial data');
         setMapLoaded(true);
         
-        // Add Bergvik property data
+        // Add Bergvik property data ONCE on load
         if (map.current) {
           addPropertyToMap(bergvikProperty);
-          addHuntersToMap();
+          addHuntersToMap(); // Only add hunters once on initial load
         }
 
         // Notify parent component that map is ready
@@ -882,13 +883,14 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
+  // DISABLED: This was causing frequent re-renders and flickering
   // Add property data when it loads and re-render hunters when showLabels changes
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
-      addHuntersToMap();
+      // addHuntersToMap(); // DISABLED - was causing flickering
     }
-  }, [mapLoaded, showLabels, addHuntersToMap]); // Include showLabels to trigger re-render
+  }, [mapLoaded]); // Removed showLabels and addHuntersToMap dependencies
 
 
 
@@ -896,9 +898,19 @@ export default function MapboxHuntingMap({
 
 
 
-  // Update user location marker - always show when location is available
+  // COMPLETELY DISABLED: User location marker updates to test if this causes flickering
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
+      console.log('User location marker update DISABLED - testing if this causes flickering');
+      return; // COMPLETELY DISABLED
+
+      // Throttle updates to prevent excessive DOM manipulation
+      const now = Date.now();
+      if (userLocationMarkerLastUpdate.current && (now - userLocationMarkerLastUpdate.current) < 1000) {
+        return; // Skip update if less than 1 second since last update
+      }
+      userLocationMarkerLastUpdate.current = now;
+
       // Remove ALL existing user markers - fix duplicate blue dots
       const existingMarkers = document.querySelectorAll('.user-location-marker');
       existingMarkers.forEach(marker => {
@@ -991,15 +1003,13 @@ export default function MapboxHuntingMap({
     }
   }, [mapStyle, mapLoaded]);
 
+  // DISABLED: This was causing frequent re-renders during hunting mode changes
   // Re-add property data when hideCurrentStand changes to handle S1 visibility
   useEffect(() => {
     if (map.current && mapLoaded) {
-
-      addPropertyToMap(bergvikProperty);
-      // Re-add hunters to ensure they're still visible
-      setTimeout(() => {
-        addHuntersToMap();
-      }, 100);
+      console.log('Property data re-add triggered - DISABLED to prevent flickering');
+      // addPropertyToMap(bergvikProperty); // DISABLED
+      // addHuntersToMap(); // DISABLED
     }
   }, [hideCurrentStand, mapLoaded]);
 

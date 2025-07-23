@@ -189,10 +189,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with 5-degree threshold for better responsiveness
-      if (Math.abs(heading - deviceHeading) > 5) {
-        setDeviceHeading(heading);
-      }
+      // DISABLED: Device heading updates to test if this causes flickering
+      console.log('Device heading update DISABLED - heading would be:', heading);
+      // if (Math.abs(heading - deviceHeading) > 5) {
+      //   setDeviceHeading(heading);
+      // }
     };
 
     // Set up orientation listeners
@@ -284,8 +285,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         showCompassElements={showTextLabels}
       />
       
-      {/* GPS-Locked Distance Rings and Direction Cone - Removed deviceHeading to prevent re-renders */}
-      {showTextLabels && mapInstance && userLocation && (
+      {/* GPS-Locked Distance Rings and Direction Cone - COMPLETELY DISABLED to test flickering */}
+      {false && showTextLabels && mapInstance && userLocation && (
         <GPSLockedCompass 
           userLocation={userLocation}
           mapInstance={mapInstance}
