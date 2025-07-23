@@ -411,13 +411,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </button>
       </div>
 
-      {/* Full-screen sleep mode overlay */}
+      {/* Sleep mode overlay - covers everything except nav bar */}
       {sleepMode && (
         <div 
-          className="absolute inset-0 z-[9999] flex flex-col items-center justify-center"
+          className="absolute z-[9999] flex flex-col items-center justify-center"
           style={{
             background: '#452f19',
-            height: '100vh',
+            height: 'calc(100vh - 80px)', // Exclude nav bar height (80px)
             width: '100vw',
             top: 0,
             left: 0
