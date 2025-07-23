@@ -11,6 +11,8 @@ interface NavigateToStandProps {
 }
 
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
+  console.log('NavigateToStand: Component starting to render');
+  
   const [showViewOptions, setShowViewOptions] = useState(false);
   const [mapViewType, setMapViewType] = useState<'street' | 'satellite'>('street');
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
@@ -93,51 +95,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   };
 
-  // Basic component structure for now
+  console.log('NavigateToStand: About to render, currentHunt:', currentHunt);
+  
+  // Test render first to isolate issues
   return (
-    <div className="relative h-full bg-gray-900 overflow-hidden">
-      {/* Map Component */}
-      <MapboxHuntingMap 
-        userLocation={userLocation}
-        onMapReady={setMapInstance}
-        deviceOrientation={deviceHeading}
-        showLabels={showTextLabels}
-        mapStyle={mapStyleType}
-      />
+    <div className="relative h-screen w-screen bg-green-600 overflow-hidden" style={{ position: 'fixed', top: 0, left: 0, zIndex: 1000 }}>
+      {/* Test content to verify component loads */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <div className="bg-white p-8 rounded-lg shadow-lg text-center">
+          <h1 className="text-2xl font-bold text-green-800 mb-4">🎯 Mobile Hunt Interface</h1>
+          <p className="text-gray-700 mb-4">{currentHunt.name}</p>
+          <p className="text-sm text-gray-600">User: {currentHunt.userName}</p>
+          <p className="text-sm text-gray-600">Pass: {currentHunt.passName}</p>
+          <p className="text-sm text-gray-600">Såt: {currentHunt.currentSat}/{currentHunt.totalSats}</p>
+        </div>
+      </div>
       
-      {/* Welcome Overlay */}
-      <WelcomeOverlay 
-        huntName={currentHunt.name}
-        userName={currentHunt.userName}
-        currentSat={currentHunt.currentSat}
-        totalSats={currentHunt.totalSats}
-        passName={currentHunt.passName}
-        onNavigateToPass={handleNavigateToPass}
-      />
-
-      {/* Simple status overlay for now */}
+      {/* Simple status overlay for debugging */}
       <div className="absolute top-4 left-4 right-4 z-50">
         <div className="bg-black/80 text-white p-4 rounded-lg">
           <div className="text-sm">Hunt Mode: {huntMode}</div>
-          <div className="text-sm">Selected Mode: {selectedMode || 'none'}</div>
-          <div className="text-sm">Button Choice: {buttonChoice || 'none'}</div>
+          <div className="text-sm">Component Loaded: ✅</div>
         </div>
-      </div>
-
-      {/* Dev button to test hunt start */}
-      <div className="absolute bottom-20 left-4 right-4 z-50">
-        <button
-          className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded font-bold w-full"
-          onClick={() => {
-            console.log('Starting hunt for testing');
-            setHuntMode('started');
-            setButtonChoice(null);
-            setSelectedMode(null);
-          }}
-          style={{ fontFamily: 'Rockwell, serif' }}
-        >
-          [DEV] Start Hunt
-        </button>
       </div>
     </div>
   );
