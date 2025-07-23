@@ -542,7 +542,42 @@ export default function MapboxHuntingMap({
     });
   }, [currentHunt, showLabels]);
 
-  // Duplicate user location marker removed - using the one in useEffect below
+  // Add user location marker when location is available
+  useEffect(() => {
+    if (!map.current || !userLocation) return;
+
+    // Remove existing user marker if any
+    const existingMarkers = document.querySelectorAll('.user-location-marker');
+    existingMarkers.forEach(marker => marker.remove());
+
+    // Create user marker (blue dot for Magnus)
+    const userMarkerElement = document.createElement('div');
+    userMarkerElement.className = 'user-location-marker';
+    userMarkerElement.innerHTML = `
+      <div style="
+        background-color: #3b82f6;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      "></div>
+    `;
+
+    const userMarker = new mapboxgl.Marker(userMarkerElement)
+      .setLngLat([userLocation.lng, userLocation.lat])
+      .setPopup(new mapboxgl.Popup().setHTML(`
+        <div class="p-2">
+          <div class="font-bold">Magnus Svensson</div>
+          <div class="text-sm text-gray-600">You are here</div>
+        </div>
+      `))
+      .addTo(map.current!);
+    
+    // Set highest z-index for user position to always be on top
+    const userMarkerDomElement = userMarker.getElement();
+    userMarkerDomElement.style.zIndex = '10'; // Higher than all hunter markers
+  }, [userLocation]);
 
   // Actual Bergvik property data from database (complete boundary)
   const bergvikProperty = {
@@ -842,74 +877,7 @@ export default function MapboxHuntingMap({
 
 
 
-  // User location marker - stable approach with proper updates
-  useEffect(() => {
-    if (map.current && mapLoaded && userLocation) {
-      // If marker exists, just update its position
-      if (userLocationMarkerRef.current) {
-        userLocationMarkerRef.current.setLngLat([userLocation.lng, userLocation.lat]);
-        return;
-      }
-
-      // Create new marker only if it doesn't exist
-      const markerElement = document.createElement('div');
-      markerElement.className = 'user-location-marker';
-      markerElement.style.zIndex = '9999';
-      markerElement.style.position = 'relative';
-      markerElement.innerHTML = `
-        <div style="
-          width: 20px; height: 20px;
-          background-color: #3b82f6;
-          border: 3px solid white;
-          border-radius: 50%;
-          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        "></div>
-      `;
-
-      userLocationMarkerRef.current = new mapboxgl.Marker(markerElement)
-        .setLngLat([userLocation.lng, userLocation.lat])
-        .addTo(map.current);
-      
-      // Force high z-index on the marker container after it's added
-      setTimeout(() => {
-        const markerContainer = markerElement.parentElement;
-        if (markerContainer) {
-          markerContainer.style.zIndex = '9999';
-        }
-      }, 100);
-    }
-  }, [userLocation?.lat, userLocation?.lng, mapLoaded]);
-
-  // Ensure marker stays visible during map movements
-  useEffect(() => {
-    if (!map.current || !userLocationMarkerRef.current) return;
-
-    const handleMapMove = () => {
-      // Ensure marker remains visible and properly positioned
-      if (userLocationMarkerRef.current && userLocation) {
-        const markerElement = userLocationMarkerRef.current.getElement();
-        if (markerElement) {
-          const markerContainer = markerElement.parentElement;
-          if (markerContainer) {
-            markerContainer.style.zIndex = '9999';
-            markerContainer.style.visibility = 'visible';
-          }
-        }
-      }
-    };
-
-    map.current.on('move', handleMapMove);
-    map.current.on('zoom', handleMapMove);
-    map.current.on('drag', handleMapMove);
-
-    return () => {
-      if (map.current) {
-        map.current.off('move', handleMapMove);
-        map.current.off('zoom', handleMapMove);
-        map.current.off('drag', handleMapMove);
-      }
-    };
-  }, [userLocation, mapLoaded]);
+  // Duplicate marker useEffect removed - using the middle marker instead
 
   // Device orientation - direct compass update without state changes
   useEffect(() => {
