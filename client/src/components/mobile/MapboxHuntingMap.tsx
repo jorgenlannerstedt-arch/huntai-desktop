@@ -855,22 +855,47 @@ export default function MapboxHuntingMap({
 
 
 
+  // Debug render state
+  console.log('🗺️ MapboxHuntingMap rendering:', {
+    mapLoaded,
+    error,
+    hasToken: !!MAPBOX_TOKEN,
+    tokenLength: MAPBOX_TOKEN?.length || 0,
+    mapInstance: !!map.current,
+    containerRef: !!mapContainer.current
+  });
+
   return (
-    <div className={`relative ${className}`}>
-      <div ref={mapContainer} className="w-full h-full" />
+    <div className={`relative ${className}`} style={{ backgroundColor: '#1f2937' }}>
+      {/* Debug overlay */}
+      <div className="absolute top-2 right-2 bg-black bg-opacity-80 text-white text-xs p-2 rounded z-50">
+        <div>Token: {MAPBOX_TOKEN ? '✅' : '❌'}</div>
+        <div>Container: {mapContainer.current ? '✅' : '❌'}</div>
+        <div>Map: {map.current ? '✅' : '❌'}</div>
+        <div>Loaded: {mapLoaded ? '✅' : '❌'}</div>
+        {error && <div className="text-red-400">Error!</div>}
+      </div>
+
+      <div 
+        ref={mapContainer} 
+        className="w-full h-full" 
+        style={{ 
+          minHeight: '100vh',
+          backgroundColor: '#374151'
+        }}
+      />
       
       {/* Loading indicator */}
       {!mapLoaded && (
-        <div className="absolute inset-0 bg-gray-100 flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
-            <p className="text-sm text-gray-600">Loading Mapbox...</p>
+        <div className="absolute inset-0 bg-gray-800 bg-opacity-90 flex items-center justify-center z-40">
+          <div className="text-center text-white">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+            <p className="text-lg font-bold mb-2">🗺️ Loading Bergvik Hunt Map</p>
+            <p className="text-sm opacity-75">Initializing Mapbox GL JS...</p>
+            <p className="text-xs mt-2 opacity-50">Token: {MAPBOX_TOKEN?.substring(0, 10)}...{MAPBOX_TOKEN?.substring(-5)}</p>
           </div>
         </div>
       )}
-
-
-
     </div>
   );
 }
