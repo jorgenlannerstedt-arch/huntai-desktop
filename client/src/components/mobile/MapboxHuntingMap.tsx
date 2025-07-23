@@ -1130,11 +1130,11 @@ export default function MapboxHuntingMap({
             s1MarkerElement.className = 's1-marker';
             s1MarkerElement.innerHTML = `
               <div style="display: flex; flex-direction: column; align-items: center;">
-                <svg width="30" height="36" viewBox="0 0 30 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Flagpole -->
-                  <line x1="3" y1="4" x2="3" y2="34" stroke="#8B4513" stroke-width="3" stroke-linecap="round"/>
-                  <!-- Flag -->
-                  <path d="M3 4 L24 4 L21 12 L24 20 L3 20 Z" fill="#f97316" stroke="white" stroke-width="1.5"/>
+                <svg width="24" height="30" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Location pin -->
+                  <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#f97316" stroke="white" stroke-width="2"/>
+                  <!-- Inner circle -->
+                  <circle cx="12" cy="9" r="3" fill="white"/>
                 </svg>
                 <div style="
                   color: white;
