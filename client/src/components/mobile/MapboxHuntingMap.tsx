@@ -902,22 +902,45 @@ export default function MapboxHuntingMap({
       // Debug activeMode and build wind cone HTML
       console.log('MapboxHuntingMap: activeMode =', activeMode, 'windDirection =', windDirection);
       
+      // Calculate scaling for wind cone based on zoom level (similar to range circles)
+      // Only calculate scaling if we have valid data
+      let windConeLength = 60; // Default size
+      let windConeWidth = 24; // Default width
+      let containerSize = 120; // Default container
+      
+      if (map.current && userLocation) {
+        try {
+          const zoomLevel = map.current.getZoom() || 16;
+          const metersPerPixel = 156543.03392 * Math.cos(userLocation.lat * Math.PI / 180) / Math.pow(2, zoomLevel);
+          
+          // Scale wind cone to represent 50m distance
+          windConeLength = Math.max(50 / metersPerPixel, 30); // Minimum 30px for visibility
+          windConeWidth = windConeLength * 0.4; // Width proportional to length
+          containerSize = Math.max(windConeLength * 1.5, 120); // Container scales with cone
+        } catch (error) {
+          console.warn('Wind cone scaling calculation failed, using defaults:', error);
+        }
+      }
+      
       const windConeHTML = activeMode ? `
           <!-- Wind direction cone - only in active mode -->
           <div style="
             position: absolute;
             top: 12px;
             left: 12px;
-            width: 120px;
-            height: 120px;
+            width: ${containerSize}px;
+            height: ${containerSize}px;
             transform: translate(-50%, -50%) rotate(${windDirection}deg);
             z-index: 10;
             pointer-events: none;
           ">
-            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Wind cone extending 50m -->
+            <svg width="${containerSize}" height="${containerSize}" viewBox="0 0 ${containerSize} ${containerSize}" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Wind cone extending 50m with softened tip -->
               <path 
-                d="M60 60 L45 10 L75 10 Z" 
+                d="M${containerSize/2} ${containerSize/2} 
+                   L${(containerSize - windConeWidth)/2} ${(containerSize - windConeLength)/2 + 8}
+                   Q${containerSize/2} ${(containerSize - windConeLength)/2 - 2} ${(containerSize + windConeWidth)/2} ${(containerSize - windConeLength)/2 + 8}
+                   Z" 
                 fill="#fbbf24" 
                 opacity="0.4"
                 stroke="#fbbf24"
