@@ -744,8 +744,38 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     setDebugInfo(prev => prev.replace('Tap Orange Button', 'Permission Granted'));
                     console.log('🧭 iOS compass permission granted!');
                     
-                    // Force page reload to properly initialize compass
-                    window.location.reload();
+                    // Set up compass listeners immediately without reload
+                    const orientationHandler = (event: DeviceOrientationEvent) => {
+                      let heading = 0;
+                      
+                      // iOS Safari - use webkitCompassHeading if available (most accurate)
+                      if (typeof (event as any).webkitCompassHeading === 'number' && (event as any).webkitCompassHeading !== null) {
+                        heading = (event as any).webkitCompassHeading;
+                        console.log(`🧭 iOS webkitCompassHeading: ${heading}°`);
+                      }
+                      // iOS fallback to alpha
+                      else if (typeof event.alpha === 'number' && event.alpha !== null) {
+                        heading = 360 - event.alpha;
+                        console.log(`🧭 iOS alpha fallback: ${heading}°`);
+                      } else {
+                        return; // No valid compass data
+                      }
+                      
+                      // Normalize and update heading
+                      heading = ((heading % 360) + 360) % 360;
+                      const headingDiff = Math.abs(heading - deviceHeading);
+                      const normalizedDiff = Math.min(headingDiff, 360 - headingDiff);
+                      
+                      if (normalizedDiff > 3) {
+                        setDeviceHeading(heading);
+                        setDebugInfo(prev => prev.replace('Permission Granted', `Heading: ${Math.round(heading)}°`));
+                        console.log(`🧭 iOS heading updated: ${Math.round(heading)}°`);
+                      }
+                    };
+                    
+                    // Add orientation listener immediately
+                    window.addEventListener('deviceorientation', orientationHandler, true);
+                    console.log('🧭 iOS orientation listener added after permission grant - no reload needed');
                     
                   } else if (permission === 'denied') {
                     console.log('🧭 Permission explicitly denied');
@@ -788,7 +818,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 }
               }
             }}
-            className="w-12 h-12 bg-orange-500 bg-opacity-90 rounded-full flex items-center justify-center shadow-lg hover:bg-opacity-100 transition-all animate-pulse"
+            className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center shadow-lg hover:bg-orange-600 transition-all animate-pulse border-2 border-orange-300"
             title="Aktivera kompass för iPhone"
           >
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
