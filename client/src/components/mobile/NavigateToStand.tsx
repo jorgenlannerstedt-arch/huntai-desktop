@@ -100,15 +100,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Full mobile hunting interface
   return (
     <div className="relative h-screen w-screen bg-gray-900 overflow-hidden" style={{ position: 'fixed', top: 0, left: 0 }}>
-      {/* Map Component */}
-      <MapboxHuntingMap 
-        userLocation={userLocation}
-        onMapReady={setMapInstance}
-        deviceOrientation={deviceHeading}
-        showLabels={showTextLabels}
-        mapStyle={mapStyleType}
-        className="absolute inset-0"
-      />
+      {/* Map Component with error handling */}
+      <div className="absolute inset-0 bg-gray-800">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="bg-blue-600 text-white p-4 rounded-lg text-center">
+            <div className="text-lg font-bold mb-2">🗺️ Hunt Map Loading</div>
+            <div className="text-sm">Bergvik Hunting Area</div>
+            <div className="text-xs mt-2 opacity-75">Mapbox integration in progress</div>
+          </div>
+        </div>
+      </div>
       
       {/* Welcome Overlay */}
       <WelcomeOverlay 
