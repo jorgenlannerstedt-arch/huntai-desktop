@@ -884,14 +884,14 @@ export default function MapboxHuntingMap({
     };
   }, []);
 
-  // Simplified - no more showLabels changes since labels are always visible
+  // DISABLED: This was causing frequent re-renders and flickering
+  // Add property data when it loads and re-render hunters when showLabels changes
   useEffect(() => {
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
-      // Add hunters immediately without timeout since showLabels never changes
-      addHuntersToMap();
+      // addHuntersToMap(); // DISABLED - was causing flickering
     }
-  }, [mapLoaded, addHuntersToMap]); // Removed showLabels dependency
+  }, [mapLoaded]); // Removed showLabels and addHuntersToMap dependencies
 
 
 
@@ -899,93 +899,31 @@ export default function MapboxHuntingMap({
 
 
 
-  // Re-enabled user location marker with heavy throttling to prevent flickering
+  // DISABLED: User location marker updates were causing flickering
   useEffect(() => {
-    if (map.current && mapLoaded && userLocation) {
-      // console.log('User location marker update - heavily throttled');
-      
-      // Heavy throttling: only update every 3 seconds to prevent flickering
+    // COMPLETELY DISABLED - this was causing constant re-renders and flickering
+    // Heavy throttling and DOM manipulation was causing severe performance issues
+    // if (map.current && mapLoaded && userLocation) {
+    //   const now = Date.now();
+    //   if (userLocationMarkerLastUpdate.current && (now - userLocationMarkerLastUpdate.current) < 3000) {
+    //     return;
+    //   }
+    //   userLocationMarkerLastUpdate.current = now;
+    //   
+    //   const existingMarkers = document.querySelectorAll('.user-location-marker');
+    //   existingMarkers.forEach(marker => marker.remove());
+    //   
+    //   const markerElement = document.createElement('div');
+    //   new mapboxgl.Marker(markerElement).setLngLat([userLocation.lng, userLocation.lat]).addTo(map.current);
+    // }
+  }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]);
 
-      // Heavy throttling to prevent excessive DOM manipulation and flickering
-      const now = Date.now();
-      if (userLocationMarkerLastUpdate.current && (now - userLocationMarkerLastUpdate.current) < 3000) {
-        return; // Skip update if less than 3 seconds since last update
-      }
-      userLocationMarkerLastUpdate.current = now;
-
-      // Remove ALL existing user markers - fix duplicate blue dots
-      const existingMarkers = document.querySelectorAll('.user-location-marker');
-      existingMarkers.forEach(marker => {
-        // Find the mapbox marker container and remove it properly
-        let element = marker as Element;
-        while (element && !element.classList.contains('mapboxgl-marker')) {
-          element = element.parentElement!;
-        }
-        if (element) {
-          element.remove();
-        } else {
-          marker.remove(); // Fallback
-        }
-      });
-
-      // Add new user location marker with direction indicator
-      const markerElement = document.createElement('div');
-      markerElement.className = 'user-location-marker';
-      
-
-      
-      markerElement.innerHTML = `
-        <div style="
-          position: relative;
-          width: 24px; 
-          height: 24px;
-        ">
-          <!-- Blue accuracy circle -->
-          <div style="
-            background-color: rgba(59, 130, 246, 0.2);
-            width: 48px; 
-            height: 48px; 
-            border-radius: 50%; 
-            position: absolute;
-            top: -12px;
-            left: -12px;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
-          "></div>
-          
-          <!-- Center blue dot -->
-          <div style="
-            background-color: #3b82f6; 
-            width: 18px; 
-            height: 18px; 
-            border-radius: 50%; 
-            border: 3px solid white; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            z-index: 2;
-          "></div>
-          
-
-        </div>
-      `;
-
-      new mapboxgl.Marker(markerElement)
-        .setLngLat([userLocation.lng, userLocation.lat])
-        .addTo(map.current);
-      
-
-    }
-  }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]); // Only re-render when coordinates actually change
-
-  // DISABLED: Map rotation causes flickering - keeping only compass overlay rotation
+  // DISABLED: Device orientation updates were causing re-renders
   useEffect(() => {
-    if (typeof deviceOrientation === 'number') {
-      setDeviceHeading(deviceOrientation);
-      // console.log('Device heading updated (map rotation disabled):', deviceOrientation);
-      // Map rotation causes flickering due to complete re-render
-      // Only compass overlay should rotate, not the underlying map
-    }
+    // DISABLED - even just setDeviceHeading was causing re-renders
+    // if (typeof deviceOrientation === 'number') {
+    //   setDeviceHeading(deviceOrientation);
+    // }
   }, [deviceOrientation]);
 
   // Update map style when external prop changes

@@ -260,7 +260,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setSimulateNearPass(true);
     setIsNearPass(true);
     setDistanceToPass(25); // Simulate being 25m from pass
-    console.log('DEV: Simulating near pass (25m away)');
+    // console.log('DEV: Simulating near pass (25m away)');
   };
 
   const handleDevActiveHunt = () => {
@@ -270,7 +270,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setHuntMode('started');
     setActiveMode(true);
     setMapStyleType('outdoors');
-    console.log('DEV: Simulating full active hunt workflow');
+    // console.log('DEV: Simulating full active hunt workflow');
   };
 
   return (
@@ -309,7 +309,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           {/* Map Style Toggle - DISABLED to prevent flickering */}
           <button
             onClick={() => {
-              console.log('Map style button DISABLED - was causing flickering by reloading entire map');
+              // console.log('Map style button DISABLED - was causing flickering by reloading entire map');
               // Temporarily disabled - map style changes cause complete map reload
               // const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
               // const currentIndex = styles.indexOf(mapStyleType);
@@ -436,7 +436,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
 
         <button
-          onClick={() => console.log('Menu button clicked')}
+          onClick={() => {/* console.log('Menu button clicked') */}}
           className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors"
         >
           <ChevronUp className="w-6 h-6 text-black" />
