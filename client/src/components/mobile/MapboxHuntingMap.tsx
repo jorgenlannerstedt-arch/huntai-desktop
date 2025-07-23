@@ -366,6 +366,13 @@ export default function MapboxHuntingMap({
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
   const [windDirection, setWindDirection] = useState<number>(180); // Default southwest wind
   
+  // Fetch live weather data for wind direction
+  const { data: weatherData } = useQuery({
+    queryKey: ['/api/weather', userLocation?.lat, userLocation?.lng],
+    enabled: !!userLocation && activeMode, // Only fetch when in active mode
+    refetchInterval: 30000, // Update every 30 seconds
+  });
+  
   // Use external props for label visibility and map style
   const showLabels = externalShowLabels;
   const mapStyle = externalMapStyle;
@@ -885,6 +892,14 @@ export default function MapboxHuntingMap({
       addHuntersToMap();
     }
   }, [mapLoaded, addHuntersToMap]);
+
+  // Update wind direction from live weather data
+  useEffect(() => {
+    if (weatherData?.windDirection && activeMode) {
+      setWindDirection(weatherData.windDirection);
+      console.log('🌬️ Live wind direction updated:', weatherData.windDirection, 'degrees');
+    }
+  }, [weatherData, activeMode]);
 
   // Function to update wind cone scaling
   const updateWindCone = useCallback(() => {
