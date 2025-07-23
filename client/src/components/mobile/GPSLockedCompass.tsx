@@ -202,44 +202,41 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Arrow to S1 Pass - larger arrow positioned away from user location */}
+        {/* Navigation Line to S1 Pass - 200m directional line */}
         {isNavigatingToPass && passLocation && (
           <div
             className="absolute pointer-events-none"
             style={{
               transform: `rotate(${directionToPass}deg)`,
-              left: '0px',
-              top: '-50px', // Position arrow above the user location
+              transformOrigin: 'center center',
             }}
           >
-            <svg 
-              width="80" 
-              height="100" 
-              viewBox="0 0 80 100"
-              className="absolute pointer-events-none"
+            <div
+              className="absolute"
               style={{
-                left: -40,
-                top: 0,
+                width: `${Math.min(ring200Size, 200)}px`, // Line extends to 200m or ring size, whichever is smaller
+                height: '4px',
+                backgroundColor: 'rgba(249, 115, 22, 0.8)',
+                borderRadius: '2px',
+                left: '0px',
+                top: '-2px',
+                boxShadow: '0 0 8px rgba(249, 115, 22, 0.4)',
               }}
-            >
-              <defs>
-                {/* Gradient for navigation arrow */}
-                <linearGradient id="navArrowGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                  <stop offset="0%" stopColor="rgba(249, 115, 22, 0.9)" stopOpacity="1" />
-                  <stop offset="50%" stopColor="rgba(249, 115, 22, 0.8)" stopOpacity="1" />
-                  <stop offset="100%" stopColor="rgba(249, 115, 22, 0.6)" stopOpacity="1" />
-                </linearGradient>
-              </defs>
-              {/* Orange navigation arrow pointing to S1 - larger classic arrow shape */}
-              <path
-                d="M40 10 L25 40 L35 35 L40 55 L45 35 L55 40 Z"
-                fill="url(#navArrowGradient)"
-                stroke="rgba(249, 115, 22, 1)"
-                strokeWidth="3"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-            </svg>
+            />
+            {/* Small arrowhead at the end of the line */}
+            <div
+              className="absolute"
+              style={{
+                left: `${Math.min(ring200Size, 200) - 8}px`,
+                top: '-6px',
+                width: '0',
+                height: '0',
+                borderLeft: '8px solid rgba(249, 115, 22, 0.8)',
+                borderTop: '6px solid transparent',
+                borderBottom: '6px solid transparent',
+                filter: 'drop-shadow(0 0 4px rgba(249, 115, 22, 0.4))',
+              }}
+            />
           </div>
         )}
 
