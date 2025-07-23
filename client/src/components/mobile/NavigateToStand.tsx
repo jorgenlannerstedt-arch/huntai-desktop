@@ -4,6 +4,7 @@ import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
 import { ErrorBoundary } from './ErrorBoundary';
+import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 
@@ -850,33 +851,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       </div>
 
       {/* GPS-Locked Distance Rings - Follow user location on screen */}
-      {userLocation && mapInstance && showTextLabels && (
-        <div className="absolute inset-0 pointer-events-none z-20">
-          <div
-            className="absolute pointer-events-none"
-            style={{
-              left: '50%',
-              top: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: '400px',
-              height: '400px'
-            }}
-          >
-            {/* 100m ring (inner) */}
-            <div className="absolute inset-[25%] rounded-full border-2 border-white/40 pointer-events-none"></div>
-            {/* 200m ring (outer) */}
-            <div className="absolute inset-1 rounded-full border-2 border-white/60 pointer-events-none"></div>
-            
-            {/* Distance labels */}
-            <div className="absolute top-[12.5%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/60 text-sm font-bold pointer-events-none">
-              200m
-            </div>
-            <div className="absolute top-[37.5%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white/60 text-sm font-bold pointer-events-none">
-              100m
-            </div>
-          </div>
-        </div>
-      )}
+      <GPSLockedCompass 
+        userLocation={userLocation}
+        mapInstance={mapInstance}
+        showRings={showTextLabels}
+        deviceHeading={deviceHeading}
+      />
 
       {/* Bottom Menu Bar - Your original navigation */}
       <div 
