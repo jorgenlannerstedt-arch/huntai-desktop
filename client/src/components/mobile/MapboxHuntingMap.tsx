@@ -898,41 +898,9 @@ export default function MapboxHuntingMap({
       // Add new user location marker with direction indicator
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
-      markerElement.innerHTML = `
-        <div style="
-          position: relative;
-          width: 24px; 
-          height: 24px;
-        ">
-          <!-- Blue accuracy circle -->
-          <div style="
-            background-color: rgba(59, 130, 246, 0.2);
-            width: 48px; 
-            height: 48px; 
-            border-radius: 50%; 
-            position: absolute;
-            top: -12px;
-            left: -12px;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
-          "></div>
-          
-
-          
-          <!-- Center blue dot -->
-          <div style="
-            background-color: #3b82f6; 
-            width: 18px; 
-            height: 18px; 
-            border-radius: 50%; 
-            border: 3px solid white; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            z-index: 2;
-          "></div>
-          
-          ${activeMode ? `
+      
+      // Build the wind arrow HTML if in active mode
+      const windArrowHTML = activeMode ? `
           <!-- Wind direction arrow - only in active mode -->
           <div style="
             position: absolute;
@@ -951,7 +919,41 @@ export default function MapboxHuntingMap({
               <path d="M16 8 L12 12 L20 12 Z" fill="#fbbf24"/>
             </svg>
           </div>
-          ` : ''}
+      ` : '';
+      
+      markerElement.innerHTML = `
+        <div style="
+          position: relative;
+          width: 24px; 
+          height: 24px;
+        ">
+          <!-- Blue accuracy circle -->
+          <div style="
+            background-color: rgba(59, 130, 246, 0.2);
+            width: 48px; 
+            height: 48px; 
+            border-radius: 50%; 
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+          "></div>
+          
+          <!-- Center blue dot -->
+          <div style="
+            background-color: #3b82f6; 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            border: 3px solid white; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            z-index: 2;
+          "></div>
+          
+          ${windArrowHTML}
         </div>
       `;
 
