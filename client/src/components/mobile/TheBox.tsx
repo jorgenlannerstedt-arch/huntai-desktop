@@ -77,7 +77,7 @@ export default function TheBox({
         <div className="px-4 pb-4">
           {/* Distance display */}
           {isNavigatingToPass && (
-            <div className="mb-4">
+            <div className="mb-4" style={{ paddingTop: '3px' }}>
               <p className="text-sm text-gray-300">Avstånd till {passName}:</p>
               <p className="text-xl font-bold">{distanceToPass.toFixed(0)}m</p>
             </div>
