@@ -899,121 +899,42 @@ export default function MapboxHuntingMap({
       const markerElement = document.createElement('div');
       markerElement.className = 'user-location-marker';
       
-      // Debug activeMode and build wind chevron animation HTML
+      // Debug activeMode and build wavy wind arrow HTML
       console.log('MapboxHuntingMap: activeMode =', activeMode, 'windDirection =', windDirection);
       
-      const windChevronHTML = activeMode ? `
-          <!-- Wind chevron animation - only in active mode -->
+      const windArrowHTML = activeMode ? `
+          <!-- Wavy wind arrow - only in active mode -->
           <div style="
             position: absolute;
             top: 12px;
             left: 12px;
-            width: 120px;
-            height: 120px;
+            width: 60px;
+            height: 60px;
             transform: translate(-50%, -50%) rotate(${windDirection}deg);
             z-index: 10;
             pointer-events: none;
-            overflow: hidden;
           ">
-            <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Chevron 1 - random offset left -->
-              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="0,0; -2,-50"
-                  dur="4s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0.6; 0"
-                  dur="4s"
-                  repeatCount="indefinite"
-                />
-              </path>
-              
-              <!-- Chevron 2 - random offset right -->
-              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="0,0; 3,-50"
-                  dur="4.2s"
-                  begin="0.8s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0.6; 0"
-                  dur="4.2s"
-                  begin="0.8s"
-                  repeatCount="indefinite"
-                />
-              </path>
-              
-              <!-- Chevron 3 - random offset center -->
-              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="0,0; 0,-50"
-                  dur="3.8s"
-                  begin="1.6s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0.6; 0"
-                  dur="3.8s"
-                  begin="1.6s"
-                  repeatCount="indefinite"
-                />
-              </path>
-              
-              <!-- Chevron 4 - random offset far left -->
-              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="0,0; -4,-50"
-                  dur="4.5s"
-                  begin="2.4s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0.6; 0"
-                  dur="4.5s"
-                  begin="2.4s"
-                  repeatCount="indefinite"
-                />
-              </path>
-              
-              <!-- Chevron 5 - random offset far right -->
-              <path d="M56 60 L60 56 L64 60" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.6">
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="0,0; 5,-50"
-                  dur="3.6s"
-                  begin="3.2s"
-                  repeatCount="indefinite"
-                />
-                <animate
-                  attributeName="opacity"
-                  values="0.6; 0"
-                  dur="3.6s"
-                  begin="3.2s"
-                  repeatCount="indefinite"
-                />
-              </path>
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Wavy arrow shaft extending 25m -->
+              <path 
+                d="M30 50 Q28 45 30 40 Q32 35 30 30 Q28 25 30 20 Q32 15 30 10" 
+                stroke="#fbbf24" 
+                stroke-width="2.5" 
+                fill="none" 
+                opacity="0.9"
+              />
+              <!-- Arrow head pointing direction -->
+              <path 
+                d="M30 10 L26 16 L34 16 Z" 
+                fill="#fbbf24" 
+                opacity="0.9"
+              />
             </svg>
           </div>
       ` : '';
       
       if (activeMode) {
-        console.log('MapboxHuntingMap: Wind chevron animation generated');
+        console.log('MapboxHuntingMap: Wavy wind arrow generated for direction:', windDirection);
       }
       
       markerElement.innerHTML = `
@@ -1048,7 +969,7 @@ export default function MapboxHuntingMap({
             z-index: 2;
           "></div>
           
-          ${windChevronHTML}
+          ${windArrowHTML}
         </div>
       `;
 
