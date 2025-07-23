@@ -223,30 +223,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     return () => clearInterval(gpsInterval);
   }, [sleepMode]);
 
-  // Fit map to show both user location and target pass - only once when first loaded
-  // Add state to track if user manually centered the map
-  const [userManuallyRecentered, setUserManuallyRecentered] = useState(false);
-  
+  // Set map to show entire hunting ground - only once when first loaded
   useEffect(() => {
-    if (mapInstance && userLocation && s1PassLocation && !hasSetInitialBounds && !userManuallyRecentered) {
+    if (mapInstance && !hasSetInitialBounds) {
       try {
-        // Create bounds that include both user location and target pass
-        const bounds = new mapboxgl.LngLatBounds();
-        bounds.extend([userLocation.lng, userLocation.lat]);
-        bounds.extend([s1PassLocation.lng, s1PassLocation.lat]);
-        
-        // Fit map to bounds with more padding to avoid TheBox covering the pass
-        mapInstance.fitBounds(bounds, {
-          padding: { top: 150, bottom: 350, left: 100, right: 100 }, // Increased padding
-          maxZoom: 15 // Zoom out further to prevent box coverage
+        // Center on Bergvik hunting ground and zoom out to show entire area
+        mapInstance.jumpTo({
+          center: [18.388554, 59.290707], // Bergvik center coordinates
+          zoom: 13 // Zoom level to show entire hunting ground
         });
         
-        setHasSetInitialBounds(true); // Prevent further automatic bounds fitting
+        setHasSetInitialBounds(true);
       } catch (error) {
-        console.error('Error fitting bounds:', error);
+        console.error('Error setting initial map view:', error);
       }
     }
-  }, [mapInstance, userLocation, s1PassLocation, hasSetInitialBounds, userManuallyRecentered]);
+  }, [mapInstance, hasSetInitialBounds]);
 
   // Handle navigation to pass
   const handleNavigateToPass = () => {
@@ -338,7 +330,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <button
             onClick={() => {
               console.log('Find location button clicked - forcing map center');
-              setUserManuallyRecentered(true); // Prevent bounds fitting from interfering
               findMyLocation(true); // Force center map when user explicitly clicks
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
