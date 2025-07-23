@@ -146,6 +146,20 @@
   animation: breathe 3s ease-in-out infinite;
 }
 
+/* Hunt started blinking animation - 4 blinks */
+@keyframes huntStartedBlink {
+  0%, 12.5%, 25%, 37.5%, 50%, 62.5%, 75%, 87.5%, 100% {
+    opacity: 1;
+  }
+  6.25%, 18.75%, 31.25%, 43.75%, 56.25%, 68.75%, 81.25%, 93.75% {
+    opacity: 0.3;
+  }
+}
+
+.hunt-started-blink {
+  animation: huntStartedBlink 2s ease-in-out;
+}
+
 /* Safe area support for mobile devices */
 :root {
   --safe-area-inset-top: env(safe-area-inset-top);
