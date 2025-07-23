@@ -52,11 +52,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [windSpeed, setWindSpeed] = useState(3.2);
   const [weatherLoading, setWeatherLoading] = useState(false);
 
-  // Initialize GPS location on component mount (disabled in sleep mode)
+  // Initialize GPS location on component mount - always get location for marker display
   useEffect(() => {
     if (!sleepMode) {
-      console.log('📍 Initializing GPS location...');
-      findMyLocation(false); // Get initial location without centering map
+      console.log('📍 Initializing GPS location for immediate marker display...');
+      findMyLocation(false); // Get initial location without centering map - ensures red cone appears immediately
     }
   }, [sleepMode]);
 

@@ -793,7 +793,7 @@ export default function MapboxHuntingMap({
     }
   }, [mapLoaded, addHuntersToMap]);
 
-  // Update user location marker
+  // Update user location marker - always show when location is available
   useEffect(() => {
     if (map.current && mapLoaded && userLocation) {
       // Remove existing user marker
@@ -826,8 +826,8 @@ export default function MapboxHuntingMap({
           <!-- Device viewing direction cone (like Google Maps) -->
           <div style="
             position: absolute;
-            top: ${activeMode ? '-75px' : '-38px'};
-            left: ${activeMode ? '-75px' : '-38px'};
+            top: ${activeMode ? '-88px' : '-38px'};
+            left: ${activeMode ? '-88px' : '-38px'};
             width: ${activeMode ? '200px' : '100px'};
             height: ${activeMode ? '200px' : '100px'};
             background: conic-gradient(from ${(deviceHeading || 0) - 22.5}deg, ${activeMode 
@@ -857,7 +857,7 @@ export default function MapboxHuntingMap({
         .setLngLat([userLocation.lng, userLocation.lat])
         .addTo(map.current);
     }
-  }, [userLocation, deviceHeading, mapLoaded]);
+  }, [userLocation, deviceHeading, mapLoaded, activeMode]);
 
   // Device orientation tracking for map rotation
   useEffect(() => {
