@@ -18,21 +18,14 @@ export function GPSLockedCompass({ userLocation, mapInstance, showRings, deviceH
       return;
     }
 
-    let throttleTimeout: NodeJS.Timeout | null = null;
-
     const updatePosition = () => {
-      if (throttleTimeout) return; // Skip if already scheduled
-      
-      throttleTimeout = setTimeout(() => {
-        try {
-          // Convert GPS coordinates to screen coordinates
-          const point = mapInstance.project([userLocation.lng, userLocation.lat]);
-          setScreenPosition({ x: point.x, y: point.y });
-        } catch (error) {
-          console.error('GPS compass positioning error:', error);
-        }
-        throttleTimeout = null;
-      }, 50); // Throttle updates to 50ms to reduce flickering
+      try {
+        // Convert GPS coordinates to screen coordinates
+        const point = mapInstance.project([userLocation.lng, userLocation.lat]);
+        setScreenPosition({ x: point.x, y: point.y });
+      } catch (error) {
+        console.error('GPS compass positioning error:', error);
+      }
     };
 
     // Update position immediately
@@ -45,9 +38,6 @@ export function GPSLockedCompass({ userLocation, mapInstance, showRings, deviceH
     return () => {
       mapInstance.off('move', updatePosition);
       mapInstance.off('zoom', updatePosition);
-      if (throttleTimeout) {
-        clearTimeout(throttleTimeout);
-      }
     };
   }, [mapInstance, userLocation, showRings]);
 
@@ -121,7 +111,7 @@ export function GPSLockedCompass({ userLocation, mapInstance, showRings, deviceH
           className="absolute pointer-events-none"
           style={{
             transform: `rotate(${deviceHeading}deg)`,
-            transition: 'transform 0.2s ease-out', // Faster, smoother transition
+            // Remove transition to eliminate flickering
           }}
         >
           <svg 

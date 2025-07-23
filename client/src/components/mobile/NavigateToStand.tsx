@@ -168,13 +168,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         if (typeof (event as any).webkitCompassHeading === 'number') {
           heading = (event as any).webkitCompassHeading;
         } else if (typeof event.alpha === 'number' && event.alpha !== null) {
-          heading = 360 - event.alpha;
+          heading = event.alpha;
         } else {
           return;
         }
       } else if (mobileOS.startsWith('Android')) {
         if (typeof event.alpha === 'number' && event.alpha !== null) {
-          heading = event.alpha;
+          heading = 360 - event.alpha; // Android needs inversion
         } else {
           return;
         }
@@ -187,8 +187,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with 5-degree threshold and throttling
-      if (Math.abs(heading - deviceHeading) > 5) {
+      // Reduce jitter with 10-degree threshold for stability
+      if (Math.abs(heading - deviceHeading) > 10) {
         setDeviceHeading(heading);
       }
     };
