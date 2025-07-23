@@ -365,6 +365,7 @@ export default function MapboxHuntingMap({
   const [error, setError] = useState<string | null>(null);
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
   const userLocationMarkerLastUpdate = useRef<number>(0);
+  const lastMapRotation = useRef<number>(0);
 
   
 
@@ -981,13 +982,27 @@ export default function MapboxHuntingMap({
     }
   }, [userLocation?.lat, userLocation?.lng, mapLoaded, activeMode]); // Only re-render when coordinates actually change
 
-  // REMOVED: Map rotation causes flickering. Only compass overlay should rotate, not the map itself.
-  // Update internal device heading for compass display (if needed by internal components)
+  // Re-enabled map rotation with heavy throttling to prevent flickering
   useEffect(() => {
-    if (typeof deviceOrientation === 'number') {
+    if (typeof deviceOrientation === 'number' && map.current && mapLoaded) {
       setDeviceHeading(deviceOrientation);
+      
+      // Throttle map rotation to prevent flickering - only rotate every 500ms and 15+ degree changes
+      const now = Date.now();
+      const headingDiff = Math.abs(deviceOrientation - (map.current.getBearing() || 0));
+      
+      if (headingDiff > 15 && (!lastMapRotation.current || (now - lastMapRotation.current) > 500)) {
+        try {
+          // Smooth map rotation to match device heading
+          map.current.rotateTo(-deviceOrientation, { duration: 300 });
+          lastMapRotation.current = now;
+          console.log('Map rotated to heading:', deviceOrientation);
+        } catch (error) {
+          console.error('Map rotation error:', error);
+        }
+      }
     }
-  }, [deviceOrientation]);
+  }, [deviceOrientation, mapLoaded]);
 
   // Update map style when external prop changes
   useEffect(() => {
