@@ -173,7 +173,7 @@ export default function TheBox({
                     onClick={onConfirmArrival}
                     style={{ 
                       fontFamily: 'Rockwell, serif',
-                      paddingTop: '20px', // Move text down 5px from default and increase height
+                      paddingTop: '22px', // Move text down 2px more from current 20px
                       paddingBottom: '18px' // Increase bottom padding for bigger button
                     }}
                   >
