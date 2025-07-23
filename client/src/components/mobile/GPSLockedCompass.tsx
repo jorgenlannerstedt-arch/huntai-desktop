@@ -60,6 +60,7 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
   const metersPerPixel = 40075016.686 * Math.abs(Math.cos(userLocation.lat * Math.PI / 180)) / Math.pow(2, zoom + 8);
   
   const ring100Size = Math.max(20, 100 / metersPerPixel); // 100m ring, min 20px
+  const ring120Size = Math.max(24, 120 / metersPerPixel); // 120m cone, min 24px
   const ring200Size = Math.max(40, 200 / metersPerPixel); // 200m ring, min 40px
 
   return (
@@ -154,7 +155,7 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
           W
         </div>
 
-        {/* Direction cone extending to 100m ring */}
+        {/* Direction cone extending to 120m with fade-out tip */}
         <div
           className="absolute pointer-events-none"
           style={{
@@ -163,21 +164,29 @@ function GPSLockedCompassComponent({ userLocation, mapInstance, showRings, devic
           }}
         >
           <svg 
-            width={ring100Size * 2} 
-            height={ring100Size * 2} 
-            viewBox={`0 0 ${ring100Size * 2} ${ring100Size * 2}`}
+            width={ring120Size * 2} 
+            height={ring120Size * 2} 
+            viewBox={`0 0 ${ring120Size * 2} ${ring120Size * 2}`}
             className="absolute"
             style={{
-              left: -ring100Size,
-              top: -ring100Size,
+              left: -ring120Size,
+              top: -ring120Size,
             }}
           >
-            {/* Red directional cone extending to 100m */}
+            <defs>
+              {/* Gradient for fade-out effect */}
+              <linearGradient id="coneGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stopColor="rgba(239, 68, 68, 0.4)" stopOpacity="1" />
+                <stop offset="70%" stopColor="rgba(239, 68, 68, 0.3)" stopOpacity="1" />
+                <stop offset="100%" stopColor="rgba(239, 68, 68, 0.1)" stopOpacity="0.2" />
+              </linearGradient>
+            </defs>
+            {/* Red directional cone extending to 120m with fade-out */}
             <path
-              d={`M${ring100Size} ${ring100Size} L${ring100Size - 15} 5 L${ring100Size + 15} 5 Z`}
-              fill="rgba(239, 68, 68, 0.3)"
-              stroke="rgba(239, 68, 68, 0.6)"
-              strokeWidth="2"
+              d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5 L${ring120Size + 18} 5 Z`}
+              fill="url(#coneGradient)"
+              stroke="rgba(239, 68, 68, 0.5)"
+              strokeWidth="1"
             />
           </svg>
         </div>
