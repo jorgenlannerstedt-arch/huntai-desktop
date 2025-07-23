@@ -301,11 +301,10 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
 
         {/* Central GPS marker */}
         <div 
-          className="absolute w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg"
+          className="absolute w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg z-50"
           style={{
             left: '-8px',
             top: '-8px',
-            zIndex: 30
           }}
         />
       </div>
@@ -904,6 +903,8 @@ export default function MapboxHuntingMap({
           border: 3px solid white;
           border-radius: 50%;
           box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+          z-index: 9999;
+          position: relative;
         "></div>
       `;
 
