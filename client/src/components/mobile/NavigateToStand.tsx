@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
+import ActiveHuntMode from './ActiveHuntMode';
 import { ErrorBoundary } from './ErrorBoundary';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
@@ -265,8 +266,32 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         showCompassElements={showTextLabels} // Use showLabels to control compass elements in active mode
       />
       
-      {/* Pass indicator in active mode - positioned below status bar */}
-      {activeMode && (
+      {/* Active Hunt Mode Interface */}
+      {huntMode === 'started' && selectedMode === 'active' && (
+        <ActiveHuntMode
+          userLocation={userLocation}
+          passName={currentHunt.passName}
+          userName={currentHunt.userName}
+          huntName={currentHunt.huntName}
+          windDirection={270} // Mock wind direction - replace with real data
+          windSpeed={3.5} // Mock wind speed - replace with real data
+          onShotDetected={(position) => {
+            console.log('Shot detected at:', position);
+            // Handle shot detection
+          }}
+          onRadioCall={(message) => {
+            console.log('Radio call:', message);
+            // Handle radio communication
+          }}
+          onEmergency={() => {
+            console.log('Emergency activated');
+            // Handle emergency situations
+          }}
+        />
+      )}
+
+      {/* Pass indicator in active mode - positioned below active hunt interface */}
+      {activeMode && !(huntMode === 'started' && selectedMode === 'active') && (
         <div className="absolute top-16 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
           <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
             Pass: {currentHunt.passName}
@@ -274,15 +299,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
       
-      {/* TheBox - only show when not in active mode */}
-      {!activeMode && (
+      {/* TheBox - only show when not in active hunt mode */}
+      {!(huntMode === 'started' && selectedMode === 'active') && (
         <TheBox 
-          huntName={currentHunt.name}
+          huntName={currentHunt.huntName}
           passName={currentHunt.passName}
           userName={currentHunt.userName}
           distanceToPass={distanceToPass}
           isNavigatingToPass={isNavigatingToPass}
-          onNavigateToPass={handleNavigateToPass}
+          onNavigateToPass={() => setIsNavigatingToPass(true)}
           huntMode={huntMode}
           selectedMode={selectedMode}
           onModeSelect={(mode) => {

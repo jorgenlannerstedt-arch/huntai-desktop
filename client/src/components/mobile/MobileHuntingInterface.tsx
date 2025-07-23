@@ -48,6 +48,14 @@ export default function MobileHuntingInterface({
       return "Visa aktivitet - Inväntar jaktstart";
     }
     
+    if (huntMode === 'started' && selectedMode === 'active') {
+      return "Aktiv jakt - Redo för skytte";
+    }
+    
+    if (huntMode === 'started' && selectedMode === 'sleep') {
+      return "Stör ej - Jakt pågår";
+    }
+    
     if (huntMode === 'started') {
       return "Jakten har startat";
     }
