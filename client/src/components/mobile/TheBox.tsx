@@ -134,7 +134,7 @@ export default function TheBox({
                     className={`text-lg text-white text-center ${huntMode === 'waiting' ? 'breathe' : ''}`}
                     style={{ 
                       fontFamily: 'Rockwell, serif',
-                      paddingTop: '5px'
+                      paddingTop: '6px'
                     }}
                   >
                     Status: {huntMode === 'started' ? 'Jakten har startat' : 'Avvaktar jaktstart'}
