@@ -224,8 +224,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   }, [sleepMode]);
 
   // Fit map to show both user location and target pass - only once when first loaded
+  // Add state to track if user manually centered the map
+  const [userManuallyRecentered, setUserManuallyRecentered] = useState(false);
+  
   useEffect(() => {
-    if (mapInstance && userLocation && s1PassLocation && !hasSetInitialBounds) {
+    if (mapInstance && userLocation && s1PassLocation && !hasSetInitialBounds && !userManuallyRecentered) {
       try {
         // Create bounds that include both user location and target pass
         const bounds = new mapboxgl.LngLatBounds();
@@ -243,7 +246,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         console.error('Error fitting bounds:', error);
       }
     }
-  }, [mapInstance, userLocation, s1PassLocation, hasSetInitialBounds]);
+  }, [mapInstance, userLocation, s1PassLocation, hasSetInitialBounds, userManuallyRecentered]);
 
   // Handle navigation to pass
   const handleNavigateToPass = () => {
@@ -335,6 +338,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <button
             onClick={() => {
               console.log('Find location button clicked - forcing map center');
+              setUserManuallyRecentered(true); // Prevent bounds fitting from interfering
               findMyLocation(true); // Force center map when user explicitly clicks
             }}
             className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
