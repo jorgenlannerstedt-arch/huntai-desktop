@@ -114,7 +114,7 @@ export default function TheBox({
                     Bekräfta din ankomst till: {passName}
                   </div>
                   <button
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold text-sm shadow-lg"
+                    className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold text-base shadow-lg"
                     onClick={onConfirmArrival}
                     style={{ 
                       fontFamily: 'Rockwell, serif',
