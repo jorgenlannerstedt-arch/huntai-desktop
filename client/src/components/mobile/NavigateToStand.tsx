@@ -541,7 +541,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         distanceToPass={distanceToPass}
         directionToPass={directionToPass}
         activeMode={activeMode}
-        showCompassElements={showTextLabels} // Use showLabels to control compass elements in active mode
+        showCompassElements={false} // Disabled to prevent duplicate GPS markers
       />
       
       {/* Pass indicator in active mode - positioned below status bar */}

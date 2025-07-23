@@ -962,10 +962,9 @@ export default function MapboxHuntingMap({
   const updateWindCone = useCallback(() => {
     if (!map.current || !userLocation || !activeMode) return;
     
-    const existingWindCone = document.querySelector('.wind-cone-overlay');
-    if (existingWindCone) {
-      existingWindCone.remove();
-    }
+    // Remove ALL existing wind cones to prevent duplicates
+    const existingWindCones = document.querySelectorAll('.wind-cone-overlay');
+    existingWindCones.forEach(cone => cone.remove());
 
     try {
       const zoomLevel = map.current.getZoom() || 16;
@@ -1339,19 +1338,7 @@ export default function MapboxHuntingMap({
         style={{ minHeight: '100vh' }}
       />
       
-      {/* GPS-Locked Compass Rings - Show in navigation mode OR when explicitly requested */}
-      {userLocation && passLocation && map.current && (isNavigatingToPass || className?.includes('show-rings')) && (
-        <CompassOverlay 
-          map={map.current}
-          userLocation={userLocation}
-          passLocation={passLocation}
-          directionToPass={directionToPass}
-          isNavigatingToPass={isNavigatingToPass}
-          activeMode={activeMode}
-          deviceHeading={deviceHeading}
-          showCompassElements={showCompassElements}
-        />
-      )}
+      {/* CompassOverlay disabled to prevent duplicate GPS markers - handled in NavigateToStand */}
       
       {/* Loading indicator */}
       {!mapLoaded && (
