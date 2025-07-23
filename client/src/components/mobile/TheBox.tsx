@@ -50,8 +50,9 @@ export default function TheBox({
     <div className="absolute top-0 left-0 right-0 z-40">
       {/* Full-width box that spans edge to edge */}
       <div 
-        className="w-full bg-black bg-opacity-90 text-white transition-all duration-300"
+        className="w-full text-white transition-all duration-300"
         style={{
+          backgroundColor: 'rgba(0, 0, 0, 0.9)', // Dark background
           paddingTop: '48px', // Safe spacing from dynamic island
           minHeight: '180px'
         }}
