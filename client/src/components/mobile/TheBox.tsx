@@ -58,7 +58,7 @@ export default function TheBox({
         style={{
           backgroundColor: '#452f19', // Brown background color
           paddingTop: '48px', // Safe spacing from dynamic island
-          minHeight: '180px'
+          minHeight: isNavigatingToPass ? '140px' : '180px' // Smaller when navigating
         }}
       >
         {/* Top bar with minimize button */}
@@ -79,11 +79,11 @@ export default function TheBox({
 
         {/* Content */}
         <div className="px-4 pb-4">
-          {/* Distance display */}
+          {/* Distance display - compact single line when navigating */}
           {isNavigatingToPass && (
-            <div className="mb-4" style={{ paddingTop: '3px' }}>
-              <p className="text-sm text-gray-300">Avstånd till {passName}:</p>
-              <p className="text-xl font-bold">{distanceToPass.toFixed(0)}m</p>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
+              <span className="text-2xl font-bold">{distanceToPass.toFixed(0)}m</span>
             </div>
           )}
 
