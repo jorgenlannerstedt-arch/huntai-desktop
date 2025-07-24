@@ -1,5 +1,6 @@
 import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2 } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
@@ -56,22 +57,68 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
 
 
-  // Hunt data - expandable for multiple days and passes
+  // Load hunt assignment data from actual hunt invitation system
+  const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/my-assignments'], // Use actual hunt ID
+    enabled: true
+  });
+
+  // Load hunting stands coordinates for current property
+  const { data: huntingStands } = useQuery({
+    queryKey: ['/api/properties/3/hunting-stands'], // Use actual property ID
+    enabled: true
+  });
+
+  // Hunt data from real hunt invitation system
   const [currentHunt, setCurrentHunt] = useState({
     name: "Morgonjakten vid Bergvik",
     userName: "Magnus Svensson",
     currentDay: 1,
-    totalDays: 3, // From hunt invitation (e.g., 3-day hunt)
-    currentSat: 1,
-    totalSats: 5, // Total passes for current day
-    passName: "S1",
-    huntType: "älgjakt", // "älgjakt", "vildsvinsjakt", "fågeljakt", etc.
-    dailyPassSchedule: {
-      1: { totalPasses: 5, passes: ["S1", "S2", "S3", "S4", "S5"] }, // Day 1: 5 passes
-      2: { totalPasses: 3, passes: ["T1", "T2", "T3"] }, // Day 2: 3 passes  
-      3: { totalPasses: 4, passes: ["H1", "H2", "H3", "H4"] } // Day 3: 4 passes
-    }
+    totalDays: 1, // Will be loaded from hunt invitation
+    currentPassIndex: 0, // Index in assigned stands array
+    totalPasses: 0, // Total assigned passes from hunt invitation
+    passName: "", // Current pass name from assignedStands
+    huntType: "älgjakt",
+    assignedStands: [] as Array<{ standName: string; description: string; day?: number }> // From hunt invitation
   });
+
+  // Update hunt data when assignments are loaded
+  useEffect(() => {
+    if (huntAssignments?.assignedStands && huntAssignments.assignedStands.length > 0) {
+      const stands = huntAssignments.assignedStands;
+      const uniqueDays = [...new Set(stands.map((s: any) => s.day || 1))];
+      
+      setCurrentHunt(prev => ({
+        ...prev,
+        assignedStands: stands,
+        totalPasses: stands.length,
+        totalDays: uniqueDays.length,
+        passName: stands[0]?.standName || "",
+        currentDay: stands[0]?.day || 1
+      }));
+      
+      console.log("✅ Loaded authentic hunt assignments:", stands);
+    }
+  }, [huntAssignments]);
+
+  // Update pass locations when hunting stands are loaded
+  useEffect(() => {
+    if (huntingStands && Array.isArray(huntingStands)) {
+      const locations: Record<string, { lat: number; lng: number }> = {};
+      huntingStands.forEach((stand: any) => {
+        if (stand.name && stand.latitude && stand.longitude) {
+          locations[stand.name] = {
+            lat: stand.latitude,
+            lng: stand.longitude
+          };
+        }
+      });
+      
+      // Update passLocations with real coordinates
+      Object.assign(passLocations, locations);
+      console.log("✅ Loaded authentic pass coordinates:", Object.keys(locations));
+    }
+  }, [huntingStands]);
 
   // Check if this is a bird hunt - disable shot alerts for bird hunts
   const isBirdHunt = currentHunt.huntType?.toLowerCase().includes('fågel') || 
@@ -80,26 +127,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('gås') ||
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
-  // Pass locations (from image coordinates) - supports unlimited passes
+  // Pass locations (will be loaded from hunting property data)
   const passLocations = {
-    // Day 1 passes (S-series)
+    // These coordinates will be loaded from actual hunting stands
     S1: { lat: 59.285876, lng: 18.395489 },
-    S2: { lat: 59.287234, lng: 18.397123 }, // 200m northeast of S1
-    S3: { lat: 59.284234, lng: 18.393456 }, // 300m southwest of S1
-    S4: { lat: 59.286789, lng: 18.399234 }, // 400m east of S1
-    S5: { lat: 59.283456, lng: 18.391789 }, // 500m west of S1
-    
-    // Day 2 passes (T-series)
-    T1: { lat: 59.289123, lng: 18.394567 }, // Different area for day 2
-    T2: { lat: 59.291456, lng: 18.396789 },
-    T3: { lat: 59.287891, lng: 18.392345 },
-    
-    // Day 3 passes (H-series)
-    H1: { lat: 59.292567, lng: 18.398123 }, // Different area for day 3
-    H2: { lat: 59.294123, lng: 18.400456 },
-    H3: { lat: 59.290789, lng: 18.395234 },
-    H4: { lat: 59.288456, lng: 18.397891 }
-  };
+    S2: { lat: 59.287234, lng: 18.397123 },
+    // More coordinates will be loaded dynamically from property hunting stands
+  } as Record<string, { lat: number; lng: number }>;
 
   // Get current pass location based on currentHunt.passName
   const getCurrentPassLocation = () => {
@@ -674,8 +708,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           userName={currentHunt.userName}
           currentDay={currentHunt.currentDay}
           totalDays={currentHunt.totalDays}
-          currentSat={currentHunt.currentSat}
-          totalSats={currentHunt.totalSats}
+          currentSat={currentHunt.currentPassIndex + 1}
+          totalSats={currentHunt.totalPasses}
           distanceToPass={distanceToPass}
           isNavigatingToPass={isNavigatingToPass}
           onNavigateToPass={handleNavigateToPass}
@@ -1015,38 +1049,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setHasConfirmedArrival(false);
                 setShowModeSelection(false);
                 setIsNavigatingToPass(false); // Return to main screen, don't auto-start navigation
-                // Advance to next pass or next day
-                const currentDaySchedule = currentHunt.dailyPassSchedule[currentHunt.currentDay];
-                
-                if (currentHunt.currentSat < currentDaySchedule.totalPasses) {
-                  // More passes today - go to next pass
-                  const nextPassIndex = currentHunt.currentSat + 1;
-                  const nextPassName = currentDaySchedule.passes[nextPassIndex - 1];
+                // Advance to next assigned pass from hunt invitation
+                if (currentHunt.currentPassIndex < currentHunt.assignedStands.length - 1) {
+                  // More assigned passes - go to next one
+                  const nextPassIndex = currentHunt.currentPassIndex + 1;
+                  const nextStand = currentHunt.assignedStands[nextPassIndex];
                   
                   setCurrentHunt(prev => ({
                     ...prev,
-                    currentSat: nextPassIndex,
-                    passName: nextPassName
+                    currentPassIndex: nextPassIndex,
+                    passName: nextStand.standName,
+                    currentDay: nextStand.day || 1 // Use day from assignment or default to 1
                   }));
                   
-                  console.log(`Moving to next pass: ${nextPassName} (Pass ${nextPassIndex} av ${currentDaySchedule.totalPasses}, Dag ${currentHunt.currentDay})`);
-                } else if (currentHunt.currentDay < currentHunt.totalDays) {
-                  // No more passes today - move to next day
-                  const nextDay = currentHunt.currentDay + 1;
-                  const nextDaySchedule = currentHunt.dailyPassSchedule[nextDay];
-                  const firstPassName = nextDaySchedule.passes[0];
-                  
-                  setCurrentHunt(prev => ({
-                    ...prev,
-                    currentDay: nextDay,
-                    currentSat: 1,
-                    totalSats: nextDaySchedule.totalPasses,
-                    passName: firstPassName
-                  }));
-                  
-                  console.log(`Moving to next day: Dag ${nextDay}, ${firstPassName} (Pass 1 av ${nextDaySchedule.totalPasses})`);
+                  console.log(`Moving to next assigned pass: ${nextStand.standName} (Pass ${nextPassIndex + 1} av ${currentHunt.assignedStands.length})`);
                 } else {
-                  console.log('Hunt completed - all days and passes finished!');
+                  console.log('Hunt completed - all assigned passes finished!');
                 }
               }}
               className="bg-orange-600 hover:bg-orange-700 text-white px-8 rounded-lg text-xl font-bold shadow-lg transition-colors"

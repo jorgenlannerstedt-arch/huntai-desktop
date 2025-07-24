@@ -2050,25 +2050,23 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       }
 
       const [recipientData] = recipient;
-      const assignments = recipientData.assignedStands || [];
+      
+      // Parse assignedStands from JSONB
+      let assignedStands = [];
+      try {
+        assignedStands = recipientData.assignedStands ? 
+          (typeof recipientData.assignedStands === 'string' ? 
+            JSON.parse(recipientData.assignedStands) : 
+            recipientData.assignedStands) : [];
+      } catch (error) {
+        console.error("Error parsing assignedStands:", error);
+        assignedStands = [];
+      }
 
-      // Find current and next assignments
-      const currentAssignment = assignments.find((a: any) => a.day === 1);
-      const nextAssignment = assignments.find((a: any) => a.day === 2);
-
-      res.json({
-        current: currentAssignment ? {
-          standName: currentAssignment.standName,
-          description: currentAssignment.description || "",
-          day: currentAssignment.day,
-        } : null,
-        next: nextAssignment ? {
-          standName: nextAssignment.standName,
-          description: nextAssignment.description || "",
-          day: nextAssignment.day,
-          time: "14:00",
-        } : null,
-        all: assignments,
+      res.json({ 
+        assignedStands,
+        recipientName: recipientData.recipientName,
+        recipientRole: recipientData.recipientRole
       });
     } catch (error) {
       console.error("Error fetching assignments:", error);
