@@ -563,7 +563,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div className="flex items-center justify-between w-full">
             <div className="flex items-center space-x-2">
               <span className="text-base">⚠️</span>
-              <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+              <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif', paddingTop: '2px' }}>
                 Hundförare i närheten
               </span>
             </div>
