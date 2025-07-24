@@ -1038,25 +1038,30 @@ export default function MapboxHuntingMap({
           .setLngLat([passLocation.lng, passLocation.lat])
           .addTo(map.current);
 
-        // Add pass name label below marker (similar to hunter labels)
+        // Add pass name label below marker (using same style as hunter labels)
         const passLabelElement = document.createElement('div');
         passLabelElement.className = 'pass-label';
         passLabelElement.innerHTML = `
           <div style="
-            background-color: rgba(0, 0, 0, 0.8);
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.4);
             color: white;
-            padding: 2px 6px;
+            padding: 1px 4px;
             border-radius: 3px;
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 500;
             white-space: nowrap;
             text-align: center;
-            border: 1px solid white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 1000;
+            pointer-events: none;
           ">${passName}</div>
         `;
 
-        new mapboxgl.Marker({ element: passLabelElement, anchor: 'top', offset: [0, 45] })
+        new mapboxgl.Marker({ element: passLabelElement, anchor: 'center' })
           .setLngLat([passLocation.lng, passLocation.lat])
           .addTo(map.current);
 
