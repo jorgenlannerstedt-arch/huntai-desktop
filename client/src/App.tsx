@@ -59,8 +59,6 @@ function Router() {
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
-      <Route path="/hunt-invitations" component={HuntInvitations} />
-      <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
@@ -100,7 +98,9 @@ function AuthenticatedRouter() {
         <Route path="/skapa-jaktmark" component={CreateProperty} />
         <Route path="/jaktmark/:id" component={PropertyDetail} />
         <Route path="/jaktinbjudningar" component={HuntInvitations} />
+        <Route path="/hunt-invitations" component={HuntInvitations} />
         <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
+        <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
         <Route path="/hunt-start" component={HuntStart} />
         <Route path="/statistik" component={Statistics} />
