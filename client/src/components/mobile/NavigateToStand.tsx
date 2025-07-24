@@ -52,6 +52,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showDogTracking, setShowDogTracking] = useState(false);
   const [huntTerminated, setHuntTerminated] = useState(false);
+  const [huntStartTime, setHuntStartTime] = useState<Date | null>(null);
+  const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
 
 
   // Hunt data
@@ -394,6 +396,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setHasConfirmedArrival(true); // Auto-confirm arrival
     setDistanceToPass(5);
     setHuntMode('started'); // Start the hunt
+    setHuntStartTime(new Date()); // Record hunt start time
     setSelectedMode(null); // Reset mode selection to show buttons
     setActiveMode(false); // Don't skip to active mode
     setMapStyleType('light'); // Keep light map until mode selected
@@ -893,7 +896,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 [DEV] Shot Self
               </button>
               <button
-                onClick={() => setHuntTerminated(true)}
+                onClick={() => {
+                  // Calculate hunt duration when ending
+                  if (huntStartTime) {
+                    const endTime = new Date();
+                    const durationMs = endTime.getTime() - huntStartTime.getTime();
+                    const durationMinutes = Math.round(durationMs / (1000 * 60));
+                    setHuntDurationMinutes(durationMinutes);
+                  }
+                  setHuntTerminated(true);
+                }}
                 className="bg-red-800 hover:bg-red-900 text-white px-3 py-2 rounded text-sm font-bold"
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
@@ -952,6 +964,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               style={{ fontFamily: 'Rockwell, serif' }}
             >
               Jakten är avslutad, patron ur.
+              <br />
+              Detta pass varade: {huntDurationMinutes} minuter.
             </div>
             
             {/* Confirmation button */}
