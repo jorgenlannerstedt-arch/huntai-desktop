@@ -740,7 +740,7 @@ function PassStripe({ passName }: PassStripeProps) {
               height: '48px'
             }}
           >
-            <div className="flex items-center justify-between h-full px-4">
+            <div className="flex items-center h-full px-4">
               {/* Pass information - left aligned and moved down 2px */}
               <span 
                 className="text-sm font-medium text-white flex-1" 
@@ -753,10 +753,10 @@ function PassStripe({ passName }: PassStripeProps) {
                 Du är på pass: {passName}
               </span>
               
-              {/* Close button with chevron left */}
+              {/* Close button with chevron left - right aligned */}
               <button
                 onClick={() => setIsExpanded(false)}
-                className="p-1 rounded hover:bg-white hover:bg-opacity-20 transition-colors"
+                className="p-1 rounded hover:bg-white hover:bg-opacity-20 transition-colors ml-auto"
               >
                 <ChevronLeft className="w-4 h-4 text-white" />
               </button>
