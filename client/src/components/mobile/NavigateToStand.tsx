@@ -87,17 +87,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     if (huntAssignments?.assignedStands && huntAssignments.assignedStands.length > 0) {
       const stands = huntAssignments.assignedStands;
       const uniqueDays = [...new Set(stands.map((s: any) => s.day || 1))];
+      const currentDay = stands[0]?.day || 1;
+      
+      // Count passes for current day only
+      const passesForCurrentDay = stands.filter((s: any) => (s.day || 1) === currentDay);
       
       setCurrentHunt(prev => ({
         ...prev,
         assignedStands: stands,
-        totalPasses: stands.length,
+        totalPasses: passesForCurrentDay.length, // Passes for current day, not total
         totalDays: uniqueDays.length,
         passName: stands[0]?.standName || "",
-        currentDay: stands[0]?.day || 1
+        currentDay: currentDay
       }));
       
       console.log("✅ Loaded authentic hunt assignments:", stands);
+      console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
     }
   }, [huntAssignments]);
 
@@ -119,6 +124,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log("✅ Loaded authentic pass coordinates:", Object.keys(locations));
     }
   }, [huntingStands]);
+
+  // Helper function to get current pass number within the day
+  const getCurrentPassInDay = () => {
+    if (!currentHunt.assignedStands.length) return 1;
+    
+    const currentDay = currentHunt.currentDay;
+    const passesForDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+    const currentStand = currentHunt.assignedStands[currentHunt.currentPassIndex];
+    
+    if (!currentStand) return 1;
+    
+    const indexInDay = passesForDay.findIndex(s => s.standName === currentStand.standName);
+    return indexInDay + 1;
+  };
 
   // Check if this is a bird hunt - disable shot alerts for bird hunts
   const isBirdHunt = currentHunt.huntType?.toLowerCase().includes('fågel') || 
@@ -708,7 +727,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           userName={currentHunt.userName}
           currentDay={currentHunt.currentDay}
           totalDays={currentHunt.totalDays}
-          currentSat={currentHunt.currentPassIndex + 1}
+          currentSat={getCurrentPassInDay()}
           totalSats={currentHunt.totalPasses}
           distanceToPass={distanceToPass}
           isNavigatingToPass={isNavigatingToPass}
@@ -1054,15 +1073,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // More assigned passes - go to next one
                   const nextPassIndex = currentHunt.currentPassIndex + 1;
                   const nextStand = currentHunt.assignedStands[nextPassIndex];
+                  const nextDay = nextStand.day || 1;
+                  
+                  // Recalculate passes for the new day
+                  const passesForNewDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === nextDay);
+                  const passIndexInDay = currentHunt.assignedStands
+                    .filter((s: any) => (s.day || 1) === nextDay)
+                    .findIndex(s => s.standName === nextStand.standName) + 1;
                   
                   setCurrentHunt(prev => ({
                     ...prev,
                     currentPassIndex: nextPassIndex,
                     passName: nextStand.standName,
-                    currentDay: nextStand.day || 1 // Use day from assignment or default to 1
+                    currentDay: nextDay,
+                    totalPasses: passesForNewDay.length // Update total passes for new day
                   }));
                   
-                  console.log(`Moving to next assigned pass: ${nextStand.standName} (Pass ${nextPassIndex + 1} av ${currentHunt.assignedStands.length})`);
+                  console.log(`Moving to next assigned pass: ${nextStand.standName} (Day ${nextDay}, Pass ${passIndexInDay} av ${passesForNewDay.length})`);
                 } else {
                   console.log('Hunt completed - all assigned passes finished!');
                 }
