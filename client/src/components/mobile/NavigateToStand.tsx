@@ -48,6 +48,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
+  const [showReturnToUserButton, setShowReturnToUserButton] = useState(false);
 
   // Hunt data
   const currentHunt = {
@@ -446,9 +447,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
         if (response.ok) {
           console.log('Shot location saved as hunt memory for desktop access');
+          console.log('Setting showSavedMessage to true'); // Debug log
           // Show success message
           setShowSavedMessage(true);
-          setTimeout(() => setShowSavedMessage(false), 5000); // Hide after 5 seconds
+          setTimeout(() => {
+            console.log('Hiding success message'); // Debug log
+            setShowSavedMessage(false);
+          }, 5000); // Hide after 5 seconds
         } else {
           console.error('Failed to save shot location');
         }
@@ -479,7 +484,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         duration: 2000
       });
       console.log(`Navigating to pass ${passName}`);
+      
+      // Show a close button to return to user location
+      setShowReturnToUserButton(true);
     }
+  };
+
+  // Return to user location from pass
+  const returnToUserLocation = () => {
+    if (!mapInstance || !userLocation) return;
+    
+    mapInstance.flyTo({
+      center: [userLocation.lng, userLocation.lat],
+      zoom: 16,
+      duration: 2000
+    });
+    
+    setShowReturnToUserButton(false);
+    console.log('Returned to user location');
   };
 
   // Show mode selection after hunt start blink animation
@@ -760,6 +782,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <span className="text-sm">Ditt jaktminne finns när du loggar in på Huntbase.se</span>
             </div>
           </div>
+        </div>
+      )}
+      
+      {/* Debug - Show state of showSavedMessage */}
+      {showSavedMessage && console.log('SUCCESS MESSAGE IS SHOWING:', showSavedMessage)}
+
+      {/* Return to User Location Button */}
+      {showReturnToUserButton && (
+        <div className="absolute top-4 left-4 z-50">
+          <button
+            onClick={returnToUserLocation}
+            className="w-12 h-12 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center shadow-lg transition-colors"
+          >
+            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </button>
         </div>
       )}
 

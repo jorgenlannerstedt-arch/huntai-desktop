@@ -4553,6 +4553,23 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   // Shot locations endpoint - save "Skottplats" for desktop access
   app.post("/api/shot-locations", async (req, res) => {
     try {
+      // Ensure demo user exists for mobile testing
+      const demoUserId = "demo-user";
+      let demoUser = await db.select().from(users).where(eq(users.id, demoUserId)).limit(1);
+      
+      if (!demoUser.length) {
+        // Create demo user if it doesn't exist
+        await db.insert(users).values({
+          id: demoUserId,
+          email: "demo@huntbase.se",
+          firstName: "Demo",
+          lastName: "Hunter",
+          profileImageUrl: null,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        });
+      }
+      
       // Transform the request data to match the schema requirements
       const transformedData = {
         userId: req.body.userId,
