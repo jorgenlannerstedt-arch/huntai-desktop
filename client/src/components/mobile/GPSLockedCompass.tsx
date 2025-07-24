@@ -206,11 +206,11 @@ function GPSLockedCompassComponent({
           </div>
         </div>
 
-        {/* Direction cone extending to 120m with fade-out tip */}
+        {/* Direction cone extending to 120m with fade-out tip - compensates for map tilt */}
         <div
           className="absolute pointer-events-none"
           style={{
-            transform: `rotate(${deviceHeading}deg)`,
+            transform: `rotate(${deviceHeading + mapBearing}deg)`,
             transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >
@@ -260,8 +260,8 @@ function GPSLockedCompassComponent({
           <div
             className="absolute pointer-events-none"
             style={{
-              // Convert geographic bearing to CSS rotation (North = -90°, East = 0°, South = 90°, West = 180°)
-              transform: `rotate(${directionToPass - 90}deg)`,
+              // Convert geographic bearing to CSS rotation and compensate for map tilt (North = -90°, East = 0°, South = 90°, West = 180°)
+              transform: `rotate(${directionToPass - 90 + mapBearing}deg)`,
               transformOrigin: 'center center',
               transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
             }}
