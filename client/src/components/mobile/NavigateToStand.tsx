@@ -232,6 +232,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         // Throttle updates for smooth motion - reduced to 100ms for better responsiveness
         const now = Date.now();
         if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 100) {
+          console.log(`Device heading updated: ${heading.toFixed(1)}°`);
           setDeviceHeading(heading);
           lastOrientationUpdate.current = now;
         }

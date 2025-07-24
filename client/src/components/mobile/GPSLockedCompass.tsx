@@ -132,42 +132,50 @@ function GPSLockedCompassComponent({
           100m
         </div>
 
-        {/* Cardinal directions (N, E, S, W) around 200m ring */}
-        <div 
-          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+        {/* Cardinal directions (N, E, S, W) around 200m ring - rotates with device */}
+        <div
+          className="absolute pointer-events-none"
           style={{
-            top: -ring200Size - 8,
-            left: 0,
+            transform: `rotate(${-deviceHeading}deg)`,
+            transition: 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
           }}
         >
-          N
-        </div>
-        <div 
-          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
-          style={{
-            top: 0,
-            left: ring200Size + 8,
-          }}
-        >
-          E
-        </div>
-        <div 
-          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
-          style={{
-            top: ring200Size + 8,
-            left: 0,
-          }}
-        >
-          S
-        </div>
-        <div 
-          className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
-          style={{
-            top: 0,
-            left: -ring200Size - 8,
-          }}
-        >
-          W
+          <div 
+            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            style={{
+              top: -ring200Size - 8,
+              left: 0,
+            }}
+          >
+            N
+          </div>
+          <div 
+            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            style={{
+              top: 0,
+              left: ring200Size + 8,
+            }}
+          >
+            E
+          </div>
+          <div 
+            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            style={{
+              top: ring200Size + 8,
+              left: 0,
+            }}
+          >
+            S
+          </div>
+          <div 
+            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            style={{
+              top: 0,
+              left: -ring200Size - 8,
+            }}
+          >
+            W
+          </div>
         </div>
 
         {/* Direction cone extending to 120m with fade-out tip */}
