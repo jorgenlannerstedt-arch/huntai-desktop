@@ -13,8 +13,6 @@ interface TheBoxProps {
   onModeSelect: (mode: 'sleep' | 'active') => void;
   currentDay: number;
   totalDays: number;
-  currentDay: number;
-  totalDays: number;
   currentSat: number;
   totalSats: number;
   hasConfirmedArrival?: boolean;
@@ -33,8 +31,6 @@ export default function TheBox({
   huntMode,
   selectedMode,
   onModeSelect,
-  currentDay,
-  totalDays,
   currentDay,
   totalDays,
   currentSat,

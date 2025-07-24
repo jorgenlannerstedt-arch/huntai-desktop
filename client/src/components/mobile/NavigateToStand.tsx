@@ -1014,7 +1014,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setIsNearPass(false);
                 setHasConfirmedArrival(false);
                 setShowModeSelection(false);
-                setIsNavigatingToPass(true); // Enable navigation to next pass
+                setIsNavigatingToPass(false); // Return to main screen, don't auto-start navigation
                 // Advance to next pass or next day
                 const currentDaySchedule = currentHunt.dailyPassSchedule[currentHunt.currentDay];
                 
