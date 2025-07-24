@@ -404,7 +404,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Shot detection demo functions for native implementation
   const simulateShotFromOther = () => {
     setShotFromOther({ hunterName: "Lars Andersson", pass: "S3" });
-    setShotMessage(`Skott från: Lars Andersson S3`);
+    setShotMessage(`Skott från: Lars Andersson, S3`);
     // Auto-clear after 10 seconds
     setTimeout(() => {
       setShotFromOther(null);
@@ -427,11 +427,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         }
         
         const shotData = {
+          userId: 'demo-user', // Will be replaced with actual user authentication
+          huntId: 1, // Demo hunt ID - will be replaced with actual hunt data
           latitude: userLocation.lat,
           longitude: userLocation.lng,
           timestamp: new Date().toISOString(),
-          huntId: 1, // Demo hunt ID - will be replaced with actual hunt data
-          userId: 1, // Will be replaced with actual user authentication
           description: 'Shot location from mobile hunt'
         };
         
@@ -455,6 +455,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     setShotFromSelf(false);
     setShotMessage('');
+  };
+
+  // Navigate to shooter's pass location
+  const navigateToPass = (passName: string) => {
+    if (!mapInstance) return;
+    
+    // Demo pass locations - in production this would come from hunt data
+    const passLocations: Record<string, {lat: number, lng: number}> = {
+      'S3': { lat: 59.284876, lng: 18.394489 }, // Different location from S1
+      'S1': s1PassLocation,
+      // Add more pass locations as needed
+    };
+    
+    const passLocation = passLocations[passName];
+    if (passLocation) {
+      mapInstance.flyTo({
+        center: [passLocation.lng, passLocation.lat],
+        zoom: 17,
+        duration: 2000
+      });
+      console.log(`Navigating to pass ${passName}`);
+    }
   };
 
   // Show mode selection after hunt start blink animation
@@ -659,13 +681,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Shot Indicator - White shot detection notifications */}
+      {/* Shot Indicator - White shot detection notifications with slide-in animation */}
       {shotMessage && (
-        <div className="absolute left-4 right-4 z-50" style={{ top: warningMessage ? '192px' : '136px' }}>
+        <div 
+          className="absolute left-4 right-4 z-50 animate-slide-in-right" 
+          style={{ top: warningMessage ? '192px' : '136px' }}
+        >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
             <div className="flex items-center space-x-2 mb-2">
               <Volume2 className="w-5 h-5 flex-shrink-0 text-white" />
-              <span className="text-sm flex-1">{shotMessage}</span>
+              <div className="text-sm flex-1">
+                {shotFromOther ? (
+                  <span>
+                    Skott från: {shotFromOther.hunterName}, 
+                    <button
+                      onClick={() => navigateToPass(shotFromOther.pass)}
+                      className="underline hover:text-blue-300 transition-colors ml-1"
+                    >
+                      {shotFromOther.pass}
+                    </button>
+                  </span>
+                ) : (
+                  <span>{shotMessage}</span>
+                )}
+              </div>
             </div>
             
             {/* Show buttons for self-shot confirmation - optimized for mobile touch */}
@@ -688,14 +727,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
             )}
             
-            {/* Auto-close for other hunter shots */}
+            {/* Auto-close for other hunter shots - fixed alignment */}
             {shotFromOther && (
               <button
                 onClick={() => {
                   setShotFromOther(null);
                   setShotMessage('');
                 }}
-                className="absolute top-2 right-2 text-white hover:text-gray-200"
+                className="absolute top-3 right-3 text-white hover:text-gray-200 w-6 h-6 flex items-center justify-center"
               >
                 ×
               </button>
