@@ -88,10 +88,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
-    if (huntAssignments?.assignedStands && huntAssignments.assignedStands.length > 0) {
+    if (huntAssignments && huntAssignments.assignedStands && Array.isArray(huntAssignments.assignedStands) && huntAssignments.assignedStands.length > 0) {
       const stands = huntAssignments.assignedStands;
-      const uniqueDays = [...new Set(stands.map((s: any) => s.day || 1))];
-      const currentDay = stands[0]?.day || 1;
+      const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
+      const currentDay = 1; // Always start with day 1
       
       // Count passes for current day only
       const passesForCurrentDay = stands.filter((s: any) => (s.day || 1) === currentDay);
@@ -101,12 +101,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         assignedStands: stands,
         totalPasses: passesForCurrentDay.length, // Passes for current day, not total
         totalDays: uniqueDays.length,
-        passName: stands[0]?.standName || "",
-        currentDay: currentDay
+        passName: passesForCurrentDay[0]?.standName || "", // First pass for day 1
+        currentDay: currentDay,
+        currentPassIndex: 0 // Reset to first pass
       }));
       
-      console.log('✅ Hunt updated - currentPassIndex:', 0, 'passName:', stands[0]?.standName);
-      
+      console.log('✅ Hunt updated - currentPassIndex:', 0, 'passName:', passesForCurrentDay[0]?.standName);
+      console.log('✅ Magnus\'s assignments for Day 1:', passesForCurrentDay);
       console.log("✅ Loaded authentic hunt assignments:", stands);
       console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
     }

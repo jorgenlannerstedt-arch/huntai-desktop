@@ -244,7 +244,7 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
           </>
         )}
 
-        {/* Orange navigation arrow pointing to S1 pass - only show when navigating */}
+        {/* Orange navigation arrow pointing to current pass - only show when navigating */}
         {isNavigatingToPass && (
           <div 
             className="absolute"
@@ -352,7 +352,7 @@ export default function MapboxHuntingMap({
   activeMode = false,
   hideCurrentStand = false,
   showCompassElements = true,
-  passName = "S1"
+  passName = "S2" // Will be overridden by props
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -652,8 +652,8 @@ export default function MapboxHuntingMap({
       { latitude: 59.306354, longitude: 18.387959 }
     ],
     huntingStands: [
-      // Only show user's assigned pass (S1) during this development session
-      { name: "S1", latitude: 59.285876, longitude: 18.395489 }
+      // Only show user's assigned pass during this development session
+      { name: passName, latitude: 59.285876, longitude: 18.395489 }
     ],
     huntingAreas: [
       {
@@ -1076,8 +1076,8 @@ export default function MapboxHuntingMap({
       // Legacy hunting stands - only show if no passLocation provided (keeping for compatibility)
       if (property.huntingStands && !hideCurrentStand && !passLocation) {
         property.huntingStands.forEach((stand: any) => {
-          // Only show S1 stand with orange marker matching button color
-          if (stand.name === 'S1') {
+          // Only show current assigned pass with orange marker matching button color
+          if (stand.name === passName) {
             const s1MarkerElement = document.createElement('div');
             s1MarkerElement.className = 's1-marker';
             s1MarkerElement.innerHTML = `
