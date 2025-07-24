@@ -101,6 +101,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         currentDay: currentDay
       }));
       
+      console.log('✅ Hunt updated - currentPassIndex:', 0, 'passName:', stands[0]?.standName);
+      
       console.log("✅ Loaded authentic hunt assignments:", stands);
       console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
     }
@@ -146,18 +148,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('gås') ||
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
-  // Pass locations (loaded from hunting property data)
-  const passLocations = {
-    // Default fallback coordinates - real ones loaded from API
-    S1: { lat: 59.285876, lng: 18.395489 },
-    S2: { lat: 59.287235, lng: 18.397123 },
-    S12: { lat: 59.289455, lng: 18.39979 },
-    T5: { lat: 59.291122, lng: 18.395567 },
-  } as Record<string, { lat: number; lng: number }>;
+  // Pass locations (loaded dynamically from hunting property data - NO FALLBACKS)
+  const passLocations = {} as Record<string, { lat: number; lng: number }>;
 
-  // Get current pass location based on currentHunt.passName
+  // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
-    return passLocations[currentHunt.passName as keyof typeof passLocations] || passLocations.S1;
+    const location = passLocations[currentHunt.passName as keyof typeof passLocations];
+    console.log('DEBUG: getCurrentPassLocation for', currentHunt.passName, '→', location, 'available passes:', Object.keys(passLocations));
+    return location;
   };
 
   // Hundförare locations for safety warnings
@@ -667,7 +665,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           activeMode={activeMode}
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
-          passName={currentHunt.passName}
+          passName={(() => {
+            console.log('DEBUG: Sending passName to MapboxHuntingMap:', currentHunt.passName, 'currentPassIndex:', currentHunt.currentPassIndex);
+            return currentHunt.passName;
+          })()}
         />
       )}
       
