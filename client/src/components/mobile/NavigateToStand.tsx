@@ -414,13 +414,44 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   const simulateShotFromSelf = () => {
     setShotFromSelf(true);
-    setShotMessage('Vill du spara denna plats?');
+    setShotMessage('Vill du spara denna plats som ett jaktminne?');
   };
 
-  const handleSaveShotLocation = (save: boolean) => {
+  const handleSaveShotLocation = async (save: boolean) => {
     if (save) {
-      // Native app would save hunt memory here
-      console.log('Shot location saved as hunt memory');
+      try {
+        // Save shot location as "Skottplats" for desktop access
+        if (!userLocation) {
+          console.error('User location not available');
+          return;
+        }
+        
+        const shotData = {
+          latitude: userLocation.lat,
+          longitude: userLocation.lng,
+          timestamp: new Date().toISOString(),
+          huntId: 1, // Demo hunt ID - will be replaced with actual hunt data
+          userId: 1, // Will be replaced with actual user authentication
+          description: 'Shot location from mobile hunt'
+        };
+        
+        const response = await fetch('/api/shot-locations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(shotData),
+        });
+
+        if (response.ok) {
+          console.log('Shot location saved as hunt memory for desktop access');
+          // Could show success feedback here
+        } else {
+          console.error('Failed to save shot location');
+        }
+      } catch (error) {
+        console.error('Error saving shot location:', error);
+      }
     }
     setShotFromSelf(false);
     setShotMessage('');
@@ -637,18 +668,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <span className="text-sm flex-1">{shotMessage}</span>
             </div>
             
-            {/* Show buttons for self-shot confirmation */}
+            {/* Show buttons for self-shot confirmation - optimized for mobile touch */}
             {shotFromSelf && (
-              <div className="flex space-x-2 mt-2">
+              <div className="flex space-x-3 mt-3">
                 <button
                   onClick={() => handleSaveShotLocation(true)}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded"
+                  className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"
+                  style={{ fontFamily: 'Rockwell, serif' }}
                 >
                   Ja
                 </button>
                 <button
                   onClick={() => handleSaveShotLocation(false)}
-                  className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm rounded"
+                  className="flex-1 min-h-[44px] px-6 py-3 bg-gray-600 hover:bg-gray-700 active:bg-gray-800 text-white text-base font-medium rounded-lg transition-colors"
+                  style={{ fontFamily: 'Rockwell, serif' }}
                 >
                   Nej
                 </button>

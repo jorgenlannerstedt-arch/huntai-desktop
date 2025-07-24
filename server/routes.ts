@@ -1,8 +1,9 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertShotLocationSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -4546,6 +4547,41 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     } catch (error) {
       console.error('Shot detection notification error:', error);
       res.status(500).json({ message: 'Failed to process shot detection' });
+    }
+  });
+
+  // Shot locations endpoint - save "Skottplats" for desktop access
+  app.post("/api/shot-locations", async (req, res) => {
+    try {
+      const shotLocationData = insertShotLocationSchema.parse(req.body);
+      
+      const [savedShotLocation] = await db
+        .insert(shotLocations)
+        .values(shotLocationData)
+        .returning();
+
+      res.json(savedShotLocation);
+    } catch (error) {
+      console.error("Error saving shot location:", error);
+      res.status(500).json({ error: "Failed to save shot location" });
+    }
+  });
+
+  // Get shot locations for a user
+  app.get("/api/shot-locations/:userId", async (req, res) => {
+    try {
+      const { userId } = req.params;
+      
+      const userShotLocations = await db
+        .select()
+        .from(shotLocations)
+        .where(eq(shotLocations.userId, userId))
+        .orderBy(shotLocations.createdAt);
+
+      res.json(userShotLocations);
+    } catch (error) {
+      console.error("Error fetching shot locations:", error);
+      res.status(500).json({ error: "Failed to fetch shot locations" });
     }
   });
 

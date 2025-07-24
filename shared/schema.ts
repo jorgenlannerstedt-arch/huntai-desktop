@@ -117,6 +117,18 @@ export const notifications = pgTable("notifications", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Shot locations table - for saving "Skottplats" from mobile for desktop access
+export const shotLocations = pgTable("shot_locations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  huntId: integer("hunt_id").references(() => hunts.id, { onDelete: "cascade" }),
+  latitude: decimal("latitude", { precision: 10, scale: 7 }).notNull(),
+  longitude: decimal("longitude", { precision: 10, scale: 7 }).notNull(),
+  timestamp: timestamp("timestamp").notNull(),
+  description: text("description"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // App settings table for global configuration
 export const appSettings = pgTable("app_settings", {
   id: serial("id").primaryKey(),
@@ -640,6 +652,11 @@ export const insertNotificationSchema = createInsertSchema(notifications).omit({
   createdAt: true,
 });
 
+export const insertShotLocationSchema = createInsertSchema(shotLocations).omit({
+  id: true,
+  createdAt: true,
+});
+
 export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
   id: true,
   createdAt: true,
@@ -737,6 +754,8 @@ export type InsertFriendship = z.infer<typeof insertFriendshipSchema>;
 export type Friendship = typeof friendships.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Notification = typeof notifications.$inferSelect;
+export type InsertShotLocation = z.infer<typeof insertShotLocationSchema>;
+export type ShotLocation = typeof shotLocations.$inferSelect;
 export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
 export type ChatMessage = typeof chatMessages.$inferSelect;
 export type InsertHuntLike = z.infer<typeof insertHuntLikeSchema>;
