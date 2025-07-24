@@ -56,8 +56,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     userName: "Magnus Svensson",
     currentSat: 1,
     totalSats: 2,
-    passName: "S1"
+    passName: "S1",
+    huntType: "älgjakt" // "älgjakt", "vildsvinsjakt", "fågeljakt", etc.
   };
+
+  // Check if this is a bird hunt - disable shot alerts for bird hunts
+  const isBirdHunt = currentHunt.huntType?.toLowerCase().includes('fågel') || 
+                    currentHunt.huntType?.toLowerCase().includes('bird') ||
+                    currentHunt.huntType?.toLowerCase().includes('and') ||
+                    currentHunt.huntType?.toLowerCase().includes('gås') ||
+                    currentHunt.huntType?.toLowerCase().includes('duva');
 
   // S1 pass location (from image coordinates)
   const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
@@ -405,6 +413,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Shot detection demo functions for native implementation
   const simulateShotFromOther = () => {
+    // Skip shot alerts for bird hunts
+    if (isBirdHunt) {
+      console.log('Shot detection disabled for bird hunt');
+      return;
+    }
+    
     console.log('Simulating shot from other hunter');
     setShotFromOther({ hunterName: "Lars Andersson", pass: "S3" });
     setShotMessage(`Skott från: Lars Andersson, S3`);
@@ -416,6 +430,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   };
 
   const simulateShotFromSelf = () => {
+    // Skip shot alerts for bird hunts - "Spara Jaktminne" will be handled via menu instead
+    if (isBirdHunt) {
+      console.log('Shot detection disabled for bird hunt - use menu for Jaktminne');
+      return;
+    }
+    
     setShotFromSelf(true);
     setShotMessage('Jag hörde ett skott, spara Jaktminne?');
   };
