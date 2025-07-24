@@ -43,9 +43,9 @@ import DemoActiveHunt from "@/pages/demo-active-hunt";
 function Router() {
   console.log('Router component rendered');
   
-  // Skip authentication check for /mobile route
   return (
     <Switch>
+      {/* Unauthenticated routes */}
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
       <Route path="/mobile" component={NavigateToStandPage} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
@@ -59,8 +59,9 @@ function Router() {
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
-      <Route path="/" component={AuthenticatedRouter} />
-      <Route component={NotFound} />
+      
+      {/* All other routes require authentication */}
+      <Route component={AuthenticatedRouter} />
     </Switch>
   );
 }
@@ -86,23 +87,23 @@ function AuthenticatedRouter() {
   return (
     <HuntingModeProvider>
       <Switch>
-        <Route path="/" component={Home} />
+        <Route path="/" exact component={Home} />
         <Route path="/add-hunt" component={AddHunt} />
         <Route path="/nytt-vilt" component={AddHunt} />
-        <Route path="/jaktminnen" component={HuntList} />
+        <Route path="/jaktminnen" exact component={HuntList} />
         <Route path="/jaktminnen/:id" component={HuntDetail} />
-        <Route path="/friends" component={Friends} />
-        <Route path="/vanner" component={Friends} />
+        <Route path="/friends" exact component={Friends} />
+        <Route path="/vanner" exact component={Friends} />
         <Route path="/friends/:userId" component={FriendTrophies} />
         <Route path="/vanner/:userId" component={FriendTrophies} />
         <Route path="/inställningar" component={Settings} />
         <Route path="/admin" component={Admin} />
-        <Route path="/properties" component={Properties} />
-        <Route path="/jaktmarker" component={Properties} />
+        <Route path="/properties" exact component={Properties} />
+        <Route path="/jaktmarker" exact component={Properties} />
         <Route path="/skapa-jaktmark" component={CreateProperty} />
         <Route path="/jaktmark/:id" component={PropertyDetail} />
-        <Route path="/hunt-invitations" component={HuntInvitations} />
-        <Route path="/jaktinbjudningar" component={HuntInvitations} />
+        <Route path="/hunt-invitations" exact component={HuntInvitations} />
+        <Route path="/jaktinbjudningar" exact component={HuntInvitations} />
         <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
