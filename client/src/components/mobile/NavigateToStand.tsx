@@ -65,7 +65,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Load hunting stands coordinates for current property
   const { data: huntingStands } = useQuery({
-    queryKey: ['/api/properties/3/hunting-stands'], // Use actual property ID
+    queryKey: ['/api/properties/47/hunting-stands'], // Property 47 = Bergvik
     enabled: true
   });
 

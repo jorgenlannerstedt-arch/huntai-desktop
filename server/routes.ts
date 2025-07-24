@@ -2029,10 +2029,10 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
-  app.get("/api/mobile-hunt/:huntId/my-assignments", isAuthenticated, async (req: any, res) => {
+  app.get("/api/mobile-hunt/:huntId/my-assignments", async (req: any, res) => {
     try {
       const { huntId } = req.params;
-      const userId = req.user.claims.sub;
+      const userId = 'demo-user'; // For mobile demo, use demo-user
 
       // Get user's pass assignments
       const recipient = await db.select()
