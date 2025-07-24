@@ -1018,37 +1018,37 @@ export default function MapboxHuntingMap({
 
       // Add current pass marker if available (unless hideCurrentStand is true)
       if (!hideCurrentStand && passLocation) {
-        // Create pass marker for current target pass
+        // Create pass marker for current target pass using same orange pin design as S1
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'pass-marker';
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
+            <svg width="32" height="40" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+              <!-- Location pin -->
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#f97316" stroke="white" stroke-width="2"/>
+              <!-- Inner circle -->
+              <circle cx="12" cy="9" r="3" fill="white"/>
+            </svg>
             <div style="
-              width: 40px;
-              height: 40px;
-              border-radius: 50%;
-              background-color: #22c55e;
-              border: 3px solid white;
-              box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-              display: flex;
-              align-items: center;
-              justify-content: center;
               color: white;
-              font-size: 12px;
+              font-family: 'Rockwell', serif;
+              font-size: 10px;
               font-weight: bold;
-            ">
-              ${passName}
-            </div>
+              text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+              white-space: nowrap;
+              text-align: center;
+              margin-top: -2px;
+            ">${passName}</div>
           </div>
         `;
 
-        new mapboxgl.Marker({ element: passMarkerElement, anchor: 'center' })
+        new mapboxgl.Marker({ element: passMarkerElement, anchor: 'bottom' })
           .setLngLat([passLocation.lng, passLocation.lat])
           .addTo(map.current);
       }
 
-      // Legacy hunting stands (keeping for compatibility)
-      if (property.huntingStands && !hideCurrentStand) {
+      // Legacy hunting stands - only show if no passLocation provided (keeping for compatibility)
+      if (property.huntingStands && !hideCurrentStand && !passLocation) {
         property.huntingStands.forEach((stand: any) => {
           // Only show S1 stand with orange marker matching button color
           if (stand.name === 'S1') {
