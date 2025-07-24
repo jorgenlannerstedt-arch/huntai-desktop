@@ -34,6 +34,11 @@ Huntbase is a full-stack hunting management application built with React (fronte
 
 ## Key Components
 
+### Mobile App Development Notes
+- **Target Platform**: Native mobile app (iOS/Android) - not web-based
+- **Current Development**: Web prototype for testing core functionality
+- **Production Implementation**: Native APIs required for full feature set
+
 ### Authentication System
 - Replit Auth integration for secure user authentication
 - Session-based authentication with PostgreSQL session storage
@@ -140,7 +145,8 @@ SESSION_SECRET=...
 - Hot reload via Vite dev server
 - TypeScript compilation checking
 
-## Changelog  
+## Changelog
+- July 24, 2025: ✓ NATIVE APP DIRECTION CONFIRMED: User clarified mobile version will be native app (iOS/Android), not web-based - Web Audio API shot detection approach not suitable for production, current web prototype serves as functionality testing platform for eventual native implementation with proper native audio processing APIs
 - July 23, 2025: ✓ NAVIGATION ARROW TO S1 IMPLEMENTED: Added green navigation arrow pointing to S1 pass with real-time distance display, arrow rotates to show exact direction to hunting stand, distance shown in meters (<1000m) or kilometers (>1000m), includes bearing calculation from GPS position to pass coordinates, enhanced directional cone extends to 120m with gradient fade-out, eliminated "M" letter from blue user location dot, mobile hunting interface now fully functional with stable real-time GPS tracking and precise navigation guidance
 - July 23, 2025: ✓ EYE BUTTON COMPLETELY REMOVED: Eliminated label toggle functionality to prevent flickering - hunter labels and compass rings now permanently visible, removed showTextLabels state changes that were causing re-renders, simplified MapboxHuntingMap useEffect dependencies, interface now stable with all navigation features visible at all times without any flickering from state changes
 - July 23, 2025: ✓ HUNTER LABELS TOGGLE FIXED: Corrected eye button behavior so hunter labels (names and passes) now hide/show along with distance rings, fixed useEffect dependencies to properly re-render hunters when showLabels changes, eliminated requirement for both showLabels AND showCompassElements conditions, all visual labels now controlled by single consistent toggle
