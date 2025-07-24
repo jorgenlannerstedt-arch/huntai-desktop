@@ -190,6 +190,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // GPS tracking with error handling - DISABLED IN SLEEP MODE for battery conservation
   const findMyLocation = useCallback((centerMap = true) => {
+    console.log('🎯 findMyLocation called - sleepMode:', sleepMode, 'centerMap:', centerMap, 'mapInstance:', !!mapInstance);
+    
     // Battery conservation: Stop all GPS activity in sleep mode
     if (sleepMode) {
       console.log('GPS disabled in sleep mode for battery conservation');
@@ -197,14 +199,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     
     if (!navigator.geolocation) {
-      console.error('Geolocation not supported');
+      console.error('Geolocation not supported by browser');
       // Fallback to test location in Bergvik area
       const testLocation = { lat: 59.290707, lng: 18.388554 };
+      console.log('🎯 Using fallback test location:', testLocation);
       setUserLocation(testLocation);
       
       // Center map on fallback location if requested
       if (mapInstance && centerMap) {
         try {
+          console.log('🎯 Centering map on fallback location');
           mapInstance.jumpTo({
             center: [testLocation.lng, testLocation.lat],
             zoom: 16
@@ -215,17 +219,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
       return;
     }
+    
+    console.log('🎯 Requesting GPS position from navigator.geolocation');
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
         
+        console.log('🎯 GPS position received:', { lat, lng, accuracy: position.coords.accuracy });
+        
         if (typeof lat === 'number' && typeof lng === 'number' && 
             isFinite(lat) && isFinite(lng) &&
             Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
           
           const newLocation = { lat, lng };
+          console.log('🎯 Setting user location:', newLocation);
           setUserLocation(newLocation);
           
           // Calculate distance and direction to current pass
@@ -233,6 +242,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           if (currentPassLocation) {
             const distance = calculateDistance(newLocation, currentPassLocation);
             const bearing = calculateBearing(newLocation, currentPassLocation);
+            console.log('🎯 Distance to pass:', distance, 'meters, bearing:', bearing, 'degrees');
             setDistanceToPass(distance);
             setDirectionToPass(bearing);
             
@@ -244,6 +254,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           if (mapInstance && centerMap) {
             try {
+              console.log('🎯 Centering map on GPS location:', [lng, lat]);
               // Use jumpTo for immediate positioning, no slow animation
               mapInstance.jumpTo({
                 center: [lng, lat],
@@ -253,17 +264,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.error('Error centering map:', error);
             }
           }
+        } else {
+          console.error('Invalid GPS coordinates received:', { lat, lng });
         }
       },
       (error) => {
-        console.error('GPS error:', error);
-        // Fallback test location
+        console.error('🎯 GPS error - code:', error.code, 'message:', error.message);
+        // Fallback test location in Bergvik area
         const testLocation = { lat: 59.290707, lng: 18.388554 };
+        console.log('🎯 Using fallback test location after GPS error:', testLocation);
         setUserLocation(testLocation);
         
         // Center map on fallback location if requested
         if (mapInstance && centerMap) {
           try {
+            console.log('🎯 Centering map on fallback location after GPS error');
             mapInstance.jumpTo({
               center: [testLocation.lng, testLocation.lat],
               zoom: 16
@@ -743,7 +758,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             {/* Find My Location */}
             <button
               onClick={() => {
-                // console.log('Find location button clicked - forcing map center');
+                console.log('🎯 Find location button clicked - requesting GPS position');
                 findMyLocation(true); // Force center map when user explicitly clicks
               }}
               className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
