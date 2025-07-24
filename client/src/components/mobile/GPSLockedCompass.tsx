@@ -29,7 +29,10 @@ function GPSLockedCompassComponent({
   
   // Component render tracking removed
 
-  // Update screen position when map moves or user location changes
+  // Track map bearing for tilt compensation
+  const [mapBearing, setMapBearing] = useState(0);
+
+  // Update screen position and map bearing when map moves or user location changes
   useEffect(() => {
     if (!mapInstance || !userLocation || !showRings) {
       setScreenPosition(null);
@@ -48,6 +51,9 @@ function GPSLockedCompassComponent({
         // Convert GPS coordinates to screen coordinates
         const point = mapInstance.project([userLocation.lng, userLocation.lat]);
         setScreenPosition({ x: point.x, y: point.y });
+        
+        // Get map bearing for tilt compensation
+        setMapBearing(mapInstance.getBearing());
       } catch (error) {
         console.error('GPS compass positioning error:', error);
       }
@@ -56,13 +62,15 @@ function GPSLockedCompassComponent({
     // Update position immediately
     updatePosition();
 
-    // Update position when map moves (throttled)
+    // Update position when map moves, zooms, or rotates (throttled)
     mapInstance.on('move', updatePosition);
     mapInstance.on('zoom', updatePosition);
+    mapInstance.on('rotate', updatePosition);
 
     return () => {
       mapInstance.off('move', updatePosition);
       mapInstance.off('zoom', updatePosition);
+      mapInstance.off('rotate', updatePosition);
     };
   }, [mapInstance, userLocation, showRings]);
 
@@ -112,11 +120,11 @@ function GPSLockedCompassComponent({
           }}
         />
 
-        {/* Red north marker dot on compass ring - rotates with device */}
+        {/* Red north marker dot on compass ring - rotates with device and compensates for map tilt */}
         <div
           className="absolute pointer-events-none"
           style={{
-            transform: `rotate(${-deviceHeading}deg)`,
+            transform: `rotate(${-deviceHeading - mapBearing}deg)`,
             transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >
@@ -152,11 +160,11 @@ function GPSLockedCompassComponent({
           100m
         </div>
 
-        {/* Cardinal directions (N, E, S, W) around 200m ring - rotates with device */}
+        {/* Cardinal directions (N, E, S, W) around 200m ring - rotates with device and compensates for map tilt */}
         <div
           className="absolute pointer-events-none"
           style={{
-            transform: `rotate(${-deviceHeading}deg)`,
+            transform: `rotate(${-deviceHeading - mapBearing}deg)`,
             transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >

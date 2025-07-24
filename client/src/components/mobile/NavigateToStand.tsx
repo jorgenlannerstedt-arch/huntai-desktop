@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -718,7 +718,7 @@ function PassStripe({ passName }: PassStripeProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="absolute top-16 right-4 z-[1000]">
+    <div className="absolute top-16 left-4 z-[1000]">
       {/* Container with sliding animation */}
       <div className="relative">
         {/* Round info button - always visible */}
@@ -731,28 +731,28 @@ function PassStripe({ passName }: PassStripeProps) {
           </button>
         )}
 
-        {/* Expanded stripe - slides from right to left */}
+        {/* Expanded stripe - slides from left to right */}
         {isExpanded && (
           <div 
-            className="bg-black bg-opacity-60 text-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-out animate-slide-in-right"
+            className="bg-black bg-opacity-60 text-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-out animate-slide-in-left"
             style={{
               width: '280px',
               height: '48px'
             }}
           >
             <div className="flex items-center justify-between h-full px-4">
-              {/* Pass information */}
-              <span className="text-sm font-medium text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-                Du är på pass: {passName}
-              </span>
-              
-              {/* Close button with chevron left */}
+              {/* Close button with chevron right */}
               <button
                 onClick={() => setIsExpanded(false)}
                 className="p-1 rounded hover:bg-white hover:bg-opacity-20 transition-colors"
               >
-                <ChevronLeft className="w-4 h-4 text-white" />
+                <ChevronRight className="w-4 h-4 text-white" />
               </button>
+              
+              {/* Pass information */}
+              <span className="text-sm font-medium text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                Du är på pass: {passName}
+              </span>
             </div>
           </div>
         )}
