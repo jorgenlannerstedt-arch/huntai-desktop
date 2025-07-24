@@ -556,7 +556,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div 
           className="absolute left-4 right-4 bg-red-600 bg-opacity-70 backdrop-blur-sm text-white px-4 py-1 rounded-lg z-[1001] shadow-lg h-10 flex items-center animate-slide-in-left" 
           style={{ 
-            top: '118px',
+            top: '122px',
             animation: 'slideInLeft 0.5s ease-out'
           }}
         >
