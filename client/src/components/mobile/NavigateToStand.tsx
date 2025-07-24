@@ -958,7 +958,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <button
               onClick={() => {
                 setHuntTerminated(false);
-                // Reset to first screen with next pass
+                // Reset all states to show navigation button screen
                 setHuntMode('waiting');
                 setActiveMode(false);
                 setSleepMode(false);
@@ -966,6 +966,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setIsNearPass(false);
                 setHasConfirmedArrival(false);
                 setShowModeSelection(false);
+                setIsNavigatingToPass(false); // Important: stop any active navigation
                 // Update to next Såt - if currently Såt 1, go to Såt 2
                 if (currentHunt.currentSat < currentHunt.totalSats) {
                   setCurrentHunt(prev => ({
