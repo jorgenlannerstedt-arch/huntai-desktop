@@ -783,7 +783,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
-              <span className="text-sm">Ditt jaktminne finns när du loggar in på Huntbase.se</span>
+              <span className="text-sm">Ditt jaktminne finns sparat när du loggar in på Huntbase.se</span>
             </div>
           </div>
         </div>
