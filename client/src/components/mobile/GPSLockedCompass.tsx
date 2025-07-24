@@ -121,12 +121,12 @@ function GPSLockedCompassComponent({
           }}
         >
           <div 
-            className="absolute bg-red-500 rounded-full pointer-events-none"
+            className="absolute bg-white rounded-full pointer-events-none"
             style={{
               width: '6px',
               height: '6px',
               left: '-3px',
-              top: -ring200Size - 3,
+              top: -ring200Size,
               transform: 'translate(-50%, -50%)',
             }}
           />
