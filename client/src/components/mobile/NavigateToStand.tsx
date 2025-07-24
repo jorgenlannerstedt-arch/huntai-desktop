@@ -146,12 +146,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('gås') ||
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
-  // Pass locations (will be loaded from hunting property data)
+  // Pass locations (loaded from hunting property data)
   const passLocations = {
-    // These coordinates will be loaded from actual hunting stands
+    // Default fallback coordinates - real ones loaded from API
     S1: { lat: 59.285876, lng: 18.395489 },
-    S2: { lat: 59.287234, lng: 18.397123 },
-    // More coordinates will be loaded dynamically from property hunting stands
+    S2: { lat: 59.287235, lng: 18.397123 },
+    S12: { lat: 59.289455, lng: 18.39979 },
+    T5: { lat: 59.291122, lng: 18.395567 },
   } as Record<string, { lat: number; lng: number }>;
 
   // Get current pass location based on currentHunt.passName
@@ -666,6 +667,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           activeMode={activeMode}
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
+          passName={currentHunt.passName}
         />
       )}
       

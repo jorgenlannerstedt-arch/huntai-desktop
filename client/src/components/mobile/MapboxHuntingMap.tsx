@@ -334,6 +334,7 @@ interface MapboxHuntingMapProps {
   activeMode?: boolean;
   hideCurrentStand?: boolean;
   showCompassElements?: boolean;
+  passName?: string;
 }
 
 export default function MapboxHuntingMap({ 
@@ -350,7 +351,8 @@ export default function MapboxHuntingMap({
   directionToPass = 0,
   activeMode = false,
   hideCurrentStand = false,
-  showCompassElements = true
+  showCompassElements = true,
+  passName = "S1"
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -403,8 +405,13 @@ export default function MapboxHuntingMap({
     ]
   };
 
-  // Current user's assigned pass (S1) - Magnus is not in participants list
-  const userAssignedPass = { name: "Magnus Svensson", assignedPass: "S1", latitude: 59.285876, longitude: 18.395489 };
+  // Current user's assigned pass - dynamically based on props  
+  const userAssignedPass = { 
+    name: "Magnus Svensson", 
+    assignedPass: passLocation ? "Current Pass" : "S1", 
+    latitude: passLocation?.lat || 59.285876, 
+    longitude: passLocation?.lng || 18.395489 
+  };
 
 
 
@@ -1009,7 +1016,38 @@ export default function MapboxHuntingMap({
 
       }
 
-      // Add hunting stands if available - only show S1 with orange color (unless hideCurrentStand is true)
+      // Add current pass marker if available (unless hideCurrentStand is true)
+      if (!hideCurrentStand && passLocation) {
+        // Create pass marker for current target pass
+        const passMarkerElement = document.createElement('div');
+        passMarkerElement.className = 'pass-marker';
+        passMarkerElement.innerHTML = `
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <div style="
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              background-color: #22c55e;
+              border: 3px solid white;
+              box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-size: 12px;
+              font-weight: bold;
+            ">
+              ${passName}
+            </div>
+          </div>
+        `;
+
+        new mapboxgl.Marker({ element: passMarkerElement, anchor: 'center' })
+          .setLngLat([passLocation.lng, passLocation.lat])
+          .addTo(map.current);
+      }
+
+      // Legacy hunting stands (keeping for compatibility)
       if (property.huntingStands && !hideCurrentStand) {
         property.huntingStands.forEach((stand: any) => {
           // Only show S1 stand with orange marker matching button color
