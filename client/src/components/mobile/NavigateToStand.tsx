@@ -937,7 +937,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div 
             className="absolute inset-0"
             style={{
-              backgroundImage: `url(${CammoBackground})`,
+              backgroundImage: `url(${RestBackground})`,
               backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center'
@@ -947,11 +947,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div className="absolute inset-0 flex flex-col items-center justify-center space-y-8 px-8">
             {/* Main message */}
             <div 
-              className="text-white text-center text-2xl font-bold leading-tight"
+              className="text-white text-center text-lg leading-tight"
               style={{ fontFamily: 'Rockwell, serif' }}
             >
-              Jakten är avslutad,<br />
-              patron ur
+              Jakten är avslutad, patron ur.
             </div>
             
             {/* Confirmation button */}
