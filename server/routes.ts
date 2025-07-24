@@ -4553,7 +4553,17 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
   // Shot locations endpoint - save "Skottplats" for desktop access
   app.post("/api/shot-locations", async (req, res) => {
     try {
-      const shotLocationData = insertShotLocationSchema.parse(req.body);
+      // Transform the request data to match the schema requirements
+      const transformedData = {
+        userId: req.body.userId,
+        huntId: req.body.huntId,
+        latitude: req.body.latitude, // Already string from frontend
+        longitude: req.body.longitude, // Already string from frontend  
+        timestamp: new Date(req.body.timestamp), // Convert to Date object
+        description: req.body.description || null
+      };
+      
+      const shotLocationData = insertShotLocationSchema.parse(transformedData);
       
       const [savedShotLocation] = await db
         .insert(shotLocations)

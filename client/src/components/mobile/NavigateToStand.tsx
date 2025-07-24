@@ -430,9 +430,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const shotData = {
           userId: 'demo-user', // Will be replaced with actual user authentication
           huntId: 1, // Demo hunt ID - will be replaced with actual hunt data
-          latitude: userLocation.lat,
-          longitude: userLocation.lng,
-          timestamp: new Date().toISOString(),
+          latitude: userLocation.lat.toString(),
+          longitude: userLocation.lng.toString(),
+          timestamp: new Date(),
           description: 'Shot location from mobile hunt'
         };
         
@@ -712,7 +712,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             
             {/* Show buttons for self-shot confirmation - optimized for mobile touch */}
             {shotFromSelf && (
-              <div className="flex space-x-3" style={{ marginTop: '20px' }}>
+              <div className="flex space-x-3" style={{ marginTop: '24px' }}>
                 <button
                   onClick={() => handleSaveShotLocation(true)}
                   className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"
