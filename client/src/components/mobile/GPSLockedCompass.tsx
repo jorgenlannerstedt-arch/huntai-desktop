@@ -141,7 +141,7 @@ function GPSLockedCompassComponent({
           }}
         >
           <div 
-            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            className="absolute text-white/80 text-lg pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
             style={{
               top: -ring200Size - 25,
               left: 0,
@@ -150,7 +150,7 @@ function GPSLockedCompassComponent({
             N
           </div>
           <div 
-            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            className="absolute text-white/80 text-lg pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
             style={{
               top: 0,
               left: ring200Size + 25,
@@ -159,7 +159,7 @@ function GPSLockedCompassComponent({
             E
           </div>
           <div 
-            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            className="absolute text-white/80 text-lg pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
             style={{
               top: ring200Size + 25,
               left: 0,
@@ -168,7 +168,7 @@ function GPSLockedCompassComponent({
             S
           </div>
           <div 
-            className="absolute text-white/80 text-lg font-bold pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
+            className="absolute text-white/80 text-lg pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
             style={{
               top: 0,
               left: -ring200Size - 25,
