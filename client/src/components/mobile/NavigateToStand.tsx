@@ -76,9 +76,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     return 'Other';
   };
 
-  // GPS tracking with error handling
+  // GPS tracking with error handling - DISABLED IN SLEEP MODE for battery conservation
   const findMyLocation = useCallback((centerMap = true) => {
-    if (sleepMode) return;
+    // Battery conservation: Stop all GPS activity in sleep mode
+    if (sleepMode) {
+      console.log('GPS disabled in sleep mode for battery conservation');
+      return;
+    }
     
     if (!navigator.geolocation) {
       console.error('Geolocation not supported');
@@ -403,9 +407,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
 
-  // Check for nearby Hundförare within 100m range
+  // Check for nearby Hundförare within 100m range - DISABLED IN SLEEP MODE
   useEffect(() => {
-    if (!userLocation || !activeMode) {
+    // Battery conservation: Disable safety checks in sleep mode
+    if (sleepMode || !userLocation || !activeMode) {
       setNearbyHundforare([]);
       setShowSafetyWarning(false);
       return;
@@ -434,29 +439,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setShowSafetyWarning(false);
       setWarningManuallyDismissed(false); // Reset dismissal when out of range
     }
-  }, [userLocation, activeMode, warningManuallyDismissed]);
+  }, [userLocation, activeMode, warningManuallyDismissed, sleepMode]);
 
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
-      {/* Mapbox Hunt Map Component - DO NOT pass deviceHeading to prevent map flickering */}
-      <MapboxHuntingMap 
-        userLocation={userLocation}
-        onMapReady={setMapInstance}
-        showLabels={showTextLabels}
-        mapStyle={mapStyleType}
-        className="absolute inset-0 w-full h-full"
-        isNavigatingToPass={isNavigatingToPass}
-        hideCurrentStand={activeMode}
-        passLocation={s1PassLocation}
-        distanceToPass={distanceToPass}
-        directionToPass={directionToPass}
-        activeMode={activeMode}
-        showCompassElements={showTextLabels}
-        hundforareData={hundforareData}
-      />
+      {/* Mapbox Hunt Map Component - HIDDEN IN SLEEP MODE for battery conservation */}
+      {!sleepMode && (
+        <MapboxHuntingMap 
+          userLocation={userLocation}
+          onMapReady={setMapInstance}
+          showLabels={showTextLabels}
+          mapStyle={mapStyleType}
+          className="absolute inset-0 w-full h-full"
+          isNavigatingToPass={isNavigatingToPass}
+          hideCurrentStand={activeMode}
+          passLocation={s1PassLocation}
+          distanceToPass={distanceToPass}
+          directionToPass={directionToPass}
+          activeMode={activeMode}
+          showCompassElements={showTextLabels}
+          hundforareData={hundforareData}
+        />
+      )}
       
-      {/* GPS-Locked Distance Rings and Direction Cone - Re-enabled with optimization */}
-      {showTextLabels && mapInstance && userLocation && (
+      {/* GPS-Locked Distance Rings and Direction Cone - DISABLED IN SLEEP MODE */}
+      {!sleepMode && showTextLabels && mapInstance && userLocation && (
         <GPSLockedCompass 
           userLocation={userLocation}
           mapInstance={mapInstance}
@@ -470,38 +477,40 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Circular Control Buttons - Above Logo */}
-      <div className="absolute left-4 bottom-24 z-30">
-        <div className="flex flex-col space-y-3">
-          {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
+      {/* Circular Control Buttons - Above Logo - HIDDEN IN SLEEP MODE */}
+      {!sleepMode && (
+        <div className="absolute left-4 bottom-24 z-30">
+          <div className="flex flex-col space-y-3">
+            {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
 
-          {/* Map Style Toggle - Re-enabled with throttling */}
-          <button
-            onClick={() => {
-              const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
-              const currentIndex = styles.indexOf(mapStyleType);
-              const nextIndex = (currentIndex + 1) % styles.length;
-              setMapStyleType(styles[nextIndex]);
-            }}
-            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-          >
-            {mapStyleType === 'light' && <Mountain className="w-6 h-6 text-gray-700" />}
-            {mapStyleType === 'outdoors' && <Satellite className="w-6 h-6 text-gray-700" />}
-            {mapStyleType === 'satellite' && <Sun className="w-6 h-6 text-gray-700" />}
-          </button>
+            {/* Map Style Toggle - Re-enabled with throttling */}
+            <button
+              onClick={() => {
+                const styles: ('light' | 'outdoors' | 'satellite')[] = ['light', 'outdoors', 'satellite'];
+                const currentIndex = styles.indexOf(mapStyleType);
+                const nextIndex = (currentIndex + 1) % styles.length;
+                setMapStyleType(styles[nextIndex]);
+              }}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+            >
+              {mapStyleType === 'light' && <Mountain className="w-6 h-6 text-gray-700" />}
+              {mapStyleType === 'outdoors' && <Satellite className="w-6 h-6 text-gray-700" />}
+              {mapStyleType === 'satellite' && <Sun className="w-6 h-6 text-gray-700" />}
+            </button>
 
-          {/* Find My Location */}
-          <button
-            onClick={() => {
-              // console.log('Find location button clicked - forcing map center');
-              findMyLocation(true); // Force center map when user explicitly clicks
-            }}
-            className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
-          >
-            <MapPin className="w-6 h-6 text-gray-700" />
-          </button>
+            {/* Find My Location */}
+            <button
+              onClick={() => {
+                // console.log('Find location button clicked - forcing map center');
+                findMyLocation(true); // Force center map when user explicitly clicks
+              }}
+              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+            >
+              <MapPin className="w-6 h-6 text-gray-700" />
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* TheBox - only show when not in active mode */}
       {!activeMode && (
