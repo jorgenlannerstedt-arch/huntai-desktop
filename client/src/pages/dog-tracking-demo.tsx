@@ -35,6 +35,11 @@ const TRACKER_TYPES = {
 
 export default function DogTrackingDemo() {
   const [isAddingTracker, setIsAddingTracker] = useState(false);
+  const [testHuntId, setTestHuntId] = useState<number | null>(null);
+  const [testResults, setTestResults] = useState<any>(null);
+  const [isCreatingData, setIsCreatingData] = useState(false);
+  const [isTestingProximity, setIsTestingProximity] = useState(false);
+  const [isTestingGame, setIsTestingGame] = useState(false);
   const [newTracker, setNewTracker] = useState({
     dogName: '',
     breed: '',
@@ -42,6 +47,76 @@ export default function DogTrackingDemo() {
     trackerId: '',
     trackerModel: ''
   });
+
+  const queryClient = useQueryClient();
+
+  // Test functions
+  const createTestData = async () => {
+    setIsCreatingData(true);
+    try {
+      const response = await fetch('/api/test/create-dog-tracking-data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const result = await response.json();
+      setTestHuntId(result.huntId);
+      setTestResults(result);
+      console.log('Test data created:', result);
+    } catch (error) {
+      console.error('Error creating test data:', error);
+    } finally {
+      setIsCreatingData(false);
+    }
+  };
+
+  const testProximityAlerts = async () => {
+    if (!testHuntId) return;
+    setIsTestingProximity(true);
+    try {
+      const response = await fetch(`/api/test/check-proximity/${testHuntId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const result = await response.json();
+      setTestResults(result);
+      console.log('Proximity test result:', result);
+    } catch (error) {
+      console.error('Error testing proximity:', error);
+    } finally {
+      setIsTestingProximity(false);
+    }
+  };
+
+  const testGameDetection = async () => {
+    if (!testHuntId) return;
+    setIsTestingGame(true);
+    try {
+      const response = await fetch('/api/test/detect-game-contact/1', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ huntId: testHuntId })
+      });
+      const result = await response.json();
+      setTestResults(result);
+      console.log('Game detection test result:', result);
+    } catch (error) {
+      console.error('Error testing game detection:', error);
+    } finally {
+      setIsTestingGame(false);
+    }
+  };
+
+  const viewHuntDogs = async () => {
+    if (!testHuntId) return;
+    try {
+      const response = await fetch(`/api/hunts/${testHuntId}/dogs`);
+      const dogs = await response.json();
+      setTestResults({ huntDogs: dogs });
+      console.log('Hunt dogs:', dogs);
+    } catch (error) {
+      console.error('Error fetching hunt dogs:', error);
+    }
+  };
 
   const queryClient = useQueryClient();
 
@@ -494,6 +569,75 @@ export default function DogTrackingDemo() {
               mobila jaktsituationer med snabb respons och låg batteriförbrukning.
             </p>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Live Testing Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle>🧪 Live-testning av avancerade funktioner</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Button 
+              onClick={createTestData}
+              disabled={isCreatingData}
+              className="h-12"
+            >
+              {isCreatingData ? "Skapar testdata..." : "🔧 Skapa testdata"}
+            </Button>
+            
+            <Button 
+              onClick={testProximityAlerts}
+              disabled={!testHuntId || isTestingProximity}
+              variant="outline"
+              className="h-12"
+            >
+              {isTestingProximity ? "Testar..." : "⚠️ Testa säkerhetslarm"}
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Button 
+              onClick={testGameDetection}
+              disabled={!testHuntId || isTestingGame}
+              variant="outline"
+              className="h-12"
+            >
+              {isTestingGame ? "Analyserar..." : "🎯 Testa AI-viltstötsdetektering"}
+            </Button>
+            
+            <Button 
+              onClick={viewHuntDogs}
+              disabled={!testHuntId}
+              variant="outline"
+              className="h-12"
+            >
+              👀 Visa alla hundar i jakten
+            </Button>
+          </div>
+
+          {testResults && (
+            <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+              <h4 className="font-semibold mb-2">Testresultat:</h4>
+              <pre className="text-sm text-gray-700 whitespace-pre-wrap">
+                {JSON.stringify(testResults, null, 2)}
+              </pre>
+            </div>
+          )}
+
+          {testHuntId && (
+            <div className="bg-blue-50 p-4 rounded-lg">
+              <h4 className="font-semibold text-blue-800 mb-2">📊 Aktiv testjakt</h4>
+              <p className="text-sm text-blue-700 mb-2">
+                Test-hunt ID: <strong>{testHuntId}</strong>
+              </p>
+              <p className="text-sm text-blue-600">
+                3 hundar aktiva: Bella (Jämthund, spårning), Rex (Norsk Elghund, drev), 
+                Thor (Smålandsstövare, stånd) med realtids GPS-positioner och aktivitetsanalys.
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

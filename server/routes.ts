@@ -4801,5 +4801,46 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Test endpoint to create demo data for dog tracking
+  app.post("/api/test/create-dog-tracking-data", async (req: any, res) => {
+    try {
+      const { createTestDogTrackingData } = await import("./test-dog-tracking-data");
+      const result = await createTestDogTrackingData();
+      res.json(result);
+    } catch (error) {
+      console.error("Error creating test data:", error);
+      res.status(500).json({ error: "Failed to create test data" });
+    }
+  });
+
+  // Test proximity monitoring for active hunt
+  app.post("/api/test/check-proximity/:huntId", async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const { advancedDogTrackingService } = await import("./advanced-dog-tracking-service");
+      
+      await advancedDogTrackingService.checkDogHunterProximity(huntId);
+      res.json({ success: true, message: "Proximity check completed" });
+    } catch (error) {
+      console.error("Error checking proximity:", error);
+      res.status(500).json({ error: "Failed to check proximity" });
+    }
+  });
+
+  // Test game contact detection for specific tracker
+  app.post("/api/test/detect-game-contact/:trackerId", async (req: any, res) => {
+    try {
+      const trackerId = parseInt(req.params.trackerId);
+      const huntId = req.body.huntId;
+      const { advancedDogTrackingService } = await import("./advanced-dog-tracking-service");
+      
+      await advancedDogTrackingService.detectGameContact(trackerId, huntId);
+      res.json({ success: true, message: "Game contact detection completed" });
+    } catch (error) {
+      console.error("Error detecting game contact:", error);
+      res.status(500).json({ error: "Failed to detect game contact" });
+    }
+  });
+
   return httpServer;
 }
