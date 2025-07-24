@@ -137,7 +137,7 @@ function GPSLockedCompassComponent({
           className="absolute pointer-events-none"
           style={{
             transform: `rotate(${-deviceHeading}deg)`,
-            transition: 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
+            transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >
           <div 
@@ -183,7 +183,7 @@ function GPSLockedCompassComponent({
           className="absolute pointer-events-none"
           style={{
             transform: `rotate(${deviceHeading}deg)`,
-            transition: 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
+            transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >
           <svg 
@@ -235,7 +235,7 @@ function GPSLockedCompassComponent({
               // Convert geographic bearing to CSS rotation (North = -90°, East = 0°, South = 90°, West = 180°)
               transform: `rotate(${directionToPass - 90}deg)`,
               transformOrigin: 'center center',
-              transition: 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
+              transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
             }}
           >
             <div
@@ -275,8 +275,8 @@ function GPSLockedCompassComponent({
 
 // Memoize component to prevent unnecessary re-renders
 export const GPSLockedCompass = memo(GPSLockedCompassComponent, (prevProps, nextProps) => {
-  // Only re-render if significant changes occur (reduced threshold for smoother motion)
-  const significantHeadingChange = Math.abs(nextProps.deviceHeading - prevProps.deviceHeading) > 5;
+  // Only re-render if significant changes occur (ultra-low threshold for smoothest motion)
+  const significantHeadingChange = Math.abs(nextProps.deviceHeading - prevProps.deviceHeading) > 1;
   const otherPropsChanged = 
     prevProps.showRings !== nextProps.showRings ||
     prevProps.mapInstance !== nextProps.mapInstance ||

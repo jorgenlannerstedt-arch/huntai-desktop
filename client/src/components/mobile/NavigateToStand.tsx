@@ -227,11 +227,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with smaller threshold for smoother motion
-      if (Math.abs(heading - deviceHeading) > 3) {
-        // Throttle updates for smooth motion - reduced to 100ms for better responsiveness
+      // Ultra-smooth motion with minimal threshold
+      if (Math.abs(heading - deviceHeading) > 1) {
+        // High frequency updates for smooth compass rotation - 50ms for ultra-responsive motion
         const now = Date.now();
-        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 100) {
+        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 50) {
           console.log(`Device heading updated: ${heading.toFixed(1)}°`);
           setDeviceHeading(heading);
           lastOrientationUpdate.current = now;
