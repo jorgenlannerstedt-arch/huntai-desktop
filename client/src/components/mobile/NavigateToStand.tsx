@@ -684,7 +684,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Shot Indicator - White shot detection notifications with slide-in animation */}
       {shotMessage && (
         <div 
-          className="absolute left-4 right-4 z-50 animate-slide-in-right" 
+          className="absolute left-4 right-4 z-50 animate-slide-in-left" 
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
