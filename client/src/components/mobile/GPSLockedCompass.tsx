@@ -175,7 +175,7 @@ function GPSLockedCompassComponent({
           className="absolute pointer-events-none"
           style={{
             transform: `rotate(${deviceHeading}deg)`,
-            // Remove transition to eliminate flickering
+            transition: 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
           }}
         >
           <svg 
@@ -227,6 +227,7 @@ function GPSLockedCompassComponent({
               // Convert geographic bearing to CSS rotation (North = -90°, East = 0°, South = 90°, West = 180°)
               transform: `rotate(${directionToPass - 90}deg)`,
               transformOrigin: 'center center',
+              transition: 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1)',
             }}
           >
             <div
@@ -266,8 +267,8 @@ function GPSLockedCompassComponent({
 
 // Memoize component to prevent unnecessary re-renders
 export const GPSLockedCompass = memo(GPSLockedCompassComponent, (prevProps, nextProps) => {
-  // Only re-render if significant changes occur
-  const significantHeadingChange = Math.abs(nextProps.deviceHeading - prevProps.deviceHeading) > 10;
+  // Only re-render if significant changes occur (reduced threshold for smoother motion)
+  const significantHeadingChange = Math.abs(nextProps.deviceHeading - prevProps.deviceHeading) > 5;
   const otherPropsChanged = 
     prevProps.showRings !== nextProps.showRings ||
     prevProps.mapInstance !== nextProps.mapInstance ||

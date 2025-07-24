@@ -227,11 +227,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Normalize heading
       heading = ((heading % 360) + 360) % 360;
       
-      // Reduce jitter with 10-degree threshold - map rotation disabled to prevent flickering
-      if (Math.abs(heading - deviceHeading) > 10) {
-        // Throttle updates to prevent flickering - back to 200ms for stability
+      // Reduce jitter with smaller threshold for smoother motion
+      if (Math.abs(heading - deviceHeading) > 3) {
+        // Throttle updates for smooth motion - reduced to 100ms for better responsiveness
         const now = Date.now();
-        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 200) {
+        if (!lastOrientationUpdate.current || (now - lastOrientationUpdate.current) > 100) {
           setDeviceHeading(heading);
           lastOrientationUpdate.current = now;
         }
