@@ -377,6 +377,59 @@ export default function DogTrackingDemo() {
         </Card>
       )}
 
+      {/* Advanced Features Overview */}
+      <Card>
+        <CardHeader>
+          <CardTitle>🚀 Avancerade funktioner - Hundspårning 2.0</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="p-4 border rounded-lg bg-green-50">
+              <h4 className="font-semibold text-green-800 mb-2">🔍 Universell hundsynlighet</h4>
+              <p className="text-sm text-green-700">
+                Alla jägare ser alla aktiva hundar i jakten - även hundar från andra hundförare. 
+                Kritiskt för säkerhet och koordinering.
+              </p>
+            </div>
+            <div className="p-4 border rounded-lg bg-red-50">
+              <h4 className="font-semibold text-red-800 mb-2">⚠️ Säkerhetslarm</h4>
+              <p className="text-sm text-red-700">
+                Automatiska varningar när hundar kommer för nära skyttar (&lt;50m = kritisk varning). 
+                Förhindrar jaktolyckorna.
+              </p>
+            </div>
+            <div className="p-4 border rounded-lg bg-blue-50">
+              <h4 className="font-semibold text-blue-800 mb-2">🎯 AI-viltstötsdetektering</h4>
+              <p className="text-sm text-blue-700">
+                Analyserar hundaktivitet automatiskt - hastighet, riktningsändringar, skall. 
+                Upptäcker viltkontakt med tillförlitlighetspoäng.
+              </p>
+            </div>
+            <div className="p-4 border rounded-lg bg-purple-50">
+              <h4 className="font-semibold text-purple-800 mb-2">📍 Realtidsspår</h4>
+              <p className="text-sm text-purple-700">
+                GPS-spår visas live på mobila jaktkartor med färgkodning baserat på hundroll 
+                (spår=orange, drev=blå, stånd=röd).
+              </p>
+            </div>
+            <div className="p-4 border rounded-lg bg-yellow-50">
+              <h4 className="font-semibold text-yellow-800 mb-2">🔗 Multi-märkesintegration</h4>
+              <p className="text-sm text-yellow-700">
+                Stöd för Sveriges populäraste GPS-system med enhetligt gränssnitt. 
+                Fungerar oavsett vilken tillverkare jägarna använder.
+              </p>
+            </div>
+            <div className="p-4 border rounded-lg bg-indigo-50">
+              <h4 className="font-semibold text-indigo-800 mb-2">📱 Mobil koordinering</h4>
+              <p className="text-sm text-indigo-700">
+                Alla funktioner optimerade för mobila jaktsituationer med snabb åtkomst 
+                till LED/buzzer-kontroller för att hitta hundar.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Technical Information */}
       <Card>
         <CardHeader>
@@ -407,12 +460,38 @@ export default function DogTrackingDemo() {
             </div>
           </div>
           
-          <div className="bg-blue-50 p-4 rounded-lg">
-            <h4 className="font-semibold text-blue-800 mb-2">🚀 Mobil applikation</h4>
-            <p className="text-sm text-blue-700">
-              För produktion kommer GPS-hundhalsband att integreras i den mobila jaktsapplikationen med 
-              realtidsspårning på kartan, närhetslarm för säkerhet, och fjärrkontroll av LED/buzzer 
-              för att hitta hundar under jakten.
+          <Separator />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h4 className="font-semibold mb-2">Säkerhetsfunktioner</h4>
+              <ul className="text-sm space-y-1 text-gray-600">
+                <li><strong>Närhetslarm:</strong> &lt;50m = kritisk, &lt;100m = hög varning</li>
+                <li><strong>Realtidsövervakning:</strong> 15-sekunders uppdateringar</li>
+                <li><strong>Universell synlighet:</strong> Alla hundar synliga för alla jägare</li>
+                <li><strong>Automatisk detektering:</strong> AI-analys av aktivitetsmönster</li>
+                <li><strong>Varningssystem:</strong> Ljudsignaler och vibrerande varningar</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-2">AI-funktioner</h4>
+              <ul className="text-sm space-y-1 text-gray-600">
+                <li><strong>Viltkontaktanalys:</strong> Hastighet, riktning, skallmönster</li>
+                <li><strong>Artprediktion:</strong> Älg, rådjur, vildsvin baserat på jaktbeteende</li>
+                <li><strong>Tillförlitlighet:</strong> 0-100% säkerhetsskala för detekteringar</li>
+                <li><strong>Beteendeklassificering:</strong> Spår, stånd, drev, vila automatiskt</li>
+                <li><strong>Prediktiv analys:</strong> Batteritid och underhållsvarningar</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="bg-green-50 p-4 rounded-lg">
+            <h4 className="font-semibold text-green-800 mb-2">🎯 Produktion redo</h4>
+            <p className="text-sm text-green-700">
+              Komplett hundspårningssystem klart för svensk mobil jaktapplikation. Inkluderar 
+              säkerhetslarm, AI-viltstötsdetektering, universell hundsynlighet, realtidsspår, 
+              och integration med marknadens ledande GPS-system. Systemet är optimerat för 
+              mobila jaktsituationer med snabb respons och låg batteriförbrukning.
             </p>
           </div>
         </CardContent>

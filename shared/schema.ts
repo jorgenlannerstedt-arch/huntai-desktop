@@ -288,6 +288,62 @@ export const dogActivityEvents = pgTable("dog_activity_events", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Safety alerts for proximity warnings between dogs and hunters
+export const safetyAlerts = pgTable("safety_alerts", {
+  id: serial("id").primaryKey(),
+  huntId: integer("hunt_id").references(() => hunts.id, { onDelete: "cascade" }),
+  alertType: varchar("alert_type", { length: 50 }).notNull(), // dog_hunter_proximity, dog_boundary_exit, low_battery
+  trackerId: integer("tracker_id").references(() => dogTrackers.id),
+  hunterUserId: integer("hunter_user_id").references(() => users.id),
+  distance: real("distance"), // Distance in meters when alert triggered
+  severity: varchar("severity", { length: 20 }).notNull(), // low, medium, high, critical
+  message: text("message").notNull(),
+  acknowledged: boolean("acknowledged").default(false),
+  acknowledgedBy: integer("acknowledged_by").references(() => users.id),
+  acknowledgedAt: timestamp("acknowledged_at"),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+  latitude: real("latitude"),
+  longitude: real("longitude"),
+});
+
+// Game contact detection events - AI-based wildlife encounter detection
+export const gameContactEvents = pgTable("game_contact_events", {
+  id: serial("id").primaryKey(),
+  trackerId: integer("tracker_id").notNull().references(() => dogTrackers.id, { onDelete: "cascade" }),
+  huntId: integer("hunt_id").references(() => hunts.id),
+  contactType: varchar("contact_type", { length: 50 }).notNull(), // scent_trail, visual_contact, pursuit, point
+  confidence: real("confidence").notNull(), // AI confidence 0-1
+  gameSpecies: varchar("game_species", { length: 100 }), // Predicted species
+  activityPattern: jsonb("activity_pattern"), // Speed, direction changes, bark patterns
+  duration: integer("duration"), // Duration in seconds
+  startTime: timestamp("start_time").notNull(),
+  endTime: timestamp("end_time"),
+  startLatitude: real("start_latitude").notNull(),
+  startLongitude: real("start_longitude").notNull(),
+  endLatitude: real("end_latitude"),
+  endLongitude: real("end_longitude"),
+  trailCoordinates: jsonb("trail_coordinates"), // Array of GPS points during contact
+  notifiedHunters: jsonb("notified_hunters"), // Array of user IDs notified
+  verified: boolean("verified").default(false),
+  verifiedBy: integer("verified_by").references(() => users.id),
+  verifiedAt: timestamp("verified_at"),
+});
+
+// Hunt dog assignments - which dogs are active in which hunts for universal visibility
+export const huntDogAssignments = pgTable("hunt_dog_assignments", {
+  id: serial("id").primaryKey(),
+  huntId: integer("hunt_id").notNull().references(() => hunts.id, { onDelete: "cascade" }),
+  trackerId: integer("tracker_id").notNull().references(() => dogTrackers.id, { onDelete: "cascade" }),
+  handlerUserId: integer("handler_user_id").notNull().references(() => users.id),
+  role: varchar("role", { length: 50 }).notNull(), // tracking, driving, pointing, blood_trailing
+  assignedArea: varchar("assigned_area", { length: 100 }), // Area name or coordinates
+  isActive: boolean("is_active").default(true),
+  startTime: timestamp("start_time").defaultNow().notNull(),
+  endTime: timestamp("end_time"),
+}, (table) => ({
+  huntDogUnique: unique().on(table.huntId, table.trackerId),
+}));
+
 // Property invitations table
 export const propertyInvitations = pgTable("property_invitations", {
   id: serial("id").primaryKey(),

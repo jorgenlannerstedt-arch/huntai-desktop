@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -4685,6 +4685,119 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error fetching dog positions:", error);
       res.status(500).json({ error: "Failed to fetch dog positions" });
+    }
+  });
+
+  // Get all dogs visible in a hunt (universal visibility for all hunters)
+  app.get("/api/hunts/:huntId/dogs", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const { advancedDogTrackingService } = await import("./advanced-dog-tracking-service");
+      
+      const huntDogs = await advancedDogTrackingService.getHuntDogs(huntId);
+      res.json(huntDogs);
+    } catch (error) {
+      console.error("Error fetching hunt dogs:", error);
+      res.status(500).json({ error: "Failed to fetch hunt dogs" });
+    }
+  });
+
+  // Get dog trail coordinates for map visualization
+  app.get("/api/dog-trackers/:id/trail", isAuthenticated, async (req: any, res) => {
+    try {
+      const trackerId = parseInt(req.params.id);
+      const hours = parseInt(req.query.hours as string) || 2;
+      const { advancedDogTrackingService } = await import("./advanced-dog-tracking-service");
+      
+      const trail = await advancedDogTrackingService.getDogTrail(trackerId, hours);
+      res.json(trail);
+    } catch (error) {
+      console.error("Error fetching dog trail:", error);
+      res.status(500).json({ error: "Failed to fetch dog trail" });
+    }
+  });
+
+  // Get safety alerts for a hunt
+  app.get("/api/hunts/:huntId/safety-alerts", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      
+      const alerts = await db
+        .select()
+        .from(safetyAlerts)
+        .where(eq(safetyAlerts.huntId, huntId))
+        .orderBy(safetyAlerts.timestamp);
+
+      res.json(alerts);
+    } catch (error) {
+      console.error("Error fetching safety alerts:", error);
+      res.status(500).json({ error: "Failed to fetch safety alerts" });
+    }
+  });
+
+  // Get game contact events for a hunt
+  app.get("/api/hunts/:huntId/game-contacts", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      
+      const gameContacts = await db
+        .select()
+        .from(gameContactEvents)
+        .where(eq(gameContactEvents.huntId, huntId))
+        .orderBy(gameContactEvents.startTime);
+
+      res.json(gameContacts);
+    } catch (error) {
+      console.error("Error fetching game contacts:", error);
+      res.status(500).json({ error: "Failed to fetch game contacts" });
+    }
+  });
+
+  // Assign dogs to hunt for universal visibility
+  app.post("/api/hunts/:huntId/assign-dogs", isAuthenticated, async (req: any, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const { trackerIds, handlerUserId, role, assignedArea } = req.body;
+      
+      const assignments = trackerIds.map((trackerId: number) => ({
+        huntId,
+        trackerId,
+        handlerUserId,
+        role: role || 'tracking',
+        assignedArea: assignedArea || null
+      }));
+
+      await db.insert(huntDogAssignments).values(assignments);
+      res.json({ success: true, assigned: assignments.length });
+    } catch (error) {
+      console.error("Error assigning dogs to hunt:", error);
+      res.status(500).json({ error: "Failed to assign dogs to hunt" });
+    }
+  });
+
+  // Send command to dog tracker (LED, buzzer, locate)
+  app.post("/api/dog-trackers/:id/command", isAuthenticated, async (req: any, res) => {
+    try {
+      const trackerId = parseInt(req.params.id);
+      const { type, duration } = req.body;
+      
+      // In production, this would send actual commands to GPS collar APIs
+      // For now, we'll simulate the command and update the tracker status
+      
+      if (type === 'led_on' || type === 'led_off') {
+        await db
+          .update(dogTrackers)
+          .set({ ledStatus: type === 'led_on' })
+          .where(eq(dogTrackers.id, trackerId));
+      }
+
+      // Log the command for tracking
+      console.log(`Command ${type} sent to tracker ${trackerId} for ${duration || 10} seconds`);
+      
+      res.json({ success: true, command: type, trackerId, duration });
+    } catch (error) {
+      console.error("Error sending dog command:", error);
+      res.status(500).json({ error: "Failed to send command" });
     }
   });
 
