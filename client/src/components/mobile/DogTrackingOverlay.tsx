@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { AlertTriangle, Eye, MapPin, Battery, Signal, Volume2 } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import DogIcon from '@assets/Figma/dogResurs 3.svg';
 
 interface DogTracker {
   id: number;
@@ -173,7 +174,10 @@ export default function DogTrackingOverlay({
         
         {/* Header */}
         <div className="p-4 border-b flex items-center justify-between">
-          <h2 className="text-lg font-semibold">🐕 Hundar i jakt ({dogs.length})</h2>
+          <div className="flex items-center gap-2">
+            <img src={DogIcon} alt="Hund" className="h-6 w-6" />
+            <h2 className="text-lg font-semibold">Hundar i jakt ({dogs.length})</h2>
+          </div>
           <Button onClick={onToggleVisibility} variant="ghost" size="sm">
             ✕
           </Button>
@@ -214,7 +218,10 @@ export default function DogTrackingOverlay({
         {/* Game Contact Alerts */}
         {gameContacts.filter(contact => !contact.verified).length > 0 && (
           <div className="p-4 bg-green-50 border-b">
-            <h3 className="text-green-800 font-semibold mb-2">🎯 AI-viltstötsdetektering</h3>
+            <h3 className="text-green-800 font-semibold mb-2 flex items-center gap-2">
+              <img src={DogIcon} alt="Hund" className="h-4 w-4" />
+              AI-viltstötsdetektering
+            </h3>
             {gameContacts.filter(contact => !contact.verified).map(contact => (
               <div key={contact.id} className="bg-green-100 p-3 rounded-lg border border-green-200 mb-2">
                 <div className="flex items-center justify-between mb-1">

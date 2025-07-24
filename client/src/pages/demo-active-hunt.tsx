@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MapPin, Eye, Battery, Signal, AlertTriangle, Target, Volume2 } from 'lucide-react';
 import DogTrackingOverlay from '@/components/mobile/DogTrackingOverlay';
+import DogIcon from '@assets/Figma/dogResurs 3.svg';
 
 export default function DemoActiveHunt() {
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number}>({
@@ -50,18 +51,18 @@ export default function DemoActiveHunt() {
 
         {/* Dog Markers */}
         <div className="absolute top-1/3 left-1/3">
-          <div className="w-3 h-3 bg-orange-500 border border-white rounded-full"></div>
-          <div className="text-xs text-center mt-1 text-orange-700">🐕 Bella</div>
+          <img src={DogIcon} alt="Bella" className="w-6 h-6" />
+          <div className="text-xs text-center mt-1 text-orange-700">Bella</div>
         </div>
         
         <div className="absolute top-2/3 left-2/3">
-          <div className="w-3 h-3 bg-purple-500 border border-white rounded-full"></div>
-          <div className="text-xs text-center mt-1 text-purple-700">🐕 Rex</div>
+          <img src={DogIcon} alt="Rex" className="w-6 h-6" />
+          <div className="text-xs text-center mt-1 text-purple-700">Rex</div>
         </div>
 
         <div className="absolute bottom-1/3 right-1/3">
-          <div className="w-3 h-3 bg-red-500 border border-white rounded-full"></div>
-          <div className="text-xs text-center mt-1 text-red-700">🐕 Thor</div>
+          <img src={DogIcon} alt="Thor" className="w-6 h-6" />
+          <div className="text-xs text-center mt-1 text-red-700">Thor</div>
         </div>
 
         {/* Dog Tracking Button - positioned like in real app */}
@@ -114,7 +115,8 @@ export default function DemoActiveHunt() {
         <Card className="border-blue-300 bg-blue-50">
           <CardHeader className="pb-3">
             <CardTitle className="text-blue-800 flex items-center gap-2">
-              🐕 Hundspårningssystem
+              <img src={DogIcon} alt="Hund" className="h-5 w-5" />
+              Hundspårningssystem
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -153,8 +155,9 @@ export default function DemoActiveHunt() {
       <div className="mx-4 mb-6">
         <Card className="border-orange-300 bg-orange-50">
           <CardHeader className="pb-3">
-            <CardTitle className="text-orange-800">
-              📱 Demo av Avancerat Hundspårningssystem
+            <CardTitle className="text-orange-800 flex items-center gap-2">
+              <img src={DogIcon} alt="Hund" className="h-5 w-5" />
+              Demo av Avancerat Hundspårningssystem
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
