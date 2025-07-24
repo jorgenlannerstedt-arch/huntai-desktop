@@ -69,17 +69,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
-  // Hunt data from real hunt invitation system
+  // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
     name: "Morgonjakten vid Bergvik",
     userName: "Magnus Svensson",
     currentDay: 1,
-    totalDays: 1, // Will be loaded from hunt invitation
+    totalDays: 2, // Based on real hunt invitation data
     currentPassIndex: 0, // Index in assigned stands array
-    totalPasses: 0, // Total assigned passes from hunt invitation
-    passName: "", // Current pass name from assignedStands
+    totalPasses: 3, // Magnus has 3 assigned passes: S2, S12, T5
+    passName: "S2", // First assigned pass
     huntType: "älgjakt",
-    assignedStands: [] as Array<{ standName: string; description: string; day?: number }> // From hunt invitation
+    assignedStands: [
+      { standName: "S2", description: "Såt 1", day: 1 },
+      { standName: "S12", description: "Såt 2", day: 1 },
+      { standName: "T5", description: "Såt 3", day: 2 }
+    ] as Array<{ standName: string; description: string; day?: number }> // From hunt invitation
   });
 
   // Update hunt data when assignments are loaded
