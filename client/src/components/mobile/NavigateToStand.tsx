@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2 } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -42,8 +42,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [nearbyHundforare, setNearbyHundforare] = useState<string[]>([]);
   const [showSafetyWarning, setShowSafetyWarning] = useState(false);
   const [warningManuallyDismissed, setWarningManuallyDismissed] = useState(false);
-  // Shot detection state removed - will be implemented with native APIs
-  // const [showShotDetector, setShowShotDetector] = useState(false);
+  // Shot detection state for native implementation
+  const [warningMessage, setWarningMessage] = useState<string>('');
+  const [shotMessage, setShotMessage] = useState<string>('');
+  const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
+  const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
 
   // Hunt data
   const currentHunt = {
@@ -398,6 +401,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     console.log('Arrival confirmed by user');
   };
 
+  // Shot detection demo functions for native implementation
+  const simulateShotFromOther = () => {
+    setShotFromOther({ hunterName: "Lars Andersson", pass: "S3" });
+    setShotMessage(`Skott från: Lars Andersson S3`);
+    // Auto-clear after 10 seconds
+    setTimeout(() => {
+      setShotFromOther(null);
+      setShotMessage('');
+    }, 10000);
+  };
+
+  const simulateShotFromSelf = () => {
+    setShotFromSelf(true);
+    setShotMessage('Vill du spara denna plats?');
+  };
+
+  const handleSaveShotLocation = (save: boolean) => {
+    if (save) {
+      // Native app would save hunt memory here
+      console.log('Shot location saved as hunt memory');
+    }
+    setShotFromSelf(false);
+    setShotMessage('');
+  };
+
   // Show mode selection after hunt start blink animation
   useEffect(() => {
     if (huntMode === 'started' && hasConfirmedArrival) {
@@ -584,6 +612,65 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
+      {/* Warning Stripe - Red warning system */}
+      {warningMessage && (
+        <div className="absolute left-4 right-4 z-50" style={{ top: '136px' }}>
+          <div className="bg-red-500 text-white px-4 py-3 rounded-lg shadow-lg flex items-center space-x-2">
+            <AlertTriangle className="w-5 h-5 flex-shrink-0 text-white" />
+            <span className="text-sm flex-1">{warningMessage}</span>
+            <button
+              onClick={() => setWarningMessage('')}
+              className="text-white hover:text-gray-200 ml-2"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Shot Indicator - White shot detection notifications */}
+      {shotMessage && (
+        <div className="absolute left-4 right-4 z-50" style={{ top: warningMessage ? '192px' : '136px' }}>
+          <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
+            <div className="flex items-center space-x-2 mb-2">
+              <Volume2 className="w-5 h-5 flex-shrink-0 text-white" />
+              <span className="text-sm flex-1">{shotMessage}</span>
+            </div>
+            
+            {/* Show buttons for self-shot confirmation */}
+            {shotFromSelf && (
+              <div className="flex space-x-2 mt-2">
+                <button
+                  onClick={() => handleSaveShotLocation(true)}
+                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded"
+                >
+                  Ja
+                </button>
+                <button
+                  onClick={() => handleSaveShotLocation(false)}
+                  className="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm rounded"
+                >
+                  Nej
+                </button>
+              </div>
+            )}
+            
+            {/* Auto-close for other hunter shots */}
+            {shotFromOther && (
+              <button
+                onClick={() => {
+                  setShotFromOther(null);
+                  setShotMessage('');
+                }}
+                className="absolute top-2 right-2 text-white hover:text-gray-200"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* iOS Compass Permission Button */}
       {compassPermissionNeeded && (
         <div className="absolute top-4 right-4 z-50">
@@ -650,18 +737,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </button>
             </>
           ) : (
-            <button
-              onClick={() => {
-                setShowSafetyWarning(true);
-                setNearbyHundforare(['Lars Andersson']);
-                setWarningManuallyDismissed(false); // Reset dismissal for testing
-                console.log('DEV: Forcing safety warning to appear');
-              }}
-              className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded text-sm font-bold"
-              style={{ fontFamily: 'Rockwell, serif' }}
-            >
-              [DEV] Warn
-            </button>
+            <>
+              <button
+                onClick={() => {
+                  setShowSafetyWarning(true);
+                  setNearbyHundforare(['Lars Andersson']);
+                  setWarningManuallyDismissed(false); // Reset dismissal for testing
+                  console.log('DEV: Forcing safety warning to appear');
+                }}
+                className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded text-sm font-bold"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                [DEV] Warn
+              </button>
+              <button
+                onClick={simulateShotFromOther}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                [DEV] Shot Other
+              </button>
+              <button
+                onClick={simulateShotFromSelf}
+                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                [DEV] Shot Self
+              </button>
+            </>
           )}
         </div>
 
