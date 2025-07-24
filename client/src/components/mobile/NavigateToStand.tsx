@@ -437,7 +437,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     
     setShotFromSelf(true);
-    setShotMessage('Jag hörde ett skott, spara Jaktminne?');
+    setShotMessage('Jag hörde ett skott, vill du spara platsen som ett Jaktminne?');
   };
 
   const handleSaveShotLocation = async (save: boolean) => {
