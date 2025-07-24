@@ -59,6 +59,7 @@ function Router() {
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
+
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>
