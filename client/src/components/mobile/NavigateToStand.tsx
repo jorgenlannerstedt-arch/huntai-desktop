@@ -6,6 +6,7 @@ import TheBox from './TheBox';
 import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
+import RestBackground from '@assets/Figma/rest.jpg';
 
 interface NavigateToStandProps {
   onMenuOpen?: () => void;
@@ -666,7 +667,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div 
           className="absolute z-[9999] flex flex-col items-center justify-center"
           style={{
-            background: '#452f19',
             height: 'calc(100vh - 80px)',
             width: '100vw',
             top: 0,
@@ -674,9 +674,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }}
         >
           <div 
-            className="absolute inset-0 opacity-20"
+            className="absolute inset-0"
             style={{
-              backgroundImage: `url(${CammoBackground})`,
+              backgroundImage: `url(${RestBackground})`,
               backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center'
