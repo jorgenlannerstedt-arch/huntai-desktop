@@ -127,7 +127,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       });
       
       // Update passLocations with real coordinates
-      Object.assign(passLocations, locations);
+      setPassLocations(locations);
       console.log("✅ Loaded authentic pass coordinates:", Object.keys(locations));
     }
   }, [huntingStands]);
@@ -154,12 +154,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
   // Pass locations (loaded dynamically from hunting property data - NO FALLBACKS)
-  const passLocations = {} as Record<string, { lat: number; lng: number }>;
+  const [passLocations, setPassLocations] = useState<Record<string, { lat: number; lng: number }>>({});
 
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
     const location = passLocations[currentHunt.passName as keyof typeof passLocations];
-    console.log('DEBUG: getCurrentPassLocation for', currentHunt.passName, '→', location, 'available passes:', Object.keys(passLocations));
+    console.log('🎯 DEBUG: getCurrentPassLocation for', currentHunt.passName, '→', location, 'available passes:', Object.keys(passLocations));
+    console.log('🎯 DEBUG: All passLocations:', passLocations);
     return location;
   };
 
@@ -651,6 +652,32 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setWarningManuallyDismissed(false); // Reset dismissal when out of range
     }
   }, [userLocation, activeMode, warningManuallyDismissed, sleepMode]);
+
+  // Calculate distance and direction to current pass - CRITICAL FOR NAVIGATION
+  useEffect(() => {
+    if (userLocation && Object.keys(passLocations).length > 0) {
+      const currentPassLocation = getCurrentPassLocation();
+      console.log('🎯 DEBUG: Distance calculation - userLocation:', userLocation, 'currentPassLocation:', currentPassLocation);
+      
+      if (currentPassLocation) {
+        const distance = calculateDistance(userLocation, currentPassLocation);
+        const direction = calculateBearing(userLocation, currentPassLocation);
+        
+        console.log('🎯 DEBUG: Calculated distance:', distance, 'meters, direction:', direction, 'degrees');
+        
+        setDistanceToPass(Math.round(distance));
+        setDirectionToPass(direction);
+        
+        // Check if user is near pass (within 50m)
+        setIsNearPass(distance < 50);
+      } else {
+        console.log('🎯 DEBUG: No current pass location found for:', currentHunt.passName);
+        setDistanceToPass(0);
+        setDirectionToPass(0);
+        setIsNearPass(false);
+      }
+    }
+  }, [userLocation, passLocations, currentHunt.passName]);
 
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
