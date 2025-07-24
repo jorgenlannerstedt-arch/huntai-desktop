@@ -112,9 +112,9 @@ export default function Navigation() {
                   Jaktminnen
                 </a>
                 <a 
-                  href="/add-hunt"
+                  href="/nytt-vilt"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/add-hunt") 
+                    isActive("/nytt-vilt") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
@@ -125,9 +125,9 @@ export default function Navigation() {
                   <span className="whitespace-nowrap">Nytt vilt</span>
                 </a>
                 <a 
-                  href="/properties"
+                  href="/jaktmarker"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/properties") 
+                    isActive("/jaktmarker") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
@@ -136,12 +136,12 @@ export default function Navigation() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  Jaktmark
+                  Jaktmarker
                 </a>
                 <a 
-                  href="/friends"
+                  href="/vanner"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg relative flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/friends") 
+                    isActive("/vanner") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
@@ -155,15 +155,15 @@ export default function Navigation() {
                   )}
                 </a>
                 <a 
-                  href="/hunt-invitations"
+                  href="/jaktinbjudningar"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/hunt-invitations") 
+                    isActive("/jaktinbjudningar") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
                 >
                   <Send className="w-4 h-4 mr-1.5" />
-                  Inbjudningar
+                  Jaktinbjudningar
                 </a>
 
                 
@@ -303,9 +303,9 @@ export default function Navigation() {
                   Jaktminnen
                 </a>
                 <a 
-                  href="/add-hunt"
+                  href="/nytt-vilt"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/add-hunt") 
+                    isActive("/nytt-vilt") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -317,9 +317,9 @@ export default function Navigation() {
                   Nytt vilt
                 </a>
                 <a 
-                  href="/properties"
+                  href="/jaktmarker"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/properties") 
+                    isActive("/jaktmarker") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -329,12 +329,12 @@ export default function Navigation() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  Jaktmark
+                  Jaktmarker
                 </a>
                 <a 
-                  href="/friends"
+                  href="/vanner"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border relative ${
-                    isActive("/friends") 
+                    isActive("/vanner") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
@@ -349,16 +349,16 @@ export default function Navigation() {
                   )}
                 </a>
                 <a 
-                  href="/hunt-invitations"
+                  href="/jaktinbjudningar"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/hunt-invitations") 
+                    isActive("/jaktinbjudningar") 
                       ? "bg-orange-100 border-orange-200 text-orange-900" 
                       : "border-gray-200 hover:border-orange-300"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <Send className="w-4 h-4 mr-3" />
-                  Inbjudningar
+                  Jaktinbjudningar
                 </a>
 
                 
