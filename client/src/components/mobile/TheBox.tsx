@@ -112,7 +112,7 @@ export default function TheBox({
               <div className="space-y-3">
                 <button
                   onClick={() => onModeSelect('sleep')}
-                  className={`w-full px-4 rounded-lg font-bold text-base transition-colors ${
+                  className={`w-full px-4 rounded-lg font-bold text-lg transition-colors ${
                     selectedMode === 'sleep' 
                       ? 'bg-orange-700 text-white' 
                       : 'bg-orange-600 text-white hover:bg-orange-700'
@@ -128,7 +128,7 @@ export default function TheBox({
                 
                 <button
                   onClick={() => onModeSelect('active')}
-                  className={`w-full px-4 rounded-lg font-bold text-base transition-colors ${
+                  className={`w-full px-4 rounded-lg font-bold text-lg transition-colors ${
                     selectedMode === 'active' 
                       ? 'bg-orange-700 text-white' 
                       : 'bg-orange-600 text-white hover:bg-orange-700'

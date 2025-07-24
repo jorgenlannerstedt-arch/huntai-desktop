@@ -48,17 +48,11 @@ function GPSLockedCompassComponent({
         }
         lastUpdateTime.current = now;
 
-        // Convert GPS coordinates to screen coordinates
+        // Convert GPS coordinates to screen coordinates - center on user location
         const point = mapInstance.project([userLocation.lng, userLocation.lat]);
         
-        // Keep compass within map bounds - add margins for ring visibility
-        const margin = 250; // Increased margin to keep full compass visible
-        const mapSize = mapInstance.getCanvasContainer().getBoundingClientRect();
-        
-        const constrainedX = Math.max(margin, Math.min(mapSize.width - margin, point.x));
-        const constrainedY = Math.max(margin, Math.min(mapSize.height - margin, point.y));
-        
-        setScreenPosition({ x: constrainedX, y: constrainedY });
+        // Use actual user GPS position without constraints for accurate compass centering
+        setScreenPosition({ x: point.x, y: point.y });
         
         // Get map bearing for tilt compensation
         setMapBearing(mapInstance.getBearing());
@@ -148,9 +142,9 @@ function GPSLockedCompassComponent({
           />
         </div>
         
-        {/* Distance labels - larger text */}
+        {/* Distance labels - much larger text */}
         <div 
-          className="absolute text-white/60 text-lg font-bold pointer-events-none transform -translate-x-1/2"
+          className="absolute text-white/60 text-xl font-bold pointer-events-none transform -translate-x-1/2"
           style={{
             top: -ring200Size - 20,
             left: 0,
@@ -159,7 +153,7 @@ function GPSLockedCompassComponent({
           200m
         </div>
         <div 
-          className="absolute text-white/60 text-lg font-bold pointer-events-none transform -translate-x-1/2"
+          className="absolute text-white/60 text-xl font-bold pointer-events-none transform -translate-x-1/2"
           style={{
             top: -ring100Size - 20,
             left: 0,

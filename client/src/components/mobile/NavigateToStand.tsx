@@ -47,6 +47,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotMessage, setShotMessage] = useState<string>('');
   const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
+  const [showSavedMessage, setShowSavedMessage] = useState(false);
 
   // Hunt data
   const currentHunt = {
@@ -445,7 +446,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
         if (response.ok) {
           console.log('Shot location saved as hunt memory for desktop access');
-          // Could show success feedback here
+          // Show success message
+          setShowSavedMessage(true);
+          setTimeout(() => setShowSavedMessage(false), 5000); // Hide after 5 seconds
         } else {
           console.error('Failed to save shot location');
         }
@@ -709,7 +712,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             
             {/* Show buttons for self-shot confirmation - optimized for mobile touch */}
             {shotFromSelf && (
-              <div className="flex space-x-3" style={{ marginTop: '16px' }}>
+              <div className="flex space-x-3" style={{ marginTop: '20px' }}>
                 <button
                   onClick={() => handleSaveShotLocation(true)}
                   className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"
@@ -739,6 +742,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 ×
               </button>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Success Message - Hunt Memory Saved */}
+      {showSavedMessage && (
+        <div 
+          className="absolute left-4 right-4 z-50 animate-slide-in-left" 
+          style={{ top: (warningMessage || shotMessage) ? '248px' : '136px' }}
+        >
+          <div className="bg-green-600 text-white px-4 py-3 rounded-lg shadow-lg">
+            <div className="flex items-center space-x-2">
+              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              <span className="text-sm">Ditt jaktminne finns när du loggar in på Huntbase.se</span>
+            </div>
           </div>
         </div>
       )}
