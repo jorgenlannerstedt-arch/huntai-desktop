@@ -73,8 +73,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('gås') ||
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
-  // S1 pass location (from image coordinates)
-  const s1PassLocation = { lat: 59.285876, lng: 18.395489 };
+  // Pass locations (from image coordinates)
+  const passLocations = {
+    S1: { lat: 59.285876, lng: 18.395489 },
+    S2: { lat: 59.287234, lng: 18.397123 }, // S2 location roughly 200m northeast of S1
+    S3: { lat: 59.284234, lng: 18.393456 }, // S3 location for future expansion
+    S4: { lat: 59.286789, lng: 18.399234 }  // S4 location for future expansion
+  };
+
+  // Get current pass location based on currentHunt.passName
+  const getCurrentPassLocation = () => {
+    return passLocations[currentHunt.passName as keyof typeof passLocations] || passLocations.S1;
+  };
 
   // Hundförare locations for safety warnings
   const hundforareData = [
@@ -140,10 +150,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const newLocation = { lat, lng };
           setUserLocation(newLocation);
           
-          // Calculate distance and direction to pass
-          if (s1PassLocation) {
-            const distance = calculateDistance(newLocation, s1PassLocation);
-            const bearing = calculateBearing(newLocation, s1PassLocation);
+          // Calculate distance and direction to current pass
+          const currentPassLocation = getCurrentPassLocation();
+          if (currentPassLocation) {
+            const distance = calculateDistance(newLocation, currentPassLocation);
+            const bearing = calculateBearing(newLocation, currentPassLocation);
             setDistanceToPass(distance);
             setDirectionToPass(bearing);
             
@@ -190,7 +201,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         maximumAge: 300000 
       }
     );
-  }, [mapInstance, sleepMode, s1PassLocation]);
+  }, [mapInstance, sleepMode, currentHunt.passName]);
 
   // Calculate distance between two points
   const calculateDistance = (point1: {lat: number, lng: number}, point2: {lat: number, lng: number}) => {
@@ -300,10 +311,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             const newLocation = { lat, lng };
             setUserLocation(newLocation);
             
-            // Calculate distance and direction to pass
-            if (s1PassLocation) {
-              const distance = calculateDistance(newLocation, s1PassLocation);
-              const bearing = calculateBearing(newLocation, s1PassLocation);
+            // Calculate distance and direction to current pass
+            const currentPassLocation = getCurrentPassLocation();
+            if (currentPassLocation) {
+              const distance = calculateDistance(newLocation, currentPassLocation);
+              const bearing = calculateBearing(newLocation, currentPassLocation);
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
@@ -361,13 +373,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // DEV button handlers
   const handleDevNearPass = () => {
-    // Move user very close to S1 pass to trigger arrival detection (5m away)
-    const nearS1Location = {
-      lat: s1PassLocation.lat + 0.00005, // About 5m north of S1
-      lng: s1PassLocation.lng + 0.00002  // About 2m east of S1
+    // Move user very close to current pass to trigger arrival detection (5m away)
+    const currentPassLocation = getCurrentPassLocation();
+    const nearPassLocation = {
+      lat: currentPassLocation.lat + 0.00005, // About 5m north of current pass
+      lng: currentPassLocation.lng + 0.00002  // About 2m east of current pass
     };
     
-    setUserLocation(nearS1Location);
+    setUserLocation(nearPassLocation);
     setSimulateNearPass(true);
     setIsNearPass(true);
     setDistanceToPass(5); // Simulate being 5m from pass
@@ -375,22 +388,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // Update map to show new location
     if (mapInstance) {
       mapInstance.jumpTo({
-        center: [nearS1Location.lng, nearS1Location.lat],
+        center: [nearPassLocation.lng, nearPassLocation.lat],
         zoom: 17
       });
     }
     
-    // console.log('DEV: Moving user near S1 pass and simulating arrival');
+    // console.log(`DEV: Moving user near ${currentHunt.passName} pass and simulating arrival`);
   };
 
   const handleDevActiveHunt = () => {
-    // Move user very close to S1 pass and trigger full hunt workflow
-    const nearS1Location = {
-      lat: s1PassLocation.lat + 0.00005, // About 5m north of S1
-      lng: s1PassLocation.lng + 0.00002  // About 2m east of S1
+    // Move user very close to current pass and trigger full hunt workflow
+    const currentPassLocation = getCurrentPassLocation();
+    const nearPassLocation = {
+      lat: currentPassLocation.lat + 0.00005, // About 5m north of current pass
+      lng: currentPassLocation.lng + 0.00002  // About 2m east of current pass
     };
     
-    setUserLocation(nearS1Location);
+    setUserLocation(nearPassLocation);
     setSimulateNearPass(true);
     setIsNearPass(true);
     setHasConfirmedArrival(true); // Auto-confirm arrival
@@ -404,12 +418,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // Update map to show new location
     if (mapInstance) {
       mapInstance.jumpTo({
-        center: [nearS1Location.lng, nearS1Location.lat],
+        center: [nearPassLocation.lng, nearPassLocation.lat],
         zoom: 17
       });
     }
     
-    // console.log('DEV: Starting hunt workflow with mode selection buttons');
+    // console.log(`DEV: Starting hunt workflow for ${currentHunt.passName} with mode selection buttons`);
   };
 
   // Handle arrival confirmation
@@ -497,14 +511,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const navigateToPass = (passName: string) => {
     if (!mapInstance) return;
     
-    // Demo pass locations - in production this would come from hunt data
-    const passLocations: Record<string, {lat: number, lng: number}> = {
-      'S3': { lat: 59.284876, lng: 18.394489 }, // Different location from S1
-      'S1': s1PassLocation,
-      // Add more pass locations as needed
-    };
+    // Use the same pass locations as defined above
+    const passLocation = passLocations[passName as keyof typeof passLocations];
     
-    const passLocation = passLocations[passName];
     if (passLocation) {
       mapInstance.flyTo({
         center: [passLocation.lng, passLocation.lat],
@@ -578,7 +587,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute inset-0 w-full h-full"
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={activeMode}
-          passLocation={s1PassLocation}
+          passLocation={getCurrentPassLocation()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
           activeMode={activeMode}
@@ -595,7 +604,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showRings={showTextLabels}
           deviceHeading={deviceHeading}
           isNavigatingToPass={isNavigatingToPass}
-          passLocation={s1PassLocation}
+          passLocation={getCurrentPassLocation()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
           hasConfirmedArrival={hasConfirmedArrival}
@@ -983,7 +992,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setIsNearPass(false);
                 setHasConfirmedArrival(false);
                 setShowModeSelection(false);
-                setIsNavigatingToPass(false); // Important: stop any active navigation
+                setIsNavigatingToPass(true); // Enable navigation to next pass
                 // Update to next Såt - if currently Såt 1, go to Såt 2
                 if (currentHunt.currentSat < currentHunt.totalSats) {
                   setCurrentHunt(prev => ({
