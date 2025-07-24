@@ -1,8 +1,10 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
+import { ShotDetector } from './ShotDetector';
+import { useShotDetection } from '../../hooks/useShotDetection';
 import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
@@ -39,6 +41,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [nearbyHundforare, setNearbyHundforare] = useState<string[]>([]);
   const [showSafetyWarning, setShowSafetyWarning] = useState(false);
   const [warningManuallyDismissed, setWarningManuallyDismissed] = useState(false);
+  const [showShotDetector, setShowShotDetector] = useState(false);
+  
+  // Shot detection
+  const {
+    detectedShots,
+    isActive: shotDetectorActive,
+    setIsActive: setShotDetectorActive,
+    handleShotDetected,
+    saveShotAsHunt,
+    config: shotConfig,
+    updateConfig: updateShotConfig,
+  } = useShotDetection();
 
   // Hunt data
   const currentHunt = {
@@ -660,13 +674,47 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           )}
         </div>
 
-        <button
-          onClick={() => {/* console.log('Menu button clicked') */}}
-          className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors"
-        >
-          <ChevronUp className="w-6 h-6 text-black" />
-        </button>
+        <div className="flex items-center space-x-2">
+          {/* Shot Detector Toggle Button */}
+          <button
+            onClick={() => setShowShotDetector(!showShotDetector)}
+            className={`p-2 rounded-full transition-colors ${
+              shotDetectorActive 
+                ? 'bg-red-500 hover:bg-red-600 text-white' 
+                : 'bg-gray-200 hover:bg-gray-300 text-gray-700'
+            }`}
+            title="Skottdetektor"
+          >
+            <Target className="w-5 h-5" />
+          </button>
+          
+          <button
+            onClick={() => {/* console.log('Menu button clicked') */}}
+            className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors"
+          >
+            <ChevronUp className="w-6 h-6 text-black" />
+          </button>
+        </div>
       </div>
+
+      {/* Shot Detector Panel */}
+      {showShotDetector && (
+        <div className="absolute bottom-24 left-4 right-4 z-40">
+          <ShotDetector
+            isActive={shotDetectorActive}
+            onShotDetected={(timestamp, audioLevel) => 
+              handleShotDetected(
+                timestamp, 
+                audioLevel, 
+                currentHunt.userName, 
+                userLocation || undefined
+              )
+            }
+            onToggle={setShotDetectorActive}
+            hunterName={currentHunt.userName}
+          />
+        </div>
+      )}
 
       {/* Sleep mode overlay */}
       {sleepMode && (

@@ -4519,5 +4519,35 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Shot detection notification endpoint
+  app.post('/api/mobile-hunt/shot-detected', async (req, res) => {
+    try {
+      const { timestamp, audioLevel, hunterName, location } = req.body;
+      
+      // Broadcast shot detection to connected WebSocket clients
+      const shotData = {
+        type: 'shot_detected',
+        timestamp,
+        audioLevel,
+        hunterName,
+        location,
+        id: `shot_${Date.now()}`
+      };
+
+      // Broadcast to all connected hunt participants via GPS tracker service
+      if (gpsTrackerService && typeof gpsTrackerService.broadcastToAll === 'function') {
+        gpsTrackerService.broadcastToAll(JSON.stringify(shotData));
+      }
+
+      // Log shot detection for debugging
+      console.log(`Shot detected: ${hunterName} at ${timestamp}, level: ${audioLevel}`);
+      
+      res.json({ success: true, message: 'Shot notification sent' });
+    } catch (error) {
+      console.error('Shot detection notification error:', error);
+      res.status(500).json({ message: 'Failed to process shot detection' });
+    }
+  });
+
   return httpServer;
 }
