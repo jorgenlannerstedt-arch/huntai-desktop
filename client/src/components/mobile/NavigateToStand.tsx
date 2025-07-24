@@ -1,4 +1,4 @@
-import { ChevronUp, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle } from 'lucide-react';
+import { ChevronUp, ChevronDown, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -543,13 +543,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Pass indicator in active mode */}
+      {/* Pass indicator in active mode - expandable stripe */}
       {activeMode && (
-        <div className="absolute top-16 left-4 bg-black bg-opacity-60 text-white px-3 py-2 rounded-lg z-[1000]">
-          <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
-            Pass: {currentHunt.passName}
-          </span>
-        </div>
+        <PassStripe passName={currentHunt.passName} />
       )}
 
       {/* Separate Safety Warning Box */}
@@ -709,6 +705,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+// PassStripe Component - Expandable stripe for active hunt mode
+interface PassStripeProps {
+  passName: string;
+}
+
+function PassStripe({ passName }: PassStripeProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  return (
+    <div className="absolute top-16 left-0 right-0 z-[1000]">
+      {/* Expandable stripe */}
+      <div 
+        className="bg-black bg-opacity-60 text-white transition-all duration-300 ease-in-out overflow-hidden"
+        style={{
+          height: isExpanded ? '60px' : '40px'
+        }}
+      >
+        {/* Click area to toggle */}
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="w-full h-full flex items-center justify-between px-4 hover:bg-white hover:bg-opacity-10 transition-colors"
+        >
+          {/* Content */}
+          <div className="flex items-center space-x-2">
+            {isExpanded ? (
+              <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+                Du är på pass: {passName}
+              </span>
+            ) : (
+              <span className="text-xs font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+                Pass: {passName}
+              </span>
+            )}
+          </div>
+          
+          {/* Chevron */}
+          <div className="transition-transform duration-300 ease-in-out" style={{
+            transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)'
+          }}>
+            <ChevronDown className="w-4 h-4" />
+          </div>
+        </button>
+      </div>
     </div>
   );
 }
