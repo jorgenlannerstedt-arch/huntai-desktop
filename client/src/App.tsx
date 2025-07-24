@@ -59,7 +59,8 @@ function Router() {
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
-
+      <Route path="/hunt-invitations" component={HuntInvitations} />
+      <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>

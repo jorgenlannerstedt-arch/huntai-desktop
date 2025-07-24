@@ -59,7 +59,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/my-assignments'], // Use actual hunt ID
+    queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
     enabled: true
   });
 

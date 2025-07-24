@@ -112,9 +112,9 @@ export default function Navigation() {
                   Jaktminnen
                 </a>
                 <a 
-                  href="/nytt-vilt"
+                  href="/add-hunt"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/nytt-vilt") 
+                    isActive("/add-hunt") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
@@ -125,9 +125,9 @@ export default function Navigation() {
                   <span className="whitespace-nowrap">Nytt vilt</span>
                 </a>
                 <a 
-                  href="/jaktmarker"
+                  href="/properties"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/jaktmarker") 
+                    isActive("/properties") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
@@ -139,9 +139,9 @@ export default function Navigation() {
                   Jaktmarker
                 </a>
                 <a 
-                  href="/vanner"
+                  href="/friends"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg relative flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/vanner") 
+                    isActive("/friends") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
@@ -155,15 +155,15 @@ export default function Navigation() {
                   )}
                 </a>
                 <a 
-                  href="/jaktinbjudningar"
+                  href="/hunt-invitations"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/jaktinbjudningar") 
+                    isActive("/hunt-invitations") 
                       ? "bg-white/35 border-white/40" 
                       : "hover:bg-white/35 hover:border-white/40"
                   }`}
                 >
                   <Send className="w-4 h-4 mr-1.5" />
-                  Jaktinbjudningar
+                  Inbjudningar
                 </a>
 
                 
