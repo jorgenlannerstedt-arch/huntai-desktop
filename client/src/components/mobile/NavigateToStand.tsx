@@ -414,7 +414,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   const simulateShotFromSelf = () => {
     setShotFromSelf(true);
-    setShotMessage('Vill du spara denna plats som ett jaktminne?');
+    setShotMessage('Spara jaktminne?');
   };
 
   const handleSaveShotLocation = async (save: boolean) => {
@@ -564,10 +564,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Circular Control Buttons - Above Logo - HIDDEN IN SLEEP MODE */}
+      {/* Circular Control Buttons - Above Logo - HIDDEN IN SLEEP MODE - Larger with more separation */}
       {!sleepMode && (
         <div className="absolute left-4 bottom-24 z-30">
-          <div className="flex flex-col space-y-3">
+          <div className="flex flex-col space-y-6">
             {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
 
             {/* Map Style Toggle - Re-enabled with throttling */}
@@ -578,11 +578,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 const nextIndex = (currentIndex + 1) % styles.length;
                 setMapStyleType(styles[nextIndex]);
               }}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+              className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
             >
-              {mapStyleType === 'light' && <Mountain className="w-6 h-6 text-gray-700" />}
-              {mapStyleType === 'outdoors' && <Satellite className="w-6 h-6 text-gray-700" />}
-              {mapStyleType === 'satellite' && <Sun className="w-6 h-6 text-gray-700" />}
+              {mapStyleType === 'light' && <Mountain className="w-7 h-7 text-gray-700" />}
+              {mapStyleType === 'outdoors' && <Satellite className="w-7 h-7 text-gray-700" />}
+              {mapStyleType === 'satellite' && <Sun className="w-7 h-7 text-gray-700" />}
             </button>
 
             {/* Find My Location */}
@@ -591,9 +591,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 // console.log('Find location button clicked - forcing map center');
                 findMyLocation(true); // Force center map when user explicitly clicks
               }}
-              className="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+              className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
             >
-              <MapPin className="w-6 h-6 text-gray-700" />
+              <MapPin className="w-7 h-7 text-gray-700" />
             </button>
           </div>
         </div>
@@ -690,7 +690,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
             <div className="flex items-center space-x-2 mb-2">
               <Volume2 className="w-5 h-5 flex-shrink-0 text-white" />
-              <div className="text-sm flex-1">
+              <div className={`flex-1 ${shotFromSelf ? 'text-lg font-medium' : 'text-sm'}`}>
                 {shotFromOther ? (
                   <span>
                     Skott från: {shotFromOther.hunterName}, 
@@ -709,7 +709,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             
             {/* Show buttons for self-shot confirmation - optimized for mobile touch */}
             {shotFromSelf && (
-              <div className="flex space-x-3 mt-3">
+              <div className="flex space-x-3" style={{ marginTop: '16px' }}>
                 <button
                   onClick={() => handleSaveShotLocation(true)}
                   className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"

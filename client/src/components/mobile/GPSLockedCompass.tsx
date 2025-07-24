@@ -50,7 +50,15 @@ function GPSLockedCompassComponent({
 
         // Convert GPS coordinates to screen coordinates
         const point = mapInstance.project([userLocation.lng, userLocation.lat]);
-        setScreenPosition({ x: point.x, y: point.y });
+        
+        // Keep compass within map bounds - add margins for ring visibility
+        const margin = 250; // Increased margin to keep full compass visible
+        const mapSize = mapInstance.getCanvasContainer().getBoundingClientRect();
+        
+        const constrainedX = Math.max(margin, Math.min(mapSize.width - margin, point.x));
+        const constrainedY = Math.max(margin, Math.min(mapSize.height - margin, point.y));
+        
+        setScreenPosition({ x: constrainedX, y: constrainedY });
         
         // Get map bearing for tilt compensation
         setMapBearing(mapInstance.getBearing());
@@ -140,9 +148,9 @@ function GPSLockedCompassComponent({
           />
         </div>
         
-        {/* Distance labels */}
+        {/* Distance labels - larger text */}
         <div 
-          className="absolute text-white/60 text-sm font-bold pointer-events-none transform -translate-x-1/2"
+          className="absolute text-white/60 text-lg font-bold pointer-events-none transform -translate-x-1/2"
           style={{
             top: -ring200Size - 20,
             left: 0,
@@ -151,7 +159,7 @@ function GPSLockedCompassComponent({
           200m
         </div>
         <div 
-          className="absolute text-white/60 text-sm font-bold pointer-events-none transform -translate-x-1/2"
+          className="absolute text-white/60 text-lg font-bold pointer-events-none transform -translate-x-1/2"
           style={{
             top: -ring100Size - 20,
             left: 0,
@@ -206,12 +214,12 @@ function GPSLockedCompassComponent({
           </div>
         </div>
 
-        {/* Direction cone extending to 120m with fade-out tip - compensates for map tilt */}
+        {/* Direction cone extending to 120m with fade-out tip - wider cone, smoother movement */}
         <div
           className="absolute pointer-events-none"
           style={{
             transform: `rotate(${deviceHeading + mapBearing}deg)`,
-            transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
+            transition: 'transform 0.25s cubic-bezier(0.4, 0.0, 0.2, 1)',
           }}
         >
           <svg 
@@ -232,24 +240,24 @@ function GPSLockedCompassComponent({
                 <stop offset="100%" stopColor="rgba(59, 130, 246, 0.1)" stopOpacity="0.2" />
               </linearGradient>
             </defs>
-            {/* Blue directional cone extending to 120m with fade-out */}
+            {/* Blue directional cone extending to 120m with much wider angle */}
             <path
-              d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5 L${ring120Size + 18} 5 Z`}
+              d={`M${ring120Size} ${ring120Size} L${ring120Size - 35} 5 L${ring120Size + 35} 5 Z`}
               fill="url(#coneGradient)"
             />
             {/* White outline for cone sides only - not the tip or front edge */}
             <path
-              d={`M${ring120Size} ${ring120Size} L${ring120Size - 18} 5`}
+              d={`M${ring120Size} ${ring120Size} L${ring120Size - 35} 5`}
               fill="none"
               stroke="rgba(255, 255, 255, 0.8)"
-              strokeWidth="1.5"
+              strokeWidth="2"
               strokeLinecap="butt"
             />
             <path
-              d={`M${ring120Size} ${ring120Size} L${ring120Size + 18} 5`}
+              d={`M${ring120Size} ${ring120Size} L${ring120Size + 35} 5`}
               fill="none"
               stroke="rgba(255, 255, 255, 0.8)"
-              strokeWidth="1.5"
+              strokeWidth="2"
               strokeLinecap="butt"
             />
           </svg>
@@ -270,25 +278,25 @@ function GPSLockedCompassComponent({
               className="absolute"
               style={{
                 width: `${Math.min(ring200Size, 200)}px`, // Line extends to 200m or ring size, whichever is smaller
-                height: '4px',
+                height: '6px', // Thicker arrow line
                 backgroundColor: 'rgba(249, 115, 22, 0.8)',
-                borderRadius: '2px',
+                borderRadius: '3px',
                 left: '0px',
-                top: '-2px',
+                top: '-3px',
                 boxShadow: '0 0 8px rgba(249, 115, 22, 0.4)',
               }}
             />
-            {/* Small arrowhead at the end of the line */}
+            {/* Larger arrowhead at the end of the line */}
             <div
               className="absolute"
               style={{
-                left: `${Math.min(ring200Size, 200) - 8}px`,
-                top: '-6px',
+                left: `${Math.min(ring200Size, 200) - 12}px`, // Moved back for larger arrow
+                top: '-9px', // Adjusted for larger arrow
                 width: '0',
                 height: '0',
-                borderLeft: '8px solid rgba(249, 115, 22, 0.8)',
-                borderTop: '6px solid transparent',
-                borderBottom: '6px solid transparent',
+                borderLeft: '12px solid rgba(249, 115, 22, 0.8)', // Larger arrow
+                borderTop: '9px solid transparent', // Larger arrow
+                borderBottom: '9px solid transparent', // Larger arrow
                 filter: 'drop-shadow(0 0 4px rgba(249, 115, 22, 0.4))',
               }}
             />
