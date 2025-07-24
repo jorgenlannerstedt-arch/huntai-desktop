@@ -171,9 +171,14 @@ export default function DemoActiveHunt() {
               <li>• 📡 Realtids GPS-spårning</li>
               <li>• 🔋 Batteristatus för GPS-halsband</li>
               <li>• 🗣️ Signal-/lokaliseringsfunktioner</li>
+              <li>• 🔚 Jaktslut med "patron ur" bekräftelse</li>
             </ul>
             <div className="bg-orange-100 p-3 rounded text-sm text-orange-800">
               <strong>Stödda GPS-märken:</strong> Garmin Alpha, Tractive GPS, MiniFinder Rex, Tracker Artemis, EasyHunt eTrack Pro
+            </div>
+            
+            <div className="bg-red-100 p-3 rounded text-sm text-red-800 border border-red-200">
+              <strong>Testa jaktslut:</strong> Gå till <code>/mobile</code> och tryck på röda "[DEV] End Hunt" knappen för att se jaktslutsinterfacet med "Jakten är avslutad, patron ur" meddelandet.
             </div>
           </CardContent>
         </Card>

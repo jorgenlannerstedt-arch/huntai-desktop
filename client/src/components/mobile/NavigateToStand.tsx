@@ -50,6 +50,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showDogTracking, setShowDogTracking] = useState(false);
+  const [huntTerminated, setHuntTerminated] = useState(false);
 
 
   // Hunt data
@@ -890,6 +891,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               >
                 [DEV] Shot Self
               </button>
+              <button
+                onClick={() => setHuntTerminated(true)}
+                className="bg-red-800 hover:bg-red-900 text-white px-3 py-2 rounded text-sm font-bold"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                [DEV] End Hunt
+              </button>
             </>
           )}
         </div>
@@ -913,6 +921,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isVisible={showDogTracking}
           onToggleVisibility={() => setShowDogTracking(!showDogTracking)}
         />
+      )}
+
+      {/* Hunt terminated overlay */}
+      {huntTerminated && (
+        <div 
+          className="absolute z-[9999] flex flex-col items-center justify-center"
+          style={{
+            width: '100vw',
+            height: '100vh',
+            top: 0,
+            left: 0
+          }}
+        >
+          <div 
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `url(${CammoBackground})`,
+              backgroundSize: 'cover',
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center'
+            }}
+          />
+          
+          <div className="absolute inset-0 flex flex-col items-center justify-center space-y-8 px-8">
+            {/* Main message */}
+            <div 
+              className="text-white text-center text-2xl font-bold leading-tight"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              Jakten är avslutad,<br />
+              patron ur
+            </div>
+            
+            {/* Confirmation button */}
+            <button
+              onClick={() => {
+                setHuntTerminated(false);
+                // Here you could add additional cleanup logic
+                // like stopping GPS tracking, saving final data, etc.
+              }}
+              className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg text-xl font-bold shadow-lg transition-colors"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              Jag bekräftar
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Sleep mode overlay */}
