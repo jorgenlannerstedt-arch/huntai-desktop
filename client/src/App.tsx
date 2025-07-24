@@ -87,20 +87,24 @@ function AuthenticatedRouter() {
     <HuntingModeProvider>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/add-hunt" component={AddHunt} />
         <Route path="/nytt-vilt" component={AddHunt} />
         <Route path="/jaktminnen" component={HuntList} />
         <Route path="/jaktminnen/:id" component={HuntDetail} />
+        <Route path="/friends" component={Friends} />
         <Route path="/vanner" component={Friends} />
+        <Route path="/friends/:userId" component={FriendTrophies} />
         <Route path="/vanner/:userId" component={FriendTrophies} />
         <Route path="/inställningar" component={Settings} />
         <Route path="/admin" component={Admin} />
+        <Route path="/properties" component={Properties} />
         <Route path="/jaktmarker" component={Properties} />
         <Route path="/skapa-jaktmark" component={CreateProperty} />
         <Route path="/jaktmark/:id" component={PropertyDetail} />
-        <Route path="/jaktinbjudningar" component={HuntInvitations} />
         <Route path="/hunt-invitations" component={HuntInvitations} />
-        <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
+        <Route path="/jaktinbjudningar" component={HuntInvitations} />
         <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
+        <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
         <Route path="/hunt-start" component={HuntStart} />
         <Route path="/statistik" component={Statistics} />
