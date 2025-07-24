@@ -54,14 +54,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
 
   // Hunt data
-  const currentHunt = {
+  const [currentHunt, setCurrentHunt] = useState({
     name: "Morgonjakten vid Bergvik",
     userName: "Magnus Svensson",
     currentSat: 1,
     totalSats: 2,
     passName: "S1",
     huntType: "älgjakt" // "älgjakt", "vildsvinsjakt", "fågeljakt", etc.
-  };
+  });
 
   // Check if this is a bird hunt - disable shot alerts for bird hunts
   const isBirdHunt = currentHunt.huntType?.toLowerCase().includes('fågel') || 
@@ -957,11 +957,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <button
               onClick={() => {
                 setHuntTerminated(false);
-                // Here you could add additional cleanup logic
-                // like stopping GPS tracking, saving final data, etc.
+                // Reset to first screen with next pass
+                setHuntMode('waiting');
+                setActiveMode(false);
+                setSleepMode(false);
+                setSelectedMode(null);
+                setIsNearPass(false);
+                setHasConfirmedArrival(false);
+                setShowModeSelection(false);
+                // Update to next Såt - if currently Såt 1, go to Såt 2
+                if (currentHunt.currentSat < currentHunt.totalSats) {
+                  setCurrentHunt(prev => ({
+                    ...prev,
+                    currentSat: prev.currentSat + 1,
+                    passName: `S${prev.currentSat + 1}`
+                  }));
+                }
               }}
-              className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg text-xl font-bold shadow-lg transition-colors"
-              style={{ fontFamily: 'Rockwell, serif' }}
+              className="bg-orange-600 hover:bg-orange-700 text-white px-8 rounded-lg text-xl font-bold shadow-lg transition-colors"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '20px',
+                paddingBottom: '12px'
+              }}
             >
               Jag bekräftar
             </button>
