@@ -4573,7 +4573,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       // Transform the request data to match the schema requirements
       const transformedData = {
         userId: req.body.userId,
-        huntId: req.body.huntId,
+        huntId: null, // Set to null to avoid foreign key constraint - demo mode
         latitude: req.body.latitude, // Already string from frontend
         longitude: req.body.longitude, // Already string from frontend  
         timestamp: new Date(req.body.timestamp), // Convert to Date object

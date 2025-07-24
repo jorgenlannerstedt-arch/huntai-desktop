@@ -405,12 +405,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Shot detection demo functions for native implementation
   const simulateShotFromOther = () => {
+    console.log('Simulating shot from other hunter');
     setShotFromOther({ hunterName: "Lars Andersson", pass: "S3" });
     setShotMessage(`Skott från: Lars Andersson, S3`);
     // Auto-clear after 10 seconds
     setTimeout(() => {
       setShotFromOther(null);
       setShotMessage('');
+      setShowReturnToUserButton(false); // Hide return button when message clears
     }, 10000);
   };
 
@@ -484,6 +486,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         duration: 2000
       });
       console.log(`Navigating to pass ${passName}`);
+      console.log('Setting showReturnToUserButton to true');
       
       // Show a close button to return to user location
       setShowReturnToUserButton(true);
@@ -758,6 +761,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 onClick={() => {
                   setShotFromOther(null);
                   setShotMessage('');
+                  setShowReturnToUserButton(false); // Hide return button when closing shot message
                 }}
                 className="absolute top-3 right-3 text-white hover:text-gray-200 w-6 h-6 flex items-center justify-center"
               >
@@ -785,8 +789,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
       
-      {/* Debug - Show state of showSavedMessage */}
-      {showSavedMessage && console.log('SUCCESS MESSAGE IS SHOWING:', showSavedMessage)}
+
 
       {/* Return to User Location Button */}
       {showReturnToUserButton && (
@@ -801,6 +804,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           </button>
         </div>
       )}
+      
+      {/* Debug - Show button state */}
+      {showReturnToUserButton && console.log('RETURN BUTTON IS SHOWING:', showReturnToUserButton)}
 
       {/* iOS Compass Permission Button */}
       {compassPermissionNeeded && (
