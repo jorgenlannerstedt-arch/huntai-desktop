@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -718,39 +718,44 @@ function PassStripe({ passName }: PassStripeProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div className="absolute top-16 left-0 right-0 z-[1000]">
-      {/* Expandable stripe */}
-      <div 
-        className="bg-black bg-opacity-60 text-white transition-all duration-300 ease-in-out overflow-hidden"
-        style={{
-          height: isExpanded ? '60px' : '40px'
-        }}
-      >
-        {/* Click area to toggle */}
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="w-full h-full flex items-center justify-between px-4 hover:bg-white hover:bg-opacity-10 transition-colors"
-        >
-          {/* Content */}
-          <div className="flex items-center space-x-2">
-            {isExpanded ? (
-              <span className="text-sm font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+    <div className="absolute top-16 right-4 z-[1000]">
+      {/* Container with sliding animation */}
+      <div className="relative">
+        {/* Round info button - always visible */}
+        {!isExpanded && (
+          <button
+            onClick={() => setIsExpanded(true)}
+            className="w-10 h-10 bg-black bg-opacity-60 hover:bg-opacity-80 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg"
+          >
+            <Info className="w-5 h-5 text-white" />
+          </button>
+        )}
+
+        {/* Expanded stripe - slides from right to left */}
+        {isExpanded && (
+          <div 
+            className="bg-black bg-opacity-60 text-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-out animate-slide-in-right"
+            style={{
+              width: '280px',
+              height: '48px'
+            }}
+          >
+            <div className="flex items-center justify-between h-full px-4">
+              {/* Pass information */}
+              <span className="text-sm font-medium text-white" style={{ fontFamily: 'Rockwell, serif' }}>
                 Du är på pass: {passName}
               </span>
-            ) : (
-              <span className="text-xs font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
-                Pass: {passName}
-              </span>
-            )}
+              
+              {/* Close button with chevron left */}
+              <button
+                onClick={() => setIsExpanded(false)}
+                className="p-1 rounded hover:bg-white hover:bg-opacity-20 transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4 text-white" />
+              </button>
+            </div>
           </div>
-          
-          {/* Chevron */}
-          <div className="transition-transform duration-300 ease-in-out" style={{
-            transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)'
-          }}>
-            <ChevronDown className="w-4 h-4" />
-          </div>
-        </button>
+        )}
       </div>
     </div>
   );
