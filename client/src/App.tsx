@@ -38,6 +38,7 @@ import MapboxTest from "@/components/mobile/MapboxTest";
 import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
 import NavigateToStandPage from "@/pages/navigate-to-stand";
 import AdvancedDogTest from "@/pages/advanced-dog-test";
+import DemoActiveHunt from "@/pages/demo-active-hunt";
 
 function Router() {
   console.log('Router component rendered');
@@ -57,6 +58,7 @@ function Router() {
       <Route path="/mapbox-hunting-test" component={MapboxHuntingTest} />
       <Route path="/navigate-to-stand" component={NavigateToStandPage} />
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
+      <Route path="/demo-active-hunt" component={DemoActiveHunt} />
       <Route path="/" component={AuthenticatedRouter} />
       <Route component={NotFound} />
     </Switch>

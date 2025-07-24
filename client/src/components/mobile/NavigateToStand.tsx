@@ -10,6 +10,7 @@ import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
+import DogTrackingOverlay from './DogTrackingOverlay';
 
 interface NavigateToStandProps {
   onMenuOpen?: () => void;
@@ -48,6 +49,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
+  const [showDogTracking, setShowDogTracking] = useState(false);
 
 
   // Hunt data
@@ -902,6 +904,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Shot detection will be implemented with native mobile APIs */}
       
+      {/* Dog Tracking Overlay */}
+      {userLocation && (
+        <DogTrackingOverlay
+          huntId={1}
+          userLat={userLocation.lat}
+          userLng={userLocation.lng}
+          isVisible={showDogTracking}
+          onToggleVisibility={() => setShowDogTracking(!showDogTracking)}
+        />
+      )}
+
       {/* Sleep mode overlay */}
       {sleepMode && (
         <div 
