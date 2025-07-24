@@ -10,6 +10,7 @@ import { GPSLockedCompass } from './GPSLockedCompass';
 import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
+import EndBackground from '@assets/Figma/end.jpg';
 import DogTrackingOverlay from './DogTrackingOverlay';
 
 interface NavigateToStandProps {
@@ -937,7 +938,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div 
             className="absolute inset-0"
             style={{
-              backgroundImage: `url(${RestBackground})`,
+              backgroundImage: `url(${EndBackground})`,
               backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',
               backgroundPosition: 'center'
