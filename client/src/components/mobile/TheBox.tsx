@@ -11,6 +11,10 @@ interface TheBoxProps {
   huntMode: 'waiting' | 'started';
   selectedMode: 'sleep' | 'active' | null;
   onModeSelect: (mode: 'sleep' | 'active') => void;
+  currentDay: number;
+  totalDays: number;
+  currentDay: number;
+  totalDays: number;
   currentSat: number;
   totalSats: number;
   hasConfirmedArrival?: boolean;
@@ -29,6 +33,10 @@ export default function TheBox({
   huntMode,
   selectedMode,
   onModeSelect,
+  currentDay,
+  totalDays,
+  currentDay,
+  totalDays,
   currentSat,
   totalSats,
   hasConfirmedArrival = false,
@@ -75,7 +83,9 @@ export default function TheBox({
           {!isNavigatingToPass && (
             <div className="flex-1">
               <h2 className="text-lg font-bold">{huntName}</h2>
-              <p className="text-sm text-gray-300">{userName} • Såt {currentSat} av {totalSats} • <span className="font-bold">{passName}</span></p>
+              <p className="text-sm text-gray-300">
+                {userName} • Dag {currentDay}/{totalDays} • Pass {currentSat}/{totalSats} • <span className="font-bold">{passName}</span>
+              </p>
             </div>
           )}
           
