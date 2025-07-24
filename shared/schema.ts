@@ -221,17 +221,36 @@ export const huntingStands = pgTable("hunting_stands", {
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
-// GPS Dog Trackers table
+// Enhanced GPS Dog Trackers table - Swedish market support
 export const dogTrackers = pgTable("dog_trackers", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   dogName: varchar("dog_name", { length: 255 }).notNull(),
   breed: varchar("breed", { length: 100 }),
   trackerId: varchar("tracker_id", { length: 100 }).notNull().unique(), // GPS device ID
-  trackerModel: varchar("tracker_model", { length: 100 }), // Garmin Alpha, SportDOG, etc.
+  // Enhanced Swedish GPS collar support
+  trackerType: varchar("tracker_type", { length: 50 }).notNull(), // "garmin_alpha", "tractive", "minifinder_rex", "tracker_artemis", "easyhunt_etrack"
+  trackerModel: varchar("tracker_model", { length: 100 }), // "Alpha_300i", "Rex", "Artemis", "eTrack_Pro"
+  deviceSerialNumber: varchar("device_serial_number", { length: 100 }), // Physical device serial
+  // API and connectivity
+  apiCredentials: text("api_credentials"), // Encrypted credentials for API access
+  subscriptionActive: boolean("subscription_active").default(true), // Cellular subscription status
+  subscriptionExpiry: timestamp("subscription_expiry"), // When cellular plan expires
+  // Enhanced tracking capabilities
   batteryLevel: integer("battery_level").default(100), // 0-100%
+  signalStrength: integer("signal_strength"), // Cellular/GPS signal quality (0-100)
   isActive: boolean("is_active").default(true).notNull(),
   lastSeen: timestamp("last_seen"),
+  // Hunting-specific features for Swedish collars
+  barkCounter: integer("bark_counter").default(0), // Daily bark count
+  ledStatus: boolean("led_status").default(false), // LED beacon control
+  buzzerStatus: boolean("buzzer_status").default(false), // Sound buzzer control
+  soundRecording: boolean("sound_recording").default(false), // Audio recording capability
+  // Device configuration
+  trackingInterval: integer("tracking_interval").default(30), // Position update frequency in seconds
+  geofenceRadius: integer("geofence_radius").default(1000), // Safety perimeter in meters  
+  temperatureStatus: varchar("temperature_status", { length: 20 }), // "normal", "cold", "hot", "extreme"
+  workingRange: integer("working_range"), // Effective range in meters
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -779,6 +798,17 @@ export const insertDogTrackerSchema = createInsertSchema(dogTrackers).omit({
   createdAt: true,
   updatedAt: true,
   lastSeen: true,
+}).extend({
+  trackerId: z.string().min(1, "Tracker ID is required"),
+  dogName: z.string().min(1, "Dog name is required"),
+  trackerType: z.enum(["garmin_alpha", "tractive", "minifinder_rex", "tracker_artemis", "easyhunt_etrack"]),
+  breed: z.string().optional(),
+  trackerModel: z.string().optional(),
+  deviceSerialNumber: z.string().optional(),
+  apiCredentials: z.string().optional(),
+  subscriptionActive: z.boolean().default(true),
+  trackingInterval: z.number().min(5).max(300).default(30), // 5 seconds to 5 minutes
+  geofenceRadius: z.number().min(50).max(5000).default(1000), // 50m to 5km
 });
 
 export const insertDogPositionSchema = createInsertSchema(dogPositions).omit({

@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema } from "@shared/schema";
 import { and, sql, eq } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
@@ -4609,6 +4609,82 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error fetching shot locations:", error);
       res.status(500).json({ error: "Failed to fetch shot locations" });
+    }
+  });
+
+  // Dog tracking API routes for Swedish GPS collars
+  app.get("/api/dog-trackers", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const trackers = await db
+        .select()
+        .from(dogTrackers)
+        .where(eq(dogTrackers.userId, userId))
+        .orderBy(dogTrackers.createdAt);
+
+      res.json(trackers);
+    } catch (error) {
+      console.error("Error fetching dog trackers:", error);
+      res.status(500).json({ error: "Failed to fetch dog trackers" });
+    }
+  });
+
+  app.post("/api/dog-trackers", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { dogName, trackerType, trackerId, trackerModel, breed } = req.body;
+      
+      const [tracker] = await db
+        .insert(dogTrackers)
+        .values({
+          userId: userId,
+          dogName: dogName,
+          trackerType: trackerType,
+          trackerId: trackerId,
+          trackerModel: trackerModel || null,
+          breed: breed || null,
+          subscriptionActive: true,
+          trackingInterval: 30,
+          geofenceRadius: 1000,
+          isActive: true,
+          batteryLevel: 100,
+        })
+        .returning();
+
+      res.json(tracker);
+    } catch (error) {
+      console.error("Error creating dog tracker:", error);
+      res.status(500).json({ error: "Failed to create dog tracker" });
+    }
+  });
+
+  app.get("/api/dog-trackers/:id/positions", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const trackerId = parseInt(req.params.id);
+
+      // Verify tracker ownership
+      const [tracker] = await db
+        .select()
+        .from(dogTrackers)
+        .where(eq(dogTrackers.id, trackerId))
+        .where(eq(dogTrackers.userId, userId))
+        .limit(1);
+
+      if (!tracker) {
+        return res.status(404).json({ error: "Tracker not found" });
+      }
+
+      const positions = await db
+        .select()
+        .from(dogPositions)
+        .where(eq(dogPositions.trackerId, trackerId))
+        .orderBy(dogPositions.timestamp);
+
+      res.json(positions);
+    } catch (error) {
+      console.error("Error fetching dog positions:", error);
+      res.status(500).json({ error: "Failed to fetch dog positions" });
     }
   });
 
