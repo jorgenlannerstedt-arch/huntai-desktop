@@ -115,12 +115,10 @@ function App() {
     return (
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <HuntingModeProvider>
-            <div style={{ minHeight: '100vh' }}>
-              <Router />
-            </div>
-            <Toaster />
-          </HuntingModeProvider>
+          <div style={{ minHeight: '100vh' }}>
+            <Router />
+          </div>
+          <Toaster />
         </TooltipProvider>
       </QueryClientProvider>
     );
