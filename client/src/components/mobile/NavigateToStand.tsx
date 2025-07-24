@@ -928,8 +928,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div 
           className="absolute z-[9999] flex flex-col items-center justify-center"
           style={{
+            height: 'calc(100vh - 80px)',
             width: '100vw',
-            height: '100vh',
             top: 0,
             left: 0
           }}
