@@ -210,7 +210,7 @@ export default function TheBox({
               className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors"
               style={{ 
                 fontFamily: 'Rockwell, serif',
-                paddingTop: '22px', // Match arrival confirmation button
+                paddingTop: '24px', // Move text down 2px more
                 paddingBottom: '18px' // Match arrival confirmation button
               }}
             >
