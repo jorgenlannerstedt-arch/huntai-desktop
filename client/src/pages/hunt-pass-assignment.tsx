@@ -156,18 +156,26 @@ export default function HuntPassAssignment() {
   const [standSearchTerm, setStandSearchTerm] = useState("");
   const [showParticipants, setShowParticipants] = useState(true);
 
-  // Clear any cached data on mount
+  // Clear any cached data on mount and add retry logic
   useEffect(() => {
     queryClient.removeQueries({ queryKey: ["/api/hunt-invitations"] });
     queryClient.removeQueries({ queryKey: [`/api/hunt-invitations/${id}`] });
   }, [queryClient, id]);
 
-  const { data: invitation, isLoading } = useQuery({
+  const { data: invitation, isLoading, error } = useQuery({
     queryKey: [`/api/hunt-invitations/${id}`],
     enabled: !!id,
     staleTime: 0,
     refetchOnMount: true,
+    retry: 3,
+    retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
   });
+
+  // Debug authentication issues
+  console.log("🔐 Hunt invitation query - ID:", id);
+  console.log("🔐 Hunt invitation query - isLoading:", isLoading);
+  console.log("🔐 Hunt invitation query - error:", error);
+  console.log("🔐 Hunt invitation query - data:", invitation);
 
   const { data: property, isLoading: isPropertyLoading } = useQuery({
     queryKey: ["/api/properties", invitation?.propertyId],
