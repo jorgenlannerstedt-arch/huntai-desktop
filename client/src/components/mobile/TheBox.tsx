@@ -207,8 +207,12 @@ export default function TheBox({
           {!isNavigatingToPass && (
             <button
               onClick={onNavigateToPass}
-              className="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 px-4 rounded-lg font-bold transition-colors"
-              style={{ paddingTop: '15px', paddingBottom: '9px' }}
+              className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors"
+              style={{ 
+                fontFamily: 'Rockwell, serif',
+                paddingTop: '22px', // Match arrival confirmation button
+                paddingBottom: '18px' // Match arrival confirmation button
+              }}
             >
               Navigera till {passName}
             </button>
