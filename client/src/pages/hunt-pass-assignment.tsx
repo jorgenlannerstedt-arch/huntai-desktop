@@ -144,7 +144,8 @@ const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: 
 };
 
 export default function HuntPassAssignment() {
-  const { id } = useParams<{ id: string }>();
+  const { invitationId } = useParams<{ invitationId: string }>();
+  const id = invitationId; // Keep compatibility with existing code
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();

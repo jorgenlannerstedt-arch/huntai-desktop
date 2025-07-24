@@ -1,0 +1,38 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=F_aLwxwihXio' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=F_aLwxwihXio
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 290)
+[Log] Router component rendered (App.tsx, line 54)
+[Log] useAuth - user: – undefined – "isLoading:" – true – "error:" – null (useAuth.ts, line 12)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] 🔐 Hunt invitation query - ID: – undefined (hunt-pass-assignment.tsx, line 160)
+[Log] 🔐 Hunt invitation query - isLoading: – false (hunt-pass-assignment.tsx, line 161)
+[Log] 🔐 Hunt invitation query - error: – null (hunt-pass-assignment.tsx, line 162)
+[Log] 🔐 Hunt invitation query - data: – undefined (hunt-pass-assignment.tsx, line 163)
+[Log] 🌤️ Weather data: – undefined (hunt-pass-assignment.tsx, line 183)
+[Log] 🌤️ Weather error: – null (hunt-pass-assignment.tsx, line 184)
+[Log] 🌤️ Property ID: – undefined (hunt-pass-assignment.tsx, line 185)
+[Log] 🌤️ Hunt date: – undefined (hunt-pass-assignment.tsx, line 186)
+[Log] 🌤️ Hunt start date: – undefined (hunt-pass-assignment.tsx, line 187)
+[Log] 🌤️ Full invitation data: – undefined (hunt-pass-assignment.tsx, line 188)
+[Log] ❌ No hunting stands found or empty array (hunt-pass-assignment.tsx, line 198)
+[Log] ❌ No hunting areas found or empty array (hunt-pass-assignment.tsx, line 203)
