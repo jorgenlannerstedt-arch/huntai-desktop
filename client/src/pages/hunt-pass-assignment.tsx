@@ -172,12 +172,6 @@ export default function HuntPassAssignment() {
     retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
   });
 
-  // Debug authentication issues
-  console.log("🔐 Hunt invitation query - ID:", id);
-  console.log("🔐 Hunt invitation query - isLoading:", isLoading);
-  console.log("🔐 Hunt invitation query - error:", error);
-  console.log("🔐 Hunt invitation query - data:", invitation);
-
   const { data: property, isLoading: isPropertyLoading } = useQuery({
     queryKey: ["/api/properties", invitation?.propertyId],
     enabled: !!invitation?.propertyId,
