@@ -960,12 +960,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           <div className="absolute inset-0 flex flex-col items-center justify-center space-y-8 px-8">
             {/* Main message */}
             <div 
-              className="text-white text-center text-lg leading-tight"
+              className="text-white text-center leading-relaxed"
               style={{ fontFamily: 'Rockwell, serif' }}
             >
-              Jakten är avslutad, patron ur.
-              <br />
-              Detta pass varade: {huntDurationMinutes} minuter.
+              <div className="text-lg">
+                Jakten är avslutad, patron ur.
+              </div>
+              <div className="text-sm mt-2">
+                Detta pass varade: {huntDurationMinutes} minuter.
+              </div>
             </div>
             
             {/* Confirmation button */}
