@@ -48,7 +48,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
   const [showSavedMessage, setShowSavedMessage] = useState(false);
-  const [showReturnToUserButton, setShowReturnToUserButton] = useState(false);
+
 
   // Hunt data
   const currentHunt = {
@@ -412,13 +412,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setTimeout(() => {
       setShotFromOther(null);
       setShotMessage('');
-      setShowReturnToUserButton(false); // Hide return button when message clears
     }, 10000);
   };
 
   const simulateShotFromSelf = () => {
     setShotFromSelf(true);
-    setShotMessage('Spara jaktminne?');
+    setShotMessage('Jag hörde ett skott, spara Jaktminne?');
   };
 
   const handleSaveShotLocation = async (save: boolean) => {
@@ -486,26 +485,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         duration: 2000
       });
       console.log(`Navigating to pass ${passName}`);
-      console.log('Setting showReturnToUserButton to true');
-      
-      // Show a close button to return to user location
-      setShowReturnToUserButton(true);
     }
   };
 
-  // Return to user location from pass
-  const returnToUserLocation = () => {
-    if (!mapInstance || !userLocation) return;
-    
-    mapInstance.flyTo({
-      center: [userLocation.lng, userLocation.lat],
-      zoom: 16,
-      duration: 2000
-    });
-    
-    setShowReturnToUserButton(false);
-    console.log('Returned to user location');
-  };
+
 
   // Show mode selection after hunt start blink animation
   useEffect(() => {
@@ -761,7 +744,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 onClick={() => {
                   setShotFromOther(null);
                   setShotMessage('');
-                  setShowReturnToUserButton(false); // Hide return button when closing shot message
                 }}
                 className="absolute top-3 right-3 text-white hover:text-gray-200 w-6 h-6 flex items-center justify-center"
               >
@@ -791,22 +773,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       
 
 
-      {/* Return to User Location Button */}
-      {showReturnToUserButton && (
-        <div className="absolute top-4 left-4 z-50">
-          <button
-            onClick={returnToUserLocation}
-            className="w-12 h-12 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center shadow-lg transition-colors"
-          >
-            <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-          </button>
-        </div>
-      )}
-      
-      {/* Debug - Show button state */}
-      {showReturnToUserButton && console.log('RETURN BUTTON IS SHOWING:', showReturnToUserButton)}
+
 
       {/* iOS Compass Permission Button */}
       {compassPermissionNeeded && (
