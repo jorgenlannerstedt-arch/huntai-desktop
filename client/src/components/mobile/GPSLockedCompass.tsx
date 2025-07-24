@@ -111,6 +111,26 @@ function GPSLockedCompassComponent({
             top: -ring200Size,
           }}
         />
+
+        {/* Red north marker dot on compass ring - rotates with device */}
+        <div
+          className="absolute pointer-events-none"
+          style={{
+            transform: `rotate(${-deviceHeading}deg)`,
+            transition: 'transform 0.15s cubic-bezier(0.4, 0.0, 0.2, 1)',
+          }}
+        >
+          <div 
+            className="absolute bg-red-500 rounded-full pointer-events-none"
+            style={{
+              width: '6px',
+              height: '6px',
+              left: '-3px',
+              top: -ring200Size - 3,
+              transform: 'translate(-50%, -50%)',
+            }}
+          />
+        </div>
         
         {/* Distance labels */}
         <div 
