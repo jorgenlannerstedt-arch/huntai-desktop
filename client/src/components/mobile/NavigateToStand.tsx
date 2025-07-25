@@ -1,6 +1,6 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Navigation } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2 } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
-// Removed useQuery import to prevent authentication calls
+import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
@@ -30,7 +30,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
-  const [hasStartedNavigation, setHasStartedNavigation] = useState(false);
   const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
@@ -58,20 +57,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
 
 
-  // Static hunt data to prevent authentication calls during development
-  const huntAssignments = {
-    assignedStands: [
-      { standName: "S2", description: "Huvudpass vid skogsvägen", day: 1 },
-      { standName: "S12", description: "Mittpass vid åkanten", day: 1 },
-      { standName: "T5", description: "Tilläggspass vid stenmuren", day: 2 }
-    ]
-  };
+  // Load hunt assignment data from actual hunt invitation system
+  const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
+    enabled: true
+  });
 
-  const huntingStands = [
-    { id: 1, name: "S2", latitude: 59.287235, longitude: 18.397123 },
-    { id: 2, name: "S12", latitude: 59.289123, longitude: 18.395456 },
-    { id: 3, name: "T5", latitude: 59.291876, longitude: 18.392789 }
-  ];
+  // Load hunting stands coordinates for current property
+  const { data: huntingStands } = useQuery({
+    queryKey: ['/api/properties/47/hunting-stands'], // Property 47 = Bergvik
+    enabled: true
+  });
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
@@ -92,8 +88,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
-    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
-      const stands = (huntAssignments as any).assignedStands;
+    if (huntAssignments && huntAssignments.assignedStands && Array.isArray(huntAssignments.assignedStands) && huntAssignments.assignedStands.length > 0) {
+      const stands = huntAssignments.assignedStands;
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
       const currentDay = 1; // Always start with day 1
       
@@ -131,7 +127,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       });
       
       // Update passLocations with real coordinates
-      setPassLocations(locations);
+      Object.assign(passLocations, locations);
       console.log("✅ Loaded authentic pass coordinates:", Object.keys(locations));
     }
   }, [huntingStands]);
@@ -150,15 +146,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     return indexInDay + 1;
   };
 
-  // Helper function to get total passes for current day
-  const getTotalPassesForDay = () => {
-    if (!currentHunt.assignedStands.length) return 1;
-    
-    const currentDay = currentHunt.currentDay;
-    const passesForDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
-    return passesForDay.length;
-  };
-
   // Check if this is a bird hunt - disable shot alerts for bird hunts
   const isBirdHunt = currentHunt.huntType?.toLowerCase().includes('fågel') || 
                     currentHunt.huntType?.toLowerCase().includes('bird') ||
@@ -167,38 +154,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
   // Pass locations (loaded dynamically from hunting property data - NO FALLBACKS)
-  const [passLocations, setPassLocations] = useState<Record<string, { lat: number; lng: number }>>({});
+  const passLocations = {} as Record<string, { lat: number; lng: number }>;
 
-  // Get current pass location based on currentHunt.passName - with fallback for S2
+  // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
     const location = passLocations[currentHunt.passName as keyof typeof passLocations];
-    console.log('🎯 DEBUG: getCurrentPassLocation for', currentHunt.passName, '→', location);
-    console.log('🎯 DEBUG: Available passes:', Object.keys(passLocations));
-    console.log('🎯 DEBUG: All passLocations data:', passLocations);
-    
-    // Debug: Show exact pass name comparison
-    console.log('🎯 DEBUG: Exact pass name:', JSON.stringify(currentHunt.passName));
-    console.log('🎯 DEBUG: Available pass names:', Object.keys(passLocations).map(k => JSON.stringify(k)));
-    
-    // If no location found but we have S2, use it as fallback (Magnus is assigned to S2)
-    if (!location && passLocations['S2']) {
-      console.log('🎯 DEBUG: Using S2 fallback location');
-      return passLocations['S2'];
-    }
-    
-    // If still no location and passName is S2, use known coordinates
-    if (!location && currentHunt.passName === 'S2') {
-      console.log('🎯 DEBUG: Using hardcoded S2 location for testing');
-      return { lat: 59.287235, lng: 18.397123 }; // S2 coordinates from database
-    }
-    
-    // For any other missing pass, check if we have any pass data and use first one as fallback
-    if (!location && Object.keys(passLocations).length > 0) {
-      const firstPass = Object.keys(passLocations)[0];
-      console.log('🎯 DEBUG: Using fallback pass:', firstPass, 'instead of missing:', currentHunt.passName);
-      return passLocations[firstPass];
-    }
-    
+    console.log('DEBUG: getCurrentPassLocation for', currentHunt.passName, '→', location, 'available passes:', Object.keys(passLocations));
     return location;
   };
 
@@ -228,8 +189,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // GPS tracking with error handling - DISABLED IN SLEEP MODE for battery conservation
   const findMyLocation = useCallback((centerMap = true) => {
-    console.log('🎯 findMyLocation called - sleepMode:', sleepMode, 'centerMap:', centerMap, 'mapInstance:', !!mapInstance);
-    
     // Battery conservation: Stop all GPS activity in sleep mode
     if (sleepMode) {
       console.log('GPS disabled in sleep mode for battery conservation');
@@ -237,16 +196,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     
     if (!navigator.geolocation) {
-      console.error('Geolocation not supported by browser');
+      console.error('Geolocation not supported');
       // Fallback to test location in Bergvik area
       const testLocation = { lat: 59.290707, lng: 18.388554 };
-      console.log('🎯 Using fallback test location:', testLocation);
       setUserLocation(testLocation);
       
       // Center map on fallback location if requested
       if (mapInstance && centerMap) {
         try {
-          console.log('🎯 Centering map on fallback location');
           mapInstance.jumpTo({
             center: [testLocation.lng, testLocation.lat],
             zoom: 16
@@ -257,22 +214,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
       return;
     }
-    
-    console.log('🎯 Requesting GPS position from navigator.geolocation');
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
         
-        console.log('🎯 GPS position received:', { lat, lng, accuracy: position.coords.accuracy });
-        
         if (typeof lat === 'number' && typeof lng === 'number' && 
             isFinite(lat) && isFinite(lng) &&
             Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
           
           const newLocation = { lat, lng };
-          console.log('🎯 Setting user location:', newLocation);
           setUserLocation(newLocation);
           
           // Calculate distance and direction to current pass
@@ -280,7 +232,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           if (currentPassLocation) {
             const distance = calculateDistance(newLocation, currentPassLocation);
             const bearing = calculateBearing(newLocation, currentPassLocation);
-            console.log('🎯 Distance to pass:', distance, 'meters, bearing:', bearing, 'degrees');
             setDistanceToPass(distance);
             setDirectionToPass(bearing);
             
@@ -292,7 +243,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           if (mapInstance && centerMap) {
             try {
-              console.log('🎯 Centering map on GPS location:', [lng, lat]);
               // Use jumpTo for immediate positioning, no slow animation
               mapInstance.jumpTo({
                 center: [lng, lat],
@@ -302,21 +252,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.error('Error centering map:', error);
             }
           }
-        } else {
-          console.error('Invalid GPS coordinates received:', { lat, lng });
         }
       },
       (error) => {
-        console.error('🎯 GPS error - code:', error.code, 'message:', error.message);
-        // Fallback test location in Bergvik area
+        console.error('GPS error:', error);
+        // Fallback test location
         const testLocation = { lat: 59.290707, lng: 18.388554 };
-        console.log('🎯 Using fallback test location after GPS error:', testLocation);
         setUserLocation(testLocation);
         
         // Center map on fallback location if requested
         if (mapInstance && centerMap) {
           try {
-            console.log('🎯 Centering map on fallback location after GPS error');
             mapInstance.jumpTo({
               center: [testLocation.lng, testLocation.lat],
               zoom: 16
@@ -328,20 +274,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       },
       { 
         enableHighAccuracy: true, 
-        timeout: 5000, // Reduce timeout to 5 seconds
+        timeout: 20000,
         maximumAge: 300000 
       }
     );
   }, [mapInstance, sleepMode, currentHunt.passName]);
-
-  // Initialize GPS location when component loads and map is ready
-  useEffect(() => {
-    console.log('🎯 Initial GPS setup - sleepMode:', sleepMode, 'userLocation:', !!userLocation, 'mapInstance:', !!mapInstance);
-    if (!sleepMode && !userLocation && mapInstance) {
-      console.log('🎯 Starting initial GPS location request');
-      findMyLocation(false); // Don't center map on initial load
-    }
-  }, [mapInstance, sleepMode, findMyLocation, userLocation]);
 
   // Calculate distance between two points
   const calculateDistance = (point1: {lat: number, lng: number}, point2: {lat: number, lng: number}) => {
@@ -437,10 +374,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     // Initial location fetch when component mounts
     findMyLocation(false);
     
-    // Force navigation to be active from the start
-    setIsNavigatingToPass(true);
-    console.log('🎯 Navigation enabled on mount');
-    
     // Set up continuous GPS tracking with watchPosition for real-time updates
     if (navigator.geolocation && !sleepMode) {
       watchId = navigator.geolocation.watchPosition(
@@ -517,30 +450,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // DEV button handlers
   const handleDevNearPass = () => {
-    console.log('🎯 DEV: Near Pass button clicked');
-    const currentPassLocation = getCurrentPassLocation();
-    
-    if (!currentPassLocation) {
-      console.error('🎯 DEV: No current pass location found for', currentHunt.passName);
-      return;
-    }
-    
     // Move user very close to current pass to trigger arrival detection (5m away)
+    const currentPassLocation = getCurrentPassLocation();
     const nearPassLocation = {
       lat: currentPassLocation.lat + 0.00005, // About 5m north of current pass
       lng: currentPassLocation.lng + 0.00002  // About 2m east of current pass
     };
     
-    console.log('🎯 DEV: Moving user from', userLocation, 'to near pass at', nearPassLocation);
-    
     setUserLocation(nearPassLocation);
     setSimulateNearPass(true);
     setIsNearPass(true);
-    setIsNavigatingToPass(true); // Enable navigation
-    
-    // Force distance calculation
-    const distance = calculateDistance(nearPassLocation, currentPassLocation);
-    setDistanceToPass(Math.round(distance));
+    setDistanceToPass(5); // Simulate being 5m from pass
     
     // Update map to show new location
     if (mapInstance) {
@@ -550,7 +470,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       });
     }
     
-    console.log(`🎯 DEV: Moved user near ${currentHunt.passName} pass, distance: ${Math.round(distance)}m`);
+    // console.log(`DEV: Moving user near ${currentHunt.passName} pass and simulating arrival`);
   };
 
   const handleDevActiveHunt = () => {
@@ -732,90 +652,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, activeMode, warningManuallyDismissed, sleepMode]);
 
-  // Calculate distance and direction to current pass - CRITICAL FOR NAVIGATION
-  useEffect(() => {
-    if (userLocation && Object.keys(passLocations).length > 0) {
-      const currentPassLocation = getCurrentPassLocation();
-      console.log('🎯 DEBUG: Distance calculation - userLocation:', userLocation, 'currentPassLocation:', currentPassLocation, 'passName:', currentHunt.passName);
-      
-      if (currentPassLocation) {
-        const distance = calculateDistance(userLocation, currentPassLocation);
-        const direction = calculateBearing(userLocation, currentPassLocation);
-        
-        console.log('🎯 DEBUG: Calculated distance:', distance, 'meters, direction:', direction, 'degrees');
-        
-        setDistanceToPass(Math.round(distance));
-        setDirectionToPass(direction);
-        
-        // Check if user is near pass (within 50m)
-        setIsNearPass(distance < 50);
-        
-        // Auto-start navigation when we have location data
-        if (!isNavigatingToPass && distance > 50) {
-          setIsNavigatingToPass(true);
-          console.log('🎯 Auto-starting navigation to', currentHunt.passName);
-        }
-        
-        // Force show navigation if distance is calculated
-        if (distance > 0 && !isNavigatingToPass) {
-          console.log('🎯 Force-enabling navigation - distance:', distance);
-          setIsNavigatingToPass(true);
-        }
-      } else {
-        console.log('🎯 DEBUG: No current pass location found for:', currentHunt.passName, 'available passes:', Object.keys(passLocations));
-        setDistanceToPass(0);
-        setDirectionToPass(0);
-        setIsNearPass(false);
-      }
-    } else {
-      console.log('🎯 DEBUG: Missing data - userLocation:', !!userLocation, 'passLocations count:', Object.keys(passLocations).length);
-      
-      // Force enable navigation if we have user location but no pass data yet
-      if (userLocation && !isNavigatingToPass) {
-        console.log('🎯 Force-enabling navigation while waiting for pass data');
-        setIsNavigatingToPass(true);
-      }
-    }
-  }, [userLocation, passLocations, currentHunt.passName, isNavigatingToPass]);
-
-  // Don't auto-start navigation - show initial "Navigera till S2" screen
-  useEffect(() => {
-    // Set fallback location immediately to prevent loading screen
-    const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
-    setUserLocation(fallbackLocation);
-    console.log('🎯 Set fallback location for initial screen:', fallbackLocation);
-  }, []);
-
-  // Show initial "Navigera till S2" screen when not yet started
-  if (!hasStartedNavigation) {
-    return (
-      <div className="relative w-full h-screen bg-gray-900 overflow-hidden flex items-center justify-center">
-        <div className="text-center text-white space-y-6">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold mb-2">Navigera till {currentHunt.passName}</h1>
-            <p className="text-lg text-gray-300">Pass: {currentHunt.passName} • Dag {currentHunt.currentDay}</p>
-          </div>
-          
-          <button
-            onClick={() => {
-              console.log('🎯 Starting navigation to:', currentHunt.passName);
-              setHasStartedNavigation(true);
-              setIsNavigatingToPass(true);
-              findMyLocation(true);
-            }}
-            className="px-8 py-4 bg-orange-500 text-white font-bold text-xl rounded-lg hover:bg-orange-600 transition-colors"
-          >
-            Navigera till {currentHunt.passName}
-          </button>
-          
-          <div className="text-sm text-gray-400 max-w-md mx-auto">
-            Tryck för att starta GPS-navigation till din tilldelade pass
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
       {/* Mapbox Hunt Map Component - HIDDEN IN SLEEP MODE for battery conservation */}
@@ -828,18 +664,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute inset-0 w-full h-full"
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={activeMode}
-          passLocation={(() => {
-            const location = getCurrentPassLocation();
-            console.log('🎯 DEBUG: Passing to MapboxHuntingMap - passLocation:', location);
-            return location;
-          })()}
+          passLocation={getCurrentPassLocation()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
           activeMode={activeMode}
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
           passName={(() => {
-            console.log('🎯 DEBUG: Sending passName to MapboxHuntingMap:', currentHunt.passName, 'currentPassIndex:', currentHunt.currentPassIndex);
+            console.log('DEBUG: Sending passName to MapboxHuntingMap:', currentHunt.passName, 'currentPassIndex:', currentHunt.currentPassIndex);
             return currentHunt.passName;
           })()}
         />
@@ -853,17 +685,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showRings={showTextLabels}
           deviceHeading={deviceHeading}
           isNavigatingToPass={isNavigatingToPass}
-          passLocation={(() => {
-            const location = getCurrentPassLocation();
-            console.log('🎯 DEBUG: Passing to GPSLockedCompass - passLocation:', location, 'distanceToPass:', distanceToPass);
-            return location;
-          })()}
+          passLocation={getCurrentPassLocation()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
           hasConfirmedArrival={hasConfirmedArrival}
         />
       )}
-
 
       {/* Circular Control Buttons - Above Logo - HIDDEN IN SLEEP MODE - Larger with more separation */}
       {!sleepMode && (
@@ -889,7 +716,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             {/* Find My Location */}
             <button
               onClick={() => {
-                console.log('🎯 Find location button clicked - requesting GPS position');
+                // console.log('Find location button clicked - forcing map center');
                 findMyLocation(true); // Force center map when user explicitly clicks
               }}
               className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"

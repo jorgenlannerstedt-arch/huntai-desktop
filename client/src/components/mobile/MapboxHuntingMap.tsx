@@ -371,12 +371,12 @@ export default function MapboxHuntingMap({
   const showLabels = externalShowLabels;
   const mapStyle = externalMapStyle;
 
-  // Get current style URL based on mapStyle prop - using stable versions
+  // Get current style URL based on mapStyle prop
   const getStyleUrl = (style: 'outdoors' | 'satellite' | 'light') => {
     const styleMap = {
-      outdoors: 'mapbox://styles/mapbox/outdoors-v11',
-      satellite: 'mapbox://styles/mapbox/satellite-v9', 
-      light: 'mapbox://styles/mapbox/streets-v11' // Use streets instead of light for better compatibility
+      outdoors: 'mapbox://styles/mapbox/outdoors-v12',
+      satellite: 'mapbox://styles/mapbox/satellite-streets-v12',
+      light: 'mapbox://styles/mapbox/light-v11'
     };
     return styleMap[style];
   };
@@ -853,19 +853,7 @@ export default function MapboxHuntingMap({
 
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
-        console.error('❌ Error details - type:', (e.error as any)?.type, 'status:', (e.error as any)?.status);
         setError(`Map error: ${e.error?.message || 'Unknown error'}`);
-        
-        // If it's a 403 error, try fallback style
-        if ((e.error as any)?.status === 403) {
-          console.log('🔄 Trying fallback style due to 403 error');
-          try {
-            map.current?.setStyle('mapbox://styles/mapbox/basic-v9');
-          } catch (fallbackError) {
-            console.error('Fallback style also failed:', fallbackError);
-          }
-        }
-        
         // Force set as loaded even with errors to show something
         setTimeout(() => setMapLoaded(true), 2000);
       });

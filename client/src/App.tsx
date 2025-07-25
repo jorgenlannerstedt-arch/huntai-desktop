@@ -29,8 +29,6 @@ import HuntStart from "@/pages/hunt-start";
 import Statistics from "@/pages/statistics";
 import MobileApp from "@/pages/mobile-app";
 import MobileAppSimple from "@/pages/mobile-app-simple";
-import MobileDirect from "@/pages/mobile-direct";
-import MobileStandalone from "@/pages/mobile-standalone";
 import MobileBasic from "@/pages/mobile-basic";
 import MobileShowcase from "@/pages/mobile-showcase";
 import HuntNavigationTest from "@/pages/hunt-navigation-test";
@@ -45,17 +43,11 @@ import DemoActiveHunt from "@/pages/demo-active-hunt";
 function Router() {
   console.log('Router component rendered');
   
-  // Check if we're on mobile route first to bypass authentication completely
-  const currentPath = window.location.pathname;
-  if (currentPath === '/mobile') {
-    return <MobileDirect />;
-  }
-  
   return (
     <Switch>
       {/* Unauthenticated routes */}
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={MobileDirect} />
+      <Route path="/mobile" component={NavigateToStandPage} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/test-tracking">
@@ -95,23 +87,23 @@ function AuthenticatedRouter() {
   return (
     <HuntingModeProvider>
       <Switch>
-        <Route path="/" component={Home} />
+        <Route path="/" exact component={Home} />
         <Route path="/add-hunt" component={AddHunt} />
         <Route path="/nytt-vilt" component={AddHunt} />
-        <Route path="/jaktminnen" component={HuntList} />
+        <Route path="/jaktminnen" exact component={HuntList} />
         <Route path="/jaktminnen/:id" component={HuntDetail} />
-        <Route path="/friends" component={Friends} />
-        <Route path="/vanner" component={Friends} />
+        <Route path="/friends" exact component={Friends} />
+        <Route path="/vanner" exact component={Friends} />
         <Route path="/friends/:userId" component={FriendTrophies} />
         <Route path="/vanner/:userId" component={FriendTrophies} />
         <Route path="/inställningar" component={Settings} />
         <Route path="/admin" component={Admin} />
-        <Route path="/properties" component={Properties} />
-        <Route path="/jaktmarker" component={Properties} />
+        <Route path="/properties" exact component={Properties} />
+        <Route path="/jaktmarker" exact component={Properties} />
         <Route path="/skapa-jaktmark" component={CreateProperty} />
         <Route path="/jaktmark/:id" component={PropertyDetail} />
-        <Route path="/hunt-invitations" component={HuntInvitations} />
-        <Route path="/jaktinbjudningar" component={HuntInvitations} />
+        <Route path="/hunt-invitations" exact component={HuntInvitations} />
+        <Route path="/jaktinbjudningar" exact component={HuntInvitations} />
         <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
@@ -125,11 +117,6 @@ function AuthenticatedRouter() {
 
 function App() {
   console.log('App component rendered');
-  
-  // Bypass all infrastructure for mobile route to prevent authentication calls
-  if (window.location.pathname === '/mobile') {
-    return <MobileDirect />;
-  }
   
   try {
     return (

@@ -37,7 +37,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
-  // Remove the standalone HTML route - going back to React
+  // Mobile routes are now handled by React Router
 
   const server = await registerRoutes(app);
 

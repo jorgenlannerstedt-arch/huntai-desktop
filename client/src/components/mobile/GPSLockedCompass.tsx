@@ -77,11 +77,8 @@ function GPSLockedCompassComponent({
   }, [mapInstance, userLocation, showRings]);
 
   if (!showRings || !screenPosition || !userLocation) {
-    console.log('🧭 Compass hidden - showRings:', showRings, 'screenPosition:', !!screenPosition, 'userLocation:', !!userLocation);
     return null;
   }
-  
-  console.log('🧭 Compass rendering - showRings:', showRings, 'screenPosition:', screenPosition, 'userLocation:', userLocation);
 
   // Calculate zoom-based ring sizes (meters to pixels)
   const zoom = mapInstance.getZoom();
@@ -145,29 +142,21 @@ function GPSLockedCompassComponent({
           />
         </div>
         
-        {/* Distance labels - smaller diagonal text as requested */}
+        {/* Distance labels - much larger text */}
         <div 
-          className="absolute text-white font-bold pointer-events-none transform -translate-x-1/2"
+          className="absolute text-white/60 text-xl font-bold pointer-events-none transform -translate-x-1/2"
           style={{
-            top: -ring200Size * 0.7, // Position diagonally
-            left: ring200Size * 0.7,
-            fontSize: '12px', // Smaller size as requested
-            color: 'white',
-            textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-            zIndex: 100,
+            top: -ring200Size - 20,
+            left: 0,
           }}
         >
           200m
         </div>
         <div 
-          className="absolute text-white font-bold pointer-events-none transform -translate-x-1/2"
+          className="absolute text-white/60 text-xl font-bold pointer-events-none transform -translate-x-1/2"
           style={{
-            top: -ring100Size * 0.7, // Position diagonally  
-            left: ring100Size * 0.7,
-            fontSize: '10px', // Smaller size as requested
-            color: 'white', 
-            textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-            zIndex: 100,
+            top: -ring100Size - 20,
+            left: 0,
           }}
         >
           100m
@@ -268,10 +257,8 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation handled by MapboxHuntingMap orange arrow system - removed conflicting green arrow */}
-        
-        {/* Legacy line to pass - keeping for reference */}
-        {false && isNavigatingToPass && passLocation && !hasConfirmedArrival && (
+        {/* Navigation Line to S1 Pass - 200m directional line - hide after arrival confirmation */}
+        {isNavigatingToPass && passLocation && !hasConfirmedArrival && (
           <div
             className="absolute pointer-events-none"
             style={{

@@ -24,7 +24,7 @@ import {
 } from '@/services/mobile-auth';
 
 export default function MobileApp() {
-  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('navigate-to-stand');
+  const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
   
 
   const [guestHuntData, setGuestHuntData] = useState<any>(null);
@@ -35,7 +35,7 @@ export default function MobileApp() {
   const [passwordRecoveryLoading, setPasswordRecoveryLoading] = useState(false);
   const [passwordRecoveryError, setPasswordRecoveryError] = useState<string>('');
   const [passwordRecoverySuccess, setPasswordRecoverySuccess] = useState(false);
-  // Removed useMobileAuth to prevent authentication calls
+  const { isAuthenticated, user, isLoading, canAccessOffline } = useMobileAuth();
 
   useEffect(() => {
     // Temporarily disable mobile device check for development
@@ -50,15 +50,9 @@ export default function MobileApp() {
     // Check URL for direct access to NavigateToStand for iPhone testing
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('test') === 'navigate') {
-      console.log('🎯 Direct access to NavigateToStand via ?test=navigate');
       setCurrentScreen('navigate-to-stand');
       return;
     }
-
-    // FOR DEVELOPMENT: Skip authentication and go directly to navigation
-    console.log('🎯 Development mode: Going directly to NavigateToStand');
-    setCurrentScreen('navigate-to-stand');
-    return;
 
     // Check if user is already authenticated offline
     if (isUserAuthenticated()) {
@@ -79,9 +73,12 @@ export default function MobileApp() {
       return;
     }
 
-    // Skip authentication check - go directly to NavigateToStand
-    setCurrentScreen('navigate-to-stand');
-    return;
+    // Check if user is already authenticated
+    if (isAuthenticated && user) {
+      await cacheEssentialData(user);
+      setCurrentScreen('authenticated');
+      return;
+    }
 
     // Check for guest access (invitation token)
     const guestAccess = await checkGuestAccess();
@@ -295,16 +292,27 @@ export default function MobileApp() {
     setCurrentScreen('navigate-to-stand');
   };
 
-  // Skip authentication checks in development mode
+  // Second useEffect to handle authentication state changes after initial load
   useEffect(() => {
-    // Skip if in development mode - stay on navigate-to-stand
+    // Skip if we're still loading or in development mode
     const urlParams = new URLSearchParams(window.location.search);
     const isDevelopmentMode = urlParams.get('dev') === 'true';
     
-    if (isDevelopmentMode) {
+    if (isDevelopmentMode || isLoading) {
       return;
     }
-  }, [currentScreen]);
+
+    // Handle authentication state changes
+    if (isAuthenticated && user) {
+      console.log('User authenticated via auth service, caching data');
+      cacheEssentialData(user);
+      setCurrentScreen('authenticated');
+    } else if (!isAuthenticated && currentScreen === 'authenticated') {
+      // User was logged out, return to welcome screen
+      console.log('User logged out, returning to welcome screen');
+      setCurrentScreen('welcome');
+    }
+  }, [isAuthenticated, user, isLoading, currentScreen]);
 
   // Loading screen
   if (currentScreen === 'loading') {
