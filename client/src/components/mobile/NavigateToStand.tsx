@@ -1355,7 +1355,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   src={MenuLogo} 
                   alt="Huntbase" 
                   className="h-8 w-auto"
-                  style={{ marginLeft: '4px' }} // Align with icon centers (8px icon container + 4px margin = 12px total)
+                  style={{ marginLeft: '9px' }} // Moved right 5px from original 4px position
                 />
               </div>
               <button
