@@ -834,7 +834,7 @@ export default function MapboxHuntingMap({
 
     try {
       // Initialize map - center on pass location if available, otherwise Bergvik
-      const initialCenter = passLocation ? [passLocation.lng, passLocation.lat] : BERGVIK_COORDS;
+      const initialCenter: [number, number] = passLocation ? [passLocation.lng, passLocation.lat] : [BERGVIK_COORDS[0], BERGVIK_COORDS[1]];
       
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
@@ -894,9 +894,8 @@ export default function MapboxHuntingMap({
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
       addHuntersToMap(); // Re-enabled with stable approach
-      addAllAssignedPasses(); // Add all assigned passes
     }
-  }, [mapLoaded, addAllAssignedPasses]); // Add callback dependency
+  }, [mapLoaded]); // Removed addAllAssignedPasses from here - will be called separately
 
 
 
@@ -1021,6 +1020,13 @@ export default function MapboxHuntingMap({
       console.log('🎯 Added assigned pass marker:', pass.standName, 'at', pass.lat, pass.lng, 'color:', markerColor);
     });
   }, [allAssignedPasses, hideAllPasses, passName]);
+
+  // Call addAllAssignedPasses when map is loaded and dependencies change
+  useEffect(() => {
+    if (map.current && mapLoaded) {
+      addAllAssignedPasses();
+    }
+  }, [mapLoaded, addAllAssignedPasses]);
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;

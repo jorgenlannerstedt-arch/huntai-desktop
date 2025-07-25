@@ -1,5 +1,5 @@
 import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2 } from 'lucide-react';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
@@ -860,11 +860,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             // Wait for hunting stands data to load before attempting pass location lookup
             if (standsLoading || !huntingStands || Object.keys(passLocations).length === 0) {
               console.log('🔧 SKIPPING passLocation - hunting stands loading or passLocations not ready');
-              return null;
+              return undefined;
             }
             const location = getCurrentPassLocation();
             console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location);
-            return location;
+            return location || undefined;
           })()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
