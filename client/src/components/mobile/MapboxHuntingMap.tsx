@@ -1031,8 +1031,8 @@ export default function MapboxHuntingMap({
 
       }
 
-      // Add current pass marker if available (unless hideCurrentStand is true)
-      if (!hideCurrentStand && passLocation) {
+      // Add current pass marker if available - ALWAYS show when navigating to a destination
+      if (passLocation) {
         // Create pass marker for current target pass using orange pin with name label below
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'pass-marker';
