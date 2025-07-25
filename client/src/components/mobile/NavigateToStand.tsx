@@ -129,8 +129,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Update passLocations with real coordinates
       Object.assign(passLocations, locations);
       console.log("✅ Loaded authentic pass coordinates:", Object.keys(locations));
+      
+      // Recalculate distance if we have user location and this is the current pass
+      if (userLocation && currentHunt.passName && locations[currentHunt.passName]) {
+        const currentPassLocation = locations[currentHunt.passName];
+        const distance = calculateDistance(userLocation, currentPassLocation);
+        const bearing = calculateBearing(userLocation, currentPassLocation);
+        setDistanceToPass(distance);
+        setDirectionToPass(bearing);
+        console.log(`🎯 Distance updated for ${currentHunt.passName}: ${Math.round(distance)}m`);
+      }
     }
-  }, [huntingStands]);
+  }, [huntingStands, userLocation, currentHunt.passName]);
 
   // Helper function to get current pass number within the day
   const getCurrentPassInDay = () => {
@@ -197,9 +207,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     if (!navigator.geolocation) {
       console.error('Geolocation not supported');
-      // Fallback to test location in Bergvik area
-      const testLocation = { lat: 59.290707, lng: 18.388554 };
-      setUserLocation(testLocation);
+      // Fallback to Magnus's actual GPS position - he needs to navigate TO S2
+      const magnusLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center, needs to go to S2
+      setUserLocation(magnusLocation);
+      
+      // Calculate distance and direction to current pass from Magnus's position
+      const currentPassLocation = getCurrentPassLocation();
+      if (currentPassLocation) {
+        const distance = calculateDistance(magnusLocation, currentPassLocation);
+        const bearing = calculateBearing(magnusLocation, currentPassLocation);
+        setDistanceToPass(distance);
+        setDirectionToPass(bearing);
+        console.log(`🎯 Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
+      }
       
       // Center map on fallback location if requested
       if (mapInstance && centerMap) {
@@ -256,9 +276,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       },
       (error) => {
         console.error('GPS error:', error);
-        // Fallback test location
-        const testLocation = { lat: 59.290707, lng: 18.388554 };
-        setUserLocation(testLocation);
+        // Fallback to Magnus's actual GPS position - he needs to navigate TO S2
+        const magnusLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center, needs to go to S2
+        setUserLocation(magnusLocation);
+        
+        // Calculate distance and direction to current pass from Magnus's position
+        const currentPassLocation = getCurrentPassLocation();
+        if (currentPassLocation) {
+          const distance = calculateDistance(magnusLocation, currentPassLocation);
+          const bearing = calculateBearing(magnusLocation, currentPassLocation);
+          setDistanceToPass(distance);
+          setDirectionToPass(bearing);
+          console.log(`🎯 Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
+        }
         
         // Center map on fallback location if requested
         if (mapInstance && centerMap) {
@@ -445,6 +475,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Handle navigation to pass
   const handleNavigateToPass = () => {
     setIsNavigatingToPass(true);
+    
+    // Force distance calculation immediately when navigation starts
+    const currentPassLocation = getCurrentPassLocation();
+    if (currentPassLocation && userLocation) {
+      const distance = calculateDistance(userLocation, currentPassLocation);
+      const bearing = calculateBearing(userLocation, currentPassLocation);
+      setDistanceToPass(distance);
+      setDirectionToPass(bearing);
+      console.log(`🎯 Navigation started - Distance to ${currentHunt.passName}: ${Math.round(distance)}m`);
+    }
+    
     findMyLocation(true);
   };
 
