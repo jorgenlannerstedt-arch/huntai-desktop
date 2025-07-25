@@ -1168,18 +1168,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <>
               <button
                 onClick={() => {
-                  setShowSafetyWarning(true);
-                  setNearbyHundforare(['Lars Andersson']);
-                  setWarningManuallyDismissed(false); // Reset dismissal for testing
-                  console.log('DEV: Forcing safety warning to appear');
-                }}
-                className="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Warn
-              </button>
-              <button
-                onClick={() => {
                   // Calculate hunt duration if hunt was started
                   let duration = 0;
                   if (huntStartTime) {
