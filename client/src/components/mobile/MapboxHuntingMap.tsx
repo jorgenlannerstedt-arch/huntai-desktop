@@ -344,7 +344,7 @@ interface MapboxHuntingMapProps {
   showCompassElements?: boolean;
   passName?: string;
   allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
-  hideAllPasses?: boolean; // Only hide during active hunt mode
+  hideAllPasses?: boolean; // Legacy prop - now using activeMode instead
 }
 
 export default function MapboxHuntingMap({ 
@@ -959,9 +959,9 @@ export default function MapboxHuntingMap({
 
 
 
-  // Add all assigned passes to map - ALWAYS VISIBLE except during active hunt mode
+  // Add all assigned passes to map - HIDDEN during active hunt mode, VISIBLE when hunt terminated
   const addAllAssignedPasses = useCallback(() => {
-    if (!map.current || hideAllPasses || allAssignedPasses.length === 0) return;
+    if (!map.current || activeMode || allAssignedPasses.length === 0) return;
 
     console.log('🎯 Adding all assigned passes to map:', allAssignedPasses.length, 'passes');
 
@@ -1019,14 +1019,31 @@ export default function MapboxHuntingMap({
       
       console.log('🎯 Added assigned pass marker:', pass.standName, 'at', pass.lat, pass.lng, 'color:', isCurrentPass ? 'orange (current)' : 'grey');
     });
-  }, [allAssignedPasses, hideAllPasses, passName]);
+  }, [allAssignedPasses, activeMode, passName]);
 
-  // Call addAllAssignedPasses when map is loaded and dependencies change
+  // Clean up pass markers when entering active mode, re-add when exiting
   useEffect(() => {
     if (map.current && mapLoaded) {
-      addAllAssignedPasses();
+      if (activeMode) {
+        // Clean up existing assigned pass markers when entering active mode
+        const existingAssignedMarkers = document.querySelectorAll('.assigned-pass-marker');
+        existingAssignedMarkers.forEach(marker => {
+          let element = marker as Element;
+          while (element && !element.classList.contains('mapboxgl-marker')) {
+            element = element.parentElement!;
+          }
+          if (element) {
+            element.remove();
+          }
+        });
+        console.log('🎯 Removed all pass markers - entering active hunt mode');
+      } else {
+        // Re-add pass markers when exiting active mode
+        addAllAssignedPasses();
+        console.log('🎯 Re-added pass markers - exiting active hunt mode');
+      }
     }
-  }, [mapLoaded, addAllAssignedPasses]);
+  }, [mapLoaded, activeMode, addAllAssignedPasses]);
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
