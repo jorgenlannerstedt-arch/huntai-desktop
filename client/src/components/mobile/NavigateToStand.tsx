@@ -1197,22 +1197,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               >
                 [DEV] Shot Self
               </button>
-              <button
-                onClick={() => {
-                  // Calculate hunt duration when ending
-                  if (huntStartTime) {
-                    const endTime = new Date();
-                    const durationMs = endTime.getTime() - huntStartTime.getTime();
-                    const durationMinutes = Math.round(durationMs / (1000 * 60));
-                    setHuntDurationMinutes(durationMinutes);
-                  }
-                  setHuntTerminated(true);
-                }}
-                className="bg-red-800 hover:bg-red-900 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] End Hunt
-              </button>
+
             </>
           )}
         </div>
@@ -1334,34 +1319,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Hunt Termination Screen - OVERRIDES SLEEP MODE - HIGHEST Z-INDEX */}
-      {huntTerminated && (
-        <div className="fixed inset-0 z-[10000] bg-black bg-opacity-95 flex items-center justify-center">
-          <div className="text-center text-white max-w-sm mx-4">
-            <div className="text-xl font-bold mb-4 text-red-400">Jakten avslutad</div>
-            <div className="text-base text-gray-300 mb-2">
-              Jaktledaren har avslutat jakten
-            </div>
-            <div className="text-sm text-gray-400 mb-6">
-              Jakttid: {huntDurationMinutes} minuter
-            </div>
-            <div className="space-y-3">
-              <button
-                onClick={() => {
-                  setHuntTerminated(false);
-                  setSleepMode(false);
-                  setActiveMode(false);
-                  setHuntMode('waiting');
-                  // Show all assigned passes again after hunt ends
-                }}
-                className="w-full bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg text-base font-medium"
-              >
-                Bekräfta och återgå till karta
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+
 
       {/* Sleep mode overlay - HIDDEN WHEN HUNT TERMINATED */}
       {sleepMode && !huntTerminated && (
