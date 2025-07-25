@@ -1339,35 +1339,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             }
           }}
         >
-          {/* Navbar Top with Logo */}
+          {/* Menu Container - slides up from bottom */}
           <div 
-            className="flex items-center justify-between rounded-t-2xl"
-            style={{ backgroundColor: '#6B7280' }} // Grey background
-          >
-            <div className="flex items-center px-3 py-3">
-              <img 
-                src={HuntbaseLogo} 
-                alt="Huntbase" 
-                className="h-8 w-auto ml-1"
-              />
-            </div>
-            <button
-              onClick={() => setMenuOpen(false)}
-              className="p-2 mr-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
-            >
-              <ChevronDown className="w-6 h-6 text-white" />
-            </button>
-          </div>
-
-          {/* Menu Content */}
-          <div 
-            className="flex-1 overflow-y-auto animate-slide-up pb-4"
+            className="animate-slide-up"
             style={{
               backgroundColor: '#6B7280', // Grey background
-              minHeight: '70vh'
             }}
             onClick={(e) => e.stopPropagation()}
           >
+            {/* Navbar Top with Logo */}
+            <div className="flex items-center justify-between px-4 py-3 rounded-t-2xl">
+              <div className="flex items-center">
+                <img 
+                  src={HuntbaseLogo} 
+                  alt="Huntbase" 
+                  className="h-8 w-auto"
+                  style={{ marginLeft: '4px' }} // Align with icon centers (8px icon container + 4px margin = 12px total)
+                />
+              </div>
+              <button
+                onClick={() => setMenuOpen(false)}
+                className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+              >
+                <ChevronDown className="w-6 h-6 text-white" />
+              </button>
+            </div>
+
+            {/* Menu Content */}
+            <div className="overflow-y-auto pb-8" style={{ maxHeight: '70vh' }}>
 
             {/* Menu Items List */}
             <div className="divide-y divide-gray-400 px-3 pt-4">
@@ -1522,6 +1521,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   />
                 </button>
               </div>
+            </div>
             </div>
           </div>
         </div>
