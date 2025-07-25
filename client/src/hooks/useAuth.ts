@@ -1,6 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 
 export function useAuth() {
+  // Bypass authentication completely for mobile route
+  if (window.location.pathname === '/mobile') {
+    return {
+      user: null,
+      isLoading: false,
+      isAuthenticated: false,
+    };
+  }
+
   const { data: user, isLoading, error } = useQuery({
     queryKey: ["/api/auth/user"],
     retry: 3, // Retry auth failures
