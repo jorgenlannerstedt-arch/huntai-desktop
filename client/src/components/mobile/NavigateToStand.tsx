@@ -807,6 +807,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={activeMode}
           passLocation={(() => {
+            // Only return location if passLocations has data to prevent race conditions
+            if (Object.keys(passLocations).length === 0) {
+              console.log('🔧 SKIPPING passLocation - passLocations not loaded yet');
+              return null;
+            }
             const location = getCurrentPassLocation();
             console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location);
             return location;

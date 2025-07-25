@@ -1032,7 +1032,7 @@ export default function MapboxHuntingMap({
 
       // Add current pass marker if available - ALWAYS show when navigating to a destination
       console.log('🗺️ MapboxHuntingMap: passLocation provided:', passLocation, 'for passName:', passName);
-      if (passLocation) {
+      if (passLocation && passLocation.lat && passLocation.lng) {
         // Create pass marker for current target pass using orange pin with name label below
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'pass-marker';
