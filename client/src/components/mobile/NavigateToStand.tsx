@@ -960,6 +960,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           hasConfirmedArrival={hasConfirmedArrival}
           onConfirmArrival={handleConfirmArrival}
           showModeSelection={showModeSelection}
+          isStartingNewDay={(() => {
+            // Check if we're about to start a new day (current pass is first pass of day > 1)
+            const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentHunt.currentDay);
+            const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
+            return currentHunt.currentDay > 1 && currentPassIndexInDay === 0 && !isNavigatingToPass;
+          })()}
           onModeSelect={(mode: 'sleep' | 'active') => {
             setSelectedMode(mode);
             if (mode === 'sleep') {
@@ -1282,39 +1288,47 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setHasConfirmedArrival(false);
                 setShowModeSelection(false);
                 setIsNavigatingToPass(false); // Return to main screen, don't auto-start navigation
-                // Advance to next assigned pass from hunt invitation
-                if (currentHunt.currentPassIndex < currentHunt.assignedStands.length - 1) {
-                  // More assigned passes - go to next one
-                  const nextPassIndex = currentHunt.currentPassIndex + 1;
-                  const nextStand = currentHunt.assignedStands[nextPassIndex];
-                  const nextDay = nextStand.day || 1;
-                  
-                  // Recalculate passes for the new day
-                  const passesForNewDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === nextDay);
-                  const passIndexInDay = currentHunt.assignedStands
-                    .filter((s: any) => (s.day || 1) === nextDay)
-                    .findIndex(s => s.standName === nextStand.standName) + 1;
+                // Check if there are more passes for the current day
+                const currentDay = currentHunt.currentDay;
+                const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+                const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
+                
+                if (currentPassIndexInDay < passesForCurrentDay.length - 1) {
+                  // More passes for current day - go to next pass on same day
+                  const nextPassInDay = passesForCurrentDay[currentPassIndexInDay + 1];
+                  const nextPassIndex = currentHunt.assignedStands.findIndex(s => s.standName === nextPassInDay.standName);
                   
                   setCurrentHunt(prev => ({
                     ...prev,
                     currentPassIndex: nextPassIndex,
-                    passName: nextStand.standName,
-                    currentDay: nextDay,
-                    totalPasses: passesForNewDay.length // Update total passes for new day
+                    passName: nextPassInDay.standName,
+                    totalPasses: passesForCurrentDay.length // Keep passes count for current day
                   }));
                   
-                  console.log(`Moving to next assigned pass: ${nextStand.standName} (Day ${nextDay}, Pass ${passIndexInDay} av ${passesForNewDay.length})`);
-                  
-                  // Force check if new pass location is available
-                  setTimeout(() => {
-                    const nextPassLocation = passLocations[nextStand.standName];
-                    console.log(`🎯 Next pass ${nextStand.standName} location check:`, nextPassLocation);
-                    if (!nextPassLocation) {
-                      console.log('⚠️ WARNING: Next pass location not found in passLocations:', Object.keys(passLocations));
-                    }
-                  }, 100);
+                  console.log(`Moving to next pass on Day ${currentDay}: ${nextPassInDay.standName} (Pass ${currentPassIndexInDay + 2} av ${passesForCurrentDay.length})`);
                 } else {
-                  console.log('Hunt completed - all assigned passes finished!');
+                  // Finished all passes for current day
+                  const nextDay = currentDay + 1;
+                  const passesForNextDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === nextDay);
+                  
+                  if (passesForNextDay.length > 0) {
+                    // There is a next day - set up for next day but don't auto-navigate
+                    const firstPassNextDay = passesForNextDay[0];
+                    const nextPassIndex = currentHunt.assignedStands.findIndex(s => s.standName === firstPassNextDay.standName);
+                    
+                    setCurrentHunt(prev => ({
+                      ...prev,
+                      currentPassIndex: nextPassIndex,
+                      passName: firstPassNextDay.standName,
+                      currentDay: nextDay,
+                      totalPasses: passesForNextDay.length // Update passes for next day
+                    }));
+                    
+                    console.log(`Day ${currentDay} completed! Set up for Day ${nextDay}: ${firstPassNextDay.standName} (Pass 1 av ${passesForNextDay.length})`);
+                    console.log('Navigation button will show "Starta dag ' + nextDay + '"');
+                  } else {
+                    console.log('Hunt completed - all days and passes finished!');
+                  }
                 }
               }}
               className="bg-orange-600 hover:bg-orange-700 text-white px-8 rounded-lg text-xl font-bold shadow-lg transition-colors"

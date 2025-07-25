@@ -19,6 +19,7 @@ interface TheBoxProps {
   isNearPass?: boolean;
   onConfirmArrival?: () => void;
   showModeSelection?: boolean;
+  isStartingNewDay?: boolean;
 }
 
 export default function TheBox({
@@ -38,7 +39,8 @@ export default function TheBox({
   hasConfirmedArrival = false,
   isNearPass = false,
   onConfirmArrival,
-  showModeSelection = false
+  showModeSelection = false,
+  isStartingNewDay = false
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -220,7 +222,7 @@ export default function TheBox({
                 paddingBottom: '18px' // Match arrival confirmation button
               }}
             >
-              Navigera till {passName}
+              {isStartingNewDay ? `Starta dag ${currentDay}` : `Navigera till ${passName}`}
             </button>
           )}
         </div>
