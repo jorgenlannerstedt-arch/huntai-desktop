@@ -88,8 +88,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
-    if (huntAssignments && huntAssignments.assignedStands && Array.isArray(huntAssignments.assignedStands) && huntAssignments.assignedStands.length > 0) {
-      const stands = huntAssignments.assignedStands;
+    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
+      const stands = (huntAssignments as any).assignedStands;
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
       const currentDay = 1; // Always start with day 1
       
@@ -295,6 +295,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
     );
   }, [mapInstance, sleepMode, currentHunt.passName]);
+
+  // Initialize GPS location when component loads and map is ready
+  useEffect(() => {
+    console.log('🎯 Initial GPS setup - sleepMode:', sleepMode, 'userLocation:', !!userLocation, 'mapInstance:', !!mapInstance);
+    if (!sleepMode && !userLocation && mapInstance) {
+      console.log('🎯 Starting initial GPS location request');
+      findMyLocation(false); // Don't center map on initial load
+    }
+  }, [mapInstance, sleepMode, findMyLocation, userLocation]);
 
   // Calculate distance between two points
   const calculateDistance = (point1: {lat: number, lng: number}, point2: {lat: number, lng: number}) => {
@@ -733,6 +742,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           hasConfirmedArrival={hasConfirmedArrival}
         />
       )}
+
 
       {/* Circular Control Buttons - Above Logo - HIDDEN IN SLEEP MODE - Larger with more separation */}
       {!sleepMode && (
