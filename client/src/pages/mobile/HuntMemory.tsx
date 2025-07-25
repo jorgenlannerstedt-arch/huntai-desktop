@@ -8,6 +8,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
+import { useMutation } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 export default function HuntMemory() {
   const [, setLocation] = useLocation();
@@ -85,14 +87,58 @@ export default function HuntMemory() {
     );
   };
 
+  // Hunt creation mutation
+  const createHuntMutation = useMutation({
+    mutationFn: async (huntData: any) => {
+      return apiRequest('/api/hunts', {
+        method: 'POST',
+        body: JSON.stringify(huntData),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Jaktminne sparat",
+        description: `Ditt ${formData.species}-minne har registrerats och sparats.`,
+      });
+      setLocation('/navigate-to-stand');
+    },
+    onError: (error) => {
+      console.error('Hunt creation error:', error);
+      toast({
+        title: "Fel",
+        description: "Kunde inte spara jaktminnet. Försök igen.",
+        variant: "destructive",
+      });
+    }
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Submit to backend with image upload
-    toast({
-      title: "Jaktminne sparat",
-      description: `Ditt ${formData.species}-minne har registrerats.`,
-    });
-    setLocation('/navigate-to-stand');
+    
+    // Prepare hunt data for API submission
+    const huntData = {
+      species: formData.species,
+      animalType: formData.animalType,
+      huntDate: formData.date,
+      huntTime: formData.time,
+      location: formData.location || 'Mobile hunt memory',
+      notes: formData.notes,
+      // Use shot location as primary coordinates, fallback to animal location
+      latitude: formData.shotLocation.lat || formData.animalLocation.lat,
+      longitude: formData.shotLocation.lng || formData.animalLocation.lng,
+      // Store both locations separately if available
+      shotLatitude: formData.shotLocation.lat,
+      shotLongitude: formData.shotLocation.lng,
+      // Store animal location in notes if different from shot location
+      ...(formData.animalLocation.lat && formData.animalLocation.lng && 
+          (formData.animalLocation.lat !== formData.shotLocation.lat || 
+           formData.animalLocation.lng !== formData.shotLocation.lng) && {
+        notes: `${formData.notes}\n\nViltplats: ${formData.animalLocation.lat.toFixed(6)}, ${formData.animalLocation.lng.toFixed(6)}`.trim()
+      })
+    };
+
+    console.log('Saving hunt memory:', huntData);
+    createHuntMutation.mutate(huntData);
   };
 
   return (
@@ -248,9 +294,9 @@ export default function HuntMemory() {
                 type="submit" 
                 className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3"
                 style={{ fontFamily: 'Rockwell, serif' }}
-                disabled={!formData.species}
+                disabled={!formData.species || createHuntMutation.isPending}
               >
-                Spara jaktminne
+                {createHuntMutation.isPending ? 'Sparar...' : 'Spara jaktminne'}
               </Button>
               
               {/* Help text */}
