@@ -65,10 +65,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   });
 
   // Load hunting stands coordinates via mobile endpoint (bypasses auth)
-  const { data: huntingStands, isLoading: standsLoading, error: standsError } = useQuery({
+  const huntingStandsQuery = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-stands'], // Hunt ID 18, bypasses auth
-    enabled: true
+    queryFn: async () => {
+      console.log('🔧 CUSTOM QUERY: Fetching hunting stands...');
+      const response = await fetch('/api/mobile-hunt/18/hunting-stands', {
+        credentials: 'include'
+      });
+      
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+      
+      const data = await response.json();
+      console.log('🔧 CUSTOM QUERY: Success! Received', data?.length || 0, 'stands');
+      return data;
+    },
+    enabled: true,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+    retry: 3
   });
+  
+  const { data: huntingStands, isLoading: standsLoading, error: standsError } = huntingStandsQuery;
 
   // Debug hunting stands loading
   useEffect(() => {
@@ -78,12 +96,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     console.log('  - Data:', huntingStands);
     console.log('  - Data type:', typeof huntingStands);
     console.log('  - Is array:', Array.isArray(huntingStands));
+    console.log('  - Query status:', huntingStandsQuery.status);
+    console.log('  - Fetch status:', huntingStandsQuery.fetchStatus);
     if (Array.isArray(huntingStands)) {
       console.log('  - Length:', huntingStands.length);
+      console.log('🔧 ✅ API DATA SUCCESSFULLY LOADED');
     } else {
       console.log('  - Length: not an array');
     }
-  }, [huntingStands, standsLoading, standsError]);
+  }, [huntingStands, standsLoading, standsError, huntingStandsQuery.status, huntingStandsQuery.fetchStatus]);
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
