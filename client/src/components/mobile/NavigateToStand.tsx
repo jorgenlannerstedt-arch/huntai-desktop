@@ -381,6 +381,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
     let passName = currentHunt.passName;
+    
+    // Hardcoded mapping for known assignments from Hunt ID 18 (Bergvik) - always available
+    const passLocationMapping: Record<string, { lat: number; lng: number }> = {
+      'S2': { lat: 59.2799, lng: 18.3856 },
+      'S12': { lat: 59.2833, lng: 18.3718 },
+      'T5': { lat: 59.2903, lng: 18.3901 },
+    };
+    
+    // Check hardcoded mapping first
+    if (passLocationMapping[passName]) {
+      console.log('🎯 getCurrentPassLocation found in hardcoded mapping:', passName, '→', passLocationMapping[passName]);
+      return passLocationMapping[passName];
+    }
+    
     let location = passLocations[passName as keyof typeof passLocations];
     
     console.log('🎯 getCurrentPassLocation for', `"${passName}"`, '→', location);
@@ -995,13 +1009,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={activeMode}
           passLocation={(() => {
-            // Wait for hunting stands data to load before attempting pass location lookup
-            if (standsLoading || !huntingStands || Object.keys(passLocations).length === 0) {
-              console.log('🔧 SKIPPING passLocation - hunting stands loading or passLocations not ready');
-              return undefined;
-            }
+            // Always try to get pass location - hardcoded mapping should handle known passes
             const location = getCurrentPassLocation();
-            console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location);
+            console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location, 'for pass:', currentHunt.passName);
             return location || undefined;
           })()}
           distanceToPass={distanceToPass}
