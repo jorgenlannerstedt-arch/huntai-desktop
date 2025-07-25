@@ -806,7 +806,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute inset-0 w-full h-full"
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={activeMode}
-          passLocation={getCurrentPassLocation()}
+          passLocation={(() => {
+            const location = getCurrentPassLocation();
+            console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location);
+            return location;
+          })()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
           activeMode={activeMode}
