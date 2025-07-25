@@ -425,8 +425,6 @@ export default function MapboxHuntingMap({
 
   // Add hunters and Hundförare to map
   const addHuntersToMap = useCallback(() => {
-    if (!map.current || !currentHunt.participants) return;
-
     // Clear existing hunter markers and labels first
     const existingMarkers = document.querySelectorAll('[class*="hunter-marker"], .hunter-label');
     existingMarkers.forEach(marker => {
@@ -439,6 +437,9 @@ export default function MapboxHuntingMap({
         element.remove();
       }
     });
+
+    // Don't add new markers during active hunt mode or if no data
+    if (!map.current || !currentHunt.participants || activeMode) return;
 
     // Add hunters as individual markers
     currentHunt.participants.forEach((participant, index) => {
