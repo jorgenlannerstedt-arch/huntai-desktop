@@ -1081,10 +1081,6 @@ export default function MapboxHuntingMap({
         new mapboxgl.Marker({ element: passLabelElement, anchor: 'center' })
           .setLngLat([passLocation.lng, passLocation.lat])
           .addTo(map.current);
-
-        new mapboxgl.Marker({ element: passMarkerElement, anchor: 'bottom' })
-          .setLngLat([passLocation.lng, passLocation.lat])
-          .addTo(map.current);
       }
 
       // Legacy hunting stands - only show if no passLocation provided (keeping for compatibility)

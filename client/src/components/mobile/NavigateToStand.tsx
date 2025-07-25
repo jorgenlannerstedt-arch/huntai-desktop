@@ -209,6 +209,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         if (location) {
           console.log('✅ Found with prefix removed:', withoutPrefix, '→', location);
           return location;
+        } else {
+          console.log('❌ Not found with prefix removed. Available keys:', Object.keys(passLocations));
         }
       }
       
