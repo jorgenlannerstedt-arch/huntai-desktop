@@ -438,8 +438,8 @@ export default function MapboxHuntingMap({
       }
     });
 
-    // Don't add new markers during active hunt mode or if no data
-    if (!map.current || !currentHunt.participants || activeMode) return;
+    // Don't add new markers if no data
+    if (!map.current || !currentHunt.participants) return;
 
     // Add hunters as individual markers
     currentHunt.participants.forEach((participant, index) => {
@@ -518,10 +518,13 @@ export default function MapboxHuntingMap({
         labelElement.className = 'hunter-label';
         
         // Different content for Hundförare (no pass) vs others
+        // Hide pass information during active hunt mode
         const labelContent = participant.role === 'Hundförare' 
           ? `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name.split(' ')[0]}</div>`
-          : `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>
-             <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>`;
+          : activeMode 
+            ? `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>`
+            : `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>
+               <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>`;
         
         labelElement.innerHTML = `
           <div style="
@@ -557,7 +560,7 @@ export default function MapboxHuntingMap({
         }
       }
     });
-  }, [currentHunt, showLabels]);
+  }, [currentHunt, showLabels, activeMode]);
 
   // Add user location marker when location is available
   useEffect(() => {
