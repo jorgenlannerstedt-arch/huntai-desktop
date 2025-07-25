@@ -8,7 +8,8 @@ import TheBox from './TheBox';
 // import { ShotDetector } from './ShotDetector';
 // import { useShotDetection } from '../../hooks/useShotDetection';
 import { GPSLockedCompass } from './GPSLockedCompass';
-import HuntbaseLogo from '@assets/Figma/hbResurs 3.svg';
+import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
+import MenuLogo from '@assets/Figma/hbResurs 3.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
@@ -1351,7 +1352,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <div className="flex items-center justify-between px-4 py-3 rounded-t-2xl">
               <div className="flex items-center">
                 <img 
-                  src={HuntbaseLogo} 
+                  src={MenuLogo} 
                   alt="Huntbase" 
                   className="h-8 w-auto"
                   style={{ marginLeft: '4px' }} // Align with icon centers (8px icon container + 4px margin = 12px total)
