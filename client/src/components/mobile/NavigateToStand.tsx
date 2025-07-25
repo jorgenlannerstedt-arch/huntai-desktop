@@ -65,10 +65,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   });
 
   // Load hunting stands coordinates for current property
-  const { data: huntingStands } = useQuery({
+  const { data: huntingStands, isLoading: standsLoading, error: standsError } = useQuery({
     queryKey: ['/api/properties/47/hunting-stands'], // Property 47 = Bergvik
     enabled: true
   });
+
+  // Debug hunting stands loading
+  useEffect(() => {
+    console.log('🔧 HUNTING STANDS QUERY DEBUG:');
+    console.log('  - Loading:', standsLoading);
+    console.log('  - Error:', standsError);
+    console.log('  - Data:', huntingStands);
+    console.log('  - Data type:', typeof huntingStands);
+    console.log('  - Is array:', Array.isArray(huntingStands));
+    console.log('  - Length:', huntingStands?.length || 'undefined');
+  }, [huntingStands, standsLoading, standsError]);
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
