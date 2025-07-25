@@ -44,6 +44,12 @@ import DemoActiveHunt from "@/pages/demo-active-hunt";
 function Router() {
   console.log('Router component rendered');
   
+  // Check if we're on mobile route first to bypass authentication completely
+  const currentPath = window.location.pathname;
+  if (currentPath === '/mobile') {
+    return <MobileDirect />;
+  }
+  
   return (
     <Switch>
       {/* Unauthenticated routes */}
@@ -118,6 +124,11 @@ function AuthenticatedRouter() {
 
 function App() {
   console.log('App component rendered');
+  
+  // Bypass all infrastructure for mobile route to prevent authentication calls
+  if (window.location.pathname === '/mobile') {
+    return <MobileDirect />;
+  }
   
   try {
     return (
