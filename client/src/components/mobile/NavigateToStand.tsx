@@ -195,7 +195,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const location = passLocations[currentHunt.passName as keyof typeof passLocations];
     console.log('🎯 getCurrentPassLocation for', currentHunt.passName, '→', location);
     console.log('🎯 Available passes in passLocations:', Object.keys(passLocations));
-    console.log('🎯 Full passLocations object:', passLocations);
+    
+    if (!location) {
+      console.log('❌ CRITICAL: Pass location not found for', currentHunt.passName);
+      console.log('🎯 Full passLocations object:', passLocations);
+      console.log('🎯 Searching for exact match in hunting stands...');
+      
+      // Try to find in original hunting stands data directly
+      if (huntingStands && Array.isArray(huntingStands)) {
+        const matchingStand = huntingStands.find((stand: any) => stand.name === currentHunt.passName);
+        if (matchingStand) {
+          console.log('✅ Found in hunting stands:', matchingStand);
+          return {
+            lat: matchingStand.latitude,
+            lng: matchingStand.longitude
+          };
+        } else {
+          console.log('❌ Not found in hunting stands either');
+        }
+      }
+    }
+    
     return location;
   };
 
@@ -1200,6 +1220,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   }));
                   
                   console.log(`Moving to next assigned pass: ${nextStand.standName} (Day ${nextDay}, Pass ${passIndexInDay} av ${passesForNewDay.length})`);
+                  
+                  // Force check if new pass location is available
+                  setTimeout(() => {
+                    const nextPassLocation = passLocations[nextStand.standName];
+                    console.log(`🎯 Next pass ${nextStand.standName} location check:`, nextPassLocation);
+                    if (!nextPassLocation) {
+                      console.log('⚠️ WARNING: Next pass location not found in passLocations:', Object.keys(passLocations));
+                    }
+                  }, 100);
                 } else {
                   console.log('Hunt completed - all assigned passes finished!');
                 }
