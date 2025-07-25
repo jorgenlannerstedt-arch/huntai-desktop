@@ -268,51 +268,7 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Arrow to Current Pass - green arrow pointing to pass location - FORCE VISIBLE FOR DEBUG */}
-        {!hasConfirmedArrival && (
-          <div
-            className="absolute pointer-events-none"
-            style={{
-              transform: `rotate(${directionToPass}deg)`,
-              transition: 'transform 0.3s ease-out',
-            }}
-          >
-            {/* Green navigation arrow */}
-            <svg 
-              width="40" 
-              height="40" 
-              viewBox="0 0 40 40"
-              className="absolute"
-              style={{
-                left: -20,
-                top: -ring200Size - 10, // Position outside 200m ring
-              }}
-            >
-              <path
-                d="M20 5 L15 15 L20 12 L25 15 Z"
-                fill="#22c55e"
-                stroke="#ffffff"
-                strokeWidth="1"
-              />
-            </svg>
-            
-            {/* Distance display - force show even with 0 distance for debug */}
-            <div 
-              className="absolute text-white font-bold text-sm"
-              style={{
-                left: -15,
-                top: -ring200Size - 35,
-                textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
-              }}
-            >
-              {distanceToPass > 0 ? (
-                distanceToPass < 1000 ? `${distanceToPass}m` : `${(distanceToPass/1000).toFixed(1)}km`
-              ) : (
-                "S2" // Show target pass when no distance calculated
-              )}
-            </div>
-          </div>
-        )}
+        {/* Navigation handled by MapboxHuntingMap orange arrow system - removed conflicting green arrow */}
         
         {/* Legacy line to pass - keeping for reference */}
         {false && isNavigatingToPass && passLocation && !hasConfirmedArrival && (
