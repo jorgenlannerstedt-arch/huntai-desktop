@@ -154,18 +154,7 @@ export default function DogTrackingOverlay({
   };
 
   if (!isVisible) {
-    return (
-      <div className="fixed bottom-20 right-4 z-50">
-        <Button 
-          onClick={onToggleVisibility}
-          className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg"
-          size="sm"
-        >
-          <Eye className="h-4 w-4 mr-1" />
-          Hundar ({dogs.length})
-        </Button>
-      </div>
-    );
+    return null; // Temporarily hide the Hundar button
   }
 
   return (
