@@ -853,11 +853,11 @@ export default function MapboxHuntingMap({
 
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
-        console.error('❌ Error details - type:', e.error?.type, 'status:', e.error?.status);
+        console.error('❌ Error details - type:', (e.error as any)?.type, 'status:', (e.error as any)?.status);
         setError(`Map error: ${e.error?.message || 'Unknown error'}`);
         
         // If it's a 403 error, try fallback style
-        if (e.error?.status === 403) {
+        if ((e.error as any)?.status === 403) {
           console.log('🔄 Trying fallback style due to 403 error');
           try {
             map.current?.setStyle('mapbox://styles/mapbox/basic-v9');
