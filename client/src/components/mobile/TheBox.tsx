@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp, Moon, Activity } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import warHornAudio from '@assets/Figma/WAR HORN 4.wav';
 
 interface TheBoxProps {
   huntName: string;
@@ -45,10 +46,22 @@ export default function TheBox({
   isFinalDayComplete = false
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
+  const [hasPlayedHorn, setHasPlayedHorn] = useState(false);
 
   const toggleMinimize = () => {
     setIsMinimized(!isMinimized);
   };
+
+  // Play war horn when hunt is completed
+  useEffect(() => {
+    if (isFinalDayComplete && !hasPlayedHorn) {
+      const audio = new Audio(warHornAudio);
+      audio.play().catch(error => {
+        console.log('Audio playback failed:', error);
+      });
+      setHasPlayedHorn(true);
+    }
+  }, [isFinalDayComplete, hasPlayedHorn]);
 
   if (isMinimized) {
     // When minimized, show only a small round button with chevron down
