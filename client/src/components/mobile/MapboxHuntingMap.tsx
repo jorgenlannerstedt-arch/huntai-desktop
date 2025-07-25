@@ -1159,7 +1159,7 @@ export default function MapboxHuntingMap({
         passLabelElement.innerHTML = `
           <div style="
             position: absolute;
-            top: 25px;
+            top: 8px;
             left: 50%;
             transform: translateX(-50%);
             background-color: rgba(0, 0, 0, 0.8);
