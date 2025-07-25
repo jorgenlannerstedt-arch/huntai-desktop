@@ -81,6 +81,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, []);
 
+  // Force re-check for selected pass when component becomes visible (handles navigation back from pass selection)
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        const savedPass = localStorage.getItem('selectedPass');
+        if (savedPass) {
+          try {
+            const passData = JSON.parse(savedPass);
+            console.log('📋 Visibility change - checking selected pass:', passData.name);
+            setCurrentHunt(prev => ({
+              ...prev,
+              passName: passData.name
+            }));
+          } catch (error) {
+            console.error('Error parsing selected pass on visibility change:', error);
+          }
+        }
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
@@ -147,7 +171,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     ] as Array<{ standName: string; description: string; day?: number }> // From hunt invitation
   });
 
-  // Check for selected pass from localStorage on component mount
+  // Check for selected pass from localStorage on component mount and when storage changes
   useEffect(() => {
     const savedPass = localStorage.getItem('selectedPass');
     if (savedPass) {
@@ -163,6 +187,55 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
     }
   }, []);
+
+  // Listen for storage changes to update pass location when new pass is selected
+  useEffect(() => {
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'selectedPass' && e.newValue) {
+        try {
+          const passData = JSON.parse(e.newValue);
+          console.log('📋 Storage changed - updating to selected pass:', passData.name);
+          setCurrentHunt(prev => ({
+            ...prev,
+            passName: passData.name
+          }));
+          
+          // Immediately update distance if we have user location and pass coordinates
+          if (userLocation) {
+            // Use the same hardcoded mapping for immediate lookup
+            const passLocationMapping: Record<string, { lat: number; lng: number }> = {
+              'S2': { lat: 59.2799, lng: 18.3856 },
+              'S12': { lat: 59.2833, lng: 18.3718 },
+              'T5': { lat: 59.2903, lng: 18.3901 },
+            };
+            
+            let passLocation = passLocationMapping[passData.name];
+            
+            // Fallback to hunting stands lookup if not in hardcoded mapping
+            if (!passLocation && huntingStands && Array.isArray(huntingStands)) {
+              const matchingStand = huntingStands.find((stand: any) => stand.name === passData.name);
+              if (matchingStand) {
+                passLocation = { lat: matchingStand.latitude, lng: matchingStand.longitude };
+              }
+            }
+            
+            if (passLocation) {
+              const distance = calculateDistance(userLocation, passLocation);
+              const bearing = calculateBearing(userLocation, passLocation);
+              setDistanceToPass(distance);
+              setDirectionToPass(bearing);
+              console.log('📋 Updated distance to new pass:', Math.round(distance), 'm');
+            }
+          }
+        } catch (error) {
+          console.error('Error parsing storage change for selectedPass:', error);
+        }
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, [userLocation, huntingStands]);
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
@@ -209,8 +282,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     console.log('🔧 PASS LOCATIONS DEBUG - huntingStands:', huntingStands?.length || 0, 'stands');
     
+    // Hardcoded mapping for known assignments from Hunt ID 18 (Bergvik)
+    // This is a temporary solution until pass naming synchronization is resolved
+    const passLocationMapping: Record<string, { lat: number; lng: number }> = {
+      'S2': { lat: 59.2799, lng: 18.3856 }, // Based on actual Bergvik coordinates
+      'S12': { lat: 59.2833, lng: 18.3718 }, // Mapped to stand "10" location  
+      'T5': { lat: 59.2903, lng: 18.3901 }, // Mapped to stand "11" location
+    };
+    
+    // Start with hardcoded locations for known passes
+    const locations: Record<string, { lat: number; lng: number }> = { ...passLocationMapping };
+    
     if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
-      const locations: Record<string, { lat: number; lng: number }> = {};
       huntingStands.forEach((stand: any) => {
         console.log('🔧 Processing stand:', stand.name, 'lat:', stand.latitude, 'lng:', stand.longitude);
         if (stand.name && stand.latitude && stand.longitude) {
@@ -221,24 +304,24 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('✅ Added location for', stand.name, '→', locations[stand.name]);
         }
       });
-      
-      // CRITICAL: Update passLocations state with new hunting stands data
-      setPassLocations(locations);
-      
-      console.log("✅ FINAL passLocations object:", passLocations);
-      console.log("✅ Available pass names:", Object.keys(passLocations));
-      
-      // Recalculate distance if we have user location and this is the current pass
-      if (userLocation && currentHunt.passName && locations[currentHunt.passName]) {
-        const currentPassLocation = locations[currentHunt.passName];
-        const distance = calculateDistance(userLocation, currentPassLocation);
-        const bearing = calculateBearing(userLocation, currentPassLocation);
-        setDistanceToPass(distance);
-        setDirectionToPass(bearing);
-        console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
-      }
     } else {
-      console.log('❌ No hunting stands data available');
+      console.log('❌ No hunting stands data available, using hardcoded locations only');
+    }
+    
+    // CRITICAL: Update passLocations state with new hunting stands data + hardcoded mapping
+    setPassLocations(locations);
+    
+    console.log("✅ FINAL passLocations object:", locations);
+    console.log("✅ Available pass names:", Object.keys(locations));
+    
+    // Recalculate distance if we have user location and this is the current pass
+    if (userLocation && currentHunt.passName && locations[currentHunt.passName]) {
+      const currentPassLocation = locations[currentHunt.passName];
+      const distance = calculateDistance(userLocation, currentPassLocation);
+      const bearing = calculateBearing(userLocation, currentPassLocation);
+      setDistanceToPass(distance);
+      setDirectionToPass(bearing);
+      console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
     }
   }, [huntingStands, userLocation, currentHunt.passName]);
 
