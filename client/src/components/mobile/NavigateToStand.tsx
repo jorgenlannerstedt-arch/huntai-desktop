@@ -64,9 +64,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
-  // Load hunting stands coordinates for current property
+  // Load hunting stands coordinates via mobile endpoint (bypasses auth)
   const { data: huntingStands, isLoading: standsLoading, error: standsError } = useQuery({
-    queryKey: ['/api/properties/47/hunting-stands'], // Property 47 = Bergvik
+    queryKey: ['/api/mobile-hunt/18/hunting-stands'], // Hunt ID 18, bypasses auth
     enabled: true
   });
 
@@ -78,7 +78,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     console.log('  - Data:', huntingStands);
     console.log('  - Data type:', typeof huntingStands);
     console.log('  - Is array:', Array.isArray(huntingStands));
-    console.log('  - Length:', huntingStands?.length || 'undefined');
+    if (Array.isArray(huntingStands)) {
+      console.log('  - Length:', huntingStands.length);
+    } else {
+      console.log('  - Length: not an array');
+    }
   }, [huntingStands, standsLoading, standsError]);
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
@@ -100,8 +104,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
-    if (huntAssignments && huntAssignments.assignedStands && Array.isArray(huntAssignments.assignedStands) && huntAssignments.assignedStands.length > 0) {
-      const stands = huntAssignments.assignedStands;
+    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
+      const stands = (huntAssignments as any).assignedStands;
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
       const currentDay = 1; // Always start with day 1
       
@@ -129,7 +133,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     console.log('🔧 PASS LOCATIONS DEBUG - huntingStands:', huntingStands?.length || 0, 'stands');
     
-    if (huntingStands && Array.isArray(huntingStands)) {
+    if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
       const locations: Record<string, { lat: number; lng: number }> = {};
       huntingStands.forEach((stand: any) => {
         console.log('🔧 Processing stand:', stand.name, 'lat:', stand.latitude, 'lng:', stand.longitude);

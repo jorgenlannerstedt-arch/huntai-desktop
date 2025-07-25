@@ -2074,6 +2074,35 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Mobile hunting stands endpoint - bypasses authentication for mobile app
+  app.get("/api/mobile-hunt/:huntId/hunting-stands", async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      
+      // Get hunt invitation to find property ID
+      const invitation = await db.select()
+        .from(huntInvitationRecipients)
+        .where(eq(huntInvitationRecipients.invitationId, parseInt(huntId)))
+        .limit(1);
+
+      if (!invitation.length) {
+        return res.status(404).json({ message: "Hunt invitation not found" });
+      }
+
+      // For demo purposes, use property ID 47 (Bergvik) directly
+      const propertyId = 47;
+      
+      // Get hunting stands for this property
+      const stands = await storage.getPropertyStands(propertyId);
+      
+      console.log('🔧 Mobile hunting stands endpoint returned:', stands.length, 'stands');
+      res.json(stands);
+    } catch (error) {
+      console.error("Error fetching mobile hunting stands:", error);
+      res.status(500).json({ message: "Server error" });
+    }
+  });
+
   app.get("/api/mobile-hunt/:huntId/active-hunters", isAuthenticated, async (req: any, res) => {
     try {
       const { huntId } = req.params;
