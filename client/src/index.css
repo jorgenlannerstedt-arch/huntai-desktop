@@ -74,6 +74,22 @@
   animation: slide-in-left 0.3s ease-out;
 }
 
+/* Slide up animation for menu */
+@keyframes slide-up {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
 /* Slide in from right animation for shot detection */
 @keyframes slide-in-right {
   0% {
