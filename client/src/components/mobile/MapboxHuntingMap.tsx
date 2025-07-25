@@ -1089,7 +1089,7 @@ export default function MapboxHuntingMap({
       }
 
       // Legacy hunting stands - only show if no passLocation provided (keeping for compatibility)
-      if (property.huntingStands && !hideCurrentStand && !passLocation) {
+      if (property.huntingStands && !passLocation) {
         property.huntingStands.forEach((stand: any) => {
           // Only show current assigned pass with orange marker matching button color
           if (stand.name === passName) {
