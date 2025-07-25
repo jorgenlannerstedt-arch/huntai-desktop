@@ -52,7 +52,7 @@ export default function NewPassForm() {
         title: "Pass valt",
         description: `Du har valt pass: ${selectedPass.name}`,
       });
-      setLocation('/navigate-to-stand?menu=open');
+      setLocation('/navigate-to-stand');
     }
   };
 
