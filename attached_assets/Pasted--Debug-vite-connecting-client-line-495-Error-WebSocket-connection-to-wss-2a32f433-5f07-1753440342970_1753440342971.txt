@@ -1,0 +1,98 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=k9QnilwlGinO' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=k9QnilwlGinO
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 290)
+[Log] Router component rendered (App.tsx, line 54)
+[Error] ReferenceError: Can't find variable: huntingStandsQuery
+	(anonym funktion) (NavigateToStand.tsx:643)
+	NavigateToStand (NavigateToStand.tsx:650)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	mountIndeterminateComponent (chunk-RPCDYKBN.js:14926)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18678:98)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)
+[Log] App component rendered (App.tsx, line 290)
+[Log] Router component rendered (App.tsx, line 54)
+[Error] ReferenceError: Can't find variable: huntingStandsQuery
+	(anonym funktion) (NavigateToStand.tsx:643)
+	NavigateToStand (NavigateToStand.tsx:650)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	mountIndeterminateComponent (chunk-RPCDYKBN.js:14926)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	recoverFromConcurrentError (chunk-RPCDYKBN.js:18736)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18684)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)
+[Error] The above error occurred in the <NavigateToStand> component:
+
+NavigateToStand@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/components/mobile/NavigateToStand.tsx:28:53
+NavigateToStandPage
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:20
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:379:25
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-5AJU3CG7.js:38:52
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:66:12
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+	logCapturedError (chunk-RPCDYKBN.js:14032)
+	(anonym funktion) (chunk-RPCDYKBN.js:14052)
+	callCallback (chunk-RPCDYKBN.js:11248)
+	commitUpdateQueue (chunk-RPCDYKBN.js:11265)
+	commitLayoutEffectOnFiber (chunk-RPCDYKBN.js:17093)
+	commitLayoutMountEffects_complete (chunk-RPCDYKBN.js:17980)
+	commitLayoutEffects_begin (chunk-RPCDYKBN.js:17969)
+	commitLayoutEffects (chunk-RPCDYKBN.js:17920)
+	commitRootImpl (chunk-RPCDYKBN.js:19353)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	finishConcurrentRender (chunk-RPCDYKBN.js:18760)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18718)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)
+[Error] ReferenceError: Can't find variable: huntingStandsQuery
+	commitRootImpl (chunk-RPCDYKBN.js:19413)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	finishConcurrentRender (chunk-RPCDYKBN.js:18760)
+	performConcurrentWorkOnRoot (chunk-RPCDYKBN.js:18718)
+	workLoop (chunk-RPCDYKBN.js:197)
+	flushWork (chunk-RPCDYKBN.js:176)
+	performWorkUntilDeadline (chunk-RPCDYKBN.js:384)

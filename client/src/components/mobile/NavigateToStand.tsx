@@ -808,7 +808,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           hideCurrentStand={activeMode}
           passLocation={(() => {
             // Wait for hunting stands data to load before attempting pass location lookup
-            if (huntingStandsQuery.isLoading || !huntingStandsQuery.data || Object.keys(passLocations).length === 0) {
+            if (standsLoading || !huntingStands || Object.keys(passLocations).length === 0) {
               console.log('🔧 SKIPPING passLocation - hunting stands loading or passLocations not ready');
               return null;
             }
