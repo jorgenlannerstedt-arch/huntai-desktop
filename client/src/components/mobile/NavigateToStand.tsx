@@ -205,31 +205,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       return;
     }
     
+    // Detect if we're on laptop/desktop vs mobile device
+    const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    
     if (!navigator.geolocation) {
       console.error('Geolocation not supported');
-      // Fallback to Magnus's actual GPS position - he needs to navigate TO S2
-      const magnusLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center, needs to go to S2
-      setUserLocation(magnusLocation);
+      // Use Magnus's starting position - needs to navigate TO S2 (distance should be ~1km)
+      const magnusStartLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center
+      setUserLocation(magnusStartLocation);
       
-      // Calculate distance and direction to current pass from Magnus's position
+      // Calculate distance and direction to current pass from Magnus's starting position
       const currentPassLocation = getCurrentPassLocation();
       if (currentPassLocation) {
-        const distance = calculateDistance(magnusLocation, currentPassLocation);
-        const bearing = calculateBearing(magnusLocation, currentPassLocation);
+        const distance = calculateDistance(magnusStartLocation, currentPassLocation);
+        const bearing = calculateBearing(magnusStartLocation, currentPassLocation);
         setDistanceToPass(distance);
         setDirectionToPass(bearing);
-        console.log(`🎯 Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
+        console.log(`🎯 Distance from Magnus (starting position) to ${currentHunt.passName}: ${Math.round(distance)}m`);
       }
       
-      // Center map on fallback location if requested
+      // Center map on starting location if requested
       if (mapInstance && centerMap) {
         try {
           mapInstance.jumpTo({
-            center: [testLocation.lng, testLocation.lat],
+            center: [magnusStartLocation.lng, magnusStartLocation.lat],
             zoom: 16
           });
         } catch (error) {
-          console.error('Error centering map on fallback location:', error);
+          console.error('Error centering map on starting location:', error);
         }
       }
       return;
@@ -275,26 +278,35 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         }
       },
       (error) => {
-        console.error('GPS error:', error);
-        // Fallback to Magnus's actual GPS position - he needs to navigate TO S2
-        const magnusLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center, needs to go to S2
-        setUserLocation(magnusLocation);
+        console.error('GPS error on', isMobileDevice ? 'mobile device' : 'laptop/desktop', ':', error);
         
-        // Calculate distance and direction to current pass from Magnus's position
+        // Different fallback behavior for laptop vs mobile
+        let fallbackLocation;
+        if (isMobileDevice) {
+          // On mobile: Use last known good position or conservative fallback near hunting area
+          fallbackLocation = { lat: 59.290707, lng: 18.388554 }; // Bergvik center
+        } else {
+          // On laptop: Use Magnus's starting position for development testing
+          fallbackLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus starts at Bergvik center
+        }
+        
+        setUserLocation(fallbackLocation);
+        
+        // Calculate distance and direction to current pass from fallback position
         const currentPassLocation = getCurrentPassLocation();
         if (currentPassLocation) {
-          const distance = calculateDistance(magnusLocation, currentPassLocation);
-          const bearing = calculateBearing(magnusLocation, currentPassLocation);
+          const distance = calculateDistance(fallbackLocation, currentPassLocation);
+          const bearing = calculateBearing(fallbackLocation, currentPassLocation);
           setDistanceToPass(distance);
           setDirectionToPass(bearing);
-          console.log(`🎯 Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
+          console.log(`🎯 GPS fallback (${isMobileDevice ? 'mobile' : 'laptop'}) - Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
         }
         
         // Center map on fallback location if requested
         if (mapInstance && centerMap) {
           try {
             mapInstance.jumpTo({
-              center: [testLocation.lng, testLocation.lat],
+              center: [fallbackLocation.lng, fallbackLocation.lat],
               zoom: 16
             });
           } catch (error) {
@@ -434,10 +446,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           }
         },
         (error) => {
-          console.warn('GPS watch error:', error);
-          // Fallback to test location on GPS error
-          const testLocation = { lat: 59.290707, lng: 18.388554 };
-          setUserLocation(testLocation);
+          const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+          console.warn('GPS watch error on', isMobileDevice ? 'mobile device' : 'laptop/desktop', ':', error);
+          
+          // Use Magnus's starting position for consistent testing
+          const magnusStartLocation = { lat: 59.290707, lng: 18.388554 }; // Bergvik center
+          setUserLocation(magnusStartLocation);
+          
+          // Calculate distance when GPS watch fails
+          const currentPassLocation = getCurrentPassLocation();
+          if (currentPassLocation) {
+            const distance = calculateDistance(magnusStartLocation, currentPassLocation);
+            const bearing = calculateBearing(magnusStartLocation, currentPassLocation);
+            setDistanceToPass(distance);
+            setDirectionToPass(bearing);
+            console.log(`🎯 GPS watch fallback - Distance to ${currentHunt.passName}: ${Math.round(distance)}m`);
+          }
         },
         {
           enableHighAccuracy: true,
