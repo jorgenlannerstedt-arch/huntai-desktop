@@ -1341,17 +1341,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         >
           {/* Navbar Top with Logo */}
           <div 
-            className="flex items-center justify-between px-4 py-3 rounded-t-2xl"
+            className="flex items-center justify-between rounded-t-2xl"
             style={{ backgroundColor: '#6B7280' }} // Grey background
           >
-            <img 
-              src={HuntbaseLogo} 
-              alt="Huntbase" 
-              className="h-8 w-auto"
-            />
+            <div className="flex items-center px-3 py-3">
+              <img 
+                src={HuntbaseLogo} 
+                alt="Huntbase" 
+                className="h-8 w-auto ml-1"
+              />
+            </div>
             <button
               onClick={() => setMenuOpen(false)}
-              className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+              className="p-2 mr-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
             >
               <ChevronDown className="w-6 h-6 text-white" />
             </button>
