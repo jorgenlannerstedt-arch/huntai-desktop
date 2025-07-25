@@ -984,8 +984,8 @@ export default function MapboxHuntingMap({
       const passMarkerElement = document.createElement('div');
       passMarkerElement.className = `assigned-pass-marker assigned-pass-${pass.standName}`;
       
-      // Current pass gets orange marker, others get blue
-      const markerColor = isCurrentPass ? '#f97316' : '#3b82f6'; // Orange for current, blue for others
+      // Current pass gets orange marker, others get grey
+      const markerColor = isCurrentPass ? '#f97316' : '#6b7280'; // Orange for current, grey for others
       
       passMarkerElement.innerHTML = `
         <div style="display: flex; flex-direction: column; align-items: center;">
@@ -1017,7 +1017,7 @@ export default function MapboxHuntingMap({
         `))
         .addTo(map.current!);
       
-      console.log('🎯 Added assigned pass marker:', pass.standName, 'at', pass.lat, pass.lng, 'color:', markerColor);
+      console.log('🎯 Added assigned pass marker:', pass.standName, 'at', pass.lat, pass.lng, 'color:', isCurrentPass ? 'orange (current)' : 'grey');
     });
   }, [allAssignedPasses, hideAllPasses, passName]);
 
