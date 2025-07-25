@@ -156,7 +156,7 @@ export default function TheBox({
             <div className="space-y-3">
               <div className="flex items-center justify-between pt-2">
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-300">Avstånd till {passName}:</span>
+                  <span className="text-sm text-gray-300 pt-1">Avstånd till {passName}:</span>
                   <span className="text-5xl font-bold text-orange-400 pt-1">
                     {distanceToPass >= 1000 
                       ? `${(distanceToPass / 1000).toFixed(1)} km` 
