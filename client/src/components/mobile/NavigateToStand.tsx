@@ -61,6 +61,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Menu state
   const [menuOpen, setMenuOpen] = useState(false);
   const [doNotDisturbMode, setDoNotDisturbMode] = useState(false);
+  const [fullScreenSleepMode, setFullScreenSleepMode] = useState(false); // Track when activated from fold-up menu
   
   // Sync doNotDisturbMode with sleepMode state
   useEffect(() => {
@@ -1510,6 +1511,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     const newMode = !doNotDisturbMode;
                     setDoNotDisturbMode(newMode);
                     setSleepMode(newMode); // Connect to existing sleep mode functionality
+                    setFullScreenSleepMode(newMode); // Enable full-screen mode when activated from menu
+                    setMenuOpen(false); // Close the menu
                   }}
                   className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
                     doNotDisturbMode ? 'bg-green-500' : 'bg-gray-400'
@@ -1533,7 +1536,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div 
           className="absolute z-[9999] flex flex-col items-center justify-center"
           style={{
-            height: 'calc(100vh - 80px)',
+            height: fullScreenSleepMode ? '100vh' : 'calc(100vh - 80px)', // Full screen when activated from menu
             width: '100vw',
             top: 0,
             left: 0
@@ -1551,7 +1554,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2">
             <button
-              onClick={() => setSleepMode(false)}
+              onClick={() => {
+                setSleepMode(false);
+                setFullScreenSleepMode(false); // Reset full-screen mode when exiting
+                setDoNotDisturbMode(false); // Also reset menu toggle
+              }}
               className="p-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
             >
               <ChevronUp className="w-8 h-8 text-white" />
