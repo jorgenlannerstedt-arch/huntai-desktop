@@ -58,20 +58,15 @@ export default function HuntMemory() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-orange-900 to-orange-700">
-      {/* Header */}
-      <div className="bg-white/10 backdrop-blur-sm px-4 py-3 flex items-center justify-between">
+    <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
+      {/* Header with just chevron left */}
+      <div className="px-4 py-4">
         <button
           onClick={() => setLocation('/navigate-to-stand')}
-          className="flex items-center space-x-2 text-white hover:text-gray-200 transition-colors"
+          className="text-white hover:text-gray-200 transition-colors"
         >
-          <ChevronLeft className="w-6 h-6" />
-          <span style={{ fontFamily: 'Rockwell, serif' }}>Tillbaka</span>
+          <ChevronLeft className="w-7 h-7" />
         </button>
-        <h1 className="text-lg font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
-          Skapa Jaktminne
-        </h1>
-        <div className="w-16"></div>
       </div>
 
       {/* Content */}
