@@ -136,6 +136,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     ] as Array<{ standName: string; description: string; day?: number }> // From hunt invitation
   });
 
+  // Check for selected pass from localStorage on component mount
+  useEffect(() => {
+    const savedPass = localStorage.getItem('selectedPass');
+    if (savedPass) {
+      try {
+        const passData = JSON.parse(savedPass);
+        console.log('📋 Using selected pass from localStorage:', passData.name);
+        setCurrentHunt(prev => ({
+          ...prev,
+          passName: passData.name
+        }));
+      } catch (error) {
+        console.error('Error parsing selected pass from localStorage:', error);
+      }
+    }
+  }, []);
+
   // Update hunt data when assignments are loaded
   useEffect(() => {
     if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
@@ -146,17 +163,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       // Count passes for current day only
       const passesForCurrentDay = stands.filter((s: any) => (s.day || 1) === currentDay);
       
+      // Check if there's a selected pass from localStorage to preserve
+      const savedPass = localStorage.getItem('selectedPass');
+      let selectedPassName = passesForCurrentDay[0]?.standName || "";
+      
+      if (savedPass) {
+        try {
+          const passData = JSON.parse(savedPass);
+          selectedPassName = passData.name;
+          console.log('📋 Preserving selected pass from menu:', selectedPassName);
+        } catch (error) {
+          console.error('Error parsing selected pass:', error);
+        }
+      }
+      
       setCurrentHunt(prev => ({
         ...prev,
         assignedStands: stands,
         totalPasses: passesForCurrentDay.length, // Passes for current day, not total
         totalDays: uniqueDays.length,
-        passName: passesForCurrentDay[0]?.standName || "", // First pass for day 1
+        passName: selectedPassName, // Use selected pass or first pass for day 1
         currentDay: currentDay,
         currentPassIndex: 0 // Reset to first pass
       }));
       
-      console.log('✅ Hunt updated - currentPassIndex:', 0, 'passName:', passesForCurrentDay[0]?.standName);
+      console.log('✅ Hunt updated - currentPassIndex:', 0, 'passName:', selectedPassName);
       console.log('✅ Magnus\'s assignments for Day 1:', passesForCurrentDay);
       console.log("✅ Loaded authentic hunt assignments:", stands);
       console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);

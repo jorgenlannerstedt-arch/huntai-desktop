@@ -41,6 +41,13 @@ export default function NewPassForm() {
     setSelectedPassId(passId);
     const selectedPass = allPasses.find(p => p.id === passId);
     if (selectedPass) {
+      // Store selected pass in localStorage for persistence
+      localStorage.setItem('selectedPass', JSON.stringify({
+        id: selectedPass.id,
+        name: selectedPass.name,
+        description: selectedPass.description
+      }));
+      
       toast({
         title: "Pass valt",
         description: `Du har valt pass: ${selectedPass.name}`,
