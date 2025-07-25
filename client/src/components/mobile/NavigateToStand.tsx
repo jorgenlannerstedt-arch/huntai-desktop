@@ -70,6 +70,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setDoNotDisturbMode(sleepMode);
   }, [sleepMode]);
 
+  // Check for menu=open URL parameter and automatically open menu
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('menu') === 'open') {
+      setMenuOpen(true);
+      // Clean up URL parameter without causing navigation
+      const newUrl = window.location.pathname;
+      window.history.replaceState({}, '', newUrl);
+    }
+  }, []);
+
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({

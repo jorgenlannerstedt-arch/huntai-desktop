@@ -52,7 +52,7 @@ export default function NewPassForm() {
         title: "Pass valt",
         description: `Du har valt pass: ${selectedPass.name}`,
       });
-      setLocation('/navigate-to-stand');
+      setLocation('/navigate-to-stand?menu=open');
     }
   };
 
@@ -61,7 +61,7 @@ export default function NewPassForm() {
       {/* Header with just chevron left */}
       <div className="px-4 py-4">
         <button
-          onClick={() => setLocation('/navigate-to-stand')}
+          onClick={() => setLocation('/navigate-to-stand?menu=open')}
           className="text-white hover:text-gray-200 transition-colors"
         >
           <ChevronLeft className="w-7 h-7" />
