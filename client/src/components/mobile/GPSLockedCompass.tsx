@@ -142,12 +142,12 @@ function GPSLockedCompassComponent({
           />
         </div>
         
-        {/* Distance labels - smaller diagonal text with drop shadow */}
+        {/* Distance labels - positioned directly on the rings */}
         <div 
           className="absolute text-white/80 text-[10px] font-medium pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
           style={{
-            top: -ring200Size * 0.6,
-            left: ring200Size * 0.6,
+            top: -ring200Size * 0.707, // √2/2 for 45-degree diagonal on ring
+            left: ring200Size * 0.707,
             textShadow: '1px 1px 3px rgba(0,0,0,0.9), 0 0 5px rgba(0,0,0,0.7)',
           }}
         >
@@ -156,8 +156,8 @@ function GPSLockedCompassComponent({
         <div 
           className="absolute text-white/80 text-[10px] font-medium pointer-events-none transform -translate-x-1/2 -translate-y-1/2"
           style={{
-            top: -ring100Size * 0.6,
-            left: ring100Size * 0.6,
+            top: -ring100Size * 0.707, // √2/2 for 45-degree diagonal on ring
+            left: ring100Size * 0.707,
             textShadow: '1px 1px 3px rgba(0,0,0,0.9), 0 0 5px rgba(0,0,0,0.7)',
           }}
         >
