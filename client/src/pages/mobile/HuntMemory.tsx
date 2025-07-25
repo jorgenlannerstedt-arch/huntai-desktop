@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { ChevronLeft, Camera, MapPin, Calendar, Target, Weight } from 'lucide-react';
+import { ChevronLeft, Camera, MapPin, Calendar, Target, Crosshair } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,10 +20,8 @@ export default function HuntMemory() {
     date: new Date().toISOString().split('T')[0],
     time: new Date().toTimeString().split(':').slice(0, 2).join(':'),
     location: '',
-    shootingDistance: '',
-    weight: '',
-    weapon: '',
-    ammunition: '',
+    shotLocation: { lat: null as number | null, lng: null as number | null },
+    animalLocation: { lat: null as number | null, lng: null as number | null },
     notes: '',
     images: [] as File[]
   });
@@ -45,6 +43,46 @@ export default function HuntMemory() {
       ...prev,
       images: [...prev.images, ...files]
     }));
+  };
+
+  const getCurrentLocation = (locationType: 'shot' | 'animal') => {
+    if (!navigator.geolocation) {
+      toast({
+        title: "GPS inte stött",
+        description: "Din enhet stöder inte GPS-positionering.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const locationData = { lat: latitude, lng: longitude };
+        
+        setFormData(prev => ({
+          ...prev,
+          [locationType === 'shot' ? 'shotLocation' : 'animalLocation']: locationData
+        }));
+
+        toast({
+          title: "Koordinater sparade",
+          description: `${locationType === 'shot' ? 'Skottplats' : 'Viltplats'} registrerad.`,
+        });
+      },
+      (error) => {
+        toast({
+          title: "GPS-fel",
+          description: "Kunde inte hämta din position. Kontrollera GPS-inställningar.",
+          variant: "destructive"
+        });
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 20000,
+        maximumAge: 60000
+      }
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -75,7 +113,7 @@ export default function HuntMemory() {
           <CardHeader>
             <CardTitle className="flex items-center space-x-2" style={{ fontFamily: 'Rockwell, serif' }}>
               <Camera className="w-5 h-5 text-orange-600" />
-              <span>Dokumentera ditt byte</span>
+              <span>Jaktminne</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -152,6 +190,37 @@ export default function HuntMemory() {
                 </div>
               </div>
 
+              {/* Location Coordinates */}
+              <div>
+                <Label className="text-sm text-gray-600 mb-2 block">Spara koordinater</Label>
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => getCurrentLocation('shot')}
+                    className="flex items-center space-x-2 h-12"
+                  >
+                    <Crosshair className="w-4 h-4" />
+                    <span>Skottplats</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => getCurrentLocation('animal')}
+                    className="flex items-center space-x-2 h-12"
+                  >
+                    <Target className="w-4 h-4" />
+                    <span>Viltplats</span>
+                  </Button>
+                </div>
+                {(formData.shotLocation.lat || formData.animalLocation.lat) && (
+                  <div className="mt-2 text-xs text-green-600">
+                    {formData.shotLocation.lat && <div>✓ Skottplats sparad</div>}
+                    {formData.animalLocation.lat && <div>✓ Viltplats sparad</div>}
+                  </div>
+                )}
+              </div>
+
               {/* Location */}
               <div>
                 <Label htmlFor="location">Plats</Label>
@@ -159,54 +228,8 @@ export default function HuntMemory() {
                   id="location"
                   value={formData.location}
                   onChange={(e) => setFormData({...formData, location: e.target.value})}
-                  placeholder="Pass, område eller koordinater"
+                  placeholder="Pass, område eller beskrivning"
                 />
-              </div>
-
-              {/* Shooting Details */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="shootingDistance">Skjutavstånd (m)</Label>
-                  <Input
-                    type="number"
-                    id="shootingDistance"
-                    value={formData.shootingDistance}
-                    onChange={(e) => setFormData({...formData, shootingDistance: e.target.value})}
-                    placeholder="100"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="weight">Vikt (kg)</Label>
-                  <Input
-                    type="number"
-                    id="weight"
-                    value={formData.weight}
-                    onChange={(e) => setFormData({...formData, weight: e.target.value})}
-                    placeholder="Uppskattat"
-                  />
-                </div>
-              </div>
-
-              {/* Weapon and Ammunition */}
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="weapon">Vapen</Label>
-                  <Input
-                    id="weapon"
-                    value={formData.weapon}
-                    onChange={(e) => setFormData({...formData, weapon: e.target.value})}
-                    placeholder="T.ex. Tikka T3x"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="ammunition">Ammunition</Label>
-                  <Input
-                    id="ammunition"
-                    value={formData.ammunition}
-                    onChange={(e) => setFormData({...formData, ammunition: e.target.value})}
-                    placeholder="Kaliber och kultyp"
-                  />
-                </div>
               </div>
 
               {/* Notes */}
@@ -229,6 +252,11 @@ export default function HuntMemory() {
               >
                 Spara jaktminne
               </Button>
+              
+              {/* Help text */}
+              <p className="text-center text-sm text-gray-500 mt-3">
+                Se mer detaljer på www.huntbase.se
+              </p>
             </form>
           </CardContent>
         </Card>
