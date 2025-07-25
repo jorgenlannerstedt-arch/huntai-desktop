@@ -1,35 +1,52 @@
 import { useState } from 'react';
-import { ChevronLeft, MapPin, Clock, Users } from 'lucide-react';
+import { ChevronLeft, Search } from 'lucide-react';
 import { useLocation } from 'wouter';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useQuery } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
+
+interface Pass {
+  id: number;
+  name: string;
+  description?: string;
+}
 
 export default function NewPassForm() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  
-  const [formData, setFormData] = useState({
-    passName: '',
-    coordinates: '',
-    timeSlot: '',
-    description: '',
-    maxHunters: '1',
-    difficulty: 'medium'
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedPassId, setSelectedPassId] = useState<number | null>(null);
+
+  // Fetch all hunting stands from the system
+  const { data: huntingStands } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/hunting-stands'],
+    enabled: true
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: Submit to backend
-    toast({
-      title: "Pass registrerat",
-      description: `${formData.passName} har lagts till i systemet.`,
-    });
-    setLocation('/navigate-to-stand');
+  // Convert hunting stands to pass format and sort alphabetically
+  const allPasses: Pass[] = (huntingStands || [])
+    .map((stand: any) => ({
+      id: stand.id,
+      name: stand.name,
+      description: stand.description
+    }))
+    .sort((a: Pass, b: Pass) => a.name.localeCompare(b.name, 'sv'));
+
+  // Filter passes based on search term
+  const filteredPasses = allPasses.filter(pass =>
+    pass.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const handlePassSelection = (passId: number) => {
+    setSelectedPassId(passId);
+    const selectedPass = allPasses.find(p => p.id === passId);
+    if (selectedPass) {
+      toast({
+        title: "Pass valt",
+        description: `Du har valt pass: ${selectedPass.name}`,
+      });
+      setLocation('/navigate-to-stand');
+    }
   };
 
   return (
@@ -44,103 +61,61 @@ export default function NewPassForm() {
         </button>
       </div>
 
-      {/* Content */}
-      <div className="p-4 space-y-4">
-        <Card className="bg-white/95 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2" style={{ fontFamily: 'Rockwell, serif' }}>
-              <MapPin className="w-5 h-5 text-green-600" />
-              <span>Passdetaljer</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <Label htmlFor="passName">Passnamn *</Label>
-                <Input
-                  id="passName"
-                  value={formData.passName}
-                  onChange={(e) => setFormData({...formData, passName: e.target.value})}
-                  placeholder="T.ex. Tallskogen, Björkdungen"
-                  required
-                />
-              </div>
+      {/* Search Bar */}
+      <div className="p-4">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+          <Input
+            type="text"
+            placeholder="Sök pass..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-10 bg-white text-black"
+          />
+        </div>
+      </div>
 
-              <div>
-                <Label htmlFor="coordinates">GPS-koordinater</Label>
-                <Input
-                  id="coordinates"
-                  value={formData.coordinates}
-                  onChange={(e) => setFormData({...formData, coordinates: e.target.value})}
-                  placeholder="60.1282, 18.6435 eller tryck för att använda nuvarande position"
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="timeSlot">Tidsperiod</Label>
-                <Select value={formData.timeSlot} onValueChange={(value) => setFormData({...formData, timeSlot: value})}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Välj tidsperiod" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="morning">Morgon (06:00-12:00)</SelectItem>
-                    <SelectItem value="afternoon">Eftermiddag (12:00-18:00)</SelectItem>
-                    <SelectItem value="evening">Kväll (18:00-22:00)</SelectItem>
-                    <SelectItem value="allday">Heldag</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label htmlFor="maxHunters">Max antal jägare</Label>
-                <Select value={formData.maxHunters} onValueChange={(value) => setFormData({...formData, maxHunters: value})}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1">1 jägare</SelectItem>
-                    <SelectItem value="2">2 jägare</SelectItem>
-                    <SelectItem value="3">3 jägare</SelectItem>
-                    <SelectItem value="4">4 jägare</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label htmlFor="difficulty">Svårighetsgrad</Label>
-                <Select value={formData.difficulty} onValueChange={(value) => setFormData({...formData, difficulty: value})}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="easy">Lätt - Kort gångavstånd</SelectItem>
-                    <SelectItem value="medium">Medel - Måttlig gångavstånd</SelectItem>
-                    <SelectItem value="hard">Svår - Lång gångavstånd</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div>
-                <Label htmlFor="description">Beskrivning</Label>
-                <Textarea
-                  id="description"
-                  value={formData.description}
-                  onChange={(e) => setFormData({...formData, description: e.target.value})}
-                  placeholder="Beskriv passet, terräng, viltmöjligheter..."
-                  rows={3}
-                />
-              </div>
-
-              <Button 
-                type="submit" 
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                Registrera nytt pass
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
+      {/* Pass List */}
+      <div className="px-4 pb-4">
+        <div className="bg-white rounded-lg overflow-hidden">
+          {filteredPasses.length === 0 ? (
+            <div className="p-4 text-center text-gray-500">
+              Inga pass hittades
+            </div>
+          ) : (
+            <div className="divide-y divide-gray-200">
+              {filteredPasses.map((pass) => (
+                <button
+                  key={pass.id}
+                  onClick={() => handlePassSelection(pass.id)}
+                  className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors text-left"
+                >
+                  <div className="flex-1">
+                    <div className="font-medium text-black">{pass.name}</div>
+                    {pass.description && (
+                      <div className="text-sm text-gray-600 mt-1">{pass.description}</div>
+                    )}
+                  </div>
+                  <div className="ml-4">
+                    <div 
+                      className={`w-6 h-6 rounded-full border-2 transition-colors ${
+                        selectedPassId === pass.id 
+                          ? 'bg-green-600 border-green-600' 
+                          : 'border-gray-300'
+                      }`}
+                    >
+                      {selectedPassId === pass.id && (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
