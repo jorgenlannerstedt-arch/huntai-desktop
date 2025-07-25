@@ -145,15 +145,15 @@ function GPSLockedCompassComponent({
           />
         </div>
         
-        {/* Distance labels - much larger text with debugging */}
+        {/* Distance labels - smaller diagonal text as requested */}
         <div 
           className="absolute text-white font-bold pointer-events-none transform -translate-x-1/2"
           style={{
-            top: -ring200Size - 20,
-            left: 0,
-            fontSize: '18px',
+            top: -ring200Size * 0.7, // Position diagonally
+            left: ring200Size * 0.7,
+            fontSize: '12px', // Smaller size as requested
             color: 'white',
-            textShadow: '2px 2px 4px rgba(0,0,0,0.8), -2px -2px 4px rgba(0,0,0,0.8)',
+            textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
             zIndex: 100,
           }}
         >
@@ -162,11 +162,11 @@ function GPSLockedCompassComponent({
         <div 
           className="absolute text-white font-bold pointer-events-none transform -translate-x-1/2"
           style={{
-            top: -ring100Size - 20,
-            left: 0,
-            fontSize: '16px',
+            top: -ring100Size * 0.7, // Position diagonally  
+            left: ring100Size * 0.7,
+            fontSize: '10px', // Smaller size as requested
             color: 'white', 
-            textShadow: '2px 2px 4px rgba(0,0,0,0.8), -2px -2px 4px rgba(0,0,0,0.8)',
+            textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
             zIndex: 100,
           }}
         >
@@ -268,8 +268,50 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Line to S1 Pass - 200m directional line - hide after arrival confirmation */}
-        {isNavigatingToPass && passLocation && !hasConfirmedArrival && (
+        {/* Navigation Arrow to Current Pass - green arrow pointing to pass location */}
+        {isNavigatingToPass && passLocation && distanceToPass > 0 && !hasConfirmedArrival && (
+          <div
+            className="absolute pointer-events-none"
+            style={{
+              transform: `rotate(${directionToPass}deg)`,
+              transition: 'transform 0.3s ease-out',
+            }}
+          >
+            {/* Green navigation arrow */}
+            <svg 
+              width="40" 
+              height="40" 
+              viewBox="0 0 40 40"
+              className="absolute"
+              style={{
+                left: -20,
+                top: -ring200Size - 10, // Position outside 200m ring
+              }}
+            >
+              <path
+                d="M20 5 L15 15 L20 12 L25 15 Z"
+                fill="#22c55e"
+                stroke="#ffffff"
+                strokeWidth="1"
+              />
+            </svg>
+            
+            {/* Distance display */}
+            <div 
+              className="absolute text-white font-bold text-sm"
+              style={{
+                left: -15,
+                top: -ring200Size - 35,
+                textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
+              }}
+            >
+              {distanceToPass < 1000 ? `${distanceToPass}m` : `${(distanceToPass/1000).toFixed(1)}km`}
+            </div>
+          </div>
+        )}
+        
+        {/* Legacy line to pass - keeping for reference */}
+        {false && isNavigatingToPass && passLocation && !hasConfirmedArrival && (
           <div
             className="absolute pointer-events-none"
             style={{

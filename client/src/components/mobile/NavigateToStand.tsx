@@ -475,17 +475,30 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // DEV button handlers
   const handleDevNearPass = () => {
-    // Move user very close to current pass to trigger arrival detection (5m away)
+    console.log('🎯 DEV: Near Pass button clicked');
     const currentPassLocation = getCurrentPassLocation();
+    
+    if (!currentPassLocation) {
+      console.error('🎯 DEV: No current pass location found for', currentHunt.passName);
+      return;
+    }
+    
+    // Move user very close to current pass to trigger arrival detection (5m away)
     const nearPassLocation = {
       lat: currentPassLocation.lat + 0.00005, // About 5m north of current pass
       lng: currentPassLocation.lng + 0.00002  // About 2m east of current pass
     };
     
+    console.log('🎯 DEV: Moving user from', userLocation, 'to near pass at', nearPassLocation);
+    
     setUserLocation(nearPassLocation);
     setSimulateNearPass(true);
     setIsNearPass(true);
-    setDistanceToPass(5); // Simulate being 5m from pass
+    setIsNavigatingToPass(true); // Enable navigation
+    
+    // Force distance calculation
+    const distance = calculateDistance(nearPassLocation, currentPassLocation);
+    setDistanceToPass(Math.round(distance));
     
     // Update map to show new location
     if (mapInstance) {
@@ -495,7 +508,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       });
     }
     
-    // console.log(`DEV: Moving user near ${currentHunt.passName} pass and simulating arrival`);
+    console.log(`🎯 DEV: Moved user near ${currentHunt.passName} pass, distance: ${Math.round(distance)}m`);
   };
 
   const handleDevActiveHunt = () => {
@@ -681,7 +694,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     if (userLocation && Object.keys(passLocations).length > 0) {
       const currentPassLocation = getCurrentPassLocation();
-      console.log('🎯 DEBUG: Distance calculation - userLocation:', userLocation, 'currentPassLocation:', currentPassLocation);
+      console.log('🎯 DEBUG: Distance calculation - userLocation:', userLocation, 'currentPassLocation:', currentPassLocation, 'passName:', currentHunt.passName);
       
       if (currentPassLocation) {
         const distance = calculateDistance(userLocation, currentPassLocation);
@@ -694,14 +707,22 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         // Check if user is near pass (within 50m)
         setIsNearPass(distance < 50);
+        
+        // Auto-start navigation when we have location data
+        if (!isNavigatingToPass && distance > 50) {
+          setIsNavigatingToPass(true);
+          console.log('🎯 Auto-starting navigation to', currentHunt.passName);
+        }
       } else {
-        console.log('🎯 DEBUG: No current pass location found for:', currentHunt.passName);
+        console.log('🎯 DEBUG: No current pass location found for:', currentHunt.passName, 'available passes:', Object.keys(passLocations));
         setDistanceToPass(0);
         setDirectionToPass(0);
         setIsNearPass(false);
       }
+    } else {
+      console.log('🎯 DEBUG: Missing data - userLocation:', !!userLocation, 'passLocations count:', Object.keys(passLocations).length);
     }
-  }, [userLocation, passLocations, currentHunt.passName]);
+  }, [userLocation, passLocations, currentHunt.passName, isNavigatingToPass]);
 
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
