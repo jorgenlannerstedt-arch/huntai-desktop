@@ -58,14 +58,15 @@ export default function NewPassForm() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
-      {/* Header with just chevron left */}
-      <div className="px-4 py-4">
+      {/* Header with chevron left and title */}
+      <div className="px-4 py-4 flex items-center">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
-          className="text-white hover:text-gray-200 transition-colors"
+          className="text-white hover:text-gray-200 transition-colors mr-3"
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
+        <h1 className="text-white text-lg font-medium">Ange ett nytt pass</h1>
       </div>
 
       {/* Search Bar */}
