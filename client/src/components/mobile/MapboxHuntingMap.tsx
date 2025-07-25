@@ -141,12 +141,13 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
         {/* 100m label - only show when showCompassElements is true */}
         {showCompassElements && (
           <div 
-            className="absolute text-xs text-white font-bold pointer-events-none"
+            className="absolute text-[10px] text-white font-medium pointer-events-none"
             style={{
-              left: `${radius100m * 0.7}px`,
-              top: `-${radius100m * 0.7}px`,
+              left: `${radius100m * 0.6}px`,
+              top: `-${radius100m * 0.6}px`,
               zIndex: 29,
-              textShadow: '1px 1px 2px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8)'
+              textShadow: '1px 1px 3px rgba(0,0,0,0.9), 0 0 5px rgba(0,0,0,0.7)',
+              transform: 'translate(-50%, -50%)'
             }}
           >
             100m
@@ -167,12 +168,13 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
         {/* 200m label - only show when showCompassElements is true */}
         {showCompassElements && (
           <div 
-            className="absolute text-xs text-white font-bold pointer-events-none"
+            className="absolute text-[10px] text-white font-medium pointer-events-none"
             style={{
-              left: `${radius200m * 0.7}px`,
-              top: `-${radius200m * 0.7}px`,
+              left: `${radius200m * 0.6}px`,
+              top: `-${radius200m * 0.6}px`,
               zIndex: 29,
-              textShadow: '1px 1px 2px rgba(0,0,0,0.8), -1px -1px 2px rgba(0,0,0,0.8), 1px -1px 2px rgba(0,0,0,0.8), -1px 1px 2px rgba(0,0,0,0.8)'
+              textShadow: '1px 1px 3px rgba(0,0,0,0.9), 0 0 5px rgba(0,0,0,0.7)',
+              transform: 'translate(-50%, -50%)'
             }}
           >
             200m
