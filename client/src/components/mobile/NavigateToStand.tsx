@@ -694,7 +694,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
       {/* Circular Control Buttons - Above Logo - HIDDEN IN SLEEP MODE - Larger with more separation */}
       {!sleepMode && (
-        <div className="absolute right-4 bottom-24 z-30">
+        <div className="absolute left-4 bottom-24 z-30">
           <div className="flex flex-col space-y-6">
             {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
 

@@ -519,6 +519,12 @@ Background preferences: No SVG illustrations or fallbacks - use custom uploaded 
 Text handling workflow: When user describes text that needs to be changed to another font, remove the original text from the SVG file and implement it as a React component overlay with proper styling. This approach provides better control over typography and prevents visual conflicts between SVG text and React components.
 Design workflow: Import individual assets from Figma and build layouts in Replit for better positioning control - background images separate from interactive elements. This approach provides better responsive design and maintainability than trying to position elements over complete Figma screens.
 
+## User Preferences
+
+- **CRITICAL**: Never change design elements without explicit user permission
+- User wants to maintain control over all UI/UX design decisions
+- Always ask before modifying layouts, positioning, or visual elements
+
 ## Development Reminders
 
 **STABLE ROLLBACK POINT - July 23, 2025:** Project is in excellent stable state with complete wind cone spinning animation, automatic terrain map switching in active mode, enhanced DEV button system, and all core mobile hunting features working. This represents a perfect baseline for future development with wind cone smoothly animating from 0° to real wind direction over 2 seconds, map automatically switching to outdoors terrain when active mode enabled, and dual DEV buttons (purple "[DEV] Near Pass" + orange "[DEV] Active Hunt") for comprehensive testing workflow.
