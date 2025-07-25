@@ -195,8 +195,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     let passName = currentHunt.passName;
     let location = passLocations[passName as keyof typeof passLocations];
     
-    console.log('🎯 getCurrentPassLocation for', passName, '→', location);
+    console.log('🎯 getCurrentPassLocation for', `"${passName}"`, '→', location);
     console.log('🎯 Available passes in passLocations:', Object.keys(passLocations));
+    console.log('🎯 passLocations object has', Object.keys(passLocations).length, 'entries');
     
     if (!location) {
       console.log('❌ CRITICAL: Pass location not found for', passName);
