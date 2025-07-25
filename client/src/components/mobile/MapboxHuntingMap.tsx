@@ -343,6 +343,8 @@ interface MapboxHuntingMapProps {
   hideCurrentStand?: boolean;
   showCompassElements?: boolean;
   passName?: string;
+  allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
+  hideAllPasses?: boolean; // Only hide during active hunt mode
 }
 
 export default function MapboxHuntingMap({ 
@@ -360,7 +362,9 @@ export default function MapboxHuntingMap({
   activeMode = false,
   hideCurrentStand = false,
   showCompassElements = true,
-  passName = "S2" // Will be overridden by props
+  passName = "S2", // Will be overridden by props
+  allAssignedPasses = [], // All assigned passes for the hunter
+  hideAllPasses = false // Only hide during active hunt mode
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -890,8 +894,9 @@ export default function MapboxHuntingMap({
     if (map.current && mapLoaded) {
       addPropertyToMap(bergvikProperty);
       addHuntersToMap(); // Re-enabled with stable approach
+      addAllAssignedPasses(); // Add all assigned passes
     }
-  }, [mapLoaded]); // Only mapLoaded dependency to prevent re-renders
+  }, [mapLoaded, addAllAssignedPasses]); // Add callback dependency
 
 
 
@@ -933,7 +938,10 @@ export default function MapboxHuntingMap({
         map.current.once('style.load', () => {
           if (map.current) {
             addPropertyToMap(bergvikProperty);
-            setTimeout(() => addHuntersToMap(), 100);
+            setTimeout(() => {
+              addHuntersToMap();
+              addAllAssignedPasses();
+            }, 100);
           }
         });
       }
@@ -951,6 +959,68 @@ export default function MapboxHuntingMap({
   }, [hideCurrentStand, mapLoaded]);
 
 
+
+  // Add all assigned passes to map - ALWAYS VISIBLE except during active hunt mode
+  const addAllAssignedPasses = useCallback(() => {
+    if (!map.current || hideAllPasses || allAssignedPasses.length === 0) return;
+
+    console.log('🎯 Adding all assigned passes to map:', allAssignedPasses.length, 'passes');
+
+    // Clean up existing assigned pass markers
+    const existingAssignedMarkers = document.querySelectorAll('.assigned-pass-marker');
+    existingAssignedMarkers.forEach(marker => {
+      let element = marker as Element;
+      while (element && !element.classList.contains('mapboxgl-marker')) {
+        element = element.parentElement!;
+      }
+      if (element) {
+        element.remove();
+      }
+    });
+
+    // Add all assigned passes with distinct styling
+    allAssignedPasses.forEach((pass, index) => {
+      const isCurrentPass = pass.standName === passName;
+      
+      const passMarkerElement = document.createElement('div');
+      passMarkerElement.className = `assigned-pass-marker assigned-pass-${pass.standName}`;
+      
+      // Current pass gets orange marker, others get blue
+      const markerColor = isCurrentPass ? '#f97316' : '#3b82f6'; // Orange for current, blue for others
+      
+      passMarkerElement.innerHTML = `
+        <div style="display: flex; flex-direction: column; align-items: center;">
+          <svg width="28" height="35" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
+            <circle cx="12" cy="9" r="3" fill="white"/>
+          </svg>
+          <div style="
+            color: white;
+            font-family: 'Rockwell', serif;
+            font-size: 9px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
+            text-align: center;
+            margin-top: -2px;
+          ">${pass.standName}</div>
+        </div>
+      `;
+
+      new mapboxgl.Marker({ element: passMarkerElement })
+        .setLngLat([pass.lng, pass.lat])
+        .setPopup(new mapboxgl.Popup().setHTML(`
+          <div class="p-2">
+            <div class="font-bold">${pass.standName}</div>
+            <div class="text-sm text-gray-600">${pass.description}</div>
+            ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Current Pass</div>' : ''}
+          </div>
+        `))
+        .addTo(map.current!);
+      
+      console.log('🎯 Added assigned pass marker:', pass.standName, 'at', pass.lat, pass.lng, 'color:', markerColor);
+    });
+  }, [allAssignedPasses, hideAllPasses, passName]);
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
