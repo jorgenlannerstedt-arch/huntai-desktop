@@ -48,14 +48,14 @@ function Router() {
   // Check if we're on mobile route first to bypass authentication completely
   const currentPath = window.location.pathname;
   if (currentPath === '/mobile') {
-    return <MobileStandalone />;
+    return <MobileDirect />;
   }
   
   return (
     <Switch>
       {/* Unauthenticated routes */}
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={MobileStandalone} />
+      <Route path="/mobile" component={MobileDirect} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/test-tracking">
@@ -128,7 +128,7 @@ function App() {
   
   // Bypass all infrastructure for mobile route to prevent authentication calls
   if (window.location.pathname === '/mobile') {
-    return <MobileStandalone />;
+    return <MobileDirect />;
   }
   
   try {
