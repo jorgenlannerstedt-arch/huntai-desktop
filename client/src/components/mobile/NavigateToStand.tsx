@@ -325,7 +325,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       },
       { 
         enableHighAccuracy: true, 
-        timeout: 20000,
+        timeout: 5000, // Reduce timeout to 5 seconds
         maximumAge: 300000 
       }
     );
@@ -781,6 +781,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🎯 Auto-starting navigation to:', currentHunt.passName);
       setHasStartedNavigation(true);
       setIsNavigatingToPass(true);
+      
+      // Set fallback location immediately to prevent loading screen
+      const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
+      setUserLocation(fallbackLocation);
+      console.log('🎯 Set fallback location immediately:', fallbackLocation);
+      
+      // Then try to get real GPS location
       findMyLocation(true);
     }
   }, [hasStartedNavigation, currentHunt.passName]);
