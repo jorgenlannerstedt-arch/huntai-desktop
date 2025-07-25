@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, MoonIcon } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
@@ -1331,41 +1331,45 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Expandable iOS-style Menu */}
       {menuOpen && (
         <div 
-          className="fixed inset-0 z-[9998] bg-black bg-opacity-50 flex flex-col justify-end"
+          className="fixed inset-0 z-[9998] bg-black bg-opacity-50 flex flex-col"
           onClick={(e) => {
             // Close menu when clicking on backdrop
             if (e.target === e.currentTarget) {
               setMenuOpen(false);
             }
           }}
+          style={{ paddingTop: '80px' }} // Start below navbar
         >
+          {/* Navbar Top with Logo */}
+          <div 
+            className="flex items-center justify-between px-4 py-3 rounded-t-2xl"
+            style={{ backgroundColor: '#6B7280' }} // Grey background
+          >
+            <img 
+              src="/huntbase-logo.png" 
+              alt="Huntbase" 
+              className="h-8 w-auto"
+            />
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
+            >
+              <ChevronDown className="w-6 h-6 text-white" />
+            </button>
+          </div>
+
           {/* Menu Content */}
           <div 
-            className="bg-white rounded-t-xl overflow-hidden animate-slide-up"
+            className="flex-1 overflow-y-auto animate-slide-up rounded-b-2xl pb-4"
             style={{
-              maxHeight: '70vh',
-              backgroundColor: '#EFEDDE'
+              backgroundColor: '#6B7280', // Grey background
+              maxHeight: '60vh'
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Menu Header */}
-            <div className="flex items-center justify-between p-4 border-b border-gray-200">
-              <h2 
-                className="text-lg font-semibold text-black"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                Jaktmeny
-              </h2>
-              <button
-                onClick={() => setMenuOpen(false)}
-                className="p-2 rounded-full hover:bg-black hover:bg-opacity-10 transition-colors"
-              >
-                <ChevronDown className="w-6 h-6 text-black" />
-              </button>
-            </div>
 
             {/* Menu Items List */}
-            <div className="divide-y divide-gray-200">
+            <div className="divide-y divide-gray-400 px-3 pt-4">
               {/* 1. Ange ett nytt pass */}
               <button
                 onClick={() => {
@@ -1373,20 +1377,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // TODO: Navigate to new pass screen
                   console.log('Navigate to: Ange ett nytt pass');
                 }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-100 transition-colors"
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                    <Plus className="w-5 h-5 text-gray-600" />
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <Plus className="w-5 h-5 text-gray-700" />
                   </div>
                   <span 
-                    className="text-base text-black"
+                    className="text-base text-white"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     Ange ett nytt pass
                   </span>
                 </div>
-                <ChevronRight className="w-5 h-5 text-gray-400" />
+                <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
               {/* 2. Skapa Jaktminne */}
@@ -1396,20 +1400,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // TODO: Navigate to hunt memory screen
                   console.log('Navigate to: Skapa Jaktminne');
                 }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-100 transition-colors"
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                    <Camera className="w-5 h-5 text-gray-600" />
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <Camera className="w-5 h-5 text-gray-700" />
                   </div>
                   <span 
-                    className="text-base text-black"
+                    className="text-base text-white"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     Skapa Jaktminne
                   </span>
                 </div>
-                <ChevronRight className="w-5 h-5 text-gray-400" />
+                <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
               {/* 3. Ladda ned Off-line karta */}
@@ -1419,20 +1423,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // TODO: Download offline map
                   console.log('Download offline map');
                 }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-100 transition-colors"
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                    <Download className="w-5 h-5 text-gray-600" />
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <Download className="w-5 h-5 text-gray-700" />
                   </div>
                   <span 
-                    className="text-base text-black"
+                    className="text-base text-white"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     Ladda ned Off-line karta
                   </span>
                 </div>
-                <ChevronRight className="w-5 h-5 text-gray-400" />
+                <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
               {/* 4. Visa tillåtet vilt */}
@@ -1442,49 +1446,77 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   // TODO: Navigate to allowed wildlife screen
                   console.log('Navigate to: Visa tillåtet vilt');
                 }}
-                className="w-full flex items-center justify-between p-4 hover:bg-gray-100 transition-colors"
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                    <List className="w-5 h-5 text-gray-600" />
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <List className="w-5 h-5 text-gray-700" />
                   </div>
                   <span 
-                    className="text-base text-black"
+                    className="text-base text-white"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     Visa tillåtet vilt
                   </span>
                 </div>
-                <ChevronRight className="w-5 h-5 text-gray-400" />
+                <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 5. Stör ej - Toggle Switch */}
-              <div className="w-full flex items-center justify-between p-4">
+              {/* 5. Kontakta jaktledaren */}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  // TODO: Open chat with hunt leader
+                  console.log('Open chat with hunt leader');
+                }}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+              >
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
-                    <MoonIcon className="w-5 h-5 text-gray-600" />
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <MessageCircle className="w-5 h-5 text-gray-700" />
                   </div>
                   <span 
-                    className="text-base text-black"
+                    className="text-base text-white"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
-                    Stör ej
+                    Kontakta jaktledaren
                   </span>
                 </div>
-                {/* iOS-style Toggle Switch */}
+                <ChevronRight className="w-5 h-5 text-gray-300" />
+              </button>
+
+              {/* 6. Stör ej - Expanded Toggle Switch */}
+              <div className="w-full flex items-center justify-between p-6 bg-gray-600 rounded-lg mt-2">
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                    <MoonIcon className="w-6 h-6 text-gray-700" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span 
+                      className="text-lg text-white font-medium"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Stör ej
+                    </span>
+                    <span className="text-sm text-gray-300">
+                      Pausar alla notifikationer
+                    </span>
+                  </div>
+                </div>
+                {/* Larger iOS-style Toggle Switch */}
                 <button
                   onClick={() => {
                     const newMode = !doNotDisturbMode;
                     setDoNotDisturbMode(newMode);
                     setSleepMode(newMode); // Connect to existing sleep mode functionality
                   }}
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    doNotDisturbMode ? 'bg-green-500' : 'bg-gray-300'
+                  className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
+                    doNotDisturbMode ? 'bg-green-500' : 'bg-gray-400'
                   }`}
                 >
                   <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                      doNotDisturbMode ? 'translate-x-6' : 'translate-x-1'
+                    className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
+                      doNotDisturbMode ? 'translate-x-7' : 'translate-x-1'
                     }`}
                   />
                 </button>
