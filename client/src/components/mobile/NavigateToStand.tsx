@@ -966,6 +966,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
             return currentHunt.currentDay > 1 && currentPassIndexInDay === 0 && !isNavigatingToPass;
           })()}
+          isFinalDayComplete={(() => {
+            // Check if we've completed all passes on the final day
+            return currentHunt.currentDay === currentHunt.totalDays && 
+                   currentHunt.currentPassIndex >= currentHunt.assignedStands.length - 1 &&
+                   !isNavigatingToPass;
+          })()}
           onModeSelect={(mode: 'sleep' | 'active') => {
             setSelectedMode(mode);
             if (mode === 'sleep') {

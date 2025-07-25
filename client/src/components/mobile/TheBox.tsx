@@ -20,6 +20,7 @@ interface TheBoxProps {
   onConfirmArrival?: () => void;
   showModeSelection?: boolean;
   isStartingNewDay?: boolean;
+  isFinalDayComplete?: boolean;
 }
 
 export default function TheBox({
@@ -40,7 +41,8 @@ export default function TheBox({
   isNearPass = false,
   onConfirmArrival,
   showModeSelection = false,
-  isStartingNewDay = false
+  isStartingNewDay = false,
+  isFinalDayComplete = false
 }: TheBoxProps) {
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -211,19 +213,37 @@ export default function TheBox({
             </div>
           )}
 
-          {/* Navigation button */}
+          {/* Navigation button or farewell message */}
           {!isNavigatingToPass && (
-            <button
-              onClick={onNavigateToPass}
-              className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors"
-              style={{ 
-                fontFamily: 'Rockwell, serif',
-                paddingTop: '24px', // Move text down 2px more
-                paddingBottom: '18px' // Match arrival confirmation button
-              }}
-            >
-              {isStartingNewDay ? `Starta dag ${currentDay}` : `Navigera till ${passName}`}
-            </button>
+            <>
+              {isFinalDayComplete ? (
+                <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
+                  <div 
+                    className="text-lg text-white text-center leading-relaxed"
+                    style={{ 
+                      fontFamily: 'Rockwell, serif',
+                      paddingTop: '8px'
+                    }}
+                  >
+                    Tack för denna gång! Glöm inte att gå till{' '}
+                    <span className="text-orange-300 font-bold">www.huntbase.se</span>{' '}
+                    för att se dina framsteg.
+                  </div>
+                </div>
+              ) : (
+                <button
+                  onClick={onNavigateToPass}
+                  className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors"
+                  style={{ 
+                    fontFamily: 'Rockwell, serif',
+                    paddingTop: '24px', // Move text down 2px more
+                    paddingBottom: '18px' // Match arrival confirmation button
+                  }}
+                >
+                  {isStartingNewDay ? `Starta dag ${currentDay}` : `Navigera till ${passName}`}
+                </button>
+              )}
+            </>
           )}
         </div>
       </div>
