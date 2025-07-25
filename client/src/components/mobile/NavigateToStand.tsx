@@ -192,18 +192,37 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
-    const location = passLocations[currentHunt.passName as keyof typeof passLocations];
-    console.log('🎯 getCurrentPassLocation for', currentHunt.passName, '→', location);
+    let passName = currentHunt.passName;
+    let location = passLocations[passName as keyof typeof passLocations];
+    
+    console.log('🎯 getCurrentPassLocation for', passName, '→', location);
     console.log('🎯 Available passes in passLocations:', Object.keys(passLocations));
     
     if (!location) {
-      console.log('❌ CRITICAL: Pass location not found for', currentHunt.passName);
-      console.log('🎯 Full passLocations object:', passLocations);
-      console.log('🎯 Searching for exact match in hunting stands...');
+      console.log('❌ CRITICAL: Pass location not found for', passName);
+      
+      // Try removing "S" prefix for hunting stand lookup (S12 → 12, S2 → 2)
+      const withoutPrefix = passName.replace(/^S/, '');
+      if (withoutPrefix !== passName) {
+        console.log('🎯 Trying without S prefix:', withoutPrefix);
+        location = passLocations[withoutPrefix as keyof typeof passLocations];
+        if (location) {
+          console.log('✅ Found with prefix removed:', withoutPrefix, '→', location);
+          return location;
+        }
+      }
       
       // Try to find in original hunting stands data directly
       if (huntingStands && Array.isArray(huntingStands)) {
-        const matchingStand = huntingStands.find((stand: any) => stand.name === currentHunt.passName);
+        // First try exact match
+        let matchingStand = huntingStands.find((stand: any) => stand.name === passName);
+        
+        // If not found, try without S prefix
+        if (!matchingStand && withoutPrefix !== passName) {
+          console.log('🎯 Searching hunting stands for:', withoutPrefix);
+          matchingStand = huntingStands.find((stand: any) => stand.name === withoutPrefix);
+        }
+        
         if (matchingStand) {
           console.log('✅ Found in hunting stands:', matchingStand);
           return {
@@ -211,7 +230,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             lng: matchingStand.longitude
           };
         } else {
-          console.log('❌ Not found in hunting stands either');
+          console.log('❌ Not found in hunting stands either for', passName, 'or', withoutPrefix);
         }
       }
     }
