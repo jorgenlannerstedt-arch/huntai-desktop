@@ -308,9 +308,15 @@ function CompassOverlay({ map, userLocation, passLocation, directionToPass, isNa
 // Get Mapbox token from environment
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 
-// Debug token availability
-if (!MAPBOX_TOKEN) {
-  console.error('❌ MAPBOX TOKEN MISSING - Check .env file for VITE_MAPBOX_ACCESS_TOKEN');
+// Enhanced token debugging
+console.log('🔧 MAPBOX TOKEN DEBUG:');
+console.log('   Token exists:', !!MAPBOX_TOKEN);
+console.log('   Token length:', MAPBOX_TOKEN?.length || 0);
+console.log('   Token prefix:', MAPBOX_TOKEN?.substring(0, 10) || 'none');
+
+if (!MAPBOX_TOKEN || MAPBOX_TOKEN.length < 50) {
+  console.error('❌ MAPBOX TOKEN INVALID - Length:', MAPBOX_TOKEN?.length || 0);
+  console.error('   Expected length: ~89 characters starting with pk.');
 } else {
 
 }
@@ -813,7 +819,8 @@ export default function MapboxHuntingMap({
       return;
     }
     
-    // Set token
+    // Set token ONCE - clear any conflicts from other components
+    console.log('🔧 MapboxHuntingMap setting token, length:', MAPBOX_TOKEN.length);
     mapboxgl.accessToken = MAPBOX_TOKEN;
 
     try {

@@ -14,6 +14,7 @@ import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
 import DogTrackingOverlay from './DogTrackingOverlay';
 
+
 interface NavigateToStandProps {
   onMenuOpen?: () => void;
 }
@@ -137,7 +138,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const bearing = calculateBearing(userLocation, currentPassLocation);
         setDistanceToPass(distance);
         setDirectionToPass(bearing);
-        console.log(`🎯 Distance updated for ${currentHunt.passName}: ${Math.round(distance)}m`);
+        console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
       }
     }
   }, [huntingStands, userLocation, currentHunt.passName]);
@@ -498,16 +499,25 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Handle navigation to pass
   const handleNavigateToPass = () => {
+    console.log('🎯 NAVIGATION BUTTON PRESSED - Starting navigation to', currentHunt.passName);
     setIsNavigatingToPass(true);
     
     // Force distance calculation immediately when navigation starts
     const currentPassLocation = getCurrentPassLocation();
+    console.log('🎯 Current pass location:', currentPassLocation);
+    console.log('🎯 User location:', userLocation);
+    
     if (currentPassLocation && userLocation) {
       const distance = calculateDistance(userLocation, currentPassLocation);
       const bearing = calculateBearing(userLocation, currentPassLocation);
       setDistanceToPass(distance);
       setDirectionToPass(bearing);
-      console.log(`🎯 Navigation started - Distance to ${currentHunt.passName}: ${Math.round(distance)}m`);
+      console.log(`🎯 DISTANCE CALCULATED: ${Math.round(distance)}m to ${currentHunt.passName}`);
+      console.log(`🎯 BEARING CALCULATED: ${Math.round(bearing)}°`);
+    } else {
+      console.log('❌ Cannot calculate distance - missing location data');
+      console.log('   - currentPassLocation:', currentPassLocation);
+      console.log('   - userLocation:', userLocation);
     }
     
     findMyLocation(true);
@@ -1004,6 +1014,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             className="h-10 w-auto"
           />
         </div>
+
+
 
         {/* DEV Buttons - Context Sensitive */}
         <div className="flex gap-2">
