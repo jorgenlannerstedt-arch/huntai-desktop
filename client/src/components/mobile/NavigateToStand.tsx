@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2 } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Navigation } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import mapboxgl from 'mapbox-gl';
@@ -30,6 +30,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Remove debug logging to reduce console spam
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
+  const [hasStartedNavigation, setHasStartedNavigation] = useState(false);
   const [huntMode, setHuntMode] = useState<'waiting' | 'started'>('waiting');
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
@@ -144,6 +145,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     const indexInDay = passesForDay.findIndex(s => s.standName === currentStand.standName);
     return indexInDay + 1;
+  };
+
+  // Helper function to get total passes for current day
+  const getTotalPassesForDay = () => {
+    if (!currentHunt.assignedStands.length) return 1;
+    
+    const currentDay = currentHunt.currentDay;
+    const passesForDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+    return passesForDay.length;
   };
 
   // Check if this is a bird hunt - disable shot alerts for bird hunts
@@ -764,6 +774,68 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
     }
   }, [userLocation, passLocations, currentHunt.passName, isNavigatingToPass]);
+
+  // Show initial navigation screen with "Navigera till [Pass]" button BEFORE going to map
+  if (!hasStartedNavigation) {
+    return (
+      <div className="relative w-full h-screen bg-gray-900 overflow-hidden flex items-center justify-center">
+        <div className="text-center text-white p-6">
+          <div className="mb-8">
+            <h1 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
+              Morgonjakten vid Bergvik
+            </h1>
+            <p className="text-lg mb-4">
+              Dag {currentHunt.currentDay} • Pass {getCurrentPassInDay()} av {getTotalPassesForDay()}
+            </p>
+          </div>
+          
+          <div className="mb-8">
+            <div className="bg-orange-500 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+              <Navigation className="w-10 h-10 text-white" />
+            </div>
+            <h2 className="text-xl font-semibold mb-2">
+              Tilldelat pass: {currentHunt.passName}
+            </h2>
+            <p className="text-gray-300">
+              {currentHunt.assignedStands[currentHunt.currentPassIndex]?.description || 'Såt 1'}
+            </p>
+          </div>
+          
+          <button
+            onClick={() => {
+              console.log('🎯 Starting navigation to:', currentHunt.passName);
+              setHasStartedNavigation(true);
+              setIsNavigatingToPass(true);
+              findMyLocation(true);
+            }}
+            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg py-4 px-6 transition-colors text-lg"
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            Navigera till {currentHunt.passName}
+          </button>
+          
+          <p className="text-gray-400 text-sm mt-4">
+            GPS aktiveras när du trycker navigera
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Loading state while getting GPS and pass data
+  if (!userLocation || Object.keys(passLocations).length === 0) {
+    return (
+      <div className="relative w-full h-screen bg-gray-900 overflow-hidden flex items-center justify-center">
+        <div className="text-center text-white">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-orange-500 mx-auto mb-4"></div>
+          <p className="text-lg font-medium mb-2">Laddar GPS och jaktdata...</p>
+          <p className="text-sm text-gray-300">
+            Pass: {currentHunt.passName} • Dag {currentHunt.currentDay}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
