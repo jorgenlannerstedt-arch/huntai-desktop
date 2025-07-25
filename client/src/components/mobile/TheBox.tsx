@@ -196,7 +196,7 @@ export default function TheBox({
               {hasConfirmedArrival && (
                 <div className="bg-white/10 backdrop-blur-sm p-4 rounded-lg">
                   <div 
-                    className={`text-lg text-white text-center ${huntMode === 'waiting' ? 'breathe' : 'hunt-started-blink'}`}
+                    className={`text-xl text-white text-center ${huntMode === 'waiting' ? 'breathe' : 'hunt-started-blink'}`}
                     style={{ 
                       fontFamily: 'Rockwell, serif',
                       paddingTop: '8px'
