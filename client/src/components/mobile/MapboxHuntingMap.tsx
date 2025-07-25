@@ -664,8 +664,7 @@ export default function MapboxHuntingMap({
       { latitude: 59.306354, longitude: 18.387959 }
     ],
     huntingStands: [
-      // Only show user's assigned pass during this development session
-      { name: passName, latitude: 59.285876, longitude: 18.395489 }
+      // Legacy stands disabled when using passLocation - prevents duplicate markers
     ],
     huntingAreas: [
       {
