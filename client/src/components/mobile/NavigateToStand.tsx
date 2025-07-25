@@ -116,20 +116,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update pass locations when hunting stands are loaded
   useEffect(() => {
+    console.log('🔧 PASS LOCATIONS DEBUG - huntingStands:', huntingStands?.length || 0, 'stands');
+    
     if (huntingStands && Array.isArray(huntingStands)) {
       const locations: Record<string, { lat: number; lng: number }> = {};
       huntingStands.forEach((stand: any) => {
+        console.log('🔧 Processing stand:', stand.name, 'lat:', stand.latitude, 'lng:', stand.longitude);
         if (stand.name && stand.latitude && stand.longitude) {
           locations[stand.name] = {
             lat: stand.latitude,
             lng: stand.longitude
           };
+          console.log('✅ Added location for', stand.name, '→', locations[stand.name]);
         }
       });
       
-      // Update passLocations with real coordinates
+      // CRITICAL: Clear and rebuild passLocations to avoid stale data
+      Object.keys(passLocations).forEach(key => delete passLocations[key]);
       Object.assign(passLocations, locations);
-      console.log("✅ Loaded authentic pass coordinates:", Object.keys(locations));
+      
+      console.log("✅ FINAL passLocations object:", passLocations);
+      console.log("✅ Available pass names:", Object.keys(passLocations));
       
       // Recalculate distance if we have user location and this is the current pass
       if (userLocation && currentHunt.passName && locations[currentHunt.passName]) {
@@ -140,6 +147,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         setDirectionToPass(bearing);
         console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
       }
+    } else {
+      console.log('❌ No hunting stands data available');
     }
   }, [huntingStands, userLocation, currentHunt.passName]);
 
@@ -170,7 +179,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
     const location = passLocations[currentHunt.passName as keyof typeof passLocations];
-    console.log('DEBUG: getCurrentPassLocation for', currentHunt.passName, '→', location, 'available passes:', Object.keys(passLocations));
+    console.log('🎯 getCurrentPassLocation for', currentHunt.passName, '→', location);
+    console.log('🎯 Available passes in passLocations:', Object.keys(passLocations));
+    console.log('🎯 Full passLocations object:', passLocations);
     return location;
   };
 
