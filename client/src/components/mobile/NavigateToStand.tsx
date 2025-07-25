@@ -1331,14 +1331,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Expandable iOS-style Menu */}
       {menuOpen && (
         <div 
-          className="fixed inset-0 z-[9998] bg-black bg-opacity-50 flex flex-col"
+          className="fixed inset-0 z-[9998] bg-black bg-opacity-50 flex flex-col justify-end"
           onClick={(e) => {
             // Close menu when clicking on backdrop
             if (e.target === e.currentTarget) {
               setMenuOpen(false);
             }
           }}
-          style={{ paddingTop: '80px' }} // Start below navbar
+          style={{ paddingBottom: '120px' }} // Leave space at bottom
         >
           {/* Navbar Top with Logo */}
           <div 
@@ -1346,7 +1346,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             style={{ backgroundColor: '#6B7280' }} // Grey background
           >
             <img 
-              src="/huntbase-logo.png" 
+              src={HuntbaseLogo} 
               alt="Huntbase" 
               className="h-8 w-auto"
             />
