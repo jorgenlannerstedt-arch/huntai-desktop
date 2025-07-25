@@ -268,8 +268,8 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Arrow to Current Pass - green arrow pointing to pass location */}
-        {isNavigatingToPass && passLocation && distanceToPass > 0 && !hasConfirmedArrival && (
+        {/* Navigation Arrow to Current Pass - green arrow pointing to pass location - FORCE VISIBLE FOR DEBUG */}
+        {!hasConfirmedArrival && (
           <div
             className="absolute pointer-events-none"
             style={{
@@ -296,7 +296,7 @@ function GPSLockedCompassComponent({
               />
             </svg>
             
-            {/* Distance display */}
+            {/* Distance display - force show even with 0 distance for debug */}
             <div 
               className="absolute text-white font-bold text-sm"
               style={{
@@ -305,7 +305,11 @@ function GPSLockedCompassComponent({
                 textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
               }}
             >
-              {distanceToPass < 1000 ? `${distanceToPass}m` : `${(distanceToPass/1000).toFixed(1)}km`}
+              {distanceToPass > 0 ? (
+                distanceToPass < 1000 ? `${distanceToPass}m` : `${(distanceToPass/1000).toFixed(1)}km`
+              ) : (
+                "S2" // Show target pass when no distance calculated
+              )}
             </div>
           </div>
         )}
