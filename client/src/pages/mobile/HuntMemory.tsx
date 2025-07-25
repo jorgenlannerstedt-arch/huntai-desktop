@@ -192,7 +192,7 @@ export default function HuntMemory() {
 
               {/* Location Coordinates */}
               <div>
-                <Label className="text-sm text-gray-600 mb-2 block">Spara koordinater</Label>
+                <Label className="text-sm text-gray-600 mb-2 block">Om du är på plats, gå till dessa punkter</Label>
                 <div className="grid grid-cols-2 gap-3">
                   <Button
                     type="button"
@@ -223,7 +223,7 @@ export default function HuntMemory() {
 
               {/* Location */}
               <div>
-                <Label htmlFor="location">Plats</Label>
+                <Label htmlFor="location">Alternativ plats (gärna pass)</Label>
                 <Input
                   id="location"
                   value={formData.location}
