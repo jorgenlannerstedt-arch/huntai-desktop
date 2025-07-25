@@ -793,7 +793,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <div className="text-center text-white space-y-6">
           <div className="mb-8">
             <h1 className="text-3xl font-bold mb-2">Navigera till {currentHunt.passName}</h1>
-            <p className="text-lg text-gray-300">Pass: {currentHunt.passName} • Dag {currentHunt.day}</p>
+            <p className="text-lg text-gray-300">Pass: {currentHunt.passName} • Dag {currentHunt.currentDay}</p>
           </div>
           
           <button
