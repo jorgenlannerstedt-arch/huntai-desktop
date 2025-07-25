@@ -1,6 +1,7 @@
 import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useLocation } from 'wouter';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
@@ -22,6 +23,7 @@ interface NavigateToStandProps {
 
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // State management
+  const [, setLocation] = useLocation();
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
@@ -1396,8 +1398,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  // TODO: Navigate to new pass screen
-                  console.log('Navigate to: Ange ett nytt pass');
+                  setLocation('/mobile/new-pass');
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
@@ -1419,8 +1420,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  // TODO: Navigate to hunt memory screen
-                  console.log('Navigate to: Skapa Jaktminne');
+                  setLocation('/mobile/hunt-memory');
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
@@ -1442,8 +1442,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  // TODO: Download offline map
-                  console.log('Download offline map');
+                  setLocation('/mobile/offline-map');
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
@@ -1465,8 +1464,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  // TODO: Navigate to allowed wildlife screen
-                  console.log('Navigate to: Visa tillåtet vilt');
+                  setLocation('/mobile/allowed-wildlife');
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
@@ -1488,8 +1486,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  // TODO: Open chat with hunt leader
-                  console.log('Open chat with hunt leader');
+                  setLocation('/mobile/contact-hunt-leader');
                 }}
                 className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
               >
