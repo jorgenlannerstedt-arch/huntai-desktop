@@ -775,52 +775,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, passLocations, currentHunt.passName, isNavigatingToPass]);
 
-  // Show initial navigation screen with "Navigera till [Pass]" button BEFORE going to map
-  if (!hasStartedNavigation) {
-    return (
-      <div className="relative w-full h-screen bg-gray-900 overflow-hidden flex items-center justify-center">
-        <div className="text-center text-white p-6">
-          <div className="mb-8">
-            <h1 className="text-2xl font-bold mb-2" style={{ fontFamily: 'Rockwell, serif' }}>
-              Morgonjakten vid Bergvik
-            </h1>
-            <p className="text-lg mb-4">
-              Dag {currentHunt.currentDay} • Pass {getCurrentPassInDay()} av {getTotalPassesForDay()}
-            </p>
-          </div>
-          
-          <div className="mb-8">
-            <div className="bg-orange-500 rounded-full w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-              <Navigation className="w-10 h-10 text-white" />
-            </div>
-            <h2 className="text-xl font-semibold mb-2">
-              Tilldelat pass: {currentHunt.passName}
-            </h2>
-            <p className="text-gray-300">
-              {currentHunt.assignedStands[currentHunt.currentPassIndex]?.description || 'Såt 1'}
-            </p>
-          </div>
-          
-          <button
-            onClick={() => {
-              console.log('🎯 Starting navigation to:', currentHunt.passName);
-              setHasStartedNavigation(true);
-              setIsNavigatingToPass(true);
-              findMyLocation(true);
-            }}
-            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg py-4 px-6 transition-colors text-lg"
-            style={{ fontFamily: 'Rockwell, serif' }}
-          >
-            Navigera till {currentHunt.passName}
-          </button>
-          
-          <p className="text-gray-400 text-sm mt-4">
-            GPS aktiveras när du trycker navigera
-          </p>
-        </div>
-      </div>
-    );
-  }
+  // Auto-start navigation when component loads - no initial screen needed
+  useEffect(() => {
+    if (!hasStartedNavigation) {
+      console.log('🎯 Auto-starting navigation to:', currentHunt.passName);
+      setHasStartedNavigation(true);
+      setIsNavigatingToPass(true);
+      findMyLocation(true);
+    }
+  }, [hasStartedNavigation, currentHunt.passName]);
 
   // Loading state while getting GPS and pass data
   if (!userLocation || Object.keys(passLocations).length === 0) {
