@@ -146,9 +146,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         }
       });
       
-      // CRITICAL: Clear and rebuild passLocations to avoid stale data
-      Object.keys(passLocations).forEach(key => delete passLocations[key]);
-      Object.assign(passLocations, locations);
+      // CRITICAL: Update passLocations state with new hunting stands data
+      setPassLocations(locations);
       
       console.log("✅ FINAL passLocations object:", passLocations);
       console.log("✅ Available pass names:", Object.keys(passLocations));
@@ -188,8 +187,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     currentHunt.huntType?.toLowerCase().includes('gås') ||
                     currentHunt.huntType?.toLowerCase().includes('duva');
 
-  // Pass locations (loaded dynamically from hunting property data - NO FALLBACKS)
-  const passLocations = {} as Record<string, { lat: number; lng: number }>;
+  // Pass locations state (loaded dynamically from hunting property data - NO FALLBACKS)
+  const [passLocations, setPassLocations] = useState<Record<string, { lat: number; lng: number }>>({});
 
   // Get current pass location based on currentHunt.passName - ONLY from authentic data
   const getCurrentPassLocation = () => {
