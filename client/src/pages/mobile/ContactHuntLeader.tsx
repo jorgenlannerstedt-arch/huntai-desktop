@@ -137,7 +137,7 @@ export default function ContactHuntLeader() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with just chevron left */}
-      <div className="px-4 py-4">
+      <div className="px-4 pt-5 pb-4">
         <button
           onClick={() => setLocation('/navigate-to-stand')}
           className="text-white hover:text-gray-200 transition-colors"

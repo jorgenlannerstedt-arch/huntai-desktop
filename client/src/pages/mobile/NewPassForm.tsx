@@ -24,13 +24,13 @@ export default function NewPassForm() {
   });
 
   // Convert hunting stands to pass format and sort alphabetically
-  const allPasses: Pass[] = (huntingStands || [])
+  const allPasses: Pass[] = Array.isArray(huntingStands) ? huntingStands
     .map((stand: any) => ({
       id: stand.id,
       name: stand.name,
       description: stand.description
     }))
-    .sort((a: Pass, b: Pass) => a.name.localeCompare(b.name, 'sv'));
+    .sort((a: Pass, b: Pass) => a.name.localeCompare(b.name, 'sv')) : [];
 
   // Filter passes based on search term
   const filteredPasses = allPasses.filter(pass =>
@@ -59,7 +59,7 @@ export default function NewPassForm() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
-      <div className="px-4 py-4 flex items-center">
+      <div className="px-4 pt-5 pb-4 flex items-center">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
           className="text-white hover:text-gray-200 transition-colors mr-3"
