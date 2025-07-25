@@ -1,6 +1,6 @@
 import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Navigation } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { useQuery } from '@tanstack/react-query';
+// Removed useQuery import to prevent authentication calls
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
@@ -58,17 +58,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
 
 
-  // Load hunt assignment data from actual hunt invitation system
-  const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/my-assignments'], // Hunt ID 18 = "Morgonjakten vid Bergvik"
-    enabled: true
-  });
+  // Static hunt data to prevent authentication calls during development
+  const huntAssignments = {
+    assignedStands: [
+      { standName: "S2", description: "Huvudpass vid skogsvägen", day: 1 },
+      { standName: "S12", description: "Mittpass vid åkanten", day: 1 },
+      { standName: "T5", description: "Tilläggspass vid stenmuren", day: 2 }
+    ]
+  };
 
-  // Load hunting stands coordinates for current property
-  const { data: huntingStands } = useQuery({
-    queryKey: ['/api/properties/47/hunting-stands'], // Property 47 = Bergvik
-    enabled: true
-  });
+  const huntingStands = [
+    { id: 1, name: "S2", latitude: 59.287235, longitude: 18.397123 },
+    { id: 2, name: "S12", latitude: 59.289123, longitude: 18.395456 },
+    { id: 3, name: "T5", latitude: 59.291876, longitude: 18.392789 }
+  ];
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
@@ -775,33 +778,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, passLocations, currentHunt.passName, isNavigatingToPass]);
 
-  // Auto-start navigation when component loads - no initial screen needed
+  // Don't auto-start navigation - show initial "Navigera till S2" screen
   useEffect(() => {
-    if (!hasStartedNavigation) {
-      console.log('🎯 Auto-starting navigation to:', currentHunt.passName);
-      setHasStartedNavigation(true);
-      setIsNavigatingToPass(true);
-      
-      // Set fallback location immediately to prevent loading screen
-      const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
-      setUserLocation(fallbackLocation);
-      console.log('🎯 Set fallback location immediately:', fallbackLocation);
-      
-      // Then try to get real GPS location
-      findMyLocation(true);
-    }
-  }, [hasStartedNavigation, currentHunt.passName]);
+    // Set fallback location immediately to prevent loading screen
+    const fallbackLocation = { lat: 59.290707, lng: 18.388554 };
+    setUserLocation(fallbackLocation);
+    console.log('🎯 Set fallback location for initial screen:', fallbackLocation);
+  }, []);
 
-  // Loading state while getting GPS and pass data
-  if (!userLocation || Object.keys(passLocations).length === 0) {
+  // Show initial "Navigera till S2" screen when not yet started
+  if (!hasStartedNavigation) {
     return (
       <div className="relative w-full h-screen bg-gray-900 overflow-hidden flex items-center justify-center">
-        <div className="text-center text-white">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-orange-500 mx-auto mb-4"></div>
-          <p className="text-lg font-medium mb-2">Laddar GPS och jaktdata...</p>
-          <p className="text-sm text-gray-300">
-            Pass: {currentHunt.passName} • Dag {currentHunt.currentDay}
-          </p>
+        <div className="text-center text-white space-y-6">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold mb-2">Navigera till {currentHunt.passName}</h1>
+            <p className="text-lg text-gray-300">Pass: {currentHunt.passName} • Dag {currentHunt.day}</p>
+          </div>
+          
+          <button
+            onClick={() => {
+              console.log('🎯 Starting navigation to:', currentHunt.passName);
+              setHasStartedNavigation(true);
+              setIsNavigatingToPass(true);
+              findMyLocation(true);
+            }}
+            className="px-8 py-4 bg-orange-500 text-white font-bold text-xl rounded-lg hover:bg-orange-600 transition-colors"
+          >
+            Navigera till {currentHunt.passName}
+          </button>
+          
+          <div className="text-sm text-gray-400 max-w-md mx-auto">
+            Tryck för att starta GPS-navigation till din tilldelade pass
+          </div>
         </div>
       </div>
     );
