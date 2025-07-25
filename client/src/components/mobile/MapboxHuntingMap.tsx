@@ -824,11 +824,13 @@ export default function MapboxHuntingMap({
     mapboxgl.accessToken = MAPBOX_TOKEN;
 
     try {
-      // Initialize map
+      // Initialize map - center on pass location if available, otherwise Bergvik
+      const initialCenter = passLocation ? [passLocation.lng, passLocation.lat] : BERGVIK_COORDS;
+      
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
         style: getStyleUrl(mapStyle),
-        center: BERGVIK_COORDS,
+        center: initialCenter,
         zoom: 15, // Start closer for faster initial load
         minZoom: 1,
         maxZoom: 20,
