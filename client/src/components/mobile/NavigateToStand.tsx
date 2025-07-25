@@ -8,7 +8,7 @@ import TheBox from './TheBox';
 // import { ShotDetector } from './ShotDetector';
 // import { useShotDetection } from '../../hooks/useShotDetection';
 import { GPSLockedCompass } from './GPSLockedCompass';
-import HuntbaseLogo from '@assets/Figma/Huntbase_liggande.svg';
+import HuntbaseLogo from '@assets/Figma/hbResurs 3.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
@@ -1338,7 +1338,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               setMenuOpen(false);
             }
           }}
-          style={{ paddingBottom: '120px' }} // Leave space at bottom
         >
           {/* Navbar Top with Logo */}
           <div 
@@ -1360,10 +1359,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
           {/* Menu Content */}
           <div 
-            className="flex-1 overflow-y-auto animate-slide-up rounded-b-2xl pb-4"
+            className="flex-1 overflow-y-auto animate-slide-up pb-4"
             style={{
               backgroundColor: '#6B7280', // Grey background
-              maxHeight: '60vh'
+              minHeight: '70vh'
             }}
             onClick={(e) => e.stopPropagation()}
           >
