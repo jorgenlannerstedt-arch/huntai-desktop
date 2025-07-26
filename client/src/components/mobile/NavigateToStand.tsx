@@ -2280,6 +2280,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             >
               Tryck för att visa aktivitet
             </div>
+            <div 
+              className="text-white text-xs text-center mt-2 opacity-80"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              (endast viktiga meddelanden visas)
+            </div>
           </div>
         </div>
       )}
