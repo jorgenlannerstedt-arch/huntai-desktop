@@ -778,6 +778,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Handle navigation to pass
   const handleNavigateToPass = () => {
     console.log('🎯 NAVIGATION BUTTON PRESSED - Starting navigation to', currentHunt.passName);
+    console.log('🎯 Setting isNavigatingToPass from', isNavigatingToPass, 'to true');
     setIsNavigatingToPass(true);
     
     // Set fixed target pass location when navigation starts - prevents oscillation
@@ -789,6 +790,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     console.log('🎯 Current pass location:', currentPassLocation);
     console.log('🎯 User location:', userLocation);
+    console.log('🎯 After setting - isNavigatingToPass should now be:', true);
     
     if (currentPassLocation && userLocation) {
       const distance = calculateDistance(userLocation, currentPassLocation);

@@ -259,8 +259,9 @@ function GPSLockedCompassComponent({
           </svg>
         </div>
 
-        {/* Navigation Line to S1 Pass - 200m directional line - hide after arrival confirmation */}
+        {/* Navigation Line to Pass - 200m directional line - hide after arrival confirmation */}
         {isNavigatingToPass && passLocation && !hasConfirmedArrival && (
+          console.log('🎯 COMPASS: Rendering navigation arrow - isNavigatingToPass:', isNavigatingToPass, 'passLocation:', passLocation, 'direction:', directionToPass),
           <div
             className="absolute pointer-events-none"
             style={{
@@ -313,7 +314,13 @@ export const GPSLockedCompass = memo(GPSLockedCompassComponent, (prevProps, next
     prevProps.showRings !== nextProps.showRings ||
     prevProps.mapInstance !== nextProps.mapInstance ||
     prevProps.userLocation?.lat !== nextProps.userLocation?.lat ||
-    prevProps.userLocation?.lng !== nextProps.userLocation?.lng;
+    prevProps.userLocation?.lng !== nextProps.userLocation?.lng ||
+    prevProps.isNavigatingToPass !== nextProps.isNavigatingToPass ||
+    prevProps.passLocation?.lat !== nextProps.passLocation?.lat ||
+    prevProps.passLocation?.lng !== nextProps.passLocation?.lng ||
+    prevProps.distanceToPass !== nextProps.distanceToPass ||
+    prevProps.directionToPass !== nextProps.directionToPass ||
+    prevProps.hasConfirmedArrival !== nextProps.hasConfirmedArrival;
   
   // Re-render only if significant heading change or other props changed
   return !significantHeadingChange && !otherPropsChanged;
