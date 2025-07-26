@@ -144,7 +144,7 @@ export default function HuntMemory() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
-      <div className="px-4 pt-5 pb-4 flex items-center">
+      <div className="px-4 pt-6 pb-4 flex items-center">
         <button
           onClick={() => setLocation('/navigate-to-stand')}
           className="text-white hover:text-gray-200 transition-colors mr-3"
