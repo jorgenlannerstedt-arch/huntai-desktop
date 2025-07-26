@@ -121,12 +121,7 @@ export default function AllowedWildlife() {
                 )}
               </div>
 
-              {animal.quota && (
-                <div className="text-sm">
-                  <span className="font-medium">Dagkvot:</span>
-                  <span className="ml-2">Max {animal.quota} djur enligt licens</span>
-                </div>
-              )}
+
             </CardContent>
           </Card>
           ))
