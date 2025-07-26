@@ -274,7 +274,7 @@ export default function PropertyDetailPage() {
   const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
-  const [showWeHuntStands, setShowWeHuntStands] = useState(true);
+  const [showWeHuntAreas, setShowWeHuntAreas] = useState(true);
   const [showHuntingStands, setShowHuntingStands] = useState(true);
   const [showHunts, setShowHunts] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
@@ -395,8 +395,8 @@ export default function PropertyDetailPage() {
     if (property?.center_latitude && property?.center_longitude) {
       return [property.center_latitude, property.center_longitude];
     }
-    // Default to Bergvik coordinates for this property
-    return [60.290707, 18.388554];
+    // Default to Bergvik coordinates for this property  
+    return [59.290707, 18.388554];
   };
 
   const getUniqueSpecies = () => {
@@ -549,7 +549,7 @@ export default function PropertyDetailPage() {
           <div className="w-full h-full">
             <MapContainer
               center={getMapCenter()}
-              zoom={property?.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? 15 : 14}
+              zoom={13}
               className={`w-full h-full ${showSidebar ? 'sidebar-visible' : 'sidebar-hidden'}`}
               style={{ height: '100%' }}
               zoomControl={false}
@@ -652,7 +652,7 @@ export default function PropertyDetailPage() {
               ))}
               
               {/* Area markers when editing OR when area mode is active */}
-              {showWeHuntStands && areas && areas.map((area: any) => {
+              {showWeHuntAreas && areas && areas.map((area: any) => {
                 const coordinates = area.boundaryCoordinates || area.coordinates;
                 if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
                   return null;
@@ -709,8 +709,8 @@ export default function PropertyDetailPage() {
               {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                 <Polygon
                   positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
-                  color={editingBoundary ? "#f97316" : "#dc2626"}
-                  fillColor={editingBoundary ? "#f97316" : "#dc2626"}
+                  color={editingBoundary ? "#f97316" : "#f97316"}
+                  fillColor={editingBoundary ? "#f97316" : "#f97316"}
                   fillOpacity={editingBoundary ? 0.3 : 0.05}
                   weight={3}
                   dashArray={editingBoundary ? "5, 5" : undefined}
@@ -772,7 +772,7 @@ export default function PropertyDetailPage() {
                 />
               )}
               
-              {showWeHuntStands && areas && areas.map((area: any) => {
+              {showWeHuntAreas && areas && areas.map((area: any) => {
                 const coordinates = area.boundaryCoordinates || area.coordinates;
                 if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
                   return null;
@@ -797,8 +797,8 @@ export default function PropertyDetailPage() {
                           setDrawingCoordinates(coordinates);
                           setEditingAreaId(area.id);
                           // Auto-show areas if hidden
-                          if (!showWeHuntStands) {
-                            setShowWeHuntStands(true);
+                          if (!showWeHuntAreas) {
+                            setShowWeHuntAreas(true);
                           }
                           toast({
                             title: "Redigerar område",
@@ -1163,11 +1163,11 @@ export default function PropertyDetailPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Såt</span>
                   <Button
-                    variant={showWeHuntStands ? "default" : "outline"}
+                    variant={showWeHuntAreas ? "default" : "outline"}
                     size="sm"
-                    onClick={() => setShowWeHuntStands(!showWeHuntStands)}
+                    onClick={() => setShowWeHuntAreas(!showWeHuntAreas)}
                   >
-                    {showWeHuntStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                    {showWeHuntAreas ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                   </Button>
                 </div>
                 <div className="flex items-center justify-between">
