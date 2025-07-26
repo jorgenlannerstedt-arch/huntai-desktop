@@ -137,6 +137,19 @@ export const appSettings = pgTable("app_settings", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Map download requests table - for requesting access to hunting property maps
+export const mapDownloadRequests = pgTable("map_download_requests", {
+  id: serial("id").primaryKey(),
+  requesterId: varchar("requester_id").notNull().references(() => users.id),
+  propertyId: integer("property_id").notNull().references(() => huntingProperties.id),
+  message: text("message"), // Optional message from requester
+  status: varchar("status").notNull().default("pending"), // pending, approved, denied
+  approvedBy: varchar("approved_by").references(() => users.id), // hunt leader who approved/denied
+  approvedAt: timestamp("approved_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Chat messages table for friend communication
 export const chatMessages = pgTable("chat_messages", {
   id: serial("id").primaryKey(),
@@ -1178,3 +1191,15 @@ export const insertHuntInvitationRecipientSchema = createInsertSchema(huntInvita
   id: true,
   createdAt: true,
 });
+
+// Map download request schema
+export const insertMapDownloadRequestSchema = createInsertSchema(mapDownloadRequests).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+  approvedBy: true,
+  approvedAt: true,
+});
+
+export type MapDownloadRequest = typeof mapDownloadRequests.$inferSelect;
+export type InsertMapDownloadRequest = z.infer<typeof insertMapDownloadRequestSchema>;

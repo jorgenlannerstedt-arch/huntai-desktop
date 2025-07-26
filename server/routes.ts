@@ -1,10 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertShotLocationSchema } from "@shared/schema";
+import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments } from "@shared/schema";
-import { and, sql, eq } from "drizzle-orm";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties } from "@shared/schema";
+import { and, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
 import { z } from "zod";
@@ -4898,6 +4898,72 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error detecting game contact:", error);
       res.status(500).json({ error: "Failed to detect game contact" });
+    }
+  });
+
+  // Mobile map download request routes
+  app.post('/api/mobile-map-download/search', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { searchTerm } = req.body;
+      
+      if (!searchTerm || searchTerm.trim().length < 2) {
+        return res.status(400).json({ error: "Sökterm måste vara minst 2 tecken" });
+      }
+      
+      const properties = await storage.searchHuntingProperties(searchTerm.trim(), userId);
+      res.json({ properties });
+    } catch (error) {
+      console.error("Error searching hunting properties:", error);
+      res.status(500).json({ error: "Misslyckades att söka jaktmarker" });
+    }
+  });
+
+  app.post('/api/mobile-map-download/request', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const requestData = insertMapDownloadRequestSchema.parse({
+        ...req.body,
+        requesterId: userId,
+      });
+      
+      // Check if request already exists
+      const existingRequest = await storage.getMapDownloadRequest(userId, requestData.propertyId);
+      if (existingRequest && existingRequest.status === 'pending') {
+        return res.status(400).json({ error: "Du har redan en pågående förfrågan för denna jaktmark" });
+      }
+      
+      const request = await storage.createMapDownloadRequest(requestData);
+      res.json({ request });
+    } catch (error) {
+      console.error("Error creating map download request:", error);
+      res.status(500).json({ error: "Misslyckades att skicka förfrågan" });
+    }
+  });
+
+  app.get('/api/mobile-map-download/requests', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      const requests = await db
+        .select({
+          id: mapDownloadRequests.id,
+          propertyId: mapDownloadRequests.propertyId,
+          propertyName: huntingProperties.name,
+          message: mapDownloadRequests.message,
+          status: mapDownloadRequests.status,
+          createdAt: mapDownloadRequests.createdAt,
+          approvedAt: mapDownloadRequests.approvedAt,
+        })
+        .from(mapDownloadRequests)
+        .leftJoin(huntingProperties, eq(mapDownloadRequests.propertyId, huntingProperties.id))
+        .where(eq(mapDownloadRequests.requesterId, userId))
+        .orderBy(desc(mapDownloadRequests.createdAt));
+        
+      res.json({ requests });
+    } catch (error) {
+      console.error("Error fetching map download requests:", error);
+      res.status(500).json({ error: "Misslyckades att hämta förfrågningar" });
     }
   });
 

@@ -23,6 +23,7 @@ import {
   activeHunts,
   hunterAssignments,
   hunterLocations,
+  mapDownloadRequests,
   type User,
   type UpsertUser,
   type Hunt,
@@ -66,6 +67,8 @@ import {
   type InsertHuntInvitation,
   type HuntInvitationRecipient,
   type InsertHuntInvitationRecipient,
+  type MapDownloadRequest,
+  type InsertMapDownloadRequest,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and, or, sql, count, ne, isNull, gte } from "drizzle-orm";
@@ -219,6 +222,13 @@ export interface IStorage {
   validateHuntQRCode(huntId: number, qrCode: string): Promise<boolean>;
   grantTemporaryHuntAccess(huntId: number, userEmail: string, userName: string): Promise<void>;
   generateHuntQRCode(huntId: number): Promise<string>;
+  
+  // Map download request operations
+  searchHuntingProperties(searchTerm: string, requesterId: string): Promise<Array<HuntingProperty & { hasAccess: boolean; pendingRequest: boolean }>>;
+  createMapDownloadRequest(request: InsertMapDownloadRequest): Promise<MapDownloadRequest>;
+  getMapDownloadRequest(requesterId: string, propertyId: number): Promise<MapDownloadRequest | undefined>;
+  approveMapDownloadRequest(requestId: number, approvedBy: string): Promise<MapDownloadRequest>;
+  denyMapDownloadRequest(requestId: number, approvedBy: string): Promise<MapDownloadRequest>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -2476,6 +2486,109 @@ export class DatabaseStorage implements IStorage {
       .limit(1);
 
     return location;
+  }
+
+  // Map download request operations
+  async searchHuntingProperties(searchTerm: string, requesterId: string): Promise<Array<HuntingProperty & { hasAccess: boolean; pendingRequest: boolean }>> {
+    const result = await db.execute(sql`
+      SELECT 
+        hp.*,
+        CASE 
+          WHEN hp.owner_id = ${requesterId} OR pm.user_id IS NOT NULL THEN true
+          ELSE false
+        END as has_access,
+        CASE 
+          WHEN mdr.id IS NOT NULL AND mdr.status = 'pending' THEN true
+          ELSE false
+        END as pending_request
+      FROM hunting_properties hp
+      LEFT JOIN property_members pm ON hp.id = pm.property_id AND pm.user_id = ${requesterId}
+      LEFT JOIN map_download_requests mdr ON hp.id = mdr.property_id AND mdr.requester_id = ${requesterId} AND mdr.status = 'pending'
+      WHERE hp.is_active = true 
+        AND (
+          LOWER(hp.name) LIKE LOWER(${'%' + searchTerm + '%'})
+          OR LOWER(hp.description) LIKE LOWER(${'%' + searchTerm + '%'})
+        )
+      ORDER BY hp.name
+      LIMIT 50
+    `);
+    
+    return result.rows.map((row: any) => {
+      let parsedCoordinates = [];
+      try {
+        if (row.boundary_coordinates) {
+          parsedCoordinates = typeof row.boundary_coordinates === 'string' 
+            ? JSON.parse(row.boundary_coordinates) 
+            : row.boundary_coordinates;
+        }
+      } catch (error) {
+        console.error('Error parsing boundary coordinates for property:', row.id, error);
+        parsedCoordinates = [];
+      }
+      
+      return {
+        id: row.id,
+        ownerId: row.owner_id,
+        name: row.name,
+        description: row.description,
+        boundaryCoordinates: parsedCoordinates,
+        centerLatitude: row.center_latitude,
+        centerLongitude: row.center_longitude,
+        isActive: row.is_active,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+        hasAccess: row.has_access,
+        pendingRequest: row.pending_request,
+      };
+    });
+  }
+
+  async createMapDownloadRequest(request: InsertMapDownloadRequest): Promise<MapDownloadRequest> {
+    const [newRequest] = await db
+      .insert(mapDownloadRequests)
+      .values(request)
+      .returning();
+    return newRequest;
+  }
+
+  async getMapDownloadRequest(requesterId: string, propertyId: number): Promise<MapDownloadRequest | undefined> {
+    const [request] = await db
+      .select()
+      .from(mapDownloadRequests)
+      .where(and(
+        eq(mapDownloadRequests.requesterId, requesterId),
+        eq(mapDownloadRequests.propertyId, propertyId)
+      ))
+      .orderBy(desc(mapDownloadRequests.createdAt));
+    return request;
+  }
+
+  async approveMapDownloadRequest(requestId: number, approvedBy: string): Promise<MapDownloadRequest> {
+    const [request] = await db
+      .update(mapDownloadRequests)
+      .set({
+        status: 'approved',
+        approvedBy,
+        approvedAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(mapDownloadRequests.id, requestId))
+      .returning();
+    return request;
+  }
+
+  async denyMapDownloadRequest(requestId: number, approvedBy: string): Promise<MapDownloadRequest> {
+    const [request] = await db
+      .update(mapDownloadRequests)
+      .set({
+        status: 'denied',
+        approvedBy,
+        approvedAt: new Date(),
+        updatedAt: new Date(),
+      })
+      .where(eq(mapDownloadRequests.id, requestId))
+      .returning();
+    return request;
   }
 
   private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {

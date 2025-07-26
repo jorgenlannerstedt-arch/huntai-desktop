@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
-import { ChevronLeft, Download, MapPin, Wifi, WifiOff, Trash2, CheckCircle, Search, Navigation } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { ChevronLeft, Download, MapPin, Wifi, WifiOff, Trash2, CheckCircle, Search, Navigation, Send } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 
 interface MapArea {
   id: string;
@@ -15,12 +16,25 @@ interface MapArea {
   lastUpdated?: string;
 }
 
+interface HuntingProperty {
+  id: number;
+  name: string;
+  description?: string;
+  hasAccess: boolean;
+  pendingRequest: boolean;
+  centerLatitude?: number;
+  centerLongitude?: number;
+}
+
 export default function OfflineMap() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [searchTerm, setSearchTerm] = useState('');
   const [userLocation, setUserLocation] = useState<{lat: number, lng: number} | null>(null);
+  const [searchResults, setSearchResults] = useState<HuntingProperty[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [requestMessage, setRequestMessage] = useState('');
   
   const [availableAreas] = useState<MapArea[]>([
     // Recommended based on current hunt location
@@ -110,6 +124,86 @@ export default function OfflineMap() {
       window.removeEventListener('offline', handleOnlineStatus);
     };
   }, []);
+
+  // Debounced search function
+  const performSearch = useCallback(async (term: string) => {
+    if (!term.trim() || term.trim().length < 2) {
+      setSearchResults([]);
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const response = await apiRequest('/api/mobile-map-download/search', {
+        method: 'POST',
+        body: JSON.stringify({ searchTerm: term.trim() }),
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setSearchResults(data.properties || []);
+      } else {
+        console.error('Search failed:', response.statusText);
+        setSearchResults([]);
+      }
+    } catch (error) {
+      console.error('Search error:', error);
+      setSearchResults([]);
+    } finally {
+      setIsSearching(false);
+    }
+  }, []);
+
+  // Search on input change with debounce
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      performSearch(searchTerm);
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchTerm, performSearch]);
+
+  const handleRequestAccess = async (property: HuntingProperty) => {
+    try {
+      const response = await apiRequest('/api/mobile-map-download/request', {
+        method: 'POST',
+        body: JSON.stringify({
+          propertyId: property.id,
+          message: requestMessage.trim() || `Hej! Jag skulle vilja ha tillgång till kartan för ${property.name} för jakt. Tack!`
+        }),
+        headers: { 'Content-Type': 'application/json' }
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Förfrågan skickad",
+          description: `Din förfrågan för ${property.name} har skickats till jaktledaren.`,
+          duration: 4000,
+        });
+        
+        // Update the property in search results to show pending request
+        setSearchResults(prev => prev.map(p => 
+          p.id === property.id ? { ...p, pendingRequest: true } : p
+        ));
+        setRequestMessage('');
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Fel",
+          description: errorData.error || "Kunde inte skicka förfrågan.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Request error:', error);
+      toast({
+        title: "Fel",
+        description: "Kunde inte skicka förfrågan. Kontrollera din internetanslutning.",
+        variant: "destructive",
+      });
+    }
+  };
 
   const handleDownload = (area: MapArea) => {
     if (!isOnline) {
@@ -218,33 +312,98 @@ export default function OfflineMap() {
         </div>
       </div>
 
-      {/* Downloaded Maps */}
+      {/* Downloaded Maps - Only Show Bergvik for Now */}
       <div className="p-4 space-y-6">
-        {downloadedAreas.length > 0 ? (
+        <div>
+          <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
+            Nedladdade kartor
+          </h2>
+          <div className="space-y-3">
+            <Card className="bg-white/95 backdrop-blur-sm">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-3 flex-1">
+                    <MapPin className="w-6 h-6 text-blue-600" />
+                    <div className="flex-1">
+                      <h3 className="font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+                        Bergvik Skogsområde
+                      </h3>
+                      <div className="flex items-center space-x-2 text-sm text-gray-600">
+                        <span>124 MB</span>
+                        <span>•</span>
+                        <span className="text-green-600 flex items-center space-x-1">
+                          <CheckCircle className="w-4 h-4" />
+                          <span>Nedladdat 2025-01-24</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      toast({
+                        title: "Karta borttagen",
+                        description: "Bergvik Skogsområde har tagits bort från enheten.",
+                      });
+                    }}
+                    className="text-red-600 hover:text-red-700"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Search Results */}
+        {searchTerm && (
           <div>
             <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-              Nedladdade kartor
+              Sökresultat
             </h2>
-            <div className="space-y-3">
-              {downloadedAreas.map((area) => (
-                <MapAreaCard 
-                  key={area.id} 
-                  area={area} 
-                  onDownload={handleDownload}
-                  onDelete={handleDelete}
-                  isDownloading={downloadingAreas.has(area.id)}
-                />
-              ))}
-            </div>
+            {isSearching ? (
+              <div className="text-center py-8">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white mx-auto mb-4"></div>
+                <p className="text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Söker efter jaktområden...
+                </p>
+              </div>
+            ) : searchResults.length > 0 ? (
+              <div className="space-y-3">
+                {searchResults.map((property) => (
+                  <HuntingPropertyCard
+                    key={property.id}
+                    property={property}
+                    onRequestAccess={handleRequestAccess}
+                    requestMessage={requestMessage}
+                    setRequestMessage={setRequestMessage}
+                  />
+                ))}
+              </div>
+            ) : searchTerm.length >= 2 ? (
+              <div className="text-center py-8">
+                <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-white text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
+                  Inga jaktområden hittades
+                </p>
+                <p className="text-gray-300 text-sm">
+                  Prova att söka med ett annat namn
+                </p>
+              </div>
+            ) : null}
           </div>
-        ) : (
+        )}
+
+        {!searchTerm && (
           <div className="text-center py-8">
-            <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+            <Search className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <p className="text-white text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
-              {searchTerm ? 'Inga områden hittades' : 'Inga nedladdade kartor'}
+              Sök efter jaktområden
             </p>
             <p className="text-gray-300 text-sm">
-              {searchTerm ? 'Prova att söka efter ett annat område' : 'Ladda ned kartor för offline-användning'}
+              Skriv namnet på ett jaktområde för att begära tillgång
             </p>
           </div>
         )}
@@ -253,69 +412,114 @@ export default function OfflineMap() {
   );
 }
 
-// Map Area Card Component
-interface MapAreaCardProps {
-  area: MapArea;
-  onDownload: (area: MapArea) => void;
-  onDelete: (area: MapArea) => void;
-  isDownloading: boolean;
+// Hunting Property Card Component
+interface HuntingPropertyCardProps {
+  property: HuntingProperty;
+  onRequestAccess: (property: HuntingProperty) => void;
+  requestMessage: string;
+  setRequestMessage: (message: string) => void;
 }
 
-function MapAreaCard({ area, onDownload, onDelete, isDownloading }: MapAreaCardProps) {
+function HuntingPropertyCard({ property, onRequestAccess, requestMessage, setRequestMessage }: HuntingPropertyCardProps) {
+  const [showMessageInput, setShowMessageInput] = useState(false);
+  const { toast } = useToast();
+  
   return (
     <Card className="bg-white/95 backdrop-blur-sm">
       <CardContent className="p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3 flex-1">
-            <MapPin className="w-6 h-6 text-blue-600" />
-            <div className="flex-1">
-              <h3 className="font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
-                {area.name}
-              </h3>
-              <div className="flex items-center space-x-2 text-sm text-gray-600">
-                <span>{area.size}</span>
-                {area.isDownloaded && (
-                  <>
-                    <span>•</span>
+        <div className="space-y-3">
+          <div className="flex items-start justify-between">
+            <div className="flex items-start space-x-3 flex-1">
+              <MapPin className="w-6 h-6 text-blue-600 mt-0.5" />
+              <div className="flex-1">
+                <h3 className="font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
+                  {property.name}
+                </h3>
+                {property.description && (
+                  <p className="text-sm text-gray-600 mt-1">
+                    {property.description}
+                  </p>
+                )}
+                <div className="flex items-center space-x-2 text-sm text-gray-500 mt-1">
+                  {property.hasAccess ? (
                     <span className="text-green-600 flex items-center space-x-1">
                       <CheckCircle className="w-4 h-4" />
-                      <span>Nedladdat {area.lastUpdated}</span>
+                      <span>Har tillgång</span>
                     </span>
-                  </>
-                )}
-              </div>
-              
-              {isDownloading && (
-                <div className="mt-2">
-                  <Progress value={Math.random() * 100} className="h-2" />
-                  <p className="text-xs text-gray-500 mt-1">Laddar ned...</p>
+                  ) : property.pendingRequest ? (
+                    <span className="text-orange-600">
+                      Förfrågan skickad
+                    </span>
+                  ) : (
+                    <span className="text-gray-500">
+                      Kräver godkännande
+                    </span>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2">
-            {area.isDownloaded ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onDelete(area)}
-                className="text-red-600 hover:text-red-700"
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
-            ) : (
-              <Button
-                size="sm"
-                onClick={() => onDownload(area)}
-                disabled={isDownloading}
-                className="bg-blue-600 hover:bg-blue-700"
-              >
-                <Download className="w-4 h-4 mr-1" />
-                Ladda ned
-              </Button>
-            )}
-          </div>
+          {!property.hasAccess && !property.pendingRequest && (
+            <div className="space-y-2">
+              {!showMessageInput ? (
+                <Button
+                  size="sm"
+                  onClick={() => setShowMessageInput(true)}
+                  className="w-full bg-blue-600 hover:bg-blue-700"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Skicka förfrågan
+                </Button>
+              ) : (
+                <div className="space-y-2">
+                  <textarea
+                    placeholder={`Hej! Jag skulle vilja ha tillgång till kartan för ${property.name} för jakt. Tack!`}
+                    value={requestMessage}
+                    onChange={(e) => setRequestMessage(e.target.value)}
+                    className="w-full p-2 text-sm border border-gray-300 rounded-md resize-none"
+                    rows={3}
+                  />
+                  <div className="flex space-x-2">
+                    <Button
+                      size="sm"
+                      onClick={() => onRequestAccess(property)}
+                      className="flex-1 bg-blue-600 hover:bg-blue-700"
+                    >
+                      <Send className="w-4 h-4 mr-1" />
+                      Skicka
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setShowMessageInput(false);
+                        setRequestMessage('');
+                      }}
+                    >
+                      Avbryt
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {property.hasAccess && (
+            <Button
+              size="sm"
+              className="w-full bg-green-600 hover:bg-green-700"
+              onClick={() => {
+                toast({
+                  title: "Laddar ned karta",
+                  description: `Startar nedladdning av ${property.name}...`,
+                });
+              }}
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Ladda ned karta
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>
