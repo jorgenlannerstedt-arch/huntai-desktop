@@ -116,14 +116,50 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
-  // Load hunting stands coordinates using standard TanStack Query approach
-  const { data: huntingStands, isLoading: standsLoading, error: standsError } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/hunting-stands'],
-    staleTime: 0,
-    cacheTime: 0,
-    retry: 3,
-    retryDelay: 1000
-  });
+  // Load hunting stands coordinates - with fallback mechanism
+  const [huntingStands, setHuntingStands] = useState<any[]>([]);
+  const [standsLoading, setStandsLoading] = useState(true);
+  const [standsError, setStandsError] = useState<Error | null>(null);
+
+  // Direct fetch as fallback since React Query is failing
+  useEffect(() => {
+    const fetchHuntingStands = async () => {
+      try {
+        setStandsLoading(true);
+        console.log('🔧 DIRECT FETCH: Loading hunting stands...');
+        
+        const response = await fetch('/api/mobile-hunt/18/hunting-stands', {
+          method: 'GET',
+          credentials: 'include',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          }
+        });
+        
+        console.log('🔧 DIRECT FETCH STATUS:', response.status, response.ok);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        console.log('🔧 DIRECT FETCH SUCCESS:', data?.length || 0, 'stands loaded');
+        console.log('🔧 FIRST FEW STANDS:', data?.slice(0, 3));
+        
+        setHuntingStands(data || []);
+        setStandsError(null);
+      } catch (error) {
+        console.error('❌ DIRECT FETCH ERROR:', error);
+        setStandsError(error as Error);
+        setHuntingStands([]);
+      } finally {
+        setStandsLoading(false);
+      }
+    };
+
+    fetchHuntingStands();
+  }, []);
 
 
   // Load allowed wildlife data for this hunt
@@ -311,11 +347,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.log('✅ Added location for', stand.name, '→', locations[stand.name]);
           
           // CRITICAL DEBUG: Log S2 coordinates specifically
-          if (stand.name === 'S2') {
-            console.log('🎯 CRITICAL: S2 coordinates from database:', {
+          if (stand.name === 'S2' || stand.name === '2') {
+            console.log('🎯 CRITICAL: S2/2 coordinates from database:', {
               lat: stand.latitude,
               lng: stand.longitude,
-              name: stand.name
+              name: stand.name,
+              id: stand.id
             });
           }
         } else {
