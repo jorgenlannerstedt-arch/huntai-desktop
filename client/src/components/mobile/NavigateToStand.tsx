@@ -1257,7 +1257,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     {shotFromOther.animalType || "Okänt viltslag"}
                     {shotFromOther.preyDown === false && (
                       <div className="text-sm text-gray-300 font-normal mt-1">
-                        ({shotFromOther.animalType} ligger ej)
+                        (Ligger ej)
                       </div>
                     )}
                   </div>
