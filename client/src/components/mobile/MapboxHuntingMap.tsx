@@ -1224,7 +1224,7 @@ export default function MapboxHuntingMap({
       });
       console.log('🎯 FALLBACK: Showing all hunting stands:', allHuntingStands.length);
     }
-  }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, addTargetPassMarker]);
+  }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, allHuntingStands, addTargetPassMarker]);
 
   // Update markers when any relevant state changes
   useEffect(() => {
@@ -1239,12 +1239,6 @@ export default function MapboxHuntingMap({
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
-    
-    // Don't add hunting stands if we're using assigned passes system
-    if (allAssignedPasses.length > 0) {
-      console.log('🎯 Skipping addPropertyToMap hunting stands - using assigned passes system');
-      return; // Skip entirely to prevent any duplicate markers
-    }
 
     try {
       // Clean up existing S1 markers and labels when hideCurrentStand changes
