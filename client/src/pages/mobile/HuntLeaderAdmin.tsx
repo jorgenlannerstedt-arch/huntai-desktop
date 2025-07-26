@@ -169,23 +169,27 @@ export default function HuntLeaderAdmin() {
           </h2>
           
           {/* Hunter Readiness Status - Top Priority */}
-          <div className="mb-4 p-3 bg-gray-50 rounded-lg border-l-4 border-blue-500">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className={`w-4 h-4 rounded-full ${
+          <div className="mb-4 p-4 bg-gray-50 rounded-lg border-l-4 border-blue-500">
+            <div className="flex items-center justify-between w-full">
+              <div className="flex items-center space-x-3 flex-1">
+                <div className={`w-3 h-3 rounded-full flex-shrink-0 ${
                   allHuntersReady ? 'bg-green-500' : 'bg-red-500'
                 }`} />
-                <span className="text-sm font-semibold text-gray-800">
-                  Jägare på plats vid pass och redo: {huntersReady}/{totalHunters}
+                <div className="flex-1">
+                  <span className="text-sm font-medium text-gray-800 leading-tight">
+                    Jägare på plats vid pass och redo: {huntersReady}/{totalHunters}
+                  </span>
+                </div>
+              </div>
+              <div className="ml-3 flex-shrink-0">
+                <span className={`text-xs px-2 py-1 rounded-full font-medium whitespace-nowrap ${
+                  allHuntersReady 
+                    ? 'bg-green-100 text-green-700' 
+                    : 'bg-red-100 text-red-700'
+                }`}>
+                  {allHuntersReady ? 'Alla redo' : 'Väntar'}
                 </span>
               </div>
-              <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                allHuntersReady 
-                  ? 'bg-green-100 text-green-700' 
-                  : 'bg-red-100 text-red-700'
-              }`}>
-                {allHuntersReady ? 'Alla redo' : 'Väntar'}
-              </span>
             </div>
           </div>
           
