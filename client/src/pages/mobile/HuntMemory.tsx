@@ -143,26 +143,21 @@ export default function HuntMemory() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
-      {/* Header with just chevron left */}
-      <div className="px-4 pt-5 pb-4">
+      {/* Header with chevron left and title */}
+      <div className="px-4 pt-5 pb-4 flex items-center">
         <button
           onClick={() => setLocation('/navigate-to-stand')}
-          className="text-white hover:text-gray-200 transition-colors"
+          className="text-white hover:text-gray-200 transition-colors mr-3"
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
+        <h1 className="text-white text-lg font-medium">Spara ett jaktminne</h1>
       </div>
 
       {/* Content */}
       <div className="p-4 space-y-4">
         <Card className="bg-white/95 backdrop-blur-sm">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2" style={{ fontFamily: 'Rockwell, serif' }}>
-              <Camera className="w-5 h-5 text-orange-600" />
-              <span>Spara ett jaktminne</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+          <CardContent className="p-6">
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Photo Section */}
               <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
