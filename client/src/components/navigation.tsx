@@ -233,7 +233,7 @@ export default function Navigation() {
                         Statistik
                       </a>
                       <a 
-                        href="/settings"
+                        href="/inställningar"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         onClick={() => setIsUserDropdownOpen(false)}
                       >
@@ -427,9 +427,9 @@ export default function Navigation() {
                   </a>
                   
                   <a 
-                    href="/settings"
+                    href="/inställningar"
                     className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                      isActive("/settings") 
+                      isActive("/inställningar") 
                         ? "bg-orange-100 border-orange-200 text-orange-900" 
                         : "border-gray-200 hover:border-orange-300"
                     }`}
