@@ -678,7 +678,7 @@ export default function HuntLeaderAdmin() {
                         <div className="px-3 pb-3 border-t border-gray-200">
                           <div className="mt-3 space-y-2">
                             <div className="text-sm text-gray-600">
-                              Nuvarande pass: <span className="font-medium">{participant.pass}</span>
+                              <span className="font-bold">Nuvarande pass:</span> <span className="font-medium">{participant.pass}</span>
                             </div>
                             
                             <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto">
