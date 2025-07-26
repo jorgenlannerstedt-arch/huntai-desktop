@@ -27,8 +27,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
-  // const [showTextLabels, setShowTextLabels] = useState(true); // REMOVED - always show labels
-  const showTextLabels = true; // Always visible to prevent flickering from state changes
+  const [showTextLabels, setShowTextLabels] = useState(true); // Eye button controls pass visibility
   const lastOrientationUpdate = useRef<number>(0);
   
   // Remove debug logging to reduce console spam
@@ -1038,7 +1037,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           mapStyle={mapStyleType}
           className="absolute inset-0 w-full h-full"
           isNavigatingToPass={isNavigatingToPass}
-          hideCurrentStand={activeMode}
+          hideCurrentStand={false}
           passLocation={(() => {
             // Use targetPassLocation if set (for "Visa pass" navigation), otherwise current pass location
             const location = targetPassLocation || getCurrentPassLocation();
@@ -1047,7 +1046,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           })()}
           distanceToPass={distanceToPass}
           directionToPass={directionToPass}
-          activeMode={activeMode}
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
           passName={(() => {
@@ -1079,7 +1077,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {!sleepMode && (
         <div className="absolute right-4 bottom-24 z-30">
           <div className="flex flex-col space-y-6">
-            {/* Eye Toggle REMOVED - labels always visible to prevent flickering */}
+            {/* Eye Toggle - Controls pass marker visibility */}
+            <button
+              onClick={() => setShowTextLabels(!showTextLabels)}
+              className="w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-100 transition-colors"
+            >
+              {showTextLabels ? (
+                <Eye className="w-7 h-7 text-gray-700" />
+              ) : (
+                <EyeOff className="w-7 h-7 text-gray-700" />
+              )}
+            </button>
 
             {/* Map Style Toggle - Re-enabled with throttling */}
             <button

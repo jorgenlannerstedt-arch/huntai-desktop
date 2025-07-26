@@ -339,12 +339,10 @@ interface MapboxHuntingMapProps {
   passLocation?: {lat: number; lng: number};
   distanceToPass?: number;
   directionToPass?: number;
-  activeMode?: boolean;
-  hideCurrentStand?: boolean;
   showCompassElements?: boolean;
   passName?: string;
   allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
-  hideAllPasses?: boolean; // Legacy prop - now using activeMode instead
+  hundforareData?: Array<{id: number; name: string; lat: number; lng: number; role: string}>;
 }
 
 export default function MapboxHuntingMap({ 
@@ -359,12 +357,10 @@ export default function MapboxHuntingMap({
   passLocation,
   distanceToPass = 0,
   directionToPass = 0,
-  activeMode = false,
-  hideCurrentStand = false,
   showCompassElements = true,
   passName = "S2", // Will be overridden by props
   allAssignedPasses = [], // All assigned passes for the hunter
-  hideAllPasses = false // Only hide during active hunt mode
+  hundforareData = [] // Hundförare data
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -1024,7 +1020,15 @@ export default function MapboxHuntingMap({
   // DISABLED: Old addAllAssignedPasses system - replaced by unified updateAllPassMarkers
   // This was creating conflicts with the target pass marker system
 
-  // Unified pass marker system - handles all pass display logic
+  // Helper function to check if hunter at pass is ready - placeholder for future implementation
+  const checkHunterReadyStatus = useCallback((passName: string): boolean => {
+    // TODO: Connect to real hunter readiness data from hunt leader system
+    // This will check the database for hunters who have pressed "I am ready for the hunt"
+    // For now, return false (no hunters ready)
+    return false;
+  }, []);
+
+  // Simplified pass marker system - always shows all passes, controlled by showLabels
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
@@ -1041,22 +1045,32 @@ export default function MapboxHuntingMap({
     });
 
     // Show target pass marker if we have a specific target (from "Visa pass")
-    if (passLocation && passName && (passName !== 'S2' || activeMode)) {
+    if (passLocation && passName && targetPassName) {
       addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
       console.log('🎯 Showing target pass marker:', passName);
       return; // Only show target pass when navigating
     }
 
-    // Show all assigned passes when NOT in active mode
-    if (!activeMode && allAssignedPasses.length > 0) {
+    // Always show all assigned passes if eye button is enabled (showLabels = true)
+    if (showLabels && allAssignedPasses.length > 0) {
       allAssignedPasses.forEach(pass => {
         const isCurrentPass = pass.standName === passName;
+        // Check if hunter at this pass has pressed "I am ready" - will be connected to real status later
+        const isHunterReady = checkHunterReadyStatus(pass.standName); // Will be implemented with real data
+        
+        let markerColor = '#6b7280'; // Default grey for other passes
+        if (isCurrentPass) {
+          markerColor = '#f97316'; // Orange for current/navigating pass
+        } else if (isHunterReady) {
+          markerColor = '#22c55e'; // Green for hunters who pressed "I am ready"
+        }
+        
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'assigned-pass-marker';
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
             <svg width="28" height="35" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${isCurrentPass ? '#f97316' : '#6b7280'}" stroke="white" stroke-width="2"/>
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
               <circle cx="12" cy="9" r="3" fill="white"/>
             </svg>
             <div style="
@@ -1079,13 +1093,14 @@ export default function MapboxHuntingMap({
               <div class="font-bold">${pass.standName}</div>
               <div class="text-sm text-gray-600">${pass.description}</div>
               ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Current Pass</div>' : ''}
+              ${isHunterReady ? '<div class="text-xs text-green-600 font-bold">Hunter Ready</div>' : ''}
             </div>
           `))
           .addTo(map.current!);
       });
       console.log('🎯 Showing all assigned passes:', allAssignedPasses.length);
     }
-  }, [mapLoaded, passLocation, passName, activeMode, allAssignedPasses, addTargetPassMarker]);
+  }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, addTargetPassMarker, checkHunterReadyStatus]);
 
   // Update markers when any relevant state changes
   useEffect(() => {
