@@ -706,17 +706,23 @@ export default function PropertyDetailPage() {
                 ));
               })}
               
-              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (() => {
-                console.log('🗺️ DEBUG: Rendering boundaries:', {
+              {(() => {
+                console.log('🗺️ DEBUG: Property boundary data check:', {
                   showWeHuntBoundaries,
-                  coordinatesLength: property.boundaryCoordinates.length,
-                  firstCoord: property.boundaryCoordinates[0],
-                  editingBoundary
+                  hasProperty: !!property,
+                  hasBoundaryCoordinates: !!property?.boundaryCoordinates,
+                  boundaryCoordinatesLength: property?.boundaryCoordinates?.length,
+                  hasBoundary_coordinates: !!property?.boundary_coordinates,
+                  boundary_coordinatesLength: property?.boundary_coordinates?.length,
+                  propertyKeys: property ? Object.keys(property) : 'no property'
                 });
-                return true;
+                return showWeHuntBoundaries && property && (
+                  (property.boundaryCoordinates && property.boundaryCoordinates.length > 0) || 
+                  (property.boundary_coordinates && property.boundary_coordinates.length > 0)
+                );
               })() && (
                 <Polygon
-                  positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
+                  positions={(editingBoundary ? drawingCoordinates : (property.boundaryCoordinates || property.boundary_coordinates)) as [number, number][]}
                   color={editingBoundary ? "#ff6600" : "#ff6600"}
                   fillColor={editingBoundary ? "#ff6600" : "#ff6600"}
                   fillOpacity={editingBoundary ? 0.4 : 0.25}
@@ -1164,7 +1170,10 @@ export default function PropertyDetailPage() {
                   <Button
                     variant={showWeHuntBoundaries ? "default" : "outline"}
                     size="sm"
-                    onClick={() => setShowWeHuntBoundaries(!showWeHuntBoundaries)}
+                    onClick={() => {
+                      console.log('🔘 TOGGLE: Markgränser clicked, changing from', showWeHuntBoundaries, 'to', !showWeHuntBoundaries);
+                      setShowWeHuntBoundaries(!showWeHuntBoundaries);
+                    }}
                   >
                     {showWeHuntBoundaries ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                   </Button>
