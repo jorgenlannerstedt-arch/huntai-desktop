@@ -1256,7 +1256,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     onChange={(e) => setSelectedPrey(e.target.value)}
                     className="w-full h-[70px] px-6 py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-2xl leading-tight"
                     style={{ 
-                      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important',
                       lineHeight: '1.3',
                       textOverflow: 'ellipsis',
                       overflow: 'hidden'
