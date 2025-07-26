@@ -155,25 +155,27 @@ export default function HuntLeaderAdmin() {
 
         {/* Participant Management */}
         <div className="bg-white bg-opacity-90 rounded-lg p-4">
-          <h2 
-            className="text-lg font-semibold text-gray-800 mb-4 flex items-center"
-            style={{ fontFamily: 'Rockwell, serif' }}
-          >
-            <Users className="w-5 h-5 mr-2" />
-            Deltagarhantering
-          </h2>
+          <div className="flex items-center justify-between mb-4">
+            <h2 
+              className="text-lg font-semibold text-gray-800 flex items-center"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              <Users className="w-5 h-5 mr-2" />
+              Deltagarhantering
+            </h2>
+            <span className={`text-xs px-3 py-1 rounded-full font-medium ${
+              allHuntersReady 
+                ? 'bg-green-500 text-white' 
+                : 'bg-red-500 text-white'
+            }`}>
+              {allHuntersReady ? 'Alla på plats' : 'Väntar'}
+            </span>
+          </div>
           
           {/* Hunter Readiness Status - Top Priority */}
           <div className="mb-4 p-4 bg-gray-50 rounded-lg">
-            {/* First line: status label and text */}
-            <div className="flex items-center space-x-3 mb-2">
-              <span className={`text-xs px-3 py-1 rounded-full font-medium ${
-                allHuntersReady 
-                  ? 'bg-green-500 text-white' 
-                  : 'bg-red-500 text-white'
-              }`}>
-                {allHuntersReady ? 'Alla på plats' : 'Väntar'}
-              </span>
+            {/* First line: text only since status label is now in header */}
+            <div className="flex items-center mb-2">
               <span className="text-sm font-medium text-gray-800">
                 Jägare på plats vid pass och redo:
               </span>
