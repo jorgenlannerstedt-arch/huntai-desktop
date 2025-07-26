@@ -1404,6 +1404,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           ) : (
             <>
               <button
+                onClick={simulateShotFromOther}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                [DEV] Shot Other
+              </button>
+              <button
+                onClick={simulateShotFromSelf}
+                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                [DEV] Shot Self
+              </button>
+              <button
                 onClick={() => {
                   // Calculate hunt duration if hunt was started
                   let duration = 0;
@@ -1419,20 +1433,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
                 [DEV] Terminate
-              </button>
-              <button
-                onClick={simulateShotFromOther}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Shot Other
-              </button>
-              <button
-                onClick={simulateShotFromSelf}
-                className="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded text-sm font-bold"
-                style={{ fontFamily: 'Rockwell, serif' }}
-              >
-                [DEV] Shot Self
               </button>
 
             </>
