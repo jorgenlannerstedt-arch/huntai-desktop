@@ -342,7 +342,6 @@ interface MapboxHuntingMapProps {
   showCompassElements?: boolean;
   passName?: string;
   allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
-  hundforareData?: Array<{id: number; name: string; lat: number; lng: number; role: string}>;
 }
 
 export default function MapboxHuntingMap({ 
@@ -369,6 +368,8 @@ export default function MapboxHuntingMap({
   const [deviceHeading, setDeviceHeading] = useState<number>(0);
   const userLocationMarkerRef = useRef<mapboxgl.Marker | null>(null);
   const lastMapRotation = useRef<number>(0);
+  const [hideCurrentStand, setHideCurrentStand] = useState(false);
+  const [targetPassName, setTargetPassName] = useState<string | null>(null);
 
   
 
@@ -518,13 +519,10 @@ export default function MapboxHuntingMap({
         labelElement.className = 'hunter-label';
         
         // Different content for Hundförare (no pass) vs others
-        // Hide pass information during active hunt mode
         const labelContent = participant.role === 'Hundförare' 
           ? `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name.split(' ')[0]}</div>`
-          : activeMode 
-            ? `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>`
-            : `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>
-               <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>`;
+          : `<div style="font-size: 12px; font-weight: 500; line-height: 1.1;">${participant.name}</div>
+             <div style="font-size: 10px; opacity: 0.8; line-height: 1.1;">${participant.assignedPass}</div>`;
         
         labelElement.innerHTML = `
           <div style="
@@ -560,7 +558,7 @@ export default function MapboxHuntingMap({
         }
       }
     });
-  }, [currentHunt, showLabels, activeMode]);
+  }, [currentHunt, showLabels]);
 
   // Add user location marker when location is available
   useEffect(() => {
@@ -935,7 +933,7 @@ export default function MapboxHuntingMap({
             addPropertyToMap(bergvikProperty);
             setTimeout(() => {
               addHuntersToMap();
-              addAllAssignedPasses();
+              updateAllPassMarkers();
             }, 100);
           }
         });
