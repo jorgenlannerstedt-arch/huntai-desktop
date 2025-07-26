@@ -291,6 +291,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     const locations: Record<string, { lat: number; lng: number }> = {};
     
     if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
+      console.log('🔧 PROCESSING', huntingStands.length, 'hunting stands from API');
+      
+      // Check for S2 first - hunting stands are stored as numbers, not "S2"
+      const s2Stand = huntingStands.find((stand: any) => stand.name === '2'); // S2 = stand "2" in database
+      if (s2Stand) {
+        console.log('🎯 FOUND S2 (stand "2") in hunting stands:', s2Stand);
+      } else {
+        console.log('❌ S2 (stand "2") NOT FOUND in hunting stands. Available stands:', huntingStands.slice(0, 10).map((s: any) => s.name));
+      }
+      
       huntingStands.forEach((stand: any) => {
         console.log('🔧 Processing stand:', stand.name, 'lat:', stand.latitude, 'lng:', stand.longitude);
         if (stand.name && stand.latitude && stand.longitude) {
@@ -308,6 +318,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               name: stand.name
             });
           }
+        } else {
+          console.log('❌ Skipping invalid stand:', stand);
         }
       });
     } else {
@@ -1058,6 +1070,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             return displayName;
           })()}
           allAssignedPasses={allAssignedPassesWithCoords}
+          allHuntingStands={huntingStands || []} // Pass all 251 hunting stands from property
           hideAllPasses={activeMode} // Hide all passes only during active hunt mode
         />
       )}

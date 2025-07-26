@@ -342,6 +342,7 @@ interface MapboxHuntingMapProps {
   showCompassElements?: boolean;
   passName?: string;
   allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
+  allHuntingStands?: Array<{ id: number; name: string; latitude: number; longitude: number; description?: string }>;
 }
 
 export default function MapboxHuntingMap({ 
@@ -359,6 +360,7 @@ export default function MapboxHuntingMap({
   showCompassElements = true,
   passName = "S2", // Will be overridden by props
   allAssignedPasses = [], // All assigned passes for the hunter
+  allHuntingStands = [], // All hunting stands at the property
   hundforareData = [] // Hundförare data
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -1049,16 +1051,21 @@ export default function MapboxHuntingMap({
       return; // Only show target pass when navigating
     }
 
-    // Always show all assigned passes if eye button is enabled (showLabels = true)
-    if (showLabels && allAssignedPasses.length > 0) {
-      allAssignedPasses.forEach(pass => {
-        const isCurrentPass = pass.standName === passName;
+    // Show ALL hunting stands from the property if eye button is enabled (showLabels = true)
+    if (showLabels && allHuntingStands.length > 0) {
+      console.log('🎯 Showing ALL hunting stands:', allHuntingStands.length);
+      
+      allHuntingStands.forEach(stand => {
+        const isCurrentPass = stand.name === passName;
+        const isAssignedPass = allAssignedPasses.some(ap => ap.standName === stand.name);
         // Check if hunter at this pass has pressed "I am ready" - will be connected to real status later
-        const isHunterReady = checkHunterReadyStatus(pass.standName); // Will be implemented with real data
+        const isHunterReady = checkHunterReadyStatus(stand.name); // Will be implemented with real data
         
         let markerColor = '#6b7280'; // Default grey for other passes
         if (isCurrentPass) {
           markerColor = '#f97316'; // Orange for current/navigating pass
+        } else if (isAssignedPass) {
+          markerColor = '#3b82f6'; // Blue for assigned passes (not current)
         } else if (isHunterReady) {
           markerColor = '#22c55e'; // Green for hunters who pressed "I am ready"
         }
@@ -1067,36 +1074,37 @@ export default function MapboxHuntingMap({
         passMarkerElement.className = 'assigned-pass-marker';
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
-            <svg width="28" height="35" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+            <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
               <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
               <circle cx="12" cy="9" r="3" fill="white"/>
             </svg>
             <div style="
               color: white;
               font-family: 'Rockwell', serif;
-              font-size: 9px;
+              font-size: 8px;
               font-weight: bold;
               text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
               white-space: nowrap;
               text-align: center;
               margin-top: -2px;
-            ">${pass.standName}</div>
+            ">${stand.name}</div>
           </div>
         `;
 
         new mapboxgl.Marker(passMarkerElement)
-          .setLngLat([pass.lng, pass.lat])
+          .setLngLat([stand.longitude, stand.latitude])
           .setPopup(new mapboxgl.Popup().setHTML(`
             <div class="p-2">
-              <div class="font-bold">${pass.standName}</div>
-              <div class="text-sm text-gray-600">${pass.description}</div>
+              <div class="font-bold">${stand.name}</div>
+              <div class="text-sm text-gray-600">${stand.description || 'Hunting stand'}</div>
               ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Current Pass</div>' : ''}
+              ${isAssignedPass ? '<div class="text-xs text-blue-600 font-bold">Assigned Pass</div>' : ''}
               ${isHunterReady ? '<div class="text-xs text-green-600 font-bold">Hunter Ready</div>' : ''}
             </div>
           `))
           .addTo(map.current!);
       });
-      console.log('🎯 Showing all assigned passes:', allAssignedPasses.length);
+      console.log('🎯 Showing all hunting stands:', allHuntingStands.length);
     }
   }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, addTargetPassMarker, checkHunterReadyStatus]);
 
