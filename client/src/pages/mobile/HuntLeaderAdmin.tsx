@@ -174,7 +174,7 @@ export default function HuntLeaderAdmin() {
                   allHuntersReady ? 'bg-green-500' : 'bg-red-500'
                 }`} />
                 <span className="text-sm font-medium text-gray-800 leading-tight">
-                  Jägare på plats vid pass och redo: {huntersReady}/{totalHunters}
+                  Jägare på plats vid pass och redo: <span className="text-lg font-bold">{huntersReady}/{totalHunters}</span>
                 </span>
               </div>
               <div className="ml-3 flex-shrink-0">
