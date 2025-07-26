@@ -1057,15 +1057,12 @@ export default function MapboxHuntingMap({
       
       allHuntingStands.forEach(stand => {
         const isCurrentPass = stand.name === passName;
-        const isAssignedPass = allAssignedPasses.some(ap => ap.standName === stand.name);
         // Check if hunter at this pass has pressed "I am ready" - will be connected to real status later
         const isHunterReady = checkHunterReadyStatus(stand.name); // Will be implemented with real data
         
-        let markerColor = '#6b7280'; // Default grey for other passes
+        let markerColor = '#6b7280'; // Default grey for all passes
         if (isCurrentPass) {
-          markerColor = '#f97316'; // Orange for current/navigating pass
-        } else if (isAssignedPass) {
-          markerColor = '#3b82f6'; // Blue for assigned passes (not current)
+          markerColor = '#f97316'; // Orange for current/navigating pass only
         } else if (isHunterReady) {
           markerColor = '#22c55e'; // Green for hunters who pressed "I am ready"
         }
@@ -1098,7 +1095,6 @@ export default function MapboxHuntingMap({
               <div class="font-bold">${stand.name}</div>
               <div class="text-sm text-gray-600">${stand.description || 'Hunting stand'}</div>
               ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Current Pass</div>' : ''}
-              ${isAssignedPass ? '<div class="text-xs text-blue-600 font-bold">Assigned Pass</div>' : ''}
               ${isHunterReady ? '<div class="text-xs text-green-600 font-bold">Hunter Ready</div>' : ''}
             </div>
           `))
