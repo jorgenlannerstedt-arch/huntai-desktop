@@ -1257,6 +1257,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     className="w-full h-[70px] py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-4xl leading-tight shot-detection-dropdown"
                     style={{ 
                       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important',
+                      fontSize: '32px',
                       lineHeight: '1.3',
                       textOverflow: 'ellipsis',
                       overflow: 'hidden',
