@@ -262,25 +262,7 @@ export default function AllowedWildlife() {
         )}
       </div>
 
-      {/* Footer Info */}
-      <div className="p-4 pb-8">
-        <Card className="bg-white/90 backdrop-blur-sm">
-          <CardContent className="p-4">
-            <div className="space-y-2 text-sm text-gray-700">
-              <p className="font-medium flex items-center space-x-2">
-                <AlertTriangle className="w-4 h-4 text-blue-600" />
-                <span>Viktigt att komma ihåg:</span>
-              </p>
-              <ul className="space-y-1 ml-6 text-xs">
-                <li>• Kontrollera alltid aktuella jakttider och bestämmelser</li>
-                <li>• Licens och tillstånd kan krävas för vissa viltarter</li>
-                <li>• Följ lokala föreskrifter och markägarens regler</li>
-                <li>• Rapportera skjutet vilt enligt gällande rutiner</li>
-              </ul>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+
     </div>
   );
 }
