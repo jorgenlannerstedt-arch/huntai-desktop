@@ -136,14 +136,19 @@ export default function ContactHuntLeader() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
-      {/* Header with just chevron left */}
+      {/* Header with chevron left and title */}
       <div className="px-4 pt-5 pb-4">
-        <button
-          onClick={() => setLocation('/navigate-to-stand?menu=open')}
-          className="text-white hover:text-gray-200 transition-colors"
-        >
-          <ChevronLeft className="w-7 h-7" />
-        </button>
+        <div className="flex items-center space-x-3">
+          <button
+            onClick={() => setLocation('/navigate-to-stand?menu=open')}
+            className="text-white hover:text-gray-200 transition-colors"
+          >
+            <ChevronLeft className="w-7 h-7" />
+          </button>
+          <h1 className="text-xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+            Kontakta jaktledaren
+          </h1>
+        </div>
       </div>
 
       {/* Hunt Leader Info */}
