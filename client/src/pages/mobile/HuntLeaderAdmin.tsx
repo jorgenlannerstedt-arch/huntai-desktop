@@ -303,13 +303,13 @@ export default function HuntLeaderAdmin() {
                         ...prev,
                         [displaySpecies]: !prev[displaySpecies]
                       }))}
-                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ml-4 ${
+                      className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ml-4 ${
                         isAvailable ? 'bg-green-500' : 'bg-red-500'
                       }`}
                     >
                       <span
-                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                          isAvailable ? 'translate-x-6' : 'translate-x-1'
+                        className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
+                          isAvailable ? 'translate-x-7' : 'translate-x-1'
                         }`}
                       />
                     </button>
