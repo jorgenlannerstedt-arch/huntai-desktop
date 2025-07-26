@@ -132,7 +132,7 @@ export default function PropertiesPage() {
             </div>
             {properties.length > 0 && (
               <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:items-start">
-              <Link href="/create-property">
+              <Link href="/skapa-jaktmark">
                 <Button className="bg-orange-600 hover:bg-orange-700 w-full sm:w-auto">
                   <Plus className="h-4 w-4 mr-2" />
                   <span className="hidden sm:inline">Lägg till jaktmark</span>
@@ -165,7 +165,7 @@ export default function PropertiesPage() {
             <p className="text-gray-600 dark:text-gray-300 mb-6">
               Skapa din första jaktmark för att börja hantera jakter och bjuda in andra jägare
             </p>
-            <Link href="/create-property">
+            <Link href="/skapa-jaktmark">
               <Button className="bg-orange-600 hover:bg-orange-700">
                 <Plus className="h-4 w-4 mr-2" />
                 Skapa din första jaktmark
