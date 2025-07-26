@@ -143,9 +143,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
         
-        const data = await response.json();
+        const responseText = await response.text();
+        console.log('🔧 RAW RESPONSE LENGTH:', responseText.length);
+        console.log('🔧 RAW RESPONSE START:', responseText.substring(0, 200));
+        
+        const data = JSON.parse(responseText);
         console.log('🔧 DIRECT FETCH SUCCESS:', data?.length || 0, 'stands loaded');
         console.log('🔧 FIRST FEW STANDS:', data?.slice(0, 3));
+        
+        if (data && data.length > 0) {
+          // Look for S2 specifically
+          const s2Found = data.find((s: any) => 
+            s.name === 'S2' || s.name === '2' || s.standName === 'S2'
+          );
+          console.log('🔧 S2 SEARCH RESULT:', s2Found);
+        }
         
         setHuntingStands(data || []);
         setStandsError(null);
