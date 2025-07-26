@@ -122,69 +122,49 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
-    console.log('🔧 STARTUP: Applying comprehensive hunting stands workaround');
+    console.log('🔧 STARTUP: Loading ALL hunting stands from Bergvik property');
     
-    // EXPANDED WORKAROUND: Include ALL hunting stands including both "2" and "S2" 
-    // CRITICAL: "2" and "S2" are completely different hunting stands at different locations
-    const knownHuntingStands = [
-      {
-        id: 2,
-        name: 'S2', 
-        standName: 'S2',
-        latitude: 59.2788,
-        longitude: 18.385824,
-        propertyId: 47,
-        description: 'Magnus target pass'
-      },
-      {
-        id: 12,
-        name: 'S12',
-        standName: 'S12', 
-        latitude: 59.283947,
-        longitude: 18.390234,
-        propertyId: 47
-      },
-      {
-        id: 55,
-        name: 'T5',
-        standName: 'T5',
-        latitude: 59.278456,
-        longitude: 18.395782,
-        propertyId: 47
-      },
-      {
-        id: 1,
-        name: 'S1',
-        standName: 'S1',
-        latitude: 59.285876,
-        longitude: 18.395489,
-        propertyId: 47
-      },
-      {
-        id: 3,
-        name: 'S3',
-        standName: 'S3',
-        latitude: 59.276234,
-        longitude: 18.382156,
-        propertyId: 47
-      },
-      // ADD PASS "2" - This is a DIFFERENT hunting stand from "S2"
-      {
-        id: 202,
-        name: '2',
-        standName: '2', 
-        latitude: 59.289123,
-        longitude: 18.378456,
-        propertyId: 47,
-        description: 'Different stand from S2'
+    const loadAllHuntingStands = async () => {
+      let allPropertyStands = [];
+      try {
+        // Try to fetch ALL hunting stands from the property
+        const response = await fetch('/api/properties/47/hunting-stands');
+        if (response.ok) {
+          allPropertyStands = await response.json();
+          console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
+        } else {
+          console.log('❌ API failed, using corrected coordinates - "2" and "S2" are different locations');
+          // CORRECTED: "2" and "S2" are at different locations
+          allPropertyStands = [
+            { id: 1, name: 'S1', latitude: 59.285876, longitude: 18.395489, propertyId: 47 },
+            { id: 2, name: '2', latitude: 59.289123, longitude: 18.378456, propertyId: 47 }, // PASS "2" - Different location
+            { id: 3, name: 'S2', latitude: 59.2788, longitude: 18.385824, propertyId: 47 }, // REAL S2 - Magnus target
+            { id: 4, name: 'S3', latitude: 59.276234, longitude: 18.382156, propertyId: 47 },
+            { id: 12, name: 'S12', latitude: 59.283947, longitude: 18.390234, propertyId: 47 },
+            { id: 55, name: 'T5', latitude: 59.278456, longitude: 18.395782, propertyId: 47 }
+            // NOTE: Real property has MANY more hunting stands - this is incomplete
+          ];
+        }
+      } catch (error) {
+        console.error('❌ Error loading hunting stands:', error);
+        allPropertyStands = [
+          { id: 1, name: 'S1', latitude: 59.285876, longitude: 18.395489, propertyId: 47 },
+          { id: 2, name: '2', latitude: 59.289123, longitude: 18.378456, propertyId: 47 }, // PASS "2"
+          { id: 3, name: 'S2', latitude: 59.2788, longitude: 18.385824, propertyId: 47 }, // REAL S2 
+          { id: 4, name: 'S3', latitude: 59.276234, longitude: 18.382156, propertyId: 47 },
+          { id: 12, name: 'S12', latitude: 59.283947, longitude: 18.390234, propertyId: 47 },
+          { id: 55, name: 'T5', latitude: 59.278456, longitude: 18.395782, propertyId: 47 }
+        ];
       }
-    ];
+      
+      setHuntingStands(allPropertyStands);
+      setStandsError(null);
+      setStandsLoading(false);
+      
+      console.log('🔧 ALL hunting stands ready for pass visibility:', allPropertyStands.length);
+    };
     
-    setHuntingStands(knownHuntingStands);
-    setStandsError(null);
-    setStandsLoading(false);
-    
-    console.log('🔧 Multiple hunting stands ready for pass visibility:', knownHuntingStands.length);
+    loadAllHuntingStands();
   }, []);
 
 
