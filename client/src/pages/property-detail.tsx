@@ -1357,8 +1357,8 @@ export default function PropertyDetailPage() {
                         setDrawingCoordinates([]);
                         
                         // Auto-show areas layer if hidden
-                        if (!showWeHuntStands) {
-                          setShowWeHuntStands(true);
+                        if (!showWeHuntAreas) {
+                          setShowWeHuntAreas(true);
                           toast({
                             title: "Såt-områden visas",
                             description: "Såt-områden är nu synliga på kartan",
