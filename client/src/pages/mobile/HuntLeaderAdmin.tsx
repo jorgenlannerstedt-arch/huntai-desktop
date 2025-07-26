@@ -922,29 +922,29 @@ export default function HuntLeaderAdmin() {
               </div>
             )}
 
-            {/* Group Chat Fold-Down Panel */}
-            <div className={`fixed top-0 left-0 right-0 z-50 bg-white shadow-lg border-b transform transition-transform duration-300 ease-in-out ${
-              groupChatWindow ? 'translate-y-0' : '-translate-y-full'
-            }`}>
-              <div className="max-h-[70vh] flex flex-col">
+            <button 
+              onClick={() => setGroupChatWindow(!groupChatWindow)}
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
+            >
+              <span className="text-sm font-semibold">Skicka meddelande till alla</span>
+              <div className="flex items-center space-x-2">
+                <Bell className="w-4 h-4 text-gray-600" />
+                <ChevronDown className={`w-4 h-4 text-gray-600 transform transition-transform ${groupChatWindow ? 'rotate-180' : ''}`} />
+              </div>
+            </button>
+
+            {/* Group Chat Fold-Down Panel - Positioned directly under button */}
+            {groupChatWindow && (
+              <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden mt-2">
                 {/* Header */}
-                <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-gray-50">
+                <div className="p-4 bg-gray-50 border-b border-gray-200">
                   <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
                     Gruppchatt - Alla jägare
                   </h3>
-                  <button
-                    onClick={() => {
-                      setGroupChatWindow(false);
-                      setGroupChatMessage('');
-                    }}
-                    className="p-2 hover:bg-gray-200 rounded-full transition-colors"
-                  >
-                    <ChevronUp className="w-5 h-5 text-gray-500" />
-                  </button>
                 </div>
                 
                 {/* Chat Messages */}
-                <div className="flex-1 p-4 overflow-y-auto space-y-3 min-h-[200px] max-h-[300px] bg-white">
+                <div className="p-4 overflow-y-auto space-y-3 max-h-[300px] bg-white">
                   {groupChatMessages.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-32 text-gray-400">
                       <MessageCircle className="w-8 h-8 mx-auto mb-2 text-gray-300" />
@@ -1003,15 +1003,7 @@ export default function HuntLeaderAdmin() {
                   </p>
                 </div>
               </div>
-            </div>
-            
-            <button 
-              onClick={() => setGroupChatWindow(true)}
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
-            >
-              <span className="text-sm font-semibold">Skicka meddelande till alla</span>
-              <Bell className="w-4 h-4" />
-            </button>
+            )}
           </div>
         </div>
 
