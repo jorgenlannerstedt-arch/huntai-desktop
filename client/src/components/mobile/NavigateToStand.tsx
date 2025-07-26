@@ -211,20 +211,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           
           // Immediately update distance if we have user location and pass coordinates
           if (userLocation) {
-            // Use the same hardcoded mapping for immediate lookup
-            const passLocationMapping: Record<string, { lat: number; lng: number }> = {
-              'S2': { lat: 59.2799, lng: 18.3856 },
-              'S12': { lat: 59.2833, lng: 18.3718 },
-              'T5': { lat: 59.2903, lng: 18.3901 },
-            };
+            // Use current passLocations state for immediate lookup
+            let passLocation = passLocations[passData.name];
             
-            let passLocation = passLocationMapping[passData.name];
-            
-            // Fallback to hunting stands lookup if not in hardcoded mapping
+            // If not in passLocations, look up in hunting stands directly
             if (!passLocation && huntingStands && Array.isArray(huntingStands)) {
               const matchingStand = huntingStands.find((stand: any) => stand.name === passData.name);
               if (matchingStand) {
                 passLocation = { lat: matchingStand.latitude, lng: matchingStand.longitude };
+                console.log('🔧 Found pass location in hunting stands:', passData.name, passLocation);
               }
             }
             
@@ -291,16 +286,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     console.log('🔧 PASS LOCATIONS DEBUG - huntingStands:', huntingStands?.length || 0, 'stands');
     
-    // Hardcoded mapping for known assignments from Hunt ID 18 (Bergvik)
-    // This is a temporary solution until pass naming synchronization is resolved
-    const passLocationMapping: Record<string, { lat: number; lng: number }> = {
-      'S2': { lat: 59.2799, lng: 18.3856 }, // Based on actual Bergvik coordinates
-      'S12': { lat: 59.2833, lng: 18.3718 }, // Mapped to stand "10" location  
-      'T5': { lat: 59.2903, lng: 18.3901 }, // Mapped to stand "11" location
-    };
-    
-    // Start with hardcoded locations for known passes
-    const locations: Record<string, { lat: number; lng: number }> = { ...passLocationMapping };
+    // Use database coordinates exclusively - NO HARDCODED FALLBACKS
+    const locations: Record<string, { lat: number; lng: number }> = {};
     
     if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
       huntingStands.forEach((stand: any) => {
@@ -311,10 +298,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             lng: stand.longitude
           };
           console.log('✅ Added location for', stand.name, '→', locations[stand.name]);
+          
+          // CRITICAL DEBUG: Log S2 coordinates specifically
+          if (stand.name === 'S2') {
+            console.log('🎯 CRITICAL: S2 coordinates from database:', {
+              lat: stand.latitude,
+              lng: stand.longitude,
+              name: stand.name
+            });
+          }
         }
       });
     } else {
-      console.log('❌ No hunting stands data available, using hardcoded locations only');
+      console.log('❌ No hunting stands data available');
     }
     
     // CRITICAL: Update passLocations state with new hunting stands data + hardcoded mapping
@@ -391,18 +387,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const getCurrentPassLocation = () => {
     let passName = currentHunt.passName;
     
-    // Hardcoded mapping for known assignments from Hunt ID 18 (Bergvik) - always available
-    const passLocationMapping: Record<string, { lat: number; lng: number }> = {
-      'S2': { lat: 59.2799, lng: 18.3856 },
-      'S12': { lat: 59.2833, lng: 18.3718 },
-      'T5': { lat: 59.2903, lng: 18.3901 },
-    };
-    
-    // Check hardcoded mapping first
-    if (passLocationMapping[passName]) {
-      console.log('🎯 getCurrentPassLocation found in hardcoded mapping:', passName, '→', passLocationMapping[passName]);
-      return passLocationMapping[passName];
-    }
+    console.log('🎯 getCurrentPassLocation called for:', passName);
+    console.log('🎯 Available passLocations:', Object.keys(passLocations));
+    console.log('🎯 Current passLocations object:', passLocations);
     
     let location = passLocations[passName as keyof typeof passLocations];
     
