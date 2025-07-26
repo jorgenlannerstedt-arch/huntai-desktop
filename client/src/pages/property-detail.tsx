@@ -711,8 +711,9 @@ export default function PropertyDetailPage() {
                   positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
                   color={editingBoundary ? "#f97316" : "#f97316"}
                   fillColor={editingBoundary ? "#f97316" : "#f97316"}
-                  fillOpacity={editingBoundary ? 0.3 : 0.05}
-                  weight={3}
+                  fillOpacity={editingBoundary ? 0.3 : 0.15}
+                  weight={4}
+                  opacity={1.0}
                   dashArray={editingBoundary ? "5, 5" : undefined}
                   eventHandlers={{
                     click: (e) => {
