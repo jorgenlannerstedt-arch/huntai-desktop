@@ -393,14 +393,23 @@ export default function HuntPassAssignment() {
           {showBoundaries && propertyData && (
             (propertyData.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0) || 
             (propertyData.boundary_coordinates && propertyData.boundary_coordinates.length > 0)
-          ) && (
-            <Polygon
-              positions={propertyData.boundaryCoordinates || propertyData.boundary_coordinates}
-              color="#f97316"
-              weight={2}
-              fillOpacity={0.1}
-            />
-          )}
+          ) && (() => {
+            console.log('🗺️ DEBUG: Rendering property boundaries on hunt pass assignment:', {
+              showBoundaries,
+              hasCoordinates: !!(propertyData.boundaryCoordinates || propertyData.boundary_coordinates),
+              coordinatesLength: (propertyData.boundaryCoordinates || propertyData.boundary_coordinates || []).length
+            });
+            return (
+              <Polygon
+                positions={propertyData.boundaryCoordinates || propertyData.boundary_coordinates}
+                color="#f97316"
+                fillColor="#f97316"
+                weight={4}
+                fillOpacity={0.15}
+                opacity={1.0}
+              />
+            );
+          })()}
           
           {/* Hunting areas from separate API call */}
           {showAreas && huntingAreas && huntingAreas.map((area: any, index: number) => (
