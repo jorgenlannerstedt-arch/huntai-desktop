@@ -40,6 +40,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [sleepMode, setSleepMode] = useState(false);
   const [distanceToPass, setDistanceToPass] = useState<number>(0);
   const [directionToPass, setDirectionToPass] = useState<number>(0);
+  const [targetPassLocation, setTargetPassLocation] = useState<{lat: number; lng: number} | null>(null);
   const [compassPermissionNeeded, setCompassPermissionNeeded] = useState(false);
   const [simulateNearPass, setSimulateNearPass] = useState(false);
   const [isNearPass, setIsNearPass] = useState(false);
@@ -484,11 +485,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       const magnusStartLocation = { lat: 59.290707, lng: 18.388554 }; // Magnus at Bergvik center
       setUserLocation(magnusStartLocation);
       
-      // Calculate distance and direction to current pass from Magnus's starting position
-      const currentPassLocation = getCurrentPassLocation();
-      if (currentPassLocation) {
-        const distance = calculateDistance(magnusStartLocation, currentPassLocation);
-        const bearing = calculateBearing(magnusStartLocation, currentPassLocation);
+      // Calculate distance and direction to fixed target from Magnus's starting position
+      const targetLocation = targetPassLocation || getCurrentPassLocation();
+      if (targetLocation) {
+        const distance = calculateDistance(magnusStartLocation, targetLocation);
+        const bearing = calculateBearing(magnusStartLocation, targetLocation);
         setDistanceToPass(distance);
         setDirectionToPass(bearing);
         console.log(`🎯 Distance from Magnus (starting position) to ${currentHunt.passName}: ${Math.round(distance)}m`);
@@ -520,11 +521,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const newLocation = { lat, lng };
           setUserLocation(newLocation);
           
-          // Calculate distance and direction to current pass
-          const currentPassLocation = getCurrentPassLocation();
-          if (currentPassLocation) {
-            const distance = calculateDistance(newLocation, currentPassLocation);
-            const bearing = calculateBearing(newLocation, currentPassLocation);
+          // Calculate distance and direction to fixed target
+          const targetLocation = targetPassLocation || getCurrentPassLocation();
+          if (targetLocation) {
+            const distance = calculateDistance(newLocation, targetLocation);
+            const bearing = calculateBearing(newLocation, targetLocation);
             setDistanceToPass(distance);
             setDirectionToPass(bearing);
             
@@ -562,11 +563,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         setUserLocation(fallbackLocation);
         
-        // Calculate distance and direction to current pass from fallback position
-        const currentPassLocation = getCurrentPassLocation();
-        if (currentPassLocation) {
-          const distance = calculateDistance(fallbackLocation, currentPassLocation);
-          const bearing = calculateBearing(fallbackLocation, currentPassLocation);
+        // Calculate distance and direction to fixed target from fallback position
+        const targetLocation = targetPassLocation || getCurrentPassLocation();
+        if (targetLocation) {
+          const distance = calculateDistance(fallbackLocation, targetLocation);
+          const bearing = calculateBearing(fallbackLocation, targetLocation);
           setDistanceToPass(distance);
           setDirectionToPass(bearing);
           console.log(`🎯 GPS fallback (${isMobileDevice ? 'mobile' : 'laptop'}) - Distance from Magnus to ${currentHunt.passName}: ${Math.round(distance)}m`);
@@ -700,11 +701,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             const newLocation = { lat, lng };
             setUserLocation(newLocation);
             
-            // Calculate distance and direction to current pass
-            const currentPassLocation = getCurrentPassLocation();
-            if (currentPassLocation) {
-              const distance = calculateDistance(newLocation, currentPassLocation);
-              const bearing = calculateBearing(newLocation, currentPassLocation);
+            // Calculate distance and direction to fixed target pass (prevents oscillation)
+            const targetLocation = targetPassLocation || getCurrentPassLocation();
+            if (targetLocation) {
+              const distance = calculateDistance(newLocation, targetLocation);
+              const bearing = calculateBearing(newLocation, targetLocation);
               setDistanceToPass(distance);
               setDirectionToPass(bearing);
               
@@ -723,11 +724,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           const magnusStartLocation = { lat: 59.290707, lng: 18.388554 }; // Bergvik center
           setUserLocation(magnusStartLocation);
           
-          // Calculate distance when GPS watch fails
-          const currentPassLocation = getCurrentPassLocation();
-          if (currentPassLocation) {
-            const distance = calculateDistance(magnusStartLocation, currentPassLocation);
-            const bearing = calculateBearing(magnusStartLocation, currentPassLocation);
+          // Calculate distance when GPS watch fails using fixed target
+          const targetLocation = targetPassLocation || getCurrentPassLocation();
+          if (targetLocation) {
+            const distance = calculateDistance(magnusStartLocation, targetLocation);
+            const bearing = calculateBearing(magnusStartLocation, targetLocation);
             setDistanceToPass(distance);
             setDirectionToPass(bearing);
             console.log(`🎯 GPS watch fallback - Distance to ${currentHunt.passName}: ${Math.round(distance)}m`);
@@ -771,8 +772,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     console.log('🎯 NAVIGATION BUTTON PRESSED - Starting navigation to', currentHunt.passName);
     setIsNavigatingToPass(true);
     
-    // Force distance calculation immediately when navigation starts
+    // Set fixed target pass location when navigation starts - prevents oscillation
     const currentPassLocation = getCurrentPassLocation();
+    if (currentPassLocation) {
+      setTargetPassLocation(currentPassLocation);
+      console.log('🎯 Fixed target pass location set:', currentPassLocation);
+    }
+    
     console.log('🎯 Current pass location:', currentPassLocation);
     console.log('🎯 User location:', userLocation);
     
@@ -1431,6 +1437,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setHasConfirmedArrival(false);
                 setShowModeSelection(false);
                 setIsNavigatingToPass(false); // Return to main screen, don't auto-start navigation
+                setTargetPassLocation(null); // Clear fixed target for new navigation
                 // Check if there are more passes for the current day
                 const currentDay = currentHunt.currentDay;
                 const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
