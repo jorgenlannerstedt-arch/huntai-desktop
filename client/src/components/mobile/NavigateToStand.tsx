@@ -116,82 +116,27 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
-  // Load hunting stands coordinates - with fallback mechanism
-  const [huntingStands, setHuntingStands] = useState<any[]>([]);
-  const [standsLoading, setStandsLoading] = useState(true);
-  const [standsError, setStandsError] = useState<Error | null>(null);
-
-  // Direct fetch as fallback since React Query is failing
-  useEffect(() => {
-    const fetchHuntingStands = async () => {
-      try {
-        setStandsLoading(true);
-        console.log('🔧 DIRECT FETCH: Loading hunting stands...');
-        console.log('🔧 FETCH URL:', '/api/mobile-hunt/18/hunting-stands');
-        
-        // Add timeout to prevent hanging
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
-        
-        // Try multiple approaches to handle auth/CORS issues
-        const fetchOptions = {
-          method: 'GET',
-          signal: controller.signal,
-          headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-          }
-        };
-        
-        console.log('🔧 FETCH OPTIONS:', fetchOptions);
-        const response = await fetch('/api/mobile-hunt/18/hunting-stands', fetchOptions);
-        
-        clearTimeout(timeoutId);
-        console.log('🔧 DIRECT FETCH STATUS:', response.status, response.ok);
-        console.log('🔧 RESPONSE HEADERS:', Object.fromEntries(response.headers.entries()));
-        
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-        }
-        
-        console.log('🔧 READING RESPONSE BODY...');
-        const responseText = await response.text();
-        console.log('🔧 RAW RESPONSE LENGTH:', responseText.length);
-        console.log('🔧 RAW RESPONSE START:', responseText.substring(0, 200));
-        console.log('🔧 PARSING JSON...');
-        
-        const data = JSON.parse(responseText);
-        console.log('🔧 DIRECT FETCH SUCCESS:', data?.length || 0, 'stands loaded');
-        console.log('🔧 FIRST FEW STANDS:', data?.slice(0, 3));
-        
-        if (data && data.length > 0) {
-          // Look for S2 specifically
-          const s2Found = data.find((s: any) => 
-            s.name === 'S2' || s.name === '2' || s.standName === 'S2'
-          );
-          console.log('🔧 S2 SEARCH RESULT:', s2Found);
-        }
-        
-        setHuntingStands(data || []);
-        setStandsError(null);
-        console.log('🔧 STATE UPDATED: huntingStands length =', data?.length || 0);
-      } catch (error) {
-        console.error('❌ DIRECT FETCH ERROR:', error);
-        console.error('❌ ERROR TYPE:', typeof error);
-        console.error('❌ ERROR MESSAGE:', error.message);
-        if (error.name === 'AbortError') {
-          console.error('❌ FETCH TIMEOUT: Request took longer than 10 seconds');
-        }
-        setStandsError(error as Error);
-        setHuntingStands([]);
-      } finally {
-        setStandsLoading(false);
-        console.log('🔧 FETCH COMPLETED: Loading set to false');
+  // Load hunting stands coordinates using React Query (since server works fine)
+  const { data: huntingStands, isLoading: standsLoading, error: standsError } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/hunting-stands'],
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    cacheTime: 10 * 60 * 1000, // 10 minutes
+    retry: 3,
+    retryDelay: 1000,
+    refetchOnWindowFocus: false,
+    onSuccess: (data) => {
+      console.log('🔧 REACT QUERY SUCCESS:', data?.length || 0, 'stands loaded');
+      if (data && data.length > 0) {
+        const s2Found = data.find((s: any) => 
+          s.name === 'S2' || s.name === '2' || s.standName === 'S2'
+        );
+        console.log('🔧 S2 FOUND VIA REACT QUERY:', s2Found);
       }
-    };
-
-    fetchHuntingStands();
-  }, []);
+    },
+    onError: (error) => {
+      console.error('❌ REACT QUERY ERROR:', error);
+    }
+  });
 
 
   // Load allowed wildlife data for this hunt
@@ -202,15 +147,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Debug hunting stands loading
   useEffect(() => {
-    console.log('🔧 HUNTING STANDS QUERY DEBUG:');
+    console.log('🔧 HUNTING STANDS REACT QUERY DEBUG:');
     console.log('  - Loading:', standsLoading);
     console.log('  - Error:', standsError);
-    console.log('  - Data:', huntingStands);
+    console.log('  - Data exists:', !!huntingStands);
     console.log('  - Data type:', typeof huntingStands);
     console.log('  - Is array:', Array.isArray(huntingStands));
-    if (Array.isArray(huntingStands)) {
+    
+    if (huntingStands && Array.isArray(huntingStands)) {
       console.log('  - Length:', huntingStands.length);
-      console.log('🔧 ✅ API DATA SUCCESSFULLY LOADED');
+      console.log('🔧 ✅ REACT QUERY SUCCESS - DATA LOADED');
       
       // Check for S2 in various formats
       const s2Variants = huntingStands.filter((s: any) => 
@@ -219,12 +165,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🔧 S2 VARIANTS FOUND:', s2Variants);
       
       if (s2Variants.length > 0) {
-        console.log('✅ S2 STAND FOUND:', s2Variants[0]);
+        console.log('✅ S2 FOUND VIA REACT QUERY:', s2Variants[0]);
       } else {
-        console.log('❌ S2 NOT FOUND. Sample stands:', huntingStands.slice(0, 5).map(s => ({ name: s.name, id: s.id })));
+        console.log('❌ S2 NOT FOUND. Sample stands:', huntingStands.slice(0, 3).map(s => ({ name: s.name, id: s.id })));
       }
+    } else if (!standsLoading && !huntingStands) {
+      console.log('❌ NO DATA RECEIVED AFTER LOADING COMPLETE');
+    } else if (standsLoading) {
+      console.log('⏳ REACT QUERY STILL LOADING...');
     } else {
-      console.log('  - Length: not an array');
+      console.log('  - Other state - not array or loading');
     }
   }, [huntingStands, standsLoading, standsError]);
 
