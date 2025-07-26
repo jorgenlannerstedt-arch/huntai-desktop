@@ -155,29 +155,9 @@ export default function OfflineMap() {
     area.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Separate areas by distance/relevance (mock distance calculation for now)
-  const getAreaDistance = (area: MapArea) => {
-    // Mock distance calculation - in real app would use GPS coordinates
-    const distances: {[key: string]: number} = {
-      'bergvik': 0, // Current hunt location
-      'osthammar': 12,
-      'forsmark': 18,
-      'hargshamn': 25,
-      'uppsala': 45,
-      'gaevle': 67,
-      'sandviken': 89,
-      'soederhamn': 102
-    };
-    return distances[area.id] || 999;
-  };
-
-  const nearbyAreas = filteredAreas
-    .filter(area => getAreaDistance(area) <= 30)
-    .sort((a, b) => getAreaDistance(a) - getAreaDistance(b));
-  
-  const regionalAreas = filteredAreas
-    .filter(area => getAreaDistance(area) > 30)
-    .sort((a, b) => getAreaDistance(a) - getAreaDistance(b));
+  // Only show downloaded areas and available for download
+  const downloadedAreas = filteredAreas.filter(area => area.isDownloaded);
+  const availableForDownload = filteredAreas.filter(area => !area.isDownloaded);
 
   const totalDownloaded = availableAreas.filter(a => a.isDownloaded).length;
   const totalSize = availableAreas
@@ -239,40 +219,18 @@ export default function OfflineMap() {
         </div>
       </div>
 
-      {/* Available Maps */}
+      {/* Downloaded Maps */}
       <div className="p-4 space-y-6">
-        {/* Current Hunt Area - Always at top */}
-        {nearbyAreas.filter(area => area.id === 'bergvik').length > 0 && (
+        {downloadedAreas.length > 0 && (
           <div>
             <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-              Aktuellt jaktområde
-            </h2>
-            {nearbyAreas.filter(area => area.id === 'bergvik').map((area) => (
-              <MapAreaCard 
-                key={area.id} 
-                area={area} 
-                distance={getAreaDistance(area)}
-                onDownload={handleDownload}
-                onDelete={handleDelete}
-                isDownloading={downloadingAreas.has(area.id)}
-                isRecommended={true}
-              />
-            ))}
-          </div>
-        )}
-
-        {/* Nearby Areas */}
-        {nearbyAreas.filter(area => area.id !== 'bergvik').length > 0 && (
-          <div>
-            <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-              Närliggande områden
+              Nedladdade kartor
             </h2>
             <div className="space-y-3">
-              {nearbyAreas.filter(area => area.id !== 'bergvik').map((area) => (
+              {downloadedAreas.map((area) => (
                 <MapAreaCard 
                   key={area.id} 
                   area={area} 
-                  distance={getAreaDistance(area)}
                   onDownload={handleDownload}
                   onDelete={handleDelete}
                   isDownloading={downloadingAreas.has(area.id)}
@@ -282,18 +240,17 @@ export default function OfflineMap() {
           </div>
         )}
 
-        {/* Regional Areas */}
-        {regionalAreas.length > 0 && (
+        {/* Available for Download */}
+        {availableForDownload.length > 0 && (
           <div>
             <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-              Regionala områden
+              Tillgängliga för nedladdning
             </h2>
             <div className="space-y-3">
-              {regionalAreas.map((area) => (
+              {availableForDownload.map((area) => (
                 <MapAreaCard 
                   key={area.id} 
                   area={area} 
-                  distance={getAreaDistance(area)}
                   onDownload={handleDownload}
                   onDelete={handleDelete}
                   isDownloading={downloadingAreas.has(area.id)}
@@ -321,32 +278,24 @@ export default function OfflineMap() {
 // Map Area Card Component
 interface MapAreaCardProps {
   area: MapArea;
-  distance: number;
   onDownload: (area: MapArea) => void;
   onDelete: (area: MapArea) => void;
   isDownloading: boolean;
-  isRecommended?: boolean;
 }
 
-function MapAreaCard({ area, distance, onDownload, onDelete, isDownloading, isRecommended }: MapAreaCardProps) {
+function MapAreaCard({ area, onDownload, onDelete, isDownloading }: MapAreaCardProps) {
   return (
-    <Card className={`bg-white/95 backdrop-blur-sm ${isRecommended ? 'ring-2 ring-orange-400' : ''}`}>
+    <Card className="bg-white/95 backdrop-blur-sm">
       <CardContent className="p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3 flex-1">
-            <MapPin className={`w-6 h-6 ${isRecommended ? 'text-orange-600' : 'text-blue-600'}`} />
+            <MapPin className="w-6 h-6 text-blue-600" />
             <div className="flex-1">
               <h3 className="font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
                 {area.name}
               </h3>
               <div className="flex items-center space-x-2 text-sm text-gray-600">
                 <span>{area.size}</span>
-                {distance > 0 && (
-                  <>
-                    <span>•</span>
-                    <span>{distance} km bort</span>
-                  </>
-                )}
                 {area.isDownloaded && (
                   <>
                     <span>•</span>
