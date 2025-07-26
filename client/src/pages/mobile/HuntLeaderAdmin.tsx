@@ -10,9 +10,12 @@ export default function HuntLeaderAdmin() {
   const [showHunterDetails, setShowHunterDetails] = useState(false);
   const [showAllParticipants, setShowAllParticipants] = useState(false);
   const [notification, setNotification] = useState<{message: string, participantName: string} | null>(null);
-  const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string, messages: {sender: string, message: string, timestamp: Date}[]} | null>(null);
+  const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string} | null>(null);
   const [wildlifeNotification, setWildlifeNotification] = useState<{message: string} | null>(null);
   const [huntStartWarning, setHuntStartWarning] = useState<{show: boolean, notReadyHunters: string[]} | null>(null);
+  
+  // Persistent chat messages - retained throughout hunt sessions, cleared only when hunt ends completely
+  const [chatMessages, setChatMessages] = useState<{[participantName: string]: {sender: string, message: string, timestamp: Date}[]}>({});
   
   // Session-specific participant data - in production this would come from API based on currentSession
   const sessionParticipants = {
@@ -119,8 +122,11 @@ export default function HuntLeaderAdmin() {
           console.log(`Advanced to next session: ${currentSession + 1}/${totalSessions} - Participant assignments updated`);
         }, 2000); // Brief delay to show "Avslutad" status
       } else {
-        // All sessions completed
-        console.log('All hunt sessions completed for the day');
+        // All sessions completed - clear chat messages after delay
+        setTimeout(() => {
+          setChatMessages({});
+          console.log('All hunt sessions completed for the day - chat messages cleared');
+        }, 2000);
       }
     }
     
@@ -156,9 +162,16 @@ export default function HuntLeaderAdmin() {
     // Open chat window for this participant
     setChatWindow({
       open: true,
-      participant: participantName,
-      messages: [] // In production, load existing messages from API
+      participant: participantName
     });
+    
+    // Initialize chat messages array for this participant if not exists
+    if (!chatMessages[participantName]) {
+      setChatMessages(prev => ({
+        ...prev,
+        [participantName]: []
+      }));
+    }
     
     // Scroll to chat window after a brief delay to ensure it's rendered
     setTimeout(() => {
@@ -178,10 +191,14 @@ export default function HuntLeaderAdmin() {
       timestamp: new Date()
     };
     
-    setChatWindow(prev => prev ? {
+    // Add message to persistent chat storage
+    setChatMessages(prev => ({
       ...prev,
-      messages: [...prev.messages, newMessage]
-    } : null);
+      [chatWindow.participant]: [
+        ...(prev[chatWindow.participant] || []),
+        newMessage
+      ]
+    }));
     
     // In production, send message via API and show notification to participant
     setNotification({ message: message.trim(), participantName: chatWindow.participant });
@@ -433,21 +450,21 @@ export default function HuntLeaderAdmin() {
                   </h3>
                   <button
                     onClick={() => setChatWindow(null)}
-                    className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+                    className="p-1 hover:bg-gray-100 rounded-full transition-colors flex items-center justify-center"
                   >
                     <X className="w-5 h-5 text-gray-500" />
                   </button>
                 </div>
                 
                 <div className="h-64 overflow-y-auto p-4 space-y-3">
-                  {chatWindow.messages.length === 0 ? (
+                  {(!chatMessages[chatWindow.participant] || chatMessages[chatWindow.participant].length === 0) ? (
                     <div className="text-center text-gray-500 py-8">
                       <MessageCircle className="w-8 h-8 mx-auto mb-2 text-gray-300" />
                       <p className="text-sm">Ingen tidigare konversation</p>
                       <p className="text-xs text-gray-400">Skriv ett meddelande nedan för att starta chatten</p>
                     </div>
                   ) : (
-                    chatWindow.messages.map((msg, index) => (
+                    chatMessages[chatWindow.participant].map((msg, index) => (
                       <div key={index} className={`flex ${msg.sender === 'Jaktledare' ? 'justify-end' : 'justify-start'}`}>
                         <div className={`max-w-xs px-3 py-2 rounded-lg ${
                           msg.sender === 'Jaktledare' 
