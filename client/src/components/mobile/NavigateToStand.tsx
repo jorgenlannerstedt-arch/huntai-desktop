@@ -1076,11 +1076,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       )}
       
       {/* GPS-Locked Distance Rings and Direction Cone - DISABLED IN SLEEP MODE */}
-      {!sleepMode && showTextLabels && mapInstance && userLocation && (
+      {!sleepMode && mapInstance && userLocation && (
         <GPSLockedCompass 
           userLocation={userLocation}
           mapInstance={mapInstance}
-          showRings={showTextLabels}
+          showRings={true}
           deviceHeading={deviceHeading}
           isNavigatingToPass={isNavigatingToPass}
           passLocation={getCurrentPassLocation()}
