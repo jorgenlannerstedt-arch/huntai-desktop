@@ -1121,8 +1121,15 @@ export default function MapboxHuntingMap({
     }
 
     // Show ALL hunting stands from the property if eye button is enabled (showLabels = true)
-    if (showLabels && allHuntingStands.length > 0) {
-      console.log('🎯 Showing ALL hunting stands:', allHuntingStands.length);
+    // Note: We always show passes when eye button is enabled, even with limited data
+    if (showLabels) {
+      console.log('🎯 Showing all available hunting stands:', allHuntingStands.length);
+      
+      // WORKAROUND: If we only have S2 data due to network issues, show it
+      if (allHuntingStands.length === 0) {
+        console.log('🎯 No hunting stands data - passes hidden due to network issue');
+        return;
+      }
       
       allHuntingStands.forEach(stand => {
         const isCurrentPass = stand.name === passName;
