@@ -4,6 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'ended'>('waiting');
+  const [currentSession, setCurrentSession] = useState(1); // Track current såt session
+  const [totalSessions] = useState(2); // Total number of såt sessions for the day
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
   const [showHunterDetails, setShowHunterDetails] = useState(false);
   const [showAllParticipants, setShowAllParticipants] = useState(false);
@@ -61,8 +63,24 @@ export default function HuntLeaderAdmin() {
 
   const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'ended') => {
     setHuntStatus(newStatus);
+    
+    // When ending a hunt session, advance to next session if available
+    if (newStatus === 'ended') {
+      if (currentSession < totalSessions) {
+        // Advance to next session and reset to waiting
+        setTimeout(() => {
+          setCurrentSession(prev => prev + 1);
+          setHuntStatus('waiting');
+          console.log(`Advanced to next session: ${currentSession + 1}/${totalSessions}`);
+        }, 2000); // Brief delay to show "Avslutad" status
+      } else {
+        // All sessions completed
+        console.log('All hunt sessions completed for the day');
+      }
+    }
+    
+    console.log(`Hunt status changed to: ${newStatus} for session ${currentSession}/${totalSessions}`);
     // Here we would send API request to update hunt status for all participants
-    console.log(`Hunt status changed to: ${newStatus}`);
   };
 
   const handleBackClick = () => {
@@ -83,7 +101,8 @@ export default function HuntLeaderAdmin() {
     switch (status) {
       case 'waiting': return 'Inväntar start';
       case 'active': return 'Aktiv jakt';
-      case 'ended': return 'Avslutad';
+      case 'ended': 
+        return currentSession >= totalSessions ? 'Alla såt klara' : 'Avslutad';
       default: return 'Okänd status';
     }
   };
@@ -161,7 +180,7 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
-              <span className="text-sm font-medium text-gray-700">Nuvarande status för såt 1/2:</span>
+              <span className="text-sm font-medium text-gray-700">Nuvarande status för såt {currentSession}/{totalSessions}:</span>
               <div className="flex items-center space-x-2">
                 <div className={`w-3 h-3 rounded-full ${getStatusColor(huntStatus)}`} />
                 <span className="text-sm font-medium text-gray-800">
