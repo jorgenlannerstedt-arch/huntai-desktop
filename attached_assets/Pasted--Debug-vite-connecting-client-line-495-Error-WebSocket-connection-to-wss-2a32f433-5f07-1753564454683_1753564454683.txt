@@ -1,0 +1,282 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=qp9yunqRnVeQ' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=qp9yunqRnVeQ
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 332)
+[Log] Router component rendered (App.tsx, line 61)
+[Log] useAuth - user: – undefined – "isLoading:" – true – "error:" – null (useAuth.ts, line 12)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Starting map initialization... (leaflet-location-picker.tsx, line 541)
+[Log] Form values changed: – {species: "", animalType: "", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Form values changed: – {species: "", animalType: "", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Using default position: – {lat: 59.3293, lng: 18.0686} (leaflet-location-picker.tsx, line 572)
+[Log] Map instance created successfully (leaflet-location-picker.tsx, line 587)
+[Log] Terrain layer added successfully (leaflet-location-picker.tsx, line 595)
+[Log] Leaflet map initialized successfully (leaflet-location-picker.tsx, line 701)
+[Log] Starting map cleanup... (leaflet-location-picker.tsx, line 719)
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] New distance line created between: (2) (leaflet-location-picker.tsx, line 202)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Starting map cleanup... (leaflet-location-picker.tsx, line 719)
+[Log] Map cleanup completed successfully (leaflet-location-picker.tsx, line 783)
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Error] Error creating distance line: – TypeError: undefined is not an object (evaluating 'this.getPane().appendChild') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:8149
+TypeError: undefined is not an object (evaluating 'this.getPane().appendChild') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:8149
+	(anonym funktion) (leaflet-location-picker.tsx:204)
+	(anonym funktion) (leaflet-location-picker.tsx:712)
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Log] Starting map cleanup... (leaflet-location-picker.tsx, line 719)
+[Warning] Error removing map layer: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 773)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing map: – Error: Map container is being reused by another instance — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:2470 (leaflet-location-picker.tsx, line 785)
+Error: Map container is being reused by another instance — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:2470
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Error] Error creating distance line: – TypeError: undefined is not an object (evaluating 'this.getPane().appendChild') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:8149
+TypeError: undefined is not an object (evaluating 'this.getPane().appendChild') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:8149
+	(anonym funktion) (leaflet-location-picker.tsx:204)
+	(anonym funktion) (leaflet-location-picker.tsx:712)
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Error] Error adding markers after delay: – TypeError: undefined is not an object (evaluating 'this.getPane().appendChild') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5122
+TypeError: undefined is not an object (evaluating 'this.getPane().appendChild') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5122
+	(anonym funktion) (leaflet-location-picker.tsx:685)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Form values changed: – {species: "", animalType: "", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Error] Error creating distance line: – TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+	(anonym funktion) (leaflet-location-picker.tsx:204)
+	(anonym funktion) (leaflet-location-picker.tsx:712)
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Form values changed: – {species: "", animalType: "", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Error] Error creating distance line: – TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+	(anonym funktion) (leaflet-location-picker.tsx:204)
+	(anonym funktion) (leaflet-location-picker.tsx:712)
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Invalid positions or map not ready: – {currentHuntPos: null, currentShotPos: null, map: false} (leaflet-location-picker.tsx, line 153)
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Error] Error creating distance line: – TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+	(anonym funktion) (leaflet-location-picker.tsx:204)
+	(anonym funktion) (leaflet-location-picker.tsx:712)
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Invalid positions or map not ready: – {currentHuntPos: null, currentShotPos: null, map: false} (leaflet-location-picker.tsx, line 153)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Updating distance line with positions: (2) (leaflet-location-picker.tsx, line 710)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Log] Form values changed: – {species: "", animalType: "", animalAge: undefined} (hunt-form.tsx, line 158)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] Updating distance line - positions: (2) (leaflet-location-picker.tsx, line 159)
+{lat: 59.3293, lng: 18.0686}
+{lat: 59.3293, lng: 18.0686}
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Error] Error creating distance line: – TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+TypeError: undefined is not an object (evaluating 'bounds.min') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:736
+	(anonym funktion) (leaflet-location-picker.tsx:204)
+	(anonym funktion) (leaflet-location-picker.tsx:712)
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Warning] Error removing polyline: – TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290 (leaflet-location-picker.tsx, line 140)
+TypeError: undefined is not an object (evaluating 'this._renderer._removePath') — https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2l…rkspace/node_modules/.vite/deps/chunk-JQURRHX6.js:5290
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null

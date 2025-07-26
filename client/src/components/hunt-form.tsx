@@ -14,7 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { X, Camera, ChevronDown, ChevronUp } from 'lucide-react';
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from '@shared/schema';
-import LeafletLocationPicker from './leaflet-location-picker';
+import SimpleLeafletMap from './simple-leaflet-map';
 import { useHuntingMode } from '@/contexts/HuntingModeContext';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -707,10 +707,9 @@ export default function HuntForm() {
 
               {/* Right Column - Map */}
               <div>
-                <LeafletLocationPicker 
+                <SimpleLeafletMap 
                   key={mapKey}
                   onLocationSelect={handleLocationSelect}
-                  onPositionsConfirmed={() => setPositionsConfirmed(true)}
                   initialPosition={selectedLocation ? { lat: selectedLocation.lat, lng: selectedLocation.lng } : undefined}
                   initialShotPosition={shotLocation ? { lat: shotLocation.lat, lng: shotLocation.lng } : undefined}
                 />
