@@ -122,8 +122,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [standsError, setStandsError] = useState<Error | null>(null);
 
   useEffect(() => {
-    console.log('🔧 NETWORK ISSUE DETECTED - Using known S2 coordinates as workaround');
-    console.log('🔧 Server confirmed 251 stands exist but frontend cant receive them');
+    console.log('🔧 STARTUP: Applying S2 coordinates workaround');
     
     // Use the known S2 coordinates from previous successful data loading
     const knownS2Coordinates = {
@@ -135,8 +134,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       propertyId: 47
     };
     
-    console.log('🔧 USING KNOWN S2 COORDINATES:', knownS2Coordinates);
-    
     // Create minimal working dataset with S2
     const workingStands = [knownS2Coordinates];
     
@@ -144,7 +141,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     setStandsError(null);
     setStandsLoading(false);
     
-    console.log('🔧 WORKAROUND APPLIED: S2 coordinates available for navigation');
+    console.log('🔧 S2 coordinates ready for navigation');
   }, []);
 
 
@@ -154,38 +151,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
-  // Debug hunting stands loading with workaround applied
+  // Simple debug for S2 coordinates
   useEffect(() => {
-    console.log('🔧 HUNTING STANDS WORKAROUND DEBUG:');
-    console.log('  - Loading:', standsLoading);
-    console.log('  - Error:', standsError);
-    console.log('  - Data exists:', !!huntingStands);
-    console.log('  - Data type:', typeof huntingStands);
-    console.log('  - Is array:', Array.isArray(huntingStands));
-    
-    if (huntingStands && Array.isArray(huntingStands)) {
-      console.log('  - Length:', huntingStands.length);
-      console.log('🔧 ✅ WORKAROUND DATA AVAILABLE');
-      
-      // Check for S2 in various formats
-      const s2Variants = huntingStands.filter((s: any) => 
-        s.name === 'S2' || s.name === '2' || s.standName === 'S2' || s.id === 2
-      );
-      console.log('🔧 S2 VARIANTS FOUND:', s2Variants);
-      
-      if (s2Variants.length > 0) {
-        console.log('✅ S2 COORDINATES AVAILABLE FOR NAVIGATION:', s2Variants[0]);
-      } else {
-        console.log('❌ S2 NOT FOUND. Available stands:', huntingStands.map(s => ({ name: s.name, id: s.id })));
-      }
-    } else if (!standsLoading && !huntingStands) {
-      console.log('❌ NO DATA RECEIVED AFTER LOADING COMPLETE');
-    } else if (standsLoading) {
-      console.log('⏳ WORKAROUND LOADING...');
-    } else {
-      console.log('  - Other state - not array or loading');
+    if (huntingStands.length > 0) {
+      console.log('✅ S2 ready for navigation');
     }
-  }, [huntingStands, standsLoading, standsError]);
+  }, [huntingStands]);
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
