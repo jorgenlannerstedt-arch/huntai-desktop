@@ -161,12 +161,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         
         setHuntingStands(data || []);
         setStandsError(null);
+        console.log('🔧 STATE UPDATED: huntingStands length =', data?.length || 0);
       } catch (error) {
         console.error('❌ DIRECT FETCH ERROR:', error);
         setStandsError(error as Error);
         setHuntingStands([]);
       } finally {
         setStandsLoading(false);
+        console.log('🔧 FETCH COMPLETED: Loading set to false');
       }
     };
 
@@ -329,6 +331,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update pass locations when hunting stands are loaded
   useEffect(() => {
+    console.log('🔧 PASS LOCATIONS EFFECT TRIGGERED');
+    console.log('🔧 huntingStands state:', huntingStands?.length || 0, 'stands');
+    console.log('🔧 standsLoading:', standsLoading);
     console.log('🔧 PASS LOCATIONS DEBUG - huntingStands:', huntingStands?.length || 0, 'stands');
     
     // Use database coordinates exclusively - NO HARDCODED FALLBACKS
@@ -390,7 +395,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setDirectionToPass(bearing);
       console.log(`🎯 AUTO-RECALCULATED: Distance to ${currentHunt.passName}: ${Math.round(distance)}m, Bearing: ${Math.round(bearing)}°`);
     }
-  }, [huntingStands, userLocation, currentHunt.passName]);
+  }, [huntingStands, userLocation, currentHunt.passName, standsLoading]);
 
   // Helper function to get current pass number within the day
   const getCurrentPassInDay = () => {
