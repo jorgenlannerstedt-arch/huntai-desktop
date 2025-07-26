@@ -53,6 +53,14 @@ export default function ContactHuntLeader() {
   // Save messages to localStorage (in production this would be API calls)
   useEffect(() => {
     localStorage.setItem('huntLeaderChat_Magnus Svensson', JSON.stringify(chatMessages));
+    
+    // Auto-scroll to bottom of chat history when new messages arrive
+    setTimeout(() => {
+      const chatHistory = document.querySelector('#chat-history');
+      if (chatHistory) {
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+      }
+    }, 100);
   }, [chatMessages]);
 
   // Fetch hunt leader data from hunt invitation
@@ -304,8 +312,43 @@ export default function ContactHuntLeader() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
+            {/* Chat History Display */}
+            {chatMessages.length > 0 && (
+              <div>
+                <Label className="text-sm font-medium text-gray-700 mb-2 block">
+                  Tidigare meddelanden
+                </Label>
+                <div id="chat-history" className="bg-gray-50 rounded-lg p-3 max-h-40 overflow-y-auto space-y-2 mb-4">
+                  {chatMessages.map((msg, index) => (
+                    <div
+                      key={index}
+                      className={`flex ${msg.sender === 'Magnus Svensson' ? 'justify-end' : 'justify-start'}`}
+                    >
+                      <div
+                        className={`max-w-[80%] p-2 rounded-lg text-sm ${
+                          msg.sender === 'Magnus Svensson'
+                            ? 'bg-blue-500 text-white'
+                            : 'bg-white text-gray-800 border'
+                        }`}
+                      >
+                        <p>{msg.message}</p>
+                        <p className={`text-xs mt-1 ${
+                          msg.sender === 'Magnus Svensson' ? 'text-blue-100' : 'text-gray-500'
+                        }`}>
+                          {msg.timestamp.toLocaleTimeString('sv-SE', { 
+                            hour: '2-digit', 
+                            minute: '2-digit' 
+                          })}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            
             <div>
-              <Label htmlFor="message">Meddelande</Label>
+              <Label htmlFor="message">Nytt meddelande</Label>
               <Textarea
                 id="message"
                 value={messageText}
