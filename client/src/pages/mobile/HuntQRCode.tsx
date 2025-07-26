@@ -49,7 +49,7 @@ export default function HuntQRCode() {
         paddingTop: '24px' // Adjust for dynamic island
       }}>
         <button
-          onClick={() => setLocation('/mobile')}
+          onClick={() => setLocation('/mobile?menu=open')}
           className="p-2 rounded-full hover:bg-white hover:bg-opacity-10 transition-colors"
         >
           <ChevronLeft className="w-6 h-6 text-white" />

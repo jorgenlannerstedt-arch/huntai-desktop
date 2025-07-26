@@ -109,7 +109,7 @@ export default function OfflineMap() {
       {/* Header with just chevron left */}
       <div className="px-4 pt-5 pb-4">
         <button
-          onClick={() => setLocation('/navigate-to-stand')}
+          onClick={() => setLocation('/navigate-to-stand?menu=open')}
           className="text-white hover:text-gray-200 transition-colors"
         >
           <ChevronLeft className="w-7 h-7" />
