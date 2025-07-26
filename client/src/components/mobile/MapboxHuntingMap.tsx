@@ -1132,7 +1132,9 @@ export default function MapboxHuntingMap({
       }
       
       allHuntingStands.forEach(stand => {
+        // CRITICAL FIX: Exact string matching for pass names - "S2" !== "2"
         const isCurrentPass = stand.name === passName;
+        console.log('🎯 Pass comparison:', stand.name, '===', passName, '?', isCurrentPass);
         // Check if hunter at this pass has pressed "I am ready" - will be connected to real status later
         const isHunterReady = checkHunterReadyStatus(stand.name); // Will be implemented with real data
         
