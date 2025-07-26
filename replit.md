@@ -176,6 +176,7 @@ SESSION_SECRET=...
 4. **Pass Assignments**: Ensure all pass data comes from authenticated hunt invitation system, never app-generated
 5. **Real-time Updates**: Implement WebSocket or polling system for live status updates across all hunt leader interfaces
 6. **Database Integration**: Connect all components to production database with proper API endpoints for participant tracking
+7. **Hunt Status Integration**: Connect Jaktstatus buttons (Inväntar start/Starta jakt/Avsluta jakt) to actual participant communication system with API calls, real-time notifications, and automatic screen navigation for all hunters based on hunt leader's status changes
 
 This ensures the native app launches with authentic, real-time data instead of demonstration values used in the web prototype.
 
