@@ -31,7 +31,7 @@ export default function CustomTrophyCard({ species, count, className = "" }: Cus
   }
 
   const handleClick = () => {
-    window.location.href = `/hunts/species/${species}`;
+    window.location.href = `/jaktminnen?species=${species}`;
   };
 
   return (

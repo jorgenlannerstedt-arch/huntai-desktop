@@ -39,7 +39,7 @@ const getSpeciesDisplayName = (species: string): string => {
 
 export default function TrophyCard({ species, count, lastHuntDate, bestDistance, lastAmmunitionType, lastAnimalAge, lastAnimalWeight }: TrophyCardProps) {
   const handleClick = () => {
-    window.location.href = `/hunts/species/${species}`;
+    window.location.href = `/jaktminnen?species=${species}`;
   };
 
   const formatDate = (dateString: string | null): string => {

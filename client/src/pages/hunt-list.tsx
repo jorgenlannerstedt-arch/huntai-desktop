@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "wouter";
+import { useLocation } from "wouter";
 import Navigation from "@/components/navigation";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,11 @@ import BackButton from "@/components/back-button";
 export default function HuntList() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading } = useAuth();
-  const { species } = useParams<{ species: string }>();
+  const [location] = useLocation();
+  
+  // Get species from URL query parameters
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const species = urlParams.get('species');
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -32,10 +36,17 @@ export default function HuntList() {
     }
   }, [isAuthenticated, isLoading, toast]);
 
-  const { data: hunts, isLoading: isHuntsLoading } = useQuery<HuntWithPrimaryImage[]>({
-    queryKey: [`/api/hunts/species/${species}`],
-    enabled: isAuthenticated && !!species,
+  // Fetch all hunts and filter client-side
+  const { data: allHunts, isLoading: isHuntsLoading } = useQuery<HuntWithPrimaryImage[]>({
+    queryKey: ["/api/hunts"],
+    enabled: isAuthenticated,
   });
+
+  // Filter hunts by species if specified
+  const hunts = useMemo(() => {
+    if (!allHunts || !species) return allHunts || [];
+    return allHunts.filter(hunt => hunt.animalType?.toLowerCase() === species.toLowerCase());
+  }, [allHunts, species]);
 
   // Get custom background for hunt list
   const { data: backgroundData } = useQuery<{ imageUrl?: string }>({
@@ -73,9 +84,13 @@ export default function HuntList() {
         
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-6">
-          <BackButton text="Tillbaka till Jaktminnen" />
-          <h1 className="text-3xl font-bold text-charcoal mb-2">{speciesDisplayName}</h1>
-          <p className="text-gray-600">Alla registrerade jakter för denna art</p>
+          <BackButton text="Tillbaka till Hem" />
+          <h1 className="text-3xl font-bold text-charcoal mb-2">
+            {species ? speciesDisplayName : "Alla Jaktminnen"}
+          </h1>
+          <p className="text-gray-600">
+            {species ? `Alla registrerade jakter för ${speciesDisplayName}` : "Alla dina registrerade jakter"}
+          </p>
         </div>
         
         {isHuntsLoading ? (
@@ -106,7 +121,7 @@ export default function HuntList() {
                 <Card 
                   key={hunt.id}
                   className="cursor-pointer hover:shadow-lg hover:scale-[1.02] transition-all duration-200 overflow-hidden"
-                  onClick={() => window.location.href = `/hunt/${hunt.id}`}
+                  onClick={() => window.location.href = `/jaktminnen/${hunt.id}`}
                 >
                   {/* Always show satellite map with hunting location */}
                   <div className="relative h-32 bg-gray-100">
