@@ -1278,14 +1278,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <button
                     onClick={() => handleSaveShotLocation(true)}
                     className="flex-1 min-h-[60px] px-8 py-4 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-lg font-medium rounded-lg transition-colors"
-                    style={{ fontFamily: 'Rockwell, serif' }}
+                    style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
                   >
                     Ja
                   </button>
                   <button
                     onClick={() => handleSaveShotLocation(false)}
                     className="flex-1 min-h-[60px] px-8 py-4 bg-gray-600 hover:bg-gray-700 active:bg-gray-800 text-white text-lg font-medium rounded-lg transition-colors"
-                    style={{ fontFamily: 'Rockwell, serif' }}
+                    style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
                   >
                     Nej
                   </button>
