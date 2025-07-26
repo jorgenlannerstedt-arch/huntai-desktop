@@ -168,18 +168,18 @@ export default function HuntLeaderAdmin() {
             Deltagarhantering
           </h2>
           
-          {/* Hunter Readiness Status */}
-          <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+          {/* Hunter Readiness Status - Top Priority */}
+          <div className="mb-4 p-3 bg-gray-50 rounded-lg border-l-4 border-blue-500">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className={`w-3 h-3 rounded-full ${
+                <div className={`w-4 h-4 rounded-full ${
                   allHuntersReady ? 'bg-green-500' : 'bg-red-500'
                 }`} />
-                <span className="text-sm font-medium text-gray-800">
+                <span className="text-sm font-semibold text-gray-800">
                   Jägare på plats vid pass och redo: {huntersReady}/{totalHunters}
                 </span>
               </div>
-              <span className={`text-xs px-2 py-1 rounded-full ${
+              <span className={`text-xs px-2 py-1 rounded-full font-medium ${
                 allHuntersReady 
                   ? 'bg-green-100 text-green-700' 
                   : 'bg-red-100 text-red-700'
