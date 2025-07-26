@@ -301,7 +301,7 @@ export default function HuntLeaderAdmin() {
                         </div>
                         <button
                           onClick={() => handleSendMessage(participant.name)}
-                          className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors"
+                          className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
                           title={`Skicka meddelande till ${participant.name}`}
                         >
                           <MessageCircle className="w-4 h-4" />
