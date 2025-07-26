@@ -1219,29 +1219,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
             )}
             
-            <div className="flex items-center space-x-2 mb-2">
-              {/* Volume icon for other hunters' shots */}
-              {shotFromOther && <Volume2 className="w-5 h-5 flex-shrink-0 text-white" />}
-              
-              <div className={`flex-1 ${shotFromSelf ? 'text-lg font-medium text-center' : 'text-sm'}`}>
-                {shotFromOther ? (
-                  <div>
-                    <div className="text-lg font-medium text-center mb-2">
-                      Skott avlossat
-                    </div>
-                    <div className="text-center text-lg">
-                      {shotFromOther.hunterName} på {shotFromOther.pass} har skjutit:
-                    </div>
-                    <div className="text-center mt-2 font-bold text-lg">
-                      {shotFromOther.animalType || "Okänt viltslag"}
-                    </div>
-                  </div>
-                ) : shotFromSelf ? (
-                  <span>Jag hörde ett skott, ligger ditt vilt?</span>
-                ) : (
-                  <span>{shotMessage}</span>
-                )}
+            {/* Centered volume icon for other hunters' shots at top */}
+            {shotFromOther && (
+              <div className="flex justify-center mb-3">
+                <Volume2 className="w-8 h-8 flex-shrink-0 text-white" />
               </div>
+            )}
+            
+            <div className={`${shotFromSelf ? 'text-lg font-medium text-center' : 'text-sm'}`}>
+              {shotFromOther ? (
+                <div>
+                  <div className="text-lg font-medium text-center mb-2">
+                    Skott avlossat
+                  </div>
+                  <div className="text-center text-lg">
+                    {shotFromOther.hunterName} på {shotFromOther.pass} har skjutit:
+                  </div>
+                  <div className="text-center mt-2 font-bold text-lg">
+                    {shotFromOther.animalType || "Okänt viltslag"}
+                  </div>
+                </div>
+              ) : shotFromSelf ? (
+                <span>Jag hörde ett skott, ligger ditt vilt?</span>
+              ) : (
+                <span>{shotMessage}</span>
+              )}
             </div>
             
             {/* Show prey selection and buttons for self-shot confirmation */}
