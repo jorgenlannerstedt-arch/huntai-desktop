@@ -232,21 +232,21 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <button 
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border-2 border-black rounded-lg transition-colors text-left flex items-center justify-between"
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-medium">Visa alla deltagare</span>
               <Users className="w-4 h-4" />
             </button>
             
             <button 
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border-2 border-black rounded-lg transition-colors text-left flex items-center justify-between"
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-medium">Hantera passfördelning</span>
               <MapPin className="w-4 h-4" />
             </button>
             
             <button 
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border-2 border-black rounded-lg transition-colors text-left flex items-center justify-between"
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-medium">Skicka meddelande till alla</span>
               <Bell className="w-4 h-4" />
