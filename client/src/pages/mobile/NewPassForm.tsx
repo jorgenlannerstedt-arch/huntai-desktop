@@ -11,6 +11,18 @@ interface Pass {
   description?: string;
 }
 
+interface Participant {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  assignedStands: Array<{
+    standName: string;
+    description?: string;
+    day: number;
+  }>;
+}
+
 export default function NewPassForm() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -23,6 +35,12 @@ export default function NewPassForm() {
     enabled: true
   });
 
+  // Fetch hunt participants to check assigned passes
+  const { data: participants } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/participants'],
+    enabled: true
+  });
+
   // Convert hunting stands to pass format and sort alphabetically
   const allPasses: Pass[] = Array.isArray(huntingStands) ? huntingStands
     .map((stand: any) => ({
@@ -31,6 +49,25 @@ export default function NewPassForm() {
       description: stand.description
     }))
     .sort((a: Pass, b: Pass) => a.name.localeCompare(b.name, 'sv')) : [];
+
+  // Get set of passes already taken by other hunters
+  const takenPasses = new Set<string>();
+  if (Array.isArray(participants)) {
+    participants.forEach((participant: Participant) => {
+      if (participant.assignedStands && Array.isArray(participant.assignedStands)) {
+        participant.assignedStands.forEach(stand => {
+          if (stand.standName) {
+            takenPasses.add(stand.standName);
+          }
+        });
+      }
+    });
+  }
+
+  // Check if a pass is taken by another hunter
+  const isPassTaken = (passName: string): boolean => {
+    return takenPasses.has(passName);
+  };
 
   // Filter passes based on search term
   const filteredPasses = allPasses.filter(pass =>
@@ -96,25 +133,46 @@ export default function NewPassForm() {
                 <button
                   key={pass.id}
                   onClick={() => handlePassSelection(pass.id)}
-                  className="w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors text-left"
+                  className={`w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors text-left ${
+                    isPassTaken(pass.name) ? 'opacity-60' : ''
+                  }`}
+                  disabled={isPassTaken(pass.name)}
                 >
                   <div className="flex-1">
-                    <div className="font-medium text-black">{pass.name}</div>
+                    <div className={`font-medium text-black ${
+                      isPassTaken(pass.name) ? 'line-through text-gray-500' : ''
+                    }`}>
+                      {pass.name}
+                      {isPassTaken(pass.name) && (
+                        <span className="text-red-500 text-xs ml-2 no-underline">(upptaget)</span>
+                      )}
+                    </div>
                     {pass.description && (
-                      <div className="text-sm text-gray-600 mt-1">{pass.description}</div>
+                      <div className={`text-sm mt-1 ${
+                        isPassTaken(pass.name) ? 'line-through text-gray-400' : 'text-gray-600'
+                      }`}>
+                        {pass.description}
+                      </div>
                     )}
                   </div>
                   <div className="ml-4">
                     <div 
                       className={`w-6 h-6 rounded-full border-2 transition-colors ${
-                        selectedPassId === pass.id 
-                          ? 'bg-green-600 border-green-600' 
-                          : 'border-gray-300'
+                        isPassTaken(pass.name) 
+                          ? 'border-gray-300 bg-gray-200' 
+                          : selectedPassId === pass.id 
+                            ? 'bg-green-600 border-green-600' 
+                            : 'border-gray-300'
                       }`}
                     >
-                      {selectedPassId === pass.id && (
+                      {selectedPassId === pass.id && !isPassTaken(pass.name) && (
                         <div className="w-full h-full flex items-center justify-center">
                           <div className="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                      )}
+                      {isPassTaken(pass.name) && (
+                        <div className="w-full h-full flex items-center justify-center">
+                          <div className="w-3 h-0.5 bg-gray-500 rounded"></div>
                         </div>
                       )}
                     </div>
