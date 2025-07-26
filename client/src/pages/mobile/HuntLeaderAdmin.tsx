@@ -119,10 +119,10 @@ export default function HuntLeaderAdmin() {
             <div className="grid grid-cols-3 gap-3">
               <button
                 onClick={() => handleHuntStatusChange('waiting')}
-                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
                   huntStatus === 'waiting' 
-                    ? 'bg-yellow-500 text-white' 
-                    : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
+                    ? 'bg-yellow-600 text-white border-yellow-600' 
+                    : 'bg-yellow-50 text-yellow-800 border-yellow-300 hover:bg-yellow-100'
                 }`}
               >
                 Inväntar start
@@ -130,10 +130,10 @@ export default function HuntLeaderAdmin() {
               
               <button
                 onClick={() => handleHuntStatusChange('active')}
-                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
                   huntStatus === 'active' 
-                    ? 'bg-green-500 text-white' 
-                    : 'bg-green-100 text-green-700 hover:bg-green-200'
+                    ? 'bg-green-600 text-white border-green-600' 
+                    : 'bg-green-50 text-green-800 border-green-300 hover:bg-green-100'
                 }`}
               >
                 Starta jakt
@@ -141,10 +141,10 @@ export default function HuntLeaderAdmin() {
               
               <button
                 onClick={() => handleHuntStatusChange('ended')}
-                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors border-2 ${
                   huntStatus === 'ended' 
-                    ? 'bg-red-500 text-white' 
-                    : 'bg-red-100 text-red-700 hover:bg-red-200'
+                    ? 'bg-red-600 text-white border-red-600' 
+                    : 'bg-red-50 text-red-800 border-red-300 hover:bg-red-100'
                 }`}
               >
                 Avsluta jakt
@@ -165,28 +165,31 @@ export default function HuntLeaderAdmin() {
           
           {/* Hunter Readiness Status - Top Priority */}
           <div className="mb-4 p-4 bg-gray-50 rounded-lg">
-            <div className="flex items-center justify-between w-full">
-              <div className="flex items-center space-x-3 flex-1">
-                <div className={`w-3 h-3 rounded-full flex-shrink-0 ${
-                  allHuntersReady ? 'bg-green-500' : 'bg-red-500'
-                }`} />
-                <span className="text-sm font-medium text-gray-800">
-                  Jägare på plats vid pass och redo:
-                </span>
-                <span className="text-xl font-bold text-gray-800 ml-2">
-                  {huntersReady}/{totalHunters}
-                </span>
-                <span className={`text-xs px-2 py-1 rounded-full font-medium ml-3 ${
-                  allHuntersReady 
-                    ? 'bg-green-100 text-green-700' 
-                    : 'bg-red-100 text-red-700'
-                }`}>
-                  {allHuntersReady ? 'Alla redo' : 'Väntar'}
-                </span>
-              </div>
+            {/* First line: dot, text, and status label */}
+            <div className="flex items-center space-x-3 mb-2">
+              <div className={`w-3 h-3 rounded-full flex-shrink-0 ${
+                allHuntersReady ? 'bg-green-500' : 'bg-red-500'
+              }`} />
+              <span className="text-sm font-medium text-gray-800">
+                Jägare på plats vid pass och redo:
+              </span>
+              <span className={`text-xs px-2 py-1 rounded-full font-medium ${
+                allHuntersReady 
+                  ? 'bg-green-100 text-green-700' 
+                  : 'bg-red-100 text-red-700'
+              }`}>
+                {allHuntersReady ? 'Alla redo' : 'Väntar'}
+              </span>
+            </div>
+            
+            {/* Second line: count and visa status button */}
+            <div className="flex items-center justify-between">
+              <span className="text-2xl font-bold text-gray-800">
+                {huntersReady}/{totalHunters}
+              </span>
               <button
                 onClick={() => setShowHunterDetails(!showHunterDetails)}
-                className="ml-3 flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium"
+                className="flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium"
               >
                 Visa status
                 {showHunterDetails ? (
