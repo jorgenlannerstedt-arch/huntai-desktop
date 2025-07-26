@@ -22,6 +22,8 @@ interface NavigateToStandProps {
 }
 
 export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
+  console.log('🔧 NavigateToStand component starting to render');
+  
   // State management
   const [, setLocation] = useLocation();
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
@@ -1026,6 +1028,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, [userLocation, activeMode, warningManuallyDismissed, sleepMode]);
 
+  console.log('🔧 NavigateToStand component reaching return statement');
+  
   return (
     <div className="relative w-full h-screen bg-gray-900 overflow-hidden">
       {/* Mapbox Hunt Map Component - HIDDEN IN SLEEP MODE for battery conservation */}
