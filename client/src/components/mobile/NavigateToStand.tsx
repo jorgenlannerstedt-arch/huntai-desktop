@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -1212,10 +1212,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Pass indicator in active mode - expandable stripe */}
-      {activeMode && (
-        <PassStripe passName={currentHunt.passName} />
-      )}
+
 
       {/* Separate Safety Warning Box */}
       {showSafetyWarning && nearbyHundforare.length > 0 && (
@@ -2036,61 +2033,3 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   );
 }
 
-// PassStripe Component - Expandable stripe for active hunt mode
-interface PassStripeProps {
-  passName: string;
-}
-
-function PassStripe({ passName }: PassStripeProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  return (
-    <div className="absolute top-16 left-4 z-[1000]">
-      {/* Container with sliding animation */}
-      <div className="relative">
-        {/* Round info button - always visible */}
-        {!isExpanded && (
-          <button
-            onClick={() => setIsExpanded(true)}
-            className="w-10 h-10 bg-black bg-opacity-60 hover:bg-opacity-80 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg"
-          >
-            <Info className="w-5 h-5 text-white" />
-          </button>
-        )}
-
-        {/* Expanded stripe - slides from left to right */}
-        {isExpanded && (
-          <div 
-            className="bg-black bg-opacity-60 text-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 ease-out animate-slide-in-left"
-            style={{
-              width: '280px',
-              height: '48px'
-            }}
-          >
-            <div className="flex items-center h-full px-4">
-              {/* Pass information - left aligned and moved down 2px */}
-              <span 
-                className="text-sm font-medium text-white flex-1" 
-                style={{ 
-                  fontFamily: 'Rockwell, serif',
-                  textAlign: 'left',
-                  paddingTop: '2px'
-                }}
-              >
-                Du är på pass: {passName}
-              </span>
-              
-              {/* Close button with chevron left - right aligned */}
-              <button
-                onClick={() => setIsExpanded(false)}
-                className="p-1 rounded hover:bg-white hover:bg-opacity-20 transition-colors ml-auto"
-              >
-                <ChevronLeft className="w-4 h-4 text-white" />
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
