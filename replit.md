@@ -165,6 +165,20 @@ SESSION_SECRET=...
 - Hot reload via Vite dev server
 - TypeScript compilation checking
 
+## Native App Transition Requirements
+
+**CRITICAL FOR PRODUCTION:** When transitioning from web prototype to native app (iOS/Android), all demo/mock data must be replaced with live data systems:
+
+### Demo Data Replacement Checklist
+1. **Hunter Status Data**: Replace hardcoded hunterData array in HuntLeaderAdmin with real-time GPS tracking and check-in status from database
+2. **Distance Calculations**: Implement live GPS distance calculations between hunter positions and assigned pass coordinates
+3. **Hunter Readiness**: Connect to actual hunter check-in system via mobile app rather than static isReady boolean values
+4. **Pass Assignments**: Ensure all pass data comes from authenticated hunt invitation system, never app-generated
+5. **Real-time Updates**: Implement WebSocket or polling system for live status updates across all hunt leader interfaces
+6. **Database Integration**: Connect all components to production database with proper API endpoints for participant tracking
+
+This ensures the native app launches with authentic, real-time data instead of demonstration values used in the web prototype.
+
 ## Changelog
 - July 26, 2025: ✓ AUTHENTIC ALLOWED WILDLIFE DISPLAY COMPLETE: Updated "Visa tillåtet vilt" menu to display actual hunt invitation data instead of static content - added proper heading matching other sub-pages, created API endpoint extracting allowed animals from animalQuotas field when allowedAnimals is null, displays authentic hunt title ("Morgonjakten vid Bergvik"), date, property name, and only the animals actually allowed for the specific hunt (Älg with quota of 1), includes proper species categorization and hunting season information with loading states
 - July 26, 2025: ✓ OFFLINE MAP SEARCH FUNCTIONALITY RESTORED: Fixed critical authentication and response parsing issues preventing hunting property search from working - updated isMobileAuthenticated middleware to handle /mobile-map-download/ endpoints, replaced problematic apiRequest with direct fetch API calls, added proper User-Agent headers for mobile authentication, search now successfully returns results including Bergvik property with proper hasAccess status for demo user
