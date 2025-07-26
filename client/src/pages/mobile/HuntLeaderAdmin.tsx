@@ -188,13 +188,13 @@ export default function HuntLeaderAdmin() {
               </span>
               <button
                 onClick={() => setShowHunterDetails(!showHunterDetails)}
-                className="flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium"
+                className="flex items-center px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 font-medium transition-colors"
               >
                 Visa status
                 {showHunterDetails ? (
-                  <ChevronUp className="w-4 h-4 ml-1" />
+                  <ChevronUp className="w-5 h-5 ml-2" />
                 ) : (
-                  <ChevronDown className="w-4 h-4 ml-1" />
+                  <ChevronDown className="w-5 h-5 ml-2" />
                 )}
               </button>
             </div>
