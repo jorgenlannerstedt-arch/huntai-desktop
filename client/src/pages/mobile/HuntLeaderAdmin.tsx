@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Zap } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, Shield, Power } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
