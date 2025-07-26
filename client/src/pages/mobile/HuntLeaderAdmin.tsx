@@ -635,14 +635,14 @@ export default function HuntLeaderAdmin() {
                     Passfördelning - Såt {currentSession}
                   </h3>
                   <p className="text-sm text-gray-600">
-                    Välj nytt pass för varje jägare. Tillgängliga pass visas automatiskt.
+                    Välj nytt pass för varje jägare. Upptagna pass visas genomstrukna.
                   </p>
                 </div>
                 
                 <div className="p-4 space-y-3">
                   {allParticipants.map((participant, index) => (
                     <div key={index} className="bg-white rounded-lg p-3 border">
-                      <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center space-x-3">
                           <span className="text-sm font-medium text-gray-800">
                             {participant.name}
@@ -651,37 +651,50 @@ export default function HuntLeaderAdmin() {
                             {participant.role}
                           </span>
                         </div>
-                        <div className={`text-xs px-2 py-1 rounded ${
-                          (editingPasses[participant.name] || participant.pass) !== participant.pass
-                            ? 'bg-yellow-100 text-yellow-800' 
-                            : 'bg-gray-100 text-gray-600'
-                        }`}>
-                          {(editingPasses[participant.name] || participant.pass) !== participant.pass ? 'Ändrad' : 'Nuvarande'}
-                        </div>
+                        {(editingPasses[participant.name] || participant.pass) !== participant.pass && (
+                          <div className="text-xs px-2 py-1 rounded bg-yellow-100 text-yellow-800">
+                            Ändrad
+                          </div>
+                        )}
                       </div>
                       
-                      <div className="flex items-center space-x-3">
-                        <span className="text-sm text-gray-600 min-w-[80px]">
-                          Från: <span className="font-medium">{participant.pass}</span>
-                        </span>
-                        <span className="text-sm text-gray-400">→</span>
-                        <select
-                          value={editingPasses[participant.name] || participant.pass}
-                          onChange={(e) => handlePassChange(participant.name, e.target.value)}
-                          className={`flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 ${
-                            isPassTaken(editingPasses[participant.name] || participant.pass, participant.name) && 
-                            (editingPasses[participant.name] || participant.pass) !== participant.pass
-                              ? 'border-red-500 bg-red-50' 
-                              : 'border-gray-300'
-                          }`}
-                        >
-                          <option value={participant.pass}>{participant.pass} (nuvarande)</option>
-                          {getAvailablePasses(participant.name).map(passName => (
-                            <option key={passName} value={passName}>
-                              {passName}
-                            </option>
-                          ))}
-                        </select>
+                      <div className="space-y-2">
+                        <div className="text-sm text-gray-600">
+                          Nuvarande pass: <span className="font-medium">{participant.pass}</span>
+                        </div>
+                        
+                        <div className="grid grid-cols-3 gap-2 max-h-32 overflow-y-auto">
+                          {huntingStands && Array.isArray(huntingStands) && huntingStands
+                            .map((stand: any) => stand.name)
+                            .sort()
+                            .map(passName => {
+                              const isCurrentPass = passName === participant.pass;
+                              const isSelectedPass = (editingPasses[participant.name] || participant.pass) === passName;
+                              const isOccupied = isPassTaken(passName, participant.name);
+                              
+                              return (
+                                <button
+                                  key={passName}
+                                  onClick={() => !isOccupied && handlePassChange(participant.name, passName)}
+                                  disabled={isOccupied && !isCurrentPass}
+                                  className={`p-2 text-xs rounded border text-center transition-colors ${
+                                    isSelectedPass 
+                                      ? 'bg-orange-500 text-white border-orange-500' 
+                                      : isOccupied && !isCurrentPass
+                                        ? 'bg-gray-100 text-gray-400 border-gray-300 cursor-not-allowed'
+                                        : isCurrentPass
+                                          ? 'bg-blue-100 text-blue-800 border-blue-300 hover:bg-blue-200'
+                                          : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                                  }`}
+                                >
+                                  <span className={isOccupied && !isCurrentPass ? 'line-through' : ''}>
+                                    {passName}
+                                  </span>
+                                </button>
+                              );
+                            })
+                          }
+                        </div>
                       </div>
                       
                       {/* Conflict Warning */}
