@@ -155,9 +155,8 @@ export default function OfflineMap() {
     area.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Only show downloaded areas and available for download
+  // Only show downloaded areas
   const downloadedAreas = filteredAreas.filter(area => area.isDownloaded);
-  const availableForDownload = filteredAreas.filter(area => !area.isDownloaded);
 
   const totalDownloaded = availableAreas.filter(a => a.isDownloaded).length;
   const totalSize = availableAreas
@@ -221,7 +220,7 @@ export default function OfflineMap() {
 
       {/* Downloaded Maps */}
       <div className="p-4 space-y-6">
-        {downloadedAreas.length > 0 && (
+        {downloadedAreas.length > 0 ? (
           <div>
             <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
               Nedladdade kartor
@@ -238,36 +237,15 @@ export default function OfflineMap() {
               ))}
             </div>
           </div>
-        )}
-
-        {/* Available for Download */}
-        {availableForDownload.length > 0 && (
-          <div>
-            <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
-              Tillgängliga för nedladdning
-            </h2>
-            <div className="space-y-3">
-              {availableForDownload.map((area) => (
-                <MapAreaCard 
-                  key={area.id} 
-                  area={area} 
-                  onDownload={handleDownload}
-                  onDelete={handleDelete}
-                  isDownloading={downloadingAreas.has(area.id)}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* No results */}
-        {filteredAreas.length === 0 && (
+        ) : (
           <div className="text-center py-8">
             <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <p className="text-white text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
-              Inga områden hittades
+              {searchTerm ? 'Inga områden hittades' : 'Inga nedladdade kartor'}
             </p>
-            <p className="text-gray-300 text-sm">Prova att söka efter ett annat område</p>
+            <p className="text-gray-300 text-sm">
+              {searchTerm ? 'Prova att söka efter ett annat område' : 'Ladda ned kartor för offline-användning'}
+            </p>
           </div>
         )}
       </div>
