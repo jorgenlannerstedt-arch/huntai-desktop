@@ -225,7 +225,7 @@ export default function Navigation() {
                   {isUserDropdownOpen && (
                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
                       <a 
-                        href="/statistics"
+                        href="/statistik"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         onClick={() => setIsUserDropdownOpen(false)}
                       >
@@ -414,9 +414,9 @@ export default function Navigation() {
                   </div>
                   
                   <a 
-                    href="/statistics"
+                    href="/statistik"
                     className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                      isActive("/statistics") 
+                      isActive("/statistik") 
                         ? "bg-orange-100 border-orange-200 text-orange-900" 
                         : "border-gray-200 hover:border-orange-300"
                     }`}
