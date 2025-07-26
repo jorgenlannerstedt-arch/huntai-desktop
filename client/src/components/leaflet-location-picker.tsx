@@ -697,17 +697,14 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
           return;
         }
 
-        // Clear any existing map content
+        // Properly clean up any existing map instance
         if (mapRef.current._leaflet_id) {
           console.log('Clearing existing map instance');
           try {
-            const existingMap = mapRef.current._leaflet_map;
-            if (existingMap) {
-              existingMap.off();
-              existingMap.remove();
-            }
+            // Remove the Leaflet ID to allow reuse
+            delete mapRef.current._leaflet_id;
           } catch (error) {
-            console.warn('Error cleaning existing map:', error);
+            console.warn('Error cleaning existing map ID:', error);
           }
         }
 
@@ -725,7 +722,7 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
           touchZoom: true,    // Enable touch zoom
           dragging: true,     // Enable dragging
           maxZoom: 19,        // Set max zoom for better performance
-          preferCanvas: true  // Use canvas renderer for better performance
+          preferCanvas: false  // Use SVG renderer for better compatibility
         }).setView([defaultPos.lat, defaultPos.lng], 15);
 
         console.log('Map instance created successfully');
@@ -759,6 +756,12 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
         // Wait for map to be fully initialized before adding markers
         setTimeout(() => {
           try {
+            // Only add markers if map is still valid
+            if (!mapInstance || !mapInstance.getContainer()) {
+              console.warn('Map instance invalid when adding markers');
+              return;
+            }
+
             // Create hunt location marker (green) - both markers always visible
             const huntMarkerInstance = window.L.marker([defaultPos.lat + 0.001, defaultPos.lng + 0.001], {
               icon: window.L.divIcon({
@@ -894,11 +897,13 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
   useEffect(() => {
     return () => {
       try {
+        console.log('Starting map cleanup...');
+        
         // Clean markers first
         if (huntLocationMarker) {
           try {
             huntLocationMarker.off();
-            if (map && map.hasLayer(huntLocationMarker)) {
+            if (map && map.hasLayer && map.hasLayer(huntLocationMarker)) {
               map.removeLayer(huntLocationMarker);
             }
           } catch (error) {
@@ -909,7 +914,7 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
         if (shotLocationMarker) {
           try {
             shotLocationMarker.off();
-            if (map && map.hasLayer(shotLocationMarker)) {
+            if (map && map.hasLayer && map.hasLayer(shotLocationMarker)) {
               map.removeLayer(shotLocationMarker);
             }
           } catch (error) {
@@ -920,7 +925,7 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
         // Clean distance line
         if (distanceLine) {
           try {
-            if (map && map.hasLayer(distanceLine)) {
+            if (map && map.hasLayer && map.hasLayer(distanceLine)) {
               map.removeLayer(distanceLine);
             }
           } catch (error) {
@@ -931,8 +936,10 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
         // Clean layer group
         if (layerGroup && map) {
           try {
-            layerGroup.clearLayers();
-            if (map.hasLayer(layerGroup)) {
+            if (layerGroup.clearLayers) {
+              layerGroup.clearLayers();
+            }
+            if (map.hasLayer && map.hasLayer(layerGroup)) {
               map.removeLayer(layerGroup);
             }
           } catch (error) {
@@ -940,18 +947,38 @@ export default function LeafletLocationPicker({ onLocationSelect, onPositionsCon
           }
         }
         
-        // Clean map last
+        // Clean map last with proper disposal
         if (map) {
           try {
-            map.off();
-            map.eachLayer((layer) => {
-              try {
-                map.removeLayer(layer);
-              } catch (error) {
-                console.warn('Error removing map layer:', error);
-              }
-            });
-            map.remove();
+            // Remove all event listeners
+            if (map.off) {
+              map.off();
+            }
+            
+            // Remove all layers safely
+            if (map.eachLayer) {
+              map.eachLayer((layer) => {
+                try {
+                  if (map.removeLayer) {
+                    map.removeLayer(layer);
+                  }
+                } catch (error) {
+                  console.warn('Error removing map layer:', error);
+                }
+              });
+            }
+            
+            // Properly dispose of the map
+            if (map.remove) {
+              map.remove();
+            }
+            
+            // Clear the container's Leaflet ID to allow reuse
+            if (mapRef.current && mapRef.current._leaflet_id) {
+              delete mapRef.current._leaflet_id;
+            }
+            
+            console.log('Map cleanup completed successfully');
           } catch (error) {
             console.warn('Error removing map:', error);
           }
