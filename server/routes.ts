@@ -438,12 +438,17 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       const userId = req.user.claims.sub;
       const { profileImageUrl, country, username } = req.body;
       
+      console.log("Profile update request:", { userId, username, country, profileImageUrl: !!profileImageUrl });
+      
       const updates: any = {};
       if (profileImageUrl !== undefined) updates.profileImageUrl = profileImageUrl;
       if (country !== undefined) updates.country = country;
       if (username !== undefined) updates.username = username;
       
+      console.log("Updates to apply:", updates);
+      
       const updatedUser = await storage.updateUserProfile(userId, updates);
+      console.log("Profile updated successfully:", { username: updatedUser.username });
       res.json(updatedUser);
     } catch (error) {
       console.error("Error updating profile:", error);
