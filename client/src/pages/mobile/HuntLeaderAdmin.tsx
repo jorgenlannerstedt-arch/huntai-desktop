@@ -1,11 +1,9 @@
-import { ChevronLeft, Users, Settings, Bell, Shield, MapPin, Eye, EyeOff, Power, Zap } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Zap } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'paused' | 'ended'>('waiting');
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [trackingVisible, setTrackingVisible] = useState(true);
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
 
   // Fetch allowed wildlife data
@@ -189,58 +187,7 @@ export default function HuntLeaderAdmin() {
           </div>
         </div>
 
-        {/* Hunt Settings */}
-        <div className="bg-white bg-opacity-90 rounded-lg p-4">
-          <h2 
-            className="text-lg font-semibold text-gray-800 mb-4 flex items-center"
-            style={{ fontFamily: 'Rockwell, serif' }}
-          >
-            <Shield className="w-5 h-5 mr-2" />
-            Jaktinställningar
-          </h2>
-          
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-sm font-medium text-gray-700">Notifikationer</span>
-                <p className="text-xs text-gray-500">Skicka push-notiser till deltagare</p>
-              </div>
-              <button
-                onClick={() => setNotificationsEnabled(!notificationsEnabled)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  notificationsEnabled ? 'bg-green-500' : 'bg-gray-300'
-                }`}
-              >
-                <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    notificationsEnabled ? 'translate-x-6' : 'translate-x-1'
-                  }`}
-                />
-              </button>
-            </div>
-            
 
-            
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-sm font-medium text-gray-700">Synlig spårning</span>
-                <p className="text-xs text-gray-500">Visa deltagarpositioner för alla</p>
-              </div>
-              <button
-                onClick={() => setTrackingVisible(!trackingVisible)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  trackingVisible ? 'bg-green-500' : 'bg-gray-300'
-                }`}
-              >
-                <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    trackingVisible ? 'translate-x-6' : 'translate-x-1'
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-        </div>
 
         {/* Wildlife Status Control */}
         <div className="bg-white bg-opacity-90 rounded-lg p-4">
