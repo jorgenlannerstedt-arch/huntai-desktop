@@ -12,8 +12,6 @@ export async function apiRequest(
   method: string = "GET",
   body?: any
 ): Promise<any> {
-  console.log("apiRequest called with:", { url, method, body });
-  
   const options: RequestInit = {
     method,
     headers: {
@@ -26,14 +24,10 @@ export async function apiRequest(
     options.body = JSON.stringify(body);
   }
 
-  console.log("fetch options:", options);
   const res = await fetch(url, options);
-  console.log("fetch response:", { status: res.status, statusText: res.statusText });
 
   await throwIfResNotOk(res);
-  const responseData = await res.json();
-  console.log("response data:", responseData);
-  return responseData;
+  return await res.json();
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";

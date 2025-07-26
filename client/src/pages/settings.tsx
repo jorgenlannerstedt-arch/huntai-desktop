@@ -51,10 +51,7 @@ export default function Settings() {
 
   const updateProfileMutation = useMutation({
     mutationFn: async (updates: { username?: string; country?: string }) => {
-      console.log("Frontend: Making profile update request with updates:", updates);
-      const result = await apiRequest("/api/auth/profile/update", "POST", updates);
-      console.log("Frontend: Profile update response:", result);
-      return result;
+      return await apiRequest("/api/auth/profile/update", "POST", updates);
     },
     onSuccess: (data) => {
       toast({
