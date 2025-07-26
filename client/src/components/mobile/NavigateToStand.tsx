@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -31,6 +31,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [deviceHeading, setDeviceHeading] = useState(0);
   const [mapInstance, setMapInstance] = useState<mapboxgl.Map | null>(null);
   const [showTextLabels, setShowTextLabels] = useState(true); // Eye button controls pass visibility
+  const [isOffline, setIsOffline] = useState(!navigator.onLine); // Track offline status
   const lastOrientationUpdate = useRef<number>(0);
   
   // Remove debug logging to reduce console spam
@@ -108,7 +109,19 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+    
+    // Add offline/online detection
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+    
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
   }, []);
 
   // Helper function to determine if this is the last såt of the last day
@@ -1213,6 +1226,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {!sleepMode && (
         <div className="absolute right-4 bottom-24 z-30">
           <div className="flex flex-col space-y-6">
+            {/* WiFi-off button - Only shown when offline */}
+            {isOffline && (
+              <button
+                className="w-14 h-14 bg-red-500 rounded-full shadow-lg flex items-center justify-center"
+                title="Offline Mode"
+              >
+                <WifiOff className="w-7 h-7 text-white" />
+              </button>
+            )}
+            
             {/* Eye Toggle - Controls pass marker visibility */}
             <button
               onClick={() => setShowTextLabels(!showTextLabels)}
