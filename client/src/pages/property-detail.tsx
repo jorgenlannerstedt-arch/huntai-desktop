@@ -706,7 +706,15 @@ export default function PropertyDetailPage() {
                 ));
               })}
               
-              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
+              {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (() => {
+                console.log('🗺️ DEBUG: Rendering boundaries:', {
+                  showWeHuntBoundaries,
+                  coordinatesLength: property.boundaryCoordinates.length,
+                  firstCoord: property.boundaryCoordinates[0],
+                  editingBoundary
+                });
+                return true;
+              })() && (
                 <Polygon
                   positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
                   color={editingBoundary ? "#f97316" : "#f97316"}
