@@ -184,7 +184,7 @@ export default function HuntLeaderAdmin() {
             
             {/* Second line: count and visa status button */}
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold text-gray-800">
+              <span className="text-2xl font-bold text-gray-800 mt-1">
                 {huntersReady}/{totalHunters}
               </span>
               <button
