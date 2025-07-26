@@ -280,41 +280,7 @@ export default function HuntLeaderAdmin() {
                 </div>
               )}
               
-              {/* Quick actions */}
-              <div className="flex space-x-2 pt-2">
-                <button
-                  onClick={() => {
-                    const newStatus: {[key: string]: boolean} = {};
-                    const animalQuotas = (allowedWildlife as any)?.animalQuotas;
-                    if (animalQuotas) {
-                      Object.keys(animalQuotas).forEach((species: string) => {
-                        const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
-                        newStatus[displaySpecies] = true;
-                      });
-                      setWildlifeStatus(newStatus);
-                    }
-                  }}
-                  className="flex-1 p-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg transition-colors text-sm font-medium"
-                >
-                  Aktivera alla
-                </button>
-                <button
-                  onClick={() => {
-                    const newStatus: {[key: string]: boolean} = {};
-                    const animalQuotas = (allowedWildlife as any)?.animalQuotas;
-                    if (animalQuotas) {
-                      Object.keys(animalQuotas).forEach((species: string) => {
-                        const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
-                        newStatus[displaySpecies] = false;
-                      });
-                      setWildlifeStatus(newStatus);
-                    }
-                  }}
-                  className="flex-1 p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg transition-colors text-sm font-medium"
-                >
-                  Stäng alla
-                </button>
-              </div>
+
             </div>
           )}
         </div>
