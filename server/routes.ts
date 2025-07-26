@@ -5001,5 +5001,18 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Mobile hunting stands endpoint (bypasses normal authentication)
+  app.get('/api/mobile-hunt/:huntId/hunting-stands', isMobileAuthenticated, async (req: any, res) => {
+    try {
+      // For mobile hunt, we use property 47 (Bergvik) for testing
+      const propertyId = 47;
+      const stands = await storage.getPropertyStands(propertyId);
+      res.json(stands);
+    } catch (error) {
+      console.error("Error fetching mobile hunting stands:", error);
+      res.status(500).json({ message: "Misslyckades att h채mta jaktpass" });
+    }
+  });
+
   return httpServer;
 }

@@ -128,7 +128,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       let allPropertyStands = [];
       try {
         // Try to fetch ALL hunting stands from the property
-        const response = await fetch('/api/properties/47/hunting-stands');
+        const response = await fetch('/api/mobile-hunt/18/hunting-stands');
         if (response.ok) {
           allPropertyStands = await response.json();
           console.log('✅ Loaded ALL hunting stands from API:', allPropertyStands.length);
@@ -158,7 +158,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
       
       console.log('🔧 Setting hunting stands in state:', allPropertyStands.length);
-      console.log('🔧 Sample stands:', allPropertyStands.slice(0, 3).map(s => `${s.name} at ${s.latitude}, ${s.longitude}`));
+      console.log('🔧 Sample stands:', allPropertyStands.slice(0, 3).map((s: any) => `${s.name} at ${s.latitude}, ${s.longitude}`));
       
       setHuntingStands(allPropertyStands);
       setStandsError(null);
@@ -316,7 +316,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
       console.log('🔧 PROCESSING', huntingStands.length, 'hunting stands from API');
-      console.log('🔧 First few stands:', huntingStands.slice(0, 5).map(s => `${s.name} (${s.latitude}, ${s.longitude})`).join(', '));
+      console.log('🔧 First few stands:', huntingStands.slice(0, 5).map((s: any) => `${s.name} (${s.latitude}, ${s.longitude})`).join(', '));
       
       // Check for S2 in all possible formats
       const s2Stand = huntingStands.find((stand: any) => 
