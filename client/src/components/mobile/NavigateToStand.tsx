@@ -61,6 +61,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntTerminated, setHuntTerminated] = useState(false);
   const [huntStartTime, setHuntStartTime] = useState<Date | null>(null);
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
+  const [targetPassName, setTargetPassName] = useState<string | null>(null);
   
   // Menu state
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1063,8 +1064,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
           passName={(() => {
-            const displayName = currentHunt.targetPassName || currentHunt.passName;
-            console.log('DEBUG: Sending passName to MapboxHuntingMap:', displayName, 'currentPassIndex:', currentHunt.currentPassIndex, 'targetPassName:', currentHunt.targetPassName);
+            const displayName = targetPassName || currentHunt.passName;
+            console.log('DEBUG: Sending passName to MapboxHuntingMap:', displayName, 'currentPassIndex:', currentHunt.currentPassIndex, 'targetPassName:', targetPassName);
             return displayName;
           })()}
           allAssignedPasses={allAssignedPassesWithCoords}
@@ -1377,10 +1378,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       }
                       
                       // Store the target pass name for the marker
-                      setCurrentHunt(prev => ({
-                        ...prev,
-                        targetPassName: shotFromOther.pass
-                      }));
+                      setTargetPassName(shotFromOther.pass);
                     } else {
                       console.warn('⚠️ Could not find coordinates for pass:', shotFromOther.pass);
                       console.log('Available hunting stands:', huntingStands?.length || 0);
@@ -1392,10 +1390,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     // Clear target pass after a delay to allow navigation to complete
                     setTimeout(() => {
                       setTargetPassLocation(null);
-                      setCurrentHunt(prev => ({
-                        ...prev,
-                        targetPassName: undefined
-                      }));
+                      setTargetPassName(null);
                     }, 3000);
                   }}
                   className="flex-1 min-h-[60px] px-8 py-4 bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white text-lg font-medium rounded-lg transition-colors"
@@ -1407,6 +1402,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   onClick={() => {
                     setShotFromOther(null);
                     setShotMessage('');
+                    // Clear target pass immediately when OK is pressed
+                    setTargetPassLocation(null);
+                    setTargetPassName(null);
                   }}
                   className="flex-1 min-h-[60px] px-8 py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-lg font-medium rounded-lg transition-colors"
                   style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
