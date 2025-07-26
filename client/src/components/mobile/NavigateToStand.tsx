@@ -1267,7 +1267,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute left-4 right-4 z-50 animate-slide-in-left" 
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
-          <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
+          <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg relative">
+            {/* Close button in upper right corner */}
+            <button
+              onClick={() => {
+                setShotMessage('');
+                setShotFromSelf(false);
+                setShotFromOther(null);
+                setSelectedPrey('');
+              }}
+              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded-full transition-colors"
+            >
+              ×
+            </button>
+            
             {/* Centered hearing icon for self shots at top */}
             {shotFromSelf && (
               <div className="flex justify-center mb-3">
