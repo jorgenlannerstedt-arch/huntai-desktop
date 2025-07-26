@@ -16,6 +16,8 @@ export default function HuntLeaderAdmin() {
   const [showPassManagement, setShowPassManagement] = useState(false);
   const [editingPasses, setEditingPasses] = useState<{[participantName: string]: string}>({});
   const [expandedParticipant, setExpandedParticipant] = useState<string | null>(null);
+  const [groupChatWindow, setGroupChatWindow] = useState(false);
+  const [groupChatMessage, setGroupChatMessage] = useState('');
   
   // Persistent chat messages - retained throughout hunt sessions, cleared only when hunt ends completely
   // Using localStorage to sync with ContactHuntLeader component
@@ -318,6 +320,41 @@ export default function HuntLeaderAdmin() {
     });
     
     console.log(`Reply received from ${participantName}: ${replyMessage}`);
+  };
+
+  // Function to handle sending group messages to all participants
+  const handleSendGroupMessage = () => {
+    if (groupChatMessage.trim()) {
+      const message = groupChatMessage.trim();
+      const timestamp = new Date();
+      
+      // Send message to all participants
+      allParticipants.forEach(participant => {
+        const newMessage = {
+          sender: 'Jaktledare',
+          message: message,
+          timestamp: timestamp
+        };
+        
+        setChatMessages(prev => ({
+          ...prev,
+          [participant.name]: [...(prev[participant.name] || []), newMessage]
+        }));
+      });
+      
+      // Clear the message and close window
+      setGroupChatMessage('');
+      setGroupChatWindow(false);
+      
+      // Show notification that group message was sent
+      setNotification({ 
+        message: `📢 Meddelande skickat till alla: "${message}"`, 
+        participantName: 'Alla jägare' 
+      });
+      
+      // In production, this would send API request to all participants' mobile apps
+      console.log(`Group message sent to all participants: ${message}`);
+    }
   };
 
   // Get available passes for selection (excluding currently assigned ones)
@@ -844,8 +881,70 @@ export default function HuntLeaderAdmin() {
                 </div>
               </div>
             )}
+
+            {/* Group Chat Window */}
+            {groupChatWindow && (
+              <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                <div className="bg-white rounded-lg w-full max-w-md max-h-96 flex flex-col">
+                  {/* Header */}
+                  <div className="flex items-center justify-between p-4 border-b border-gray-200">
+                    <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                      Meddelande till alla jägare
+                    </h3>
+                    <button
+                      onClick={() => {
+                        setGroupChatWindow(false);
+                        setGroupChatMessage('');
+                      }}
+                      className="p-1 hover:bg-gray-100 rounded-full transition-colors flex items-center justify-center"
+                    >
+                      <X className="w-5 h-5 text-gray-500" />
+                    </button>
+                  </div>
+                  
+                  {/* Message Input */}
+                  <div className="p-4 flex-1">
+                    <p className="text-sm text-gray-600 mb-3">
+                      Detta meddelande skickas till alla {allParticipants.length} jägare i jakten.
+                    </p>
+                    <textarea
+                      value={groupChatMessage}
+                      onChange={(e) => setGroupChatMessage(e.target.value)}
+                      placeholder="Skriv ditt meddelande till alla jägare..."
+                      className="w-full h-32 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                      maxLength={500}
+                    />
+                    <div className="text-xs text-gray-400 mt-1 text-right">
+                      {groupChatMessage.length}/500
+                    </div>
+                  </div>
+                  
+                  {/* Actions */}
+                  <div className="p-4 border-t border-gray-200 flex space-x-3">
+                    <button
+                      onClick={() => {
+                        setGroupChatWindow(false);
+                        setGroupChatMessage('');
+                      }}
+                      className="flex-1 py-2 px-4 bg-gray-500 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors"
+                    >
+                      Avbryt
+                    </button>
+                    <button
+                      onClick={handleSendGroupMessage}
+                      disabled={!groupChatMessage.trim()}
+                      className="flex-1 py-2 px-4 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg font-medium transition-colors flex items-center justify-center"
+                    >
+                      <Bell className="w-4 h-4 mr-2" />
+                      Skicka till alla
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
             
             <button 
+              onClick={() => setGroupChatWindow(true)}
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Skicka meddelande till alla</span>
