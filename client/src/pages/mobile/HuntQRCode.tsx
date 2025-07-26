@@ -34,8 +34,8 @@ export default function HuntQRCode() {
   }, [huntData]);
 
   // Query to fetch QR code from server
-  const { data: qrCodeUrl } = useQuery({
-    queryKey: ['/api/hunt-qr-code', 18],
+  const { data: qrCodeUrl, isLoading: isLoadingQR } = useQuery({
+    queryKey: ['/api/hunt-qr-code/18'],
     enabled: !!huntData
   });
 
@@ -86,7 +86,16 @@ export default function HuntQRCode() {
                   />
                 ) : (
                   <div className="w-48 h-48 bg-gray-100 rounded-lg flex items-center justify-center">
-                    <span className="text-gray-500">Genererar QR-kod...</span>
+                    <div className="text-center">
+                      {isLoadingQR ? (
+                        <>
+                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-500 mx-auto mb-2"></div>
+                          <span className="text-gray-500">Genererar QR-kod...</span>
+                        </>
+                      ) : (
+                        <span className="text-gray-500">QR-kod kunde inte laddas</span>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
