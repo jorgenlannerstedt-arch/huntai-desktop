@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, ChevronDown, ChevronUp, MessageCircle, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -6,6 +6,8 @@ export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'ended'>('waiting');
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
   const [showHunterDetails, setShowHunterDetails] = useState(false);
+  const [showAllParticipants, setShowAllParticipants] = useState(false);
+  const [notification, setNotification] = useState<{message: string, participantName: string} | null>(null);
   
   // Mock data for hunter readiness status - in production this would come from API
   const huntersReady = 3; // Number of hunters who have reported ready at their pass
@@ -19,6 +21,17 @@ export default function HuntLeaderAdmin() {
     { name: 'Erik Johansson', pass: 'T5', distance: 0, isReady: true },
     { name: 'Anna Lindström', pass: 'S8', distance: 250, isReady: false },
     { name: 'Per Nilsson', pass: 'S15', distance: 180, isReady: false }
+  ];
+
+  // Mock data for all participants (hunters and hundförare)
+  const allParticipants = [
+    { name: 'Magnus Svensson', role: 'Skytt', pass: 'S2', distance: 0, isReady: true },
+    { name: 'Lars Andersson', role: 'Hundförare', pass: 'S12', distance: 0, isReady: true },
+    { name: 'Erik Johansson', role: 'Skytt', pass: 'T5', distance: 0, isReady: true },
+    { name: 'Anna Lindström', role: 'Skytt', pass: 'S8', distance: 250, isReady: false },
+    { name: 'Per Nilsson', role: 'Skytt', pass: 'S15', distance: 180, isReady: false },
+    { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T1', distance: 0, isReady: true },
+    { name: 'Maria Gustafsson', role: 'Drev', pass: 'S20', distance: 420, isReady: false }
   ];
 
   // Fetch allowed wildlife data
@@ -67,6 +80,15 @@ export default function HuntLeaderAdmin() {
       case 'active': return 'Aktiv jakt';
       case 'ended': return 'Avslutad';
       default: return 'Okänd status';
+    }
+  };
+
+  const handleSendMessage = (participantName: string) => {
+    const message = prompt(`Skicka meddelande till ${participantName}:`);
+    if (message && message.trim()) {
+      // In production, this would send via API
+      setNotification({ message: message.trim(), participantName });
+      console.log(`Message sent to ${participantName}: ${message}`);
     }
   };
 
@@ -232,11 +254,61 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <button 
+              onClick={() => setShowAllParticipants(!showAllParticipants)}
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Visa alla deltagare</span>
-              <Users className="w-4 h-4" />
+              <div className="flex items-center space-x-2">
+                <Users className="w-4 h-4" />
+                {showAllParticipants ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </div>
             </button>
+
+            {/* Collapsible All Participants List */}
+            {showAllParticipants && (
+              <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
+                <div className="space-y-2">
+                  {allParticipants.map((participant, index) => (
+                    <div key={index} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-3 h-3 rounded-full ${
+                          participant.isReady ? 'bg-green-500' : 'bg-yellow-600'
+                        }`} />
+                        <div className="flex flex-col">
+                          <span className="text-sm font-medium text-gray-800">
+                            {participant.name}
+                          </span>
+                          <div className="flex items-center space-x-2">
+                            <span className="text-xs text-gray-600 bg-blue-100 px-2 py-1 rounded">
+                              {participant.role}
+                            </span>
+                            <span className="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded">
+                              {participant.pass}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <div className="text-sm text-gray-600">
+                          {participant.distance === 0 ? (
+                            <span className="text-green-600 font-medium">På plats</span>
+                          ) : (
+                            <span>{participant.distance}m</span>
+                          )}
+                        </div>
+                        <button
+                          onClick={() => handleSendMessage(participant.name)}
+                          className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors"
+                          title={`Skicka meddelande till ${participant.name}`}
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             
             <button 
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
@@ -328,6 +400,37 @@ export default function HuntLeaderAdmin() {
 
 
       </div>
+
+      {/* Hunt Leader Message Notification */}
+      {notification && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setNotification(null)} />
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                Från Jaktledaren
+              </h3>
+              <button
+                onClick={() => setNotification(null)}
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            <p className="text-gray-700 mb-4 leading-relaxed">
+              {notification.message}
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => setNotification(null)}
+                className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors text-sm font-medium"
+              >
+                Stäng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
