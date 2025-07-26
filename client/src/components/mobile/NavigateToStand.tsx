@@ -127,25 +127,38 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       try {
         setStandsLoading(true);
         console.log('🔧 DIRECT FETCH: Loading hunting stands...');
+        console.log('🔧 FETCH URL:', '/api/mobile-hunt/18/hunting-stands');
         
-        const response = await fetch('/api/mobile-hunt/18/hunting-stands', {
+        // Add timeout to prevent hanging
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+        
+        // Try multiple approaches to handle auth/CORS issues
+        const fetchOptions = {
           method: 'GET',
-          credentials: 'include',
+          signal: controller.signal,
           headers: {
             'Accept': 'application/json',
             'Content-Type': 'application/json'
           }
-        });
+        };
         
+        console.log('🔧 FETCH OPTIONS:', fetchOptions);
+        const response = await fetch('/api/mobile-hunt/18/hunting-stands', fetchOptions);
+        
+        clearTimeout(timeoutId);
         console.log('🔧 DIRECT FETCH STATUS:', response.status, response.ok);
+        console.log('🔧 RESPONSE HEADERS:', Object.fromEntries(response.headers.entries()));
         
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
         
+        console.log('🔧 READING RESPONSE BODY...');
         const responseText = await response.text();
         console.log('🔧 RAW RESPONSE LENGTH:', responseText.length);
         console.log('🔧 RAW RESPONSE START:', responseText.substring(0, 200));
+        console.log('🔧 PARSING JSON...');
         
         const data = JSON.parse(responseText);
         console.log('🔧 DIRECT FETCH SUCCESS:', data?.length || 0, 'stands loaded');
@@ -164,6 +177,11 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         console.log('🔧 STATE UPDATED: huntingStands length =', data?.length || 0);
       } catch (error) {
         console.error('❌ DIRECT FETCH ERROR:', error);
+        console.error('❌ ERROR TYPE:', typeof error);
+        console.error('❌ ERROR MESSAGE:', error.message);
+        if (error.name === 'AbortError') {
+          console.error('❌ FETCH TIMEOUT: Request took longer than 10 seconds');
+        }
         setStandsError(error as Error);
         setHuntingStands([]);
       } finally {
