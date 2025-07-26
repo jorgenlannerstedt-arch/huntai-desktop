@@ -1021,15 +1021,16 @@ export default function MapboxHuntingMap({
     console.log('🎯 Added target pass marker for:', targetPassName, 'at', targetLat, targetLng);
   }, []);
 
-  // Add all assigned passes to map - HIDDEN during active hunt mode, VISIBLE when hunt terminated
-  const addAllAssignedPasses = useCallback(() => {
-    if (!map.current || activeMode || allAssignedPasses.length === 0) return;
+  // DISABLED: Old addAllAssignedPasses system - replaced by unified updateAllPassMarkers
+  // This was creating conflicts with the target pass marker system
 
-    console.log('🎯 Adding all assigned passes to map:', allAssignedPasses.length, 'passes');
+  // Unified pass marker system - handles all pass display logic
+  const updateAllPassMarkers = useCallback(() => {
+    if (!map.current || !mapLoaded) return;
 
-    // Clean up ALL existing pass markers from all systems to prevent duplicates
-    const allPassMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label');
-    allPassMarkers.forEach(marker => {
+    // Clean up ALL existing pass markers first
+    const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
+    allExistingMarkers.forEach(marker => {
       let element = marker as Element;
       while (element && !element.classList.contains('mapboxgl-marker')) {
         element = element.parentElement!;
@@ -1038,92 +1039,58 @@ export default function MapboxHuntingMap({
         element.remove();
       }
     });
-    
-    console.log('🎯 Cleaned up all existing pass markers from all systems');
 
-    // Add all assigned passes with distinct styling
-    allAssignedPasses.forEach((pass, index) => {
-      const isCurrentPass = pass.standName === passName;
-      
-      const passMarkerElement = document.createElement('div');
-      passMarkerElement.className = `assigned-pass-marker assigned-pass-${pass.standName}`;
-      
-      // Current pass gets orange marker, others get grey
-      const markerColor = isCurrentPass ? '#f97316' : '#6b7280'; // Orange for current, grey for others
-      
-      passMarkerElement.innerHTML = `
-        <div style="display: flex; flex-direction: column; align-items: center;">
-          <svg width="28" height="35" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-            <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
-            <circle cx="12" cy="9" r="3" fill="white"/>
-          </svg>
-          <div style="
-            color: white;
-            font-family: 'Rockwell', serif;
-            font-size: 9px;
-            font-weight: bold;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-            white-space: nowrap;
-            text-align: center;
-            margin-top: -2px;
-          ">${pass.standName}</div>
-        </div>
-      `;
+    // Show target pass marker if we have a specific target (from "Visa pass")
+    if (passLocation && passName && (passName !== 'S2' || activeMode)) {
+      addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
+      console.log('🎯 Showing target pass marker:', passName);
+      return; // Only show target pass when navigating
+    }
 
-      new mapboxgl.Marker({ element: passMarkerElement })
-        .setLngLat([pass.lng, pass.lat])
-        .setPopup(new mapboxgl.Popup().setHTML(`
-          <div class="p-2">
-            <div class="font-bold">${pass.standName}</div>
-            <div class="text-sm text-gray-600">${pass.description}</div>
-            ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Current Pass</div>' : ''}
+    // Show all assigned passes when NOT in active mode
+    if (!activeMode && allAssignedPasses.length > 0) {
+      allAssignedPasses.forEach(pass => {
+        const isCurrentPass = pass.standName === passName;
+        const passMarkerElement = document.createElement('div');
+        passMarkerElement.className = 'assigned-pass-marker';
+        passMarkerElement.innerHTML = `
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <svg width="28" height="35" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${isCurrentPass ? '#f97316' : '#6b7280'}" stroke="white" stroke-width="2"/>
+              <circle cx="12" cy="9" r="3" fill="white"/>
+            </svg>
+            <div style="
+              color: white;
+              font-family: 'Rockwell', serif;
+              font-size: 9px;
+              font-weight: bold;
+              text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+              white-space: nowrap;
+              text-align: center;
+              margin-top: -2px;
+            ">${pass.standName}</div>
           </div>
-        `))
-        .addTo(map.current!);
-      
-      console.log('🎯 Added assigned pass marker:', pass.standName, 'at', pass.lat, pass.lng, 'color:', isCurrentPass ? 'orange (current)' : 'grey');
-    });
-  }, [allAssignedPasses, activeMode, passName]);
+        `;
 
-  // Clean up pass markers when entering active mode, re-add when exiting
-  useEffect(() => {
-    if (map.current && mapLoaded) {
-      if (activeMode) {
-        // Clean up existing assigned pass markers when entering active mode
-        const existingAssignedMarkers = document.querySelectorAll('.assigned-pass-marker');
-        existingAssignedMarkers.forEach(marker => {
-          let element = marker as Element;
-          while (element && !element.classList.contains('mapboxgl-marker')) {
-            element = element.parentElement!;
-          }
-          if (element) {
-            element.remove();
-          }
-        });
-        console.log('🎯 Removed all pass markers - entering active hunt mode');
-      } else {
-        // Re-add pass markers when exiting active mode
-        addAllAssignedPasses();
-        console.log('🎯 Re-added pass markers - exiting active hunt mode');
-      }
+        new mapboxgl.Marker(passMarkerElement)
+          .setLngLat([pass.lng, pass.lat])
+          .setPopup(new mapboxgl.Popup().setHTML(`
+            <div class="p-2">
+              <div class="font-bold">${pass.standName}</div>
+              <div class="text-sm text-gray-600">${pass.description}</div>
+              ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Current Pass</div>' : ''}
+            </div>
+          `))
+          .addTo(map.current!);
+      });
+      console.log('🎯 Showing all assigned passes:', allAssignedPasses.length);
     }
-  }, [mapLoaded, activeMode, addAllAssignedPasses]);
+  }, [mapLoaded, passLocation, passName, activeMode, allAssignedPasses, addTargetPassMarker]);
 
-  // Add target pass marker when passLocation changes (for "Visa pass" navigation)
+  // Update markers when any relevant state changes
   useEffect(() => {
-    if (map.current && mapLoaded && passLocation) {
-      // Check if this is a target pass location (different from current user location)
-      const isTargetPass = !userLocation || 
-        Math.abs(passLocation.lat - userLocation.lat) > 0.001 || 
-        Math.abs(passLocation.lng - userLocation.lng) > 0.001;
-      
-      if (isTargetPass) {
-        // This is likely a "Visa pass" navigation target - show target marker
-        addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
-        console.log('🎯 Added target pass marker for navigation to:', passName);
-      }
-    }
-  }, [mapLoaded, passLocation, passName, userLocation, addTargetPassMarker]);
+    updateAllPassMarkers();
+  }, [updateAllPassMarkers]);
 
   // DISABLED: Individual pass marker system - now using addAllAssignedPasses() exclusively to prevent duplicates
   // This was creating duplicate S2 markers with separate black labels
