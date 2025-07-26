@@ -53,7 +53,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Shot detection state for native implementation
   const [warningMessage, setWarningMessage] = useState<string>('');
   const [shotMessage, setShotMessage] = useState<string>('');
-  const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
+  const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string, animalType: string} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
   const [selectedPrey, setSelectedPrey] = useState<string>('');
   const [showSavedMessage, setShowSavedMessage] = useState(false);
@@ -884,13 +884,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🔕 Vibration not supported on this device');
     }
     
-    setShotFromOther({ hunterName: "Lars Andersson", pass: "S3" });
+    setShotFromOther({ hunterName: "Lars Andersson", pass: "S3", animalType: "Älg" });
     setShotMessage(`Skott från: Lars Andersson, S3`);
-    // Auto-clear after 10 seconds
-    setTimeout(() => {
-      setShotFromOther(null);
-      setShotMessage('');
-    }, 10000);
+    // No auto-hide for other hunter shots - only manual dismiss with OK button
   };
 
   const simulateShotFromSelf = () => {
@@ -1233,7 +1229,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     <div className="text-lg font-medium text-center mb-2">
                       Skott avlossat
                     </div>
-                    <div className="text-center">
+                    <div className="text-center text-lg">
                       {shotFromOther.hunterName} på {shotFromOther.pass} har skjutit:
                     </div>
                     <div className="text-center mt-2 font-bold text-lg">
