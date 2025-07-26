@@ -22,7 +22,7 @@ interface HuntLeaderInfo {
 interface QuickMessage {
   id: string;
   text: string;
-  category: 'safety' | 'status' | 'help';
+  category: 'safety' | 'status' | 'help' | 'success';
 }
 
 export default function ContactHuntLeader() {
@@ -51,6 +51,16 @@ export default function ContactHuntLeader() {
       id: 'emergency',
       text: 'AKUT: Behöver omedelbar hjälp',
       category: 'safety'
+    },
+    {
+      id: 'wounded-wildlife',
+      text: 'Skadeskjutet vilt',
+      category: 'safety'
+    },
+    {
+      id: 'successful-hunt',
+      text: 'Jag har skjutit en...',
+      category: 'success'
     },
     {
       id: 'wildlife-spotted',
@@ -90,8 +100,9 @@ export default function ContactHuntLeader() {
   const getCategoryColor = (category: string) => {
     switch (category) {
       case 'safety': return 'bg-red-500 hover:bg-red-600';
-      case 'status': return 'bg-green-500 hover:bg-green-600';
-      case 'help': return 'bg-blue-500 hover:bg-blue-600';
+      case 'success': return 'bg-green-500 hover:bg-green-600';
+      case 'status': return 'bg-blue-500 hover:bg-blue-600';
+      case 'help': return 'bg-gray-500 hover:bg-gray-600';
       default: return 'bg-gray-500 hover:bg-gray-600';
     }
   };
