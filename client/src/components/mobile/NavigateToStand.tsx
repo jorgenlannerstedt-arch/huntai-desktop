@@ -1214,10 +1214,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
-            {/* Centered sound detection symbol for self-shot */}
+            {/* Centered ear sound symbol for self-shot */}
             {shotFromSelf && (
               <div className="flex justify-center mb-3">
-                <Radio className="w-8 h-8 text-white" />
+                <span className="material-icons text-white" style={{ fontSize: '32px' }}>
+                  hearing
+                </span>
               </div>
             )}
             
