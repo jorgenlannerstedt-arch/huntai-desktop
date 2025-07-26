@@ -979,10 +979,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Show mode selection after hunt start blink animation
   useEffect(() => {
     if (huntMode === 'started' && hasConfirmedArrival) {
-      // Wait for blink animation to complete (5 blinks = 2.5 seconds)
+      // Wait for blink animation to complete (3 blinks = 1.5 seconds)
       const timer = setTimeout(() => {
         setShowModeSelection(true);
-      }, 2500);
+      }, 1500);
       return () => clearTimeout(timer);
     } else {
       setShowModeSelection(false);

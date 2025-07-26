@@ -207,16 +207,16 @@
 
 /* Hunt started blinking animation - 3 blinks */
 @keyframes huntStartedBlink {
-  0%, 16.67%, 33.33%, 50%, 66.67%, 83.33%, 100% {
+  0%, 33.33%, 66.67%, 100% {
     opacity: 1;
   }
-  8.33%, 25%, 41.67%, 58.33%, 75%, 91.67% {
+  16.67%, 50%, 83.33% {
     opacity: 0.3;
   }
 }
 
 .hunt-started-blink {
-  animation: huntStartedBlink 2s ease-in-out;
+  animation: huntStartedBlink 1.5s ease-in-out;
 }
 
 /* Safe area support for mobile devices */
