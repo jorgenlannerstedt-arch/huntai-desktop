@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -55,6 +55,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotMessage, setShotMessage] = useState<string>('');
   const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
+  const [selectedPrey, setSelectedPrey] = useState<string>('');
   const [showSavedMessage, setShowSavedMessage] = useState(false);
   const [showDogTracking, setShowDogTracking] = useState(false);
   const [huntTerminated, setHuntTerminated] = useState(false);
@@ -136,6 +137,12 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   });
   
   const { data: huntingStands, isLoading: standsLoading, error: standsError } = huntingStandsQuery;
+
+  // Load allowed wildlife data for this hunt
+  const { data: allowedWildlife } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
+    enabled: true
+  });
 
   // Debug hunting stands loading
   useEffect(() => {
@@ -885,7 +892,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     
     setShotFromSelf(true);
-    setShotMessage('Jag hörde ett skott, vill du spara platsen som ett Jaktminne?');
+    setShotMessage('Jag hörde ett skott, ligger ditt vilt?');
+    setSelectedPrey(''); // Reset prey selection
   };
 
   const handleSaveShotLocation = async (save: boolean) => {
@@ -903,7 +911,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           latitude: userLocation.lat.toString(),
           longitude: userLocation.lng.toString(),
           timestamp: new Date(),
-          description: 'Shot location from mobile hunt'
+          description: 'Shot location from mobile hunt',
+          species: selectedPrey || 'Okänt vilt' // Include selected prey species
         };
         
         const response = await fetch('/api/shot-locations', {
@@ -932,6 +941,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     setShotFromSelf(false);
     setShotMessage('');
+    setSelectedPrey(''); // Reset prey selection when dialog closes
   };
 
   // Navigate to shooter's pass location
@@ -1187,9 +1197,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
+            {/* Centered speaker symbol for self-shot */}
+            {shotFromSelf && (
+              <div className="flex justify-center mb-3">
+                <Speaker className="w-8 h-8 text-white" />
+              </div>
+            )}
+            
             <div className="flex items-center space-x-2 mb-2">
-              <Volume2 className="w-5 h-5 flex-shrink-0 text-white" />
-              <div className={`flex-1 ${shotFromSelf ? 'text-lg font-medium' : 'text-sm'}`}>
+              {/* Volume icon for other hunters' shots */}
+              {shotFromOther && <Volume2 className="w-5 h-5 flex-shrink-0 text-white" />}
+              
+              <div className={`flex-1 ${shotFromSelf ? 'text-lg font-medium text-center' : 'text-sm'}`}>
                 {shotFromOther ? (
                   <span>
                     Skott från: {shotFromOther.hunterName}, 
@@ -1200,29 +1219,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       {shotFromOther.pass}
                     </button>
                   </span>
+                ) : shotFromSelf ? (
+                  <span>Jag hörde ett skott, ligger ditt vilt?</span>
                 ) : (
                   <span>{shotMessage}</span>
                 )}
               </div>
             </div>
             
-            {/* Show buttons for self-shot confirmation - optimized for mobile touch */}
+            {/* Show prey selection and buttons for self-shot confirmation */}
             {shotFromSelf && (
-              <div className="flex space-x-3" style={{ marginTop: '24px' }}>
-                <button
-                  onClick={() => handleSaveShotLocation(true)}
-                  className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"
-                  style={{ fontFamily: 'Rockwell, serif' }}
-                >
-                  Ja
-                </button>
-                <button
-                  onClick={() => handleSaveShotLocation(false)}
-                  className="flex-1 min-h-[44px] px-6 py-3 bg-gray-600 hover:bg-gray-700 active:bg-gray-800 text-white text-base font-medium rounded-lg transition-colors"
-                  style={{ fontFamily: 'Rockwell, serif' }}
-                >
-                  Nej
-                </button>
+              <div className="space-y-4" style={{ marginTop: '24px' }}>
+                {/* Prey selection dropdown */}
+                <div>
+                  <select
+                    value={selectedPrey}
+                    onChange={(e) => setSelectedPrey(e.target.value)}
+                    className="w-full min-h-[44px] px-4 py-3 bg-white text-gray-900 rounded-lg border border-gray-300 text-base"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    <option value="">Välj viltslag...</option>
+                    {(allowedWildlife as any)?.animals?.map((animal: any) => (
+                      <option key={animal.name} value={animal.name}>
+                        {animal.name}
+                      </option>
+                    )) || [
+                      <option key="älg" value="Älg">Älg</option>
+                    ]}
+                  </select>
+                </div>
+                
+                {/* Ja/Nej buttons */}
+                <div className="flex space-x-3">
+                  <button
+                    onClick={() => handleSaveShotLocation(true)}
+                    className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Ja
+                  </button>
+                  <button
+                    onClick={() => handleSaveShotLocation(false)}
+                    className="flex-1 min-h-[44px] px-6 py-3 bg-gray-600 hover:bg-gray-700 active:bg-gray-800 text-white text-base font-medium rounded-lg transition-colors"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Nej
+                  </button>
+                </div>
               </div>
             )}
             
