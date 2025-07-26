@@ -1294,15 +1294,34 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
             )}
             
-            {/* OK button for other hunter shots */}
+            {/* Visa [Pass] and OK buttons for other hunter shots */}
             {shotFromOther && (
-              <div className="flex justify-center mt-4">
+              <div className="flex space-x-3 mt-4">
+                <button
+                  onClick={() => {
+                    // Navigate to the shooter's pass location on the map
+                    const passCoordinates = huntingStands?.find(stand => stand.name === shotFromOther.pass);
+                    if (passCoordinates && mapRef.current) {
+                      mapRef.current.flyTo({
+                        center: [passCoordinates.lng, passCoordinates.lat],
+                        zoom: 16,
+                        duration: 2000
+                      });
+                    }
+                    setShotFromOther(null);
+                    setShotMessage('');
+                  }}
+                  className="flex-1 min-h-[60px] px-8 py-4 bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white text-lg font-medium rounded-lg transition-colors"
+                  style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
+                >
+                  Visa {shotFromOther.pass}
+                </button>
                 <button
                   onClick={() => {
                     setShotFromOther(null);
                     setShotMessage('');
                   }}
-                  className="min-h-[60px] px-8 py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-lg font-medium rounded-lg transition-colors"
+                  className="flex-1 min-h-[60px] px-8 py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-lg font-medium rounded-lg transition-colors"
                   style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
                 >
                   OK
