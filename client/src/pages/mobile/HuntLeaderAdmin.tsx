@@ -1,11 +1,22 @@
-import { ChevronLeft, Users, Settings, Bell, Shield, MapPin, Eye, EyeOff, Power } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, Shield, MapPin, Eye, EyeOff, Power, Zap } from 'lucide-react';
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'paused' | 'ended'>('waiting');
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-  const [allowLateArrivals, setAllowLateArrivals] = useState(true);
   const [trackingVisible, setTrackingVisible] = useState(true);
+  const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({
+    'Älg': true,
+    'Vildsvin': true,
+    'Rådjur': false
+  });
+
+  // Fetch allowed wildlife data
+  const { data: allowedWildlife, isLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
+    staleTime: 30000,
+  });
 
   const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'paused' | 'ended') => {
     setHuntStatus(newStatus);
@@ -198,24 +209,7 @@ export default function HuntLeaderAdmin() {
               </button>
             </div>
             
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-sm font-medium text-gray-700">Tillåt sena ankomster</span>
-                <p className="text-xs text-gray-500">Jägare kan ansluta efter jaktstart</p>
-              </div>
-              <button
-                onClick={() => setAllowLateArrivals(!allowLateArrivals)}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  allowLateArrivals ? 'bg-green-500' : 'bg-gray-300'
-                }`}
-              >
-                <span
-                  className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                    allowLateArrivals ? 'translate-x-6' : 'translate-x-1'
-                  }`}
-                />
-              </button>
-            </div>
+
             
             <div className="flex items-center justify-between">
               <div>
@@ -236,6 +230,96 @@ export default function HuntLeaderAdmin() {
               </button>
             </div>
           </div>
+        </div>
+
+        {/* Wildlife Status Control */}
+        <div className="bg-white bg-opacity-90 rounded-lg p-4">
+          <h2 
+            className="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+            style={{ fontFamily: 'Rockwell, serif' }}
+          >
+            <Zap className="w-5 h-5 mr-2" />
+            Tillåtet vilt
+          </h2>
+          
+          {isLoading ? (
+            <div className="flex items-center justify-center py-4">
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-gray-600 mb-3">
+                Kontrollera vilka djur som fortfarande får jagas under denna jakt
+              </p>
+              
+              {(allowedWildlife as any)?.animals?.map((animal: any) => (
+                <div key={animal.species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-gray-800">{animal.species}</span>
+                      <span className="text-sm text-gray-600">Kvot: {animal.quota}</span>
+                    </div>
+                    <div className="flex items-center mt-1">
+                      <div className={`w-2 h-2 rounded-full mr-2 ${
+                        wildlifeStatus[animal.species] !== false ? 'bg-green-500' : 'bg-red-500'
+                      }`} />
+                      <span className="text-xs text-gray-500">
+                        {wildlifeStatus[animal.species] !== false ? 'Tillgänglig' : 'Ej tillgänglig längre'}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <button
+                    onClick={() => setWildlifeStatus(prev => ({
+                      ...prev,
+                      [animal.species]: !prev[animal.species]
+                    }))}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ml-4 ${
+                      wildlifeStatus[animal.species] !== false ? 'bg-green-500' : 'bg-red-500'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                        wildlifeStatus[animal.species] !== false ? 'translate-x-6' : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </div>
+              )) || (
+                <div className="text-center py-4 text-gray-500">
+                  <p className="text-sm">Inga tillåtna djur hittades</p>
+                </div>
+              )}
+              
+              {/* Quick actions */}
+              <div className="flex space-x-2 pt-2">
+                <button
+                  onClick={() => {
+                    const newStatus: {[key: string]: boolean} = {};
+                    (allowedWildlife as any)?.animals?.forEach((animal: any) => {
+                      newStatus[animal.species] = true;
+                    });
+                    setWildlifeStatus(newStatus);
+                  }}
+                  className="flex-1 p-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg transition-colors text-sm font-medium"
+                >
+                  Aktivera alla
+                </button>
+                <button
+                  onClick={() => {
+                    const newStatus: {[key: string]: boolean} = {};
+                    (allowedWildlife as any)?.animals?.forEach((animal: any) => {
+                      newStatus[animal.species] = false;
+                    });
+                    setWildlifeStatus(newStatus);
+                  }}
+                  className="flex-1 p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg transition-colors text-sm font-medium"
+                >
+                  Stäng alla
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Danger Zone */}
