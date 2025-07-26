@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, X, Send } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, X, Send, Sunset } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -20,6 +20,45 @@ export default function HuntLeaderAdmin() {
   const [groupChatMessage, setGroupChatMessage] = useState('');
   const [groupChatMessages, setGroupChatMessages] = useState<{sender: string, message: string, timestamp: Date}[]>([]);
   const [unreadGroupMessages, setUnreadGroupMessages] = useState(0);
+  const [sunsetTime, setSunsetTime] = useState<string>('');
+  
+  // Calculate sunset time for Bergvik location (59.276111, 18.385556)
+  const calculateSunsetTime = () => {
+    // Bergvik coordinates from hunt location
+    const latitude = 59.276111;
+    const longitude = 18.385556;
+    const today = new Date();
+    
+    // Using simplified sunset calculation (SunCalc algorithm)
+    const J = Math.floor(today.getTime() / 86400000) + 2440588;
+    const n = J - 2451545.0009 + longitude / 360;
+    const L = (280.460 + 0.9856474 * n) % 360;
+    const g = ((357.528 + 0.9856003 * n) % 360) * Math.PI / 180;
+    const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * Math.PI / 180;
+    
+    const alpha = Math.atan2(Math.cos(23.439 * Math.PI / 180) * Math.sin(lambda), Math.cos(lambda));
+    const delta = Math.asin(Math.sin(23.439 * Math.PI / 180) * Math.sin(lambda));
+    
+    const H = Math.acos((-0.833 * Math.PI / 180 - Math.sin(latitude * Math.PI / 180) * Math.sin(delta)) / 
+                       (Math.cos(latitude * Math.PI / 180) * Math.cos(delta)));
+    
+    const transit = (alpha + longitude * Math.PI / 180) / (2 * Math.PI);
+    const sunset = (transit + H / (2 * Math.PI)) * 24;
+    
+    // Convert to hours and minutes, adjust for timezone (Sweden UTC+1/+2)
+    const isDST = today.getMonth() >= 2 && today.getMonth() <= 9; // Rough DST approximation
+    const adjustedSunset = sunset + (isDST ? 2 : 1); // UTC+1 winter, UTC+2 summer
+    
+    const hours = Math.floor(adjustedSunset) % 24;
+    const minutes = Math.floor((adjustedSunset - hours) * 60);
+    
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+  };
+  
+  // Calculate sunset time on component mount
+  useEffect(() => {
+    setSunsetTime(calculateSunsetTime());
+  }, []);
   
   // Persistent chat messages - retained throughout hunt sessions, cleared only when hunt ends completely
   // Using localStorage to sync with ContactHuntLeader component
@@ -545,6 +584,16 @@ export default function HuntLeaderAdmin() {
               >
                 Avsluta jakt
               </button>
+            </div>
+            
+            {/* Sunset Time Display */}
+            <div className="mt-4 pt-3 border-t border-gray-300">
+              <div className="flex items-center justify-center space-x-2 text-gray-700">
+                <Sunset className="w-4 h-4" />
+                <span className="text-sm">
+                  Solnedgång: <span className="font-medium">{sunsetTime}</span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
