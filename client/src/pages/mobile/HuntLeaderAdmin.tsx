@@ -675,7 +675,11 @@ export default function HuntLeaderAdmin() {
                               return (
                                 <button
                                   key={passName}
-                                  onClick={() => !isOccupied && handlePassChange(participant.name, passName)}
+                                  onClick={() => {
+                                    if (!isSelectedPass && (!isOccupied || isCurrentPass)) {
+                                      handlePassChange(participant.name, passName);
+                                    }
+                                  }}
                                   disabled={isOccupied && !isCurrentPass}
                                   className={`p-2 text-xs rounded border text-center transition-colors ${
                                     isSelectedPass 
