@@ -157,11 +157,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         ];
       }
       
+      console.log('🔧 Setting hunting stands in state:', allPropertyStands.length);
+      console.log('🔧 Sample stands:', allPropertyStands.slice(0, 3).map(s => `${s.name} at ${s.latitude}, ${s.longitude}`));
+      
       setHuntingStands(allPropertyStands);
       setStandsError(null);
       setStandsLoading(false);
       
-      console.log('🔧 ALL hunting stands ready for pass visibility:', allPropertyStands.length);
+      console.log('✅ ALL hunting stands loaded and set in state:', allPropertyStands.length);
     };
     
     loadAllHuntingStands();
@@ -313,6 +316,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     
     if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
       console.log('🔧 PROCESSING', huntingStands.length, 'hunting stands from API');
+      console.log('🔧 First few stands:', huntingStands.slice(0, 5).map(s => `${s.name} (${s.latitude}, ${s.longitude})`).join(', '));
       
       // Check for S2 in all possible formats
       const s2Stand = huntingStands.find((stand: any) => 
