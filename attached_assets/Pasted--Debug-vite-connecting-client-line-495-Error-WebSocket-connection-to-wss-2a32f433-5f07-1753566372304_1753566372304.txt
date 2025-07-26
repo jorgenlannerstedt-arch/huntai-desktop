@@ -1,0 +1,144 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=GKks-iWw5Jg3' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=GKks-iWw5Jg3
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 332)
+[Log] Router component rendered (App.tsx, line 61)
+[Log] useAuth - user: – undefined – "isLoading:" – true – "error:" – null (useAuth.ts, line 12)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+{id: "43466662", email: "jorgen.lannerstedt@gmail.com", phone: null, firstName: "Jörgen", lastName: "Lannerstedt", …}
+"isLoading:"
+false
+"error:"
+null

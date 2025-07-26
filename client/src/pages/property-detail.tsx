@@ -306,28 +306,28 @@ export default function PropertyDetailPage() {
   });
 
   const { data: areas = [] } = useQuery<any[]>({
-    queryKey: ['/api/properties', params?.id, 'areas'],
+    queryKey: [`/api/properties/${params?.id}/areas`],
     enabled: !!params?.id,
   });
 
   const { data: huntingStands = [] } = useQuery<any[]>({
-    queryKey: ['/api/properties', params?.id, 'stands'],
+    queryKey: [`/api/properties/${params?.id}/stands`],
     enabled: !!params?.id,
   });
 
   const { data: hunts = [] } = useQuery<any[]>({
-    queryKey: ['/api/properties', params?.id, 'hunts'],
+    queryKey: [`/api/properties/${params?.id}/hunts`],
     enabled: !!params?.id,
   });
 
   const { data: members = [] } = useQuery<any[]>({
-    queryKey: ['/api/properties', params?.id, 'members'],
+    queryKey: [`/api/properties/${params?.id}/members`],
     enabled: !!params?.id,
   });
 
   // Fetch pending invitations
   const { data: pendingInvitations = [] } = useQuery({
-    queryKey: ['/api/properties', params?.id, 'invitations'],
+    queryKey: [`/api/properties/${params?.id}/invitations`],
     enabled: !!params?.id,
   });
 
