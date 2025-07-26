@@ -717,10 +717,10 @@ export default function PropertyDetailPage() {
               })() && (
                 <Polygon
                   positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
-                  color={editingBoundary ? "#f97316" : "#f97316"}
-                  fillColor={editingBoundary ? "#f97316" : "#f97316"}
-                  fillOpacity={editingBoundary ? 0.3 : 0.15}
-                  weight={4}
+                  color={editingBoundary ? "#ff6600" : "#ff6600"}
+                  fillColor={editingBoundary ? "#ff6600" : "#ff6600"}
+                  fillOpacity={editingBoundary ? 0.4 : 0.25}
+                  weight={5}
                   opacity={1.0}
                   dashArray={editingBoundary ? "5, 5" : undefined}
                   eventHandlers={{
