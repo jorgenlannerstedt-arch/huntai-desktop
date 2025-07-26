@@ -1329,6 +1329,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     let passCoordinates = huntingStands?.find((stand: any) => stand.name === shotFromOther.pass);
                     console.log('📍 Found coordinates for', shotFromOther.pass, ':', passCoordinates);
                     
+                    // Convert database format (latitude/longitude) to expected format (lat/lng)
+                    if (passCoordinates && passCoordinates.latitude && passCoordinates.longitude) {
+                      passCoordinates = {
+                        lat: passCoordinates.latitude,
+                        lng: passCoordinates.longitude
+                      };
+                      console.log('🔄 Converted coordinates:', passCoordinates);
+                    }
+                    
                     // Fallback to hardcoded coordinates for known passes
                     if (!passCoordinates) {
                       const hardcodedCoords: Record<string, {lat: number, lng: number}> = {
