@@ -5,6 +5,11 @@ import { useQuery } from '@tanstack/react-query';
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'paused' | 'ended'>('waiting');
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
+  
+  // Mock data for hunter readiness status - in production this would come from API
+  const huntersReady = 3; // Number of hunters who have reported ready at their pass
+  const totalHunters = 5; // Total number of hunters in the hunt
+  const allHuntersReady = huntersReady === totalHunters;
 
   // Fetch allowed wildlife data
   const { data: allowedWildlife, isLoading } = useQuery({
@@ -162,6 +167,27 @@ export default function HuntLeaderAdmin() {
             <Users className="w-5 h-5 mr-2" />
             Deltagarhantering
           </h2>
+          
+          {/* Hunter Readiness Status */}
+          <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <div className={`w-3 h-3 rounded-full ${
+                  allHuntersReady ? 'bg-green-500' : 'bg-red-500'
+                }`} />
+                <span className="text-sm font-medium text-gray-800">
+                  Jägare på plats vid pass och redo: {huntersReady}/{totalHunters}
+                </span>
+              </div>
+              <span className={`text-xs px-2 py-1 rounded-full ${
+                allHuntersReady 
+                  ? 'bg-green-100 text-green-700' 
+                  : 'bg-red-100 text-red-700'
+              }`}>
+                {allHuntersReady ? 'Alla redo' : 'Väntar'}
+              </span>
+            </div>
+          </div>
           
           <div className="space-y-3">
             <button 
