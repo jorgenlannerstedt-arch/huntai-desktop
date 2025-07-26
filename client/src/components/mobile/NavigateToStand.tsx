@@ -1127,7 +1127,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setShotMessage('');
       setSelectedPrey('');
     } else {
-      // User pressed "Nej" - show confirmation screen
+      // User pressed "Nej" - check if prey was selected
+      if (!selectedPrey || selectedPrey.trim() === '') {
+        // Flag user to select prey first
+        alert('Välj viltslag innan du svarar "Nej"');
+        return; // Don't proceed without prey selection
+      }
+      
+      // User pressed "Nej" with prey selected - show confirmation screen
       setShowShotMissConfirmation(true);
       // Clear the shot detection dialog but keep states for potential return
       setShotFromSelf(false);
@@ -1304,17 +1311,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           style={{ top: (warningMessage || shotMessage || showSavedMessage) ? '248px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-6 py-6 rounded-lg shadow-lg relative">
-            {/* Close button in upper right corner */}
-            <button
-              onClick={() => {
-                setShowShotMissConfirmation(false);
-                setSelectedPrey('');
-              }}
-              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded-full transition-colors"
-            >
-              ×
-            </button>
-            
             <div className="text-center">
               <div className="text-lg font-medium mb-4">
                 Ok, jaktledaren och hundförare är informerade.
@@ -1322,9 +1318,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div className="text-lg mb-2">
                 Memorera viltets riktning efter skottet.
               </div>
-              <div className="text-lg font-bold">
+              <div className="text-lg font-bold mb-6">
                 Stanna på ditt pass.
               </div>
+              
+              {/* OK button instead of close button */}
+              <button
+                onClick={() => {
+                  setShowShotMissConfirmation(false);
+                  setSelectedPrey('');
+                }}
+                className="w-full min-h-[50px] px-8 py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-lg font-medium rounded-lg transition-colors"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                OK
+              </button>
             </div>
           </div>
         </div>
