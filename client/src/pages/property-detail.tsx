@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRoute, useLocation } from "wouter";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { MapContainer, TileLayer, Polygon, Popup, Marker, Tooltip as LeafletTooltip, useMap, useMapEvents, ZoomControl } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -301,65 +302,37 @@ export default function PropertyDetailPage() {
 
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
     queryKey: ['/api/properties', params?.id],
-    queryFn: () => fetch(`/api/properties/${params?.id}`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch property');
-      return res.json();
-    }),
     enabled: !!params?.id,
   });
 
   const { data: areas = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'areas'],
-    queryFn: () => fetch(`/api/properties/${params?.id}/areas`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch areas');
-      return res.json();
-    }),
     enabled: !!params?.id,
   });
 
   const { data: huntingStands = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'stands'],
-    queryFn: () => fetch(`/api/properties/${params?.id}/stands`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch hunting stands');
-      return res.json();
-    }),
     enabled: !!params?.id,
   });
 
   const { data: hunts = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'hunts'],
-    queryFn: () => fetch(`/api/properties/${params?.id}/hunts`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch hunts');
-      return res.json();
-    }),
     enabled: !!params?.id,
   });
 
   const { data: members = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'members'],
-    queryFn: () => fetch(`/api/properties/${params?.id}/members`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch members');
-      return res.json();
-    }),
     enabled: !!params?.id,
   });
 
   // Fetch pending invitations
   const { data: pendingInvitations = [] } = useQuery({
     queryKey: ['/api/properties', params?.id, 'invitations'],
-    queryFn: () => fetch(`/api/properties/${params?.id}/invitations`).then(res => {
-      if (!res.ok) throw new Error('Failed to fetch invitations');
-      return res.json();
-    }),
     enabled: !!params?.id,
   });
 
   const { data: backgroundImage } = useQuery({
     queryKey: ['/api/admin/general-background'],
-    queryFn: () => fetch('/api/admin/general-background').then(res => {
-      if (!res.ok) throw new Error('Failed to fetch background');
-      return res.json();
-    }),
   });
 
   // Handle drawing completion
@@ -369,9 +342,8 @@ export default function PropertyDetailPage() {
       return;
     } else if (type === 'area') {
       const { coordinates, center } = data;
-      fetch(`/api/properties/${property?.id}/areas`, {
+      apiRequest(`/api/properties/${property?.id}/areas`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: `Nytt området ${areas.length + 1}`,
           boundaryCoordinates: coordinates,
@@ -388,9 +360,8 @@ export default function PropertyDetailPage() {
       });
     } else if (type === 'stand') {
       const { lat, lng } = data;
-      fetch(`/api/properties/${property?.id}/hunting-stands`, {
+      apiRequest(`/api/properties/${property?.id}/hunting-stands`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: `Pass ${huntingStands.length + 1}`,
           latitude: lat,
