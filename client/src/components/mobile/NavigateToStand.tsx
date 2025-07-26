@@ -58,6 +58,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
   const [selectedPrey, setSelectedPrey] = useState<string>('');
   const [showSavedMessage, setShowSavedMessage] = useState(false);
+  const [showShotMissConfirmation, setShowShotMissConfirmation] = useState(false);
   const [showDogTracking, setShowDogTracking] = useState(false);
   const [huntTerminated, setHuntTerminated] = useState(false);
   const [huntStartTime, setHuntStartTime] = useState<Date | null>(null);
@@ -998,10 +999,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       } catch (error) {
         console.error('Error saving shot location:', error);
       }
+      
+      // Clear shot detection state after saving
+      setShotFromSelf(false);
+      setShotMessage('');
+      setSelectedPrey('');
+    } else {
+      // User pressed "Nej" - show confirmation screen
+      setShowShotMissConfirmation(true);
+      // Clear the shot detection dialog but keep states for potential return
+      setShotFromSelf(false);
+      setShotMessage('');
     }
-    setShotFromSelf(false);
-    setShotMessage('');
-    setSelectedPrey(''); // Reset prey selection when dialog closes
   };
 
   // Navigate to shooter's pass location
@@ -1106,6 +1115,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           allHuntingStands={huntingStands || []} // Pass all 251 hunting stands from property
           hideAllPasses={activeMode} // Hide all passes only during active hunt mode
         />
+      )}
+
+      {/* Shot Miss Confirmation Screen - When user presses "Nej" */}
+      {showShotMissConfirmation && (
+        <div 
+          className="absolute left-4 right-4 z-50 animate-slide-in-left" 
+          style={{ top: (warningMessage || shotMessage || showSavedMessage) ? '248px' : '136px' }}
+        >
+          <div className="bg-gray-800 text-white px-6 py-6 rounded-lg shadow-lg relative">
+            {/* Close button in upper right corner */}
+            <button
+              onClick={() => {
+                setShowShotMissConfirmation(false);
+                setSelectedPrey('');
+              }}
+              className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded-full transition-colors"
+            >
+              ×
+            </button>
+            
+            <div className="text-center">
+              <div className="text-lg font-medium mb-4">
+                Ok, jaktledaren och hundförare är informerade.
+              </div>
+              <div className="text-lg mb-2">
+                Memorera viltets riktning efter skottet.
+              </div>
+              <div className="text-lg font-bold">
+                Stanna på ditt pass.
+              </div>
+            </div>
+          </div>
+        </div>
       )}
       
       {/* GPS-Locked Distance Rings and Direction Cone - DISABLED IN SLEEP MODE */}
@@ -1275,6 +1317,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 setShotFromSelf(false);
                 setShotFromOther(null);
                 setSelectedPrey('');
+                setShowShotMissConfirmation(false);
               }}
               className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded-full transition-colors"
             >
