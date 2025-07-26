@@ -808,13 +808,6 @@ export default function HuntLeaderAdmin() {
             <button 
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
-              <span className="text-sm font-semibold">Hantera passfördelning</span>
-              <MapPin className="w-4 h-4" />
-            </button>
-            
-            <button 
-              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
-            >
               <span className="text-sm font-semibold">Skicka meddelande till alla</span>
               <Bell className="w-4 h-4" />
             </button>
