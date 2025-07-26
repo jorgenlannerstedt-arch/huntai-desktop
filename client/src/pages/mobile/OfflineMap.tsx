@@ -140,16 +140,22 @@ export default function OfflineMap() {
         headers: { 'Content-Type': 'application/json' }
       });
 
+      console.log('API Response status:', response.status, response.ok);
       if (response.ok) {
         const data = await response.json();
         console.log('Search response data:', data); // Debug log
         setSearchResults(data.properties || []);
       } else {
-        console.error('Search failed:', response.statusText);
+        const errorText = await response.text();
+        console.error('Search failed:', response.status, response.statusText, errorText);
         setSearchResults([]);
       }
     } catch (error) {
-      console.error('Search error:', error);
+      console.error('Search error details:', error);
+      if (error instanceof Error) {
+        console.error('Error message:', error.message);
+        console.error('Error stack:', error.stack);
+      }
       setSearchResults([]);
     } finally {
       setIsSearching(false);

@@ -1942,7 +1942,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     const userAgent = req.get('User-Agent') || '';
     const isMobile = /mobile|android|iphone|ipad/i.test(userAgent);
     
-    if (isMobile && req.originalUrl.includes('/mobile-hunt/')) {
+    if (isMobile && (req.originalUrl.includes('/mobile-hunt/') || req.originalUrl.includes('/mobile-map-download/'))) {
       // Create a demo user context for mobile hunt access
       req.user = {
         claims: {
