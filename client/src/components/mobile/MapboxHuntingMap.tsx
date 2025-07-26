@@ -343,6 +343,9 @@ interface MapboxHuntingMapProps {
   passName?: string;
   allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
   allHuntingStands?: Array<{ id: number; name: string; latitude: number; longitude: number; description?: string }>;
+  hideAllPasses?: boolean;
+  hideCurrentStand?: boolean;
+  targetPassName?: string | null;
 }
 
 export default function MapboxHuntingMap({ 
@@ -361,7 +364,10 @@ export default function MapboxHuntingMap({
   passName = "S2", // Will be overridden by props
   allAssignedPasses = [], // All assigned passes for the hunter
   allHuntingStands = [], // All hunting stands at the property
-  hundforareData = [] // Hundförare data
+  hundforareData = [], // Hundförare data
+  hideAllPasses = false,
+  hideCurrentStand: propsHideCurrentStand = false,
+  targetPassName: propsTargetPassName = null
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -896,24 +902,26 @@ export default function MapboxHuntingMap({
     if (!map.current) return;
     
     console.log('🎯 Starting zoom sequence: showing entire hunting area first');
-    console.log('🎯 ZOOM SAFETY CHECK - bergvikProperty.boundary:', bergvikProperty.boundary);
+    console.log('🎯 ZOOM SAFETY CHECK - bergvikProperty.boundaries:', bergvikProperty.boundaries);
     
     // Calculate bounds of entire Bergvik property using boundary coordinates
-    const coordinates = bergvikProperty.boundary;
+    const coordinates = bergvikProperty.boundaries;
     if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
-      console.log('🎯 No boundary coordinates available - using S2 as center point');
+      console.log('🎯 No boundary coordinates - using S2 center point for mobile');
       // Use S2 coordinates as fallback center point with appropriate zoom
       if (passLocation) {
         map.current.jumpTo({
           center: [passLocation.lng, passLocation.lat],
           zoom: 15
         });
+        console.log('🎯 Centered on pass location for mobile');
       } else {
         // Use known Bergvik center coordinates
         map.current.jumpTo({
           center: [18.385824, 59.2788], // S2 coordinates as center
           zoom: 14
         });
+        console.log('🎯 Centered on default Bergvik location for mobile');
       }
       return;
     }

@@ -1058,6 +1058,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute inset-0 w-full h-full"
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={false}
+          targetPassName={targetPassName}
           passLocation={(() => {
             // Use targetPassLocation if set (for "Visa pass" navigation), otherwise current pass location
             const location = targetPassLocation || getCurrentPassLocation();
