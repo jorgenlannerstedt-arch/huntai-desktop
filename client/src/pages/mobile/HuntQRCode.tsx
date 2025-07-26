@@ -112,11 +112,11 @@ export default function HuntQRCode() {
               </div>
               <div className="flex items-start space-x-2">
                 <span className="text-blue-600 font-bold">•</span>
-                <span>Snabb inloggning för jägare på listan</span>
+                <span>Snabb åtkomst för jägare på listan</span>
               </div>
               <div className="flex items-start space-x-2">
                 <span className="text-orange-600 font-bold">•</span>
-                <span>Verifiering av jaktåtkomst</span>
+                <span>Öppnar Huntbase-appen direkt till jakten</span>
               </div>
             </div>
           </div>
@@ -141,8 +141,8 @@ export default function HuntQRCode() {
               <span className="font-medium">#18</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-300">Kod gäller för:</span>
-              <span className="font-medium">Huntbase-appen</span>
+              <span className="text-gray-300">Format:</span>
+              <span className="font-medium">Webbsäker URL</span>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function HuntQRCode() {
               </p>
               <p className="text-sm text-orange-600 mt-1">
                 Denna QR-kod är specifik för Huntbase och ska inte förväxlas med WeHunt-koder. 
-                Den ger säker åtkomst till denna specifika jakt.
+                Den öppnar en säker webbsida för åtkomst till jakten.
               </p>
             </div>
           </div>

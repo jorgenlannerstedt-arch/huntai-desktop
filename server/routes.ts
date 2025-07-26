@@ -2228,18 +2228,13 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     try {
       const { huntId } = req.params;
       
-      // Generate QR code data for hunt access
-      const qrData = {
-        huntId: parseInt(huntId),
-        huntName: "Morgonjakten vid Bergvik",
-        property: "Bergvik",
-        accessType: "hunt_access", 
-        timestamp: Date.now(),
-        provider: "huntbase" // Distinguish from WeHunt codes
-      };
+      // Create a proper URL format that phones will recognize as a web link
+      // This prevents phones from trying to dial the timestamp as a phone number
+      const baseUrl = getBaseUrl(req);
+      const huntAccessUrl = `${baseUrl}/hunt-access/huntbase-${huntId}-${Date.now().toString(36)}`;
       
-      // Generate QR code as data URL
-      const qrCodeDataUrl = await QRCode.toDataURL(JSON.stringify(qrData), {
+      // Generate QR code with URL format
+      const qrCodeDataUrl = await QRCode.toDataURL(huntAccessUrl, {
         errorCorrectionLevel: 'M',
         type: 'image/png',
         quality: 0.92,
