@@ -1387,12 +1387,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute left-4 right-4 z-50 animate-slide-in-left" 
           style={{ top: (warningMessage || shotMessage) ? '248px' : '136px' }}
         >
-          <div className="bg-green-600 text-white px-4 py-3 rounded-lg shadow-lg">
-            <div className="flex items-center space-x-2">
-              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              <span className="text-sm">Ditt jaktminne finns sparat när du loggar in på Huntbase.se</span>
+          <div className="bg-green-600 text-white px-6 py-4 rounded-lg shadow-lg border-2 border-green-400">
+            <div className="text-center">
+              <div className="flex justify-center mb-2">
+                <svg className="w-8 h-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div className="text-lg font-bold mb-1">Grattis!</div>
+              <div className="text-base">Ditt jaktminne finns sparat när du loggar in på Huntbase.se</div>
             </div>
           </div>
         </div>
