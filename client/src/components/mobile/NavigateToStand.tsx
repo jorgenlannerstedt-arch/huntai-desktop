@@ -1639,37 +1639,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 6. Avbryt navigering till pass */}
-              <button
-                onClick={() => {
-                  setMenuOpen(false);
-                  // Clear navigation state and return to main screen
-                  setIsNavigatingToPass(false);
-                  setIsNearPass(false);
-                  setHasConfirmedArrival(false);
-                  setShowModeSelection(false);
-                  setActiveMode(false);
-                  setSleepMode(false);
-                  setSelectedMode(null);
-                  setHuntMode('waiting');
-                  // Clear selected pass from localStorage
-                  localStorage.removeItem('selectedPass');
-                }}
-                className="w-full flex items-center p-4 hover:bg-gray-500 transition-colors rounded-lg"
-              >
-                <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                    <AlertTriangle className="w-5 h-5 text-gray-700" />
+              {/* 6. Avbryt navigering till pass - Only show when actively navigating */}
+              {isNavigatingToPass && (
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    // Clear navigation state and return to main screen
+                    setIsNavigatingToPass(false);
+                    setIsNearPass(false);
+                    setHasConfirmedArrival(false);
+                    setShowModeSelection(false);
+                    setActiveMode(false);
+                    setSleepMode(false);
+                    setSelectedMode(null);
+                    setHuntMode('waiting');
+                    // Clear selected pass from localStorage
+                    localStorage.removeItem('selectedPass');
+                  }}
+                  className="w-full flex items-center p-4 hover:bg-gray-500 transition-colors rounded-lg"
+                >
+                  <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                      <AlertTriangle className="w-5 h-5 text-gray-700" />
+                    </div>
+                    <span 
+                      className="text-base text-white"
+                      style={{ fontFamily: 'Rockwell, serif' }}
+                    >
+                      Avbryt navigering till pass
+                    </span>
                   </div>
-                  <span 
-                    className="text-base text-white"
-                    style={{ fontFamily: 'Rockwell, serif' }}
-                  >
-                    Avbryt navigering till pass
-                  </span>
-                </div>
-                {/* No chevron as requested */}
-              </button>
+                  {/* No chevron as requested */}
+                </button>
+              )}
 
               {/* 7. Stör ej - Expanded Toggle Switch */}
               <div className="w-full flex items-center justify-between p-6 bg-gray-600 rounded-lg mt-2">
