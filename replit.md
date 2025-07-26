@@ -4,6 +4,18 @@
 
 Huntbase is a full-stack hunting management application built with React (frontend) and Express.js (backend), using PostgreSQL for data persistence. The system provides comprehensive hunting property management, guest hunter invitations via QR codes, hunt tracking, social features, and real-time communication capabilities.
 
+## Native App Launch Requirements
+
+**CRITICAL FOR NATIVE APP LAUNCH:** The QR code system is designed as universal links using format `/jakt/{huntId}?source=qr&provider=huntbase`. When launching the native app:
+
+1. **Universal Links Setup Required**: Configure deep linking so QR codes open native app directly
+2. **Fallback Behavior**: If app not installed, redirect to app store download
+3. **Current Web Implementation**: QR codes currently open hunt verification in web browser
+4. **Future Native Implementation**: Same QR codes will deep-link to native app hunt interface
+5. **URL Format Maintained**: Keep existing `/jakt/{huntId}` format for compatibility
+
+This ensures seamless transition from web-based to native app without regenerating QR codes.
+
 ## System Architecture
 
 ### Frontend Architecture
