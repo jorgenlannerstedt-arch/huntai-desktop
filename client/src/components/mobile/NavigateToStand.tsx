@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -1214,10 +1214,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
-            {/* Centered speaker symbol for self-shot */}
+            {/* Centered ear symbol for self-shot */}
             {shotFromSelf && (
               <div className="flex justify-center mb-3">
-                <Speaker className="w-8 h-8 text-white" />
+                <Ear className="w-8 h-8 text-white" />
               </div>
             )}
             
@@ -1252,7 +1252,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <select
                     value={selectedPrey}
                     onChange={(e) => setSelectedPrey(e.target.value)}
-                    className="w-full min-h-[44px] px-4 py-3 bg-white text-gray-900 rounded-lg border border-gray-300 text-base"
+                    className="w-full min-h-[60px] px-6 py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-lg"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     <option value="">Välj viltslag...</option>
@@ -1266,18 +1266,18 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </select>
                 </div>
                 
-                {/* Ja/Nej buttons */}
+                {/* Ja/Nej buttons - oversized for gloved hands */}
                 <div className="flex space-x-3">
                   <button
                     onClick={() => handleSaveShotLocation(true)}
-                    className="flex-1 min-h-[44px] px-6 py-3 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-base font-medium rounded-lg transition-colors"
+                    className="flex-1 min-h-[60px] px-8 py-4 bg-green-600 hover:bg-green-700 active:bg-green-800 text-white text-lg font-medium rounded-lg transition-colors"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     Ja
                   </button>
                   <button
                     onClick={() => handleSaveShotLocation(false)}
-                    className="flex-1 min-h-[44px] px-6 py-3 bg-gray-600 hover:bg-gray-700 active:bg-gray-800 text-white text-base font-medium rounded-lg transition-colors"
+                    className="flex-1 min-h-[60px] px-8 py-4 bg-gray-600 hover:bg-gray-700 active:bg-gray-800 text-white text-lg font-medium rounded-lg transition-colors"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
                     Nej
