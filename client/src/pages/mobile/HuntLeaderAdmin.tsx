@@ -15,10 +15,31 @@ export default function HuntLeaderAdmin() {
   const [huntStartWarning, setHuntStartWarning] = useState<{show: boolean, notReadyHunters: string[]} | null>(null);
   
   // Persistent chat messages - retained throughout hunt sessions, cleared only when hunt ends completely
-  const [chatMessages, setChatMessages] = useState<{[participantName: string]: {sender: string, message: string, timestamp: Date}[]}>({});
+  // Using localStorage to sync with ContactHuntLeader component
+  const [chatMessages, setChatMessages] = useState<{[participantName: string]: {sender: string, message: string, timestamp: Date}[]}>(() => {
+    // Load existing messages from localStorage for all participants
+    const messages: {[participantName: string]: {sender: string, message: string, timestamp: Date}[]} = {};
+    ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'].forEach(participant => {
+      const savedMessages = localStorage.getItem(`huntLeaderChat_${participant}`);
+      if (savedMessages) {
+        messages[participant] = JSON.parse(savedMessages).map((msg: any) => ({
+          ...msg,
+          timestamp: new Date(msg.timestamp)
+        }));
+      }
+    });
+    return messages;
+  });
   
   // Track unread messages from participants
   const [unreadMessages, setUnreadMessages] = useState<{[participantName: string]: number}>({});
+  
+  // Save messages to localStorage whenever they change (sync with ContactHuntLeader)
+  useEffect(() => {
+    Object.entries(chatMessages).forEach(([participant, messages]) => {
+      localStorage.setItem(`huntLeaderChat_${participant}`, JSON.stringify(messages));
+    });
+  }, [chatMessages]);
   
   // Session-specific participant data - in production this would come from API based on currentSession
   const sessionParticipants = {
@@ -129,6 +150,10 @@ export default function HuntLeaderAdmin() {
         setTimeout(() => {
           setChatMessages({});
           setUnreadMessages({});
+          // Clear localStorage for all participants
+          ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'].forEach(participant => {
+            localStorage.removeItem(`huntLeaderChat_${participant}`);
+          });
           console.log('All hunt sessions completed for the day - chat messages and unread counts cleared');
         }, 2000);
       }
