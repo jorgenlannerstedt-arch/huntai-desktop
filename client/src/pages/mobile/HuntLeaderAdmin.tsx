@@ -13,33 +13,63 @@ export default function HuntLeaderAdmin() {
   const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string, messages: {sender: string, message: string, timestamp: Date}[]} | null>(null);
   const [wildlifeNotification, setWildlifeNotification] = useState<{message: string} | null>(null);
   
-  // Mock data for hunter readiness status - in production this would come from API
-  const huntersReady = 3; // Number of hunters who have reported ready at their pass
-  const totalHunters = 5; // Total number of hunters in the hunt
-  const allHuntersReady = huntersReady === totalHunters;
-  
-  // Mock hunter data with status
-  const hunterData = [
-    { name: 'Magnus Svensson', pass: 'S2', distance: 0, isReady: true },
-    { name: 'Lars Andersson', pass: 'S12', distance: 0, isReady: true },
-    { name: 'Erik Johansson', pass: 'T5', distance: 0, isReady: true },
-    { name: 'Anna Lindström', pass: 'S8', distance: 250, isReady: false },
-    { name: 'Per Nilsson', pass: 'S15', distance: 180, isReady: false }
-  ];
+  // Session-specific participant data - in production this would come from API based on currentSession
+  const sessionParticipants = {
+    1: {
+      hunterData: [
+        { name: 'Magnus Svensson', pass: 'S2', distance: 0, isReady: true },
+        { name: 'Lars Andersson', pass: 'S12', distance: 0, isReady: true },
+        { name: 'Erik Johansson', pass: 'T5', distance: 0, isReady: true },
+        { name: 'Anna Lindström', pass: 'S8', distance: 250, isReady: false },
+        { name: 'Per Nilsson', pass: 'S15', distance: 180, isReady: false }
+      ],
+      allParticipants: [
+        // Skytt - alphabetical by first name
+        { name: 'Anna Lindström', role: 'Skytt', pass: 'S8', distance: 250, isReady: false },
+        { name: 'Erik Johansson', role: 'Skytt', pass: 'T5', distance: 0, isReady: true },
+        { name: 'Magnus Svensson', role: 'Skytt', pass: 'S2', distance: 0, isReady: true },
+        { name: 'Per Nilsson', role: 'Skytt', pass: 'S15', distance: 180, isReady: false },
+        // Hundförare - alphabetical by first name
+        { name: 'Lars Andersson', role: 'Hundförare', pass: 'S12', distance: 0, isReady: true },
+        { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T1', distance: 0, isReady: true },
+        // Drev - alphabetical by first name
+        { name: 'Maria Gustafsson', role: 'Drev', pass: 'S20', distance: 420, isReady: false }
+      ],
+      huntersReady: 3,
+      totalHunters: 5
+    },
+    2: {
+      hunterData: [
+        { name: 'Magnus Svensson', pass: 'S22', distance: 320, isReady: false },
+        { name: 'Lars Andersson', pass: 'S18', distance: 0, isReady: true },
+        { name: 'Erik Johansson', pass: 'T12', distance: 150, isReady: false },
+        { name: 'Anna Lindström', pass: 'S25', distance: 0, isReady: true },
+        { name: 'Per Nilsson', pass: 'S30', distance: 280, isReady: false }
+      ],
+      allParticipants: [
+        // Skytt - alphabetical by first name
+        { name: 'Anna Lindström', role: 'Skytt', pass: 'S25', distance: 0, isReady: true },
+        { name: 'Erik Johansson', role: 'Skytt', pass: 'T12', distance: 150, isReady: false },
+        { name: 'Magnus Svensson', role: 'Skytt', pass: 'S22', distance: 320, isReady: false },
+        { name: 'Per Nilsson', role: 'Skytt', pass: 'S30', distance: 280, isReady: false },
+        // Hundförare - alphabetical by first name
+        { name: 'Lars Andersson', role: 'Hundförare', pass: 'S18', distance: 0, isReady: true },
+        { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T8', distance: 200, isReady: false },
+        // Drev - alphabetical by first name
+        { name: 'Maria Gustafsson', role: 'Drev', pass: 'S35', distance: 150, isReady: false }
+      ],
+      huntersReady: 2,
+      totalHunters: 5
+    }
+  };
 
-  // Mock data for all participants (hunters and hundförare) - sorted by role, then alphabetically by first name
-  const allParticipants = [
-    // Skytt - alphabetical by first name
-    { name: 'Anna Lindström', role: 'Skytt', pass: 'S8', distance: 250, isReady: false },
-    { name: 'Erik Johansson', role: 'Skytt', pass: 'T5', distance: 0, isReady: true },
-    { name: 'Magnus Svensson', role: 'Skytt', pass: 'S2', distance: 0, isReady: true },
-    { name: 'Per Nilsson', role: 'Skytt', pass: 'S15', distance: 180, isReady: false },
-    // Hundförare - alphabetical by first name
-    { name: 'Lars Andersson', role: 'Hundförare', pass: 'S12', distance: 0, isReady: true },
-    { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T1', distance: 0, isReady: true },
-    // Drev - alphabetical by first name
-    { name: 'Maria Gustafsson', role: 'Drev', pass: 'S20', distance: 420, isReady: false }
-  ];
+  // Get current session data
+  const currentSessionData = sessionParticipants[currentSession as keyof typeof sessionParticipants];
+  const hunterData = currentSessionData.hunterData;
+  const allParticipants = currentSessionData.allParticipants;
+  const huntersReady = currentSessionData.huntersReady;
+  const totalHunters = currentSessionData.totalHunters;
+  const allHuntersReady = huntersReady === totalHunters;
 
   // Fetch allowed wildlife data
   const { data: allowedWildlife, isLoading } = useQuery({
@@ -71,7 +101,8 @@ export default function HuntLeaderAdmin() {
         setTimeout(() => {
           setCurrentSession(prev => prev + 1);
           setHuntStatus('waiting');
-          console.log(`Advanced to next session: ${currentSession + 1}/${totalSessions}`);
+          // Reset participant states for new session - in production this would be handled by API
+          console.log(`Advanced to next session: ${currentSession + 1}/${totalSessions} - Participant assignments updated`);
         }, 2000); // Brief delay to show "Avslutad" status
       } else {
         // All sessions completed
