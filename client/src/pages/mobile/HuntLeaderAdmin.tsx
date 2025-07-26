@@ -68,7 +68,7 @@ export default function HuntLeaderAdmin() {
       style={{ backgroundColor: '#8a8a8a' }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between p-4">
+      <div className="flex items-center p-4 space-x-4">
         <button 
           onClick={handleBackClick}
           className="p-2 hover:bg-gray-600 rounded-lg transition-colors"
@@ -77,13 +77,11 @@ export default function HuntLeaderAdmin() {
         </button>
         
         <h1 
-          className="text-lg font-medium text-white text-center flex-1"
+          className="text-lg font-medium text-white"
           style={{ fontFamily: 'Rockwell, serif' }}
         >
           Jaktledare admin
         </h1>
-        
-        <div className="w-10" /> {/* Spacer for centering */}
       </div>
 
       {/* Content */}
