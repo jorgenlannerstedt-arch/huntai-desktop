@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -1214,10 +1214,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
-            {/* Centered ear symbol for self-shot */}
+            {/* Centered sound detection symbol for self-shot */}
             {shotFromSelf && (
               <div className="flex justify-center mb-3">
-                <Ear className="w-8 h-8 text-white" />
+                <Radio className="w-8 h-8 text-white" />
               </div>
             )}
             
@@ -1252,8 +1252,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <select
                     value={selectedPrey}
                     onChange={(e) => setSelectedPrey(e.target.value)}
-                    className="w-full min-h-[60px] px-6 py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-lg"
-                    style={{ fontFamily: 'Rockwell, serif' }}
+                    className="w-full h-[70px] px-6 py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-lg leading-relaxed"
+                    style={{ 
+                      fontFamily: 'Rockwell, serif',
+                      lineHeight: '1.4',
+                      textOverflow: 'ellipsis',
+                      overflow: 'visible'
+                    }}
                   >
                     <option value="">Välj viltslag...</option>
                     {(allowedWildlife as any)?.animals?.map((animal: any) => (
