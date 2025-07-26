@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Upload, X, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function FriendsBackgroundUpload() {
   const [isDragging, setIsDragging] = useState(false);
@@ -54,17 +55,7 @@ export default function FriendsBackgroundUpload() {
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch('/api/admin/friends-background', {
-        method: 'DELETE',
-        credentials: 'include',
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(`${response.status}: ${JSON.stringify(errorData)}`);
-      }
-      
-      return await response.json();
+      return await apiRequest('/api/admin/friends-background', 'DELETE', {});
     },
     onSuccess: () => {
       toast({

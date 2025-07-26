@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import { Upload, Image } from "lucide-react";
 
 export default function LandingBackgroundUpload() {
@@ -97,17 +98,7 @@ export default function LandingBackgroundUpload() {
 
   const removeMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch('/api/admin/landing-background', {
-        method: 'DELETE',
-        credentials: 'include',
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || 'Borttagning misslyckades');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/admin/landing-background', 'DELETE', {});
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/landing-background"] });

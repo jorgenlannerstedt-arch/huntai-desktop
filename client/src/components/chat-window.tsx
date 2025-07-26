@@ -73,21 +73,10 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   // Send message mutation
   const sendMessageMutation = useMutation({
     mutationFn: async (messageText: string) => {
-      const response = await fetch("/api/chat/send", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "no-cache"
-        },
-        body: JSON.stringify({
-          toUserId: friendId,
-          message: messageText,
-        }),
+      return await apiRequest("/api/chat/send", "POST", {
+        toUserId: friendId,
+        message: messageText,
       });
-      if (!response.ok) {
-        throw new Error('Failed to send message');
-      }
-      return await response.json();
     },
     onSuccess: (data) => {
       setMessage("");
@@ -108,10 +97,7 @@ export default function ChatWindow({ friendId, friendName, friendImage, onClose 
   // Mark messages as read
   const markAsReadMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch(`/api/chat/mark-read/${friendId}`, {
-        method: "PATCH",
-      });
-      return await response.json();
+      return await apiRequest(`/api/chat/mark-read/${friendId}`, "PATCH", {});
     },
   });
 

@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Play, Square, Battery, Activity, MapPin, Clock } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 
 interface DogTracker {
   id: number;
@@ -109,10 +110,7 @@ export function DogTrackerMap({ propertyBounds, center = [59.3293, 18.0686] }: D
   // Simulation control
   const simulationMutation = useMutation({
     mutationFn: async ({ trackerId, action }: { trackerId: string, action: 'start' | 'stop' }) => {
-      const response = await fetch(`/api/dog-trackers/${trackerId}/simulate`, {
-        method: action === 'start' ? 'POST' : 'DELETE',
-      });
-      return response.json();
+      return await apiRequest(`/api/dog-trackers/${trackerId}/simulate`, action === 'start' ? 'POST' : 'DELETE', {});
     },
     onSuccess: (data, variables) => {
       toast({

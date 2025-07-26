@@ -53,15 +53,7 @@ export default function PropertyBackgroundUpload() {
 
   const deleteMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch('/api/admin/property-background', {
-        method: 'DELETE',
-      });
-      
-      if (!response.ok) {
-        throw new Error('Misslyckades att ta bort bakgrundsbild');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/admin/property-background', 'DELETE', {});
     },
     onSuccess: () => {
       toast({

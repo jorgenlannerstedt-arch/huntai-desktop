@@ -59,12 +59,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
   // Add comment mutation
   const addCommentMutation = useMutation({
     mutationFn: async (comment: string) => {
-      return await fetch(`/api/hunts/${huntId}/comments`, {
-        method: "POST",
-        body: JSON.stringify({ comment }),
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-      });
+      return await apiRequest(`/api/hunts/${huntId}/comments`, "POST", { comment });
     },
     onSuccess: () => {
       setNewComment("");
@@ -97,10 +92,7 @@ export default function HuntInteractions({ huntId }: HuntInteractionsProps) {
   // Delete comment mutation
   const deleteCommentMutation = useMutation({
     mutationFn: async (commentId: number) => {
-      return await fetch(`/api/hunts/${huntId}/comments/${commentId}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
+      return await apiRequest(`/api/hunts/${huntId}/comments/${commentId}`, "DELETE", {});
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/hunts/${huntId}/comments`] });

@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import { Trash2, RefreshCw } from "lucide-react";
 
 export default function ClearAllBackgrounds() {
@@ -10,16 +11,7 @@ export default function ClearAllBackgrounds() {
 
   const clearMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch('/api/admin/clear-all-backgrounds', {
-        method: 'DELETE',
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Rensning misslyckades');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/admin/clear-all-backgrounds', 'DELETE', {});
     },
     onSuccess: () => {
       // Clear all background-related cache

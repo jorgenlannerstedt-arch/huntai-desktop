@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 interface TrophyCard {
   id: number;
@@ -21,15 +22,8 @@ export default function TrophyCardsDisplay() {
 
   const handleDelete = async (species: string) => {
     try {
-      const response = await fetch(`/api/admin/trophy-cards/${species}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
-
-      if (!response.ok) {
-        throw new Error("Misslyckades att ta bort jaktminneskort");
-      }
-
+      await apiRequest(`/api/admin/trophy-cards/${species}`, "DELETE", {});
+      
       toast({
         title: "Framgång",
         description: `Jaktminneskort för ${species} har tagits bort`,

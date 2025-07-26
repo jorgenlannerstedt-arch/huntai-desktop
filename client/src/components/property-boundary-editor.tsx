@@ -25,23 +25,11 @@ export default function PropertyBoundaryEditor({ property }: PropertyBoundaryEdi
 
   const updatePropertyMutation = useMutation({
     mutationFn: async (data: { coordinates: number[][], center: { lat: number; lng: number } }) => {
-      const response = await fetch(`/api/properties/${property.id}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          boundaryCoordinates: data.coordinates,
-          centerLatitude: data.center.lat,
-          centerLongitude: data.center.lng,
-        }),
+      return await apiRequest(`/api/properties/${property.id}`, "PATCH", {
+        boundaryCoordinates: data.coordinates,
+        centerLatitude: data.center.lat,
+        centerLongitude: data.center.lng,
       });
-      
-      if (!response.ok) {
-        throw new Error("Failed to update property");
-      }
-      
-      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/properties"] });

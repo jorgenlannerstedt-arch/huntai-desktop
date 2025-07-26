@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { MapContainer, TileLayer, Polygon, useMapEvents, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -417,13 +418,9 @@ export default function IntegratedMapEditor({
               setTimeout(() => saveToGlobalHistory(), 100);
             } else {
               // If this is an existing area, save to server
-              const response = await fetch(`/api/areas/${areaId}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: newName })
-              });
+              const response = await apiRequest(`/api/areas/${areaId}`, 'PATCH', { name: newName });
               
-              if (response.ok) {
+              if (response) {
                 setAreas(prevAreas => 
                   prevAreas.map(a => 
                     a.id === areaId ? { ...a, name: newName } : a
@@ -456,11 +453,9 @@ export default function IntegratedMapEditor({
             setTimeout(() => saveToGlobalHistory(), 100);
           } else {
             // If this is an existing area, delete from server
-            const response = await fetch(`/api/areas/${areaId}`, {
-              method: 'DELETE'
-            });
+            const response = await apiRequest(`/api/areas/${areaId}`, 'DELETE', {});
             
-            if (response.ok) {
+            if (response) {
               setAreas(prevAreas => prevAreas.filter(a => a.id !== areaId));
               setTimeout(() => saveToGlobalHistory(), 100);
             } else {

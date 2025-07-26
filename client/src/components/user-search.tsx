@@ -39,19 +39,7 @@ export default function UserSearch() {
   // Send friend request mutation
   const sendFriendRequestMutation = useMutation({
     mutationFn: async (addresseeId: string) => {
-      const response = await fetch("/api/friends/request", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ addresseeId }),
-      });
-      
-      if (!response.ok) {
-        throw new Error("Failed to send friend request");
-      }
-      
-      return await response.json();
+      return await apiRequest("/api/friends/request", "POST", { addresseeId });
     },
     onSuccess: (_, addresseeId) => {
       toast({
