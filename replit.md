@@ -6,15 +6,21 @@ Huntbase is a full-stack hunting management application built with React (fronte
 
 ## Native App Launch Requirements
 
-**CRITICAL FOR NATIVE APP LAUNCH:** The QR code system is designed as universal links using format `/jakt/{huntId}?source=qr&provider=huntbase`. When launching the native app:
+**CRITICAL FOR NATIVE APP LAUNCH:** All functionality must be cross-platform compatible for both iOS and Android. The QR code system is designed as universal links using format `/jakt/{huntId}?source=qr&provider=huntbase`. When launching the native app:
 
-1. **Universal Links Setup Required**: Configure deep linking so QR codes open native app directly
-2. **Fallback Behavior**: If app not installed, redirect to app store download
-3. **Current Web Implementation**: QR codes currently open hunt verification in web browser
-4. **Future Native Implementation**: Same QR codes will deep-link to native app hunt interface
-5. **URL Format Maintained**: Keep existing `/jakt/{huntId}` format for compatibility
+### Cross-Platform Requirements
+1. **iOS Universal Links**: Configure Apple App Site Association for deep linking
+2. **Android App Links**: Configure Digital Asset Links for deep linking  
+3. **Fallback Behavior**: If app not installed, redirect to appropriate app store (App Store/Google Play)
+4. **Cross-Platform Testing**: All features must work identically on both platforms
 
-This ensures seamless transition from web-based to native app without regenerating QR codes.
+### QR Code Implementation
+1. **Universal Links Setup Required**: Configure deep linking so QR codes open native app directly on both platforms
+2. **Current Web Implementation**: QR codes currently open hunt verification in web browser
+3. **Future Native Implementation**: Same QR codes will deep-link to native app hunt interface on iOS and Android
+4. **URL Format Maintained**: Keep existing `/jakt/{huntId}` format for compatibility across platforms
+
+This ensures seamless transition from web-based to native app without regenerating QR codes, with identical functionality on iOS and Android.
 
 ## System Architecture
 
@@ -47,9 +53,11 @@ This ensures seamless transition from web-based to native app without regenerati
 ## Key Components
 
 ### Mobile App Development Notes
-- **Target Platform**: Native mobile app (iOS/Android) - not web-based
-- **Current Development**: Web prototype for testing core functionality
-- **Production Implementation**: Native APIs required for full feature set
+- **Target Platform**: Cross-platform native mobile app (iOS/Android) - not web-based
+- **Cross-Platform Requirement**: All functionality must work identically on both iOS and Android
+- **Current Development**: Web prototype for testing core functionality across platforms
+- **Production Implementation**: Native APIs required for full feature set on both platforms
+- **Testing Standard**: Every feature must be validated on both iOS and Android devices
 
 ### Authentication System
 - Replit Auth integration for secure user authentication
@@ -158,7 +166,7 @@ SESSION_SECRET=...
 - TypeScript compilation checking
 
 ## Changelog
-- July 26, 2025: ✓ UNIVERSAL QR CODE SYSTEM COMPLETE: Added "Visa QR-kod för jakten" menu item above "Kontakta jaktledaren" with comprehensive sub-page design, implemented server endpoint generating universal QR codes using format `/jakt/{huntId}?source=qr&provider=huntbase`, fixed phone number misinterpretation issue by switching from JSON to URL format, QR codes now work both for current web-based hunt verification and future native app deep linking, updated UI text to clarify universal compatibility (web browser now, mobile app later), professional design matching menu style with proper error handling and loading states
+- July 26, 2025: ✓ UNIVERSAL QR CODE SYSTEM COMPLETE: Added "Visa QR-kod för jakten" menu item above "Kontakta jaktledaren" with comprehensive sub-page design, implemented server endpoint generating universal QR codes using format `/jakt/{huntId}?source=qr&provider=huntbase`, fixed phone number misinterpretation issue by switching from JSON to URL format, QR codes now work both for current web-based hunt verification and future cross-platform native app deep linking (iOS/Android), updated UI text to clarify universal compatibility (web browser now, mobile app later), professional design matching menu style with proper error handling and loading states, documented cross-platform requirements for native app launch
 - July 26, 2025: ✓ DUPLICATE S2 MARKERS COMPLETELY ELIMINATED: Fixed multiple overlapping marker systems that were creating duplicate S2 markers - disabled individual pass marker useEffect and addPropertyToMap pass marker creation, enhanced cleanup to remove all marker types (.assigned-pass-marker, .pass-marker, .pass-label), added Navigation icon to "Navigera till S2" button with proper flex layout, mobile hunting navigation now shows only one orange S2 marker with integrated white label from authenticated assigned passes system
 - July 25, 2025: ✓ PASS SELECTION INTERFACE COMPLETE: Updated "Ange nytt pass" menu item to show search bar and alphabetical list of all 251 hunting stands from Bergvik with selection circles, uses authentic data from hunt invitation system, search functionality filters passes by name, clean white list on lighter grey background matching menu style, selection circles show green with white dot when selected
 - July 25, 2025: ✓ MOBILE SUB-PAGES DESIGN UPDATE: All 6 fold-up menu sub-pages now use consistent lighter grey background (#8a8a8a) matching menu style, simplified navigation with only chevron left in top-left corner, removed full headers and titles for clean minimal design, all sub-pages navigate back to main mobile interface
