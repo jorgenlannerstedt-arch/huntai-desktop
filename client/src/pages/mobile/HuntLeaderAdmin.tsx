@@ -19,6 +19,7 @@ export default function HuntLeaderAdmin() {
   const [groupChatWindow, setGroupChatWindow] = useState(false);
   const [groupChatMessage, setGroupChatMessage] = useState('');
   const [groupChatMessages, setGroupChatMessages] = useState<{sender: string, message: string, timestamp: Date}[]>([]);
+  const [unreadGroupMessages, setUnreadGroupMessages] = useState(0);
   
   // Persistent chat messages - retained throughout hunt sessions, cleared only when hunt ends completely
   // Using localStorage to sync with ContactHuntLeader component
@@ -383,6 +384,11 @@ export default function HuntLeaderAdmin() {
             timestamp: new Date()
           };
           setGroupChatMessages(prev => [...prev, replyMessage]);
+          
+          // Increment unread count if group chat is closed
+          if (!groupChatWindow) {
+            setUnreadGroupMessages(prev => prev + 1);
+          }
           
           // Also add to individual chat
           setChatMessages(prev => ({
@@ -923,12 +929,25 @@ export default function HuntLeaderAdmin() {
             )}
 
             <button 
-              onClick={() => setGroupChatWindow(!groupChatWindow)}
+              onClick={() => {
+                setGroupChatWindow(!groupChatWindow);
+                // Clear unread messages when opening chat
+                if (!groupChatWindow) {
+                  setUnreadGroupMessages(0);
+                }
+              }}
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Skicka meddelande till alla</span>
               <div className="flex items-center space-x-2">
-                <Bell className="w-4 h-4 text-gray-600" />
+                <div className="relative">
+                  <Bell className="w-4 h-4 text-gray-600" />
+                  {unreadGroupMessages > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                      {unreadGroupMessages > 9 ? '9+' : unreadGroupMessages}
+                    </span>
+                  )}
+                </div>
                 <ChevronDown className={`w-4 h-4 text-gray-600 transform transition-transform ${groupChatWindow ? 'rotate-180' : ''}`} />
               </div>
             </button>
