@@ -875,6 +875,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
     
     console.log('Simulating shot from other hunter');
+    
+    // Trigger vibration for other hunter's shot
+    if (navigator.vibrate) {
+      navigator.vibrate([200, 100, 200]); // Short-pause-short vibration pattern
+      console.log('🔔 Vibration triggered for other hunter shot');
+    } else {
+      console.log('🔕 Vibration not supported on this device');
+    }
+    
     setShotFromOther({ hunterName: "Lars Andersson", pass: "S3" });
     setShotMessage(`Skott från: Lars Andersson, S3`);
     // Auto-clear after 10 seconds
@@ -889,6 +898,14 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     if (isBirdHunt) {
       console.log('Shot detection disabled for bird hunt - use menu for Jaktminne');
       return;
+    }
+    
+    // Trigger vibration for own shot detection
+    if (navigator.vibrate) {
+      navigator.vibrate([400, 200, 400, 200, 400]); // Longer vibration pattern for self-shot
+      console.log('🔔 Vibration triggered for self shot detection');
+    } else {
+      console.log('🔕 Vibration not supported on this device');
     }
     
     setShotFromSelf(true);
