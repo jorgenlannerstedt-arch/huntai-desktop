@@ -884,8 +884,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log('🔕 Vibration not supported on this device');
     }
     
-    setShotFromOther({ hunterName: "Lars Andersson", pass: "S3", animalType: "Älg", preyDown: false }); // Demo: shooter answered "Nej"
-    setShotMessage(`Skott från: Lars Andersson, S3`);
+    setShotFromOther({ hunterName: "Lars Andersson", pass: "S12", animalType: "Älg", preyDown: false }); // Demo: shooter answered "Nej" - using S12 which exists in assigned stands
+    setShotMessage(`Skott från: Lars Andersson, S12`);
     // No auto-hide for other hunter shots - only manual dismiss with OK button
   };
 
@@ -1327,15 +1327,41 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div className="flex space-x-3 mt-4">
                 <button
                   onClick={() => {
+                    console.log('🗺️ Visa pass clicked for:', shotFromOther.pass);
+                    console.log('🔍 Available hunting stands:', huntingStands?.map(s => s.name));
+                    
                     // Navigate to the shooter's pass location on the map
-                    const passCoordinates = huntingStands?.find((stand: any) => stand.name === shotFromOther.pass);
+                    let passCoordinates = huntingStands?.find((stand: any) => stand.name === shotFromOther.pass);
+                    console.log('📍 Found coordinates for', shotFromOther.pass, ':', passCoordinates);
+                    
+                    // Fallback to hardcoded coordinates for known passes
+                    if (!passCoordinates) {
+                      const hardcodedCoords: Record<string, {lat: number, lng: number}> = {
+                        'S12': { lat: 59.2833, lng: 18.3718 },
+                        'S2': { lat: 59.2799, lng: 18.3856 },
+                        'T5': { lat: 59.2903, lng: 18.3901 }
+                      };
+                      const coords = hardcodedCoords[shotFromOther.pass];
+                      if (coords) {
+                        passCoordinates = { lat: coords.lat, lng: coords.lng };
+                        console.log('📍 Using hardcoded coordinates for', shotFromOther.pass, ':', passCoordinates);
+                      }
+                    }
+                    
                     if (passCoordinates && mapInstance) {
+                      console.log('🎯 Flying to coordinates:', passCoordinates.lat, passCoordinates.lng);
                       mapInstance.flyTo({
                         center: [passCoordinates.lng, passCoordinates.lat],
                         zoom: 16,
                         duration: 2000
                       });
+                    } else {
+                      console.warn('⚠️ Could not find coordinates or map instance');
+                      console.log('Map instance:', !!mapInstance);
+                      console.log('Pass coordinates:', passCoordinates);
                     }
+                    
+                    // Close the dialog
                     setShotFromOther(null);
                     setShotMessage('');
                   }}
