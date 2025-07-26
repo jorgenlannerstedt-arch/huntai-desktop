@@ -159,7 +159,7 @@ export default function HuntMemory() {
           <CardHeader>
             <CardTitle className="flex items-center space-x-2" style={{ fontFamily: 'Rockwell, serif' }}>
               <Camera className="w-5 h-5 text-orange-600" />
-              <span>Jaktminne</span>
+              <span>Spara ett jaktminne</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -167,7 +167,7 @@ export default function HuntMemory() {
               {/* Photo Section */}
               <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
                 <Camera className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                <p className="text-gray-600 mb-3">Lägg till bilder av ditt byte</p>
+                <p className="text-gray-600 mb-3">Lägg till bilder av ditt vilt</p>
                 <Button 
                   type="button"
                   onClick={handleImageCapture}
@@ -238,13 +238,13 @@ export default function HuntMemory() {
 
               {/* Location Coordinates */}
               <div>
-                <Label className="text-sm text-gray-600 mb-2 block">Om du är på plats, gå till dessa punkter</Label>
+                <Label className="text-sm text-gray-600 mb-2 block">Om du befinner dig på plats, gå till dessa punkter och tryck på knapparna nedan när du är vid respektive position</Label>
                 <div className="grid grid-cols-2 gap-3">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => getCurrentLocation('shot')}
-                    className="flex items-center space-x-2 h-12"
+                    className="flex items-center space-x-2 h-12 bg-green-600 hover:bg-green-700 text-white border-green-600"
                   >
                     <Crosshair className="w-4 h-4" />
                     <span>Skottplats</span>
@@ -253,7 +253,7 @@ export default function HuntMemory() {
                     type="button"
                     variant="outline"
                     onClick={() => getCurrentLocation('animal')}
-                    className="flex items-center space-x-2 h-12"
+                    className="flex items-center space-x-2 h-12 bg-red-600 hover:bg-red-700 text-white border-red-600"
                   >
                     <Target className="w-4 h-4" />
                     <span>Viltplats</span>
@@ -301,7 +301,7 @@ export default function HuntMemory() {
               
               {/* Help text */}
               <p className="text-center text-sm text-gray-500 mt-3">
-                Se mer detaljer på www.huntbase.se
+                Detaljerna kan anpassas på din personliga sida på www.huntbase.se
               </p>
             </form>
           </CardContent>
