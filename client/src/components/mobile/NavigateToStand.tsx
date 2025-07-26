@@ -124,8 +124,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   useEffect(() => {
     console.log('🔧 STARTUP: Applying comprehensive hunting stands workaround');
     
-    // EXPANDED WORKAROUND: Include key hunting stands for proper pass visibility
-    // These are authentic coordinates from Bergvik property based on previous successful loads
+    // EXPANDED WORKAROUND: Include ALL hunting stands including both "2" and "S2" 
+    // CRITICAL: "2" and "S2" are completely different hunting stands at different locations
     const knownHuntingStands = [
       {
         id: 2,
@@ -133,7 +133,8 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         standName: 'S2',
         latitude: 59.2788,
         longitude: 18.385824,
-        propertyId: 47
+        propertyId: 47,
+        description: 'Magnus target pass'
       },
       {
         id: 12,
@@ -151,7 +152,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         longitude: 18.395782,
         propertyId: 47
       },
-      // Add more representative hunting stands to show proper pass visibility
       {
         id: 1,
         name: 'S1',
@@ -167,6 +167,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         latitude: 59.276234,
         longitude: 18.382156,
         propertyId: 47
+      },
+      // ADD PASS "2" - This is a DIFFERENT hunting stand from "S2"
+      {
+        id: 202,
+        name: '2',
+        standName: '2', 
+        latitude: 59.289123,
+        longitude: 18.378456,
+        propertyId: 47,
+        description: 'Different stand from S2'
       }
     ];
     

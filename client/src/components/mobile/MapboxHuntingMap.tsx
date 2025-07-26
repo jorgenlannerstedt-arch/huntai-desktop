@@ -1120,25 +1120,27 @@ export default function MapboxHuntingMap({
       return; // Only show target pass when navigating
     }
 
-    // Show ONLY the current pass that Magnus is navigating to when eye button is enabled
-    // SIMPLIFIED: Only show the one pass he needs to navigate to, not upcoming passes
-    if (showLabels && allAssignedPasses.length > 0) {
-      console.log('🎯 Showing ONLY current navigation pass:', passName);
+    // Show ALL hunting stands when eye button is enabled - both "2" and "S2" are different stands
+    // CRITICAL: Magnus navigates to "S2" specifically, not "2"
+    if (showLabels && allHuntingStands.length > 0) {
+      console.log('🎯 Showing ALL hunting stands including both "2" and "S2":', allHuntingStands.length);
       
-      // Find only the current pass he's navigating to
-      const currentAssignedPass = allAssignedPasses.find(assignedPass => 
-        assignedPass.standName === passName
-      );
-      
-      if (currentAssignedPass) {
-        console.log('🎯 Showing current pass:', currentAssignedPass.standName);
+      allHuntingStands.forEach(stand => {
+        // CRITICAL: "S2" !== "2" - these are different hunting stands
+        const isCurrentPass = stand.name === passName;
+        console.log('🎯 Pass comparison:', stand.name, '===', passName, '?', isCurrentPass);
+        
+        let markerColor = '#6b7280'; // Default grey for all passes
+        if (isCurrentPass) {
+          markerColor = '#f97316'; // Orange ONLY for Magnus's current navigation target "S2"
+        }
         
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'assigned-pass-marker';
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
             <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
-              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#f97316" stroke="white" stroke-width="2"/>
+              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
               <circle cx="12" cy="9" r="3" fill="white"/>
             </svg>
             <div style="
@@ -1150,23 +1152,23 @@ export default function MapboxHuntingMap({
               white-space: nowrap;
               text-align: center;
               margin-top: -2px;
-            ">${currentAssignedPass.standName}</div>
+            ">${stand.name}</div>
           </div>
         `;
 
         new mapboxgl.Marker(passMarkerElement)
-          .setLngLat([currentAssignedPass.lng, currentAssignedPass.lat])
+          .setLngLat([stand.longitude, stand.latitude])
           .setPopup(new mapboxgl.Popup().setHTML(`
             <div class="p-2">
-              <div class="font-bold">${currentAssignedPass.standName}</div>
-              <div class="text-sm text-gray-600">${currentAssignedPass.description || 'Hunting stand'}</div>
-              <div class="text-xs text-orange-600 font-bold">Current Navigation Target</div>
+              <div class="font-bold">${stand.name}</div>
+              <div class="text-sm text-gray-600">${stand.description || 'Hunting stand'}</div>
+              ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
             </div>
           `))
           .addTo(map.current!);
-      }
-      console.log('🎯 Showing only current navigation pass');
-      return; // CRITICAL: Return here to prevent any other pass markers
+      });
+      console.log('🎯 All hunting stands visible - "S2" should be orange, "2" should be grey');
+      return;
     }
     
     // FALLBACK: Show hunting stands only if no assigned passes (should never happen in production)
