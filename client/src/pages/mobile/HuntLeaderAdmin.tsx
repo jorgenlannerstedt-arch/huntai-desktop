@@ -1,15 +1,25 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Zap } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, ChevronDown, ChevronUp } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'paused' | 'ended'>('waiting');
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
+  const [showHunterDetails, setShowHunterDetails] = useState(false);
   
   // Mock data for hunter readiness status - in production this would come from API
   const huntersReady = 3; // Number of hunters who have reported ready at their pass
   const totalHunters = 5; // Total number of hunters in the hunt
   const allHuntersReady = huntersReady === totalHunters;
+  
+  // Mock hunter data with status
+  const hunterData = [
+    { name: 'Magnus Svensson', pass: 'S2', distance: 0, isReady: true },
+    { name: 'Lars Andersson', pass: 'S12', distance: 0, isReady: true },
+    { name: 'Erik Johansson', pass: 'T5', distance: 0, isReady: true },
+    { name: 'Anna Lindström', pass: 'S8', distance: 250, isReady: false },
+    { name: 'Per Nilsson', pass: 'S15', distance: 180, isReady: false }
+  ];
 
   // Fetch allowed wildlife data
   const { data: allowedWildlife, isLoading } = useQuery({
@@ -173,12 +183,13 @@ export default function HuntLeaderAdmin() {
                 <div className={`w-3 h-3 rounded-full flex-shrink-0 ${
                   allHuntersReady ? 'bg-green-500' : 'bg-red-500'
                 }`} />
-                <span className="text-sm font-medium text-gray-800 leading-tight">
-                  Jägare på plats vid pass och redo: <span className="text-lg font-bold">{huntersReady}/{totalHunters}</span>
+                <span className="text-sm font-medium text-gray-800">
+                  Jägare på plats vid pass och redo:
                 </span>
-              </div>
-              <div className="ml-3 flex-shrink-0">
-                <span className={`text-xs px-2 py-1 rounded-full font-medium whitespace-nowrap ${
+                <span className="text-xl font-bold text-gray-800 ml-2">
+                  {huntersReady}/{totalHunters}
+                </span>
+                <span className={`text-xs px-2 py-1 rounded-full font-medium ml-3 ${
                   allHuntersReady 
                     ? 'bg-green-100 text-green-700' 
                     : 'bg-red-100 text-red-700'
@@ -186,7 +197,48 @@ export default function HuntLeaderAdmin() {
                   {allHuntersReady ? 'Alla redo' : 'Väntar'}
                 </span>
               </div>
+              <button
+                onClick={() => setShowHunterDetails(!showHunterDetails)}
+                className="ml-3 flex items-center text-sm text-blue-600 hover:text-blue-800 font-medium"
+              >
+                Visa status
+                {showHunterDetails ? (
+                  <ChevronUp className="w-4 h-4 ml-1" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 ml-1" />
+                )}
+              </button>
             </div>
+            
+            {/* Collapsible Hunter Details */}
+            {showHunterDetails && (
+              <div className="mt-4 pt-3 border-t border-gray-200">
+                <div className="space-y-2">
+                  {hunterData.map((hunter, index) => (
+                    <div key={index} className="flex items-center justify-between p-2 bg-white rounded border">
+                      <div className="flex items-center space-x-3">
+                        <div className={`w-3 h-3 rounded-full ${
+                          hunter.isReady ? 'bg-green-500' : 'bg-red-500'
+                        }`} />
+                        <span className="text-sm font-medium text-gray-800">
+                          {hunter.name}
+                        </span>
+                        <span className="text-sm text-gray-600 bg-gray-100 px-2 py-1 rounded">
+                          {hunter.pass}
+                        </span>
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        {hunter.distance === 0 ? (
+                          <span className="text-green-600 font-medium">På plats</span>
+                        ) : (
+                          <span>{hunter.distance}m</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           
           <div className="space-y-3">
