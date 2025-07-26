@@ -90,10 +90,7 @@ export default function HuntMemory() {
   // Hunt creation mutation
   const createHuntMutation = useMutation({
     mutationFn: async (huntData: any) => {
-      return apiRequest('/api/hunts', {
-        method: 'POST',
-        body: JSON.stringify(huntData),
-      });
+      return apiRequest('/api/hunts', 'POST', huntData);
     },
     onSuccess: () => {
       toast({

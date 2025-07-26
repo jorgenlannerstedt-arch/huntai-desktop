@@ -38,14 +38,11 @@ export class HuntVerificationService {
     userName: string
   ): Promise<HuntVerificationResult> {
     try {
-      const response = await apiRequest('/api/hunt/verify-access', {
-        method: 'POST',
-        body: JSON.stringify({
-          latitude,
-          longitude,
-          userEmail,
-          userName
-        })
+      const response = await apiRequest('/api/hunt/verify-access', 'POST', {
+        latitude,
+        longitude,
+        userEmail,
+        userName
       });
 
       return response;
@@ -60,10 +57,7 @@ export class HuntVerificationService {
    */
   static async requestQRAccess(request: QRAccessRequest): Promise<boolean> {
     try {
-      const response = await apiRequest('/api/hunt/request-qr-access', {
-        method: 'POST',
-        body: JSON.stringify(request)
-      });
+      const response = await apiRequest('/api/hunt/request-qr-access', 'POST', request);
 
       return response.success;
     } catch (error) {
@@ -77,10 +71,7 @@ export class HuntVerificationService {
    */
   static async sendManualAccessRequest(request: ManualAccessRequest): Promise<any> {
     try {
-      const response = await apiRequest('/api/hunt/request-manual-access', {
-        method: 'POST',
-        body: JSON.stringify(request)
-      });
+      const response = await apiRequest('/api/hunt/request-manual-access', 'POST', request);
 
       return response;
     } catch (error) {
@@ -94,9 +85,7 @@ export class HuntVerificationService {
    */
   static async generateHuntQRCode(huntId: number): Promise<string> {
     try {
-      const response = await apiRequest(`/api/hunt/${huntId}/generate-qr`, {
-        method: 'POST'
-      });
+      const response = await apiRequest(`/api/hunt/${huntId}/generate-qr`, 'POST');
 
       return response.qrCode;
     } catch (error) {

@@ -24,19 +24,7 @@ export default function Friends() {
 
   const acceptFriendMutation = useMutation({
     mutationFn: async (requesterId: string) => {
-      const response = await fetch('/api/friends/accept', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ requesterId }),
-      });
-      
-      if (!response.ok) {
-        throw new Error('Failed to accept friend request');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/friends/accept', 'POST', { requesterId });
     },
     onSuccess: () => {
       toast({

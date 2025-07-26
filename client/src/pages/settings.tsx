@@ -274,7 +274,7 @@ export default function Settings() {
                 Om du inte får e-post från gästjägarinbjudningar, testa leveransen här
               </p>
               <Button
-                onClick={() => testEmailMutation.mutate({})}
+                onClick={() => testEmailMutation.mutate()}
                 disabled={testEmailMutation.isPending}
                 className="bg-orange-600 hover:bg-orange-700 text-white"
               >

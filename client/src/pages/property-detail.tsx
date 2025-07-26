@@ -356,14 +356,11 @@ export default function PropertyDetailPage() {
       return;
     } else if (type === 'area') {
       const { coordinates, center } = data;
-      apiRequest(`/api/properties/${property?.id}/areas`, {
-        method: 'POST',
-        body: JSON.stringify({
-          name: `Nytt området ${areas.length + 1}`,
-          boundaryCoordinates: coordinates,
-          centerLatitude: center.lat,
-          centerLongitude: center.lng
-        })
+      apiRequest(`/api/properties/${property?.id}/areas`, 'POST', {
+        name: `Nytt området ${areas.length + 1}`,
+        boundaryCoordinates: coordinates,
+        centerLatitude: center.lat,
+        centerLongitude: center.lng
       }).then(() => {
         queryClient.invalidateQueries({ queryKey: ['/api/properties', property?.id, 'areas'] });
         toast({
@@ -374,13 +371,10 @@ export default function PropertyDetailPage() {
       });
     } else if (type === 'stand') {
       const { lat, lng } = data;
-      apiRequest(`/api/properties/${property?.id}/hunting-stands`, {
-        method: 'POST',
-        body: JSON.stringify({
-          name: `Pass ${huntingStands.length + 1}`,
-          latitude: lat,
-          longitude: lng
-        })
+      apiRequest(`/api/properties/${property?.id}/hunting-stands`, 'POST', {
+        name: `Pass ${huntingStands.length + 1}`,
+        latitude: lat,
+        longitude: lng
       }).then(() => {
         queryClient.invalidateQueries({ queryKey: ['/api/properties', property?.id, 'stands'] });
         toast({
@@ -896,32 +890,18 @@ export default function PropertyDetailPage() {
                         dragend: async (e) => {
                           const newPos = e.target.getLatLng();
                           try {
-                            const response = await fetch(`/api/properties/${params?.id}/stands/${stand.id}`, {
-                              method: 'PATCH',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                name: stand.name,
-                                description: stand.description,
-                                latitude: newPos.lat,
-                                longitude: newPos.lng
-                              })
+                            const response = await apiRequest(`/api/properties/${params?.id}/stands/${stand.id}`, 'PATCH', {
+                              name: stand.name,
+                              description: stand.description,
+                              latitude: newPos.lat,
+                              longitude: newPos.lng
                             });
                             
-                            if (response.ok) {
-                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                              toast({
-                                title: "Pass flyttat",
-                                description: `${stand.name} har flyttats till ny position`,
-                              });
-                            } else {
-                              toast({
-                                title: "Fel",
-                                description: "Kunde inte flytta pass",
-                                variant: "destructive",
-                              });
-                              // Revert position on error
-                              e.target.setLatLng([stand.latitude, stand.longitude]);
-                            }
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                            toast({
+                              title: "Pass flyttat",
+                              description: `${stand.name} har flyttats till ny position`,
+                            });
                           } catch (error) {
                             toast({
                               title: "Fel",

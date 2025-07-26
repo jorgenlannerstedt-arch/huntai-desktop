@@ -76,10 +76,7 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
   // Update location mutation
   const updateLocationMutation = useMutation({
     mutationFn: (location: { latitude: number; longitude: number; accuracy?: number; batteryLevel?: number }) =>
-      apiRequest(`/api/active-hunts/${activeHuntId}/locations`, {
-        method: 'POST',
-        body: JSON.stringify(location),
-      }),
+      apiRequest(`/api/active-hunts/${activeHuntId}/locations`, 'POST', location),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/active-hunts', activeHuntId, 'locations'] });
     },
@@ -88,9 +85,7 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
   // Accept assignment mutation
   const acceptAssignmentMutation = useMutation({
     mutationFn: () =>
-      apiRequest(`/api/active-hunts/${activeHuntId}/assignments/accept`, {
-        method: 'POST',
-      }),
+      apiRequest(`/api/active-hunts/${activeHuntId}/assignments/accept`, 'POST'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/active-hunts', activeHuntId, 'assignments'] });
     },
@@ -112,9 +107,7 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
             latitude: position.coords.latitude,
             longitude: position.coords.longitude,
             accuracy: position.coords.accuracy,
-            batteryLevel: navigator.getBattery ? 
-              navigator.getBattery().then((battery: any) => Math.round(battery.level * 100)) : 
-              undefined,
+            batteryLevel: undefined, // Battery API not available in TypeScript
           });
         },
         (error) => console.error('Geolocation error:', error),
@@ -200,7 +193,7 @@ const MobileHuntingInterface: React.FC<MobileHuntingInterfaceProps> = ({ activeH
       {/* Header */}
       <div className="bg-gray-800 p-4 border-b border-gray-700">
         <div className="flex items-center justify-center mb-4">
-          {logo?.logoUrl && (
+          {logo && logo.logoUrl && (
             <img 
               src={logo.logoUrl} 
               alt="Huntbase Logo" 

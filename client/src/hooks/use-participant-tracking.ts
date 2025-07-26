@@ -23,12 +23,9 @@ export function useParticipantTracking(huntId: number, userId: string) {
   // Mutation to send location updates with proper authentication
   const sendLocationMutation = useMutation({
     mutationFn: async (location: { latitude: number; longitude: number; accuracy?: number }) => {
-      return await apiRequest(`/api/mobile-hunt/${huntId}/location`, {
-        method: 'POST',
-        body: JSON.stringify({
-          ...location,
-          timestamp: new Date().toISOString(),
-        }),
+      return await apiRequest(`/api/mobile-hunt/${huntId}/location`, 'POST', {
+        ...location,
+        timestamp: new Date().toISOString(),
       });
     },
   });

@@ -263,8 +263,7 @@ export default function HuntForm() {
         longitude: data.longitude ? Number(data.longitude) : undefined,
       };
       
-      const response = await apiRequest("/api/hunts", "POST", huntData);
-      const hunt = await response.json();
+      const hunt = await apiRequest("/api/hunts", "POST", huntData);
       
       if (huntImages.length > 0) {
         for (const file of huntImages) {

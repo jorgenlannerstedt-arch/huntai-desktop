@@ -173,13 +173,9 @@ export default function OfflineMap() {
 
   const handleRequestAccess = async (property: HuntingProperty) => {
     try {
-      const response = await apiRequest('/api/mobile-map-download/request', {
-        method: 'POST',
-        body: JSON.stringify({
-          propertyId: property.id,
-          message: requestMessage.trim() || `Hej! Jag skulle vilja ha tillgång till kartan för ${property.name} för jakt. Tack!`
-        }),
-        headers: { 'Content-Type': 'application/json' }
+      const response = await apiRequest('/api/mobile-map-download/request', 'POST', {
+        propertyId: property.id,
+        message: requestMessage.trim() || `Hej! Jag skulle vilja ha tillgång till kartan för ${property.name} för jakt. Tack!`
       });
 
       if (response.ok) {
