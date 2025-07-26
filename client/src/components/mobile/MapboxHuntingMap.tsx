@@ -829,14 +829,14 @@ export default function MapboxHuntingMap({
     mapboxgl.accessToken = MAPBOX_TOKEN;
 
     try {
-      // Initialize map - center on pass location if available, otherwise Bergvik
-      const initialCenter: [number, number] = passLocation ? [passLocation.lng, passLocation.lat] : [BERGVIK_COORDS[0], BERGVIK_COORDS[1]];
+      // Initialize map - always start with Bergvik center to show entire area first
+      const initialCenter: [number, number] = [BERGVIK_COORDS[0], BERGVIK_COORDS[1]];
       
       map.current = new mapboxgl.Map({
         container: mapContainer.current,
         style: getStyleUrl(mapStyle),
         center: initialCenter,
-        zoom: 15, // Start closer for faster initial load
+        zoom: 12, // Start wider to show entire area
         minZoom: 1,
         maxZoom: 20,
         attributionControl: false // Disable default attribution to avoid overlap
@@ -870,6 +870,9 @@ export default function MapboxHuntingMap({
 
       map.current.on('error', (e) => {
         console.error('❌ Mapbox error:', e);
+        console.error('❌ Error details:', e.error);
+        console.error('❌ Error type:', e.type);
+        console.error('❌ Full error object:', JSON.stringify(e, null, 2));
         setError(`Map error: ${e.error?.message || 'Unknown error'}`);
         // Force set as loaded even with errors to show something
         setTimeout(() => setMapLoaded(true), 2000);
@@ -892,6 +895,8 @@ export default function MapboxHuntingMap({
   const zoomToEntireHuntingArea = () => {
     if (!map.current) return;
     
+    console.log('🎯 Starting zoom sequence: showing entire hunting area first');
+    
     // Calculate bounds of entire Bergvik property using boundary coordinates
     const coordinates = bergvikProperty.boundary;
     if (coordinates.length === 0) return;
@@ -907,10 +912,13 @@ export default function MapboxHuntingMap({
       duration: 2000, // 2 second smooth animation to show entire area
     });
     
+    console.log('🎯 Showing entire jaktområde for 3 seconds...');
+    
     // After showing entire area, zoom to specific pass if available
     if (passLocation) {
       setTimeout(() => {
         if (map.current) {
+          console.log('🎯 Now transitioning to specific pass:', passLocation);
           map.current.flyTo({
             center: [passLocation.lng, passLocation.lat],
             zoom: 15,
