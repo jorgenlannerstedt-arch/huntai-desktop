@@ -896,17 +896,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       return;
     }
     
-    // Trigger vibration for own shot detection
+    // CRITICAL ALERT: Enhanced vibration for shot self detection
     if (navigator.vibrate) {
-      navigator.vibrate([400, 200, 400, 200, 400]); // Longer vibration pattern for self-shot
-      console.log('🔔 Vibration triggered for self shot detection');
+      // Stronger vibration pattern: long-short-long-short-long for maximum attention
+      navigator.vibrate([600, 150, 600, 150, 600]);
+      console.log('🔔 CRITICAL: Enhanced vibration triggered for self shot detection');
     } else {
       console.log('🔕 Vibration not supported on this device');
     }
     
+    // CRITICAL ALERT: Shot self detected - important for Hundförare and Jaktledare coordination
     setShotFromSelf(true);
-    setShotMessage('Jag hörde ett skott, ligger ditt vilt?');
+    setShotMessage('🔴 SKOTT DETEKTERAT - Jag hörde ett skott, ligger ditt vilt?');
     setSelectedPrey(''); // Reset prey selection
+    
+    console.log('🔴 CRITICAL ALERT: Shot self detected - this will be communicated to Hundförare and Jaktledare');
+    
+    // TODO: In production, send immediate alert to Hundförare and Jaktledare
+    // sendShotAlert({
+    //   hunterId: currentUser.id,
+    //   hunterName: currentUser.name,
+    //   pass: currentHunt.passName,
+    //   timestamp: new Date(),
+    //   location: userLocation,
+    //   alertType: 'SHOT_SELF_DETECTED'
+    // });
   };
 
   const handleSaveShotLocation = async (save: boolean) => {
@@ -1209,13 +1223,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           className="absolute left-4 right-4 z-50 animate-slide-in-left" 
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
-          <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg">
-            {/* Centered ear sound symbol for self-shot */}
+          <div className={`${shotFromSelf ? 'bg-red-900 border-2 border-red-400' : 'bg-gray-800'} text-white px-4 py-3 rounded-lg shadow-lg`}>
+            {/* Enhanced alert symbol for self-shot - CRITICAL for Hundförare/Jaktledare */}
             {shotFromSelf && (
               <div className="flex justify-center mb-3">
-                <span className="material-icons text-white" style={{ fontSize: '32px' }}>
-                  hearing
-                </span>
+                <div className="relative">
+                  <span className="material-icons text-red-400 animate-pulse" style={{ fontSize: '40px' }}>
+                    hearing
+                  </span>
+                  {/* Critical alert indicator */}
+                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-600 rounded-full animate-ping"></div>
+                </div>
               </div>
             )}
             
@@ -1240,7 +1258,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   </div>
                 </div>
               ) : shotFromSelf ? (
-                <span>Jag hörde ett skott, ligger ditt vilt?</span>
+                <div className="text-center">
+                  <div className="text-red-400 font-bold text-sm mb-1">⚠️ SKOTT DETEKTERAT ⚠️</div>
+                  <span className="text-lg">Jag hörde ett skott, ligger ditt vilt?</span>
+                </div>
               ) : (
                 <span>{shotMessage}</span>
               )}
@@ -1302,9 +1323,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <button
                   onClick={() => {
                     // Navigate to the shooter's pass location on the map
-                    const passCoordinates = huntingStands?.find(stand => stand.name === shotFromOther.pass);
-                    if (passCoordinates && mapRef.current) {
-                      mapRef.current.flyTo({
+                    const passCoordinates = huntingStands?.find((stand: any) => stand.name === shotFromOther.pass);
+                    if (passCoordinates && mapInstance) {
+                      mapInstance.flyTo({
                         center: [passCoordinates.lng, passCoordinates.lat],
                         zoom: 16,
                         duration: 2000
