@@ -2557,12 +2557,18 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       // Format response with correct field names for the frontend
       const formattedProperty = {
         ...property,
-        boundaries: property.boundaryCoordinates, // Map to expected field name
         huntingAreas: huntingAreas.map(area => ({
           ...area,
           coordinates: area.coordinates
         }))
       };
+      
+      console.log('🗺️ DEBUG SERVER: Sending property data:', {
+        propertyId,
+        hasBoundaryCoordinates: !!formattedProperty.boundaryCoordinates,
+        boundaryCoordinatesLength: formattedProperty.boundaryCoordinates?.length,
+        keys: Object.keys(formattedProperty)
+      });
       
       res.json(formattedProperty);
     } catch (error) {
