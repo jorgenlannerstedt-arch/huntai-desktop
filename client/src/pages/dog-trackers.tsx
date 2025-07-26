@@ -10,6 +10,7 @@ import { DogTrackerMap } from '@/components/dog-tracker-map';
 import { Plus, MapPin, Activity, Battery, Clock, Smartphone } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 
 const DOG_BREEDS = [
   "Labrador Retriever", "Golden Retriever", "Tyskt sittande fågelhund", "Breton", 
@@ -45,13 +46,7 @@ export default function DogTrackersPage() {
   // Create dog tracker mutation
   const createTrackerMutation = useMutation({
     mutationFn: async (tracker: typeof formData) => {
-      const response = await fetch('/api/dog-trackers', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(tracker),
-      });
-      if (!response.ok) throw new Error('Failed to create tracker');
-      return response.json();
+      return await apiRequest('/api/dog-trackers', 'POST', tracker);
     },
     onSuccess: () => {
       toast({

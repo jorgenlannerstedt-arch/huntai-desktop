@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
+import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -171,19 +172,7 @@ export default function CreatePropertyPage() {
   const createPropertyMutation = useMutation({
     mutationFn: async (data: CreatePropertyData) => {
       // console.log('Creating property with data:', data);
-      const response = await fetch('/api/properties', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data),
-      });
-      
-      if (!response.ok) {
-        throw new Error('Failed to create property');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/properties', 'POST', data);
     },
     onSuccess: (data) => {
       // console.log('Property creation successful:', data);

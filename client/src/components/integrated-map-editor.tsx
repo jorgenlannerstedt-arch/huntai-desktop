@@ -876,20 +876,15 @@ export default function IntegratedMapEditor({
               // Try to save to server if we have a property ID
               if (propertyId) {
                 try {
-                  const response = await fetch(`/api/properties/${propertyId}/areas`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      name: newAreaName,
-                      description: `Såt område skapat ${new Date().toLocaleDateString()}`,
-                      boundaryCoordinates: currentArea,
-                      centerLatitude: centerLat,
-                      centerLongitude: centerLng
-                    })
+                  const savedArea = await apiRequest(`/api/properties/${propertyId}/areas`, 'POST', {
+                    name: newAreaName,
+                    description: `Såt område skapat ${new Date().toLocaleDateString()}`,
+                    boundaryCoordinates: currentArea,
+                    centerLatitude: centerLat,
+                    centerLongitude: centerLng
                   });
                   
-                  if (response.ok) {
-                    const savedArea = await response.json();
+                  if (savedArea) {
                     const newAreaObj = { 
                       id: savedArea.id, 
                       coordinates: currentArea, 

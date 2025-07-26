@@ -22,6 +22,7 @@ import {
   enableOfflineMode,
   cacheEssentialData
 } from '@/services/mobile-auth';
+import { apiRequest } from '@/lib/queryClient';
 
 export default function MobileApp() {
   const [currentScreen, setCurrentScreen] = useState<'welcome' | 'create-account' | 'login' | 'password-recovery' | 'auth-error' | 'guest' | 'authenticated' | 'loading' | 'offline-setup' | 'hunt-verification' | 'hunt-navigation' | 'navigate-to-stand'>('loading');
@@ -107,14 +108,8 @@ export default function MobileApp() {
     setAuthError('');
     
     try {
-      const response = await fetch('/api/auth/mobile-signup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(userData)
-      });
-      
-      if (response.ok) {
-        const authData = await response.json();
+      try {
+        const authData = await apiRequest('/api/auth/mobile-signup', 'POST', userData);
         
         // Store authentication data for offline use
         localStorage.setItem('mobile_auth_data', JSON.stringify(authData));
@@ -125,9 +120,8 @@ export default function MobileApp() {
         await cacheEssentialData(authData);
         
         setCurrentScreen('authenticated');
-      } else {
-        const error = await response.json();
-        setAuthError(error.message || 'Registrering misslyckades');
+      } catch (apiError: any) {
+        setAuthError(apiError.message || 'Registrering misslyckades');
       }
     } catch (error) {
       setAuthError('Ett oväntat fel inträffade. Kontrollera din internetanslutning och försök igen.');
@@ -175,14 +169,8 @@ export default function MobileApp() {
       setAuthError('');
       
       // Simulate Google authentication with offline credentials check
-      const response = await fetch('/api/auth/oauth-mobile', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method: 'google' })
-      });
-      
-      if (response.ok) {
-        const authData = await response.json();
+      try {
+        const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'google' });
         setUserEmail(authData.email);
         setOauthMethod('google');
         
@@ -192,7 +180,7 @@ export default function MobileApp() {
         } else {
           setCurrentScreen('authenticated');
         }
-      } else {
+      } catch (apiError) {
         setAuthError('Google-inloggning misslyckades');
       }
     } catch (error) {
@@ -208,14 +196,8 @@ export default function MobileApp() {
       setAuthError('');
       
       // Simulate Apple authentication with offline credentials check
-      const response = await fetch('/api/auth/oauth-mobile', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method: 'apple' })
-      });
-      
-      if (response.ok) {
-        const authData = await response.json();
+      try {
+        const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { provider: 'apple' });
         setUserEmail(authData.email);
         setOauthMethod('apple');
         
@@ -225,7 +207,7 @@ export default function MobileApp() {
         } else {
           setCurrentScreen('authenticated');
         }
-      } else {
+      } catch (apiError) {
         setAuthError('Apple-inloggning misslyckades');
       }
     } catch (error) {
@@ -258,17 +240,11 @@ export default function MobileApp() {
     setPasswordRecoveryError('');
     
     try {
-      const response = await fetch('/api/auth/password-recovery', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      });
-      
-      if (response.ok) {
+      try {
+        await apiRequest('/api/auth/password-recovery', 'POST', { email });
         setPasswordRecoverySuccess(true);
-      } else {
-        const error = await response.json();
-        setPasswordRecoveryError(error.message || 'Kunde inte skicka återställningslänk');
+      } catch (apiError: any) {
+        setPasswordRecoveryError(apiError.message || 'Kunde inte skicka återställningslänk');
       }
     } catch (error) {
       setPasswordRecoveryError('Ett oväntat fel inträffade. Försök igen.');

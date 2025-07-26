@@ -41,17 +41,7 @@ export default function SimpleTrophyUpload() {
       formData.append("file", file);
 
       console.log("Uploading image...");
-      const uploadResponse = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-        credentials: "include",
-      });
-
-      if (!uploadResponse.ok) {
-        throw new Error("Misslyckades att ladda upp bild");
-      }
-
-      const uploadResult = await uploadResponse.json();
+      const uploadResult = await apiRequest("/api/admin/upload", "POST", formData);
       
       const imageUrl = uploadResult.imageUrl;
       if (!imageUrl || typeof imageUrl !== 'string') {
@@ -59,24 +49,14 @@ export default function SimpleTrophyUpload() {
       }
 
       // Step 2: Create trophy card
-      const trophyResponse = await fetch("/api/admin/trophy-cards", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          species: selectedSpecies,
-          imageUrl: imageUrl,
-        }),
-        credentials: "include",
+      const trophyResponse = await apiRequest("/api/admin/trophy-cards", "POST", {
+        species: selectedSpecies,
+        imageUrl: imageUrl,
       });
 
-      if (!trophyResponse.ok) {
-        const errorText = await trophyResponse.text();
-        throw new Error(`Misslyckades att skapa jaktminneskort: ${errorText}`);
+      if (!trophyResponse) {
+        throw new Error("Misslyckades att skapa jaktminneskort");
       }
-
-      const result = await trophyResponse.json();
 
       toast({
         title: "Framgång",

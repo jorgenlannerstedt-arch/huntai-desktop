@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import { Upload, Trash2, Eye } from "lucide-react";
 
 export default function PropertyBackgroundUpload() {
@@ -22,16 +23,7 @@ export default function PropertyBackgroundUpload() {
       const formData = new FormData();
       formData.append('background', file);
       
-      const response = await fetch('/api/admin/property-background', {
-        method: 'POST',
-        body: formData,
-      });
-      
-      if (!response.ok) {
-        throw new Error('Misslyckades att ladda upp bakgrundsbild');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/admin/property-background', 'POST', formData);
     },
     onSuccess: () => {
       toast({

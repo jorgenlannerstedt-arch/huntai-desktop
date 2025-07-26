@@ -1035,27 +1035,21 @@ export default function PropertyDetailPage() {
                         if (e.key === 'Enter') {
                           // Save property name
                           if (newPropertyName.trim()) {
-                            fetch(`/api/properties/${property.id}`, {
-                              method: 'PUT',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                name: newPropertyName.trim()
-                              })
-                            }).then(response => {
-                              if (response.ok) {
-                                toast({
-                                  title: "Namn uppdaterat",
-                                  description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
-                                });
-                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                                setEditingPropertyName(false);
-                              } else {
-                                toast({
-                                  title: "Fel",
-                                  description: "Kunde inte uppdatera namnet",
-                                  variant: "destructive",
-                                });
-                              }
+                            apiRequest(`/api/properties/${property.id}`, 'PUT', {
+                              name: newPropertyName.trim()
+                            }).then(() => {
+                              toast({
+                                title: "Namn uppdaterat",
+                                description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                              });
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                              setEditingPropertyName(false);
+                            }).catch(() => {
+                              toast({
+                                title: "Fel",
+                                description: "Kunde inte uppdatera namnet",
+                                variant: "destructive",
+                              });
                             });
                           }
                         } else if (e.key === 'Escape') {
@@ -1077,29 +1071,23 @@ export default function PropertyDetailPage() {
                       size="sm"
                       onClick={() => {
                         if (newPropertyName.trim()) {
-                          fetch(`/api/properties/${property.id}`, {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                              name: newPropertyName.trim()
-                            })
-                          }).then(response => {
-                            if (response.ok) {
-                              toast({
-                                title: "Namn uppdaterat",
-                                description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
-                              });
-                              // Invalidate both specific property and properties list for hunt references
-                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                              queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
-                              setEditingPropertyName(false);
-                            } else {
-                              toast({
-                                title: "Fel",
-                                description: "Kunde inte uppdatera namnet",
-                                variant: "destructive",
-                              });
-                            }
+                          apiRequest(`/api/properties/${property.id}`, 'PUT', {
+                            name: newPropertyName.trim()
+                          }).then(() => {
+                            toast({
+                              title: "Namn uppdaterat",
+                              description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
+                            });
+                            // Invalidate both specific property and properties list for hunt references
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+                            setEditingPropertyName(false);
+                          }).catch(() => {
+                            toast({
+                              title: "Fel",
+                              description: "Kunde inte uppdatera namnet",
+                              variant: "destructive",
+                            });
                           });
                         }
                       }}
@@ -1299,42 +1287,28 @@ export default function PropertyDetailPage() {
                           };
                           
                           try {
-                            const response = await fetch(`/api/properties/${property.id}`, {
-                              method: 'PUT',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                boundaryCoordinates: drawingCoordinates,
-                                centerLatitude: center.lat,
-                                centerLongitude: center.lng
-                              })
+                            const updatedProperty = await apiRequest(`/api/properties/${property.id}`, 'PUT', {
+                              boundaryCoordinates: drawingCoordinates,
+                              centerLatitude: center.lat,
+                              centerLongitude: center.lng
                             });
                             
-                            if (response.ok) {
-                              const updatedProperty = await response.json();
-                              
-                              toast({
-                                title: "Gränser sparade",
-                                description: "Markgränser har sparats framgångsrikt",
-                              });
-                              
-                              // Clear local state immediately
-                              setDrawingMode(null);
-                              setDrawingCoordinates([]);
-                              setEditingBoundary(false);
-                              
-                              // Update the query cache with the new data (using correct query key format)
-                              queryClient.setQueryData(['/api/properties', params?.id], updatedProperty);
-                              
-                              // Force invalidation and refetch
-                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
-                              queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id] });
-                            } else {
-                              toast({
-                                title: "Fel",
-                                description: "Kunde inte spara gränser",
-                                variant: "destructive",
-                              });
-                            }
+                            toast({
+                              title: "Gränser sparade",
+                              description: "Markgränser har sparats framgångsrikt",
+                            });
+                            
+                            // Clear local state immediately
+                            setDrawingMode(null);
+                            setDrawingCoordinates([]);
+                            setEditingBoundary(false);
+                            
+                            // Update the query cache with the new data (using correct query key format)
+                            queryClient.setQueryData(['/api/properties', params?.id], updatedProperty);
+                            
+                            // Force invalidation and refetch
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                            queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id] });
                           } catch (error) {
                             toast({
                               title: "Fel",
@@ -1396,32 +1370,13 @@ export default function PropertyDetailPage() {
                           };
                           
                           try {
-                            const response = await fetch(`/api/areas/${editingAreaId}`, {
-                              method: 'PATCH',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({
-                                boundaryCoordinates: drawingCoordinates,
-                                centerLatitude: center.lat,
-                                centerLongitude: center.lng
-                              })
+                            const updatedArea = await apiRequest(`/api/areas/${editingAreaId}`, 'PATCH', {
+                              boundaryCoordinates: drawingCoordinates,
+                              centerLatitude: center.lat,
+                              centerLongitude: center.lng
                             });
                             
-                            if (response.ok) {
-                              let updatedArea;
-                              try {
-                                updatedArea = await response.json();
-                              } catch (parseError) {
-                                console.error('Error parsing response:', parseError);
-                                // If response parsing fails, we can still proceed with the update
-                                updatedArea = {
-                                  id: editingAreaId,
-                                  boundaryCoordinates: drawingCoordinates,
-                                  centerLatitude: center.lat,
-                                  centerLongitude: center.lng
-                                };
-                              }
-                              
-                              toast({
+                            toast({
                                 title: "Område sparat",
                                 description: "Såt-området har sparats framgångsrikt",
                               });
@@ -1442,9 +1397,7 @@ export default function PropertyDetailPage() {
                               // Force invalidation and refetch using correct query key format
                               queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
                               queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
-                            } else {
-                              const errorText = await response.text();
-                              console.error('Server error:', response.status, errorText);
+                              
                               toast({
                                 title: "Fel",
                                 description: `Kunde inte spara område: ${response.status}`,
@@ -1616,25 +1569,15 @@ export default function PropertyDetailPage() {
                     const doubleConfirmed = window.confirm("Detta kommer att radera all data permanent. Fortsätt?");
                     if (doubleConfirmed) {
                       try {
-                        const response = await fetch(`/api/properties/${property.id}`, {
-                          method: 'DELETE',
+                        await apiRequest(`/api/properties/${property.id}`, 'DELETE', {});
+                        
+                        toast({
+                          title: "Jaktmark raderad",
+                          description: `${property.name} har raderats permanent`,
                         });
                         
-                        if (response.ok) {
-                          toast({
-                            title: "Jaktmark raderad",
-                            description: `${property.name} har raderats permanent`,
-                          });
-                          
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
-                          setLocation('/properties');
-                        } else {
-                          toast({
-                            title: "Fel",
-                            description: "Kunde inte radera jaktmarken",
-                            variant: "destructive",
-                          });
-                        }
+                        queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+                        setLocation('/properties');
                       } catch (error) {
                         toast({
                           title: "Fel",
@@ -1793,16 +1736,12 @@ export default function PropertyDetailPage() {
                           try {
                             // Send batch invitations
                             const promises = validMembers.map(member =>
-                              fetch(`/api/properties/${params?.id}/invitations/batch`, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                  invitedName: member.name,
-                                  invitedEmail: member.email,
-                                  invitedPhone: member.phone,
-                                  role: member.role,
-                                  expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
-                                })
+                              apiRequest(`/api/properties/${params?.id}/invitations/batch`, 'POST', {
+                                invitedName: member.name,
+                                invitedEmail: member.email,
+                                invitedPhone: member.phone,
+                                role: member.role,
+                                expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
                               })
                             );
 
@@ -1891,26 +1830,15 @@ export default function PropertyDetailPage() {
                           onClick={async () => {
                             if (window.confirm(`Är du säker på att du vill ta bort ${member.user?.username || member.user?.email} från jaktlaget?`)) {
                               try {
-                                const response = await fetch(`/api/properties/${params?.id}/members/${member.userId}`, {
-                                  method: 'DELETE',
-                                  headers: { 'Content-Type': 'application/json' },
+                                await apiRequest(`/api/properties/${params?.id}/members/${member.userId}`, 'DELETE', {});
+                                
+                                toast({
+                                  title: "Medlem borttagen",
+                                  description: `${member.user?.username || member.user?.email} har tagits bort från jaktlaget`,
                                 });
                                 
-                                if (response.ok) {
-                                  toast({
-                                    title: "Medlem borttagen",
-                                    description: `${member.user?.username || member.user?.email} har tagits bort från jaktlaget`,
-                                  });
-                                  
-                                  // Refresh members list
-                                  queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
-                                } else {
-                                  toast({
-                                    title: "Fel",
-                                    description: "Kunde inte ta bort medlem. Försök igen.",
-                                    variant: "destructive"
-                                  });
-                                }
+                                // Refresh members list
+                                queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'members'] });
                               } catch (error) {
                                 console.error('Error removing member:', error);
                                 toast({
@@ -1971,26 +1899,15 @@ export default function PropertyDetailPage() {
                             onClick={async () => {
                               if (window.confirm(`Är du säker på att du vill ta bort inbjudan till ${invitation.invitedName || invitation.invitedEmail}?`)) {
                                 try {
-                                  const response = await fetch(`/api/property-invitations/${invitation.id}`, {
-                                    method: 'DELETE',
-                                    headers: { 'Content-Type': 'application/json' },
+                                  await apiRequest(`/api/property-invitations/${invitation.id}`, 'DELETE', {});
+                                  
+                                  toast({
+                                    title: "Inbjudan borttagen",
+                                    description: `Inbjudan till ${invitation.invitedName || invitation.invitedEmail} har tagits bort`,
                                   });
                                   
-                                  if (response.ok) {
-                                    toast({
-                                      title: "Inbjudan borttagen",
-                                      description: `Inbjudan till ${invitation.invitedName || invitation.invitedEmail} har tagits bort`,
-                                    });
-                                    
-                                    // Refresh invitations list
-                                    queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'invitations'] });
-                                  } else {
-                                    toast({
-                                      title: "Fel",
-                                      description: "Kunde inte ta bort inbjudan. Försök igen.",
-                                      variant: "destructive"
-                                    });
-                                  }
+                                  // Refresh invitations list
+                                  queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'invitations'] });
                                 } catch (error) {
                                   console.error('Error removing invitation:', error);
                                   toast({
@@ -2040,24 +1957,18 @@ export default function PropertyDetailPage() {
                   onClick={async () => {
                     if (editingStand && editStandName) {
                       try {
-                        const response = await fetch(`/api/properties/${params?.id}/stands/${editingStand.id}`, {
-                          method: 'PATCH',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({
-                            name: editStandName,
-                            description: editingStand.description,
-                            latitude: editingStand.latitude,
-                            longitude: editingStand.longitude
-                          })
+                        await apiRequest(`/api/properties/${params?.id}/stands/${editingStand.id}`, 'PATCH', {
+                          name: editStandName,
+                          description: editingStand.description,
+                          latitude: editingStand.latitude,
+                          longitude: editingStand.longitude
                         });
                         
-                        if (response.ok) {
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                          toast({
-                            title: "Pass sparat",
-                            description: `Pass har omdöpts till ${editStandName}`,
-                          });
-                        }
+                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        toast({
+                          title: "Pass sparat",
+                          description: `Pass har omdöpts till ${editStandName}`,
+                        });
                       } catch (error) {
                         console.error('Error updating stand:', error);
                       }
@@ -2075,17 +1986,13 @@ export default function PropertyDetailPage() {
                   onClick={async () => {
                     if (editingStand && window.confirm(`Är du säker på att du vill radera ${editingStand.name}?`)) {
                       try {
-                        const response = await fetch(`/api/hunting-stands/${editingStand.id}`, {
-                          method: 'DELETE'
-                        });
+                        await apiRequest(`/api/hunting-stands/${editingStand.id}`, 'DELETE', {});
                         
-                        if (response.ok) {
-                          queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
-                          toast({
-                            title: "Pass borttaget",
-                            description: `${editingStand.name} har tagits bort`,
-                          });
-                        }
+                        queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'stands'] });
+                        toast({
+                          title: "Pass borttaget",
+                          description: `${editingStand.name} har tagits bort`,
+                        });
                       } catch (error) {
                         console.error('Error deleting stand:', error);
                       }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Source, Layer } from 'mapbox-gl';
 import { useQuery } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 interface DogPosition {
   id: number;
@@ -290,13 +291,9 @@ export function DogTrackingMarkers({ mapRef, userId }: DogTrackingMarkersProps) 
     // Add global dog command function to window for popup buttons
     (window as any).sendDogCommand = async (trackerId: number, command: string) => {
       try {
-        const response = await fetch(`/api/dog-trackers/${trackerId}/command`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: command, duration: 10 })
-        });
+        const response = await apiRequest(`/api/dog-trackers/${trackerId}/command`, 'POST', { type: command, duration: 10 });
         
-        if (response.ok) {
+        if (response) {
           console.log(`Command ${command} sent to tracker ${trackerId}`);
           // Close any open popups
           map.getPopups().forEach((popup: any) => popup.remove());

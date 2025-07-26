@@ -23,19 +23,7 @@ export default function HuntListBackgroundUpload() {
       const formData = new FormData();
       formData.append('image', file);
       
-      // Use fetch directly for file upload to ensure proper FormData handling
-      const response = await fetch('/api/admin/hunt-list-background', {
-        method: 'POST',
-        body: formData,
-        credentials: 'include', // Include session cookies
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(`${response.status}: ${JSON.stringify(errorData)}`);
-      }
-      
-      return await response.json();
+      return await apiRequest('/api/admin/hunt-list-background', 'POST', formData);
     },
     onSuccess: (data) => {
       toast({

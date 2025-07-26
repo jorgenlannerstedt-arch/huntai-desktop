@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 
 interface ShotEvent {
   id: string;
@@ -76,17 +77,11 @@ export function useShotDetection() {
     // Notify other hunters via WebSocket/API if enabled
     if (config.notifyOtherHunters) {
       try {
-        await fetch('/api/mobile-hunt/shot-detected', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            timestamp: timestamp.toISOString(),
-            audioLevel,
-            hunterName,
-            location,
-          }),
+        await apiRequest('/api/mobile-hunt/shot-detected', 'POST', {
+          timestamp: timestamp.toISOString(),
+          audioLevel,
+          hunterName,
+          location,
         });
       } catch (error) {
         console.error('Failed to notify other hunters:', error);

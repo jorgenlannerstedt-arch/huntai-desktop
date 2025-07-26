@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { MapPin, Clock, Users, Phone, Car, CheckCircle, ArrowLeft } from 'lucide-react';
 import { useLocation } from 'wouter';
 import MobileHuntingInterface from '@/components/MobileHuntingInterface';
+import { apiRequest } from '@/lib/queryClient';
 
 interface ActiveHunt {
   id: number;
@@ -30,7 +31,7 @@ const HuntStart: React.FC = () => {
   const [activeHuntId, setActiveHuntId] = useState<number | null>(null);
 
   // Fetch mobile logo
-  const { data: logo } = useQuery({
+  const { data: logo } = useQuery<{ logoUrl?: string }>({
     queryKey: ['/api/logo-mobile'],
   });
 
@@ -40,15 +41,10 @@ const HuntStart: React.FC = () => {
     enabled: isAuthenticated && userLocation !== null,
     refetchInterval: 10000,
     queryFn: async () => {
-      const response = await fetch('/api/check-hunt-eligibility', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          latitude: userLocation!.lat,
-          longitude: userLocation!.lng,
-        }),
+      return await apiRequest('/api/check-hunt-eligibility', 'POST', {
+        latitude: userLocation!.lat,
+        longitude: userLocation!.lng,
       });
-      return response.json();
     },
   });
 

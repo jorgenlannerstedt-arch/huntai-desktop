@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { apiRequest } from '@/lib/queryClient';
 
 export interface MobileAuthState {
   isAuthenticated: boolean;
@@ -26,20 +27,12 @@ export const initiateHybridAuthentication = async (method: 'email' | 'google' | 
     
     if (method === 'email' && credentials) {
       // Email/password authentication
-      authResponse = await fetch('/api/auth/mobile-login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(credentials),
-        signal: AbortSignal.timeout(5000)
-      });
+      const authData = await apiRequest('/api/auth/mobile-login', 'POST', credentials);
+      authResponse = { ok: true, json: async () => authData };
     } else {
       // Google/Apple OAuth authentication
-      authResponse = await fetch('/api/auth/oauth-mobile', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ method }),
-        signal: AbortSignal.timeout(5000)
-      });
+      const authData = await apiRequest('/api/auth/oauth-mobile', 'POST', { method });
+      authResponse = { ok: true, json: async () => authData };
     }
     
     if (authResponse.ok) {
@@ -102,18 +95,13 @@ const handleOfflineFallback = async (method: 'email' | 'google' | 'apple', crede
 export const initiateGuestAccess = async (accessToken: string): Promise<{ success: boolean; huntData?: any; error?: string }> => {
   try {
     // Try online validation first
-    const response = await fetch(`/api/guest-access/${accessToken}`, {
-      method: 'GET',
-      signal: AbortSignal.timeout(5000)
-    });
+    const huntData = await apiRequest(`/api/guest-access/${accessToken}`, 'GET', {});
     
-    if (response.ok) {
-      const huntData = await response.json();
-      // Cache hunt data for offline use
-      localStorage.setItem('guest_hunt_data', JSON.stringify(huntData));
-      localStorage.setItem('guest_access_token', accessToken);
-      return { success: true, huntData };
-    }
+    // Cache hunt data for offline use
+    localStorage.setItem('guest_hunt_data', JSON.stringify(huntData));
+    localStorage.setItem('guest_access_token', accessToken);
+    
+    return { success: true, huntData };
   } catch (error) {
     // Fallback to cached guest data
     const cachedHuntData = localStorage.getItem('guest_hunt_data');
@@ -163,21 +151,13 @@ export const checkGuestAccess = async (invitationToken?: string): Promise<{ canA
     }
     
     // Verify guest access and get hunt data
-    const response = await fetch(`/api/guest-access/${token}`, {
-      method: 'GET',
-      headers: { 'Content-Type': 'application/json' }
-    });
+    const huntData = await apiRequest(`/api/guest-access/${token}`, 'GET', {});
     
-    if (response.ok) {
-      const huntData = await response.json();
-      // Store for offline access
-      localStorage.setItem('guest_hunt_data', JSON.stringify(huntData));
-      localStorage.setItem('guest_invitation_token', token);
-      
-      return { canAccess: true, huntData };
-    }
+    // Store for offline access
+    localStorage.setItem('guest_hunt_data', JSON.stringify(huntData));
+    localStorage.setItem('guest_invitation_token', token);
     
-    return { canAccess: false };
+    return { canAccess: true, huntData };
   } catch (error) {
     console.error('Guest access check failed:', error);
     
@@ -199,28 +179,16 @@ export const checkGuestAccess = async (invitationToken?: string): Promise<{ canA
 // Setup offline credentials for Google/Apple users
 export const setupOfflineCredentials = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
   try {
-    const response = await fetch('/api/auth/setup-offline', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password }),
-      signal: AbortSignal.timeout(5000)
-    });
+    await apiRequest('/api/auth/setup-offline', 'POST', { email, password });
     
-    if (response.ok) {
-      const authData = await response.json();
-      
-      // Update cached auth data with offline credentials
-      const cachedAuth = localStorage.getItem('mobile_auth_data');
-      if (cachedAuth) {
-        const updatedAuthData = { ...JSON.parse(cachedAuth), hasOfflineCredentials: true };
-        localStorage.setItem('mobile_auth_data', JSON.stringify(updatedAuthData));
-      }
-      
-      return { success: true };
-    } else {
-      const error = await response.json();
-      return { success: false, error: error.message || 'Kunde inte konfigurera offline-åtkomst' };
+    // Update cached auth data with offline credentials
+    const cachedAuth = localStorage.getItem('mobile_auth_data');
+    if (cachedAuth) {
+      const updatedAuthData = { ...JSON.parse(cachedAuth), hasOfflineCredentials: true };
+      localStorage.setItem('mobile_auth_data', JSON.stringify(updatedAuthData));
     }
+    
+    return { success: true };
   } catch (error) {
     return { success: false, error: 'Anslutningsfel vid konfiguration av offline-åtkomst' };
   }

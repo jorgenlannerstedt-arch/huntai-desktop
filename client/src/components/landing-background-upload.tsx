@@ -23,18 +23,7 @@ export default function LandingBackgroundUpload() {
       const formData = new FormData();
       formData.append('image', file);
       
-      const response = await fetch('/api/admin/landing-background', {
-        method: 'POST',
-        body: formData,
-        credentials: 'include', // Include cookies for authentication
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || 'Misslyckades att ladda upp loginbild');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/admin/landing-background', 'POST', formData);
     },
     onSuccess: (data) => {
       console.log('Upload successful:', data);

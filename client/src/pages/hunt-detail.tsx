@@ -104,16 +104,7 @@ export default function HuntDetail() {
         formData.append('huntImage', data.huntImage);
       }
 
-      const response = await fetch(`/api/hunts/${id}`, {
-        method: 'PUT',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to update hunt');
-      }
-
-      return response.json();
+      return await apiRequest(`/api/hunts/${id}`, 'PUT', formData);
     },
     onSuccess: (updatedHunt) => {
       toast({
@@ -172,16 +163,7 @@ export default function HuntDetail() {
   // Share hunt mutation
   const shareHuntMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch(`/api/hunts/${id}/share`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-      if (!response.ok) {
-        throw new Error('Failed to share hunt');
-      }
-      return response.json();
+      return await apiRequest(`/api/hunts/${id}/share`, 'POST', {});
     },
     onSuccess: (data) => {
       toast({
@@ -203,16 +185,7 @@ export default function HuntDetail() {
   // Delete hunt mutation
   const deleteHuntMutation = useMutation({
     mutationFn: async () => {
-      const response = await fetch(`/api/hunts/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-      if (!response.ok) {
-        throw new Error('Failed to delete hunt');
-      }
-      return response.json();
+      return await apiRequest(`/api/hunts/${id}`, 'DELETE', {});
     },
     onSuccess: () => {
       toast({
@@ -239,14 +212,7 @@ export default function HuntDetail() {
         const formData = new FormData();
         formData.append('image', file);
         
-        const response = await fetch(`/api/hunts/${id}/images`, {
-          method: 'POST',
-          body: formData,
-        });
-        
-        if (!response.ok) {
-          throw new Error('Failed to upload image');
-        }
+        await apiRequest(`/api/hunts/${id}/images`, 'POST', formData);
       }
     },
     onSuccess: () => {

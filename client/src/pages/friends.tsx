@@ -85,11 +85,7 @@ export default function Friends() {
   // Remove friend mutation
   const removeFriendMutation = useMutation({
     mutationFn: async (friendId: string) => {
-      const response = await apiRequest(`/api/friends/${friendId}`, 'DELETE');
-      if (!response.ok) {
-        throw new Error('Failed to remove friend');
-      }
-      return response.json();
+      return await apiRequest(`/api/friends/${friendId}`, 'DELETE', {});
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/friends'] });
@@ -331,20 +327,14 @@ export default function Friends() {
                             className="text-xs px-3 py-1 border-gray-300"
                             onClick={async () => {
                               try {
-                                const response = await fetch(`/api/notifications/${request.id}/read`, {
-                                  method: 'POST',
-                                });
+                                await apiRequest(`/api/notifications/${request.id}/read`, 'POST', {});
                                 
-                                if (response.ok) {
-                                  toast({
-                                    title: "Vänförfrågan avvisad",
-                                    description: "Förfrågan har tagits bort",
-                                  });
-                                  // Reload data
-                                  window.location.reload();
-                                } else {
-                                  throw new Error('Failed to dismiss friend request');
-                                }
+                                toast({
+                                  title: "Vänförfrågan avvisad",
+                                  description: "Förfrågan har tagits bort",
+                                });
+                                // Reload data
+                                window.location.reload();
                               } catch (error) {
                                 toast({
                                   title: "Fel",

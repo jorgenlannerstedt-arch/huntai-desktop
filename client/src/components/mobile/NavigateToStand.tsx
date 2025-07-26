@@ -2,6 +2,7 @@ import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin,
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
+import { apiRequest } from '@/lib/queryClient';
 import mapboxgl from 'mapbox-gl';
 import MapboxHuntingMap from './MapboxHuntingMap';
 import TheBox from './TheBox';
@@ -1098,15 +1099,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           species: selectedPrey || 'Okänt vilt' // Include selected prey species
         };
         
-        const response = await fetch('/api/shot-locations', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(shotData),
-        });
+        const response = await apiRequest('/api/shot-locations', 'POST', shotData);
 
-        if (response.ok) {
+        if (response) {
           console.log('Shot location saved as hunt memory for desktop access');
           console.log('Setting showSavedMessage to true'); // Debug log
           // Show success message

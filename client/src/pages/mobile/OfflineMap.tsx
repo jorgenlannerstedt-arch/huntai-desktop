@@ -134,26 +134,8 @@ export default function OfflineMap() {
 
     setIsSearching(true);
     try {
-      const response = await fetch('/api/mobile-map-download/search', {
-        method: 'POST',
-        body: JSON.stringify({ searchTerm: term.trim() }),
-        headers: { 
-          'Content-Type': 'application/json',
-          'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X)'
-        }
-      });
-      
-      if (response && response.ok) {
-        const data = await response.json();
-        setSearchResults(data.properties || []);
-      } else if (response) {
-        const errorText = await response.text();
-        console.error('Search failed:', response.status, response.statusText, errorText);
-        setSearchResults([]);
-      } else {
-        console.error('No response object received');
-        setSearchResults([]);
-      }
+      const data = await apiRequest('/api/mobile-map-download/search', 'POST', { searchTerm: term.trim() });
+      setSearchResults(data.properties || []);
     } catch (error) {
       console.error('Search error:', error);
       setSearchResults([]);

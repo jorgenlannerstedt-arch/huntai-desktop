@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { AlertTriangle, Activity, MapPin, Eye, Zap } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { apiRequest } from '@/lib/queryClient';
 
 export default function AdvancedDogTest() {
   const [testResults, setTestResults] = useState<any>(null);
@@ -14,23 +15,14 @@ export default function AdvancedDogTest() {
     setIsLoading(true);
     try {
       // 1. Create test data
-      const createResponse = await fetch('/api/test/create-dog-tracking-data', {
-        method: 'POST'
-      });
-      const createResult = await createResponse.json();
+      const createResult = await apiRequest('/api/test/create-dog-tracking-data', 'POST', {});
       setTestHuntId(createResult.huntId);
       
       // 2. Check proximity alerts
-      await fetch(`/api/test/check-proximity/${createResult.huntId}`, {
-        method: 'POST'
-      });
+      await apiRequest(`/api/test/check-proximity/${createResult.huntId}`, 'POST', {});
       
       // 3. Test game detection
-      await fetch('/api/test/detect-game-contact/1', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ huntId: createResult.huntId })
-      });
+      await apiRequest('/api/test/detect-game-contact/1', 'POST', { huntId: createResult.huntId });
 
       // 4. Get all data
       const [safetyResponse, gameResponse] = await Promise.all([

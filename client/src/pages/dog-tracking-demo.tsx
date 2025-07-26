@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Battery, Signal, MapPin, Clock, Thermometer, Volume2, Lightbulb, Plus } from 'lucide-react';
+import { apiRequest } from '@/lib/queryClient';
 
 interface DogTracker {
   id: number;
@@ -54,11 +55,7 @@ export default function DogTrackingDemo() {
   const createTestData = async () => {
     setIsCreatingData(true);
     try {
-      const response = await fetch('/api/test/create-dog-tracking-data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      });
-      const result = await response.json();
+      const result = await apiRequest('/api/test/create-dog-tracking-data', 'POST', {});
       setTestHuntId(result.huntId);
       setTestResults(result);
       console.log('Test data created:', result);
@@ -73,11 +70,7 @@ export default function DogTrackingDemo() {
     if (!testHuntId) return;
     setIsTestingProximity(true);
     try {
-      const response = await fetch(`/api/test/check-proximity/${testHuntId}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      });
-      const result = await response.json();
+      const result = await apiRequest(`/api/test/check-proximity/${testHuntId}`, 'POST', {});
       setTestResults(result);
       console.log('Proximity test result:', result);
     } catch (error) {
@@ -91,12 +84,7 @@ export default function DogTrackingDemo() {
     if (!testHuntId) return;
     setIsTestingGame(true);
     try {
-      const response = await fetch('/api/test/detect-game-contact/1', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ huntId: testHuntId })
-      });
-      const result = await response.json();
+      const result = await apiRequest('/api/test/detect-game-contact/1', 'POST', { huntId: testHuntId });
       setTestResults(result);
       console.log('Game detection test result:', result);
     } catch (error) {
@@ -128,13 +116,7 @@ export default function DogTrackingDemo() {
   // Add tracker mutation
   const addTrackerMutation = useMutation({
     mutationFn: async (tracker: any) => {
-      const response = await fetch('/api/dog-trackers', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(tracker)
-      });
-      if (!response.ok) throw new Error('Failed to add tracker');
-      return response.json();
+      return await apiRequest('/api/dog-trackers', 'POST', tracker);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/dog-trackers'] });
@@ -152,13 +134,10 @@ export default function DogTrackingDemo() {
   // Send command mutation
   const sendCommandMutation = useMutation({
     mutationFn: async ({ trackerId, command }: { trackerId: number; command: string }) => {
-      const response = await fetch(`/api/dog-trackers/${trackerId}/command`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: command, duration: 10 })
+      return await apiRequest(`/api/dog-trackers/${trackerId}/command`, 'POST', { 
+        type: command, 
+        duration: 10 
       });
-      if (!response.ok) throw new Error('Failed to send command');
-      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/dog-trackers'] });

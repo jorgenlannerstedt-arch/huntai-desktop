@@ -23,18 +23,7 @@ export default function BackgroundImageUpload() {
       const formData = new FormData();
       formData.append('image', file);
       
-      const response = await fetch('/api/admin/background-image', {
-        method: 'POST',
-        body: formData,
-        credentials: 'include',
-      });
-      
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || 'Misslyckades att ladda upp bild');
-      }
-      
-      return response.json();
+      return await apiRequest('/api/admin/background-image', 'POST', formData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/background-image"] });

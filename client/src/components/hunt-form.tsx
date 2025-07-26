@@ -270,12 +270,9 @@ export default function HuntForm() {
           const formData = new FormData();
           formData.append('image', file);
           
-          const imageResponse = await fetch(`/api/hunts/${hunt.id}/images`, {
-            method: 'POST',
-            body: formData,
-          });
+          const imageResponse = await apiRequest(`/api/hunts/${hunt.id}/images`, 'POST', formData);
           
-          if (!imageResponse.ok) {
+          if (!imageResponse) {
             console.warn('Failed to upload image:', file.name);
           }
         }

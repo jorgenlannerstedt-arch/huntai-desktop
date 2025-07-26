@@ -50,39 +50,16 @@ export default function TrophyCardUpload() {
       const formData = new FormData();
       formData.append("file", file);
 
-      const uploadResponse = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-        credentials: "include",
-      });
-
-      if (!uploadResponse.ok) {
-        throw new Error("Misslyckades att ladda upp bild");
-      }
-
-      const uploadResult = await uploadResponse.json();
+      const uploadResult = await apiRequest("/api/admin/upload", "POST", formData);
       const { imageUrl } = uploadResult;
 
       try {
-        const trophyResponse = await fetch("/api/admin/trophy-cards", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            species: species,
-            imageUrl,
-          }),
-          credentials: "include",
+        const trophyResponse = await apiRequest("/api/admin/trophy-cards", "POST", {
+          species: species,
+          imageUrl,
         });
 
-        if (!trophyResponse.ok) {
-          const errorText = await trophyResponse.text();
-          throw new Error(`Failed to create trophy card: ${errorText}`);
-        }
-        
-        const result = await trophyResponse.json();
-        return result;
+        return trophyResponse;
       } catch (fetchError) {
         throw fetchError;
       }
