@@ -1261,7 +1261,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       lineHeight: '1.3',
                       textOverflow: 'ellipsis',
                       overflow: 'hidden',
-                      paddingLeft: '32px'
+                      paddingLeft: '20px'
                     }}
                   >
                     <option value="">Välj viltslag...</option>
