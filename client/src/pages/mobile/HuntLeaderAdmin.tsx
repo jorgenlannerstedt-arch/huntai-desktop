@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, Shield, Power } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Zap } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -321,29 +321,7 @@ export default function HuntLeaderAdmin() {
           )}
         </div>
 
-        {/* Danger Zone */}
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-          <h2 
-            className="text-lg font-semibold text-red-800 mb-4 flex items-center"
-            style={{ fontFamily: 'Rockwell, serif' }}
-          >
-            <Shield className="w-5 h-5 mr-2" />
-            Farlig zon
-          </h2>
-          
-          <button 
-            onClick={() => {
-              if (confirm('Är du säker på att du vill avbryta jakten för alla deltagare? Detta kan inte ångras.')) {
-                handleHuntStatusChange('ended');
-                // Additional cleanup logic would go here
-              }
-            }}
-            className="w-full p-3 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors text-sm font-medium flex items-center justify-center"
-          >
-            <Power className="w-4 h-4 mr-2" />
-            Avbryt jakt för alla
-          </button>
-        </div>
+
       </div>
     </div>
   );
