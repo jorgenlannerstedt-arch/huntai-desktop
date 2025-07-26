@@ -301,9 +301,23 @@ export default function PropertyDetailPage() {
   const { toast } = useToast();
 
   const { data: property, isLoading } = useQuery<PropertyDetailData>({
-    queryKey: ['/api/properties', params?.id],
+    queryKey: [`/api/properties/${params?.id}`],
     enabled: !!params?.id,
   });
+
+  // Debug property data
+  useEffect(() => {
+    if (property) {
+      console.log('🗺️ DEBUG FRONTEND: Property data received:', {
+        propertyId: property.id,
+        propertyName: property.name,
+        hasBoundaryCoordinates: !!property.boundaryCoordinates,
+        boundaryCoordinatesLength: property.boundaryCoordinates?.length,
+        keys: Object.keys(property),
+        rawData: property
+      });
+    }
+  }, [property]);
 
   const { data: areas = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${params?.id}/areas`],
