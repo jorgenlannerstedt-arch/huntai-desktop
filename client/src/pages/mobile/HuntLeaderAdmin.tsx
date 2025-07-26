@@ -350,13 +350,12 @@ export default function HuntLeaderAdmin() {
   };
 
   // Initialize editing state when opening pass management
-  const handleOpenPassManagement = () => {
+  const initializePassManagement = () => {
     const initialPasses: {[key: string]: string} = {};
     allParticipants.forEach(participant => {
       initialPasses[participant.name] = participant.pass;
     });
     setEditingPasses(initialPasses);
-    setShowPassManagement(true);
   };
 
   // Save pass changes (in production this would call API)
@@ -556,7 +555,12 @@ export default function HuntLeaderAdmin() {
             </button>
 
             <button 
-              onClick={handleOpenPassManagement}
+              onClick={() => {
+                if (!showPassManagement) {
+                  initializePassManagement();
+                }
+                setShowPassManagement(!showPassManagement);
+              }}
               className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Hantera passfördelning</span>
