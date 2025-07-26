@@ -85,7 +85,7 @@ export default function HuntLeaderAdmin() {
         </button>
         
         <h1 
-          className="text-lg font-medium text-white"
+          className="text-lg font-medium text-white mt-1"
           style={{ fontFamily: 'Rockwell, serif' }}
         >
           Jaktledare admin
@@ -98,7 +98,7 @@ export default function HuntLeaderAdmin() {
         {/* Hunt Status Control */}
         <div className="bg-white bg-opacity-90 rounded-lg p-4">
           <h2 
-            className="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+            className="text-lg font-semibold text-gray-800 mb-4 flex items-center mt-1"
             style={{ fontFamily: 'Rockwell, serif' }}
           >
             <Settings className="w-5 h-5 mr-2" />
@@ -157,7 +157,7 @@ export default function HuntLeaderAdmin() {
         <div className="bg-white bg-opacity-90 rounded-lg p-4">
           <div className="flex items-center justify-between mb-4">
             <h2 
-              className="text-lg font-semibold text-gray-800 flex items-center"
+              className="text-lg font-semibold text-gray-800 flex items-center mt-1"
               style={{ fontFamily: 'Rockwell, serif' }}
             >
               <Users className="w-5 h-5 mr-2" />
@@ -259,7 +259,7 @@ export default function HuntLeaderAdmin() {
         {/* Wildlife Status Control */}
         <div className="bg-white bg-opacity-90 rounded-lg p-4">
           <h2 
-            className="text-lg font-semibold text-gray-800 mb-4 flex items-center"
+            className="text-lg font-semibold text-gray-800 mb-4 flex items-center mt-1"
             style={{ fontFamily: 'Rockwell, serif' }}
           >
             <Zap className="w-5 h-5 mr-2" />
