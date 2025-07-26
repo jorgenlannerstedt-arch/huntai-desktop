@@ -161,7 +161,7 @@ export default function HuntLeaderAdmin() {
           
           <div className="space-y-3">
             <div className="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
-              <span className="text-sm font-medium text-gray-700">Nuvarande status:</span>
+              <span className="text-sm font-medium text-gray-700">Nuvarande status för såt 1:</span>
               <div className="flex items-center space-x-2">
                 <div className={`w-3 h-3 rounded-full ${getStatusColor(huntStatus)}`} />
                 <span className="text-sm font-medium text-gray-800">
