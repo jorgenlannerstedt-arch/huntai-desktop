@@ -18,6 +18,7 @@ import { generateEmailPreview } from "./email-preview";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
 import { gpsTrackerService } from "./gps-tracker-service";
 import { WebSocketServer } from 'ws';
+import * as QRCode from 'qrcode';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Configure multer for file uploads
@@ -2219,6 +2220,41 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error fetching participant locations:", error);
       res.status(500).json({ message: "Server error" });
+    }
+  });
+
+  // QR Code generation for hunt access
+  app.get("/api/hunt-qr-code/:huntId", async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      
+      // Generate QR code data for hunt access
+      const qrData = {
+        huntId: parseInt(huntId),
+        huntName: "Morgonjakten vid Bergvik",
+        property: "Bergvik",
+        accessType: "hunt_access", 
+        timestamp: Date.now(),
+        provider: "huntbase" // Distinguish from WeHunt codes
+      };
+      
+      // Generate QR code as data URL
+      const qrCodeDataUrl = await QRCode.toDataURL(JSON.stringify(qrData), {
+        errorCorrectionLevel: 'M',
+        type: 'image/png',
+        quality: 0.92,
+        margin: 1,
+        color: {
+          dark: '#000000',
+          light: '#FFFFFF'
+        },
+        width: 256
+      });
+      
+      res.json(qrCodeDataUrl);
+    } catch (error) {
+      console.error("Error generating QR code:", error);
+      res.status(500).json({ message: "Failed to generate QR code" });
     }
   });
 

@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Info, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -1617,7 +1617,29 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 5. Kontakta jaktledaren */}
+              {/* 5. Visa QR-kod för jakten */}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  setLocation('/mobile/hunt-qr-code');
+                }}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-500 transition-colors rounded-lg"
+              >
+                <div className="flex items-center space-x-3">
+                  <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                    <QrCode className="w-5 h-5 text-gray-700" />
+                  </div>
+                  <span 
+                    className="text-base text-white"
+                    style={{ fontFamily: 'Rockwell, serif' }}
+                  >
+                    Visa QR-kod för jakten
+                  </span>
+                </div>
+                <ChevronRight className="w-5 h-5 text-gray-300" />
+              </button>
+
+              {/* 6. Kontakta jaktledaren */}
               <button
                 onClick={() => {
                   setMenuOpen(false);
@@ -1639,7 +1661,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 <ChevronRight className="w-5 h-5 text-gray-300" />
               </button>
 
-              {/* 6. Avbryt navigering till pass - Only show when actively navigating */}
+              {/* 7. Avbryt navigering till pass - Only show when actively navigating */}
               {isNavigatingToPass && (
                 <button
                   onClick={() => {
@@ -1673,7 +1695,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 </button>
               )}
 
-              {/* 7. Stör ej - Expanded Toggle Switch */}
+              {/* 8. Stör ej - Expanded Toggle Switch */}
               <div className="w-full flex items-center justify-between p-6 bg-gray-600 rounded-lg mt-2">
                 <div className="flex items-center space-x-4">
                   <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">

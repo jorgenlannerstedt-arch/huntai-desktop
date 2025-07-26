@@ -46,6 +46,7 @@ import HuntMemory from "@/pages/mobile/HuntMemory";
 import OfflineMap from "@/pages/mobile/OfflineMap";
 import AllowedWildlife from "@/pages/mobile/AllowedWildlife";
 import ContactHuntLeader from "@/pages/mobile/ContactHuntLeader";
+import HuntQRCode from "@/pages/mobile/HuntQRCode";
 
 function Router() {
   console.log('Router component rendered');
@@ -72,6 +73,7 @@ function Router() {
       <Route path="/mobile/hunt-memory" component={HuntMemory} />
       <Route path="/mobile/offline-map" component={OfflineMap} />
       <Route path="/mobile/allowed-wildlife" component={AllowedWildlife} />
+      <Route path="/mobile/hunt-qr-code" component={HuntQRCode} />
       <Route path="/mobile/contact-hunt-leader" component={ContactHuntLeader} />
       
       {/* All other routes require authentication */}
