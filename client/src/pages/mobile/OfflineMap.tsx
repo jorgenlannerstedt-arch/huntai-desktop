@@ -142,6 +142,7 @@ export default function OfflineMap() {
 
       if (response.ok) {
         const data = await response.json();
+        console.log('Search response data:', data); // Debug log
         setSearchResults(data.properties || []);
       } else {
         console.error('Search failed:', response.statusText);
@@ -359,6 +360,7 @@ export default function OfflineMap() {
 
         {/* Search Results */}
         {searchTerm && (
+          console.log('Search term:', searchTerm, 'Results count:', searchResults.length, 'Is searching:', isSearching),
           <div>
             <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
               Sökresultat
@@ -372,15 +374,18 @@ export default function OfflineMap() {
               </div>
             ) : searchResults.length > 0 ? (
               <div className="space-y-3">
-                {searchResults.map((property) => (
-                  <HuntingPropertyCard
-                    key={property.id}
-                    property={property}
-                    onRequestAccess={handleRequestAccess}
-                    requestMessage={requestMessage}
-                    setRequestMessage={setRequestMessage}
-                  />
-                ))}
+                {searchResults.map((property) => {
+                  console.log('Rendering property:', property); // Debug log
+                  return (
+                    <HuntingPropertyCard
+                      key={property.id}
+                      property={property}
+                      onRequestAccess={handleRequestAccess}
+                      requestMessage={requestMessage}
+                      setRequestMessage={setRequestMessage}
+                    />
+                  );
+                })}
               </div>
             ) : searchTerm.length >= 2 ? (
               <div className="text-center py-8">
