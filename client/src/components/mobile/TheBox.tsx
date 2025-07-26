@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Moon, Activity } from 'lucide-react';
+import { ChevronDown, ChevronUp, Moon, Activity, Navigation } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import warHornAudio from '@assets/Figma/WAR HORN 4.wav';
 
@@ -246,13 +246,14 @@ export default function TheBox({
               ) : (
                 <button
                   onClick={onNavigateToPass}
-                  className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors"
+                  className="w-full bg-orange-600 hover:bg-orange-700 text-white px-4 rounded-lg font-bold transition-colors flex items-center justify-center gap-2"
                   style={{ 
                     fontFamily: 'Rockwell, serif',
                     paddingTop: '24px', // Move text down 2px more
                     paddingBottom: '18px' // Match arrival confirmation button
                   }}
                 >
+                  <Navigation className="w-5 h-5" />
                   {isStartingNewDay ? `Starta dag ${currentDay}` : `Navigera till ${passName}`}
                 </button>
               )}

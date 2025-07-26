@@ -1045,75 +1045,11 @@ export default function MapboxHuntingMap({
     }
   }, [mapLoaded, activeMode, addAllAssignedPasses]);
 
-  // Update selected pass marker when passName or passLocation changes
-  useEffect(() => {
-    if (map.current && mapLoaded && passLocation && passName) {
-      console.log('🎯 Updating selected pass marker for:', passName, 'at:', passLocation);
-      
-      // Clean up existing pass markers and labels
-      const existingPassMarkers = document.querySelectorAll('.pass-marker, .pass-label');
-      existingPassMarkers.forEach(marker => {
-        let element = marker as Element;
-        while (element && !element.classList.contains('mapboxgl-marker')) {
-          element = element.parentElement!;
-        }
-        if (element) {
-          element.remove();
-        }
-      });
-
-      // Create new pass marker for selected pass
-      const passMarkerElement = document.createElement('div');
-      passMarkerElement.className = 'pass-marker';
-      
-      const pinHtml = `
-        <svg width="32" height="40" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-          <!-- Location pin -->
-          <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#f97316" stroke="white" stroke-width="2"/>
-          <!-- Inner circle -->
-          <circle cx="12" cy="9" r="3" fill="white"/>
-        </svg>
-      `;
-      
-      passMarkerElement.innerHTML = pinHtml;
-
-      new mapboxgl.Marker({ element: passMarkerElement, anchor: 'bottom' })
-        .setLngLat([passLocation.lng, passLocation.lat])
-        .addTo(map.current);
-
-      // Add pass name label below marker
-      const passLabelElement = document.createElement('div');
-      passLabelElement.className = 'pass-label';
-      console.log('🎯 Creating pass label with selected passName:', passName);
-      passLabelElement.innerHTML = `
-        <div style="
-          position: absolute;
-          top: 8px;
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: rgba(0, 0, 0, 0.8);
-          color: white;
-          padding: 2px 6px;
-          border-radius: 3px;
-          font-size: 12px;
-          font-weight: bold;
-          white-space: nowrap;
-          text-align: center;
-          border: 1px solid white;
-          z-index: 1000;
-          pointer-events: none;
-          min-width: 30px;
-          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        ">${passName}</div>
-      `;
-
-      new mapboxgl.Marker({ element: passLabelElement, anchor: 'center' })
-        .setLngLat([passLocation.lng, passLocation.lat])
-        .addTo(map.current);
-        
-      console.log('🎯 Successfully updated pass marker and label for:', passName);
-    }
-  }, [mapLoaded, passName, passLocation]);
+  // DISABLED: Individual pass marker system - now using addAllAssignedPasses() exclusively to prevent duplicates
+  // This was creating duplicate S2 markers with separate black labels
+  // useEffect(() => {
+  //   // Individual pass marker creation disabled - addAllAssignedPasses() handles all pass markers
+  // }, [mapLoaded, passName, passLocation]);
 
   const addPropertyToMap = (property: any) => {
     if (!map.current) return;
