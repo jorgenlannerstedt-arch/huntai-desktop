@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useHuntingMode } from "@/contexts/HuntingModeContext";
 import { useGeolocation } from "@/hooks/useGeolocation";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
@@ -232,14 +232,14 @@ export default function Navigation() {
                         <BarChart3 className="w-4 h-4 mr-3" />
                         Statistik
                       </a>
-                      <a 
+                      <Link 
                         href="/inställningar"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
                         onClick={() => setIsUserDropdownOpen(false)}
                       >
                         <Settings className="w-4 h-4 mr-3" />
                         Inställningar
-                      </a>
+                      </Link>
                       {isHuntbaseAdmin && (
                         <a 
                           href="/admin"
@@ -426,7 +426,7 @@ export default function Navigation() {
                     Statistik
                   </a>
                   
-                  <a 
+                  <Link 
                     href="/inställningar"
                     className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
                       isActive("/inställningar") 
@@ -437,7 +437,7 @@ export default function Navigation() {
                   >
                     <Settings className="w-4 h-4 mr-3" />
                     Inställningar
-                  </a>
+                  </Link>
                   
                   {isHuntbaseAdmin && (
                     <a 
