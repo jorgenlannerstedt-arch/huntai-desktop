@@ -179,6 +179,18 @@ export default function HuntLeaderAdmin() {
           </h2>
           
           <div className="space-y-3">
+            {/* Show completed session status when transitioning */}
+            {currentSession > 1 && huntStatus === 'waiting' && (
+              <div className="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
+                <span className="text-sm font-medium text-gray-700">Nuvarande status för såt {currentSession - 1}/{totalSessions}:</span>
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500" />
+                  <span className="text-sm font-medium text-gray-800">Avslutad</span>
+                </div>
+              </div>
+            )}
+            
+            {/* Current/active session status */}
             <div className="flex items-center justify-between p-3 bg-gray-100 rounded-lg">
               <span className="text-sm font-medium text-gray-700">Nuvarande status för såt {currentSession}/{totalSessions}:</span>
               <div className="flex items-center space-x-2">
