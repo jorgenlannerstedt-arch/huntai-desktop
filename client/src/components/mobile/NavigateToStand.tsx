@@ -1229,15 +1229,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               
               <div className={`flex-1 ${shotFromSelf ? 'text-lg font-medium text-center' : 'text-sm'}`}>
                 {shotFromOther ? (
-                  <span>
-                    Skott från: {shotFromOther.hunterName}, 
-                    <button
-                      onClick={() => navigateToPass(shotFromOther.pass)}
-                      className="underline hover:text-blue-300 transition-colors ml-1"
-                    >
-                      {shotFromOther.pass}
-                    </button>
-                  </span>
+                  <div>
+                    <div className="text-lg font-medium text-center mb-2">
+                      Skott avlossat
+                    </div>
+                    <div className="text-center">
+                      {shotFromOther.hunterName} på {shotFromOther.pass} har skjutit:
+                    </div>
+                    <div className="text-center mt-2 font-bold text-lg">
+                      {shotFromOther.animalType || "Okänt viltslag"}
+                    </div>
+                  </div>
                 ) : shotFromSelf ? (
                   <span>Jag hörde ett skott, ligger ditt vilt?</span>
                 ) : (
@@ -1296,17 +1298,20 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               </div>
             )}
             
-            {/* Auto-close for other hunter shots - fixed alignment */}
+            {/* OK button for other hunter shots */}
             {shotFromOther && (
-              <button
-                onClick={() => {
-                  setShotFromOther(null);
-                  setShotMessage('');
-                }}
-                className="absolute top-3 right-3 text-white hover:text-gray-200 w-6 h-6 flex items-center justify-center"
-              >
-                ×
-              </button>
+              <div className="flex justify-center mt-4">
+                <button
+                  onClick={() => {
+                    setShotFromOther(null);
+                    setShotMessage('');
+                  }}
+                  className="min-h-[60px] px-8 py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-lg font-medium rounded-lg transition-colors"
+                  style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
+                >
+                  OK
+                </button>
+              </div>
             )}
           </div>
         </div>
