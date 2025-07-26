@@ -274,8 +274,8 @@ export default function PropertyDetailPage() {
   const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
   const [showHeatmap, setShowHeatmap] = useState(false);
   const [showWeHuntBoundaries, setShowWeHuntBoundaries] = useState(true);
-  const [showWeHuntStands, setShowWeHuntStands] = useState(false);
-  const [showHuntingStands, setShowHuntingStands] = useState(false);
+  const [showWeHuntStands, setShowWeHuntStands] = useState(true);
+  const [showHuntingStands, setShowHuntingStands] = useState(true);
   const [showHunts, setShowHunts] = useState(true);
   const [selectedSpecies, setSelectedSpecies] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>('');
@@ -305,22 +305,22 @@ export default function PropertyDetailPage() {
     enabled: !!params?.id,
   });
 
-  const { data: areas = [] } = useQuery({
+  const { data: areas = [] } = useQuery<any[]>({
     queryKey: ['/api/properties', params?.id, 'areas'],
     enabled: !!params?.id,
   });
 
-  const { data: huntingStands = [] } = useQuery({
+  const { data: huntingStands = [] } = useQuery<any[]>({
     queryKey: ['/api/properties', params?.id, 'stands'],
     enabled: !!params?.id,
   });
 
-  const { data: hunts = [] } = useQuery({
+  const { data: hunts = [] } = useQuery<any[]>({
     queryKey: ['/api/properties', params?.id, 'hunts'],
     enabled: !!params?.id,
   });
 
-  const { data: members = [] } = useQuery({
+  const { data: members = [] } = useQuery<any[]>({
     queryKey: ['/api/properties', params?.id, 'members'],
     enabled: !!params?.id,
   });
@@ -379,9 +379,19 @@ export default function PropertyDetailPage() {
   };
 
   const getMapCenter = (): [number, number] => {
+    // If property has boundary coordinates, calculate center from them
+    if (property?.boundaryCoordinates && property.boundaryCoordinates.length > 0) {
+      const lats = property.boundaryCoordinates.map(coord => coord[0]);
+      const lngs = property.boundaryCoordinates.map(coord => coord[1]);
+      const centerLat = (Math.min(...lats) + Math.max(...lats)) / 2;
+      const centerLng = (Math.min(...lngs) + Math.max(...lngs)) / 2;
+      return [centerLat, centerLng];
+    }
+    // Fallback to property center coordinates
     if (property?.centerLatitude && property?.centerLongitude) {
       return [property.centerLatitude, property.centerLongitude];
     }
+    // Default to Stockholm coordinates
     return [59.3293, 18.0686];
   };
 
@@ -535,7 +545,7 @@ export default function PropertyDetailPage() {
           <div className="w-full h-full">
             <MapContainer
               center={getMapCenter()}
-              zoom={13}
+              zoom={property?.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? 14 : 13}
               className={`w-full h-full ${showSidebar ? 'sidebar-visible' : 'sidebar-hidden'}`}
               style={{ height: '100%' }}
               zoomControl={false}
