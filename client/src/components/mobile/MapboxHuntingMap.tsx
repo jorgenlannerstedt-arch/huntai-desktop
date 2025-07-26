@@ -1253,51 +1253,9 @@ export default function MapboxHuntingMap({
           .addTo(map.current);
       }
 
-      // Legacy hunting stands - only show if no passLocation provided (keeping for compatibility)
-      if (property.huntingStands && !passLocation) {
-        property.huntingStands.forEach((stand: any) => {
-          // Only show current assigned pass with orange marker matching button color
-          if (stand.name === passName) {
-            const s1MarkerElement = document.createElement('div');
-            s1MarkerElement.className = 's1-marker';
-            s1MarkerElement.innerHTML = `
-              <div style="display: flex; flex-direction: column; align-items: center;">
-                <svg width="32" height="40" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-                  <!-- Location pin -->
-                  <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="#f97316" stroke="white" stroke-width="2"/>
-                  <!-- Inner circle -->
-                  <circle cx="12" cy="9" r="3" fill="white"/>
-                </svg>
-                <div style="
-                  color: white;
-                  font-family: 'Rockwell', serif;
-                  font-size: 10px;
-                  font-weight: bold;
-                  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-                  white-space: nowrap;
-                  text-align: center;
-                  margin-top: -2px;
-                ">${stand.name}</div>
-              </div>
-            `;
-            s1MarkerElement.style.display = 'flex';
-            s1MarkerElement.style.alignItems = 'center';
-            s1MarkerElement.style.justifyContent = 'center';
-
-            new mapboxgl.Marker({ element: s1MarkerElement })
-              .setLngLat([stand.longitude, stand.latitude])
-              .setPopup(new mapboxgl.Popup().setHTML(`
-                <div class="p-2">
-                  <div class="font-bold">${stand.name}</div>
-                  <div class="text-sm text-gray-600">Your assigned pass</div>
-                </div>
-              `))
-              .addTo(map.current!);
-
-            // No separate label needed - flagpole includes S1 text
-          }
-        });
-      }
+      // Legacy hunting stands - COMPLETELY DISABLED when using assigned passes system
+      // This was causing duplicate S2 markers - now fully disabled
+      console.log('🎯 Legacy hunting stands section - SKIPPED (assigned passes system active)');
 
       // Skip adding Såt areas during pass navigation - not needed for hunting stand navigation
 
