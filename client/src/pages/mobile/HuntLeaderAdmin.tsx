@@ -173,7 +173,7 @@ export default function HuntLeaderAdmin() {
           </div>
           
           {/* Hunter Readiness Status - Top Priority */}
-          <div className="mb-4 p-4 bg-gray-50 rounded-lg">
+          <div className="mb-4 p-4 bg-gray-50 rounded-lg mt-2">
             {/* First line: text only since status label is now in header */}
             <div className="flex items-center mb-2">
               <span className="text-sm font-medium text-gray-800">
