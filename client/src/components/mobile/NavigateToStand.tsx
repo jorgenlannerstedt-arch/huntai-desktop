@@ -120,22 +120,33 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const huntingStandsQuery = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-stands'], // Hunt ID 18, bypasses auth
     queryFn: async () => {
-      console.log('🔧 CUSTOM QUERY: Fetching hunting stands...');
+      console.log('🔧 CUSTOM QUERY: Fetching hunting stands for hunt 18...');
       const response = await fetch('/api/mobile-hunt/18/hunting-stands', {
-        credentials: 'include'
+        credentials: 'include',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        }
       });
       
+      console.log('🔧 RESPONSE STATUS:', response.status, response.statusText);
+      
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        const errorText = await response.text();
+        console.error('❌ QUERY ERROR:', response.status, errorText);
+        throw new Error(`HTTP ${response.status}: ${response.statusText} - ${errorText}`);
       }
       
       const data = await response.json();
       console.log('🔧 CUSTOM QUERY: Success! Received', data?.length || 0, 'stands');
+      console.log('🔧 FIRST FEW STANDS:', data?.slice(0, 3));
+      console.log('🔧 LOOKING FOR S2 STAND:', data?.find((s: any) => s.name === 'S2' || s.standName === 'S2'));
       return data;
     },
     enabled: true,
     staleTime: 1000 * 60 * 5, // 5 minutes
-    retry: 3
+    retry: 3,
+    retryDelay: 1000
   });
   
   const { data: huntingStands, isLoading: standsLoading, error: standsError } = huntingStandsQuery;
