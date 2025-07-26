@@ -93,6 +93,20 @@ export default function NewPassForm() {
     }
   };
 
+  const handleClearSelection = () => {
+    // Remove selected pass from localStorage
+    localStorage.removeItem('selectedPass');
+    setSelectedPassId(null);
+    
+    toast({
+      title: "Pass borttaget",
+      description: "Ditt tilldelade pass har tagits bort.",
+    });
+    
+    // Navigate back to main interface
+    setLocation('/navigate-to-stand');
+  };
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
@@ -182,6 +196,17 @@ export default function NewPassForm() {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Clear Selection Button */}
+      <div className="px-4 pb-6">
+        <button
+          onClick={handleClearSelection}
+          className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-colors"
+          style={{ fontFamily: 'Rockwell, serif' }}
+        >
+          Ångra tilldelat pass
+        </button>
       </div>
     </div>
   );
