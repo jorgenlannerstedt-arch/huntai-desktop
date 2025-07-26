@@ -36,7 +36,6 @@ export default function ContactHuntLeader() {
   const { toast } = useToast();
   const [messageText, setMessageText] = useState('');
   const [selectedQuickMessage, setSelectedQuickMessage] = useState<string | null>(null);
-  const [showChatHistory, setShowChatHistory] = useState(false);
   
   // Chat messages between participant and hunt leader - this should be shared with HuntLeaderAdmin
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() => {
@@ -256,71 +255,23 @@ export default function ContactHuntLeader() {
                 Ring upp
               </Button>
               <Button 
-                onClick={() => setShowChatHistory(!showChatHistory)}
-                className={`${chatMessages.length > 0 ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'border-blue-600 text-blue-600 hover:bg-blue-50'}`}
-                variant={chatMessages.length > 0 ? 'default' : 'outline'}
+                onClick={() => {
+                  const messageSection = document.getElementById('eget-meddelande');
+                  if (messageSection) {
+                    messageSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+                className="border-blue-600 text-blue-600 hover:bg-blue-50"
+                variant="outline"
               >
                 <MessageCircle className="w-4 h-4 mr-2" />
-                {chatMessages.length > 0 ? `Visa chat (${chatMessages.length})` : 'Chatt'}
-                {chatMessages.length > 0 && (
-                  <div className="ml-2 bg-white text-blue-600 rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">
-                    {chatMessages.length}
-                  </div>
-                )}
+                Chatt
               </Button>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Chat History */}
-      {showChatHistory && chatMessages.length > 0 && (
-        <div className="p-4">
-          <Card className="bg-white/95 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-base flex items-center justify-between" style={{ fontFamily: 'Rockwell, serif' }}>
-                Konversation med {huntLeader.name}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowChatHistory(false)}
-                  className="text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </Button>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3 max-h-60 overflow-y-auto">
-                {chatMessages.map((msg, index) => (
-                  <div
-                    key={index}
-                    className={`flex ${msg.sender === 'Magnus Svensson' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div
-                      className={`max-w-[75%] p-3 rounded-lg ${
-                        msg.sender === 'Magnus Svensson'
-                          ? 'bg-blue-500 text-white'
-                          : 'bg-gray-100 text-gray-800'
-                      }`}
-                    >
-                      <p className="text-sm">{msg.message}</p>
-                      <p className={`text-xs mt-1 ${
-                        msg.sender === 'Magnus Svensson' ? 'text-blue-100' : 'text-gray-500'
-                      }`}>
-                        {msg.timestamp.toLocaleTimeString('sv-SE', { 
-                          hour: '2-digit', 
-                          minute: '2-digit' 
-                        })}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      )}
 
       {/* Quick Messages */}
       <div className="p-4">
@@ -345,7 +296,7 @@ export default function ContactHuntLeader() {
       </div>
 
       {/* Custom Message */}
-      <div className="p-4">
+      <div className="p-4" id="eget-meddelande">
         <Card className="bg-white/95 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-base" style={{ fontFamily: 'Rockwell, serif' }}>
