@@ -959,6 +959,68 @@ export default function MapboxHuntingMap({
 
 
 
+  // Add target pass marker when navigating via "Visa pass"
+  const addTargetPassMarker = useCallback((targetLat: number, targetLng: number, targetPassName?: string) => {
+    if (!map.current) return;
+
+    // Remove any existing target pass markers
+    const existingTargetMarkers = document.querySelectorAll('.target-pass-marker');
+    existingTargetMarkers.forEach(marker => {
+      let element = marker as Element;
+      while (element && !element.classList.contains('mapboxgl-marker')) {
+        element = element.parentElement!;
+      }
+      if (element) {
+        element.remove();
+      }
+    });
+
+    // Create distinctive target pass marker (larger, red color)
+    const targetMarkerElement = document.createElement('div');
+    targetMarkerElement.className = 'target-pass-marker';
+    targetMarkerElement.innerHTML = `
+      <div style="
+        width: 24px;
+        height: 24px;
+        background-color: #ef4444;
+        border: 3px solid white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        position: relative;
+      ">
+        <div style="
+          position: absolute;
+          top: -35px;
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: rgba(239, 68, 68, 0.9);
+          color: white;
+          padding: 4px 8px;
+          border-radius: 4px;
+          font-size: 12px;
+          font-weight: bold;
+          white-space: nowrap;
+          pointer-events: none;
+        ">${targetPassName || 'Target'}</div>
+      </div>
+    `;
+
+    new mapboxgl.Marker(targetMarkerElement)
+      .setLngLat([targetLng, targetLat])
+      .setPopup(new mapboxgl.Popup().setHTML(`
+        <div class="p-2">
+          <div class="font-bold">${targetPassName || 'Target Pass'}</div>
+          <div class="text-sm text-gray-600">Navigation target</div>
+        </div>
+      `))
+      .addTo(map.current!);
+    
+    console.log('🎯 Added target pass marker for:', targetPassName, 'at', targetLat, targetLng);
+  }, []);
+
   // Add all assigned passes to map - HIDDEN during active hunt mode, VISIBLE when hunt terminated
   const addAllAssignedPasses = useCallback(() => {
     if (!map.current || activeMode || allAssignedPasses.length === 0) return;
@@ -1046,6 +1108,22 @@ export default function MapboxHuntingMap({
       }
     }
   }, [mapLoaded, activeMode, addAllAssignedPasses]);
+
+  // Add target pass marker when passLocation changes (for "Visa pass" navigation)
+  useEffect(() => {
+    if (map.current && mapLoaded && passLocation) {
+      // Check if this is a target pass location (different from current user location)
+      const isTargetPass = !userLocation || 
+        Math.abs(passLocation.lat - userLocation.lat) > 0.001 || 
+        Math.abs(passLocation.lng - userLocation.lng) > 0.001;
+      
+      if (isTargetPass) {
+        // This is likely a "Visa pass" navigation target - show target marker
+        addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
+        console.log('🎯 Added target pass marker for navigation to:', passName);
+      }
+    }
+  }, [mapLoaded, passLocation, passName, userLocation, addTargetPassMarker]);
 
   // DISABLED: Individual pass marker system - now using addAllAssignedPasses() exclusively to prevent duplicates
   // This was creating duplicate S2 markers with separate black labels

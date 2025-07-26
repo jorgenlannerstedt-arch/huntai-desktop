@@ -1063,8 +1063,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           showCompassElements={showTextLabels}
           hundforareData={hundforareData}
           passName={(() => {
-            console.log('DEBUG: Sending passName to MapboxHuntingMap:', currentHunt.passName, 'currentPassIndex:', currentHunt.currentPassIndex);
-            return currentHunt.passName;
+            const displayName = currentHunt.targetPassName || currentHunt.passName;
+            console.log('DEBUG: Sending passName to MapboxHuntingMap:', displayName, 'currentPassIndex:', currentHunt.currentPassIndex, 'targetPassName:', currentHunt.targetPassName);
+            return displayName;
           })()}
           allAssignedPasses={allAssignedPassesWithCoords}
           hideAllPasses={activeMode} // Hide all passes only during active hunt mode
@@ -1374,14 +1375,28 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                         setTargetPassLocation(passCoordinates);
                         console.log('🔄 Set targetPassLocation as fallback navigation method');
                       }
+                      
+                      // Store the target pass name for the marker
+                      setCurrentHunt(prev => ({
+                        ...prev,
+                        targetPassName: shotFromOther.pass
+                      }));
                     } else {
                       console.warn('⚠️ Could not find coordinates for pass:', shotFromOther.pass);
                       console.log('Available hunting stands:', huntingStands?.length || 0);
                     }
                     
-                    // Close the dialog
+                    // Close the dialog and clear target pass
                     setShotFromOther(null);
                     setShotMessage('');
+                    // Clear target pass after a delay to allow navigation to complete
+                    setTimeout(() => {
+                      setTargetPassLocation(null);
+                      setCurrentHunt(prev => ({
+                        ...prev,
+                        targetPassName: undefined
+                      }));
+                    }, 3000);
                   }}
                   className="flex-1 min-h-[60px] px-8 py-4 bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white text-lg font-medium rounded-lg transition-colors"
                   style={{ fontFamily: 'Rockwell, serif', paddingTop: '20px' }}
