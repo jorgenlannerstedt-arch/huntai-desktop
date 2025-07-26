@@ -139,8 +139,8 @@ function FitBounds({ bounds, sidebarVisible }: { bounds?: number[][], sidebarVis
         
         // Adjust padding based on sidebar visibility
         const paddingOptions = sidebarVisible 
-          ? { paddingTopLeft: [20, 20], paddingBottomRight: [320, 20] } // Extra padding for sidebar
-          : { padding: [20, 20] };
+          ? { paddingTopLeft: [20, 20] as [number, number], paddingBottomRight: [320, 20] as [number, number] } // Extra padding for sidebar
+          : { padding: [20, 20] as [number, number] };
         
         map.fitBounds(leafletBounds, paddingOptions);
       } catch (error) {
@@ -417,7 +417,7 @@ export default function PropertyDetailPage() {
   const getUniqueSpecies = () => {
     if (!hunts || !Array.isArray(hunts)) return [];
     const species = hunts.map((hunt: Hunt) => hunt.species).filter(Boolean);
-    return [...new Set(species)];
+    return Array.from(new Set(species));
   };
 
   const getStatisticsData = () => {
@@ -602,7 +602,7 @@ export default function PropertyDetailPage() {
               
               {drawingMode === 'area' && drawingCoordinates.length > 0 && (
                 <Polygon
-                  positions={drawingCoordinates}
+                  positions={drawingCoordinates as [number, number][]}
                   color="red"
                   fillColor="red"
                   fillOpacity={0.2}
@@ -613,7 +613,7 @@ export default function PropertyDetailPage() {
               
               {drawingMode === 'boundary' && drawingCoordinates.length > 0 && (
                 <Polygon
-                  positions={drawingCoordinates}
+                  positions={drawingCoordinates as [number, number][]}
                   color="#f97316"
                   fillColor="#f97316"
                   fillOpacity={0.2}
@@ -723,7 +723,7 @@ export default function PropertyDetailPage() {
               
               {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                 <Polygon
-                  positions={editingBoundary ? drawingCoordinates : property.boundaryCoordinates}
+                  positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
                   color={editingBoundary ? "#f97316" : "#ff6600"}
                   fillColor={editingBoundary ? "#f97316" : "#ff6600"}
                   fillOpacity={editingBoundary ? 0.3 : 0.15}
@@ -1586,7 +1586,7 @@ export default function PropertyDetailPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <NavigationIcon className="h-4 w-4 text-gray-400" />
-                  <span className="text-sm">{hunts.filter(hunt => !SPECIES_CATEGORIES.Fågel?.includes(hunt.species)).length} vilt</span>
+                  <span className="text-sm">{hunts.filter((hunt: Hunt) => !SPECIES_CATEGORIES.FÅGEL?.includes(hunt.species as any)).length} vilt</span>
                 </div>
               </div>
 
