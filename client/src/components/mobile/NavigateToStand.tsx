@@ -14,6 +14,7 @@ import MenuLogo from '@assets/Figma/hbResurs 3.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
+import WarHornSound from '@assets/Figma/WAR HORN 4.wav';
 import DogTrackingOverlay from './DogTrackingOverlay';
 
 
@@ -109,6 +110,50 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, []);
+
+  // Helper function to determine if this is the last såt of the last day
+  const isLastSatOfLastDay = () => {
+    if (!currentHunt.assignedStands || currentHunt.assignedStands.length === 0) {
+      return false;
+    }
+
+    // Get all unique days
+    const uniqueDays = Array.from(new Set(currentHunt.assignedStands.map((s: any) => s.day || 1))).sort();
+    const lastDay = Math.max(...uniqueDays);
+    
+    // Get all passes for the last day
+    const passesForLastDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === lastDay);
+    
+    // Check if we're on the last day and this is the last pass
+    const isOnLastDay = currentHunt.currentDay === lastDay;
+    const isLastPassOfDay = currentHunt.currentPassIndex === passesForLastDay.length - 1;
+    
+    console.log('🎺 WAR HORN CHECK:', {
+      currentDay: currentHunt.currentDay,
+      lastDay,
+      currentPassIndex: currentHunt.currentPassIndex,
+      passesForLastDay: passesForLastDay.length,
+      isOnLastDay,
+      isLastPassOfDay,
+      isLastSat: isOnLastDay && isLastPassOfDay
+    });
+
+    return isOnLastDay && isLastPassOfDay;
+  };
+
+  // Play war horn sound only when the last såt on the last day is terminated
+  useEffect(() => {
+    if (huntTerminated && isLastSatOfLastDay()) {
+      console.log('🎺 Playing war horn sound - LAST SÅT OF LAST DAY terminated!');
+      const audio = new Audio(WarHornSound);
+      audio.volume = 0.8; // Set volume to 80%
+      audio.play().catch(error => {
+        console.error('Failed to play war horn sound:', error);
+      });
+    } else if (huntTerminated) {
+      console.log('🎺 Hunt terminated, but not last såt of last day - no war horn');
+    }
+  }, [huntTerminated, currentHunt.currentDay, currentHunt.currentPassIndex, currentHunt.assignedStands]);
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
