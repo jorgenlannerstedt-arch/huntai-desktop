@@ -340,7 +340,7 @@ export default function PropertyDetailPage() {
   });
 
   // Fetch pending invitations
-  const { data: pendingInvitations = [] } = useQuery({
+  const { data: pendingInvitations = [] } = useQuery<any[]>({
     queryKey: [`/api/properties/${params?.id}/invitations`],
     enabled: !!params?.id,
   });
@@ -400,8 +400,8 @@ export default function PropertyDetailPage() {
       return [property.centerLatitude, property.centerLongitude];
     }
     // Check if property has center_latitude/center_longitude (alternate format)
-    if (property?.center_latitude && property?.center_longitude) {
-      return [property.center_latitude, property.center_longitude];
+    if (property?.centerLatitude && property?.centerLongitude) {
+      return [property.centerLatitude, property.centerLongitude];
     }
     // Default to Bergvik coordinates for this property  
     return [59.290707, 18.388554];
@@ -720,17 +720,14 @@ export default function PropertyDetailPage() {
                   hasProperty: !!property,
                   hasBoundaryCoordinates: !!property?.boundaryCoordinates,
                   boundaryCoordinatesLength: property?.boundaryCoordinates?.length,
-                  hasBoundary_coordinates: !!property?.boundary_coordinates,
-                  boundary_coordinatesLength: property?.boundary_coordinates?.length,
                   propertyKeys: property ? Object.keys(property) : 'no property'
                 });
                 return showWeHuntBoundaries && property && (
-                  (property.boundaryCoordinates && property.boundaryCoordinates.length > 0) || 
-                  (property.boundary_coordinates && property.boundary_coordinates.length > 0)
+                  (property.boundaryCoordinates && property.boundaryCoordinates.length > 0)
                 );
               })() && (
                 <Polygon
-                  positions={(editingBoundary ? drawingCoordinates : (property.boundaryCoordinates || property.boundary_coordinates)) as [number, number][]}
+                  positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
                   color={editingBoundary ? "#ff6600" : "#ff6600"}
                   fillColor={editingBoundary ? "#ff6600" : "#ff6600"}
                   fillOpacity={editingBoundary ? 0.4 : 0.25}
@@ -1377,33 +1374,27 @@ export default function PropertyDetailPage() {
                             });
                             
                             toast({
-                                title: "Område sparat",
-                                description: "Såt-området har sparats framgångsrikt",
-                              });
-                              
-                              // Clear local state immediately
-                              setDrawingMode(null);
-                              setDrawingCoordinates([]);
-                              setEditingAreaId(null);
-                              
-                              // Update the query cache with the new area data
-                              queryClient.setQueryData(['/api/properties', params?.id, 'areas'], (oldAreas: any[]) => {
-                                if (!oldAreas) return oldAreas;
-                                return oldAreas.map(area => 
-                                  area.id === editingAreaId ? { ...area, ...updatedArea } : area
-                                );
-                              });
-                              
-                              // Force invalidation and refetch using correct query key format
-                              queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
-                              queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
-                              
-                              toast({
-                                title: "Fel",
-                                description: `Kunde inte spara område: ${response.status}`,
-                                variant: "destructive",
-                              });
-                            }
+                              title: "Område sparat",
+                              description: "Såt-området har sparats framgångsrikt",
+                            });
+                            
+                            // Clear local state immediately
+                            setDrawingMode(null);
+                            setDrawingCoordinates([]);
+                            setEditingAreaId(null);
+                            
+                            // Update the query cache with the new area data
+                            queryClient.setQueryData(['/api/properties', params?.id, 'areas'], (oldAreas: any[]) => {
+                              if (!oldAreas) return oldAreas;
+                              return oldAreas.map(area => 
+                                area.id === editingAreaId ? { ...area, ...updatedArea } : area
+                              );
+                            });
+                            
+                            // Force invalidation and refetch using correct query key format
+                            queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+                            queryClient.refetchQueries({ queryKey: ['/api/properties', params?.id, 'areas'] });
+                            
                           } catch (error) {
                             console.error('Network error:', error);
                             toast({

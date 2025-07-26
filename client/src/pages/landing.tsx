@@ -4,7 +4,7 @@ import Logo from "@/components/logo";
 import { useQuery } from "@tanstack/react-query";
 
 export default function Landing() {
-  const { data: landingBackground, isLoading } = useQuery({
+  const { data: landingBackground, isLoading } = useQuery<{imageUrl?: string}>({
     queryKey: ["/api/landing-background"],
     staleTime: 0, // Always refetch to avoid cache issues
     refetchOnMount: true,
