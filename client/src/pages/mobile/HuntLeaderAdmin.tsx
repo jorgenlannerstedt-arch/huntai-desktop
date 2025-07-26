@@ -166,7 +166,7 @@ export default function HuntLeaderAdmin() {
             <span className={`text-xs px-3 py-1 rounded-full font-medium ${
               allHuntersReady 
                 ? 'bg-green-500 text-white' 
-                : 'bg-red-500 text-white'
+                : 'bg-yellow-600 text-white'
             }`}>
               {allHuntersReady ? 'Alla på plats' : 'Väntar'}
             </span>
