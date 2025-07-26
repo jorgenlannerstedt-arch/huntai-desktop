@@ -391,8 +391,12 @@ export default function PropertyDetailPage() {
     if (property?.centerLatitude && property?.centerLongitude) {
       return [property.centerLatitude, property.centerLongitude];
     }
-    // Default to Stockholm coordinates
-    return [59.3293, 18.0686];
+    // Check if property has center_latitude/center_longitude (alternate format)
+    if (property?.center_latitude && property?.center_longitude) {
+      return [property.center_latitude, property.center_longitude];
+    }
+    // Default to Bergvik coordinates for this property
+    return [60.290707, 18.388554];
   };
 
   const getUniqueSpecies = () => {
@@ -545,7 +549,7 @@ export default function PropertyDetailPage() {
           <div className="w-full h-full">
             <MapContainer
               center={getMapCenter()}
-              zoom={property?.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? 14 : 13}
+              zoom={property?.boundaryCoordinates && property.boundaryCoordinates.length > 0 ? 15 : 14}
               className={`w-full h-full ${showSidebar ? 'sidebar-visible' : 'sidebar-hidden'}`}
               style={{ height: '100%' }}
               zoomControl={false}
@@ -705,9 +709,9 @@ export default function PropertyDetailPage() {
               {showWeHuntBoundaries && property.boundaryCoordinates && property.boundaryCoordinates.length > 0 && (
                 <Polygon
                   positions={(editingBoundary ? drawingCoordinates : property.boundaryCoordinates) as [number, number][]}
-                  color={editingBoundary ? "#f97316" : "#ff6600"}
-                  fillColor={editingBoundary ? "#f97316" : "#ff6600"}
-                  fillOpacity={editingBoundary ? 0.3 : 0.15}
+                  color={editingBoundary ? "#f97316" : "#dc2626"}
+                  fillColor={editingBoundary ? "#f97316" : "#dc2626"}
+                  fillOpacity={editingBoundary ? 0.3 : 0.05}
                   weight={3}
                   dashArray={editingBoundary ? "5, 5" : undefined}
                   eventHandlers={{
@@ -780,9 +784,9 @@ export default function PropertyDetailPage() {
                   <Polygon
                     key={area.id}
                     positions={isEditingThisArea ? drawingCoordinates : coordinates}
-                    color={isEditingThisArea ? "#22c55e" : "green"}
-                    fillColor={isEditingThisArea ? "#22c55e" : "green"}
-                    fillOpacity={isEditingThisArea ? 0.3 : 0.2}
+                    color={isEditingThisArea ? "#22c55e" : "#16a34a"}
+                    fillColor={isEditingThisArea ? "#22c55e" : "#16a34a"}
+                    fillOpacity={isEditingThisArea ? 0.25 : 0.1}
                     weight={2}
                     dashArray={isEditingThisArea ? "5, 5" : undefined}
                     eventHandlers={{
