@@ -18,6 +18,13 @@ export default function NavigateToStandTest({ onMenuOpen }: NavigateToStandProps
   // Handle wildlife alert confirmation
   const confirmWildlifeAlert = () => {
     if (wildlifeAlert) {
+      // Trigger confirmation vibration
+      if (navigator.vibrate) {
+        // Short confirmation vibration: two quick pulses
+        navigator.vibrate([100, 50, 100]);
+        console.log('🔔 Confirmation vibration triggered');
+      }
+      
       // Remove the alert for this hunter
       const hunterName = 'Magnus Svensson';
       const alertKey = `wildlifeAlert_${hunterName}`;
@@ -39,6 +46,16 @@ export default function NavigateToStandTest({ onMenuOpen }: NavigateToStandProps
       timestamp: new Date().toISOString(),
       type: 'NOT_ALLOWED'
     };
+    
+    // Trigger vibration for wildlife alert
+    if (navigator.vibrate) {
+      // Strong vibration pattern for critical wildlife alert: long-short-long-short-long
+      navigator.vibrate([800, 200, 800, 200, 800]);
+      console.log('🔔 Wildlife alert vibration triggered');
+    } else {
+      console.log('🔕 Vibration not supported on this device');
+    }
+    
     setWildlifeAlert(testAlert);
   };
 
