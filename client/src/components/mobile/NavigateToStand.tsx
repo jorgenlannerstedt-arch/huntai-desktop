@@ -1254,7 +1254,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   <select
                     value={selectedPrey}
                     onChange={(e) => setSelectedPrey(e.target.value)}
-                    className="w-full h-[70px] px-6 py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-2xl leading-tight"
+                    className="w-full h-[70px] px-6 py-4 bg-white text-gray-900 rounded-lg border border-gray-300 text-2xl leading-tight shot-detection-dropdown"
                     style={{ 
                       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important',
                       lineHeight: '1.3',
