@@ -48,11 +48,6 @@ export default function ContactHuntLeader() {
 
   const quickMessages: QuickMessage[] = [
     {
-      id: 'arrived',
-      text: 'Jag är framme vid mitt pass och redo för jakt',
-      category: 'status'
-    },
-    {
       id: 'emergency',
       text: 'AKUT: Behöver omedelbar hjälp',
       category: 'safety'
@@ -60,11 +55,6 @@ export default function ContactHuntLeader() {
     {
       id: 'wildlife-spotted',
       text: 'Har observerat vilt i området',
-      category: 'status'
-    },
-    {
-      id: 'leaving-position',
-      text: 'Lämnar mitt pass, på väg tillbaka',
       category: 'status'
     },
     {
