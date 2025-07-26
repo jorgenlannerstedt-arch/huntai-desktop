@@ -269,7 +269,7 @@ function DrawingHandler({
 }
 
 export default function PropertyDetailPage() {
-  const [, params] = useRoute("/property/:id");
+  const [, params] = useRoute("/jaktmark/:id");
   const [, setLocation] = useLocation();
   const [mapType, setMapType] = useState<'street' | 'satellite'>('street');
   const [showHeatmap, setShowHeatmap] = useState(false);

@@ -192,7 +192,7 @@ export default function PropertiesPage() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <Link href={`/property/${property.id}`} className="block cursor-pointer">
+                  <Link href={`/jaktmark/${property.id}`} className="block cursor-pointer">
                     <div className="h-32 bg-gray-100 rounded-lg mb-4 overflow-hidden hover:opacity-80 transition-opacity">
                       <PropertyMinimap
                         center={{
@@ -218,7 +218,7 @@ export default function PropertiesPage() {
                   </div>
                   
                   <div className="flex gap-2 pt-2">
-                    <Link href={`/property/${property.id}`} className="flex-1">
+                    <Link href={`/jaktmark/${property.id}`} className="flex-1">
                       <Button size="sm" className="w-full" variant="outline">
                         <Eye className="h-4 w-4 mr-1" />
                         Visa
