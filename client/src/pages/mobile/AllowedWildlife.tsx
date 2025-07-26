@@ -20,75 +20,72 @@ export default function AllowedWildlife() {
   const [, setLocation] = useLocation();
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Species category mapping for proper categorization
+  const getSpeciesCategory = (species: string): 'Klövvilt' | 'Småvilt' | 'Rovdjur' | 'Fågel' => {
+    const categories = {
+      'Klövvilt': ['Älg', 'Rådjur', 'Vildsvin', 'Dovhjort', 'Kronhjort', 'Rendjur'],
+      'Småvilt': ['Hare', 'Kanin', 'Ekorre', 'Bäver', 'Grävling', 'Mård'],
+      'Rovdjur': ['Räv', 'Varg', 'Björn', 'Lo', 'Järv', 'Katt'],
+      'Fågel': ['Orrtupp', 'Tjäder', 'Ripa', 'Gråtrut', 'Kråka', 'Skata', 'Duva', 'Fasantupp', 'Rapphöna']
+    };
+    
+    for (const [category, speciesList] of Object.entries(categories)) {
+      if (speciesList.includes(species)) {
+        return category as 'Klövvilt' | 'Småvilt' | 'Rovdjur' | 'Fågel';
+      }
+    }
+    return 'Småvilt'; // Default fallback
+  };
+
+  // Get hunting season info for species
+  const getHuntingSeason = (species: string): string => {
+    const seasons: Record<string, string> = {
+      'Älg': '1 sep - 31 jan',
+      'Rådjur': '1 aug - 31 jan', 
+      'Vildsvin': 'Helår',
+      'Hare': '1 sep - 28 feb',
+      'Räv': 'Helår',
+      'Orrtupp': '25 aug - 30 nov',
+      'Tjäder': '25 aug - 30 nov',
+      'Gråtrut': '1 aug - 28 feb'
+    };
+    return seasons[species] || 'Kontrollera lokala bestämmelser';
+  };
+
+  // Get hunting methods for species
+  const getHuntingMethods = (species: string): string[] => {
+    const methods: Record<string, string[]> = {
+      'Älg': ['Drev', 'Skylt', 'Lockjakt'],
+      'Rådjur': ['Skylt', 'Smygjakt', 'Drev'],
+      'Vildsvin': ['Drev', 'Skylt', 'Smygjakt'],
+      'Hare': ['Drev', 'Skylt', 'Med hund'],
+      'Räv': ['Skylt', 'Med hund', 'Fälla'],
+      'Orrtupp': ['Skylt', 'Med hund'],
+      'Tjäder': ['Skylt', 'Med hund'],
+      'Gråtrut': ['Skylt']
+    };
+    return methods[species] || ['Skylt'];
+  };
+
   // Fetch hunt invitation data to get allowed animals
-  const { data: huntData } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/my-assignments'],
+  const { data: huntData, isLoading: huntDataLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
     enabled: true
   });
 
-  // Static wildlife data with Swedish hunting regulations
-  const wildlifeData: WildlifeData[] = [
-    {
-      species: 'Älg',
-      category: 'Klövvilt',
-      huntingSeason: '1 sep - 31 jan',
-      quota: 2,
-      huntingMethod: ['Drev', 'Skylt', 'Lockjakt'],
-      bagLimit: 'Max 2 djur enligt licens',
-      specialRules: 'Kalvskydd gäller till 15 oktober'
-    },
-    {
-      species: 'Rådjur',
-      category: 'Klövvilt', 
-      huntingSeason: '1 aug - 31 jan',
-      huntingMethod: ['Skylt', 'Smygjakt', 'Drev'],
-      bagLimit: 'Obegränsat enligt län'
-    },
-    {
-      species: 'Vildsvin',
-      category: 'Klövvilt',
-      huntingSeason: 'Helår',
-      huntingMethod: ['Drev', 'Skylt', 'Smygjakt'],
-      bagLimit: 'Obegränsat - skadegörelse',
-      specialRules: 'Suggskydd 1 mars - 31 aug'
-    },
-    {
-      species: 'Hare',
-      category: 'Småvilt',
-      huntingSeason: '1 sep - 28 feb',
-      huntingMethod: ['Drev', 'Skylt', 'Med hund'],
-      bagLimit: '5 per dag'
-    },
-    {
-      species: 'Räv',
-      category: 'Rovdjur',
-      huntingSeason: 'Helår',
-      huntingMethod: ['Skylt', 'Med hund', 'Fälla'],
-      bagLimit: 'Obegränsat',
-      specialRules: 'Skyddstid för tikar med valpar'
-    },
-    {
-      species: 'Orrtupp',
-      category: 'Fågel',
-      huntingSeason: '25 aug - 30 nov',
-      huntingMethod: ['Skylt', 'Med hund'],
-      bagLimit: '3 per dag'
-    },
-    {
-      species: 'Tjäder',
-      category: 'Fågel',
-      huntingSeason: '25 aug - 30 nov', 
-      huntingMethod: ['Skylt', 'Med hund'],
-      bagLimit: '2 per dag'
-    },
-    {
-      species: 'Gråtrut',
-      category: 'Fågel',
-      huntingSeason: '1 aug - 28 feb',
-      huntingMethod: ['Skylt'],
-      bagLimit: '10 per dag'
-    }
-  ];
+  // Convert hunt invitation data to wildlife data format
+  const wildlifeData: WildlifeData[] = huntData?.allowedAnimals?.map((species: string) => {
+    const quota = huntData.animalQuotas?.[species];
+    return {
+      species,
+      category: getSpeciesCategory(species),
+      huntingSeason: getHuntingSeason(species),
+      quota: quota?.count || undefined,
+      huntingMethod: getHuntingMethods(species),
+      bagLimit: quota?.details || 'Enligt jaktinbjudan',
+      specialRules: quota?.details?.includes('skydd') ? quota.details : undefined
+    };
+  }) || [];
 
   const filteredWildlife = wildlifeData.filter(animal =>
     animal.species.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -117,14 +114,19 @@ export default function AllowedWildlife() {
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
-      {/* Header with just chevron left */}
+      {/* Header with chevron left and title */}
       <div className="px-4 pt-5 pb-4">
-        <button
-          onClick={() => setLocation('/navigate-to-stand?menu=open')}
-          className="text-white hover:text-gray-200 transition-colors"
-        >
-          <ChevronLeft className="w-7 h-7" />
-        </button>
+        <div className="flex items-center space-x-4">
+          <button
+            onClick={() => setLocation('/navigate-to-stand?menu=open')}
+            className="text-white hover:text-gray-200 transition-colors"
+          >
+            <ChevronLeft className="w-7 h-7" />
+          </button>
+          <h1 className="text-xl font-bold text-white" style={{ fontFamily: 'Rockwell, serif' }}>
+            Visa tillåtet vilt
+          </h1>
+        </div>
       </div>
 
       {/* Season Status */}
@@ -135,10 +137,10 @@ export default function AllowedWildlife() {
               <Calendar className="w-6 h-6 text-green-600" />
               <div>
                 <p className="font-medium" style={{ fontFamily: 'Rockwell, serif' }}>
-                  {getCurrentSeason()}
+                  {huntData?.huntTitle || 'Jakttillfälle'}
                 </p>
                 <p className="text-sm text-gray-600">
-                  Aktuell jaktsäsong • Bergvik Skogsområde
+                  {huntData?.propertyName || 'Bergvik Skogsområde'} • {huntData?.huntDate ? new Date(huntData.huntDate).toLocaleDateString('sv-SE') : 'Datum ej fastställt'}
                 </p>
               </div>
             </div>
@@ -161,7 +163,24 @@ export default function AllowedWildlife() {
 
       {/* Wildlife List */}
       <div className="p-4 space-y-3">
-        {filteredWildlife.map((animal) => (
+        {huntDataLoading ? (
+          <div className="text-center py-8">
+            <p className="text-white text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
+              Laddar tillåtna djur...
+            </p>
+          </div>
+        ) : filteredWildlife.length === 0 ? (
+          <div className="text-center py-8">
+            <AlertTriangle className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
+            <p className="text-white text-lg" style={{ fontFamily: 'Rockwell, serif' }}>
+              Inga djur tillåtna
+            </p>
+            <p className="text-gray-300 text-sm">
+              Kontakta jaktledaren för mer information
+            </p>
+          </div>
+        ) : (
+          filteredWildlife.map((animal) => (
           <Card key={animal.species} className="bg-white/95 backdrop-blur-sm">
             <CardContent className="p-4">
               <div className="flex items-start justify-between mb-3">
@@ -221,7 +240,8 @@ export default function AllowedWildlife() {
               </div>
             </CardContent>
           </Card>
-        ))}
+          ))
+        )}
       </div>
 
       {/* Footer Info */}

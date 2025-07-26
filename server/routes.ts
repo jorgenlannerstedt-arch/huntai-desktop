@@ -2030,6 +2030,31 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  app.get("/api/mobile-hunt/:huntId/allowed-wildlife", isMobileAuthenticated, async (req: any, res) => {
+    try {
+      const { huntId } = req.params;
+      
+      // Get hunt invitation with allowed animals data
+      const invitation = await storage.getHuntInvitation(parseInt(huntId));
+      
+      if (!invitation) {
+        return res.status(404).json({ error: "Hunt invitation not found" });
+      }
+      
+      // Return allowed animals and hunt info
+      res.json({
+        huntTitle: invitation.title,
+        huntDate: invitation.huntDate,
+        propertyName: invitation.property?.name || "Ok채nd egendom",
+        allowedAnimals: invitation.allowedAnimals || [],
+        animalQuotas: invitation.animalQuotas || {}
+      });
+    } catch (error) {
+      console.error("Error fetching allowed wildlife:", error);
+      res.status(500).json({ error: "Failed to fetch allowed wildlife" });
+    }
+  });
+
   app.get("/api/mobile-hunt/:huntId/my-assignments", async (req: any, res) => {
     try {
       const { huntId } = req.params;
