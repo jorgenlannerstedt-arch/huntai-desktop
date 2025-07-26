@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
-  const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'paused' | 'ended'>('waiting');
+  const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'ended'>('waiting');
   const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
   const [showHunterDetails, setShowHunterDetails] = useState(false);
   
@@ -41,7 +41,7 @@ export default function HuntLeaderAdmin() {
     }
   }, [allowedWildlife]);
 
-  const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'paused' | 'ended') => {
+  const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'ended') => {
     setHuntStatus(newStatus);
     // Here we would send API request to update hunt status for all participants
     console.log(`Hunt status changed to: ${newStatus}`);
@@ -56,7 +56,6 @@ export default function HuntLeaderAdmin() {
     switch (status) {
       case 'waiting': return 'bg-yellow-500';
       case 'active': return 'bg-green-500';
-      case 'paused': return 'bg-orange-500';
       case 'ended': return 'bg-red-500';
       default: return 'bg-gray-500';
     }
@@ -66,7 +65,6 @@ export default function HuntLeaderAdmin() {
     switch (status) {
       case 'waiting': return 'Inväntar start';
       case 'active': return 'Aktiv jakt';
-      case 'paused': return 'Pausad';
       case 'ended': return 'Avslutad';
       default: return 'Okänd status';
     }
@@ -118,10 +116,10 @@ export default function HuntLeaderAdmin() {
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-3">
               <button
                 onClick={() => handleHuntStatusChange('waiting')}
-                className={`p-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors ${
                   huntStatus === 'waiting' 
                     ? 'bg-yellow-500 text-white' 
                     : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
@@ -132,7 +130,7 @@ export default function HuntLeaderAdmin() {
               
               <button
                 onClick={() => handleHuntStatusChange('active')}
-                className={`p-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors ${
                   huntStatus === 'active' 
                     ? 'bg-green-500 text-white' 
                     : 'bg-green-100 text-green-700 hover:bg-green-200'
@@ -142,19 +140,8 @@ export default function HuntLeaderAdmin() {
               </button>
               
               <button
-                onClick={() => handleHuntStatusChange('paused')}
-                className={`p-3 rounded-lg text-sm font-medium transition-colors ${
-                  huntStatus === 'paused' 
-                    ? 'bg-orange-500 text-white' 
-                    : 'bg-orange-100 text-orange-700 hover:bg-orange-200'
-                }`}
-              >
-                Pausa jakt
-              </button>
-              
-              <button
                 onClick={() => handleHuntStatusChange('ended')}
-                className={`p-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`py-4 px-3 rounded-lg text-sm font-medium transition-colors ${
                   huntStatus === 'ended' 
                     ? 'bg-red-500 text-white' 
                     : 'bg-red-100 text-red-700 hover:bg-red-200'
