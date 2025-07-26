@@ -201,7 +201,7 @@ export default function HuntLeaderAdmin() {
             
             {/* Collapsible Hunter Details */}
             {showHunterDetails && (
-              <div className="mt-4 pt-3 border-t border-gray-200">
+              <div className="mt-4 pt-3 px-3 pb-3 bg-gray-100 rounded-lg">
                 <div className="space-y-2">
                   {hunterData.map((hunter, index) => (
                     <div key={index} className="flex items-center justify-between p-2 bg-white rounded border">
