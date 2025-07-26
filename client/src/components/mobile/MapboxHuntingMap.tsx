@@ -857,6 +857,9 @@ export default function MapboxHuntingMap({
         if (map.current) {
           addPropertyToMap(bergvikProperty);
           addHuntersToMap(); // Only add hunters once on initial load
+          
+          // Initial startup: Show entire hunting area first, then navigate to pass
+          zoomToEntireHuntingArea();
         }
 
         // Notify parent component that map is ready
@@ -884,6 +887,39 @@ export default function MapboxHuntingMap({
       }
     };
   }, []);
+
+  // Function to zoom to entire hunting area on startup
+  const zoomToEntireHuntingArea = () => {
+    if (!map.current) return;
+    
+    // Calculate bounds of entire Bergvik property using boundary coordinates
+    const coordinates = bergvikProperty.boundary;
+    if (coordinates.length === 0) return;
+    
+    const bounds = new mapboxgl.LngLatBounds();
+    coordinates.forEach(coord => {
+      bounds.extend([coord.longitude, coord.latitude]);
+    });
+    
+    // Add padding and zoom to show entire hunting area
+    map.current.fitBounds(bounds, {
+      padding: 50,
+      duration: 2000, // 2 second smooth animation to show entire area
+    });
+    
+    // After showing entire area, zoom to specific pass if available
+    if (passLocation) {
+      setTimeout(() => {
+        if (map.current) {
+          map.current.flyTo({
+            center: [passLocation.lng, passLocation.lat],
+            zoom: 15,
+            duration: 2000 // 2 second transition to specific pass
+          });
+        }
+      }, 3000); // Wait 3 seconds to show entire area first
+    }
+  };
 
   // Restore property and hunters - minimal approach without re-renders
   useEffect(() => {
