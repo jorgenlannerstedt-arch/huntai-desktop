@@ -1052,9 +1052,9 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           isNavigatingToPass={isNavigatingToPass}
           hideCurrentStand={activeMode}
           passLocation={(() => {
-            // Always try to get pass location - hardcoded mapping should handle known passes
-            const location = getCurrentPassLocation();
-            console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location, 'for pass:', currentHunt.passName);
+            // Use targetPassLocation if set (for "Visa pass" navigation), otherwise current pass location
+            const location = targetPassLocation || getCurrentPassLocation();
+            console.log('🔧 PASSING passLocation to MapboxHuntingMap:', location, 'for pass:', targetPassLocation ? 'target pass' : currentHunt.passName);
             return location || undefined;
           })()}
           distanceToPass={distanceToPass}
@@ -1343,17 +1343,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                       }
                     }
                     
-                    if (passCoordinates && mapInstance) {
-                      console.log('🎯 Flying to coordinates:', passCoordinates.lat, passCoordinates.lng);
-                      mapInstance.flyTo({
-                        center: [passCoordinates.lng, passCoordinates.lat],
-                        zoom: 16,
-                        duration: 2000
-                      });
+                    if (passCoordinates) {
+                      console.log('🎯 Attempting to fly to coordinates:', passCoordinates.lat, passCoordinates.lng);
+                      
+                      if (mapInstance) {
+                        console.log('✅ Map instance available, flying to location');
+                        try {
+                          mapInstance.flyTo({
+                            center: [passCoordinates.lng, passCoordinates.lat],
+                            zoom: 16,
+                            duration: 2000
+                          });
+                          console.log('✅ Map navigation initiated successfully');
+                        } catch (error) {
+                          console.error('❌ Error during map flyTo:', error);
+                        }
+                      } else {
+                        console.warn('⚠️ Map instance not available, trying alternative navigation');
+                        // Try to trigger navigation through the MapboxHuntingMap component
+                        // by setting target pass location
+                        setTargetPassLocation(passCoordinates);
+                        console.log('🔄 Set targetPassLocation as fallback navigation method');
+                      }
                     } else {
-                      console.warn('⚠️ Could not find coordinates or map instance');
-                      console.log('Map instance:', !!mapInstance);
-                      console.log('Pass coordinates:', passCoordinates);
+                      console.warn('⚠️ Could not find coordinates for pass:', shotFromOther.pass);
+                      console.log('Available hunting stands:', huntingStands?.length || 0);
                     }
                     
                     // Close the dialog
