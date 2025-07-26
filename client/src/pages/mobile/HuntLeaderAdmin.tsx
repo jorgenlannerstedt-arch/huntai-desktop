@@ -17,6 +17,9 @@ export default function HuntLeaderAdmin() {
   // Persistent chat messages - retained throughout hunt sessions, cleared only when hunt ends completely
   const [chatMessages, setChatMessages] = useState<{[participantName: string]: {sender: string, message: string, timestamp: Date}[]}>({});
   
+  // Track unread messages from participants
+  const [unreadMessages, setUnreadMessages] = useState<{[participantName: string]: number}>({});
+  
   // Session-specific participant data - in production this would come from API based on currentSession
   const sessionParticipants = {
     1: {
@@ -125,7 +128,8 @@ export default function HuntLeaderAdmin() {
         // All sessions completed - clear chat messages after delay
         setTimeout(() => {
           setChatMessages({});
-          console.log('All hunt sessions completed for the day - chat messages cleared');
+          setUnreadMessages({});
+          console.log('All hunt sessions completed for the day - chat messages and unread counts cleared');
         }, 2000);
       }
     }
@@ -173,6 +177,12 @@ export default function HuntLeaderAdmin() {
       }));
     }
     
+    // Clear unread messages when opening chat
+    setUnreadMessages(prev => ({
+      ...prev,
+      [participantName]: 0
+    }));
+    
     // Scroll to chat window after a brief delay to ensure it's rendered
     setTimeout(() => {
       const chatElement = document.getElementById('chat-window');
@@ -202,7 +212,78 @@ export default function HuntLeaderAdmin() {
     
     // In production, send message via API and show notification to participant
     setNotification({ message: message.trim(), participantName: chatWindow.participant });
+    
+    // Trigger phone vibration for outgoing message (mobile devices only)
+    if ('vibrate' in navigator) {
+      navigator.vibrate(200); // Single 200ms vibration
+    }
+    
+    // Simulate automatic reply after 2-5 seconds (for demonstration)
+    const replyDelay = Math.random() * 3000 + 2000; // 2-5 seconds
+    setTimeout(() => {
+      const contextualReplies = {
+        "På väg": ["Okej, på väg!", "Kommer dit nu", "Redo om 5 min"],
+        "Klar": ["Redo!", "Klar här", "Allt klart"],
+        "Ser": ["Ja, ser det också", "Noterat", "Håller utkik"],
+        "Radio": ["Hör dig bra", "Radio OK", "Klar signal"],
+        "Vänta": ["Förstått", "Väntar", "OK"],
+        "position": ["På plats", "I position", "Redo"],
+        "default": ["Okej!", "Förstått", "Roger", "Klar", "På väg", "Redo här"]
+      };
+      
+      // Find appropriate reply based on message content
+      let replies = contextualReplies.default;
+      for (const [keyword, options] of Object.entries(contextualReplies)) {
+        if (keyword !== 'default' && message.toLowerCase().includes(keyword.toLowerCase())) {
+          replies = options;
+          break;
+        }
+      }
+      
+      const randomReply = replies[Math.floor(Math.random() * replies.length)];
+      handleReceiveReply(chatWindow.participant, randomReply);
+    }, replyDelay);
+    
     console.log(`Message sent to ${chatWindow.participant}: ${message}`);
+  };
+
+  // Simulate receiving a reply from participant (for demonstration)
+  const handleReceiveReply = (participantName: string, replyMessage: string) => {
+    const newMessage = {
+      sender: participantName,
+      message: replyMessage,
+      timestamp: new Date()
+    };
+    
+    // Add reply to persistent chat storage
+    setChatMessages(prev => ({
+      ...prev,
+      [participantName]: [
+        ...(prev[participantName] || []),
+        newMessage
+      ]
+    }));
+    
+    // Trigger phone vibration for incoming message
+    if ('vibrate' in navigator) {
+      navigator.vibrate(200); // Single 200ms vibration
+    }
+    
+    // Increment unread message count if chat window not open for this participant
+    if (!chatWindow || chatWindow.participant !== participantName) {
+      setUnreadMessages(prev => ({
+        ...prev,
+        [participantName]: (prev[participantName] || 0) + 1
+      }));
+    }
+    
+    // Show notification that participant replied (different styling for incoming messages)
+    setNotification({ 
+      message: `📱 Svarade: "${replyMessage}"`, 
+      participantName: participantName 
+    });
+    
+    console.log(`Reply received from ${participantName}: ${replyMessage}`);
   };
 
   return (
@@ -428,10 +509,15 @@ export default function HuntLeaderAdmin() {
                           </div>
                           <button
                             onClick={() => handleSendMessage(participant.name)}
-                            className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
+                            className="relative p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
                             title={`Skicka meddelande till ${participant.name}`}
                           >
                             <MessageCircle className="w-4 h-4" />
+                            {unreadMessages[participant.name] > 0 && (
+                              <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                                {unreadMessages[participant.name]}
+                              </div>
+                            )}
                           </button>
                         </div>
                       </div>
@@ -483,7 +569,7 @@ export default function HuntLeaderAdmin() {
                   )}
                 </div>
                 
-                <div className="p-4 border-t">
+                <div className="p-4 border-t space-y-3">
                   <div className="flex space-x-2">
                     <input
                       type="text"
@@ -507,6 +593,27 @@ export default function HuntLeaderAdmin() {
                       className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
                     >
                       <Send className="w-4 h-4" />
+                    </button>
+                  </div>
+                  
+                  {/* Demo Reply Button - In production this would be handled by mobile app */}
+                  <div className="pt-2 border-t border-gray-200">
+                    <button
+                      onClick={() => {
+                        const demoReplies = [
+                          "Okej, förstått!",
+                          "På väg till passet nu",
+                          "Ser flera älgar i området",
+                          "Radiokontakt fungerar bra",
+                          "Väntar på signalen att starta",
+                          "Klar för jakt!"
+                        ];
+                        const randomReply = demoReplies[Math.floor(Math.random() * demoReplies.length)];
+                        handleReceiveReply(chatWindow.participant, randomReply);
+                      }}
+                      className="w-full px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors text-sm font-medium border"
+                    >
+                      📱 Simulera svar från {chatWindow.participant}
                     </button>
                   </div>
                 </div>
