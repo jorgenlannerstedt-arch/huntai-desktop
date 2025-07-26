@@ -1,22 +1,32 @@
 import { ChevronLeft, Users, Settings, Bell, Shield, MapPin, Eye, EyeOff, Power, Zap } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 export default function HuntLeaderAdmin() {
   const [huntStatus, setHuntStatus] = useState<'waiting' | 'active' | 'paused' | 'ended'>('waiting');
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [trackingVisible, setTrackingVisible] = useState(true);
-  const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({
-    'Älg': true,
-    'Vildsvin': true,
-    'Rådjur': false
-  });
+  const [wildlifeStatus, setWildlifeStatus] = useState<{[key: string]: boolean}>({});
 
   // Fetch allowed wildlife data
   const { data: allowedWildlife, isLoading } = useQuery({
     queryKey: ['/api/mobile-hunt/18/allowed-wildlife'],
     staleTime: 30000,
   });
+
+  // Initialize wildlife status from fetched data
+  useEffect(() => {
+    const animalQuotas = (allowedWildlife as any)?.animalQuotas;
+    if (animalQuotas) {
+      const initialStatus: {[key: string]: boolean} = {};
+      Object.keys(animalQuotas).forEach((species: string) => {
+        // Capitalize species name for consistency
+        const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+        initialStatus[displaySpecies] = true; // Default to available
+      });
+      setWildlifeStatus(initialStatus);
+    }
+  }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'paused' | 'ended') => {
     setHuntStatus(newStatus);
@@ -252,40 +262,46 @@ export default function HuntLeaderAdmin() {
                 Kontrollera vilka djur som fortfarande får jagas under denna jakt
               </p>
               
-              {(allowedWildlife as any)?.animals?.map((animal: any) => (
-                <div key={animal.species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-gray-800">{animal.species}</span>
-                      <span className="text-sm text-gray-600">Kvot: {animal.quota}</span>
+              {(allowedWildlife as any)?.animalQuotas && Object.keys((allowedWildlife as any).animalQuotas).map((species: string) => {
+                const quotaData = (allowedWildlife as any).animalQuotas[species];
+                const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+                const isAvailable = wildlifeStatus[displaySpecies] !== false;
+                
+                return (
+                  <div key={species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium text-gray-800">{displaySpecies}</span>
+                        <span className="text-sm text-gray-600">Kvot: {quotaData?.count || 1}</span>
+                      </div>
+                      <div className="flex items-center mt-1">
+                        <div className={`w-2 h-2 rounded-full mr-2 ${
+                          isAvailable ? 'bg-green-500' : 'bg-red-500'
+                        }`} />
+                        <span className="text-xs text-gray-500">
+                          {isAvailable ? 'Tillgänglig' : 'Ej tillgänglig längre'}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex items-center mt-1">
-                      <div className={`w-2 h-2 rounded-full mr-2 ${
-                        wildlifeStatus[animal.species] !== false ? 'bg-green-500' : 'bg-red-500'
-                      }`} />
-                      <span className="text-xs text-gray-500">
-                        {wildlifeStatus[animal.species] !== false ? 'Tillgänglig' : 'Ej tillgänglig längre'}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <button
-                    onClick={() => setWildlifeStatus(prev => ({
-                      ...prev,
-                      [animal.species]: !prev[animal.species]
-                    }))}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ml-4 ${
-                      wildlifeStatus[animal.species] !== false ? 'bg-green-500' : 'bg-red-500'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                        wildlifeStatus[animal.species] !== false ? 'translate-x-6' : 'translate-x-1'
+                    
+                    <button
+                      onClick={() => setWildlifeStatus(prev => ({
+                        ...prev,
+                        [displaySpecies]: !prev[displaySpecies]
+                      }))}
+                      className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ml-4 ${
+                        isAvailable ? 'bg-green-500' : 'bg-red-500'
                       }`}
-                    />
-                  </button>
-                </div>
-              )) || (
+                    >
+                      <span
+                        className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                          isAvailable ? 'translate-x-6' : 'translate-x-1'
+                        }`}
+                      />
+                    </button>
+                  </div>
+                );
+              }) || (
                 <div className="text-center py-4 text-gray-500">
                   <p className="text-sm">Inga tillåtna djur hittades</p>
                 </div>
@@ -296,10 +312,14 @@ export default function HuntLeaderAdmin() {
                 <button
                   onClick={() => {
                     const newStatus: {[key: string]: boolean} = {};
-                    (allowedWildlife as any)?.animals?.forEach((animal: any) => {
-                      newStatus[animal.species] = true;
-                    });
-                    setWildlifeStatus(newStatus);
+                    const animalQuotas = (allowedWildlife as any)?.animalQuotas;
+                    if (animalQuotas) {
+                      Object.keys(animalQuotas).forEach((species: string) => {
+                        const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+                        newStatus[displaySpecies] = true;
+                      });
+                      setWildlifeStatus(newStatus);
+                    }
                   }}
                   className="flex-1 p-2 bg-green-100 hover:bg-green-200 text-green-700 rounded-lg transition-colors text-sm font-medium"
                 >
@@ -308,10 +328,14 @@ export default function HuntLeaderAdmin() {
                 <button
                   onClick={() => {
                     const newStatus: {[key: string]: boolean} = {};
-                    (allowedWildlife as any)?.animals?.forEach((animal: any) => {
-                      newStatus[animal.species] = false;
-                    });
-                    setWildlifeStatus(newStatus);
+                    const animalQuotas = (allowedWildlife as any)?.animalQuotas;
+                    if (animalQuotas) {
+                      Object.keys(animalQuotas).forEach((species: string) => {
+                        const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+                        newStatus[displaySpecies] = false;
+                      });
+                      setWildlifeStatus(newStatus);
+                    }
                   }}
                   className="flex-1 p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg transition-colors text-sm font-medium"
                 >
