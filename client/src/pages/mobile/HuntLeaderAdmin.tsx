@@ -12,6 +12,7 @@ export default function HuntLeaderAdmin() {
   const [notification, setNotification] = useState<{message: string, participantName: string} | null>(null);
   const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string, messages: {sender: string, message: string, timestamp: Date}[]} | null>(null);
   const [wildlifeNotification, setWildlifeNotification] = useState<{message: string} | null>(null);
+  const [huntStartWarning, setHuntStartWarning] = useState<{show: boolean, notReadyHunters: string[]} | null>(null);
   
   // Session-specific participant data - in production this would come from API based on currentSession
   const sessionParticipants = {
@@ -92,6 +93,19 @@ export default function HuntLeaderAdmin() {
   }, [allowedWildlife]);
 
   const handleHuntStatusChange = (newStatus: 'waiting' | 'active' | 'ended') => {
+    // Check if trying to start hunt without all hunters ready
+    if (newStatus === 'active' && !allHuntersReady) {
+      const notReadyHunters = allParticipants
+        .filter(p => !p.isReady)
+        .map(p => `${p.name} (${p.pass})`);
+      
+      setHuntStartWarning({
+        show: true,
+        notReadyHunters
+      });
+      return; // Don't proceed with status change
+    }
+    
     setHuntStatus(newStatus);
     
     // When ending a hunt session, advance to next session if available
@@ -652,6 +666,64 @@ export default function HuntLeaderAdmin() {
                 className="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg transition-colors text-sm font-medium"
               >
                 Förstått
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Hunt Start Warning - Not All Hunters Ready */}
+      {huntStartWarning && huntStartWarning.show && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setHuntStartWarning(null)} />
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-red-600" style={{ fontFamily: 'Rockwell, serif' }}>
+                Varning - Kan ej starta jakt
+              </h3>
+              <button
+                onClick={() => setHuntStartWarning(null)}
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            <div className="flex items-start mb-4">
+              <Bell className="w-6 h-6 text-red-500 mr-3 mt-1 flex-shrink-0" />
+              <div>
+                <p className="text-sm font-medium text-gray-800 mb-2">
+                  Följande jägare har inte anlänt till sina pass:
+                </p>
+                <ul className="text-sm text-gray-700 space-y-1">
+                  {huntStartWarning.notReadyHunters.map((hunter, index) => (
+                    <li key={index} className="flex items-center">
+                      <div className="w-2 h-2 bg-red-500 rounded-full mr-2 flex-shrink-0" />
+                      {hunter}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="text-gray-600 text-sm mb-4">
+              Vänta tills alla jägare har rapporterat att de är på plats innan jakten startas för säkerheten.
+            </p>
+            <div className="flex justify-end space-x-3">
+              <button
+                onClick={() => setHuntStartWarning(null)}
+                className="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg transition-colors text-sm font-medium"
+              >
+                Avbryt
+              </button>
+              <button
+                onClick={() => {
+                  // Force start despite warning
+                  setHuntStartWarning(null);
+                  setHuntStatus('active');
+                  console.log('Hunt started despite not all hunters being ready - SAFETY OVERRIDE');
+                }}
+                className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors text-sm font-medium"
+              >
+                Starta ändå
               </button>
             </div>
           </div>
