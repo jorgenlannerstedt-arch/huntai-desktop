@@ -394,18 +394,21 @@ export default function HuntPassAssignment() {
             (propertyData.boundaryCoordinates && propertyData.boundaryCoordinates.length > 0) || 
             (propertyData.boundary_coordinates && propertyData.boundary_coordinates.length > 0)
           ) && (() => {
+            const coordinates = propertyData.boundaryCoordinates || propertyData.boundary_coordinates;
             console.log('🗺️ DEBUG: Rendering property boundaries on hunt pass assignment:', {
               showBoundaries,
-              hasCoordinates: !!(propertyData.boundaryCoordinates || propertyData.boundary_coordinates),
-              coordinatesLength: (propertyData.boundaryCoordinates || propertyData.boundary_coordinates || []).length
+              hasCoordinates: !!coordinates,
+              coordinatesLength: coordinates?.length,
+              firstFewCoords: coordinates?.slice(0, 3),
+              coordinateFormat: typeof coordinates?.[0]
             });
             return (
               <Polygon
                 positions={propertyData.boundaryCoordinates || propertyData.boundary_coordinates}
-                color="#f97316"
-                fillColor="#f97316"
-                weight={4}
-                fillOpacity={0.15}
+                color="#ff6600"
+                fillColor="#ff6600"
+                weight={5}
+                fillOpacity={0.25}
                 opacity={1.0}
               />
             );
