@@ -4902,7 +4902,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   });
 
   // Mobile map download request routes
-  app.post('/api/mobile-map-download/search', isAuthenticated, async (req: any, res) => {
+  app.post('/api/mobile-map-download/search', isMobileAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { searchTerm } = req.body;
@@ -4919,7 +4919,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
-  app.post('/api/mobile-map-download/request', isAuthenticated, async (req: any, res) => {
+  app.post('/api/mobile-map-download/request', isMobileAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const requestData = insertMapDownloadRequestSchema.parse({
@@ -4941,7 +4941,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
-  app.get('/api/mobile-map-download/requests', isAuthenticated, async (req: any, res) => {
+  app.get('/api/mobile-map-download/requests', isMobileAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       
