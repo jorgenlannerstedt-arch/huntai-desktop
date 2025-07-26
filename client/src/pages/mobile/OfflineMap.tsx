@@ -134,8 +134,6 @@ export default function OfflineMap() {
 
     setIsSearching(true);
     try {
-      console.log('Starting search for:', term.trim());
-      
       const response = await fetch('/api/mobile-map-download/search', {
         method: 'POST',
         body: JSON.stringify({ searchTerm: term.trim() }),
@@ -144,13 +142,9 @@ export default function OfflineMap() {
           'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X)'
         }
       });
-
-      console.log('API Response:', response);
-      console.log('API Response status:', response?.status, response?.ok);
       
       if (response && response.ok) {
         const data = await response.json();
-        console.log('Search response data:', data); // Debug log
         setSearchResults(data.properties || []);
       } else if (response) {
         const errorText = await response.text();
@@ -161,11 +155,7 @@ export default function OfflineMap() {
         setSearchResults([]);
       }
     } catch (error) {
-      console.error('Search error details:', error);
-      if (error instanceof Error) {
-        console.error('Error message:', error.message);
-        console.error('Error stack:', error.stack);
-      }
+      console.error('Search error:', error);
       setSearchResults([]);
     } finally {
       setIsSearching(false);
@@ -376,7 +366,6 @@ export default function OfflineMap() {
 
         {/* Search Results */}
         {searchTerm && (
-          console.log('Search term:', searchTerm, 'Results count:', searchResults.length, 'Is searching:', isSearching),
           <div>
             <h2 className="text-lg font-bold text-white mb-3" style={{ fontFamily: 'Rockwell, serif' }}>
               Sökresultat
@@ -390,18 +379,15 @@ export default function OfflineMap() {
               </div>
             ) : searchResults.length > 0 ? (
               <div className="space-y-3">
-                {searchResults.map((property) => {
-                  console.log('Rendering property:', property); // Debug log
-                  return (
-                    <HuntingPropertyCard
-                      key={property.id}
-                      property={property}
-                      onRequestAccess={handleRequestAccess}
-                      requestMessage={requestMessage}
-                      setRequestMessage={setRequestMessage}
-                    />
-                  );
-                })}
+                {searchResults.map((property) => (
+                  <HuntingPropertyCard
+                    key={property.id}
+                    property={property}
+                    onRequestAccess={handleRequestAccess}
+                    requestMessage={requestMessage}
+                    setRequestMessage={setRequestMessage}
+                  />
+                ))}
               </div>
             ) : searchTerm.length >= 2 ? (
               <div className="text-center py-8">
