@@ -14,7 +14,6 @@ import MenuLogo from '@assets/Figma/hbResurs 3.svg';
 import CammoBackground from '@assets/Figma/cammoResurs 1.svg';
 import RestBackground from '@assets/Figma/rest.jpg';
 import EndBackground from '@assets/Figma/end.jpg';
-import WarHornSound from '@assets/Figma/WAR HORN 4.wav';
 import DogTrackingOverlay from './DogTrackingOverlay';
 
 
@@ -110,18 +109,6 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
   }, []);
-
-  // Play war horn sound when hunt is terminated
-  useEffect(() => {
-    if (huntTerminated) {
-      console.log('🎺 Playing war horn sound for hunt termination');
-      const audio = new Audio(WarHornSound);
-      audio.volume = 0.8; // Set volume to 80%
-      audio.play().catch(error => {
-        console.error('Failed to play war horn sound:', error);
-      });
-    }
-  }, [huntTerminated]);
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
