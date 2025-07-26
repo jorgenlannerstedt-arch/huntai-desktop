@@ -108,15 +108,15 @@ export default function HuntQRCode() {
             <div className="space-y-2 text-sm text-gray-700">
               <div className="flex items-start space-x-2">
                 <span className="text-green-600 font-bold">•</span>
-                <span>Aktivera gästjägare för denna jakt</span>
+                <span>Gästjägare kan verifiera sin åtkomst</span>
               </div>
               <div className="flex items-start space-x-2">
                 <span className="text-blue-600 font-bold">•</span>
-                <span>Snabb åtkomst för jägare på listan</span>
+                <span>Registrerade jägare får snabb inloggning</span>
               </div>
               <div className="flex items-start space-x-2">
                 <span className="text-orange-600 font-bold">•</span>
-                <span>Öppnar Huntbase-appen direkt till jakten</span>
+                <span>Fungerar både i webbläsare och mobilapp</span>
               </div>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function HuntQRCode() {
             </div>
             <div className="flex justify-between">
               <span className="text-gray-300">Format:</span>
-              <span className="font-medium">Webbsäker URL</span>
+              <span className="font-medium">Universal länk</span>
             </div>
           </div>
         </div>
@@ -155,8 +155,8 @@ export default function HuntQRCode() {
                 Viktigt att veta
               </p>
               <p className="text-sm text-orange-600 mt-1">
-                Denna QR-kod är specifik för Huntbase och ska inte förväxlas med WeHunt-koder. 
-                Den öppnar en säker webbsida för åtkomst till jakten.
+                Universal QR-kod som fungerar både nu (webbläsare) och senare (mobilapp). 
+                Ska inte förväxlas med WeHunt-koder - detta är specifikt för Huntbase.
               </p>
             </div>
           </div>
@@ -174,8 +174,8 @@ export default function HuntQRCode() {
           <div className="space-y-3 text-sm text-white">
             <p>1. Ta en skärmbild av QR-koden ovan</p>
             <p>2. Skicka till jägare som behöver åtkomst</p>
-            <p>3. De skannar koden med Huntbase-appen</p>
-            <p>4. Automatisk verifiering och åtkomst ges</p>
+            <p>3. De skannar med kameran - öppnas i webbläsare</p>
+            <p>4. Efter app-lansering: öppnar mobilappen direkt</p>
           </div>
         </div>
       </div>

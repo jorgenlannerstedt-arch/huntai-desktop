@@ -2228,13 +2228,14 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     try {
       const { huntId } = req.params;
       
-      // Create a proper URL format that phones will recognize as a web link
-      // This prevents phones from trying to dial the timestamp as a phone number
+      // Universal URL that works both before and after native app launch
+      // Before native app: Opens web-based hunt verification
+      // After native app: Deep link opens native app or redirects to app store
       const baseUrl = getBaseUrl(req);
-      const huntAccessUrl = `${baseUrl}/hunt-access/huntbase-${huntId}-${Date.now().toString(36)}`;
+      const universalUrl = `${baseUrl}/jakt/${huntId}?source=qr&provider=huntbase`;
       
-      // Generate QR code with URL format
-      const qrCodeDataUrl = await QRCode.toDataURL(huntAccessUrl, {
+      // Generate QR code with universal URL format
+      const qrCodeDataUrl = await QRCode.toDataURL(universalUrl, {
         errorCorrectionLevel: 'M',
         type: 'image/png',
         quality: 0.92,
