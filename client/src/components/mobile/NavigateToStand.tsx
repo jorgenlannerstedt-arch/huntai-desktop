@@ -116,40 +116,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     enabled: true
   });
 
-  // Load hunting stands coordinates via mobile endpoint (bypasses auth)
-  const huntingStandsQuery = useQuery({
-    queryKey: ['/api/mobile-hunt/18/hunting-stands'], // Hunt ID 18, bypasses auth
-    queryFn: async () => {
-      console.log('🔧 CUSTOM QUERY: Fetching hunting stands for hunt 18...');
-      const response = await fetch('/api/mobile-hunt/18/hunting-stands', {
-        credentials: 'include',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json'
-        }
-      });
-      
-      console.log('🔧 RESPONSE STATUS:', response.status, response.statusText);
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('❌ QUERY ERROR:', response.status, errorText);
-        throw new Error(`HTTP ${response.status}: ${response.statusText} - ${errorText}`);
-      }
-      
-      const data = await response.json();
-      console.log('🔧 CUSTOM QUERY: Success! Received', data?.length || 0, 'stands');
-      console.log('🔧 FIRST FEW STANDS:', data?.slice(0, 3));
-      console.log('🔧 LOOKING FOR S2 STAND:', data?.find((s: any) => s.name === 'S2' || s.standName === 'S2'));
-      return data;
-    },
-    enabled: true,
-    staleTime: 1000 * 60 * 5, // 5 minutes
+  // Load hunting stands coordinates using standard TanStack Query approach
+  const { data: huntingStands, isLoading: standsLoading, error: standsError } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/hunting-stands'],
+    staleTime: 0,
+    cacheTime: 0,
     retry: 3,
     retryDelay: 1000
   });
-  
-  const { data: huntingStands, isLoading: standsLoading, error: standsError } = huntingStandsQuery;
+
 
   // Load allowed wildlife data for this hunt
   const { data: allowedWildlife } = useQuery({
@@ -165,15 +140,25 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     console.log('  - Data:', huntingStands);
     console.log('  - Data type:', typeof huntingStands);
     console.log('  - Is array:', Array.isArray(huntingStands));
-    console.log('  - Query status:', huntingStandsQuery.status);
-    console.log('  - Fetch status:', huntingStandsQuery.fetchStatus);
     if (Array.isArray(huntingStands)) {
       console.log('  - Length:', huntingStands.length);
       console.log('🔧 ✅ API DATA SUCCESSFULLY LOADED');
+      
+      // Check for S2 in various formats
+      const s2Variants = huntingStands.filter((s: any) => 
+        s.name === 'S2' || s.name === '2' || s.standName === 'S2' || s.id === 2
+      );
+      console.log('🔧 S2 VARIANTS FOUND:', s2Variants);
+      
+      if (s2Variants.length > 0) {
+        console.log('✅ S2 STAND FOUND:', s2Variants[0]);
+      } else {
+        console.log('❌ S2 NOT FOUND. Sample stands:', huntingStands.slice(0, 5).map(s => ({ name: s.name, id: s.id })));
+      }
     } else {
       console.log('  - Length: not an array');
     }
-  }, [huntingStands, standsLoading, standsError, huntingStandsQuery.status, huntingStandsQuery.fetchStatus]);
+  }, [huntingStands, standsLoading, standsError]);
 
   // Hunt data from real hunt invitation system (Magnus Svensson's authentic assignments)
   const [currentHunt, setCurrentHunt] = useState({
@@ -304,12 +289,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     if (huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0) {
       console.log('🔧 PROCESSING', huntingStands.length, 'hunting stands from API');
       
-      // Check for S2 first - hunting stands are stored as numbers, not "S2"
-      const s2Stand = huntingStands.find((stand: any) => stand.name === '2'); // S2 = stand "2" in database
+      // Check for S2 in all possible formats
+      const s2Stand = huntingStands.find((stand: any) => 
+        stand.name === 'S2' || stand.name === '2' || stand.standName === 'S2' || stand.id === 2
+      );
       if (s2Stand) {
-        console.log('🎯 FOUND S2 (stand "2") in hunting stands:', s2Stand);
+        console.log('🎯 FOUND S2 in hunting stands:', s2Stand);
+        console.log('🎯 S2 coordinates:', { lat: s2Stand.latitude, lng: s2Stand.longitude });
       } else {
-        console.log('❌ S2 (stand "2") NOT FOUND in hunting stands. Available stands:', huntingStands.slice(0, 10).map((s: any) => s.name));
+        console.log('❌ S2 NOT FOUND in hunting stands. Available stand names:', huntingStands.slice(0, 10).map((s: any) => s.name));
+        console.log('❌ Sample stands with IDs:', huntingStands.slice(0, 5).map((s: any) => ({ id: s.id, name: s.name })));
       }
       
       huntingStands.forEach((stand: any) => {
