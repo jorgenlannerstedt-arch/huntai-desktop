@@ -557,7 +557,7 @@ export default function HuntLeaderAdmin() {
 
             <button 
               onClick={handleOpenPassManagement}
-              className="w-full py-4 px-3 bg-orange-500 hover:bg-orange-600 text-white border border-orange-500 rounded-lg transition-colors text-left flex items-center justify-between"
+              className="w-full py-4 px-3 bg-white hover:bg-gray-50 text-black border border-black rounded-lg transition-colors text-left flex items-center justify-between"
             >
               <span className="text-sm font-semibold">Hantera passfördelning</span>
               <div className="flex items-center space-x-2">
