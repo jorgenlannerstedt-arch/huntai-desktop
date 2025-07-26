@@ -178,6 +178,46 @@ SESSION_SECRET=...
 6. **Database Integration**: Connect all components to production database with proper API endpoints for participant tracking
 7. **Hunt Status Integration**: Connect Jaktstatus buttons (Inväntar start/Starta jakt/Avsluta jakt) to actual participant communication system with API calls, real-time notifications, and automatic screen navigation for all hunters based on hunt leader's status changes
 
+### Native App Shot Detection Implementation
+
+**CRITICAL FOR NATIVE APP:** Replace web-based microphone detection with privacy-friendly, battery-efficient native approaches:
+
+#### Recommended Hybrid Detection System
+1. **Primary Detection - Accelerometer/Gyroscope Recoil**:
+   - Detects weapon recoil vibration patterns when hunter fires
+   - Low-power sensors run continuously without battery drain
+   - Privacy-safe (no audio recording, only motion data)
+   - High accuracy for detecting hunter's own shots
+   - Platform APIs: iOS Core Motion, Android SensorManager
+
+2. **Secondary Detection - Sound Level Monitoring**:
+   - Monitors decibel levels only (no audio recording/storage)
+   - Triggers on sudden loud noise spikes (>120dB gunshot threshold)
+   - Battery efficient compared to full microphone analysis
+   - Detects nearby hunter shots within safety radius
+   - Privacy-compliant (volume data only, no audio content)
+
+3. **Fallback - Manual Confirmation**:
+   - Large physical button for reliable manual shot reporting
+   - Glove-compatible interface design
+   - 100% accuracy when used by hunter
+   - Minimal battery impact
+
+4. **Haptic Feedback System**:
+   - Vibration patterns confirm detection events
+   - Self-shot pattern: 400-200-400-200-400ms
+   - Other hunter pattern: 200-100-200ms
+   - Critical for hunting environments where audio alerts inappropriate
+
+#### Technical Implementation Notes
+- **iOS**: Use Core Motion for accelerometer data, AVAudioSession for sound level monitoring
+- **Android**: SensorManager for motion detection, AudioManager for volume level tracking
+- **Cross-Platform**: React Native sensors library with native module extensions
+- **Battery Optimization**: Implement smart detection scheduling during active hunt periods
+- **Privacy Compliance**: No audio recording, only motion and volume level data processing
+
+This ensures reliable shot detection without privacy concerns or excessive battery drain during day-long hunting sessions.
+
 This ensures the native app launches with authentic, real-time data instead of demonstration values used in the web prototype.
 
 ## Changelog
