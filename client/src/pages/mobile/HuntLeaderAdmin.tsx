@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, X, Send, Sunset } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Shield, ChevronDown, ChevronUp, MessageCircle, X, Send, Sunset, Zap, AlertTriangle } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -1131,6 +1131,23 @@ export default function HuntLeaderAdmin() {
                         const statusText = newStatus ? 'tillåten' : 'ej längre tillåten';
                         const message = `${displaySpecies} är nu ${statusText} att jaga.`;
                         setWildlifeNotification({ message });
+                        
+                        // Store wildlife notification for all hunters to receive
+                        if (!newStatus) { // Only send notification when prey becomes not allowed
+                          const wildlifeAlert = {
+                            id: Date.now().toString(),
+                            message: `Viktigt meddelande från jaktledaren: ${message}`,
+                            species: displaySpecies,
+                            timestamp: new Date().toISOString(),
+                            type: 'wildlife_not_allowed'
+                          };
+                          localStorage.setItem('wildlifeAlert', JSON.stringify(wildlifeAlert));
+                          
+                          // Also store for each individual hunter (production would use API)
+                          ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström', 'Lars Andersson', 'Per Nilsson'].forEach(hunter => {
+                            localStorage.setItem(`wildlifeAlert_${hunter}`, JSON.stringify(wildlifeAlert));
+                          });
+                        }
                         
                         // Auto-dismiss notification after 4 seconds
                         setTimeout(() => {

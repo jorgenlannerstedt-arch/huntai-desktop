@@ -37,6 +37,7 @@ import SimpleMobileTest from "@/components/mobile/simple-mobile-test";
 import MapboxTest from "@/components/mobile/MapboxTest";
 import MapboxHuntingTest from "@/pages/mapbox-hunting-test";
 import NavigateToStandPage from "@/pages/navigate-to-stand";
+import NavigateToStandTest from "@/components/mobile/NavigateToStandTest";
 import AdvancedDogTest from "@/pages/advanced-dog-test";
 import DemoActiveHunt from "@/pages/demo-active-hunt";
 
@@ -56,7 +57,7 @@ function Router() {
     <Switch>
       {/* Unauthenticated routes - no auth hook calls */}
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={NavigateToStandPage} />
+      <Route path="/mobile" component={NavigateToStandTest} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/test-tracking">

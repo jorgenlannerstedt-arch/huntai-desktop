@@ -67,6 +67,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
   const [targetPassName, setTargetPassName] = useState<string | null>(null);
   
+  // Wildlife alert state for hunt leader notifications
+  const [wildlifeAlert, setWildlifeAlert] = useState<{
+    id: string;
+    message: string;
+    species: string;
+    timestamp: string;
+    type: string;
+  } | null>(null);
+  
   // Menu state
   const [menuOpen, setMenuOpen] = useState(false);
   const [doNotDisturbMode, setDoNotDisturbMode] = useState(false);
@@ -126,47 +135,56 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Helper function to determine if this is the last såt of the last day
   const isLastSatOfLastDay = () => {
-    if (!currentHunt.assignedStands || currentHunt.assignedStands.length === 0) {
+    try {
+      if (!currentHunt?.assignedStands || currentHunt.assignedStands.length === 0) {
+        return false;
+      }
+
+      // Get all unique days
+      const uniqueDays = Array.from(new Set(currentHunt.assignedStands.map((s: any) => s.day || 1))).sort();
+      const lastDay = Math.max(...uniqueDays);
+      
+      // Get all passes for the last day
+      const passesForLastDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === lastDay);
+      
+      // Check if we're on the last day and this is the last pass
+      const isOnLastDay = currentHunt.currentDay === lastDay;
+      const isLastPassOfDay = currentHunt.currentPassIndex === passesForLastDay.length - 1;
+      
+      console.log('🎺 WAR HORN CHECK:', {
+        currentDay: currentHunt.currentDay,
+        lastDay,
+        currentPassIndex: currentHunt.currentPassIndex,
+        passesForLastDay: passesForLastDay.length,
+        isOnLastDay,
+        isLastPassOfDay,
+        isLastSat: isOnLastDay && isLastPassOfDay
+      });
+
+      return isOnLastDay && isLastPassOfDay;
+    } catch (error) {
+      console.error('Error in isLastSatOfLastDay:', error);
       return false;
     }
-
-    // Get all unique days
-    const uniqueDays = Array.from(new Set(currentHunt.assignedStands.map((s: any) => s.day || 1))).sort();
-    const lastDay = Math.max(...uniqueDays);
-    
-    // Get all passes for the last day
-    const passesForLastDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === lastDay);
-    
-    // Check if we're on the last day and this is the last pass
-    const isOnLastDay = currentHunt.currentDay === lastDay;
-    const isLastPassOfDay = currentHunt.currentPassIndex === passesForLastDay.length - 1;
-    
-    console.log('🎺 WAR HORN CHECK:', {
-      currentDay: currentHunt.currentDay,
-      lastDay,
-      currentPassIndex: currentHunt.currentPassIndex,
-      passesForLastDay: passesForLastDay.length,
-      isOnLastDay,
-      isLastPassOfDay,
-      isLastSat: isOnLastDay && isLastPassOfDay
-    });
-
-    return isOnLastDay && isLastPassOfDay;
   };
 
   // Play war horn sound only when the last såt on the last day is terminated
   useEffect(() => {
-    if (huntTerminated && isLastSatOfLastDay()) {
-      console.log('🎺 Playing war horn sound - LAST SÅT OF LAST DAY terminated!');
-      const audio = new Audio(WarHornSound);
-      audio.volume = 0.8; // Set volume to 80%
-      audio.play().catch(error => {
-        console.error('Failed to play war horn sound:', error);
-      });
-    } else if (huntTerminated) {
-      console.log('🎺 Hunt terminated, but not last såt of last day - no war horn');
+    try {
+      if (huntTerminated && isLastSatOfLastDay()) {
+        console.log('🎺 Playing war horn sound - LAST SÅT OF LAST DAY terminated!');
+        const audio = new Audio(WarHornSound);
+        audio.volume = 0.8; // Set volume to 80%
+        audio.play().catch(error => {
+          console.error('Failed to play war horn sound:', error);
+        });
+      } else if (huntTerminated) {
+        console.log('🎺 Hunt terminated, but not last såt of last day - no war horn');
+      }
+    } catch (error) {
+      console.error('Error in war horn effect:', error);
     }
-  }, [huntTerminated, currentHunt.currentDay, currentHunt.currentPassIndex, currentHunt.assignedStands]);
+  }, [huntTerminated, currentHunt?.currentDay, currentHunt?.currentPassIndex, currentHunt?.assignedStands]);
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
@@ -1137,6 +1155,48 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       setWarningManuallyDismissed(false); // Reset dismissal when out of range
     }
   }, [userLocation, activeMode, warningManuallyDismissed, sleepMode]);
+
+  // Check for wildlife alerts from hunt leader
+  useEffect(() => {
+    const checkForWildlifeAlert = () => {
+      try {
+        // Check for individual hunter alert (in production, this would be from API)
+        const hunterName = 'Magnus Svensson'; // In production, get from authenticated user
+        const alertKey = `wildlifeAlert_${hunterName}`;
+        const alertData = localStorage.getItem(alertKey);
+        
+        if (alertData) {
+          const alert = JSON.parse(alertData);
+          setWildlifeAlert(alert);
+        }
+      } catch (error) {
+        console.error('Error checking wildlife alert:', error);
+      }
+    };
+    
+    // Check immediately
+    checkForWildlifeAlert();
+    
+    // Check every 2 seconds for new alerts
+    const interval = setInterval(checkForWildlifeAlert, 2000);
+    
+    return () => clearInterval(interval);
+  }, []);
+  
+  // Handle wildlife alert confirmation
+  const confirmWildlifeAlert = () => {
+    if (wildlifeAlert) {
+      // Remove the alert for this hunter
+      const hunterName = 'Magnus Svensson';
+      const alertKey = `wildlifeAlert_${hunterName}`;
+      localStorage.removeItem(alertKey);
+      
+      // Clear the local state
+      setWildlifeAlert(null);
+      
+      console.log(`Wildlife alert confirmed by ${hunterName}: ${wildlifeAlert.message}`);
+    }
+  };
 
   console.log('🔧 NavigateToStand component reaching return statement');
   
@@ -2149,6 +2209,43 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             >
               Tryck för att visa aktivitet
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Wildlife Alert Popup from Hunt Leader */}
+      {wildlifeAlert && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[9999] px-4">
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                Viktigt meddelande
+              </h3>
+              <div className="flex items-center">
+                <AlertTriangle className="w-5 h-5 text-red-500 mr-1" />
+                <span className="text-xs text-gray-500">Jaktledare</span>
+              </div>
+            </div>
+            
+            <div className="mb-6">
+              <p className="text-gray-700 leading-relaxed text-sm">
+                {wildlifeAlert.message}
+              </p>
+              <div className="mt-3 text-xs text-gray-500">
+                Tid: {new Date(wildlifeAlert.timestamp).toLocaleTimeString('sv-SE', { 
+                  hour: '2-digit', 
+                  minute: '2-digit' 
+                })}
+              </div>
+            </div>
+            
+            <button
+              onClick={confirmWildlifeAlert}
+              className="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition-colors"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              Jag bekräftar
+            </button>
           </div>
         </div>
       )}

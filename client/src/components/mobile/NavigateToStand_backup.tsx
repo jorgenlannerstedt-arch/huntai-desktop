@@ -1,0 +1,1 @@
+// Backup of original NavigateToStand component - kept for reference
