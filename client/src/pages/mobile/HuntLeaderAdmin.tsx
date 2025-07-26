@@ -679,7 +679,7 @@ export default function HuntLeaderAdmin() {
           <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-red-600" style={{ fontFamily: 'Rockwell, serif' }}>
-                Varning - Kan ej starta jakt
+                Varning
               </h3>
               <button
                 onClick={() => setHuntStartWarning(null)}
