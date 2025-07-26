@@ -1,4 +1,4 @@
-import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, ChevronDown, ChevronUp, MessageCircle, X } from 'lucide-react';
+import { ChevronLeft, Users, Settings, Bell, MapPin, Zap, ChevronDown, ChevronUp, MessageCircle, X, Send } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
@@ -8,6 +8,7 @@ export default function HuntLeaderAdmin() {
   const [showHunterDetails, setShowHunterDetails] = useState(false);
   const [showAllParticipants, setShowAllParticipants] = useState(false);
   const [notification, setNotification] = useState<{message: string, participantName: string} | null>(null);
+  const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string, messages: {sender: string, message: string, timestamp: Date}[]} | null>(null);
   
   // Mock data for hunter readiness status - in production this would come from API
   const huntersReady = 3; // Number of hunters who have reported ready at their pass
@@ -87,12 +88,39 @@ export default function HuntLeaderAdmin() {
   };
 
   const handleSendMessage = (participantName: string) => {
-    const message = prompt(`Skicka meddelande till ${participantName}:`);
-    if (message && message.trim()) {
-      // In production, this would send via API
-      setNotification({ message: message.trim(), participantName });
-      console.log(`Message sent to ${participantName}: ${message}`);
-    }
+    // Open chat window for this participant
+    setChatWindow({
+      open: true,
+      participant: participantName,
+      messages: [] // In production, load existing messages from API
+    });
+    
+    // Scroll to chat window after a brief delay to ensure it's rendered
+    setTimeout(() => {
+      const chatElement = document.getElementById('chat-window');
+      if (chatElement) {
+        chatElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 100);
+  };
+
+  const handleSendChatMessage = (message: string) => {
+    if (!chatWindow || !message.trim()) return;
+    
+    const newMessage = {
+      sender: 'Jaktledare',
+      message: message.trim(),
+      timestamp: new Date()
+    };
+    
+    setChatWindow(prev => prev ? {
+      ...prev,
+      messages: [...prev.messages, newMessage]
+    } : null);
+    
+    // In production, send message via API and show notification to participant
+    setNotification({ message: message.trim(), participantName: chatWindow.participant });
+    console.log(`Message sent to ${chatWindow.participant}: ${message}`);
   };
 
   return (
@@ -315,6 +343,78 @@ export default function HuntLeaderAdmin() {
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* Chat Window */}
+            {chatWindow && chatWindow.open && (
+              <div id="chat-window" className="mt-4 bg-white rounded-lg border shadow-sm">
+                <div className="flex items-center justify-between p-4 border-b">
+                  <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                    Chat med {chatWindow.participant}
+                  </h3>
+                  <button
+                    onClick={() => setChatWindow(null)}
+                    className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+                  >
+                    <X className="w-5 h-5 text-gray-500" />
+                  </button>
+                </div>
+                
+                <div className="h-64 overflow-y-auto p-4 space-y-3">
+                  {chatWindow.messages.length === 0 ? (
+                    <div className="text-center text-gray-500 py-8">
+                      <MessageCircle className="w-8 h-8 mx-auto mb-2 text-gray-300" />
+                      <p className="text-sm">Ingen tidigare konversation</p>
+                      <p className="text-xs text-gray-400">Skriv ett meddelande nedan för att starta chatten</p>
+                    </div>
+                  ) : (
+                    chatWindow.messages.map((msg, index) => (
+                      <div key={index} className={`flex ${msg.sender === 'Jaktledare' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-xs px-3 py-2 rounded-lg ${
+                          msg.sender === 'Jaktledare' 
+                            ? 'bg-blue-500 text-white' 
+                            : 'bg-gray-200 text-gray-800'
+                        }`}>
+                          <p className="text-sm">{msg.message}</p>
+                          <p className={`text-xs mt-1 ${
+                            msg.sender === 'Jaktledare' ? 'text-blue-100' : 'text-gray-500'
+                          }`}>
+                            {msg.timestamp.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+                
+                <div className="p-4 border-t">
+                  <div className="flex space-x-2">
+                    <input
+                      type="text"
+                      placeholder="Skriv ditt meddelande..."
+                      className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          handleSendChatMessage(e.currentTarget.value);
+                          e.currentTarget.value = '';
+                        }
+                      }}
+                    />
+                    <button
+                      onClick={(e) => {
+                        const input = e.currentTarget.parentElement?.querySelector('input') as HTMLInputElement;
+                        if (input) {
+                          handleSendChatMessage(input.value);
+                          input.value = '';
+                        }
+                      }}
+                      className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors flex items-center justify-center"
+                    >
+                      <Send className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
