@@ -23,14 +23,17 @@ export default function HuntLeaderAdmin() {
     { name: 'Per Nilsson', pass: 'S15', distance: 180, isReady: false }
   ];
 
-  // Mock data for all participants (hunters and hundförare)
+  // Mock data for all participants (hunters and hundförare) - sorted by role, then alphabetically by first name
   const allParticipants = [
-    { name: 'Magnus Svensson', role: 'Skytt', pass: 'S2', distance: 0, isReady: true },
-    { name: 'Lars Andersson', role: 'Hundförare', pass: 'S12', distance: 0, isReady: true },
-    { name: 'Erik Johansson', role: 'Skytt', pass: 'T5', distance: 0, isReady: true },
+    // Skytt - alphabetical by first name
     { name: 'Anna Lindström', role: 'Skytt', pass: 'S8', distance: 250, isReady: false },
+    { name: 'Erik Johansson', role: 'Skytt', pass: 'T5', distance: 0, isReady: true },
+    { name: 'Magnus Svensson', role: 'Skytt', pass: 'S2', distance: 0, isReady: true },
     { name: 'Per Nilsson', role: 'Skytt', pass: 'S15', distance: 180, isReady: false },
+    // Hundförare - alphabetical by first name
+    { name: 'Lars Andersson', role: 'Hundförare', pass: 'S12', distance: 0, isReady: true },
     { name: 'Sven Karlsson', role: 'Hundförare', pass: 'T1', distance: 0, isReady: true },
+    // Drev - alphabetical by first name
     { name: 'Maria Gustafsson', role: 'Drev', pass: 'S20', distance: 420, isReady: false }
   ];
 
