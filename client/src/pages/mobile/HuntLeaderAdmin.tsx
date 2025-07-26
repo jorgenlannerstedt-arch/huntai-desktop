@@ -9,6 +9,7 @@ export default function HuntLeaderAdmin() {
   const [showAllParticipants, setShowAllParticipants] = useState(false);
   const [notification, setNotification] = useState<{message: string, participantName: string} | null>(null);
   const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string, messages: {sender: string, message: string, timestamp: Date}[]} | null>(null);
+  const [wildlifeNotification, setWildlifeNotification] = useState<{message: string} | null>(null);
   
   // Mock data for hunter readiness status - in production this would come from API
   const huntersReady = 3; // Number of hunters who have reported ready at their pass
@@ -480,10 +481,26 @@ export default function HuntLeaderAdmin() {
                     </div>
                     
                     <button
-                      onClick={() => setWildlifeStatus(prev => ({
-                        ...prev,
-                        [displaySpecies]: !prev[displaySpecies]
-                      }))}
+                      onClick={() => {
+                        const newStatus = !isAvailable;
+                        setWildlifeStatus(prev => ({
+                          ...prev,
+                          [displaySpecies]: newStatus
+                        }));
+                        
+                        // Send notification to all hunters about wildlife status change
+                        const statusText = newStatus ? 'tillåten' : 'ej längre tillåten';
+                        const message = `${displaySpecies} är nu ${statusText} att jaga.`;
+                        setWildlifeNotification({ message });
+                        
+                        // Auto-dismiss notification after 4 seconds
+                        setTimeout(() => {
+                          setWildlifeNotification(null);
+                        }, 4000);
+                        
+                        // In production, this would send API request to notify all participants
+                        console.log(`Wildlife status changed: ${message}`);
+                      }}
                       className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ml-4 ${
                         isAvailable ? 'bg-green-500' : 'bg-red-500'
                       }`}
@@ -535,6 +552,44 @@ export default function HuntLeaderAdmin() {
                 className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors text-sm font-medium"
               >
                 Stäng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Wildlife Status Change Notification to All Hunters */}
+      {wildlifeNotification && (
+        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
+          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setWildlifeNotification(null)} />
+          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
+                Från Jaktledaren
+              </h3>
+              <button
+                onClick={() => setWildlifeNotification(null)}
+                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <X className="w-5 h-5 text-gray-500" />
+              </button>
+            </div>
+            <div className="flex items-center mb-4">
+              <Zap className="w-6 h-6 text-yellow-500 mr-3" />
+              <div>
+                <p className="text-sm font-medium text-gray-800">Tillåtet vilt uppdaterat</p>
+                <p className="text-xs text-gray-500">Viktigt meddelande till alla jägare</p>
+              </div>
+            </div>
+            <p className="text-gray-700 mb-4 leading-relaxed">
+              {wildlifeNotification.message}
+            </p>
+            <div className="flex justify-end">
+              <button
+                onClick={() => setWildlifeNotification(null)}
+                className="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg transition-colors text-sm font-medium"
+              >
+                Förstått
               </button>
             </div>
           </div>
