@@ -97,6 +97,53 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     }
   }, []);
 
+  // Wildlife notification listener - checks localStorage for hunt leader notifications
+  useEffect(() => {
+    const checkForWildlifeAlerts = () => {
+      const hunterName = 'Magnus Svensson';
+      const alertKey = `wildlifeAlert_${hunterName}`;
+      const alertData = localStorage.getItem(alertKey);
+      
+      if (alertData && !wildlifeAlert) {
+        try {
+          const alert = JSON.parse(alertData);
+          console.log('🚨 Wildlife alert received from hunt leader:', alert);
+          
+          // Trigger vibration for wildlife alert
+          if (navigator.vibrate) {
+            // Strong vibration pattern for critical wildlife alert: long-short-long-short-long
+            navigator.vibrate([800, 200, 800, 200, 800]);
+            console.log('🔔 Wildlife alert vibration triggered');
+          }
+          
+          setWildlifeAlert(alert);
+        } catch (error) {
+          console.error('Error parsing wildlife alert:', error);
+        }
+      }
+    };
+
+    // Check immediately
+    checkForWildlifeAlerts();
+
+    // Listen for storage changes
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key?.startsWith('wildlifeAlert_')) {
+        checkForWildlifeAlerts();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also check periodically (in case both tabs are on same domain)
+    const interval = setInterval(checkForWildlifeAlerts, 2000);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, [wildlifeAlert]);
+
   // Force re-check for selected pass when component becomes visible (handles navigation back from pass selection)
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -184,7 +231,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     } catch (error) {
       console.error('Error in war horn effect:', error);
     }
-  }, [huntTerminated, currentHunt?.currentDay, currentHunt?.currentPassIndex, currentHunt?.assignedStands]);
+  }, [huntTerminated]);
 
   // Load hunt assignment data from actual hunt invitation system
   const { data: huntAssignments, isLoading: assignmentsLoading } = useQuery({
@@ -1165,8 +1212,17 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         const alertKey = `wildlifeAlert_${hunterName}`;
         const alertData = localStorage.getItem(alertKey);
         
-        if (alertData) {
+        if (alertData && !wildlifeAlert) {
           const alert = JSON.parse(alertData);
+          console.log('🚨 Wildlife alert received from hunt leader:', alert);
+          
+          // Trigger vibration for wildlife alert
+          if (navigator.vibrate) {
+            // Strong vibration pattern for critical wildlife alert: long-short-long-short-long
+            navigator.vibrate([800, 200, 800, 200, 800]);
+            console.log('🔔 Wildlife alert vibration triggered');
+          }
+          
           setWildlifeAlert(alert);
         }
       } catch (error) {
@@ -1186,6 +1242,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   // Handle wildlife alert confirmation
   const confirmWildlifeAlert = () => {
     if (wildlifeAlert) {
+      // Trigger confirmation vibration
+      if (navigator.vibrate) {
+        // Short confirmation vibration: two quick pulses
+        navigator.vibrate([100, 50, 100]);
+        console.log('🔔 Confirmation vibration triggered');
+      }
+      
       // Remove the alert for this hunter
       const hunterName = 'Magnus Svensson';
       const alertKey = `wildlifeAlert_${hunterName}`;

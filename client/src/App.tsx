@@ -57,7 +57,7 @@ function Router() {
     <Switch>
       {/* Unauthenticated routes - no auth hook calls */}
       <Route path="/guest-access/:qrCode" component={GuestAccess} />
-      <Route path="/mobile" component={NavigateToStandTest} />
+      <Route path="/mobile" component={NavigateToStandPage} />
       <Route path="/mobile-showcase" component={MobileShowcase} />
       <Route path="/hunt-navigation-test" component={HuntNavigationTest} />
       <Route path="/test-tracking">
