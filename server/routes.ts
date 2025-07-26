@@ -2041,13 +2041,22 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         return res.status(404).json({ error: "Hunt invitation not found" });
       }
       
+      // Extract allowed animals from animalQuotas if allowedAnimals is null
+      let allowedAnimals = invitation.allowedAnimals || [];
+      const animalQuotas = invitation.animalQuotas || {};
+      
+      // If allowedAnimals is empty but animalQuotas has data, extract from quotas
+      if (allowedAnimals.length === 0 && typeof animalQuotas === 'object' && animalQuotas !== null) {
+        allowedAnimals = Object.keys(animalQuotas);
+      }
+      
       // Return allowed animals and hunt info
       res.json({
         huntTitle: invitation.title,
         huntDate: invitation.huntDate,
         propertyName: invitation.property?.name || "Ok채nd egendom",
-        allowedAnimals: invitation.allowedAnimals || [],
-        animalQuotas: invitation.animalQuotas || {}
+        allowedAnimals: allowedAnimals,
+        animalQuotas: animalQuotas
       });
     } catch (error) {
       console.error("Error fetching allowed wildlife:", error);

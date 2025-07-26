@@ -23,10 +23,10 @@ export default function AllowedWildlife() {
   // Species category mapping for proper categorization
   const getSpeciesCategory = (species: string): 'Klövvilt' | 'Småvilt' | 'Rovdjur' | 'Fågel' => {
     const categories = {
-      'Klövvilt': ['Älg', 'Rådjur', 'Vildsvin', 'Dovhjort', 'Kronhjort', 'Rendjur'],
-      'Småvilt': ['Hare', 'Kanin', 'Ekorre', 'Bäver', 'Grävling', 'Mård'],
-      'Rovdjur': ['Räv', 'Varg', 'Björn', 'Lo', 'Järv', 'Katt'],
-      'Fågel': ['Orrtupp', 'Tjäder', 'Ripa', 'Gråtrut', 'Kråka', 'Skata', 'Duva', 'Fasantupp', 'Rapphöna']
+      'Klövvilt': ['Älg', 'älg', 'Rådjur', 'rådjur', 'Vildsvin', 'vildsvin', 'Dovhjort', 'dovhjort', 'Kronhjort', 'kronhjort', 'Rendjur', 'rendjur'],
+      'Småvilt': ['Hare', 'hare', 'Kanin', 'kanin', 'Ekorre', 'ekorre', 'Bäver', 'bäver', 'Grävling', 'grävling', 'Mård', 'mård'],
+      'Rovdjur': ['Räv', 'räv', 'Varg', 'varg', 'Björn', 'björn', 'Lo', 'lo', 'Järv', 'järv', 'Katt', 'katt'],
+      'Fågel': ['Orrtupp', 'orrtupp', 'Tjäder', 'tjäder', 'Ripa', 'ripa', 'Gråtrut', 'gråtrut', 'Kråka', 'kråka', 'Skata', 'skata', 'Duva', 'duva', 'Fasantupp', 'fasantupp', 'Rapphöna', 'rapphöna']
     };
     
     for (const [category, speciesList] of Object.entries(categories)) {
@@ -34,20 +34,28 @@ export default function AllowedWildlife() {
         return category as 'Klövvilt' | 'Småvilt' | 'Rovdjur' | 'Fågel';
       }
     }
-    return 'Småvilt'; // Default fallback
+    return 'Klövvilt'; // Default fallback since älg is most common
   };
 
   // Get hunting season info for species
   const getHuntingSeason = (species: string): string => {
     const seasons: Record<string, string> = {
       'Älg': '1 sep - 31 jan',
-      'Rådjur': '1 aug - 31 jan', 
+      'älg': '1 sep - 31 jan',
+      'Rådjur': '1 aug - 31 jan',
+      'rådjur': '1 aug - 31 jan', 
       'Vildsvin': 'Helår',
+      'vildsvin': 'Helår',
       'Hare': '1 sep - 28 feb',
+      'hare': '1 sep - 28 feb',
       'Räv': 'Helår',
+      'räv': 'Helår',
       'Orrtupp': '25 aug - 30 nov',
+      'orrtupp': '25 aug - 30 nov',
       'Tjäder': '25 aug - 30 nov',
-      'Gråtrut': '1 aug - 28 feb'
+      'tjäder': '25 aug - 30 nov',
+      'Gråtrut': '1 aug - 28 feb',
+      'gråtrut': '1 aug - 28 feb'
     };
     return seasons[species] || 'Kontrollera lokala bestämmelser';
   };
@@ -56,13 +64,21 @@ export default function AllowedWildlife() {
   const getHuntingMethods = (species: string): string[] => {
     const methods: Record<string, string[]> = {
       'Älg': ['Drev', 'Skylt', 'Lockjakt'],
+      'älg': ['Drev', 'Skylt', 'Lockjakt'],
       'Rådjur': ['Skylt', 'Smygjakt', 'Drev'],
+      'rådjur': ['Skylt', 'Smygjakt', 'Drev'],
       'Vildsvin': ['Drev', 'Skylt', 'Smygjakt'],
+      'vildsvin': ['Drev', 'Skylt', 'Smygjakt'],
       'Hare': ['Drev', 'Skylt', 'Med hund'],
+      'hare': ['Drev', 'Skylt', 'Med hund'],
       'Räv': ['Skylt', 'Med hund', 'Fälla'],
+      'räv': ['Skylt', 'Med hund', 'Fälla'],
       'Orrtupp': ['Skylt', 'Med hund'],
+      'orrtupp': ['Skylt', 'Med hund'],
       'Tjäder': ['Skylt', 'Med hund'],
-      'Gråtrut': ['Skylt']
+      'tjäder': ['Skylt', 'Med hund'],
+      'Gråtrut': ['Skylt'],
+      'gråtrut': ['Skylt']
     };
     return methods[species] || ['Skylt'];
   };
@@ -76,13 +92,15 @@ export default function AllowedWildlife() {
   // Convert hunt invitation data to wildlife data format
   const wildlifeData: WildlifeData[] = huntData?.allowedAnimals?.map((species: string) => {
     const quota = huntData.animalQuotas?.[species];
+    // Capitalize species name for display
+    const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
     return {
-      species,
+      species: displaySpecies,
       category: getSpeciesCategory(species),
       huntingSeason: getHuntingSeason(species),
       quota: quota?.count || undefined,
       huntingMethod: getHuntingMethods(species),
-      bagLimit: quota?.details || 'Enligt jaktinbjudan',
+      bagLimit: quota?.count ? `Max ${quota.count} djur enligt licens` : 'Enligt jaktinbjudan',
       specialRules: quota?.details?.includes('skydd') ? quota.details : undefined
     };
   }) || [];
