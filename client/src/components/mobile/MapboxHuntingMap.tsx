@@ -896,10 +896,27 @@ export default function MapboxHuntingMap({
     if (!map.current) return;
     
     console.log('🎯 Starting zoom sequence: showing entire hunting area first');
+    console.log('🎯 ZOOM SAFETY CHECK - bergvikProperty.boundary:', bergvikProperty.boundary);
     
     // Calculate bounds of entire Bergvik property using boundary coordinates
     const coordinates = bergvikProperty.boundary;
-    if (coordinates.length === 0) return;
+    if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
+      console.log('🎯 No boundary coordinates available - using S2 as center point');
+      // Use S2 coordinates as fallback center point with appropriate zoom
+      if (passLocation) {
+        map.current.jumpTo({
+          center: [passLocation.lng, passLocation.lat],
+          zoom: 15
+        });
+      } else {
+        // Use known Bergvik center coordinates
+        map.current.jumpTo({
+          center: [18.385824, 59.2788], // S2 coordinates as center
+          zoom: 14
+        });
+      }
+      return;
+    }
     
     const bounds = new mapboxgl.LngLatBounds();
     coordinates.forEach(coord => {
