@@ -188,7 +188,7 @@ export default function HuntLeaderAdmin() {
               </span>
               <button
                 onClick={() => setShowHunterDetails(!showHunterDetails)}
-                className="flex items-center px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 font-medium transition-colors"
+                className="flex items-center px-4 py-2 text-black hover:text-gray-600 font-medium transition-colors"
               >
                 Visa status
                 {showHunterDetails ? (
