@@ -515,12 +515,12 @@ export default function MapboxHuntingMap({
         `))
         .addTo(map.current!);
       
-      // Set z-index for Hundförare to be above regular hunters but below overlays
+      // Set z-index for Hundförare to be above regular hunters but below navigation elements
       const markerDomElement = marker.getElement();
       if (participant.role === 'Hundförare') {
-        markerDomElement.style.zIndex = '2'; // Higher than hunters
+        markerDomElement.style.zIndex = '15'; // Higher than hunters but below navigation
       } else {
-        markerDomElement.style.zIndex = '1'; // Standard hunter z-index
+        markerDomElement.style.zIndex = '10'; // Standard hunter z-index below navigation
       }
 
       // Add text label below hunter marker (controlled by showLabels - same as rings)
@@ -559,12 +559,12 @@ export default function MapboxHuntingMap({
           .setLngLat([participant.longitude, participant.latitude])
           .addTo(map.current!);
         
-        // Set z-index for labels to match their corresponding markers
+        // Set z-index for labels to match their corresponding markers but stay below navigation
         const labelDomElement = labelMarker.getElement();
         if (participant.role === 'Hundförare') {
-          labelDomElement.style.zIndex = '4'; // Higher than hunter labels
+          labelDomElement.style.zIndex = '16'; // Higher than hunter labels but below navigation
         } else {
-          labelDomElement.style.zIndex = '3'; // Standard hunter label z-index
+          labelDomElement.style.zIndex = '11'; // Standard hunter label z-index below navigation
         }
       }
     });
@@ -602,9 +602,9 @@ export default function MapboxHuntingMap({
       `))
       .addTo(map.current!);
     
-    // Set highest z-index for user position to always be on top
+    // Set user marker z-index below navigation but above other markers
     const userMarkerDomElement = userMarker.getElement();
-    userMarkerDomElement.style.zIndex = '10'; // Higher than all hunter markers
+    userMarkerDomElement.style.zIndex = '25'; // Highest marker but below navigation (z-50)
   }, [userLocation]);
 
   // Actual Bergvik property data from database (complete boundary)
@@ -1075,7 +1075,7 @@ export default function MapboxHuntingMap({
       </div>
     `;
 
-    new mapboxgl.Marker(targetMarkerElement)
+    const targetMarker = new mapboxgl.Marker(targetMarkerElement)
       .setLngLat([targetLng, targetLat])
       .setPopup(new mapboxgl.Popup().setHTML(`
         <div class="p-2">
@@ -1084,6 +1084,10 @@ export default function MapboxHuntingMap({
         </div>
       `))
       .addTo(map.current!);
+    
+    // Set z-index for target marker below navigation
+    const targetMarkerDomElement = targetMarker.getElement();
+    targetMarkerDomElement.style.zIndex = '22'; // High priority but below navigation z-50
     
     console.log('🎯 Added target pass marker for:', targetPassName, 'at', targetLat, targetLng);
   }, []);
@@ -1173,7 +1177,7 @@ export default function MapboxHuntingMap({
           });
         }
 
-        new mapboxgl.Marker(passMarkerElement)
+        const marker = new mapboxgl.Marker(passMarkerElement)
           .setLngLat([stand.longitude, stand.latitude])
           .setPopup(new mapboxgl.Popup().setHTML(`
             <div class="p-2">
@@ -1183,6 +1187,10 @@ export default function MapboxHuntingMap({
             </div>
           `))
           .addTo(map.current!);
+        
+        // Set z-index to ensure markers stay below navigation (z-50) and menu elements
+        const markerDomElement = marker.getElement();
+        markerDomElement.style.zIndex = '20'; // Below navigation z-50 but above map content
       });
       console.log('🎯 All hunting stands visible - "S2" should be orange, "2" should be grey');
     }
