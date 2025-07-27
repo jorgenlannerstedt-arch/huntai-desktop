@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, Search, MapPin, Target } from 'lucide-react';
+import { ChevronLeft, Search, MapPin, Target, ChevronDown, ChevronUp } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Input } from '@/components/ui/input';
 import { useQuery } from '@tanstack/react-query';
@@ -29,6 +29,7 @@ export default function NewPassForm() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedPassId, setSelectedPassId] = useState<number | null>(null);
   const [selectedPass, setSelectedPass] = useState<Pass | null>(null);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   // Fetch all hunting stands from the system
   const { data: huntingStands } = useQuery({
@@ -140,19 +141,7 @@ export default function NewPassForm() {
     }
   };
 
-  const handleClearSelection = () => {
-    // Remove selected pass from localStorage
-    localStorage.removeItem('selectedPass');
-    setSelectedPassId(null);
-    
-    toast({
-      title: "Pass borttaget",
-      description: "Ditt tilldelade pass har tagits bort.",
-    });
-    
-    // Navigate back to main interface
-    setLocation('/navigate-to-stand');
-  };
+
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
@@ -167,82 +156,94 @@ export default function NewPassForm() {
         <h1 className="text-white text-lg font-medium">Sök pass</h1>
       </div>
 
-      {/* Search Bar */}
+      {/* Search Bar with Dropdown */}
       <div className="p-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 z-10" />
           <Input
             type="text"
             placeholder="Sök pass..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 bg-white text-black"
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setIsDropdownOpen(e.target.value.length > 0);
+            }}
+            onFocus={() => setIsDropdownOpen(searchTerm.length > 0)}
+            className="pl-10 pr-10 bg-white text-black"
           />
+          <button
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+          >
+            {isDropdownOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+          </button>
         </div>
-      </div>
 
-      {/* Pass List */}
-      <div className="px-4 pb-4">
-        <div className="bg-white rounded-lg overflow-hidden">
-          {filteredPasses.length === 0 ? (
-            <div className="p-4 text-center text-gray-500">
-              Inga pass hittades
-            </div>
-          ) : (
-            <div className="divide-y divide-gray-200">
-              {filteredPasses.map((pass) => (
-                <button
-                  key={pass.id}
-                  onClick={() => handlePassSelection(pass.id)}
-                  className={`w-full flex items-center justify-between p-4 hover:bg-gray-50 transition-colors text-left ${
-                    isPassTaken(pass.name) ? 'opacity-60' : ''
-                  }`}
-                  disabled={isPassTaken(pass.name)}
-                >
-                  <div className="flex-1">
-                    <div className={`font-medium text-black ${
-                      isPassTaken(pass.name) ? 'line-through text-gray-500' : ''
-                    }`}>
-                      {pass.name}
-                      {isPassTaken(pass.name) && (
-                        <span className="text-red-500 text-xs ml-2 no-underline">(upptaget)</span>
-                      )}
-                    </div>
-                    {pass.description && (
-                      <div className={`text-sm mt-1 ${
-                        isPassTaken(pass.name) ? 'line-through text-gray-400' : 'text-gray-600'
+        {/* Search Results Dropdown */}
+        {isDropdownOpen && (
+          <div className="mt-2 bg-white rounded-lg shadow-lg border border-gray-200 max-h-80 overflow-y-auto">
+            {filteredPasses.length === 0 ? (
+              <div className="p-4 text-center text-gray-500">
+                Inga pass hittades
+              </div>
+            ) : (
+              <div className="divide-y divide-gray-200">
+                {filteredPasses.map((pass) => (
+                  <button
+                    key={pass.id}
+                    onClick={() => {
+                      handlePassSelection(pass.id);
+                      setIsDropdownOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors text-left ${
+                      isPassTaken(pass.name) ? 'opacity-60' : ''
+                    }`}
+                  >
+                    <div className="flex-1">
+                      <div className={`font-medium text-black text-sm ${
+                        isPassTaken(pass.name) ? 'line-through text-gray-500' : ''
                       }`}>
-                        {pass.description}
+                        {pass.name}
+                        {isPassTaken(pass.name) && (
+                          <span className="text-red-500 text-xs ml-2 no-underline">(upptaget)</span>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div className="ml-4">
-                    <div 
-                      className={`w-6 h-6 rounded-full border-2 transition-colors ${
-                        isPassTaken(pass.name) 
-                          ? 'border-gray-300 bg-gray-200' 
-                          : selectedPassId === pass.id 
-                            ? 'bg-green-600 border-green-600' 
-                            : 'border-gray-300'
-                      }`}
-                    >
-                      {selectedPassId === pass.id && !isPassTaken(pass.name) && (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <div className="w-2 h-2 bg-white rounded-full"></div>
-                        </div>
-                      )}
-                      {isPassTaken(pass.name) && (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <div className="w-3 h-0.5 bg-gray-500 rounded"></div>
+                      {pass.description && (
+                        <div className={`text-xs mt-1 ${
+                          isPassTaken(pass.name) ? 'line-through text-gray-400' : 'text-gray-600'
+                        }`}>
+                          {pass.description}
                         </div>
                       )}
                     </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+                    <div className="ml-3">
+                      <div 
+                        className={`w-5 h-5 rounded-full border-2 transition-colors ${
+                          isPassTaken(pass.name) 
+                            ? 'border-gray-300 bg-gray-200' 
+                            : selectedPassId === pass.id 
+                              ? 'bg-green-600 border-green-600' 
+                              : 'border-gray-300'
+                        }`}
+                      >
+                        {selectedPassId === pass.id && !isPassTaken(pass.name) && (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                          </div>
+                        )}
+                        {isPassTaken(pass.name) && (
+                          <div className="w-full h-full flex items-center justify-center">
+                            <div className="w-2.5 h-0.5 bg-gray-500 rounded"></div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Two-Button Action Interface - appears when a pass is selected */}
@@ -256,31 +257,31 @@ export default function NewPassForm() {
               )}
             </div>
             
-            <div className="flex space-x-3">
-              {/* Visa på kartan button */}
+            <div className="flex space-x-2">
+              {/* Visa pass button */}
               <button
                 onClick={handleShowOnMap}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1.5 text-sm"
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
-                <MapPin className="w-5 h-5" />
-                <span>Visa på kartan</span>
+                <MapPin className="w-4 h-4" />
+                <span>Visa pass</span>
               </button>
               
-              {/* Gör till mitt pass button - disabled if pass is taken */}
+              {/* Välj pass button - disabled if pass is taken */}
               <button
                 onClick={handleMakeMyPass}
                 disabled={isPassTaken(selectedPass.name)}
-                className={`flex-1 font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2 ${
+                className={`flex-1 font-medium py-2 px-3 rounded-lg transition-colors flex items-center justify-center space-x-1.5 text-sm ${
                   isPassTaken(selectedPass.name)
                     ? 'bg-gray-400 cursor-not-allowed text-gray-600'
                     : 'bg-green-600 hover:bg-green-700 text-white'
                 }`}
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
-                <Target className="w-5 h-5" />
+                <Target className="w-4 h-4" />
                 <span>
-                  {isPassTaken(selectedPass.name) ? 'Pass upptaget' : 'Gör till mitt pass'}
+                  {isPassTaken(selectedPass.name) ? 'Pass upptaget' : 'Välj pass'}
                 </span>
               </button>
             </div>
@@ -288,16 +289,7 @@ export default function NewPassForm() {
         </div>
       )}
 
-      {/* Clear Selection Button */}
-      <div className="px-4 pb-6">
-        <button
-          onClick={handleClearSelection}
-          className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-colors"
-          style={{ fontFamily: 'Rockwell, serif' }}
-        >
-          Ångra tilldelat pass
-        </button>
-      </div>
+
     </div>
   );
 }
