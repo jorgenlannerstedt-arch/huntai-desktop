@@ -515,12 +515,12 @@ export default function MapboxHuntingMap({
         `))
         .addTo(map.current!);
       
-      // Set z-index for Hundförare to be above regular hunters but below navigation elements
+      // Set z-index for all hunters below mobile interface elements
       const markerDomElement = marker.getElement();
       if (participant.role === 'Hundförare') {
-        markerDomElement.style.zIndex = '15'; // Higher than hunters but below navigation
+        markerDomElement.style.zIndex = '4'; // Higher than hunters but well below interface
       } else {
-        markerDomElement.style.zIndex = '10'; // Standard hunter z-index below navigation
+        markerDomElement.style.zIndex = '3'; // Standard hunter z-index well below interface
       }
 
       // Add text label below hunter marker (controlled by showLabels - same as rings)
@@ -559,12 +559,12 @@ export default function MapboxHuntingMap({
           .setLngLat([participant.longitude, participant.latitude])
           .addTo(map.current!);
         
-        // Set z-index for labels to match their corresponding markers but stay below navigation
+        // Set z-index for labels below mobile interface elements
         const labelDomElement = labelMarker.getElement();
         if (participant.role === 'Hundförare') {
-          labelDomElement.style.zIndex = '16'; // Higher than hunter labels but below navigation
+          labelDomElement.style.zIndex = '6'; // Higher than hunter labels but below interface
         } else {
-          labelDomElement.style.zIndex = '11'; // Standard hunter label z-index below navigation
+          labelDomElement.style.zIndex = '5'; // Standard hunter label z-index below interface
         }
       }
     });
@@ -581,6 +581,7 @@ export default function MapboxHuntingMap({
     // Create user marker (blue dot for Magnus)
     const userMarkerElement = document.createElement('div');
     userMarkerElement.className = 'user-location-marker';
+    userMarkerElement.style.zIndex = '8'; // Explicit z-index below mobile interface
     userMarkerElement.innerHTML = `
       <div style="
         background-color: #3b82f6;
@@ -602,9 +603,9 @@ export default function MapboxHuntingMap({
       `))
       .addTo(map.current!);
     
-    // Set user marker z-index below navigation but above other markers
+    // Set user marker z-index below mobile interface but above other markers
     const userMarkerDomElement = userMarker.getElement();
-    userMarkerDomElement.style.zIndex = '25'; // Highest marker but below navigation (z-50)
+    userMarkerDomElement.style.zIndex = '8'; // Highest marker but well below interface elements
   }, [userLocation]);
 
   // Actual Bergvik property data from database (complete boundary)
@@ -1045,6 +1046,7 @@ export default function MapboxHuntingMap({
     // Create distinctive target pass marker (larger, red color)
     const targetMarkerElement = document.createElement('div');
     targetMarkerElement.className = 'target-pass-marker';
+    targetMarkerElement.style.zIndex = '7'; // Explicit z-index below mobile interface
     targetMarkerElement.innerHTML = `
       <div style="
         width: 24px;
@@ -1085,9 +1087,9 @@ export default function MapboxHuntingMap({
       `))
       .addTo(map.current!);
     
-    // Set z-index for target marker below navigation
+    // Set z-index for target marker below mobile interface
     const targetMarkerDomElement = targetMarker.getElement();
-    targetMarkerDomElement.style.zIndex = '22'; // High priority but below navigation z-50
+    targetMarkerDomElement.style.zIndex = '7'; // High priority but well below interface elements
     
     console.log('🎯 Added target pass marker for:', targetPassName, 'at', targetLat, targetLng);
   }, []);
@@ -1149,6 +1151,7 @@ export default function MapboxHuntingMap({
         passMarkerElement.className = 'assigned-pass-marker hunting-stand-marker';
         passMarkerElement.setAttribute('data-stand-id', stand.id.toString());
         passMarkerElement.style.cursor = 'pointer';
+        passMarkerElement.style.zIndex = '5'; // Explicit z-index below mobile interface
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
             <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
@@ -1188,9 +1191,9 @@ export default function MapboxHuntingMap({
           `))
           .addTo(map.current!);
         
-        // Set z-index to ensure markers stay below navigation (z-50) and menu elements
+        // Set z-index to ensure markers stay below navigation and mobile interface elements
         const markerDomElement = marker.getElement();
-        markerDomElement.style.zIndex = '20'; // Below navigation z-50 but above map content
+        markerDomElement.style.zIndex = '5'; // Well below navigation z-50 and mobile interface
       });
       console.log('🎯 All hunting stands visible - "S2" should be orange, "2" should be grey');
     }
