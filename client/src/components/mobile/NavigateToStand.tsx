@@ -381,6 +381,31 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
           console.error('Error parsing storage change for selectedPass:', error);
         }
       }
+      
+      // Handle "Visa på kartan" - show pass on map without making it the active target
+      if (e.key === 'viewPassOnMap' && e.newValue) {
+        try {
+          const passData = JSON.parse(e.newValue);
+          console.log('🗺️ Storage changed - showing pass on map:', passData.name);
+          
+          // Find the pass location and center map on it
+          if (huntingStands && Array.isArray(huntingStands)) {
+            const matchingStand = huntingStands.find((stand: any) => stand.name === passData.name);
+            if (matchingStand) {
+              const passLocation = { lat: matchingStand.latitude, lng: matchingStand.longitude };
+              console.log('🗺️ Centering map on pass:', passData.name, passLocation);
+              
+              // Set target pass location to center map on the selected pass for viewing
+              setTargetPassLocation(passLocation);
+              
+              // Clear the viewPassOnMap after use
+              localStorage.removeItem('viewPassOnMap');
+            }
+          }
+        } catch (error) {
+          console.error('Error parsing viewPassOnMap storage change:', error);
+        }
+      }
     };
 
     window.addEventListener('storage', handleStorageChange);

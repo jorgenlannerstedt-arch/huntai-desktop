@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, Search } from 'lucide-react';
+import { ChevronLeft, Search, MapPin, Target } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Input } from '@/components/ui/input';
 import { useQuery } from '@tanstack/react-query';
@@ -28,6 +28,7 @@ export default function NewPassForm() {
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedPassId, setSelectedPassId] = useState<number | null>(null);
+  const [selectedPass, setSelectedPass] = useState<Pass | null>(null);
 
   // Fetch all hunting stands from the system
   const { data: huntingStands } = useQuery({
@@ -75,20 +76,56 @@ export default function NewPassForm() {
   );
 
   const handlePassSelection = (passId: number) => {
-    setSelectedPassId(passId);
-    const selectedPass = allPasses.find(p => p.id === passId);
+    // Don't allow selection of taken passes
+    const pass = allPasses.find(p => p.id === passId);
+    if (pass && isPassTaken(pass.name)) {
+      return;
+    }
+
+    if (selectedPassId === passId) {
+      // Deselect if clicking the same pass
+      setSelectedPassId(null);
+      setSelectedPass(null);
+    } else {
+      setSelectedPassId(passId);
+      setSelectedPass(pass || null);
+    }
+  };
+
+  // Handle "Visa på kartan" - show selected pass on map
+  const handleShowOnMap = () => {
     if (selectedPass) {
-      // Store selected pass in localStorage for persistence
-      localStorage.setItem('selectedPass', JSON.stringify({
-        id: selectedPass.id,
+      // Store the pass to view on map (not as assigned pass)
+      localStorage.setItem('viewPassOnMap', JSON.stringify({
         name: selectedPass.name,
-        description: selectedPass.description
+        id: selectedPass.id
       }));
       
       toast({
-        title: "Pass valt",
-        description: `Du har valt pass: ${selectedPass.name}`,
+        title: "Visar pass på kartan",
+        description: `${selectedPass.name} visas nu på kartan`,
       });
+      
+      // Navigate back to main interface which will show the pass
+      setLocation('/navigate-to-stand');
+    }
+  };
+
+  // Handle "Gör till mitt pass" - make selected pass the active navigation target
+  const handleMakeMyPass = () => {
+    if (selectedPass) {
+      // Store the selected pass as the user's active pass
+      localStorage.setItem('selectedPass', JSON.stringify({
+        name: selectedPass.name,
+        id: selectedPass.id
+      }));
+      
+      toast({
+        title: "Pass tilldelat",
+        description: `${selectedPass.name} är nu ditt aktiva pass`,
+      });
+      
+      // Navigate back to main interface which will start navigation to this pass
       setLocation('/navigate-to-stand');
     }
   };
@@ -197,6 +234,42 @@ export default function NewPassForm() {
           )}
         </div>
       </div>
+
+      {/* Two-Button Action Interface - appears when a pass is selected */}
+      {selectedPass && (
+        <div className="px-4 pb-4">
+          <div className="bg-white rounded-lg p-4 mb-4">
+            <div className="text-center mb-3">
+              <h3 className="font-medium text-black text-lg">{selectedPass.name}</h3>
+              {selectedPass.description && (
+                <p className="text-gray-600 text-sm mt-1">{selectedPass.description}</p>
+              )}
+            </div>
+            
+            <div className="flex space-x-3">
+              {/* Visa på kartan button */}
+              <button
+                onClick={handleShowOnMap}
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                <MapPin className="w-5 h-5" />
+                <span>Visa på kartan</span>
+              </button>
+              
+              {/* Gör till mitt pass button */}
+              <button
+                onClick={handleMakeMyPass}
+                className="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2"
+                style={{ fontFamily: 'Rockwell, serif' }}
+              >
+                <Target className="w-5 h-5" />
+                <span>Gör till mitt pass</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Clear Selection Button */}
       <div className="px-4 pb-6">
