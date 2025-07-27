@@ -1,4 +1,4 @@
-import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff } from 'lucide-react';
+import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Eye, EyeOff, MapPin, Mountain, Sun, Satellite, MessageCircle, Target, AlertTriangle, Volume2, Plus, Camera, Download, List, Moon as MoonIcon, QrCode, Settings, Speaker, Ear, Headphones, Radio, Zap, WifiOff, Search } from 'lucide-react';
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
@@ -2015,7 +2015,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               >
                 <div className="flex items-center space-x-3">
                   <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                    <Plus className="w-5 h-5 text-gray-700" />
+                    <Search className="w-5 h-5 text-gray-700" />
                   </div>
                   <span 
                     className="text-base text-white"
