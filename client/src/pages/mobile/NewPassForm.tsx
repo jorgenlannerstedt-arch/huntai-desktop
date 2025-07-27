@@ -4,9 +4,8 @@ import { useLocation } from 'wouter';
 import { Input } from '@/components/ui/input';
 import { useQuery } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import mapboxgl from 'mapbox-gl';
+import 'mapbox-gl/dist/mapbox-gl.css';
 
 interface Pass {
   id: number;
@@ -26,35 +25,8 @@ interface Participant {
   }>;
 }
 
-// Fix leaflet default icon paths
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
-
-// Create custom icons for passes
-const availablePassIcon = L.divIcon({
-  className: 'custom-pass-marker',
-  html: '<div style="background: #16a34a; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.3);"></div>',
-  iconSize: [16, 16],
-  iconAnchor: [8, 8]
-});
-
-const takenPassIcon = L.divIcon({
-  className: 'custom-pass-marker',
-  html: '<div style="background: #dc2626; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.3);"></div>',
-  iconSize: [16, 16],
-  iconAnchor: [8, 8]
-});
-
-const selectedPassIcon = L.divIcon({
-  className: 'custom-pass-marker',
-  html: '<div style="background: #2563eb; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>',
-  iconSize: [22, 22],
-  iconAnchor: [11, 11]
-});
+// Set Mapbox access token
+mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 
 export default function NewPassForm() {
   const [, setLocation] = useLocation();
@@ -63,7 +35,9 @@ export default function NewPassForm() {
   const [selectedPassId, setSelectedPassId] = useState<number | null>(null);
   const [selectedPass, setSelectedPass] = useState<Pass | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const mapRef = useRef<L.Map | null>(null);
+  const mapRef = useRef<mapboxgl.Map | null>(null);
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const markersRef = useRef<{ [key: string]: mapboxgl.Marker }>({});
 
   // Fetch all hunting stands from the system
   const { data: huntingStands } = useQuery({
@@ -127,12 +101,92 @@ export default function NewPassForm() {
     }
   };
 
+  // Initialize Mapbox map
+  useEffect(() => {
+    if (!mapContainerRef.current || mapRef.current) return;
+
+    mapRef.current = new mapboxgl.Map({
+      container: mapContainerRef.current,
+      style: 'mapbox://styles/mapbox/outdoors-v12',
+      center: [17.1511, 60.7282], // Bergvik area center (lng, lat)
+      zoom: 12
+    });
+
+    return () => {
+      if (mapRef.current) {
+        mapRef.current.remove();
+        mapRef.current = null;
+      }
+    };
+  }, []);
+
+  // Update markers when data changes
+  useEffect(() => {
+    if (!mapRef.current || !huntingStands || !Array.isArray(huntingStands)) return;
+
+    // Clear existing markers
+    Object.values(markersRef.current).forEach(marker => marker.remove());
+    markersRef.current = {};
+
+    // Add markers for all hunting stands
+    huntingStands.forEach((stand: any) => {
+      const isTaken = isPassTaken(stand.name);
+      const isSelected = selectedPassId === stand.id;
+      
+      // Create marker element
+      const el = document.createElement('div');
+      el.className = 'custom-mapbox-marker';
+      el.style.width = isSelected ? '22px' : '16px';
+      el.style.height = isSelected ? '22px' : '16px';
+      el.style.borderRadius = '50%';
+      el.style.border = isSelected ? '3px solid white' : '2px solid white';
+      el.style.boxShadow = '0 2px 6px rgba(0,0,0,0.4)';
+      el.style.cursor = 'pointer';
+      
+      if (isSelected) {
+        el.style.backgroundColor = '#2563eb';
+      } else if (isTaken) {
+        el.style.backgroundColor = '#dc2626';
+      } else {
+        el.style.backgroundColor = '#16a34a';
+      }
+
+      // Add click handler
+      el.addEventListener('click', () => {
+        handlePassSelection(stand.id);
+        centerMapOnPass({ id: stand.id, name: stand.name, description: stand.description });
+      });
+
+      // Create marker
+      const marker = new mapboxgl.Marker(el)
+        .setLngLat([stand.longitude, stand.latitude])
+        .setPopup(new mapboxgl.Popup({ offset: 25 })
+          .setHTML(`
+            <div style="text-align: center;">
+              <h4 style="font-weight: 600; color: black; margin-bottom: 4px;">${stand.name}</h4>
+              ${stand.description ? `<p style="color: #666; font-size: 14px; margin-bottom: 4px;">${stand.description}</p>` : ''}
+              ${isTaken ? '<p style="color: #dc2626; font-size: 12px; font-weight: 600;">(Upptaget)</p>' : ''}
+            </div>
+          `));
+      
+      if (mapRef.current) {
+        marker.addTo(mapRef.current);
+      }
+
+      markersRef.current[stand.id] = marker;
+    });
+  }, [huntingStands, selectedPassId, participants]);
+
   // Center map on a specific pass
   const centerMapOnPass = (pass: Pass) => {
     if (mapRef.current && huntingStands && Array.isArray(huntingStands)) {
       const stand = huntingStands.find((s: any) => s.name === pass.name);
       if (stand) {
-        mapRef.current.setView([stand.latitude, stand.longitude], 16);
+        mapRef.current.flyTo({
+          center: [stand.longitude, stand.latitude],
+          zoom: 16,
+          speed: 1.2
+        });
       }
     }
   };
@@ -283,63 +337,13 @@ export default function NewPassForm() {
         )}
       </div>
 
-      {/* Map showing all passes */}
+      {/* Mapbox map showing all passes */}
       <div className="px-4 pb-4">
         <div className="bg-white rounded-lg overflow-hidden" style={{ height: '400px' }}>
-          {huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0 ? (
-            <MapContainer
-              center={[60.7282, 17.1511]} // Bergvik area center
-              zoom={12}
-              style={{ height: '100%', width: '100%' }}
-              ref={mapRef}
-            >
-              <TileLayer
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              />
-              {huntingStands.map((stand: any) => {
-                const isTaken = isPassTaken(stand.name);
-                const isSelected = selectedPassId === stand.id;
-                
-                let icon = availablePassIcon;
-                if (isSelected) {
-                  icon = selectedPassIcon;
-                } else if (isTaken) {
-                  icon = takenPassIcon;
-                }
-                
-                return (
-                  <Marker
-                    key={stand.id}
-                    position={[stand.latitude, stand.longitude]}
-                    icon={icon}
-                    eventHandlers={{
-                      click: () => {
-                        handlePassSelection(stand.id);
-                        centerMapOnPass({ id: stand.id, name: stand.name, description: stand.description });
-                      }
-                    }}
-                  >
-                    <Popup>
-                      <div className="text-center">
-                        <h4 className="font-medium text-black">{stand.name}</h4>
-                        {stand.description && (
-                          <p className="text-gray-600 text-sm mt-1">{stand.description}</p>
-                        )}
-                        {isTaken && (
-                          <p className="text-red-600 text-xs mt-1 font-medium">(Upptaget)</p>
-                        )}
-                      </div>
-                    </Popup>
-                  </Marker>
-                );
-              })}
-            </MapContainer>
-          ) : (
-            <div className="h-full flex items-center justify-center text-gray-500">
-              Laddar karta...
-            </div>
-          )}
+          <div 
+            ref={mapContainerRef}
+            style={{ height: '100%', width: '100%' }}
+          />
         </div>
       </div>
 
