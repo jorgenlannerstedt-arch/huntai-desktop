@@ -114,6 +114,16 @@ export default function NewPassForm() {
   // Handle "Gör till mitt pass" - make selected pass the active navigation target
   const handleMakeMyPass = () => {
     if (selectedPass) {
+      // Check if the pass is already taken by another hunter
+      if (isPassTaken(selectedPass.name)) {
+        toast({
+          title: "Pass upptaget",
+          description: `${selectedPass.name} är redan tilldelat en annan jägare`,
+          variant: "destructive"
+        });
+        return;
+      }
+      
       // Store the selected pass as the user's active pass
       localStorage.setItem('selectedPass', JSON.stringify({
         name: selectedPass.name,
@@ -257,14 +267,21 @@ export default function NewPassForm() {
                 <span>Visa på kartan</span>
               </button>
               
-              {/* Gör till mitt pass button */}
+              {/* Gör till mitt pass button - disabled if pass is taken */}
               <button
                 onClick={handleMakeMyPass}
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2"
+                disabled={isPassTaken(selectedPass.name)}
+                className={`flex-1 font-medium py-3 px-4 rounded-lg transition-colors flex items-center justify-center space-x-2 ${
+                  isPassTaken(selectedPass.name)
+                    ? 'bg-gray-400 cursor-not-allowed text-gray-600'
+                    : 'bg-green-600 hover:bg-green-700 text-white'
+                }`}
                 style={{ fontFamily: 'Rockwell, serif' }}
               >
                 <Target className="w-5 h-5" />
-                <span>Gör till mitt pass</span>
+                <span>
+                  {isPassTaken(selectedPass.name) ? 'Pass upptaget' : 'Gör till mitt pass'}
+                </span>
               </button>
             </div>
           </div>
