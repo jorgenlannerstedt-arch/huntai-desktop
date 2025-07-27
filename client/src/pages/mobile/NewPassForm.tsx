@@ -39,15 +39,26 @@ export default function NewPassForm() {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<{ [key: string]: mapboxgl.Marker }>({});
 
-  // Fetch all hunting stands from the system
+  // Get hunt ID from URL or context (for now using 18, but should be dynamic)
+  // TODO: Make this dynamic - extract from URL params, localStorage, or hunt context
+  // Different hunt invitations will have different properties and hunting stands
+  const huntId = 18;
+
+  // Fetch hunt invitation details to get property info
+  const { data: huntInvitation } = useQuery({
+    queryKey: ['/api/mobile-hunt', huntId, 'invitation-details'],
+    enabled: true
+  });
+
+  // Fetch hunting stands for the specific property from the hunt invitation
   const { data: huntingStands } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/hunting-stands'],
+    queryKey: ['/api/mobile-hunt', huntId, 'hunting-stands'],
     enabled: true
   });
 
   // Fetch hunt participants to check assigned passes
   const { data: participants } = useQuery({
-    queryKey: ['/api/mobile-hunt/18/participants'],
+    queryKey: ['/api/mobile-hunt', huntId, 'participants'],
     enabled: true
   });
 
@@ -105,10 +116,11 @@ export default function NewPassForm() {
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
+    // Default center - will be updated when hunting stands load
     mapRef.current = new mapboxgl.Map({
       container: mapContainerRef.current,
       style: 'mapbox://styles/mapbox/outdoors-v12',
-      center: [17.1511, 60.7282], // Bergvik area center (lng, lat)
+      center: [17.1511, 60.7282], // Default center, will be adjusted to property
       zoom: 12
     });
 
@@ -120,6 +132,36 @@ export default function NewPassForm() {
     };
   }, []);
 
+  // Calculate map center from hunting stands
+  const calculateMapCenter = (stands: any[]) => {
+    if (!stands || stands.length === 0) return [17.1511, 60.7282]; // Default fallback
+    
+    const avgLng = stands.reduce((sum, stand) => sum + stand.longitude, 0) / stands.length;
+    const avgLat = stands.reduce((sum, stand) => sum + stand.latitude, 0) / stands.length;
+    
+    return [avgLng, avgLat];
+  };
+
+  // Update map center and bounds when hunting stands load
+  useEffect(() => {
+    if (!mapRef.current || !huntingStands || !Array.isArray(huntingStands) || huntingStands.length === 0) return;
+
+    // Calculate center point from all hunting stands
+    const center = calculateMapCenter(huntingStands);
+    
+    // Create bounds that include all hunting stands
+    const bounds = new mapboxgl.LngLatBounds();
+    huntingStands.forEach((stand: any) => {
+      bounds.extend([stand.longitude, stand.latitude]);
+    });
+
+    // Fit map to bounds with padding
+    mapRef.current.fitBounds(bounds, {
+      padding: 50,
+      maxZoom: 14
+    });
+  }, [huntingStands]);
+
   // Update markers when data changes
   useEffect(() => {
     if (!mapRef.current || !huntingStands || !Array.isArray(huntingStands)) return;
@@ -128,7 +170,7 @@ export default function NewPassForm() {
     Object.values(markersRef.current).forEach(marker => marker.remove());
     markersRef.current = {};
 
-    // Add markers for all hunting stands
+    // Add markers for all hunting stands from the current hunt invitation property
     huntingStands.forEach((stand: any) => {
       const isTaken = isPassTaken(stand.name);
       const isSelected = selectedPassId === stand.id;
