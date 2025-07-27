@@ -2005,7 +2005,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
             {/* Menu Items List */}
             <div className="divide-y divide-gray-400 px-3 pt-4">
-              {/* 1. Ange ett nytt pass */}
+              {/* 1. Sök pass */}
               <button
                 onClick={() => {
                   setMenuOpen(false);
@@ -2021,7 +2021,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                     className="text-base text-white"
                     style={{ fontFamily: 'Rockwell, serif' }}
                   >
-                    Ange ett nytt pass
+                    Sök pass
                   </span>
                 </div>
                 <ChevronRight className="w-5 h-5 text-gray-300" />

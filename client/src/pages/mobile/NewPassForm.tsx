@@ -117,7 +117,7 @@ export default function NewPassForm() {
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
-        <h1 className="text-white text-lg font-medium">Ange ett nytt pass</h1>
+        <h1 className="text-white text-lg font-medium">Sök pass</h1>
       </div>
 
       {/* Search Bar */}
