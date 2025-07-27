@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, Search, MapPin, Target, ChevronDown, ChevronUp } from 'lucide-react';
 import { useLocation } from 'wouter';
 import { Input } from '@/components/ui/input';
 import { useQuery } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 interface Pass {
   id: number;
@@ -23,6 +26,36 @@ interface Participant {
   }>;
 }
 
+// Fix leaflet default icon paths
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
+
+// Create custom icons for passes
+const availablePassIcon = L.divIcon({
+  className: 'custom-pass-marker',
+  html: '<div style="background: #16a34a; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.3);"></div>',
+  iconSize: [16, 16],
+  iconAnchor: [8, 8]
+});
+
+const takenPassIcon = L.divIcon({
+  className: 'custom-pass-marker',
+  html: '<div style="background: #dc2626; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 1px 3px rgba(0,0,0,0.3);"></div>',
+  iconSize: [16, 16],
+  iconAnchor: [8, 8]
+});
+
+const selectedPassIcon = L.divIcon({
+  className: 'custom-pass-marker',
+  html: '<div style="background: #2563eb; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.4);"></div>',
+  iconSize: [22, 22],
+  iconAnchor: [11, 11]
+});
+
 export default function NewPassForm() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -30,6 +63,7 @@ export default function NewPassForm() {
   const [selectedPassId, setSelectedPassId] = useState<number | null>(null);
   const [selectedPass, setSelectedPass] = useState<Pass | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const mapRef = useRef<L.Map | null>(null);
 
   // Fetch all hunting stands from the system
   const { data: huntingStands } = useQuery({
@@ -93,22 +127,25 @@ export default function NewPassForm() {
     }
   };
 
-  // Handle "Visa på kartan" - show selected pass on map
+  // Center map on a specific pass
+  const centerMapOnPass = (pass: Pass) => {
+    if (mapRef.current && huntingStands && Array.isArray(huntingStands)) {
+      const stand = huntingStands.find((s: any) => s.name === pass.name);
+      if (stand) {
+        mapRef.current.setView([stand.latitude, stand.longitude], 16);
+      }
+    }
+  };
+
+  // Handle "Visa pass" - center map on selected pass
   const handleShowOnMap = () => {
     if (selectedPass) {
-      // Store the pass to view on map (not as assigned pass)
-      localStorage.setItem('viewPassOnMap', JSON.stringify({
-        name: selectedPass.name,
-        id: selectedPass.id
-      }));
+      centerMapOnPass(selectedPass);
       
       toast({
-        title: "Visar pass på kartan",
+        title: "Pass centrerat på kartan",
         description: `${selectedPass.name} visas nu på kartan`,
       });
-      
-      // Navigate back to main interface which will show the pass
-      setLocation('/navigate-to-stand');
     }
   };
 
@@ -244,6 +281,66 @@ export default function NewPassForm() {
             )}
           </div>
         )}
+      </div>
+
+      {/* Map showing all passes */}
+      <div className="px-4 pb-4">
+        <div className="bg-white rounded-lg overflow-hidden" style={{ height: '400px' }}>
+          {huntingStands && Array.isArray(huntingStands) && huntingStands.length > 0 ? (
+            <MapContainer
+              center={[60.7282, 17.1511]} // Bergvik area center
+              zoom={12}
+              style={{ height: '100%', width: '100%' }}
+              ref={mapRef}
+            >
+              <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              />
+              {huntingStands.map((stand: any) => {
+                const isTaken = isPassTaken(stand.name);
+                const isSelected = selectedPassId === stand.id;
+                
+                let icon = availablePassIcon;
+                if (isSelected) {
+                  icon = selectedPassIcon;
+                } else if (isTaken) {
+                  icon = takenPassIcon;
+                }
+                
+                return (
+                  <Marker
+                    key={stand.id}
+                    position={[stand.latitude, stand.longitude]}
+                    icon={icon}
+                    eventHandlers={{
+                      click: () => {
+                        handlePassSelection(stand.id);
+                        centerMapOnPass({ id: stand.id, name: stand.name, description: stand.description });
+                      }
+                    }}
+                  >
+                    <Popup>
+                      <div className="text-center">
+                        <h4 className="font-medium text-black">{stand.name}</h4>
+                        {stand.description && (
+                          <p className="text-gray-600 text-sm mt-1">{stand.description}</p>
+                        )}
+                        {isTaken && (
+                          <p className="text-red-600 text-xs mt-1 font-medium">(Upptaget)</p>
+                        )}
+                      </div>
+                    </Popup>
+                  </Marker>
+                );
+              })}
+            </MapContainer>
+          ) : (
+            <div className="h-full flex items-center justify-center text-gray-500">
+              Laddar karta...
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Two-Button Action Interface - appears when a pass is selected */}
