@@ -333,6 +333,7 @@ interface MapboxHuntingMapProps {
   deviceOrientation?: number;
   hundforareData?: Array<{id: number; name: string; lat: number; lng: number; role: string}>;
   onMapReady?: (map: mapboxgl.Map) => void;
+  onPassClick?: (passId: number, passName: string) => void;
   showLabels?: boolean;
   mapStyle?: 'outdoors' | 'satellite' | 'light';
   isNavigatingToPass?: boolean;
@@ -354,6 +355,7 @@ export default function MapboxHuntingMap({
   userLocation, 
   deviceOrientation = 0,
   onMapReady,
+  onPassClick,
   showLabels: externalShowLabels = true,
   mapStyle: externalMapStyle = 'light',
   isNavigatingToPass = false,
@@ -1140,7 +1142,9 @@ export default function MapboxHuntingMap({
         }
         
         const passMarkerElement = document.createElement('div');
-        passMarkerElement.className = 'assigned-pass-marker';
+        passMarkerElement.className = 'assigned-pass-marker hunting-stand-marker';
+        passMarkerElement.setAttribute('data-stand-id', stand.id.toString());
+        passMarkerElement.style.cursor = 'pointer';
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
             <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
@@ -1159,6 +1163,15 @@ export default function MapboxHuntingMap({
             ">${stand.name}</div>
           </div>
         `;
+
+        // Add click handler for pass selection
+        if (onPassClick) {
+          passMarkerElement.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onPassClick(stand.id, stand.name);
+          });
+        }
 
         new mapboxgl.Marker(passMarkerElement)
           .setLngLat([stand.longitude, stand.latitude])

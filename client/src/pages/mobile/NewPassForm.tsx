@@ -4,8 +4,7 @@ import { useLocation } from 'wouter';
 import { Input } from '@/components/ui/input';
 import { useQuery } from '@tanstack/react-query';
 import { useToast } from '@/hooks/use-toast';
-import mapboxgl from 'mapbox-gl';
-import 'mapbox-gl/dist/mapbox-gl.css';
+import MapboxHuntingMap from '@/components/mobile/MapboxHuntingMap';
 
 interface Pass {
   id: number;
@@ -25,9 +24,6 @@ interface Participant {
   }>;
 }
 
-// Set Mapbox access token
-mapboxgl.accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
-
 export default function NewPassForm() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -35,9 +31,7 @@ export default function NewPassForm() {
   const [selectedPassId, setSelectedPassId] = useState<number | null>(null);
   const [selectedPass, setSelectedPass] = useState<Pass | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const mapRef = useRef<mapboxgl.Map | null>(null);
-  const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const markersRef = useRef<{ [key: string]: mapboxgl.Marker }>({});
+  const [mapInstance, setMapInstance] = useState<any>(null);
 
   // Get hunt ID from URL or context (for now using 18, but should be dynamic)
   // TODO: Make this dynamic - extract from URL params, localStorage, or hunt context
@@ -112,119 +106,12 @@ export default function NewPassForm() {
     }
   };
 
-  // Initialize Mapbox map
-  useEffect(() => {
-    if (!mapContainerRef.current || mapRef.current) return;
-
-    // Default center - will be updated when hunting stands load
-    mapRef.current = new mapboxgl.Map({
-      container: mapContainerRef.current,
-      style: 'mapbox://styles/mapbox/outdoors-v12',
-      center: [17.1511, 60.7282], // Default center, will be adjusted to property
-      zoom: 12
-    });
-
-    return () => {
-      if (mapRef.current) {
-        mapRef.current.remove();
-        mapRef.current = null;
-      }
-    };
-  }, []);
-
-  // Calculate map center from hunting stands
-  const calculateMapCenter = (stands: any[]) => {
-    if (!stands || stands.length === 0) return [17.1511, 60.7282]; // Default fallback
-    
-    const avgLng = stands.reduce((sum, stand) => sum + stand.longitude, 0) / stands.length;
-    const avgLat = stands.reduce((sum, stand) => sum + stand.latitude, 0) / stands.length;
-    
-    return [avgLng, avgLat];
-  };
-
-  // Update map center and bounds when hunting stands load
-  useEffect(() => {
-    if (!mapRef.current || !huntingStands || !Array.isArray(huntingStands) || huntingStands.length === 0) return;
-
-    // Calculate center point from all hunting stands
-    const center = calculateMapCenter(huntingStands);
-    
-    // Create bounds that include all hunting stands
-    const bounds = new mapboxgl.LngLatBounds();
-    huntingStands.forEach((stand: any) => {
-      bounds.extend([stand.longitude, stand.latitude]);
-    });
-
-    // Fit map to bounds with padding
-    mapRef.current.fitBounds(bounds, {
-      padding: 50,
-      maxZoom: 14
-    });
-  }, [huntingStands]);
-
-  // Update markers when data changes
-  useEffect(() => {
-    if (!mapRef.current || !huntingStands || !Array.isArray(huntingStands)) return;
-
-    // Clear existing markers
-    Object.values(markersRef.current).forEach(marker => marker.remove());
-    markersRef.current = {};
-
-    // Add markers for all hunting stands from the current hunt invitation property
-    huntingStands.forEach((stand: any) => {
-      const isTaken = isPassTaken(stand.name);
-      const isSelected = selectedPassId === stand.id;
-      
-      // Create marker element
-      const el = document.createElement('div');
-      el.className = 'custom-mapbox-marker';
-      el.style.width = isSelected ? '22px' : '16px';
-      el.style.height = isSelected ? '22px' : '16px';
-      el.style.borderRadius = '50%';
-      el.style.border = isSelected ? '3px solid white' : '2px solid white';
-      el.style.boxShadow = '0 2px 6px rgba(0,0,0,0.4)';
-      el.style.cursor = 'pointer';
-      
-      if (isSelected) {
-        el.style.backgroundColor = '#2563eb';
-      } else if (isTaken) {
-        el.style.backgroundColor = '#dc2626';
-      } else {
-        el.style.backgroundColor = '#16a34a';
-      }
-
-      // Add click handler
-      el.addEventListener('click', () => {
-        handlePassSelection(stand.id);
-        centerMapOnPass({ id: stand.id, name: stand.name, description: stand.description });
-      });
-
-      // Create marker
-      const marker = new mapboxgl.Marker(el)
-        .setLngLat([stand.longitude, stand.latitude])
-        .setPopup(new mapboxgl.Popup({ offset: 25 })
-          .setHTML(`
-            <div style="text-align: center;">
-              <h4 style="font-weight: 600; color: black; margin-bottom: 4px;">${stand.name}</h4>
-              ${stand.description ? `<p style="color: #666; font-size: 14px; margin-bottom: 4px;">${stand.description}</p>` : ''}
-              ${isTaken ? '<p style="color: #dc2626; font-size: 12px; font-weight: 600;">(Upptaget)</p>' : ''}
-            </div>
-          `));
-      
-      if (mapRef.current) {
-        marker.addTo(mapRef.current);
-      }
-
-      markersRef.current[stand.id] = marker;
-    });
-  }, [huntingStands, selectedPassId, participants]);
-
-  // Center map on a specific pass
+  // Center map on a specific pass using the existing MapboxHuntingMap component
   const centerMapOnPass = (pass: Pass) => {
-    if (mapRef.current && huntingStands && Array.isArray(huntingStands)) {
+    if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
       const stand = huntingStands.find((s: any) => s.name === pass.name);
       if (stand) {
-        mapRef.current.flyTo({
+        mapInstance.flyTo({
           center: [stand.longitude, stand.latitude],
           zoom: 16,
           speed: 1.2
@@ -379,12 +266,31 @@ export default function NewPassForm() {
         )}
       </div>
 
-      {/* Mapbox map showing all passes */}
+      {/* Map showing all passes using the same component as main navigation */}
       <div className="px-4 pb-4">
         <div className="bg-white rounded-lg overflow-hidden" style={{ height: '400px' }}>
-          <div 
-            ref={mapContainerRef}
-            style={{ height: '100%', width: '100%' }}
+          <MapboxHuntingMap 
+            className="w-full h-full"
+            onMapReady={setMapInstance}
+            onPassClick={(passId: number, passName: string) => {
+              console.log('🎯 Pass clicked on map:', passName, 'ID:', passId);
+              handlePassSelection(passId);
+              
+              // Also center map on selected pass
+              const pass = filteredPasses.find(p => p.id === passId);
+              if (pass) {
+                centerMapOnPass(pass);
+              }
+            }}
+            showLabels={true}
+            mapStyle="outdoors"
+            userLocation={null} // No user location needed for pass selection
+            isNavigatingToPass={false}
+            showCompassElements={false} // Hide compass elements for cleaner view
+            allHuntingStands={Array.isArray(huntingStands) ? huntingStands : []}
+            allAssignedPasses={[]} // No assigned passes needed for selection view
+            hundforareData={[]} // No hundförare needed for selection view
+            hideAllPasses={false}
           />
         </div>
       </div>
