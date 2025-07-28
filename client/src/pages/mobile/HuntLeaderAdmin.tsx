@@ -1256,40 +1256,47 @@ export default function HuntLeaderAdmin() {
                     </div>
                     
                     <button
-                      onClick={() => {
+                      onClick={async () => {
                         const newStatus = !isAvailable;
                         
-                        // If enabling a species that has quota reached, notify about manual override
-                        if (quotaReached && !isAvailable) {
-                          setWildlifeNotification({ 
-                            message: `${displaySpecies}: Manuell aktivering av jaktledare trots uppfylld kvot (${shotCount}/${quota})` 
-                          });
-                        }
+                        // Update local state immediately for responsive UI
                         setWildlifeStatus(prev => ({
                           ...prev,
                           [displaySpecies]: newStatus
                         }));
                         
-                        // Send notification to all hunters about wildlife status change
+                        // Prepare notification message
                         const statusText = newStatus ? 'tillåten' : 'ej längre tillåten';
                         const message = `${displaySpecies} är nu ${statusText} att jaga.`;
-                        setWildlifeNotification({ message });
                         
-                        // Store wildlife notification for all hunters to receive
-                        if (!newStatus) { // Only send notification when prey becomes not allowed
-                          const wildlifeAlert = {
-                            id: Date.now().toString(),
-                            message: `Viktigt meddelande från jaktledaren: ${message}`,
-                            species: displaySpecies,
-                            timestamp: new Date().toISOString(),
-                            type: 'wildlife_not_allowed'
-                          };
-                          localStorage.setItem('wildlifeAlert', JSON.stringify(wildlifeAlert));
-                          
-                          // Also store for each individual hunter (production would use API)
-                          ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström', 'Lars Andersson', 'Per Nilsson'].forEach(hunter => {
-                            localStorage.setItem(`wildlifeAlert_${hunter}`, JSON.stringify(wildlifeAlert));
+                        // If enabling a species that has quota reached, notify about manual override
+                        if (quotaReached && newStatus) {
+                          setWildlifeNotification({ 
+                            message: `${displaySpecies}: Manuell aktivering av jaktledare trots skott rapporterade (${shotCount}/${quota})` 
                           });
+                        } else {
+                          setWildlifeNotification({ message });
+                        }
+                        
+                        // Send manual quota status to API for real-time notifications to all hunters
+                        try {
+                          const response = await fetch(`/api/mobile-hunt/18/manual-quota-status`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              species: displaySpecies,
+                              isAvailable: newStatus,
+                              huntLeaderMessage: `VIKTIGT: ${displaySpecies} är nu ${statusText} att jaga. Jaktledarens beslut.`
+                            })
+                          });
+                          
+                          if (response.ok) {
+                            console.log(`✅ Manual quota status sent to API: ${displaySpecies} = ${newStatus}`);
+                          } else {
+                            console.error('Failed to send manual quota status to API');
+                          }
+                        } catch (error) {
+                          console.error('Error sending manual quota status:', error);
                         }
                         
                         // Auto-dismiss notification after 4 seconds
@@ -1297,8 +1304,7 @@ export default function HuntLeaderAdmin() {
                           setWildlifeNotification(null);
                         }, 4000);
                         
-                        // In production, this would send API request to notify all participants
-                        console.log(`Wildlife status changed: ${message}`);
+                        console.log(`Manual quota control: ${displaySpecies} set to ${statusText} by hunt leader`);
                       }}
                       className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ml-4 ${
                         isAvailable ? 'bg-green-500' : 'bg-red-500'
