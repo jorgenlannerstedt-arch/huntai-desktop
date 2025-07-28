@@ -802,7 +802,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     const formData = form.getValues();
     
     // Get property name for the current property
-    const selectedProperty = properties.find(p => p.id === formData.propertyId);
+    const selectedProperty = (properties as any[])?.find((p: any) => p.id === formData.propertyId);
     
     // Create preview data object
     const previewData = {
@@ -1798,7 +1798,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   <FormItem>
                     <div className="flex items-center justify-between">
                       <FormLabel>Säkerhetsdetaljer</FormLabel>
-                      {securityData?.template && (
+                      {(securityData as any)?.template && (
                         <Button
                           type="button"
                           variant="outline"
@@ -2282,7 +2282,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
                 <Button 
                   type="button" 
-                  onClick={handleSendNow}
+                  onClick={() => handleSendNow()}
                   disabled={sendInvitationMutation.isPending}
                   className="bg-orange-500 hover:bg-orange-600"
                 >
