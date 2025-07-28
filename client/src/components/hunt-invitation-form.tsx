@@ -276,11 +276,9 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       // Save the invitation first
       let invitation: any;
       if (initialData?.id) {
-        const response = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
-        invitation = await response.json();
+        invitation = await apiRequest(`/api/hunt-invitations/${initialData.id}`, "PUT", draftData);
       } else {
-        const response = await apiRequest("/api/hunt-invitations", "POST", draftData);
-        invitation = await response.json();
+        invitation = await apiRequest("/api/hunt-invitations", "POST", draftData);
       }
       
       // Now save recipients if we have an invitation ID
@@ -316,9 +314,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       queryClient.invalidateQueries({ queryKey: ["/api/hunt-invitations", initialData?.id] });
     },
     onError: (error) => {
+      console.error("🚨 saveDraftMutation error:", error);
+      console.error("🚨 Error details:", {
+        message: error?.message,
+        stack: error?.stack,
+        response: error?.response,
+        status: error?.status
+      });
+      
       toast({
         title: "Fel",
-        description: "Kunde inte spara utkast. Försök igen.",
+        description: `Kunde inte spara utkast. Försök igen. (${error?.message || 'Okänt fel'})`,
         variant: "destructive",
       });
     },
