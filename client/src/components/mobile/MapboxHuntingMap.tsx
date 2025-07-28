@@ -1157,8 +1157,8 @@ export default function MapboxHuntingMap({
         
         // Check if this pass is selected in pass selection mode
         if (isSelectedPass) {
-          markerColor = '#3b82f6'; // Blue for selected pass in pass selection
-          console.log('🎯 Highlighting selected pass:', stand.name, 'with blue color');
+          markerColor = '#f97316'; // Orange for selected pass
+          console.log('🎯 Highlighting selected pass:', stand.name, 'with orange color');
         }
         
         console.log('🎯 Creating marker for pass:', stand.name, 'at', stand.latitude, stand.longitude, 'color:', markerColor);
@@ -1169,17 +1169,19 @@ export default function MapboxHuntingMap({
         passMarkerElement.style.cursor = 'pointer';
         passMarkerElement.style.zIndex = '1000'; // High z-index to ensure visibility above map layers
         
-        // No animation for selected pass - keep it simple
+        // Make selected pass bigger
+        const markerSize = isSelectedPass ? { width: 32, height: 40, fontSize: '10px' } : { width: 20, height: 25, fontSize: '8px' };
+        
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
-            <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
+            <svg width="${markerSize.width}" height="${markerSize.height}" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));">
               <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
               <circle cx="12" cy="9" r="3" fill="white"/>
             </svg>
             <div style="
               color: white;
               font-family: 'Rockwell', serif;
-              font-size: 8px;
+              font-size: ${markerSize.fontSize};
               font-weight: bold;
               text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
               white-space: nowrap;

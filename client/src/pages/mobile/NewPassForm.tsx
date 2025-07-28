@@ -138,6 +138,12 @@ export default function NewPassForm() {
     } else {
       setSelectedPassId(passId);
       setSelectedPass(pass || null);
+      
+      // Center map on selected pass
+      if (pass) {
+        centerMapOnPass(pass);
+        console.log('🗺️ Centering map on selected pass:', pass.name);
+      }
     }
   };
 
