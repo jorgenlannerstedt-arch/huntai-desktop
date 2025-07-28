@@ -338,6 +338,10 @@ export default function NewPassForm() {
                   <button
                     key={pass.id}
                     onClick={() => {
+                      console.log('🎯 DROPDOWN CLICK - Pass selected:', pass.name, 'ID:', pass.id);
+                      console.log('🎯 DROPDOWN CLICK - mapInstance available:', !!mapInstance);
+                      console.log('🎯 DROPDOWN CLICK - huntingStands type:', typeof huntingStands, 'is array:', Array.isArray(huntingStands), 'length:', huntingStands?.length);
+                      
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
                       
@@ -345,17 +349,17 @@ export default function NewPassForm() {
                       if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
                         const huntingStand = huntingStands.find((s: any) => s.name === pass.name);
                         if (huntingStand) {
-                          console.log('🗺️ Centering map from dropdown selection:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
+                          console.log('🗺️ DROPDOWN: Centering map on:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
                           mapInstance.flyTo({
                             center: [huntingStand.longitude, huntingStand.latitude],
                             zoom: 16,
                             duration: 1000
                           });
                         } else {
-                          console.log('❌ Could not find hunting stand for:', pass.name);
+                          console.log('❌ DROPDOWN: Could not find hunting stand for:', pass.name);
                         }
                       } else {
-                        console.log('❌ Map centering failed - mapInstance:', !!mapInstance, 'huntingStands valid:', Array.isArray(huntingStands));
+                        console.log('❌ DROPDOWN: Map centering failed - mapInstance:', !!mapInstance, 'huntingStands valid:', Array.isArray(huntingStands));
                       }
                     }}
                     className={`w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors text-left ${
