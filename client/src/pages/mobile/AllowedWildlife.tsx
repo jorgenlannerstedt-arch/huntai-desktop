@@ -26,18 +26,29 @@ export default function AllowedWildlife() {
     enabled: true
   });
 
-  // Convert hunt invitation data to simplified format
-  const wildlifeData = huntData?.allowedAnimals?.map((species: string) => {
-    const quota = huntData.animalQuotas?.[species];
-    // Capitalize species name for display
+  // Fetch shot counts to check quota status
+  const { data: shotCounts, isLoading: shotCountsLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/shot-counts'],
+    enabled: true,
+    refetchInterval: 5000 // Update every 5 seconds
+  });
+
+  // Convert hunt invitation data to simplified format with quota status
+  const wildlifeData = huntData?.animalQuotas ? Object.keys(huntData.animalQuotas).map((species: string) => {
+    const quotaData = huntData.animalQuotas[species];
     const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+    const quota = quotaData?.count || 1;
+    const shotCount = shotCounts?.shotCounts?.[species] || 0;
+    const quotaReached = shotCount >= quota;
+    
     return {
       species: displaySpecies,
-      quota: quota?.count || undefined,
-      // Status will be determined by hunt leader in future implementation
-      isAvailable: true // Default to available for now
+      quota: quota,
+      shotCount: shotCount,
+      isAvailable: !quotaReached,
+      quotaReached: quotaReached
     };
-  }) || [];
+  }) : [];
 
 
 
@@ -57,6 +68,26 @@ export default function AllowedWildlife() {
           </h1>
         </div>
       </div>
+
+      {/* Quota Fulfilled Warning Banner */}
+      {huntData?.animalQuotas && shotCounts && Object.keys(huntData.animalQuotas).some((species: string) => {
+        const quotaData = huntData.animalQuotas[species];
+        const quota = quotaData?.count || 1;
+        const shotCount = shotCounts?.shotCounts?.[species] || 0;
+        return shotCount >= quota;
+      }) && (
+        <div className="p-4">
+          <div className="bg-orange-100 border border-orange-400 text-orange-800 px-4 py-3 rounded-lg">
+            <div className="flex items-center">
+              <AlertTriangle className="w-5 h-5 mr-2" />
+              <div>
+                <p className="font-bold">OBSERVERA: Kvot uppfylld!</p>
+                <p className="text-sm">En eller flera djurarter har nått sin kvot. Kontrollera vilka som fortfarande får jagas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Season Status */}
       <div className="p-4">
@@ -110,15 +141,18 @@ export default function AllowedWildlife() {
                     variant="secondary" 
                     className={animal.isAvailable ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}
                   >
-                    {animal.isAvailable ? 'Tillgänglig' : 'Ej tillgänglig längre'}
+                    {animal.isAvailable ? 'Tillgänglig för jakt' : 'Kvot uppfylld - ej tillgänglig längre'}
                   </Badge>
                 </div>
-                {animal.quota && (
-                  <div className="text-right">
-                    <p className="text-sm text-gray-600">Kvot</p>
-                    <p className="font-bold text-lg">{animal.quota}</p>
-                  </div>
-                )}
+                <div className="text-right">
+                  <p className="text-sm text-gray-600">Kvot</p>
+                  <p className="font-bold text-lg">{animal.quota}</p>
+                  {animal.quotaReached && (
+                    <p className="text-xs text-red-600 mt-1">
+                      {animal.shotCount}/{animal.quota} uppfylld
+                    </p>
+                  )}
+                </div>
               </div>
 
 
