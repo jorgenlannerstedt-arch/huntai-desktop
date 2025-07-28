@@ -436,7 +436,7 @@ export default function NewPassForm() {
 
       {/* Map showing all passes - takes remaining space */}
       <div className="flex-1 px-4 pb-8">
-        <div className="bg-white rounded-lg overflow-hidden h-full">
+        <div className="bg-white rounded-lg overflow-hidden h-full mb-8">
           <MapboxHuntingMap 
             className="w-full h-full"
             onMapReady={setMapInstance}
