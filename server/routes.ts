@@ -4672,11 +4672,12 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
       // Transform the request data to match the schema requirements
       const transformedData = {
         userId: req.body.userId,
-        huntId: null, // Set to null to avoid foreign key constraint - demo mode
+        huntId: req.body.huntId || null, // Use provided huntId for quota tracking
         latitude: req.body.latitude, // Already string from frontend
         longitude: req.body.longitude, // Already string from frontend  
         timestamp: new Date(req.body.timestamp), // Convert to Date object
-        description: req.body.description || null
+        description: req.body.description || null,
+        species: req.body.species || null // Store species for quota tracking
       };
       
       const shotLocationData = insertShotLocationSchema.parse(transformedData);

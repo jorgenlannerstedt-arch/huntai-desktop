@@ -126,6 +126,7 @@ export const shotLocations = pgTable("shot_locations", {
   longitude: decimal("longitude", { precision: 10, scale: 7 }).notNull(),
   timestamp: timestamp("timestamp").notNull(),
   description: text("description"),
+  species: varchar("species", { length: 100 }), // Wildlife species for quota tracking
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
