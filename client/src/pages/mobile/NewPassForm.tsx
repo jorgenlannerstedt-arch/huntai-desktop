@@ -117,10 +117,12 @@ export default function NewPassForm() {
     }
   };
 
-  // Filter passes based on search term
-  const filteredPasses = allPasses.filter(pass =>
-    pass.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // Filter passes based on search term - show all passes if no search term
+  const filteredPasses = searchTerm.trim() === '' 
+    ? allPasses 
+    : allPasses.filter(pass =>
+        pass.name.toLowerCase().includes(searchTerm.toLowerCase())
+      );
 
   const handlePassSelection = (passId: number) => {
     // Don't allow selection of taken passes
@@ -234,13 +236,31 @@ export default function NewPassForm() {
     console.log('🔍 NewPassForm Debug:');
     console.log('huntingStands length:', Array.isArray(huntingStands) ? huntingStands.length : 'not array');
     console.log('allPasses length:', allPasses.length);
+    console.log('filteredPasses length:', filteredPasses.length);
+    console.log('searchTerm:', searchTerm);
     console.log('First 3 allPasses:', allPasses.slice(0, 3));
+    console.log('First 3 filteredPasses:', filteredPasses.slice(0, 3));
     console.log('mapInstance:', !!mapInstance);
     console.log('userLocation:', userLocation);
     if (Array.isArray(huntingStands) && huntingStands.length > 0) {
       console.log('First hunting stand:', huntingStands[0]);
     }
-  }, [huntingStands, allPasses, mapInstance, userLocation]);
+  }, [huntingStands, allPasses, filteredPasses, searchTerm, mapInstance, userLocation]);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest('.search-dropdown-container')) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [isDropdownOpen]);
 
 
 
@@ -259,7 +279,7 @@ export default function NewPassForm() {
 
       {/* Search Bar with Dropdown */}
       <div className="p-4 flex-shrink-0">
-        <div className="relative">
+        <div className="relative search-dropdown-container">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 z-10" />
           <Input
             type="text"
@@ -267,9 +287,9 @@ export default function NewPassForm() {
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
-              setIsDropdownOpen(e.target.value.length > 0);
+              setIsDropdownOpen(true); // Always show dropdown when typing
             }}
-            onFocus={() => setIsDropdownOpen(searchTerm.length > 0)}
+            onFocus={() => setIsDropdownOpen(true)} // Always show dropdown when focused
             className="pl-10 pr-10 bg-white text-black"
           />
           <button
