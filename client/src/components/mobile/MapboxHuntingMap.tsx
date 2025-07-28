@@ -1159,8 +1159,8 @@ export default function MapboxHuntingMap({
         // Check if this pass is selected in pass selection mode
         const isSelectedPass = selectedPassName && stand.name === selectedPassName;
         if (isSelectedPass) {
-          markerColor = '#10b981'; // Green for selected pass in pass selection
-          console.log('🎯 Highlighting selected pass:', stand.name, 'with green color');
+          markerColor = '#f97316'; // Orange for selected pass in pass selection
+          console.log('🎯 Highlighting selected pass:', stand.name, 'with orange color');
         }
         
         console.log('🎯 Creating marker for pass:', stand.name, 'at', stand.latitude, stand.longitude, 'color:', markerColor);
@@ -1170,6 +1170,11 @@ export default function MapboxHuntingMap({
         passMarkerElement.setAttribute('data-stand-id', stand.id.toString());
         passMarkerElement.style.cursor = 'pointer';
         passMarkerElement.style.zIndex = '1000'; // High z-index to ensure visibility above map layers
+        
+        // Add blinking animation for selected pass
+        if (isSelectedPass) {
+          passMarkerElement.style.animation = 'blink-orange 0.5s ease-in-out 6'; // Blink 6 times (3 full cycles)
+        }
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
             <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
