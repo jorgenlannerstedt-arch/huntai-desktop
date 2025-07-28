@@ -817,7 +817,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     };
     
     // Open preview in new window using the actual hunt invitation
-    if (!invitation?.id) {
+    if (!initialData?.id) {
       toast({
         title: "Fel",
         description: "Spara inbjudan först innan förhandsgranskning",
@@ -826,7 +826,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       return;
     }
     
-    const previewUrl = `/api/email-preview/hunt-invitation/${invitation.id}`;
+    const previewUrl = `/api/email-preview/hunt-invitation/${initialData.id}`;
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 
