@@ -4053,19 +4053,42 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       if (updateData.huntDate === '' || updateData.huntDate === null || updateData.huntDate === undefined) {
         updateData.huntDate = null;
       } else if (updateData.huntDate && typeof updateData.huntDate === 'string') {
-        updateData.huntDate = new Date(updateData.huntDate);
+        const huntDate = new Date(updateData.huntDate);
+        if (isNaN(huntDate.getTime())) {
+          updateData.huntDate = null;
+        } else {
+          updateData.huntDate = huntDate;
+        }
+      } else if (updateData.huntDate instanceof Date && isNaN(updateData.huntDate.getTime())) {
+        updateData.huntDate = null;
       }
       
       if (updateData.huntEndDate === '' || updateData.huntEndDate === null || updateData.huntEndDate === undefined) {
         updateData.huntEndDate = null;
       } else if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string') {
-        updateData.huntEndDate = new Date(updateData.huntEndDate);
+        const huntEndDate = new Date(updateData.huntEndDate);
+        if (isNaN(huntEndDate.getTime())) {
+          updateData.huntEndDate = null;
+        } else {
+          updateData.huntEndDate = huntEndDate;
+        }
+      } else if (updateData.huntEndDate instanceof Date && isNaN(updateData.huntEndDate.getTime())) {
+        updateData.huntEndDate = null;
       }
       
       if (updateData.rsvpDeadline === '' || updateData.rsvpDeadline === null || updateData.rsvpDeadline === undefined) {
         updateData.rsvpDeadline = null;
       } else if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string') {
-        updateData.rsvpDeadline = new Date(updateData.rsvpDeadline);
+        const rsvpDate = new Date(updateData.rsvpDeadline);
+        // Check if the date is valid
+        if (isNaN(rsvpDate.getTime())) {
+          updateData.rsvpDeadline = null;
+        } else {
+          updateData.rsvpDeadline = rsvpDate;
+        }
+      } else if (updateData.rsvpDeadline instanceof Date && isNaN(updateData.rsvpDeadline.getTime())) {
+        // Handle Invalid Date objects
+        updateData.rsvpDeadline = null;
       }
       
       // Use raw SQL to bypass any Drizzle date conversion issues
@@ -4077,7 +4100,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         const setParts = [];
         
         if (updateData.huntDate !== undefined) {
-          if (updateData.huntDate === null) {
+          if (updateData.huntDate === null || (updateData.huntDate instanceof Date && isNaN(updateData.huntDate.getTime()))) {
             setParts.push('hunt_date = NULL');
           } else {
             setParts.push(`hunt_date = '${updateData.huntDate.toISOString()}'::timestamp`);
@@ -4085,7 +4108,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
         
         if (updateData.huntEndDate !== undefined) {
-          if (updateData.huntEndDate === null) {
+          if (updateData.huntEndDate === null || (updateData.huntEndDate instanceof Date && isNaN(updateData.huntEndDate.getTime()))) {
             setParts.push('hunt_end_date = NULL');
           } else {
             setParts.push(`hunt_end_date = '${updateData.huntEndDate.toISOString()}'::timestamp`);
@@ -4093,7 +4116,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
         
         if (updateData.rsvpDeadline !== undefined) {
-          if (updateData.rsvpDeadline === null) {
+          if (updateData.rsvpDeadline === null || (updateData.rsvpDeadline instanceof Date && isNaN(updateData.rsvpDeadline.getTime()))) {
             setParts.push('rsvp_deadline = NULL');
           } else {
             setParts.push(`rsvp_deadline = '${updateData.rsvpDeadline.toISOString()}'::timestamp`);
@@ -4303,7 +4326,21 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       }
     } catch (error) {
       console.error("Error updating hunt invitation:", error);
-      res.status(500).json({ message: "Failed to update hunt invitation" });
+      console.error("Update data that caused error:", JSON.stringify(updateData, null, 2));
+      
+      // Provide more specific error messages
+      let errorMessage = "Failed to update hunt invitation";
+      if (error instanceof Error) {
+        if (error.message.includes('invalid input syntax')) {
+          errorMessage = "Invalid data format in one of the fields";
+        } else if (error.message.includes('date')) {
+          errorMessage = "Invalid date format detected";
+        } else if (error.message.includes('jsonb')) {
+          errorMessage = "Invalid data in quota or host fields";
+        }
+      }
+      
+      res.status(500).json({ message: errorMessage, error: error instanceof Error ? error.message : String(error) });
     }
   });
 
