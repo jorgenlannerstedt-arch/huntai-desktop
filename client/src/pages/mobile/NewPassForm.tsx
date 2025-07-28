@@ -291,7 +291,7 @@ export default function NewPassForm() {
 
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#8a8a8a' }}>
+    <div className="min-h-screen flex flex-col pb-16" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
       <div className="px-4 pt-6 pb-2 flex items-center flex-shrink-0">
         <button
@@ -435,8 +435,8 @@ export default function NewPassForm() {
       </div>
 
       {/* Map showing all passes - takes remaining space */}
-      <div className="flex-1 px-4">
-        <div className="bg-white rounded-lg overflow-hidden" style={{ height: 'calc(100% - 60px)' }}>
+      <div className="flex-1 px-4 pb-8">
+        <div className="bg-white rounded-lg overflow-hidden h-full">
           <MapboxHuntingMap 
             className="w-full h-full"
             onMapReady={setMapInstance}
