@@ -338,35 +338,50 @@ export default function NewPassForm() {
                 {filteredPasses.map((pass) => (
                   <button
                     key={pass.id}
-                    onMouseDown={() => console.log('🔥 BUTTON MOUSE DOWN:', pass.name)}
-                    onTouchStart={() => console.log('🔥 BUTTON TOUCH START:', pass.name)}
-                    onClick={(e) => {
-                      console.log('🎯 DROPDOWN CLICK - Pass selected:', pass.name, 'ID:', pass.id);
-                      console.log('🎯 DROPDOWN CLICK - Event:', e.type, 'Target:', e.target);
-                      console.log('🎯 DROPDOWN CLICK - mapInstance available:', !!mapInstance);
-                      console.log('🎯 DROPDOWN CLICK - huntingStands type:', typeof huntingStands, 'is array:', Array.isArray(huntingStands), 'length:', Array.isArray(huntingStands) ? huntingStands.length : 'not array');
-                      
+                    onMouseDown={(e) => {
+                      console.log('🔥 BUTTON MOUSE DOWN:', pass.name);
+                      // Handle selection immediately on mouse down to avoid re-render issues
                       e.preventDefault();
                       e.stopPropagation();
                       
+                      console.log('🎯 IMMEDIATE SELECTION - Pass:', pass.name, 'ID:', pass.id);
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
                       
-                      // Also center map on selected pass from dropdown
+                      // Center map immediately
                       if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
                         const huntingStand = huntingStands.find((s: any) => s.name === pass.name);
                         if (huntingStand) {
-                          console.log('🗺️ DROPDOWN: Centering map on:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
+                          console.log('🗺️ IMMEDIATE: Centering map on:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
                           mapInstance.flyTo({
                             center: [huntingStand.longitude, huntingStand.latitude],
                             zoom: 16,
                             duration: 1000
                           });
-                        } else {
-                          console.log('❌ DROPDOWN: Could not find hunting stand for:', pass.name);
                         }
-                      } else {
-                        console.log('❌ DROPDOWN: Map centering failed - mapInstance:', !!mapInstance, 'huntingStands valid:', Array.isArray(huntingStands));
+                      }
+                    }}
+                    onTouchStart={(e) => {
+                      console.log('🔥 BUTTON TOUCH START:', pass.name);
+                      // Handle selection immediately on touch start for mobile
+                      e.preventDefault();
+                      e.stopPropagation();
+                      
+                      console.log('🎯 IMMEDIATE TOUCH SELECTION - Pass:', pass.name, 'ID:', pass.id);
+                      handlePassSelection(pass.id);
+                      setIsDropdownOpen(false);
+                      
+                      // Center map immediately
+                      if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
+                        const huntingStand = huntingStands.find((s: any) => s.name === pass.name);
+                        if (huntingStand) {
+                          console.log('🗺️ IMMEDIATE TOUCH: Centering map on:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
+                          mapInstance.flyTo({
+                            center: [huntingStand.longitude, huntingStand.latitude],
+                            zoom: 16,
+                            duration: 1000
+                          });
+                        }
                       }
                     }}
                     className={`w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors text-left ${
@@ -458,6 +473,7 @@ export default function NewPassForm() {
             hideAllPasses={false}
             passName="" // No specific current pass - show all equally
             selectedPassName={selectedPass?.name || ""} // Pass selected pass name for highlighting
+            key={`map-${selectedPass?.id || 'none'}`} // Force re-render when selection changes
           />
         </div>
       </div>
