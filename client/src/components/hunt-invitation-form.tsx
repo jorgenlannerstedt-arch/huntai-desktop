@@ -816,8 +816,17 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       headerImageUrl: headerImage || '/api/landing-background'
     };
     
-    // Open preview in new window using the sample endpoint
-    const previewUrl = '/api/email-preview/figma-sample';
+    // Open preview in new window using the actual hunt invitation
+    if (!invitation?.id) {
+      toast({
+        title: "Fel",
+        description: "Spara inbjudan först innan förhandsgranskning",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    const previewUrl = `/api/email-preview/hunt-invitation/${invitation.id}`;
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 
