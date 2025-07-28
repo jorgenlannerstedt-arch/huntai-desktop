@@ -451,12 +451,12 @@ export default function NewPassForm() {
               description: stand.description || '',
               lat: stand.latitude,
               lng: stand.longitude,
-              isSelected: selectedPass?.name === stand.name // Highlight selected pass
+              isSelected: false // Don't trigger re-renders during dropdown interactions
             })) : []} // Convert all hunting stands to assigned passes format to force visibility
             hundforareData={[]} // No hundförare needed for selection view
             hideAllPasses={false}
             passName="" // No specific current pass - show all equally
-            selectedPassName={selectedPass?.name || ""} // Pass selected pass name for highlighting
+            selectedPassName="" // Don't highlight during dropdown to prevent re-renders
           />
         </div>
       </div>
