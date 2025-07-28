@@ -1109,8 +1109,9 @@ export default function MapboxHuntingMap({
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
-    // Clean up ALL existing pass markers first
+    // Clean up ALL existing pass markers first - but log what we're removing
     const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
+    console.log('🧹 Cleaning up existing markers:', allExistingMarkers.length);
     allExistingMarkers.forEach(marker => {
       let element = marker as Element;
       while (element && !element.classList.contains('mapboxgl-marker')) {
@@ -1133,6 +1134,7 @@ export default function MapboxHuntingMap({
       console.log('🎯 Processing hunting stands - showLabels:', showLabels, 'total stands:', allHuntingStands.length);
       console.log('🎯 Current passName:', passName, 'type:', typeof passName);
       console.log('🎯 First 3 hunting stands:', allHuntingStands.slice(0, 3));
+      console.log('🎯 Map instance available:', !!map.current);
       
       allHuntingStands.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
@@ -1158,7 +1160,7 @@ export default function MapboxHuntingMap({
         passMarkerElement.className = 'assigned-pass-marker hunting-stand-marker';
         passMarkerElement.setAttribute('data-stand-id', stand.id.toString());
         passMarkerElement.style.cursor = 'pointer';
-        passMarkerElement.style.zIndex = '5'; // Explicit z-index below mobile interface
+        passMarkerElement.style.zIndex = '1000'; // High z-index to ensure visibility above map layers
         passMarkerElement.innerHTML = `
           <div style="display: flex; flex-direction: column; align-items: center;">
             <svg width="20" height="25" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));">
@@ -1198,13 +1200,29 @@ export default function MapboxHuntingMap({
           `))
           .addTo(map.current!);
         
-        // Set z-index to ensure markers stay below navigation and mobile interface elements
-        const markerDomElement = marker.getElement();
-        markerDomElement.style.zIndex = '5'; // Well below navigation z-50 and mobile interface
+        console.log('🎯 Marker coordinates validation:', stand.longitude, stand.latitude, 'Valid:', !isNaN(stand.longitude) && !isNaN(stand.latitude));
         
-        console.log('🎯 Added marker for:', stand.name, 'successful');
+        // Set z-index to ensure markers are visible above map but below navigation
+        const markerDomElement = marker.getElement();
+        markerDomElement.style.zIndex = '1000'; // High enough to be visible above map layers
+        markerDomElement.style.position = 'absolute'; // Ensure positioning works
+        markerDomElement.style.display = 'block'; // Ensure element is displayed
+        
+        console.log('🎯 Added marker for:', stand.name, 'DOM element:', markerDomElement, 'Position:', markerDomElement.style.transform);
       });
       console.log('🎯 All hunting stands processed - total markers added:', allHuntingStands.length);
+      
+      // Final check - count actual markers in DOM
+      setTimeout(() => {
+        const actualMarkers = document.querySelectorAll('.assigned-pass-marker');
+        console.log('🔍 Final marker count in DOM:', actualMarkers.length);
+        if (actualMarkers.length > 0) {
+          console.log('🔍 First marker element:', actualMarkers[0]);
+          console.log('🔍 First marker styles:', actualMarkers[0].getAttribute('style'));
+        }
+      }, 100);
+    } else {
+      console.log('❌ No hunting stands data available - allHuntingStands:', allHuntingStands);
     }
   }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, allHuntingStands, addTargetPassMarker]);
   
