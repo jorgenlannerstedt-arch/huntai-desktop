@@ -218,9 +218,34 @@ SESSION_SECRET=...
 
 This ensures reliable shot detection without privacy concerns or excessive battery drain during day-long hunting sessions.
 
+#### Swedish Voice Recognition for Wildlife Observations
+
+**PLANNED FOR NATIVE APP:** Swedish voice recognition system for reporting wildlife observations will be implemented during native app development phase:
+
+1. **Voice-to-Text Wildlife Reporting**:
+   - iOS SFSpeechRecognizer with Swedish locale (sv-SE)
+   - Android Google Speech-to-Text with Swedish language pack
+   - Offline capability for remote hunting locations
+   - Battery-efficient mobile implementation
+
+2. **Hunting Terminology Support**:
+   - Pre-trained vocabulary for Swedish hunting terms
+   - Common phrases: "Såg en älg", "Rådjur på 100 meter", "Spår från vildsvin"
+   - Automatic species dropdown population
+   - Integration with GPS coordinates and photo workflow
+
+3. **Outdoor Environment Optimization**:
+   - Wind and background noise filtering
+   - Glove-compatible voice activation
+   - Quick command recognition for hunting conditions
+   - Voice notes supplementing written observations
+
+This feature postponed until native implementation for optimal accuracy and battery efficiency.
+
 This ensures the native app launches with authentic, real-time data instead of demonstration values used in the web prototype.
 
 ## Changelog
+- January 28, 2025: ✓ HUNT END SCREEN TEXT SIZES SIGNIFICANTLY INCREASED: Main termination messages upgraded from text-lg to text-3xl font-bold for "Jakten är avslutad, patron ur." and "Såten är avslutad, patron ur.", duration text increased from text-sm to text-xl, gathering location header enhanced to text-xl font-semibold with content at text-lg, improved spacing and padding throughout hunt termination screens for optimal mobile readability in hunting conditions
 - January 28, 2025: ✓ COMPLETE SLEEP MODE NOTIFICATION SYSTEM IMPLEMENTED: All critical notifications (shot detection, hunt termination alerts, success messages) now penetrate sleep mode with proper z-index hierarchy - sleep mode overlay uses z-[9999] while critical alerts use z-[99999], hunt termination notifications broadcast via localStorage with vibration patterns for immediate mobile hunter alerts, hunt leader admin sends termination data including gathering location and session information to all participants, sleep mode maintains battery-saving GPS pause while ensuring essential hunt communication visibility, enhanced notification persistence and proper Swedish hunting terminology throughout interface
 - January 28, 2025: ✓ GATHERING LOCATION SYSTEM COMPLETE: Hunt leader admin interface now includes optional "Återsamlingsplats" field when ending hunts - fold-down text area appears when "Avsluta jakt" is pressed, location information persists via localStorage to mobile hunter end screens, displays as "Återsamlingsplats: [text]" in semi-transparent overlay on hunt termination screen, automatically clears after confirmation to prevent showing in future hunts, enables hunt leaders to specify where participants should gather after each såt completion
 - January 27, 2025: ✓ CONDITIONAL HUNT TERMINATION MESSAGES IMPLEMENTED: Mobile app now displays context-aware end-screen text - "Såten är avslutad, patron ur." for individual såt completions when more såt remain on the same day, and "Jakten är avslutad, patron ur." for the final såt of the day, providing appropriate messaging based on whether the hunting session or entire hunt day is concluded
