@@ -1979,7 +1979,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               className="text-white text-center leading-relaxed"
               style={{ fontFamily: 'Rockwell, serif' }}
             >
-              <div className="text-lg">
+              <div className="text-3xl font-bold">
                 {(() => {
                   // Check if this is the last såt of the current day
                   const currentDay = currentHunt.currentDay;
@@ -1990,13 +1990,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                   return isLastSatOfDay ? "Jakten är avslutad, patron ur." : "Såten är avslutad, patron ur.";
                 })()}
               </div>
-              <div className="text-sm mt-2">
+              <div className="text-xl mt-4">
                 Detta pass varade: {huntDurationMinutes} minuter.
               </div>
               {gatheringLocation && (
-                <div className="text-sm mt-3 bg-black bg-opacity-30 p-3 rounded-lg">
-                  <div className="font-semibold">Återsamlingsplats:</div>
-                  <div className="mt-1">{gatheringLocation}</div>
+                <div className="text-lg mt-6 bg-black bg-opacity-30 p-4 rounded-lg">
+                  <div className="font-semibold text-xl">Återsamlingsplats:</div>
+                  <div className="mt-2">{gatheringLocation}</div>
                 </div>
               )}
             </div>
