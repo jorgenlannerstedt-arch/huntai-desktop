@@ -142,8 +142,8 @@ export default function TheBox({
                   }`}
                   style={{ 
                     fontFamily: 'Rockwell, serif',
-                    paddingTop: '20px',
-                    paddingBottom: '18px'
+                    paddingTop: '23px',
+                    paddingBottom: '15px'
                   }}
                 >
                   Stör ej
@@ -158,8 +158,8 @@ export default function TheBox({
                   }`}
                   style={{ 
                     fontFamily: 'Rockwell, serif',
-                    paddingTop: '20px',
-                    paddingBottom: '18px'
+                    paddingTop: '23px',
+                    paddingBottom: '15px'
                   }}
                 >
                   Visa aktivitet
