@@ -1197,11 +1197,13 @@ export default function HuntLeaderAdmin() {
                           isAvailable ? 'bg-green-500' : 'bg-red-500'
                         }`} />
                         <span className="text-xs text-gray-500">
-                          {quotaReached 
-                            ? 'Kvot uppfylld - ej tillgänglig längre'
-                            : manuallyDisabled 
-                              ? 'Manuellt avstängd av jaktledare'
-                              : 'Tillgänglig för jakt'
+                          {quotaReached && isAvailable
+                            ? 'Kvot uppfylld - manuellt aktiverad av jaktledare'
+                            : quotaReached 
+                              ? 'Kvot uppfylld - ej tillgänglig längre'
+                              : manuallyDisabled 
+                                ? 'Manuellt avstängd av jaktledare'
+                                : 'Tillgänglig för jakt'
                           }
                         </span>
                       </div>
@@ -1209,16 +1211,14 @@ export default function HuntLeaderAdmin() {
                     
                     <button
                       onClick={() => {
-                        // Can't manually enable if quota is reached
-                        if (quotaReached && !manuallyDisabled) {
-                          setWildlifeNotification({ 
-                            message: `${displaySpecies}: Kvot uppfylld (${shotCount}/${quota}). Kan inte aktiveras igen.` 
-                          });
-                          setTimeout(() => setWildlifeNotification(null), 4000);
-                          return;
-                        }
-                        
                         const newStatus = !isAvailable;
+                        
+                        // If enabling a species that has quota reached, notify about manual override
+                        if (quotaReached && !isAvailable) {
+                          setWildlifeNotification({ 
+                            message: `${displaySpecies}: Manuell aktivering av jaktledare trots uppfylld kvot (${shotCount}/${quota})` 
+                          });
+                        }
                         setWildlifeStatus(prev => ({
                           ...prev,
                           [displaySpecies]: newStatus
@@ -1256,8 +1256,7 @@ export default function HuntLeaderAdmin() {
                       }}
                       className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ml-4 ${
                         isAvailable ? 'bg-green-500' : 'bg-red-500'
-                      } ${quotaReached && !manuallyDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
-                      disabled={quotaReached && !manuallyDisabled}
+                      }`}
                     >
                       <span
                         className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
