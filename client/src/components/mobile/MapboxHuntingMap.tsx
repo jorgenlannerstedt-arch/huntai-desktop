@@ -1138,18 +1138,17 @@ export default function MapboxHuntingMap({
       console.log('🎯 First 3 hunting stands:', allHuntingStands.slice(0, 3));
       console.log('🎯 Map instance available:', !!map.current);
       
-      allHuntingStands.forEach(stand => {
+      // In pass selection mode, only show selected pass to reduce clutter
+      const standsToShow = selectedPassName 
+        ? allHuntingStands.filter(stand => stand.name === selectedPassName)
+        : (passName ? allHuntingStands.filter(stand => stand.name === passName) : []); // Show current pass if no selection
+      
+      console.log('🎯 Showing', standsToShow.length, 'stands (filtered from', allHuntingStands.length, 'total) to reduce clutter');
+      
+      standsToShow.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
         const isCurrentPass = stand.name === passName;
-        console.log('🎯 Pass comparison:', stand.name, '===', passName, '?', isCurrentPass);
-        
-        // Special case for pass selection mode - show all passes when showLabels is true and no specific passName
-        const isPassSelectionMode = showLabels && (!passName || passName === "");
-        
-        // ALWAYS show orange current pass, only show others when eye button is enabled OR in pass selection mode
-        if (!isCurrentPass && !showLabels && !isPassSelectionMode) {
-          return; // Skip non-current passes when eye button is off
-        }
+        const isSelectedPass = selectedPassName && stand.name === selectedPassName;
         
         let markerColor = '#6b7280'; // Default grey for all passes
         if (isCurrentPass && passName) {
@@ -1157,7 +1156,6 @@ export default function MapboxHuntingMap({
         }
         
         // Check if this pass is selected in pass selection mode
-        const isSelectedPass = selectedPassName && stand.name === selectedPassName;
         if (isSelectedPass) {
           markerColor = '#3b82f6'; // Blue for selected pass in pass selection
           console.log('🎯 Highlighting selected pass:', stand.name, 'with blue color');
