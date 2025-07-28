@@ -69,7 +69,7 @@ export default function AllowedWildlife() {
                   {huntData?.huntTitle || 'Jakttillfälle'}
                 </p>
                 <p className="text-sm text-gray-600">
-                  {huntData?.propertyName || 'Bergvik Skogsområde'} • {huntData?.huntDate ? new Date(huntData.huntDate).toLocaleDateString('sv-SE') : 'Datum ej fastställt'}
+                  {huntData?.huntDate ? new Date(huntData.huntDate).toLocaleDateString('sv-SE') : ''}
                 </p>
               </div>
             </div>
