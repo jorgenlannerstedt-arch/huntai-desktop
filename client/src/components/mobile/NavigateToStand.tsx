@@ -1911,7 +1911,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               style={{ fontFamily: 'Rockwell, serif' }}
             >
               <div className="text-lg">
-                Jakten är avslutad, patron ur.
+                Såten är avslutad, patron ur.
               </div>
               <div className="text-sm mt-2">
                 Detta pass varade: {huntDurationMinutes} minuter.
