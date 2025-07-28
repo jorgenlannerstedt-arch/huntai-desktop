@@ -1129,9 +1129,10 @@ export default function MapboxHuntingMap({
     }
 
     // Show hunting stands based on eye button state and current navigation
-    if (allHuntingStands.length > 0) {
+    if (allHuntingStands && allHuntingStands.length > 0) {
       console.log('🎯 Processing hunting stands - showLabels:', showLabels, 'total stands:', allHuntingStands.length);
       console.log('🎯 Current passName:', passName, 'type:', typeof passName);
+      console.log('🎯 First 3 hunting stands:', allHuntingStands.slice(0, 3));
       
       allHuntingStands.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
@@ -1150,6 +1151,8 @@ export default function MapboxHuntingMap({
         if (isCurrentPass && passName) {
           markerColor = '#f97316'; // Orange ONLY for Magnus's current navigation target when there's a specific passName
         }
+        
+        console.log('🎯 Creating marker for pass:', stand.name, 'at', stand.latitude, stand.longitude, 'color:', markerColor);
         
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'assigned-pass-marker hunting-stand-marker';
@@ -1198,10 +1201,22 @@ export default function MapboxHuntingMap({
         // Set z-index to ensure markers stay below navigation and mobile interface elements
         const markerDomElement = marker.getElement();
         markerDomElement.style.zIndex = '5'; // Well below navigation z-50 and mobile interface
+        
+        console.log('🎯 Added marker for:', stand.name, 'successful');
       });
-      console.log('🎯 All hunting stands visible - "S2" should be orange, "2" should be grey');
+      console.log('🎯 All hunting stands processed - total markers added:', allHuntingStands.length);
     }
   }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, allHuntingStands, addTargetPassMarker]);
+  
+  // Also add debug logging for when dependencies change
+  useEffect(() => {
+    console.log('🔧 MapboxHuntingMap dependencies changed:');
+    console.log('  mapLoaded:', mapLoaded);
+    console.log('  showLabels:', showLabels);
+    console.log('  allHuntingStands.length:', allHuntingStands?.length || 0);
+    console.log('  allAssignedPasses.length:', allAssignedPasses?.length || 0);
+    console.log('  passName:', passName);
+  }, [mapLoaded, showLabels, allHuntingStands, allAssignedPasses, passName]);
 
   // Update markers when any relevant state changes
   useEffect(() => {

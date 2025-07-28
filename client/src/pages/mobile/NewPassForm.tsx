@@ -253,6 +253,8 @@ export default function NewPassForm() {
         lng: stand.longitude
       }));
       console.log('Mapped allAssignedPasses first 3:', allAssignedPassesData.slice(0, 3));
+    } else {
+      console.log('❌ NewPassForm: huntingStands is not valid array:', huntingStands);
     }
   }, [huntingStands, allPasses, filteredPasses, searchTerm, mapInstance, userLocation]);
 
