@@ -267,7 +267,7 @@ export default function NewPassForm() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
-      <div className="px-4 pt-6 pb-4 flex items-center flex-shrink-0">
+      <div className="px-4 pt-6 pb-2 flex items-center flex-shrink-0">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
           className="text-white hover:text-gray-200 transition-colors mr-3"
@@ -277,8 +277,8 @@ export default function NewPassForm() {
         <h1 className="text-white text-lg font-medium">Sök pass</h1>
       </div>
 
-      {/* Search Bar with Dropdown */}
-      <div className="p-4 flex-shrink-0">
+      {/* Search Bar with Dropdown - moved closer to title */}
+      <div className="px-4 pb-4 flex-shrink-0">
         <div className="relative search-dropdown-container">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 z-10" />
           <Input
@@ -373,7 +373,7 @@ export default function NewPassForm() {
       </div>
 
       {/* Map showing all passes - takes remaining space */}
-      <div className="flex-1 px-4 pb-4">
+      <div className="flex-1 px-4 pb-6">
         <div className="bg-white rounded-lg overflow-hidden h-full">
           <MapboxHuntingMap 
             className="w-full h-full"
