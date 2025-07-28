@@ -161,12 +161,24 @@ export default function NewPassForm() {
     }
   };
 
+  // Debug logging to help with troubleshooting
+  useEffect(() => {
+    console.log('🔍 NewPassForm Debug:');
+    console.log('huntingStands length:', Array.isArray(huntingStands) ? huntingStands.length : 'not array');
+    console.log('allPasses length:', allPasses.length);
+    console.log('First 3 allPasses:', allPasses.slice(0, 3));
+    console.log('mapInstance:', !!mapInstance);
+    if (Array.isArray(huntingStands) && huntingStands.length > 0) {
+      console.log('First hunting stand:', huntingStands[0]);
+    }
+  }, [huntingStands, allPasses, mapInstance]);
+
 
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#8a8a8a' }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
-      <div className="px-4 pt-6 pb-4 flex items-center">
+      <div className="px-4 pt-6 pb-4 flex items-center flex-shrink-0">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
           className="text-white hover:text-gray-200 transition-colors mr-3"
@@ -177,7 +189,7 @@ export default function NewPassForm() {
       </div>
 
       {/* Search Bar with Dropdown */}
-      <div className="p-4">
+      <div className="p-4 flex-shrink-0">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 z-10" />
           <Input
@@ -266,9 +278,9 @@ export default function NewPassForm() {
         )}
       </div>
 
-      {/* Map showing all passes using the same component as main navigation */}
-      <div className="px-4 pb-4">
-        <div className="bg-white rounded-lg overflow-hidden" style={{ height: '400px' }}>
+      {/* Map showing all passes - takes remaining space */}
+      <div className="flex-1 px-4 pb-4">
+        <div className="bg-white rounded-lg overflow-hidden h-full">
           <MapboxHuntingMap 
             className="w-full h-full"
             onMapReady={setMapInstance}
@@ -288,16 +300,22 @@ export default function NewPassForm() {
             isNavigatingToPass={false}
             showCompassElements={false} // Hide compass elements for cleaner view
             allHuntingStands={Array.isArray(huntingStands) ? huntingStands : []}
-            allAssignedPasses={[]} // No assigned passes needed for selection view
+            allAssignedPasses={huntingStands ? huntingStands.map(stand => ({
+              standName: stand.name,
+              description: stand.description || '',
+              lat: stand.latitude,
+              lng: stand.longitude
+            })) : []} // Convert all hunting stands to assigned passes format to force visibility
             hundforareData={[]} // No hundförare needed for selection view
             hideAllPasses={false}
+            passName="" // No specific current pass - show all equally
           />
         </div>
       </div>
 
       {/* Two-Button Action Interface - appears when a pass is selected */}
       {selectedPass && (
-        <div className="px-4 pb-4">
+        <div className="px-4 pb-4 flex-shrink-0">
           <div className="bg-white rounded-lg p-4 mb-4">
             <div className="text-center mb-3">
               <h3 className="font-medium text-black text-lg">{selectedPass.name}</h3>
@@ -337,7 +355,6 @@ export default function NewPassForm() {
           </div>
         </div>
       )}
-
 
     </div>
   );
