@@ -1170,12 +1170,12 @@ export default function HuntLeaderAdmin() {
                 Kontrollera vilka djur som fortfarande får jagas under denna jakt
               </p>
               
-              {/* Quota Warning Banner */}
+              {/* Quota Warning Banner - Only show when quota is EXCEEDED, not just fulfilled */}
               {(allowedWildlife as any)?.animalQuotas && Object.keys((allowedWildlife as any).animalQuotas).some((species: string) => {
                 const quotaData = (allowedWildlife as any).animalQuotas[species];
                 const quota = quotaData?.count || 1;
                 const shotCount = (shotCounts as any)?.shotCounts?.[species] || 0;
-                return shotCount >= quota;
+                return shotCount > quota; // Changed from >= to > quota
               }) && (
                 <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
                   <div className="flex items-center">
