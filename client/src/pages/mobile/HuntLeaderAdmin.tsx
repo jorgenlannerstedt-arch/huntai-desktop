@@ -21,6 +21,8 @@ export default function HuntLeaderAdmin() {
   const [groupChatMessages, setGroupChatMessages] = useState<{sender: string, message: string, timestamp: Date}[]>([]);
   const [unreadGroupMessages, setUnreadGroupMessages] = useState(0);
   const [sunsetTime, setSunsetTime] = useState<string>('');
+  const [showGatheringField, setShowGatheringField] = useState(false);
+  const [gatheringLocation, setGatheringLocation] = useState('');
   
   // Calculate sunset time for Bergvik location (59.276111, 18.385556)
   const calculateSunsetTime = () => {
@@ -185,33 +187,49 @@ export default function HuntLeaderAdmin() {
       return; // Don't proceed with status change
     }
     
-    setHuntStatus(newStatus);
-    
-    // When ending a hunt session, advance to next session if available
+    // Special handling for ending hunt - show gathering location field first
     if (newStatus === 'ended') {
-      if (currentSession < totalSessions) {
-        // Advance to next session and reset to waiting
-        setTimeout(() => {
-          setCurrentSession(prev => prev + 1);
-          setHuntStatus('waiting');
-          // Reset participant states for new session - in production this would be handled by API
-          console.log(`Advanced to next session: ${currentSession + 1}/${totalSessions} - Participant assignments updated`);
-        }, 2000); // Brief delay to show "Avslutad" status
-      } else {
-        // All sessions completed - clear chat messages after delay
-        setTimeout(() => {
-          setChatMessages({});
-          setUnreadMessages({});
-          // Clear localStorage for all participants
-          ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'].forEach(participant => {
-            localStorage.removeItem(`huntLeaderChat_${participant}`);
-          });
-          console.log('All hunt sessions completed for the day - chat messages and unread counts cleared');
-        }, 2000);
-      }
+      setShowGatheringField(true);
+      return; // Don't change status yet, wait for gathering location input
     }
     
-    console.log(`Hunt status changed to: ${newStatus} for session ${currentSession}/${totalSessions}`);
+    setHuntStatus(newStatus);
+  };
+
+  const confirmHuntEnd = () => {
+    // Store gathering location in localStorage to pass to mobile hunters
+    if (gatheringLocation.trim()) {
+      localStorage.setItem('gatheringLocation', gatheringLocation.trim());
+    } else {
+      localStorage.removeItem('gatheringLocation');
+    }
+    
+    setHuntStatus('ended');
+    setShowGatheringField(false);
+    
+    // When ending a hunt session, advance to next session if available
+    if (currentSession < totalSessions) {
+      // Advance to next session and reset to waiting
+      setTimeout(() => {
+        setCurrentSession(prev => prev + 1);
+        setHuntStatus('waiting');
+        // Reset participant states for new session - in production this would be handled by API
+        console.log(`Advanced to next session: ${currentSession + 1}/${totalSessions} - Participant assignments updated`);
+      }, 2000); // Brief delay to show "Avslutad" status
+    } else {
+      // All sessions completed - clear chat messages after delay
+      setTimeout(() => {
+        setChatMessages({});
+        setUnreadMessages({});
+        // Clear localStorage for all participants
+        ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'].forEach(participant => {
+          localStorage.removeItem(`huntLeaderChat_${participant}`);
+        });
+        console.log('All hunt sessions completed for the day - chat messages and unread counts cleared');
+      }, 2000);
+    }
+    
+    console.log(`Hunt status changed to: ended for session ${currentSession}/${totalSessions}`);
     // Here we would send API request to update hunt status for all participants
   };
 
@@ -585,6 +603,36 @@ export default function HuntLeaderAdmin() {
                 Avsluta jakt
               </button>
             </div>
+            
+            {/* Gathering Location Field - Fold-down when ending hunt */}
+            {showGatheringField && (
+              <div className="mt-4 p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Återsamlingsplats:
+                </label>
+                <textarea
+                  value={gatheringLocation}
+                  onChange={(e) => setGatheringLocation(e.target.value)}
+                  placeholder="Beskriv var alla ska samlas efter såten (valfritt)..."
+                  className="w-full p-3 border border-gray-300 rounded-lg resize-none"
+                  rows={3}
+                />
+                <div className="flex space-x-2 mt-3">
+                  <button
+                    onClick={confirmHuntEnd}
+                    className="flex-1 py-2 px-4 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium"
+                  >
+                    Avsluta såt
+                  </button>
+                  <button
+                    onClick={() => setShowGatheringField(false)}
+                    className="px-4 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400"
+                  >
+                    Avbryt
+                  </button>
+                </div>
+              </div>
+            )}
             
             {/* Sunset Time Display */}
             <div className="mt-4 pt-3 border-t border-gray-300">

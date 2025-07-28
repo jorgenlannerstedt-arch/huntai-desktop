@@ -67,6 +67,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [huntStartTime, setHuntStartTime] = useState<Date | null>(null);
   const [huntDurationMinutes, setHuntDurationMinutes] = useState<number>(0);
   const [targetPassName, setTargetPassName] = useState<string | null>(null);
+  const [gatheringLocation, setGatheringLocation] = useState<string>('');
   
   // Wildlife alert state for hunt leader notifications
   const [wildlifeAlert, setWildlifeAlert] = useState<{
@@ -231,6 +232,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       }
     } catch (error) {
       console.error('Error in war horn effect:', error);
+    }
+  }, [huntTerminated]);
+
+  // Check for gathering location when hunt terminates
+  useEffect(() => {
+    if (huntTerminated) {
+      const storedGatheringLocation = localStorage.getItem('gatheringLocation');
+      if (storedGatheringLocation) {
+        setGatheringLocation(storedGatheringLocation);
+      }
     }
   }, [huntTerminated]);
 
@@ -1922,12 +1933,21 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               <div className="text-sm mt-2">
                 Detta pass varade: {huntDurationMinutes} minuter.
               </div>
+              {gatheringLocation && (
+                <div className="text-sm mt-3 bg-black bg-opacity-30 p-3 rounded-lg">
+                  <div className="font-semibold">Återsamlingsplats:</div>
+                  <div className="mt-1">{gatheringLocation}</div>
+                </div>
+              )}
             </div>
             
             {/* Confirmation button */}
             <button
               onClick={() => {
                 setHuntTerminated(false);
+                // Clear gathering location from localStorage and state after confirmation
+                localStorage.removeItem('gatheringLocation');
+                setGatheringLocation('');
                 // Reset all states to show navigation button screen
                 setHuntMode('waiting');
                 setActiveMode(false);
