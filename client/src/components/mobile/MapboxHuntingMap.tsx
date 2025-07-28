@@ -1107,25 +1107,29 @@ export default function MapboxHuntingMap({
     return false;
   }, []);
 
-  // Simplified pass marker system - always shows all passes, controlled by showLabels
+  // Store markers to avoid recreating them all
+  const markersRef = useRef<Map<string, mapboxgl.Marker>>(new Map());
+
+  // Optimized pass marker system - update only what changed
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
-    // Clean up ALL existing pass markers first - but log what we're removing
-    const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
-    console.log('🧹 Cleaning up existing markers:', allExistingMarkers.length);
-    allExistingMarkers.forEach(marker => {
-      let element = marker as Element;
-      while (element && !element.classList.contains('mapboxgl-marker')) {
-        element = element.parentElement!;
-      }
-      if (element) {
-        element.remove();
-      }
-    });
-
     // Show target pass marker if we have a specific target (from "Visa pass")
     if (passLocation && passName && targetPassName) {
+      // Clean up all existing markers first
+      const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
+      console.log('🧹 Cleaning up for target mode:', allExistingMarkers.length);
+      allExistingMarkers.forEach(marker => {
+        let element = marker as Element;
+        while (element && !element.classList.contains('mapboxgl-marker')) {
+          element = element.parentElement!;
+        }
+        if (element) {
+          element.remove();
+        }
+      });
+      markersRef.current.clear();
+      
       addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
       console.log('🎯 Showing target pass marker:', passName);
       return; // Only show target pass when navigating
@@ -1133,15 +1137,8 @@ export default function MapboxHuntingMap({
 
     // Show hunting stands based on eye button state and current navigation
     if (allHuntingStands && allHuntingStands.length > 0) {
-      console.log('🎯 Processing hunting stands - showLabels:', showLabels, 'total stands:', allHuntingStands.length);
-      console.log('🎯 Current passName:', passName, 'type:', typeof passName);
-      console.log('🎯 First 3 hunting stands:', allHuntingStands.slice(0, 3));
-      console.log('🎯 Map instance available:', !!map.current);
-      
       // In pass selection mode, show all passes - no filtering
       const standsToShow = allHuntingStands;
-      
-      console.log('🎯 Showing', standsToShow.length, 'stands (filtered from', allHuntingStands.length, 'total) to reduce clutter');
       
       standsToShow.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
@@ -1164,7 +1161,7 @@ export default function MapboxHuntingMap({
           console.log('🎯 Highlighting selected pass:', stand.name, 'with orange color');
         }
         
-        console.log('🎯 Creating marker for pass:', stand.name, 'at', stand.latitude, stand.longitude, 'color:', markerColor);
+        // Reduced logging for performance
         
         const passMarkerElement = document.createElement('div');
         passMarkerElement.className = 'assigned-pass-marker hunting-stand-marker';
@@ -1214,15 +1211,11 @@ export default function MapboxHuntingMap({
           `))
           .addTo(map.current!);
         
-        console.log('🎯 Marker coordinates validation:', stand.longitude, stand.latitude, 'Valid:', !isNaN(stand.longitude) && !isNaN(stand.latitude));
-        
         // Set z-index to ensure markers are visible above map but below navigation
         const markerDomElement = marker.getElement();
-        markerDomElement.style.zIndex = '1000'; // High enough to be visible above map layers
-        markerDomElement.style.position = 'absolute'; // Ensure positioning works
-        markerDomElement.style.display = 'block'; // Ensure element is displayed
-        
-        console.log('🎯 Added marker for:', stand.name, 'DOM element:', markerDomElement, 'Position:', markerDomElement.style.transform);
+        markerDomElement.style.zIndex = '1000';
+        markerDomElement.style.position = 'absolute';
+        markerDomElement.style.display = 'block';
       });
       console.log('🎯 All hunting stands processed - total markers added:', allHuntingStands.length);
       

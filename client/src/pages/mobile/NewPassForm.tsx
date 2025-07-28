@@ -339,12 +339,10 @@ export default function NewPassForm() {
                   <button
                     key={pass.id}
                     onMouseDown={(e) => {
-                      console.log('🔥 BUTTON MOUSE DOWN:', pass.name);
                       // Handle selection immediately on mouse down to avoid re-render issues
                       e.preventDefault();
                       e.stopPropagation();
                       
-                      console.log('🎯 IMMEDIATE SELECTION - Pass:', pass.name, 'ID:', pass.id);
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
                       
@@ -352,7 +350,6 @@ export default function NewPassForm() {
                       if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
                         const huntingStand = huntingStands.find((s: any) => s.name === pass.name);
                         if (huntingStand) {
-                          console.log('🗺️ IMMEDIATE: Centering map on:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
                           mapInstance.flyTo({
                             center: [huntingStand.longitude, huntingStand.latitude],
                             zoom: 16,
@@ -362,12 +359,10 @@ export default function NewPassForm() {
                       }
                     }}
                     onTouchStart={(e) => {
-                      console.log('🔥 BUTTON TOUCH START:', pass.name);
                       // Handle selection immediately on touch start for mobile
                       e.preventDefault();
                       e.stopPropagation();
                       
-                      console.log('🎯 IMMEDIATE TOUCH SELECTION - Pass:', pass.name, 'ID:', pass.id);
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
                       
@@ -375,7 +370,6 @@ export default function NewPassForm() {
                       if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
                         const huntingStand = huntingStands.find((s: any) => s.name === pass.name);
                         if (huntingStand) {
-                          console.log('🗺️ IMMEDIATE TOUCH: Centering map on:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
                           mapInstance.flyTo({
                             center: [huntingStand.longitude, huntingStand.latitude],
                             zoom: 16,
@@ -473,7 +467,7 @@ export default function NewPassForm() {
             hideAllPasses={false}
             passName="" // No specific current pass - show all equally
             selectedPassName={selectedPass?.name || ""} // Pass selected pass name for highlighting
-            key={`map-${selectedPass?.id || 'none'}`} // Force re-render when selection changes
+
           />
         </div>
       </div>
