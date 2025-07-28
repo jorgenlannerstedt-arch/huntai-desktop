@@ -146,6 +146,66 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     };
   }, [wildlifeAlert]);
 
+  // Hunt termination listener - checks localStorage for hunt leader termination notifications
+  useEffect(() => {
+    const checkForHuntTermination = () => {
+      const hunterName = 'Magnus Svensson';
+      const terminationKey = `huntTerminated_${hunterName}`;
+      const terminationData = localStorage.getItem(terminationKey);
+      
+      if (terminationData && !huntTerminated) {
+        try {
+          const termination = JSON.parse(terminationData);
+          console.log('🏁 Hunt termination received from hunt leader:', termination);
+          
+          // Trigger vibration for hunt termination
+          if (navigator.vibrate) {
+            // Strong termination vibration pattern: very-long-short-very-long
+            navigator.vibrate([1000, 300, 1000]);
+            console.log('🔔 Hunt termination vibration triggered');
+          }
+          
+          // Set gathering location if provided
+          if (termination.gatheringLocation) {
+            setGatheringLocation(termination.gatheringLocation);
+          }
+          
+          // Set hunt duration from termination data
+          if (termination.huntDurationMinutes) {
+            setHuntDurationMinutes(termination.huntDurationMinutes);
+          }
+          
+          setHuntTerminated(true);
+          
+          // Clear termination data after processing
+          localStorage.removeItem(terminationKey);
+        } catch (error) {
+          console.error('Error parsing hunt termination:', error);
+        }
+      }
+    };
+
+    // Check immediately
+    checkForHuntTermination();
+
+    // Listen for storage changes
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key?.startsWith('huntTerminated_')) {
+        checkForHuntTermination();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    
+    // Also check periodically (in case both tabs are on same domain)
+    const interval = setInterval(checkForHuntTermination, 2000);
+
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, [huntTerminated]);
+
   // Force re-check for selected pass when component becomes visible (handles navigation back from pass selection)
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -1335,10 +1395,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         />
       )}
 
-      {/* Shot Miss Confirmation Screen - When user presses "Nej" */}
+      {/* Shot Miss Confirmation Screen - When user presses "Nej" - VISIBLE IN SLEEP MODE */}
       {showShotMissConfirmation && (
         <div 
-          className="absolute left-4 right-4 z-50 animate-slide-in-left" 
+          className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
           style={{ top: (warningMessage || shotMessage || showSavedMessage) ? '248px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-6 py-6 rounded-lg shadow-lg relative">
@@ -1532,10 +1592,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Shot Indicator - White shot detection notifications with slide-in animation */}
+      {/* Shot Indicator - White shot detection notifications with slide-in animation - VISIBLE IN SLEEP MODE */}
       {shotMessage && (
         <div 
-          className="absolute left-4 right-4 z-50 animate-slide-in-left" 
+          className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
           style={{ top: warningMessage ? '192px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg relative">
@@ -1744,10 +1804,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Success Message - Hunt Memory Saved */}
+      {/* Success Message - Hunt Memory Saved - VISIBLE IN SLEEP MODE */}
       {showSavedMessage && (
         <div 
-          className="absolute left-4 right-4 z-50 animate-slide-in-left" 
+          className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
           style={{ top: (warningMessage || shotMessage) ? '248px' : '136px' }}
         >
           <div className="bg-green-600 text-white px-6 py-4 rounded-lg shadow-lg border-2 border-green-400">

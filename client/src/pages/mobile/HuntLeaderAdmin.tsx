@@ -204,6 +204,24 @@ export default function HuntLeaderAdmin() {
       localStorage.removeItem('gatheringLocation');
     }
     
+    // Send hunt termination notifications to all participants via localStorage
+    const participants = ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström'];
+    const huntDurationMinutes = 45; // Mock duration - in production this would be calculated
+    
+    participants.forEach(participant => {
+      const terminationData = {
+        timestamp: new Date().toISOString(),
+        gatheringLocation: gatheringLocation.trim() || null,
+        huntDurationMinutes,
+        sessionInfo: `Såt ${currentSession}/${totalSessions}`,
+        isLastSession: currentSession >= totalSessions
+      };
+      
+      const terminationKey = `huntTerminated_${participant}`;
+      localStorage.setItem(terminationKey, JSON.stringify(terminationData));
+      console.log(`🏁 Hunt termination notification sent to ${participant}`);
+    });
+    
     setHuntStatus('ended');
     setShowGatheringField(false);
     
