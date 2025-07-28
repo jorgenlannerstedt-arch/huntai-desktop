@@ -1170,6 +1170,24 @@ export default function HuntLeaderAdmin() {
                 Kontrollera vilka djur som fortfarande får jagas under denna jakt
               </p>
               
+              {/* Quota Warning Banner */}
+              {(allowedWildlife as any)?.animalQuotas && Object.keys((allowedWildlife as any).animalQuotas).some((species: string) => {
+                const quotaData = (allowedWildlife as any).animalQuotas[species];
+                const quota = quotaData?.count || 1;
+                const shotCount = (shotCounts as any)?.shotCounts?.[species] || 0;
+                return shotCount >= quota;
+              }) && (
+                <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
+                  <div className="flex items-center">
+                    <Shield className="w-5 h-5 mr-2" />
+                    <div>
+                      <p className="font-bold">VARNING: Kvot överskriden!</p>
+                      <p className="text-sm">En eller flera djurarter har överskridit sin kvot.</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
               {(allowedWildlife as any)?.animalQuotas && Object.keys((allowedWildlife as any).animalQuotas).map((species: string) => {
                 const quotaData = (allowedWildlife as any).animalQuotas[species];
                 const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
@@ -1178,6 +1196,9 @@ export default function HuntLeaderAdmin() {
                 const quota = quotaData?.count || 1;
                 const shotCount = (shotCounts as any)?.shotCounts?.[species] || 0;
                 const quotaReached = shotCount >= quota;
+                
+                // Debug logging for quota status
+                console.log(`🎯 QUOTA DEBUG: ${displaySpecies} - Shots: ${shotCount}, Quota: ${quota}, Reached: ${quotaReached}`);
                 
                 // Manual override from hunt leader still applies
                 const manuallyDisabled = wildlifeStatus[displaySpecies] === false;
