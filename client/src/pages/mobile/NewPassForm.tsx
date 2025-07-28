@@ -35,6 +35,7 @@ export default function NewPassForm() {
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [isDropdownInteracting, setIsDropdownInteracting] = useState(false);
+  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Get hunt ID from URL or context (for now using 18, but should be dynamic)
   // TODO: Make this dynamic - extract from URL params, localStorage, or hunt context
@@ -341,10 +342,28 @@ export default function NewPassForm() {
                     onMouseDown={() => {
                       console.log('🔥 BUTTON MOUSE DOWN:', pass.name);
                       setIsDropdownInteracting(true);
+                      
+                      // Safety timeout to restore map if click doesn't complete
+                      if (dropdownTimeoutRef.current) {
+                        clearTimeout(dropdownTimeoutRef.current);
+                      }
+                      dropdownTimeoutRef.current = setTimeout(() => {
+                        console.log('⏰ DROPDOWN TIMEOUT: Restoring map after failed click');
+                        setIsDropdownInteracting(false);
+                      }, 2000);
                     }}
                     onTouchStart={() => {
                       console.log('🔥 BUTTON TOUCH START:', pass.name);
                       setIsDropdownInteracting(true);
+                      
+                      // Safety timeout to restore map if click doesn't complete  
+                      if (dropdownTimeoutRef.current) {
+                        clearTimeout(dropdownTimeoutRef.current);
+                      }
+                      dropdownTimeoutRef.current = setTimeout(() => {
+                        console.log('⏰ DROPDOWN TIMEOUT: Restoring map after failed touch');
+                        setIsDropdownInteracting(false);
+                      }, 2000);
                     }}
                     onClick={(e) => {
                       console.log('🎯 DROPDOWN CLICK - Pass selected:', pass.name, 'ID:', pass.id);
@@ -357,7 +376,13 @@ export default function NewPassForm() {
                       
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
-                      setIsDropdownInteracting(false); // Reset interaction flag
+                      
+                      // Clear timeout and reset interaction flag
+                      if (dropdownTimeoutRef.current) {
+                        clearTimeout(dropdownTimeoutRef.current);
+                        dropdownTimeoutRef.current = null;
+                      }
+                      setIsDropdownInteracting(false);
                       
                       // Also center map on selected pass from dropdown
                       if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
