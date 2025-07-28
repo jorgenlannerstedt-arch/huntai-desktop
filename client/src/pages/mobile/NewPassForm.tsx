@@ -337,10 +337,16 @@ export default function NewPassForm() {
                 {filteredPasses.map((pass) => (
                   <button
                     key={pass.id}
-                    onClick={() => {
+                    onMouseDown={() => console.log('🔥 BUTTON MOUSE DOWN:', pass.name)}
+                    onTouchStart={() => console.log('🔥 BUTTON TOUCH START:', pass.name)}
+                    onClick={(e) => {
                       console.log('🎯 DROPDOWN CLICK - Pass selected:', pass.name, 'ID:', pass.id);
+                      console.log('🎯 DROPDOWN CLICK - Event:', e.type, 'Target:', e.target);
                       console.log('🎯 DROPDOWN CLICK - mapInstance available:', !!mapInstance);
-                      console.log('🎯 DROPDOWN CLICK - huntingStands type:', typeof huntingStands, 'is array:', Array.isArray(huntingStands), 'length:', huntingStands?.length);
+                      console.log('🎯 DROPDOWN CLICK - huntingStands type:', typeof huntingStands, 'is array:', Array.isArray(huntingStands), 'length:', Array.isArray(huntingStands) ? huntingStands.length : 'not array');
+                      
+                      e.preventDefault();
+                      e.stopPropagation();
                       
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
