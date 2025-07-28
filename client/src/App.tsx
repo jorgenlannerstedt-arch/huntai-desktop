@@ -70,8 +70,9 @@ function Router() {
       <Route path="/advanced-dog-test" component={AdvancedDogTest} />
       <Route path="/demo-active-hunt" component={DemoActiveHunt} />
       
-      {/* Mobile menu sub-pages */}
+      {/* Mobile menu sub-pages - unauthenticated for direct mobile access */}
       <Route path="/mobile/new-pass" component={NewPassForm} />
+      <Route path="/mobile/sök-pass" component={NewPassForm} />
       <Route path="/mobile/hunt-memory" component={HuntMemory} />
       <Route path="/mobile/offline-map" component={OfflineMap} />
       <Route path="/mobile/allowed-wildlife" component={AllowedWildlife} />

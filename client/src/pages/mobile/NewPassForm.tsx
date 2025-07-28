@@ -47,8 +47,8 @@ export default function NewPassForm() {
   });
 
   // Fetch hunting stands for the specific property from the hunt invitation
-  const { data: huntingStands } = useQuery({
-    queryKey: ['/api/mobile-hunt', huntId, 'hunting-stands'],
+  const { data: huntingStands, isLoading: huntingStandsLoading, error: huntingStandsError } = useQuery({
+    queryKey: [`/api/mobile-hunt/${huntId}/hunting-stands`],
     enabled: true
   });
 
@@ -236,6 +236,8 @@ export default function NewPassForm() {
     console.log('🔍 NewPassForm Debug:');
     console.log('huntingStands type:', typeof huntingStands, 'isArray:', Array.isArray(huntingStands));
     console.log('huntingStands length:', Array.isArray(huntingStands) ? huntingStands.length : 'not array');
+    console.log('huntingStandsLoading:', huntingStandsLoading);
+    console.log('huntingStandsError:', huntingStandsError);
     console.log('allPasses length:', allPasses.length);
     console.log('filteredPasses length:', filteredPasses.length);
     console.log('searchTerm:', searchTerm);
@@ -245,6 +247,7 @@ export default function NewPassForm() {
     console.log('userLocation:', userLocation);
     
     if (Array.isArray(huntingStands) && huntingStands.length > 0) {
+      console.log('✅ NewPassForm: huntingStands loaded successfully with', huntingStands.length, 'stands');
       console.log('First hunting stand:', huntingStands[0]);
       const allAssignedPassesData = huntingStands.map((stand: any) => ({
         standName: stand.name,
@@ -256,7 +259,7 @@ export default function NewPassForm() {
     } else {
       console.log('❌ NewPassForm: huntingStands is not valid array:', huntingStands);
     }
-  }, [huntingStands, allPasses, filteredPasses, searchTerm, mapInstance, userLocation]);
+  }, [huntingStands, huntingStandsLoading, huntingStandsError, allPasses, filteredPasses, searchTerm, mapInstance, userLocation]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
