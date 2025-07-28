@@ -1176,7 +1176,8 @@ export default function HuntLeaderAdmin() {
                 
                 // Calculate availability based on actual shot counts vs quota
                 const quota = quotaData?.count || 1;
-                const shotCount = (shotCounts as any)?.shotCounts?.[species] || 0;
+                // Normalize species name to lowercase for shot count lookup (API returns lowercase)
+                const shotCount = (shotCounts as any)?.shotCounts?.[species.toLowerCase()] || 0;
                 const quotaReached = shotCount >= quota;
                 
                 // Manual override from hunt leader 

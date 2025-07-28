@@ -38,7 +38,8 @@ export default function AllowedWildlife() {
     const quotaData = huntData.animalQuotas[species];
     const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
     const quota = quotaData?.count || 1;
-    const shotCount = shotCounts?.shotCounts?.[species] || 0;
+    // Normalize species name to lowercase for shot count lookup (API returns lowercase)
+    const shotCount = shotCounts?.shotCounts?.[species.toLowerCase()] || 0;
     const quotaReached = shotCount >= quota;
     
     return {
@@ -73,7 +74,8 @@ export default function AllowedWildlife() {
       {huntData?.animalQuotas && shotCounts && Object.keys(huntData.animalQuotas).some((species: string) => {
         const quotaData = huntData.animalQuotas[species];
         const quota = quotaData?.count || 1;
-        const shotCount = shotCounts?.shotCounts?.[species] || 0;
+        // Normalize species name to lowercase for shot count lookup (API returns lowercase)
+        const shotCount = shotCounts?.shotCounts?.[species.toLowerCase()] || 0;
         return shotCount >= quota;
       }) && (
         <div className="p-4">
