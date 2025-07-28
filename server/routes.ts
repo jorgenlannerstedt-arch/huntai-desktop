@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertShotLocationSchema, insertMapDownloadRequestSchema } from "@shared/schema";
 import { db } from "./db";
-import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties } from "@shared/schema";
+import { users, hunts, huntImages, huntInvitationRecipients, hunterLocations, shotLocations, dogTrackers, dogPositions, insertDogTrackerSchema, safetyAlerts, gameContactEvents, huntDogAssignments, mapDownloadRequests, huntingProperties, huntInvitations } from "@shared/schema";
 import { and, sql, eq, desc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertHuntSchema, insertFriendshipSchema, insertNotificationSchema, insertGuestHunterInvitationSchema, insertPropertyInvitationSchema } from "@shared/schema";
