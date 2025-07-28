@@ -14,14 +14,24 @@ export async function apiRequest(
 ): Promise<any> {
   const options: RequestInit = {
     method,
-    headers: {
-      "Content-Type": "application/json",
-    },
     credentials: "include",
   };
 
   if (body && method !== "GET") {
-    options.body = JSON.stringify(body);
+    // Handle FormData for file uploads
+    if (body instanceof FormData) {
+      options.body = body;
+      // Don't set Content-Type for FormData - browser sets it automatically with boundary
+    } else {
+      options.headers = {
+        "Content-Type": "application/json",
+      };
+      options.body = JSON.stringify(body);
+    }
+  } else if (method === "GET") {
+    options.headers = {
+      "Content-Type": "application/json",
+    };
   }
 
   const res = await fetch(url, options);
