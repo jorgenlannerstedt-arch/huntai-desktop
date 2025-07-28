@@ -152,12 +152,17 @@ export default function NewPassForm() {
     if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
       const stand = huntingStands.find((s: any) => s.name === pass.name);
       if (stand) {
+        console.log('🗺️ Centering map via centerMapOnPass for:', pass.name, 'at', stand.latitude, stand.longitude);
         mapInstance.flyTo({
           center: [stand.longitude, stand.latitude],
           zoom: 16,
-          speed: 1.2
+          duration: 1000
         });
+      } else {
+        console.log('❌ Stand not found in centerMapOnPass for:', pass.name);
       }
+    } else {
+      console.log('❌ centerMapOnPass failed - mapInstance:', !!mapInstance, 'huntingStands valid:', Array.isArray(huntingStands));
     }
   };
 
@@ -337,14 +342,20 @@ export default function NewPassForm() {
                       setIsDropdownOpen(false);
                       
                       // Also center map on selected pass from dropdown
-                      const huntingStand = huntingStands?.find((s: any) => s.name === pass.name);
-                      if (mapInstance && huntingStand) {
-                        console.log('🗺️ Centering map from dropdown selection:', pass.name);
-                        mapInstance.flyTo({
-                          center: [huntingStand.longitude, huntingStand.latitude],
-                          zoom: 16,
-                          duration: 1000
-                        });
+                      if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
+                        const huntingStand = huntingStands.find((s: any) => s.name === pass.name);
+                        if (huntingStand) {
+                          console.log('🗺️ Centering map from dropdown selection:', pass.name, 'at', huntingStand.latitude, huntingStand.longitude);
+                          mapInstance.flyTo({
+                            center: [huntingStand.longitude, huntingStand.latitude],
+                            zoom: 16,
+                            duration: 1000
+                          });
+                        } else {
+                          console.log('❌ Could not find hunting stand for:', pass.name);
+                        }
+                      } else {
+                        console.log('❌ Map centering failed - mapInstance:', !!mapInstance, 'huntingStands valid:', Array.isArray(huntingStands));
                       }
                     }}
                     className={`w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors text-left ${
