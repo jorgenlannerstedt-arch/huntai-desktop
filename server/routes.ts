@@ -15,6 +15,8 @@ import { getWeatherData } from "./weather";
 import { classifyAnimalType, estimateAnimalWeight } from "./openai-service";
 import { sendGuestInvitationEmail, sendEmail } from "./email-service";
 import { generateEmailPreview } from "./email-preview";
+import { generateEmailPreviewHTML } from "./email-template-preview-fixed";
+import { generateHuntInvitationHTML, generateHuntInvitationText } from "./hunt-invitation-email-templates";
 import { parseGPXContent, convertGPXToHuntingArea, extractHuntingStands, extractWeHuntData } from "./gpx-parser";
 import { gpsTrackerService } from "./gps-tracker-service";
 import { WebSocketServer } from 'ws';
@@ -5235,6 +5237,145 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error fetching mobile hunting stands:", error);
       res.status(500).json({ message: "Misslyckades att hämta jaktpass" });
+    }
+  });
+
+  // Email template preview routes
+  app.get('/api/email-preview/hunt-invitation/:invitationId', isAuthenticated, async (req: any, res) => {
+    try {
+      const invitationId = parseInt(req.params.invitationId);
+      const userId = req.user.claims.sub;
+      
+      // Get hunt invitation data
+      const invitation = await storage.getHuntInvitation(invitationId);
+      if (!invitation || invitation.creatorId !== userId) {
+        return res.status(403).json({ message: "Access denied" });
+      }
+      
+      // Generate preview HTML
+      const previewHTML = generateEmailPreviewHTML(invitation);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(previewHTML);
+    } catch (error) {
+      console.error("Error generating email preview:", error);
+      res.status(500).json({ message: "Failed to generate preview" });
+    }
+  });
+
+  app.post('/api/email-preview/send-test', isAuthenticated, async (req: any, res) => {
+    try {
+      const { email, invitationData } = req.body;
+      const userId = req.user.claims.sub;
+      
+      if (!email || !invitationData) {
+        return res.status(400).json({ error: "Email och inbjudningsdata krävs" });
+      }
+      
+      // Generate HTML and text email content
+      const htmlContent = generateHuntInvitationHTML({
+        huntTitle: invitationData.title || 'Test Jaktinbjudan',
+        huntDate: invitationData.huntDate || new Date().toISOString(),
+        huntEndDate: invitationData.huntEndDate,
+        huntTime: invitationData.huntTime || '08:00',
+        endTime: invitationData.endTime || '16:00',
+        propertyName: invitationData.propertyName || 'Test Jaktmark',
+        meetingPoint: invitationData.meetingPoint || 'Huvudentrén',
+        recipientName: 'Test Användare',
+        huntLeaderName: invitationData.huntLeaderName || 'Jaktledaren',
+        huntLeaderPhone: invitationData.huntLeaderPhone || '070-123 45 67',
+        huntLeaderEmail: invitationData.huntLeaderEmail || 'jaktledare@huntbase.se',
+        allowedAnimals: invitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
+        securityDetails: invitationData.securityDetails || 'Följ alla säkerhetsregler...',
+        drivingInstructions: invitationData.drivingInstructions || '',
+        logoUrl: invitationData.logoUrl,
+        headerImageUrl: invitationData.headerImageUrl,
+        rsvpDeadline: invitationData.rsvpDeadline,
+        rsvpLink: `${process.env.BASE_URL || 'https://huntbase.com'}/rsvp/test`
+      });
+
+      const textContent = generateHuntInvitationText({
+        huntTitle: invitationData.title || 'Test Jaktinbjudan',
+        huntDate: invitationData.huntDate || new Date().toISOString(),
+        huntEndDate: invitationData.huntEndDate,
+        huntTime: invitationData.huntTime || '08:00',
+        endTime: invitationData.endTime || '16:00',
+        propertyName: invitationData.propertyName || 'Test Jaktmark',
+        meetingPoint: invitationData.meetingPoint || 'Huvudentrén',
+        recipientName: 'Test Användare',
+        huntLeaderName: invitationData.huntLeaderName || 'Jaktledaren',
+        huntLeaderPhone: invitationData.huntLeaderPhone || '070-123 45 67',
+        huntLeaderEmail: invitationData.huntLeaderEmail || 'jaktledare@huntbase.se',
+        allowedAnimals: invitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
+        securityDetails: invitationData.securityDetails || 'Följ alla säkerhetsregler...',
+        drivingInstructions: invitationData.drivingInstructions || '',
+        logoUrl: invitationData.logoUrl,
+        headerImageUrl: invitationData.headerImageUrl,
+        rsvpDeadline: invitationData.rsvpDeadline,
+        rsvpLink: `${process.env.BASE_URL || 'https://huntbase.com'}/rsvp/test`
+      });
+
+      // Send test email
+      const success = await sendEmail({
+        to: email,
+        from: 'test@huntbase.se',
+        subject: `[TEST] ${invitationData.title || 'Jaktinbjudan'}`,
+        html: htmlContent,
+        text: textContent
+      });
+
+      if (success) {
+        res.json({ success: true, message: `Test-e-post skickad till ${email}` });
+      } else {
+        res.status(500).json({ error: "Misslyckades att skicka test-e-post" });
+      }
+    } catch (error) {
+      console.error("Error sending test email:", error);
+      res.status(500).json({ error: "Misslyckades att skicka test-e-post" });
+    }
+  });
+
+  // Sample Figma template data endpoint for design reference
+  app.get('/api/email-preview/figma-sample', isAuthenticated, async (req: any, res) => {
+    try {
+      const sampleData = {
+        huntTitle: "Traditionell Älgjakt vid Bergvik",
+        huntDate: "2025-02-15",
+        huntEndDate: "2025-02-16",
+        huntTime: "06:30",
+        endTime: "17:00",
+        propertyName: "Bergvik Jaktmark",
+        meetingPoint: "Huvudentrén vid Bergvik Stuga",
+        recipientName: "Magnus Svensson",
+        huntLeaderName: "Erik Johansson",
+        huntLeaderPhone: "070-123 45 67",
+        huntLeaderEmail: "erik.johansson@huntbase.se",
+        allowedAnimals: ["Älg", "Rådjur", "Vildsvin"],
+        securityDetails: `Obligatoriska säkerhetsregler:
+        
+• Orange signalkläder måste bäras
+• Skjut aldrig utan tydligt identifierat mål
+• Håll kontakt via radio på frekvens 446.075 MHz
+• Rapportera skott omedelbart till jaktledaren
+• Stanna på tilldelat pass tills jakten avslutas`,
+        drivingInstructions: `Från Stockholm:
+        
+Kör E4 norrut till avfart 85 (Östhammar/Bergvik)
+Vänster efter avfarten mot Bergvik
+Följ väg 288 i 12 km
+Sväng höger vid skylt "Bergvik Jaktmark"
+Parkera vid huvudstugan`,
+        logoUrl: "/api/logo-standing",
+        headerImageUrl: "/api/landing-background",
+        rsvpDeadline: "2025-02-10",
+        rsvpLink: "https://huntbase.com/rsvp/sample"
+      };
+
+      const previewHTML = generateEmailPreviewHTML(sampleData);
+      res.setHeader('Content-Type', 'text/html');
+      res.send(previewHTML);
+    } catch (error) {
+      console.error("Error generating Figma sample:", error);
+      res.status(500).json({ message: "Failed to generate sample" });
     }
   });
 

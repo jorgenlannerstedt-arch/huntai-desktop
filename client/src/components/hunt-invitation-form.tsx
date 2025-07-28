@@ -13,7 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2 } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -796,6 +796,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     };
     
     saveDraftMutation.mutate(formData as any);
+  };
+
+  const handlePreviewEmail = () => {
+    const formData = form.getValues();
+    
+    // Get property name for the current property
+    const selectedProperty = properties.find(p => p.id === formData.propertyId);
+    
+    // Create preview data object
+    const previewData = {
+      ...formData,
+      propertyName: selectedProperty?.name || 'Jaktmark',
+      logoUrl: '/api/logo-standing',
+      headerImageUrl: headerImage || '/api/landing-background'
+    };
+    
+    // Open preview in new window using the sample endpoint
+    const previewUrl = '/api/email-preview/figma-sample';
+    window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 
   const handleSendNow = async (specificRecipients?: Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>) => {
@@ -2242,6 +2261,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   Avbryt
                 </Button>
               )}
+              <Button 
+                type="button" 
+                variant="outline"
+                onClick={handlePreviewEmail}
+                className="border-blue-500 text-blue-600 hover:bg-blue-50"
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Förhandsgranska e-post
+              </Button>
               <Button 
                 type="button" 
                 variant={(initialData?.status === "active" || initialData?.status === "skickad") ? "default" : "outline"}

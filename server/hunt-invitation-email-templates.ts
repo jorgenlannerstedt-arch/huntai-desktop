@@ -1,0 +1,445 @@
+interface HuntInvitationData {
+  huntTitle: string;
+  huntDate: string;
+  huntEndDate?: string;
+  huntTime: string;
+  endTime: string;
+  propertyName: string;
+  meetingPoint: string;
+  recipientName: string;
+  huntLeaderName: string;
+  huntLeaderPhone: string;
+  huntLeaderEmail: string;
+  allowedAnimals: string[];
+  securityDetails: string;
+  drivingInstructions: string;
+  logoUrl?: string;
+  headerImageUrl?: string;
+  rsvpDeadline?: string;
+  rsvpLink?: string;
+}
+
+export function generateHuntInvitationHTML(data: HuntInvitationData): string {
+  const formattedDate = new Date(data.huntDate).toLocaleDateString('sv-SE', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  const formattedEndDate = data.huntEndDate ? 
+    new Date(data.huntEndDate).toLocaleDateString('sv-SE', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }) : null;
+
+  return `
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jaktinbjudan - ${data.huntTitle}</title>
+  <style>
+    /* Email-safe CSS with inline fallbacks */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333333;
+      background-color: #f5f5f5;
+    }
+    
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #2d4a22 0%, #4a7c59 100%);
+      color: white;
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('${data.headerImageUrl || ''}');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: 1;
+    }
+    
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .logo {
+      max-width: 150px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+    
+    .hunt-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hunt-subtitle {
+      font-size: 18px;
+      margin: 0;
+      opacity: 0.9;
+    }
+    
+    .content {
+      padding: 40px 30px;
+    }
+    
+    .greeting {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #2d4a22;
+    }
+    
+    .info-section {
+      background-color: #f8faf9;
+      border-left: 4px solid #4a7c59;
+      padding: 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .info-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #2d4a22;
+      margin: 0 0 15px 0;
+      display: flex;
+      align-items: center;
+    }
+    
+    .info-icon {
+      font-size: 20px;
+      margin-right: 10px;
+    }
+    
+    .info-detail {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .info-label {
+      font-weight: 600;
+      color: #555;
+      min-width: 120px;
+    }
+    
+    .info-value {
+      color: #333;
+      text-align: right;
+      flex: 1;
+    }
+    
+    .animals-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    
+    .animal-tag {
+      background-color: #4a7c59;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    
+    .rsvp-section {
+      background: linear-gradient(135deg, #ff7800 0%, #ff9533 100%);
+      color: white;
+      padding: 25px;
+      text-align: center;
+      margin: 30px 0;
+      border-radius: 8px;
+    }
+    
+    .rsvp-button {
+      display: inline-block;
+      background-color: white;
+      color: #ff7800;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 15px;
+      transition: transform 0.2s;
+    }
+    
+    .rsvp-button:hover {
+      transform: translateY(-1px);
+    }
+    
+    .security-section {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 25px 0;
+    }
+    
+    .security-title {
+      color: #dc2626;
+      font-weight: bold;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .security-content {
+      color: #555;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+    
+    .contact-section {
+      background-color: #f0f7ff;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 25px 0;
+    }
+    
+    .footer {
+      background-color: #2d4a22;
+      color: white;
+      padding: 30px;
+      text-align: center;
+      font-size: 14px;
+    }
+    
+    .footer-logo {
+      max-width: 100px;
+      height: auto;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 600px) {
+      .email-container {
+        margin: 0;
+        border-radius: 0;
+      }
+      
+      .header {
+        padding: 30px 20px;
+      }
+      
+      .content {
+        padding: 30px 20px;
+      }
+      
+      .hunt-title {
+        font-size: 24px;
+      }
+      
+      .info-detail {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .info-value {
+        text-align: left;
+        margin-top: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntbase" class="logo">` : ''}
+        <h1 class="hunt-title">${data.huntTitle}</h1>
+        <p class="hunt-subtitle">${data.propertyName}</p>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="content">
+      <div class="greeting">
+        Hej ${data.recipientName}!
+      </div>
+      
+      <p>Du är härmed inbjuden till <strong>${data.huntTitle}</strong> på ${data.propertyName}. Vi ser fram emot att jaga tillsammans med dig!</p>
+      
+      <!-- Hunt Details -->
+      <div class="info-section">
+        <div class="info-title">
+          <span class="info-icon">📅</span>
+          Jaktdetaljer
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Datum:</span>
+          <span class="info-value">${formattedDate}</span>
+        </div>
+        ${formattedEndDate ? `
+        <div class="info-detail">
+          <span class="info-label">Slutdatum:</span>
+          <span class="info-value">${formattedEndDate}</span>
+        </div>
+        ` : ''}
+        <div class="info-detail">
+          <span class="info-label">Tid:</span>
+          <span class="info-value">${data.huntTime} - ${data.endTime}</span>
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Mötesplats:</span>
+          <span class="info-value">${data.meetingPoint}</span>
+        </div>
+      </div>
+      
+      <!-- Allowed Animals -->
+      <div class="info-section">
+        <div class="info-title">
+          <span class="info-icon">🦌</span>
+          Tillåtet vilt
+        </div>
+        <div class="animals-list">
+          ${data.allowedAnimals.map(animal => `<span class="animal-tag">${animal}</span>`).join('')}
+        </div>
+      </div>
+      
+      <!-- RSVP Section -->
+      ${data.rsvpLink ? `
+      <div class="rsvp-section">
+        <h3 style="margin: 0 0 10px 0;">Bekräfta din deltagning</h3>
+        <p style="margin: 0; opacity: 0.9;">Vänligen svara senast ${data.rsvpDeadline ? new Date(data.rsvpDeadline).toLocaleDateString('sv-SE') : 'snarast möjligt'}</p>
+        <a href="${data.rsvpLink}" class="rsvp-button">Svara på inbjudan</a>
+      </div>
+      ` : ''}
+      
+      <!-- Contact Information -->
+      <div class="contact-section">
+        <div class="info-title">
+          <span class="info-icon">👨‍🦲</span>
+          Jaktledare
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Namn:</span>
+          <span class="info-value">${data.huntLeaderName}</span>
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Telefon:</span>
+          <span class="info-value">${data.huntLeaderPhone}</span>
+        </div>
+        <div class="info-detail">
+          <span class="info-label">E-post:</span>
+          <span class="info-value">${data.huntLeaderEmail}</span>
+        </div>
+      </div>
+      
+      <!-- Driving Instructions -->
+      ${data.drivingInstructions ? `
+      <div class="info-section">
+        <div class="info-title">
+          <span class="info-icon">🚗</span>
+          Vägbeskrivning
+        </div>
+        <div style="color: #555; white-space: pre-line;">${data.drivingInstructions}</div>
+      </div>
+      ` : ''}
+      
+      <!-- Security Information -->
+      ${data.securityDetails ? `
+      <div class="security-section">
+        <div class="security-title">
+          <span class="info-icon">⚠️</span>
+          Viktiga säkerhetsregler
+        </div>
+        <div class="security-content">${data.securityDetails}</div>
+      </div>
+      ` : ''}
+      
+      <p style="margin-top: 30px; color: #666;">Vi ser fram emot en säker och framgångsrik jakt tillsammans!</p>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntbase" class="footer-logo">` : ''}
+      <p style="margin: 0;">Huntbase - Ditt digitala jaktverktyg</p>
+      <p style="margin: 5px 0 0 0; opacity: 0.7; font-size: 12px;">Detta meddelande skickades från Huntbase</p>
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
+export function generateHuntInvitationText(data: HuntInvitationData): string {
+  const formattedDate = new Date(data.huntDate).toLocaleDateString('sv-SE');
+  const formattedEndDate = data.huntEndDate ? new Date(data.huntEndDate).toLocaleDateString('sv-SE') : null;
+  
+  return `
+${data.huntTitle}
+${data.propertyName}
+
+Hej ${data.recipientName}!
+
+Du är härmed inbjuden till ${data.huntTitle} på ${data.propertyName}. Vi ser fram emot att jaga tillsammans med dig!
+
+JAKTDETALJER:
+Datum: ${formattedDate}${formattedEndDate ? ` - ${formattedEndDate}` : ''}
+Tid: ${data.huntTime} - ${data.endTime}
+Mötesplats: ${data.meetingPoint}
+
+TILLÅTET VILT:
+${data.allowedAnimals.join(', ')}
+
+JAKTLEDARE:
+${data.huntLeaderName}
+Telefon: ${data.huntLeaderPhone}
+E-post: ${data.huntLeaderEmail}
+
+${data.drivingInstructions ? `
+VÄGBESKRIVNING:
+${data.drivingInstructions}
+` : ''}
+
+${data.rsvpLink ? `
+SVARA PÅ INBJUDAN:
+${data.rsvpLink}
+${data.rsvpDeadline ? `Svara senast: ${new Date(data.rsvpDeadline).toLocaleDateString('sv-SE')}` : ''}
+` : ''}
+
+${data.securityDetails ? `
+VIKTIGA SÄKERHETSREGLER:
+${data.securityDetails}
+` : ''}
+
+Vi ser fram emot en säker och framgångsrik jakt tillsammans!
+
+Huntbase - Ditt digitala jaktverktyg
+`;
+}
