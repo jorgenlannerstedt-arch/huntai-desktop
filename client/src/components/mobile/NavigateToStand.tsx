@@ -1886,12 +1886,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {/* Hunt terminated overlay */}
       {huntTerminated && (
         <div 
-          className="absolute z-[9999] flex flex-col items-center justify-center"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center"
           style={{
-            height: 'calc(100vh - 80px)',
-            width: '100vw',
-            top: 0,
-            left: 0
+            height: '100vh',
+            width: '100vw'
           }}
         >
           <div 
