@@ -80,7 +80,7 @@ export default function Home() {
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-bold text-charcoal mb-2">
-            Jaktminnen - {user?.firstName} {user?.lastName}
+            Jaktminnen - {(user as any)?.username || 'Okänd användare'}
           </h1>
           <div className="mt-2 flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-6 text-sm text-gray-500">
             <span>

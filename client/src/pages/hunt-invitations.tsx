@@ -60,7 +60,7 @@ export default function HuntInvitations() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const { data: invitations = [], isLoading } = useQuery({
+  const { data: invitations = [], isLoading } = useQuery<any[]>({
     queryKey: ["/api/hunt-invitations"],
     retry: false,
   });
