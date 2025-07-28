@@ -55,7 +55,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [showSafetyWarning, setShowSafetyWarning] = useState(false);
   const [warningManuallyDismissed, setWarningManuallyDismissed] = useState(false);
   // Shot detection state for native implementation
-  const [warningMessage, setWarningMessage] = useState<string>('');
+
   const [shotMessage, setShotMessage] = useState<string>('');
   const [shotFromOther, setShotFromOther] = useState<{hunterName: string, pass: string, animalType: string, preyDown: boolean | null} | null>(null);
   const [shotFromSelf, setShotFromSelf] = useState<boolean>(false);
@@ -1442,7 +1442,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {showShotMissConfirmation && (
         <div 
           className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
-          style={{ top: (warningMessage || shotMessage || showSavedMessage) ? '248px' : '136px' }}
+          style={{ top: (shotMessage || showSavedMessage) ? '248px' : '136px' }}
         >
           <div className="bg-gray-800 text-white px-6 py-6 rounded-lg shadow-lg relative">
             <div className="text-center">
@@ -1619,27 +1619,13 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         </div>
       )}
 
-      {/* Warning Stripe - Red warning system */}
-      {warningMessage && (
-        <div className="absolute left-4 right-4 z-50" style={{ top: '136px' }}>
-          <div className="bg-red-500 text-white px-4 py-3 rounded-lg shadow-lg flex items-center space-x-2">
-            <AlertTriangle className="w-5 h-5 flex-shrink-0 text-white" />
-            <span className="text-sm flex-1">{warningMessage}</span>
-            <button
-              onClick={() => setWarningMessage('')}
-              className="text-white hover:text-gray-200 ml-2"
-            >
-              ×
-            </button>
-          </div>
-        </div>
-      )}
+
 
       {/* Shot Indicator - White shot detection notifications with slide-in animation - VISIBLE IN SLEEP MODE */}
       {shotMessage && (
         <div 
           className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
-          style={{ top: warningMessage ? '192px' : '136px' }}
+          style={{ top: '136px' }}
         >
           <div className="bg-gray-800 text-white px-4 py-3 rounded-lg shadow-lg relative">
             {/* Close button in upper right corner */}
@@ -1851,7 +1837,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       {showSavedMessage && (
         <div 
           className="absolute left-4 right-4 z-[99998] animate-slide-in-left" 
-          style={{ top: (warningMessage || shotMessage) ? '248px' : '136px' }}
+          style={{ top: shotMessage ? '248px' : '136px' }}
         >
           <div className="bg-green-600 text-white px-6 py-4 rounded-lg shadow-lg border-2 border-green-400">
             <div className="text-center">
