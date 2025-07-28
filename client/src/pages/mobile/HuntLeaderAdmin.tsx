@@ -1209,6 +1209,9 @@ export default function HuntLeaderAdmin() {
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-gray-800">{displaySpecies}</span>
+                        <span className="text-sm text-gray-600">
+                          Kvot: {quota}
+                        </span>
                       </div>
                       <div className="flex items-center mt-1">
                         <div className={`w-2 h-2 rounded-full mr-2 ${
