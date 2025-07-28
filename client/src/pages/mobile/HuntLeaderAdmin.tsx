@@ -1179,9 +1179,12 @@ export default function HuntLeaderAdmin() {
                 const shotCount = (shotCounts as any)?.shotCounts?.[species] || 0;
                 const quotaReached = shotCount >= quota;
                 
-                // Manual override from hunt leader still applies
+                // Manual override from hunt leader 
                 const manuallyDisabled = wildlifeStatus[displaySpecies] === false;
-                const isAvailable = !quotaReached && !manuallyDisabled;
+                const manuallyEnabled = wildlifeStatus[displaySpecies] === true && quotaReached;
+                const isAvailable = wildlifeStatus[displaySpecies] !== undefined 
+                  ? wildlifeStatus[displaySpecies] 
+                  : !quotaReached;
                 
                 return (
                   <div key={species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -1197,9 +1200,9 @@ export default function HuntLeaderAdmin() {
                           isAvailable ? 'bg-green-500' : 'bg-red-500'
                         }`} />
                         <span className="text-xs text-gray-500">
-                          {quotaReached && isAvailable
+                          {manuallyEnabled
                             ? 'Kvot uppfylld - manuellt aktiverad av jaktledare'
-                            : quotaReached 
+                            : quotaReached && !isAvailable
                               ? 'Kvot uppfylld - ej tillgänglig längre'
                               : manuallyDisabled 
                                 ? 'Manuellt avstängd av jaktledare'
