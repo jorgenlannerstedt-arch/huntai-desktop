@@ -32,6 +32,8 @@ export default function NewPassForm() {
   const [selectedPass, setSelectedPass] = useState<Pass | null>(null);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [mapInstance, setMapInstance] = useState<any>(null);
+  const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
+  const [locationError, setLocationError] = useState<string | null>(null);
 
   // Get hunt ID from URL or context (for now using 18, but should be dynamic)
   // TODO: Make this dynamic - extract from URL params, localStorage, or hunt context
@@ -82,6 +84,37 @@ export default function NewPassForm() {
   // Check if a pass is taken by another hunter
   const isPassTaken = (passName: string): boolean => {
     return takenPasses.has(passName);
+  };
+
+  // Calculate distance between two GPS coordinates (Haversine formula)
+  const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
+    const R = 6371; // Earth's radius in kilometers
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLng = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLng/2) * Math.sin(dLng/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c; // Distance in kilometers
+  };
+
+  // Get distance to a pass from user's current location
+  const getDistanceToPass = (passName: string): string => {
+    if (!userLocation || !Array.isArray(huntingStands)) return '';
+    
+    const stand = huntingStands.find((s: any) => s.name === passName);
+    if (!stand) return '';
+    
+    const distance = calculateDistance(
+      userLocation.lat, userLocation.lng,
+      stand.latitude, stand.longitude
+    );
+    
+    if (distance < 1) {
+      return `${Math.round(distance * 1000)}m`;
+    } else {
+      return `${distance.toFixed(1)}km`;
+    }
   };
 
   // Filter passes based on search term
@@ -161,6 +194,41 @@ export default function NewPassForm() {
     }
   };
 
+  // Get user's current location
+  useEffect(() => {
+    const getCurrentLocation = () => {
+      if ('geolocation' in navigator) {
+        console.log('🌍 Getting user location for pass search...');
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude } = position.coords;
+            console.log('🌍 Got user location:', latitude, longitude);
+            setUserLocation({ lat: latitude, lng: longitude });
+            setLocationError(null);
+          },
+          (error) => {
+            console.error('🌍 Location error:', error);
+            setLocationError('Location access denied');
+            // Use fallback location (Bergvik center) if GPS fails
+            setUserLocation({ lat: 59.290707, lng: 18.388554 });
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 300000 // 5 minutes cache
+          }
+        );
+      } else {
+        console.warn('🌍 Geolocation not supported');
+        setLocationError('GPS not supported');
+        // Use fallback location
+        setUserLocation({ lat: 59.290707, lng: 18.388554 });
+      }
+    };
+
+    getCurrentLocation();
+  }, []);
+
   // Debug logging to help with troubleshooting
   useEffect(() => {
     console.log('🔍 NewPassForm Debug:');
@@ -168,10 +236,11 @@ export default function NewPassForm() {
     console.log('allPasses length:', allPasses.length);
     console.log('First 3 allPasses:', allPasses.slice(0, 3));
     console.log('mapInstance:', !!mapInstance);
+    console.log('userLocation:', userLocation);
     if (Array.isArray(huntingStands) && huntingStands.length > 0) {
       console.log('First hunting stand:', huntingStands[0]);
     }
-  }, [huntingStands, allPasses, mapInstance]);
+  }, [huntingStands, allPasses, mapInstance, userLocation]);
 
 
 
@@ -239,6 +308,11 @@ export default function NewPassForm() {
                         {isPassTaken(pass.name) && (
                           <span className="text-red-500 text-xs ml-2 no-underline">(upptaget)</span>
                         )}
+                        {userLocation && getDistanceToPass(pass.name) && (
+                          <span className="text-blue-600 text-xs ml-2 font-normal">
+                            {getDistanceToPass(pass.name)}
+                          </span>
+                        )}
                       </div>
                       {pass.description && (
                         <div className={`text-xs mt-1 ${
@@ -296,11 +370,11 @@ export default function NewPassForm() {
             }}
             showLabels={true}
             mapStyle="outdoors"
-            userLocation={null} // No user location needed for pass selection
+            userLocation={userLocation} // Show user's current GPS position
             isNavigatingToPass={false}
             showCompassElements={false} // Hide compass elements for cleaner view
             allHuntingStands={Array.isArray(huntingStands) ? huntingStands : []}
-            allAssignedPasses={huntingStands ? huntingStands.map(stand => ({
+            allAssignedPasses={huntingStands ? huntingStands.map((stand: any) => ({
               standName: stand.name,
               description: stand.description || '',
               lat: stand.latitude,
