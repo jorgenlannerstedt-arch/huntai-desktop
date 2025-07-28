@@ -4047,52 +4047,64 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       // Handle date fields - they come as ISO strings from client, convert to Date objects for Drizzle
       const updateData = { ...req.body };
       
+      console.log("🔍 Raw update data received:", {
+        huntDate: updateData.huntDate,
+        huntEndDate: updateData.huntEndDate,
+        rsvpDeadline: updateData.rsvpDeadline,
+        huntDateType: typeof updateData.huntDate,
+        rsvpDeadlineType: typeof updateData.rsvpDeadline
+      });
 
+      // Function to safely convert date values
+      const validateDate = (dateValue: any, fieldName: string): Date | null => {
+        if (dateValue === '' || dateValue === null || dateValue === undefined) {
+          console.log(`${fieldName}: empty/null/undefined, setting to null`);
+          return null;
+        }
+        
+        if (typeof dateValue === 'string') {
+          const date = new Date(dateValue);
+          if (isNaN(date.getTime())) {
+            console.log(`${fieldName}: invalid string date "${dateValue}", setting to null`);
+            return null;
+          } else {
+            console.log(`${fieldName}: valid string date converted to ${date.toISOString()}`);
+            return date;
+          }
+        }
+        
+        if (dateValue instanceof Date) {
+          if (isNaN(dateValue.getTime())) {
+            console.log(`${fieldName}: Invalid Date object, setting to null`);
+            return null;
+          } else {
+            console.log(`${fieldName}: valid Date object ${dateValue.toISOString()}`);
+            return dateValue;
+          }
+        }
+        
+        console.log(`${fieldName}: unknown type ${typeof dateValue}, setting to null`);
+        return null;
+      };
       
       // Convert ISO strings to Date objects for date fields
-      if (updateData.huntDate === '' || updateData.huntDate === null || updateData.huntDate === undefined) {
-        updateData.huntDate = null;
-      } else if (updateData.huntDate && typeof updateData.huntDate === 'string') {
-        const huntDate = new Date(updateData.huntDate);
-        if (isNaN(huntDate.getTime())) {
-          updateData.huntDate = null;
-        } else {
-          updateData.huntDate = huntDate;
-        }
-      } else if (updateData.huntDate instanceof Date && isNaN(updateData.huntDate.getTime())) {
-        updateData.huntDate = null;
-      }
+      updateData.huntDate = validateDate(updateData.huntDate, 'huntDate');
+      updateData.huntEndDate = validateDate(updateData.huntEndDate, 'huntEndDate');
+      updateData.rsvpDeadline = validateDate(updateData.rsvpDeadline, 'rsvpDeadline');
       
-      if (updateData.huntEndDate === '' || updateData.huntEndDate === null || updateData.huntEndDate === undefined) {
-        updateData.huntEndDate = null;
-      } else if (updateData.huntEndDate && typeof updateData.huntEndDate === 'string') {
-        const huntEndDate = new Date(updateData.huntEndDate);
-        if (isNaN(huntEndDate.getTime())) {
-          updateData.huntEndDate = null;
-        } else {
-          updateData.huntEndDate = huntEndDate;
-        }
-      } else if (updateData.huntEndDate instanceof Date && isNaN(updateData.huntEndDate.getTime())) {
-        updateData.huntEndDate = null;
-      }
+      console.log("🔍 After validation:", {
+        huntDate: updateData.huntDate,
+        huntEndDate: updateData.huntEndDate,
+        rsvpDeadline: updateData.rsvpDeadline
+      });
       
-      if (updateData.rsvpDeadline === '' || updateData.rsvpDeadline === null || updateData.rsvpDeadline === undefined) {
-        updateData.rsvpDeadline = null;
-      } else if (updateData.rsvpDeadline && typeof updateData.rsvpDeadline === 'string') {
-        const rsvpDate = new Date(updateData.rsvpDeadline);
-        // Check if the date is valid
-        if (isNaN(rsvpDate.getTime())) {
-          updateData.rsvpDeadline = null;
-        } else {
-          updateData.rsvpDeadline = rsvpDate;
-        }
-      } else if (updateData.rsvpDeadline instanceof Date && isNaN(updateData.rsvpDeadline.getTime())) {
-        // Handle Invalid Date objects
-        updateData.rsvpDeadline = null;
-      }
+      // Always use the storage method now that we have proper date validation
+      const updated = await storage.updateHuntInvitation(invitationId, updateData);
+      console.log("Updated invitation from storage:", JSON.stringify(updated, null, 2));
+      res.json(updated);
       
-      // Use raw SQL to bypass any Drizzle date conversion issues
-      if (updateData.huntDate !== undefined || updateData.huntEndDate !== undefined || updateData.rsvpDeadline !== undefined) {
+      /* Legacy raw SQL approach - keeping for reference but disabled
+      if (false && (updateData.huntDate !== undefined || updateData.huntEndDate !== undefined || updateData.rsvpDeadline !== undefined)) {
         const { sql } = await import('drizzle-orm');
         const { db } = await import('./db');
         
@@ -4319,11 +4331,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         };
         
         res.json(formattedResult);
-      } else {
-        const updated = await storage.updateHuntInvitation(invitationId, updateData);
-        console.log("Updated invitation from storage:", JSON.stringify(updated, null, 2));
-        res.json(updated);
-      }
+      } */
     } catch (error) {
       console.error("Error updating hunt invitation:", error);
       console.error("Update data that caused error:", JSON.stringify(updateData, null, 2));
