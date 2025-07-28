@@ -342,11 +342,12 @@ interface MapboxHuntingMapProps {
   directionToPass?: number;
   showCompassElements?: boolean;
   passName?: string;
-  allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number }>;
+  allAssignedPasses?: Array<{ standName: string; description: string; lat: number; lng: number; isSelected?: boolean }>;
   allHuntingStands?: Array<{ id: number; name: string; latitude: number; longitude: number; description?: string }>;
   hideAllPasses?: boolean;
   hideCurrentStand?: boolean;
   targetPassName?: string | null;
+  selectedPassName?: string;
 }
 
 export default function MapboxHuntingMap({ 
@@ -369,7 +370,8 @@ export default function MapboxHuntingMap({
   hundforareData = [], // Hundförare data
   hideAllPasses = false,
   hideCurrentStand: propsHideCurrentStand = false,
-  targetPassName: propsTargetPassName = null
+  targetPassName: propsTargetPassName = null,
+  selectedPassName = ""
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -1152,6 +1154,13 @@ export default function MapboxHuntingMap({
         let markerColor = '#6b7280'; // Default grey for all passes
         if (isCurrentPass && passName) {
           markerColor = '#f97316'; // Orange ONLY for Magnus's current navigation target when there's a specific passName
+        }
+        
+        // Check if this pass is selected in pass selection mode
+        const isSelectedPass = selectedPassName && stand.name === selectedPassName;
+        if (isSelectedPass) {
+          markerColor = '#10b981'; // Green for selected pass in pass selection
+          console.log('🎯 Highlighting selected pass:', stand.name, 'with green color');
         }
         
         console.log('🎯 Creating marker for pass:', stand.name, 'at', stand.latitude, stand.longitude, 'color:', markerColor);
