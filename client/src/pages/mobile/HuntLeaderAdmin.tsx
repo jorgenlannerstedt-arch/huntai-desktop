@@ -11,7 +11,7 @@ export default function HuntLeaderAdmin() {
   const [showAllParticipants, setShowAllParticipants] = useState(false);
   const [notification, setNotification] = useState<{message: string, participantName: string} | null>(null);
   const [chatWindow, setChatWindow] = useState<{open: boolean, participant: string} | null>(null);
-  const [wildlifeNotification, setWildlifeNotification] = useState<{message: string} | null>(null);
+
   const [huntStartWarning, setHuntStartWarning] = useState<{show: boolean, notReadyHunters: string[]} | null>(null);
   const [showPassManagement, setShowPassManagement] = useState(false);
   const [editingPasses, setEditingPasses] = useState<{[participantName: string]: string}>({});
@@ -1233,11 +1233,8 @@ export default function HuntLeaderAdmin() {
                                           delete newStatus[displaySpecies];
                                           return newStatus;
                                         });
-                                        // Show success notification
-                                        setWildlifeNotification({ 
-                                          message: `${displaySpecies}: Alla skott återställda. Kvot är nu tillgänglig igen.` 
-                                        });
-                                        setTimeout(() => setWildlifeNotification(null), 4000);
+                                        // Log success
+                                        console.log(`${displaySpecies}: Alla skott återställda. Kvot är nu tillgänglig igen.`);
                                       }
                                     } catch (error) {
                                       console.error('Error resetting shots:', error);
@@ -1269,13 +1266,11 @@ export default function HuntLeaderAdmin() {
                         const statusText = newStatus ? 'tillåten' : 'ej längre tillåten';
                         const message = `${displaySpecies} är nu ${statusText} att jaga.`;
                         
-                        // If enabling a species that has quota reached, notify about manual override
+                        // Log status change
                         if (quotaReached && newStatus) {
-                          setWildlifeNotification({ 
-                            message: `${displaySpecies}: Manuell aktivering av jaktledare trots skott rapporterade (${shotCount}/${quota})` 
-                          });
+                          console.log(`${displaySpecies}: Manuell aktivering av jaktledare trots skott rapporterade (${shotCount}/${quota})`);
                         } else {
-                          setWildlifeNotification({ message });
+                          console.log(message);
                         }
                         
                         // Send manual quota status to API for real-time notifications to all hunters
@@ -1299,10 +1294,7 @@ export default function HuntLeaderAdmin() {
                           console.error('Error sending manual quota status:', error);
                         }
                         
-                        // Auto-dismiss notification after 4 seconds
-                        setTimeout(() => {
-                          setWildlifeNotification(null);
-                        }, 4000);
+
                         
                         console.log(`Manual quota control: ${displaySpecies} set to ${statusText} by hunt leader`);
                       }}
@@ -1363,43 +1355,7 @@ export default function HuntLeaderAdmin() {
         </div>
       )}
 
-      {/* Wildlife Status Change Notification to All Hunters */}
-      {wildlifeNotification && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 px-4">
-          <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setWildlifeNotification(null)} />
-          <div className="bg-white rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl relative z-10">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-800" style={{ fontFamily: 'Rockwell, serif' }}>
-                Från Jaktledaren
-              </h3>
-              <button
-                onClick={() => setWildlifeNotification(null)}
-                className="p-1 hover:bg-gray-100 rounded-full transition-colors"
-              >
-                <X className="w-5 h-5 text-gray-500" />
-              </button>
-            </div>
-            <div className="flex items-center mb-4">
-              <Zap className="w-6 h-6 text-yellow-500 mr-3" />
-              <div>
-                <p className="text-sm font-medium text-gray-800">Tillåtet vilt uppdaterat</p>
-                <p className="text-xs text-gray-500">Viktigt meddelande till alla jägare</p>
-              </div>
-            </div>
-            <p className="text-gray-700 mb-4 leading-relaxed">
-              {wildlifeNotification.message}
-            </p>
-            <div className="flex justify-end">
-              <button
-                onClick={() => setWildlifeNotification(null)}
-                className="px-4 py-2 bg-yellow-500 hover:bg-yellow-600 text-white rounded-lg transition-colors text-sm font-medium"
-              >
-                Förstått
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+
 
       {/* Hunt Start Warning - Not All Hunters Ready */}
       {huntStartWarning && huntStartWarning.show && (
