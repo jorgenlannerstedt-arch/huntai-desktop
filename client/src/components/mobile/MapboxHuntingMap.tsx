@@ -1131,20 +1131,24 @@ export default function MapboxHuntingMap({
     // Show hunting stands based on eye button state and current navigation
     if (allHuntingStands.length > 0) {
       console.log('🎯 Processing hunting stands - showLabels:', showLabels, 'total stands:', allHuntingStands.length);
+      console.log('🎯 Current passName:', passName, 'type:', typeof passName);
       
       allHuntingStands.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
         const isCurrentPass = stand.name === passName;
         console.log('🎯 Pass comparison:', stand.name, '===', passName, '?', isCurrentPass);
         
-        // ALWAYS show orange current pass, only show others when eye button is enabled
-        if (!isCurrentPass && !showLabels) {
+        // Special case for pass selection mode - show all passes when showLabels is true and no specific passName
+        const isPassSelectionMode = showLabels && (!passName || passName === "");
+        
+        // ALWAYS show orange current pass, only show others when eye button is enabled OR in pass selection mode
+        if (!isCurrentPass && !showLabels && !isPassSelectionMode) {
           return; // Skip non-current passes when eye button is off
         }
         
         let markerColor = '#6b7280'; // Default grey for all passes
-        if (isCurrentPass) {
-          markerColor = '#f97316'; // Orange ONLY for Magnus's current navigation target "S2"
+        if (isCurrentPass && passName) {
+          markerColor = '#f97316'; // Orange ONLY for Magnus's current navigation target when there's a specific passName
         }
         
         const passMarkerElement = document.createElement('div');

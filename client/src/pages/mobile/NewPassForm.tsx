@@ -234,6 +234,7 @@ export default function NewPassForm() {
   // Debug logging to help with troubleshooting
   useEffect(() => {
     console.log('🔍 NewPassForm Debug:');
+    console.log('huntingStands type:', typeof huntingStands, 'isArray:', Array.isArray(huntingStands));
     console.log('huntingStands length:', Array.isArray(huntingStands) ? huntingStands.length : 'not array');
     console.log('allPasses length:', allPasses.length);
     console.log('filteredPasses length:', filteredPasses.length);
@@ -242,8 +243,16 @@ export default function NewPassForm() {
     console.log('First 3 filteredPasses:', filteredPasses.slice(0, 3));
     console.log('mapInstance:', !!mapInstance);
     console.log('userLocation:', userLocation);
+    
     if (Array.isArray(huntingStands) && huntingStands.length > 0) {
       console.log('First hunting stand:', huntingStands[0]);
+      const allAssignedPassesData = huntingStands.map((stand: any) => ({
+        standName: stand.name,
+        description: stand.description || '',
+        lat: stand.latitude,
+        lng: stand.longitude
+      }));
+      console.log('Mapped allAssignedPasses first 3:', allAssignedPassesData.slice(0, 3));
     }
   }, [huntingStands, allPasses, filteredPasses, searchTerm, mapInstance, userLocation]);
 
@@ -373,7 +382,7 @@ export default function NewPassForm() {
       </div>
 
       {/* Map showing all passes - takes remaining space */}
-      <div className="flex-1 px-4 pb-6">
+      <div className="flex-1 px-4 pb-8">
         <div className="bg-white rounded-lg overflow-hidden h-full">
           <MapboxHuntingMap 
             className="w-full h-full"
@@ -394,7 +403,7 @@ export default function NewPassForm() {
             isNavigatingToPass={false}
             showCompassElements={false} // Hide compass elements for cleaner view
             allHuntingStands={Array.isArray(huntingStands) ? huntingStands : []}
-            allAssignedPasses={huntingStands ? huntingStands.map((stand: any) => ({
+            allAssignedPasses={huntingStands && Array.isArray(huntingStands) ? huntingStands.map((stand: any) => ({
               standName: stand.name,
               description: stand.description || '',
               lat: stand.latitude,
