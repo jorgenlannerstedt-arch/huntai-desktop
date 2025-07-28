@@ -5335,7 +5335,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   });
 
   // Sample Figma template data endpoint for design reference
-  app.get('/api/email-preview/figma-sample', isAuthenticated, async (req: any, res) => {
+  app.get('/api/email-preview/figma-sample', async (req: any, res) => {
     try {
       const sampleData = {
         huntTitle: "Traditionell Älgjakt vid Bergvik",
@@ -5370,6 +5370,7 @@ Parkera vid huvudstugan`,
         rsvpLink: "https://huntbase.com/rsvp/sample"
       };
 
+      const { generateEmailPreviewHTML } = await import('./email-template-preview-fixed');
       const previewHTML = generateEmailPreviewHTML(sampleData);
       res.setHeader('Content-Type', 'text/html');
       res.send(previewHTML);
