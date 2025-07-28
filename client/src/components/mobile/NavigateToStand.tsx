@@ -1911,7 +1911,15 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               style={{ fontFamily: 'Rockwell, serif' }}
             >
               <div className="text-lg">
-                Såten är avslutad, patron ur.
+                {(() => {
+                  // Check if this is the last såt of the current day
+                  const currentDay = currentHunt.currentDay;
+                  const passesForCurrentDay = currentHunt.assignedStands.filter((s: any) => (s.day || 1) === currentDay);
+                  const currentPassIndexInDay = passesForCurrentDay.findIndex(s => s.standName === currentHunt.passName);
+                  const isLastSatOfDay = currentPassIndexInDay === passesForCurrentDay.length - 1;
+                  
+                  return isLastSatOfDay ? "Jakten är avslutad, patron ur." : "Såten är avslutad, patron ur.";
+                })()}
               </div>
               <div className="text-sm mt-2">
                 Detta pass varade: {huntDurationMinutes} minuter.
