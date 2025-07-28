@@ -153,6 +153,13 @@ export default function HuntLeaderAdmin() {
     staleTime: 30000,
   });
 
+  // Fetch shot counts for quota tracking
+  const { data: shotCounts, isLoading: shotCountsLoading } = useQuery({
+    queryKey: ['/api/mobile-hunt/18/shot-counts'],
+    enabled: true,
+    refetchInterval: 5000 // Refresh every 5 seconds to get real-time updates
+  });
+
   // Fetch hunting stands for pass management
   const { data: huntingStands } = useQuery({
     queryKey: ['/api/mobile-hunt/18/hunting-stands'],
@@ -1153,7 +1160,7 @@ export default function HuntLeaderAdmin() {
             Tillåtet vilt
           </h2>
           
-          {isLoading ? (
+          {(isLoading || shotCountsLoading) ? (
             <div className="flex items-center justify-center py-4">
               <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
             </div>
@@ -1166,27 +1173,51 @@ export default function HuntLeaderAdmin() {
               {(allowedWildlife as any)?.animalQuotas && Object.keys((allowedWildlife as any).animalQuotas).map((species: string) => {
                 const quotaData = (allowedWildlife as any).animalQuotas[species];
                 const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
-                const isAvailable = wildlifeStatus[displaySpecies] !== false;
+                
+                // Calculate availability based on actual shot counts vs quota
+                const quota = quotaData?.count || 1;
+                const shotCount = (shotCounts as any)?.shotCounts?.[species] || 0;
+                const quotaReached = shotCount >= quota;
+                
+                // Manual override from hunt leader still applies
+                const manuallyDisabled = wildlifeStatus[displaySpecies] === false;
+                const isAvailable = !quotaReached && !manuallyDisabled;
                 
                 return (
                   <div key={species} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-gray-800">{displaySpecies}</span>
-                        <span className="text-sm text-gray-600">Kvot: {quotaData?.count || 1}</span>
+                        <span className="text-sm text-gray-600">
+                          {shotCount}/{quota} {quota === 1 ? 'skott' : 'skott'}
+                        </span>
                       </div>
                       <div className="flex items-center mt-1">
                         <div className={`w-2 h-2 rounded-full mr-2 ${
                           isAvailable ? 'bg-green-500' : 'bg-red-500'
                         }`} />
                         <span className="text-xs text-gray-500">
-                          {isAvailable ? 'Tillgänglig' : 'Ej tillgänglig längre'}
+                          {quotaReached 
+                            ? 'Kvot uppfylld - ej tillgänglig längre'
+                            : manuallyDisabled 
+                              ? 'Manuellt avstängd av jaktledare'
+                              : 'Tillgänglig för jakt'
+                          }
                         </span>
                       </div>
                     </div>
                     
                     <button
                       onClick={() => {
+                        // Can't manually enable if quota is reached
+                        if (quotaReached && !manuallyDisabled) {
+                          setWildlifeNotification({ 
+                            message: `${displaySpecies}: Kvot uppfylld (${shotCount}/${quota}). Kan inte aktiveras igen.` 
+                          });
+                          setTimeout(() => setWildlifeNotification(null), 4000);
+                          return;
+                        }
+                        
                         const newStatus = !isAvailable;
                         setWildlifeStatus(prev => ({
                           ...prev,
@@ -1225,7 +1256,8 @@ export default function HuntLeaderAdmin() {
                       }}
                       className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ml-4 ${
                         isAvailable ? 'bg-green-500' : 'bg-red-500'
-                      }`}
+                      } ${quotaReached && !manuallyDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                      disabled={quotaReached && !manuallyDisabled}
                     >
                       <span
                         className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${

@@ -4711,6 +4711,46 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Get successful shot counts by species for a hunt (for quota tracking)
+  app.get("/api/mobile-hunt/:huntId/shot-counts", async (req, res) => {
+    try {
+      const { huntId } = req.params;
+      
+      console.log(`🎯 Fetching shot counts for hunt ${huntId}`);
+      
+      // Get all successful shot reports for this hunt
+      const shotReports = await db
+        .select()
+        .from(shotLocations)
+        .where(eq(shotLocations.huntId, parseInt(huntId)))
+        .orderBy(shotLocations.createdAt);
+
+      console.log(`🎯 Found ${shotReports.length} shot reports`);
+      
+      // Count successful shots by species
+      const speciesCounts: Record<string, number> = {};
+      
+      shotReports.forEach(shot => {
+        if (shot.species && shot.species !== 'Okänt vilt') {
+          // Normalize species name (lowercase for consistency)
+          const species = shot.species.toLowerCase();
+          speciesCounts[species] = (speciesCounts[species] || 0) + 1;
+        }
+      });
+
+      console.log(`🎯 Species counts:`, speciesCounts);
+      
+      res.json({ 
+        shotCounts: speciesCounts,
+        totalShots: shotReports.length,
+        huntId: parseInt(huntId)
+      });
+    } catch (error) {
+      console.error("Error fetching shot counts:", error);
+      res.status(500).json({ error: "Failed to fetch shot counts" });
+    }
+  });
+
   // Dog tracking API routes for Swedish GPS collars
   app.get("/api/dog-trackers", isAuthenticated, async (req: any, res) => {
     try {
