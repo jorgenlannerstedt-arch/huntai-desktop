@@ -77,6 +77,16 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
     timestamp: string;
     type: string;
   } | null>(null);
+
+  // Quota alert state for automatic species unavailability notifications
+  const [quotaAlert, setQuotaAlert] = useState<{
+    id: string;
+    message: string;
+    species: string;
+    timestamp: string;
+    type: string;
+    huntId: number;
+  } | null>(null);
   
   // Menu state
   const [menuOpen, setMenuOpen] = useState(false);
@@ -145,6 +155,39 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       clearInterval(interval);
     };
   }, [wildlifeAlert]);
+
+  // Quota alert listener - checks for automatic species unavailability notifications
+  useEffect(() => {
+    let quotaCheckInterval: NodeJS.Timeout;
+    
+    const checkForQuotaAlerts = async () => {
+      try {
+        const response = await fetch('/api/mobile-hunt/18/quota-alerts');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.alert && !quotaAlert) {
+            console.log('🎯 Quota alert received:', data.alert);
+            
+            // Trigger strong vibration for quota fulfilled notification
+            if (navigator.vibrate) {
+              navigator.vibrate([1000, 200, 1000, 200, 1000]); // Strong pattern for critical alert
+            }
+            
+            setQuotaAlert(data.alert);
+          }
+        }
+      } catch (error) {
+        console.error('Error checking quota alerts:', error);
+      }
+    };
+    
+    // Check for quota alerts every 3 seconds
+    quotaCheckInterval = setInterval(checkForQuotaAlerts, 3000);
+    
+    return () => {
+      if (quotaCheckInterval) clearInterval(quotaCheckInterval);
+    };
+  }, [quotaAlert]);
 
   // Hunt termination listener - checks localStorage for hunt leader termination notifications
   useEffect(() => {
@@ -2391,6 +2434,51 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               style={{ fontFamily: 'Rockwell, serif' }}
             >
               Jag bekräftar
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Quota Alert Popup - Species Unavailable Notification - OVERRIDES SLEEP MODE */}
+      {quotaAlert && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[99999] px-4">
+          <div className="bg-red-600 rounded-lg p-6 max-w-sm w-full mx-4 shadow-xl">
+            <div className="flex items-center justify-center mb-4">
+              <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mr-3">
+                <AlertTriangle className="w-8 h-8 text-red-600" />
+              </div>
+              <h3 className="text-lg font-bold text-white text-center" style={{ fontFamily: 'Rockwell, serif' }}>
+                KVOT UPPFYLLD
+              </h3>
+            </div>
+            
+            <div className="mb-6">
+              <p className="text-white leading-relaxed text-sm text-center font-medium">
+                {quotaAlert.message}
+              </p>
+              <div className="mt-3 text-xs text-red-100 text-center">
+                Tid: {new Date(quotaAlert.timestamp).toLocaleTimeString('sv-SE', { 
+                  hour: '2-digit', 
+                  minute: '2-digit' 
+                })}
+              </div>
+            </div>
+            
+            <button
+              onClick={() => {
+                console.log(`Quota alert acknowledged by hunter: ${quotaAlert.message}`);
+                
+                // Vibration feedback for confirmation
+                if (navigator.vibrate) {
+                  navigator.vibrate([100, 50, 100]); // Quick confirmation vibration
+                }
+                
+                setQuotaAlert(null);
+              }}
+              className="w-full bg-white hover:bg-gray-100 text-red-600 py-3 px-4 rounded-lg font-bold transition-colors"
+              style={{ fontFamily: 'Rockwell, serif' }}
+            >
+              Jag förstår
             </button>
           </div>
         </div>

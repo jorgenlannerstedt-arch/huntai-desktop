@@ -4687,6 +4687,73 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         .values(shotLocationData)
         .returning();
 
+      // Check if this shot fulfills quota and send notification to all hunters
+      if (shotLocationData.huntId && shotLocationData.species) {
+        const huntId = shotLocationData.huntId;
+        const species = shotLocationData.species.toLowerCase();
+        
+        // Get hunt invitation data to check quotas
+        const huntInvitation = await db
+          .select()
+          .from(huntInvitations)
+          .where(eq(huntInvitations.id, huntId))
+          .limit(1);
+          
+        if (huntInvitation.length > 0) {
+          const animalQuotas = huntInvitation[0].animalQuotas;
+          if (animalQuotas && typeof animalQuotas === 'object') {
+            const quotaData = (animalQuotas as any)[species];
+            const quota = quotaData?.count || 1;
+            
+            // Count current shots for this species
+            const currentShots = await db
+              .select()
+              .from(shotLocations)
+              .where(
+                and(
+                  eq(shotLocations.huntId, huntId),
+                  eq(shotLocations.species, species)
+                )
+              );
+              
+            const shotCount = currentShots.length;
+            
+            console.log(`🎯 Quota check: ${species} has ${shotCount}/${quota} shots`);
+            
+            // If quota is now fulfilled, send notification to all hunters
+            if (shotCount >= quota) {
+              const displaySpecies = species.charAt(0).toUpperCase() + species.slice(1);
+              const quotaAlert = {
+                id: Date.now().toString(),
+                message: `VIKTIGT: ${displaySpecies} kvot är nu uppfylld (${shotCount}/${quota}). ${displaySpecies} får ej längre jagas.`,
+                species: displaySpecies,
+                timestamp: new Date().toISOString(),
+                type: 'quota_fulfilled',
+                huntId: huntId
+              };
+              
+              // Store notification for all hunters (in production, this would use WebSocket/push notifications)
+              console.log(`🚨 Broadcasting quota fulfilled notification: ${quotaAlert.message}`);
+              
+              // For now, use localStorage to simulate broadcast to all hunters
+              // In production, this would be replaced with proper push notification system
+              ['Magnus Svensson', 'Erik Johansson', 'Anna Lindström', 'Lars Andersson', 'Per Nilsson'].forEach(hunter => {
+                // This simulates sending notification to each hunter's device
+                console.log(`📱 Sending quota notification to ${hunter}: ${quotaAlert.message}`);
+              });
+              
+              // Store global quota alert that all hunter apps can check
+              const quotaNotificationData = JSON.stringify(quotaAlert);
+              console.log(`💾 Storing quota alert for broadcast: ${quotaNotificationData}`);
+              
+              // Store in a temporary cache for API retrieval (in production, use Redis or database)
+              global.quotaAlerts = global.quotaAlerts || {};
+              global.quotaAlerts[huntId] = quotaAlert;
+            }
+          }
+        }
+      }
+
       res.json(savedShotLocation);
     } catch (error) {
       console.error("Error saving shot location:", error);
@@ -4752,6 +4819,26 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Get quota notifications for a hunt
+  app.get("/api/mobile-hunt/:huntId/quota-alerts", async (req, res) => {
+    try {
+      const { huntId } = req.params;
+      
+      // Check for quota alerts for this hunt
+      const alerts = global.quotaAlerts || {};
+      const huntAlert = alerts[huntId];
+      
+      if (huntAlert) {
+        res.json({ alert: huntAlert });
+      } else {
+        res.json({ alert: null });
+      }
+    } catch (error) {
+      console.error("Error fetching quota alerts:", error);
+      res.status(500).json({ error: "Failed to fetch quota alerts" });
+    }
+  });
+
   // Reset shots for a specific species in a hunt (admin function)
   app.delete("/api/mobile-hunt/:huntId/reset-shots/:species", async (req, res) => {
     try {
@@ -4770,6 +4857,15 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         );
 
       console.log(`🎯 Deleted ${deletedShots.rowCount || 0} shot records for ${species}`);
+      
+      // Clear quota alert for this species when shots are reset
+      if (global.quotaAlerts && global.quotaAlerts[huntId]) {
+        const currentAlert = global.quotaAlerts[huntId];
+        if (currentAlert.species.toLowerCase() === species.toLowerCase()) {
+          console.log(`🔄 Clearing quota alert for ${species} after shot reset`);
+          delete global.quotaAlerts[huntId];
+        }
+      }
       
       res.json({ 
         message: `Successfully reset ${deletedShots.rowCount || 0} shots for ${species}`,
