@@ -335,6 +335,17 @@ export default function NewPassForm() {
                     onClick={() => {
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
+                      
+                      // Also center map on selected pass from dropdown
+                      const huntingStand = huntingStands?.find((s: any) => s.name === pass.name);
+                      if (mapInstance && huntingStand) {
+                        console.log('🗺️ Centering map from dropdown selection:', pass.name);
+                        mapInstance.flyTo({
+                          center: [huntingStand.longitude, huntingStand.latitude],
+                          zoom: 16,
+                          duration: 1000
+                        });
+                      }
                     }}
                     className={`w-full flex items-center justify-between p-3 hover:bg-gray-50 transition-colors text-left ${
                       isPassTaken(pass.name) ? 'opacity-60' : ''
