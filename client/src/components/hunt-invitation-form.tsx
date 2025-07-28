@@ -318,8 +318,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       console.error("🚨 Error details:", {
         message: error?.message,
         stack: error?.stack,
-        response: error?.response,
-        status: error?.status
+        response: (error as any)?.response,
+        status: (error as any)?.status
       });
       
       toast({
@@ -400,7 +400,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           console.log("Recipients saved successfully, result:", result);
         } catch (error) {
           console.error("Failed to save recipients, error:", error);
-          console.error("Error details:", error.message);
+          console.error("Error details:", (error as any)?.message);
         }
       } else {
         console.log("No invitation ID found, cannot save recipients");
@@ -618,10 +618,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     setAnimalQuotas(prev => ({
       ...prev,
       [species]: {
+        count: prev[species]?.count || 0,
+        details: prev[species]?.details || "",
         ...prev[species],
         subtypes: {
           ...prev[species]?.subtypes,
           [subtype]: {
+            count: prev[species]?.subtypes?.[subtype]?.count || 0,
+            details: prev[species]?.subtypes?.[subtype]?.details || "",
             ...prev[species]?.subtypes?.[subtype],
             [field]: value
           }
@@ -1083,7 +1087,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {properties.map((property: any) => (
+                        {(properties as any[])?.map((property: any) => (
                           <SelectItem key={property.id} value={property.id.toString()}>
                             {property.name}
                           </SelectItem>
@@ -1431,16 +1435,16 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                             value={quota.details}
                             onChange={(e) => updateAnimalQuota(species, 'details', e.target.value)}
                             placeholder={
-                              securityData?.speciesQuotas?.[species]?.defaultDetails || 
+                              (securityData as any)?.speciesQuotas?.[species]?.defaultDetails || 
                               "T.ex. minst 4 horn, tjur över 3 år"
                             }
                           />
                         </div>
                       </div>
                       
-                      {securityData?.speciesQuotas?.[species]?.suggestions && (
+                      {(securityData as any)?.speciesQuotas?.[species]?.suggestions && (
                         <div className="flex flex-wrap gap-1">
-                          {securityData.speciesQuotas[species].suggestions.map((suggestion: string) => (
+                          {(securityData as any).speciesQuotas[species].suggestions.map((suggestion: string) => (
                             <Badge
                               key={suggestion}
                               variant="outline"
@@ -1454,7 +1458,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       )}
 
                       {/* Subtypes section */}
-                      {securityData?.speciesQuotas?.[species]?.subtypes && (
+                      {(securityData as any)?.speciesQuotas?.[species]?.subtypes && (
                         <div className="mt-4 space-y-3">
                           <div className="flex items-center justify-between">
                             <h6 className="text-sm font-medium text-gray-700">Underarter</h6>
