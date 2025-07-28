@@ -1114,22 +1114,22 @@ export default function MapboxHuntingMap({
   const updateAllPassMarkers = useCallback(() => {
     if (!map.current || !mapLoaded) return;
 
+    // ALWAYS clean up all existing markers first to prevent duplicates
+    const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
+    console.log('🧹 Cleaning up all existing markers:', allExistingMarkers.length);
+    allExistingMarkers.forEach(marker => {
+      let element = marker as Element;
+      while (element && !element.classList.contains('mapboxgl-marker')) {
+        element = element.parentElement!;
+      }
+      if (element) {
+        element.remove();
+      }
+    });
+    markersRef.current.clear();
+
     // Show target pass marker if we have a specific target (from "Visa pass")
     if (passLocation && passName && targetPassName) {
-      // Clean up all existing markers first
-      const allExistingMarkers = document.querySelectorAll('.assigned-pass-marker, .pass-marker, .pass-label, .target-pass-marker');
-      console.log('🧹 Cleaning up for target mode:', allExistingMarkers.length);
-      allExistingMarkers.forEach(marker => {
-        let element = marker as Element;
-        while (element && !element.classList.contains('mapboxgl-marker')) {
-          element = element.parentElement!;
-        }
-        if (element) {
-          element.remove();
-        }
-      });
-      markersRef.current.clear();
-      
       addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
       console.log('🎯 Showing target pass marker:', passName);
       return; // Only show target pass when navigating
@@ -1218,30 +1218,15 @@ export default function MapboxHuntingMap({
         markerDomElement.style.display = 'block';
       });
       console.log('🎯 All hunting stands processed - total markers added:', allHuntingStands.length);
-      
-      // Final check - count actual markers in DOM
-      setTimeout(() => {
-        const actualMarkers = document.querySelectorAll('.assigned-pass-marker');
-        console.log('🔍 Final marker count in DOM:', actualMarkers.length);
-        if (actualMarkers.length > 0) {
-          console.log('🔍 First marker element:', actualMarkers[0]);
-          console.log('🔍 First marker styles:', actualMarkers[0].getAttribute('style'));
-        }
-      }, 100);
     } else {
       console.log('❌ No hunting stands data available - allHuntingStands:', allHuntingStands);
     }
   }, [mapLoaded, passLocation, passName, targetPassName, showLabels, allAssignedPasses, allHuntingStands, addTargetPassMarker]);
   
-  // Also add debug logging for when dependencies change
+  // Simplified dependency logging
   useEffect(() => {
-    console.log('🔧 MapboxHuntingMap dependencies changed:');
-    console.log('  mapLoaded:', mapLoaded);
-    console.log('  showLabels:', showLabels);
-    console.log('  allHuntingStands.length:', allHuntingStands?.length || 0);
-    console.log('  allAssignedPasses.length:', allAssignedPasses?.length || 0);
-    console.log('  passName:', passName);
-  }, [mapLoaded, showLabels, allHuntingStands, allAssignedPasses, passName]);
+    console.log('🔧 MapboxHuntingMap updating with', allHuntingStands?.length || 0, 'stands');
+  }, [mapLoaded, allHuntingStands, selectedPassName]);
 
   // Update markers when any relevant state changes
   useEffect(() => {
