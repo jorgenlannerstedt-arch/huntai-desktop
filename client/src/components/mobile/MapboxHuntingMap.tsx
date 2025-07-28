@@ -1138,10 +1138,10 @@ export default function MapboxHuntingMap({
       console.log('🎯 First 3 hunting stands:', allHuntingStands.slice(0, 3));
       console.log('🎯 Map instance available:', !!map.current);
       
-      // In pass selection mode, only show selected pass to reduce clutter
+      // In pass selection mode, show all passes initially, then filter to selected pass only
       const standsToShow = selectedPassName 
-        ? allHuntingStands.filter(stand => stand.name === selectedPassName)
-        : (passName ? allHuntingStands.filter(stand => stand.name === passName) : []); // Show current pass if no selection
+        ? allHuntingStands.filter(stand => stand.name === selectedPassName) // Show only selected pass
+        : allHuntingStands; // Show all passes when nothing is selected
       
       console.log('🎯 Showing', standsToShow.length, 'stands (filtered from', allHuntingStands.length, 'total) to reduce clutter');
       
