@@ -293,7 +293,7 @@ export default function NewPassForm() {
   return (
     <div className="min-h-screen flex flex-col pb-16" style={{ backgroundColor: '#8a8a8a' }}>
       {/* Header with chevron left and title */}
-      <div className="px-4 pt-6 pb-2 flex items-center flex-shrink-0">
+      <div className="px-4 pt-7 pb-2 flex items-center flex-shrink-0">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
           className="text-white hover:text-gray-200 transition-colors mr-3"
