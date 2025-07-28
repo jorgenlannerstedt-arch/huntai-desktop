@@ -296,7 +296,7 @@ export default function NewPassForm() {
       <div className="px-4 pt-7 pb-2 flex items-center flex-shrink-0">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
-          className="text-white hover:text-gray-200 transition-colors mr-3"
+          className="text-white hover:text-gray-200 transition-colors mr-3 -mt-1"
         >
           <ChevronLeft className="w-7 h-7" />
         </button>

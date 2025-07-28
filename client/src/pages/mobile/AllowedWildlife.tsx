@@ -48,7 +48,7 @@ export default function AllowedWildlife() {
         <div className="flex items-center space-x-4">
           <button
             onClick={() => setLocation('/navigate-to-stand?menu=open')}
-            className="text-white hover:text-gray-200 transition-colors"
+            className="text-white hover:text-gray-200 transition-colors -mt-1"
           >
             <ChevronLeft className="w-7 h-7" />
           </button>

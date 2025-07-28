@@ -538,7 +538,7 @@ export default function HuntLeaderAdmin() {
       <div className="flex items-center p-4 space-x-4">
         <button 
           onClick={handleBackClick}
-          className="p-2 hover:bg-gray-600 rounded-lg transition-colors"
+          className="p-2 hover:bg-gray-600 rounded-lg transition-colors -mt-1"
         >
           <ChevronLeft className="w-6 h-6 text-white" />
         </button>

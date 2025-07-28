@@ -144,7 +144,7 @@ export default function HuntMemory() {
       <div className="px-4 pt-6 pb-4 flex items-center">
         <button
           onClick={() => setLocation('/navigate-to-stand?menu=open')}
-          className="text-white hover:text-gray-200 transition-colors mr-3"
+          className="text-white hover:text-gray-200 transition-colors mr-3 -mt-1"
         >
           <ChevronLeft className="w-7 h-7" />
         </button>
