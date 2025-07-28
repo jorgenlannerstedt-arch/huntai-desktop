@@ -2304,44 +2304,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 </button>
               )}
 
-              {/* 9. Stör ej - Expanded Toggle Switch */}
-              <div className="w-full flex items-center justify-between p-6 bg-gray-600 rounded-lg mt-2">
-                <div className="flex items-center space-x-4">
-                  <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
-                    <MoonIcon className="w-6 h-6 text-gray-700" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span 
-                      className="text-lg text-white font-medium"
-                      style={{ fontFamily: 'Rockwell, serif' }}
-                    >
-                      Stör ej
-                    </span>
-                    <span className="text-sm text-gray-300">
-                      Pausar alla notifikationer
-                    </span>
-                  </div>
-                </div>
-                {/* Larger iOS-style Toggle Switch */}
-                <button
-                  onClick={() => {
-                    const newMode = !doNotDisturbMode;
-                    setDoNotDisturbMode(newMode);
-                    setSleepMode(newMode); // Connect to existing sleep mode functionality
-                    setFullScreenSleepMode(newMode); // Enable full-screen mode when activated from menu
-                    setMenuOpen(false); // Close the menu
-                  }}
-                  className={`relative inline-flex h-8 w-14 items-center rounded-full transition-colors ${
-                    doNotDisturbMode ? 'bg-green-500' : 'bg-gray-400'
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-6 w-6 transform rounded-full bg-white transition-transform ${
-                      doNotDisturbMode ? 'translate-x-7' : 'translate-x-1'
-                    }`}
-                  />
-                </button>
-              </div>
+
             </div>
             </div>
           </div>
