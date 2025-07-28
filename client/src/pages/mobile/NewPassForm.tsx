@@ -34,8 +34,7 @@ export default function NewPassForm() {
   const [mapInstance, setMapInstance] = useState<any>(null);
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
   const [locationError, setLocationError] = useState<string | null>(null);
-  const [isDropdownInteracting, setIsDropdownInteracting] = useState(false);
-  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
 
   // Get hunt ID from URL or context (for now using 18, but should be dynamic)
   // TODO: Make this dynamic - extract from URL params, localStorage, or hunt context
@@ -339,32 +338,8 @@ export default function NewPassForm() {
                 {filteredPasses.map((pass) => (
                   <button
                     key={pass.id}
-                    onMouseDown={() => {
-                      console.log('🔥 BUTTON MOUSE DOWN:', pass.name);
-                      setIsDropdownInteracting(true);
-                      
-                      // Safety timeout to restore map if click doesn't complete
-                      if (dropdownTimeoutRef.current) {
-                        clearTimeout(dropdownTimeoutRef.current);
-                      }
-                      dropdownTimeoutRef.current = setTimeout(() => {
-                        console.log('⏰ DROPDOWN TIMEOUT: Restoring map after failed click');
-                        setIsDropdownInteracting(false);
-                      }, 2000);
-                    }}
-                    onTouchStart={() => {
-                      console.log('🔥 BUTTON TOUCH START:', pass.name);
-                      setIsDropdownInteracting(true);
-                      
-                      // Safety timeout to restore map if click doesn't complete  
-                      if (dropdownTimeoutRef.current) {
-                        clearTimeout(dropdownTimeoutRef.current);
-                      }
-                      dropdownTimeoutRef.current = setTimeout(() => {
-                        console.log('⏰ DROPDOWN TIMEOUT: Restoring map after failed touch');
-                        setIsDropdownInteracting(false);
-                      }, 2000);
-                    }}
+                    onMouseDown={() => console.log('🔥 BUTTON MOUSE DOWN:', pass.name)}
+                    onTouchStart={() => console.log('🔥 BUTTON TOUCH START:', pass.name)}
                     onClick={(e) => {
                       console.log('🎯 DROPDOWN CLICK - Pass selected:', pass.name, 'ID:', pass.id);
                       console.log('🎯 DROPDOWN CLICK - Event:', e.type, 'Target:', e.target);
@@ -376,13 +351,6 @@ export default function NewPassForm() {
                       
                       handlePassSelection(pass.id);
                       setIsDropdownOpen(false);
-                      
-                      // Clear timeout and reset interaction flag
-                      if (dropdownTimeoutRef.current) {
-                        clearTimeout(dropdownTimeoutRef.current);
-                        dropdownTimeoutRef.current = null;
-                      }
-                      setIsDropdownInteracting(false);
                       
                       // Also center map on selected pass from dropdown
                       if (mapInstance && huntingStands && Array.isArray(huntingStands)) {
@@ -460,44 +428,37 @@ export default function NewPassForm() {
       {/* Map showing all passes - takes remaining space */}
       <div className="flex-1 px-4 pb-8">
         <div className="bg-white rounded-lg overflow-hidden h-full">
-          {!isDropdownInteracting && (
-            <MapboxHuntingMap 
-              className="w-full h-full"
-              onMapReady={setMapInstance}
-              onPassClick={(passId: number, passName: string) => {
-                console.log('🎯 Pass clicked on map:', passName, 'ID:', passId);
-                handlePassSelection(passId);
-                
-                // Also center map on selected pass
-                const pass = filteredPasses.find(p => p.id === passId);
-                if (pass) {
-                  centerMapOnPass(pass);
-                }
-              }}
-              showLabels={true}
-              mapStyle="outdoors"
-              userLocation={userLocation} // Show user's current GPS position
-              isNavigatingToPass={false}
-              showCompassElements={false} // Hide compass elements for cleaner view
-              allHuntingStands={Array.isArray(huntingStands) ? huntingStands : []}
-              allAssignedPasses={huntingStands && Array.isArray(huntingStands) ? huntingStands.map((stand: any) => ({
-                standName: stand.name,
-                description: stand.description || '',
-                lat: stand.latitude,
-                lng: stand.longitude,
-                isSelected: false // Don't trigger re-renders during dropdown interactions
-              })) : []} // Convert all hunting stands to assigned passes format to force visibility
-              hundforareData={[]} // No hundförare needed for selection view
-              hideAllPasses={false}
-              passName="" // No specific current pass - show all equally
-              selectedPassName="" // Don't highlight during dropdown to prevent re-renders
-            />
-          )}
-          {isDropdownInteracting && (
-            <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-              <div className="text-gray-500">Selecting pass...</div>
-            </div>
-          )}
+          <MapboxHuntingMap 
+            className="w-full h-full"
+            onMapReady={setMapInstance}
+            onPassClick={(passId: number, passName: string) => {
+              console.log('🎯 Pass clicked on map:', passName, 'ID:', passId);
+              handlePassSelection(passId);
+              
+              // Also center map on selected pass
+              const pass = filteredPasses.find(p => p.id === passId);
+              if (pass) {
+                centerMapOnPass(pass);
+              }
+            }}
+            showLabels={true}
+            mapStyle="outdoors"
+            userLocation={userLocation} // Show user's current GPS position
+            isNavigatingToPass={false}
+            showCompassElements={false} // Hide compass elements for cleaner view
+            allHuntingStands={Array.isArray(huntingStands) ? huntingStands : []}
+            allAssignedPasses={huntingStands && Array.isArray(huntingStands) ? huntingStands.map((stand: any) => ({
+              standName: stand.name,
+              description: stand.description || '',
+              lat: stand.latitude,
+              lng: stand.longitude,
+              isSelected: selectedPass?.name === stand.name // Highlight selected pass in orange
+            })) : []} // Convert all hunting stands to assigned passes format to force visibility
+            hundforareData={[]} // No hundförare needed for selection view
+            hideAllPasses={false}
+            passName="" // No specific current pass - show all equally
+            selectedPassName={selectedPass?.name || ""} // Pass selected pass name for highlighting
+          />
         </div>
       </div>
 
