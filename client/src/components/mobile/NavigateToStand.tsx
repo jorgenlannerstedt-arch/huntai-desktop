@@ -2451,12 +2451,23 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
             
             <button
-              onClick={() => {
+              onClick={async () => {
                 console.log(`Quota alert acknowledged by hunter: ${quotaAlert.message}`);
                 
                 // Vibration feedback for confirmation
                 if (navigator.vibrate) {
                   navigator.vibrate([100, 50, 100]); // Quick confirmation vibration
+                }
+                
+                // Tell server this alert has been acknowledged
+                try {
+                  await fetch(`/api/mobile-hunt/18/quota-alerts/${quotaAlert.id}/acknowledge`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                  });
+                  console.log(`✅ Quota alert ${quotaAlert.id} acknowledged on server`);
+                } catch (error) {
+                  console.error('Error acknowledging quota alert:', error);
                 }
                 
                 setQuotaAlert(null);

@@ -4813,7 +4813,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const alerts = global.quotaAlerts || {};
       const huntAlert = alerts[huntId];
       
-      if (huntAlert) {
+      if (huntAlert && !huntAlert.acknowledged) {
         res.json({ alert: huntAlert });
       } else {
         res.json({ alert: null });
@@ -4821,6 +4821,27 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     } catch (error) {
       console.error("Error fetching quota alerts:", error);
       res.status(500).json({ error: "Failed to fetch quota alerts" });
+    }
+  });
+
+  // Acknowledge a quota alert
+  app.post("/api/mobile-hunt/:huntId/quota-alerts/:alertId/acknowledge", async (req, res) => {
+    try {
+      const { huntId, alertId } = req.params;
+      
+      console.log(`✅ Acknowledging quota alert ${alertId} for hunt ${huntId}`);
+      
+      // Mark the alert as acknowledged
+      const alerts = global.quotaAlerts || {};
+      if (alerts[huntId] && alerts[huntId].id === alertId) {
+        alerts[huntId].acknowledged = true;
+        console.log(`✅ Quota alert ${alertId} marked as acknowledged`);
+      }
+      
+      res.json({ success: true, message: 'Alert acknowledged successfully' });
+    } catch (error) {
+      console.error("Error acknowledging quota alert:", error);
+      res.status(500).json({ error: "Failed to acknowledge alert" });
     }
   });
 
