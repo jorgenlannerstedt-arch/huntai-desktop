@@ -4752,6 +4752,36 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Reset shots for a specific species in a hunt (admin function)
+  app.delete("/api/mobile-hunt/:huntId/reset-shots/:species", async (req, res) => {
+    try {
+      const { huntId, species } = req.params;
+      
+      console.log(`🎯 Resetting shots for species ${species} in hunt ${huntId}`);
+      
+      // Delete all shot records for this species in this hunt
+      const deletedShots = await db
+        .delete(shotLocations)
+        .where(
+          and(
+            eq(shotLocations.huntId, parseInt(huntId)),
+            eq(shotLocations.species, species)
+          )
+        );
+
+      console.log(`🎯 Deleted ${deletedShots.rowCount || 0} shot records for ${species}`);
+      
+      res.json({ 
+        message: `Successfully reset ${deletedShots.rowCount || 0} shots for ${species}`,
+        species: species,
+        huntId: parseInt(huntId)
+      });
+    } catch (error) {
+      console.error("Error resetting shots:", error);
+      res.status(500).json({ error: "Failed to reset shots" });
+    }
+  });
+
   // Dog tracking API routes for Swedish GPS collars
   app.get("/api/dog-trackers", isAuthenticated, async (req: any, res) => {
     try {

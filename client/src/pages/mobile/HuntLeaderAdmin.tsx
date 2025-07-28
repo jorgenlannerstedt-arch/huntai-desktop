@@ -1200,16 +1200,58 @@ export default function HuntLeaderAdmin() {
                         <div className={`w-2 h-2 rounded-full mr-2 ${
                           isAvailable ? 'bg-green-500' : 'bg-red-500'
                         }`} />
-                        <span className="text-xs text-gray-500">
-                          {manuallyEnabled
-                            ? 'Kvot uppfylld - manuellt aktiverad av jaktledare'
-                            : quotaReached && !isAvailable
-                              ? 'Kvot uppfylld - ej tillgänglig längre'
-                              : manuallyDisabled 
-                                ? 'Manuellt avstängd av jaktledare'
-                                : 'Tillgänglig för jakt'
-                          }
-                        </span>
+                        <div className="flex-1 flex items-center justify-between">
+                          <span className="text-xs text-gray-500">
+                            {manuallyEnabled
+                              ? 'Kvot uppfylld - manuellt aktiverad av jaktledare'
+                              : quotaReached && !isAvailable
+                                ? 'Kvot uppfylld - ej tillgänglig längre'
+                                : manuallyDisabled 
+                                  ? 'Manuellt avstängd av jaktledare'
+                                  : 'Tillgänglig för jakt'
+                            }
+                          </span>
+                          <div className="flex items-center space-x-2">
+                            {shotCount > 0 && (
+                              <span className="text-xs text-gray-600 font-medium">
+                                {shotCount}/{quota}
+                              </span>
+                            )}
+                            {shotCount > 0 && (
+                              <button
+                                onClick={async () => {
+                                  if (confirm(`Är du säker på att du vill återställa alla skott för ${displaySpecies}? Detta kan inte ångras.`)) {
+                                    try {
+                                      // Reset shot data for this species
+                                      const response = await fetch(`/api/mobile-hunt/18/reset-shots/${species.toLowerCase()}`, {
+                                        method: 'DELETE'
+                                      });
+                                      if (response.ok) {
+                                        // Reset wildlife status to default (available if quota not reached)
+                                        setWildlifeStatus(prev => {
+                                          const newStatus = { ...prev };
+                                          delete newStatus[displaySpecies];
+                                          return newStatus;
+                                        });
+                                        // Show success notification
+                                        setWildlifeNotification({ 
+                                          message: `${displaySpecies}: Alla skott återställda. Kvot är nu tillgänglig igen.` 
+                                        });
+                                        setTimeout(() => setWildlifeNotification(null), 4000);
+                                      }
+                                    } catch (error) {
+                                      console.error('Error resetting shots:', error);
+                                    }
+                                  }
+                                }}
+                                className="text-xs text-red-600 hover:text-red-800 underline"
+                                title="Återställ alla skott för denna art"
+                              >
+                                Återställ
+                              </button>
+                            )}
+                          </div>
+                        </div>
                       </div>
                     </div>
                     
