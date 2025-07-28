@@ -1281,7 +1281,7 @@ export default function HuntLeaderAdmin() {
                             body: JSON.stringify({
                               species: displaySpecies,
                               isAvailable: newStatus,
-                              huntLeaderMessage: `🔴 VIKTIGT MEDDELANDE\n\n${displaySpecies} är nu ${statusText} att jaga.\n\nBeslut från jaktledaren.`
+                              huntLeaderMessage: `VIKTIGT MEDDELANDE\n\n${displaySpecies} är nu ${statusText} att jaga.\n\nBeslut från jaktledaren.`
                             })
                           });
                           

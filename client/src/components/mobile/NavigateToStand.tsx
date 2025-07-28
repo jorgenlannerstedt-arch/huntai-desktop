@@ -2439,7 +2439,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             </div>
             
             <div className="mb-6">
-              <p className="text-white leading-relaxed text-sm text-center font-medium">
+              <p className="text-white leading-relaxed text-base text-center font-medium">
                 {quotaAlert.message}
               </p>
               <div className="mt-3 text-xs text-red-100 text-center">
