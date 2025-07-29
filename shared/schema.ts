@@ -1122,7 +1122,6 @@ export const huntInvitations = pgTable("hunt_invitations", {
   additionalNotes: text("additional_notes"),
   maxParticipants: integer("max_participants"),
   rsvpDeadline: timestamp("rsvp_deadline"),
-  isPublic: boolean("is_public").default(false),
   showParticipantsToAll: boolean("show_participants_to_all").default(true),
   status: varchar("status").default("utkast"), // utkast, aktiv, arkiverad
   sendReminderOneWeekBefore: boolean("send_reminder_one_week_before").default(false),

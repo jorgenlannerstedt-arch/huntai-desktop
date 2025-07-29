@@ -4267,14 +4267,6 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
           setParts.push(`max_participants = ${updateData.maxParticipants}`);
         }
         
-        if (updateData.requiresRsvp !== undefined) {
-          setParts.push(`requires_rsvp = ${updateData.requiresRsvp}`);
-        }
-        
-        if (updateData.isPublic !== undefined) {
-          setParts.push(`is_public = ${updateData.isPublic}`);
-        }
-        
         if (updateData.showParticipantsToAll !== undefined) {
           setParts.push(`show_participants_to_all = ${updateData.showParticipantsToAll}`);
         }
@@ -4323,9 +4315,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
           mapsUrl: updated.maps_url,
           additionalNotes: updated.additional_notes,
           maxParticipants: updated.max_participants,
-          requiresRsvp: updated.requires_rsvp,
           rsvpDeadline: updated.rsvp_deadline,
-          isPublic: updated.is_public,
           showParticipantsToAll: updated.show_participants_to_all,
           status: updated.status,
           createdAt: updated.created_at,

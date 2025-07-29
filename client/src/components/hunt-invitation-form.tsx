@@ -52,7 +52,6 @@ const huntInvitationSchema = z.object({
   additionalNotes: z.string().optional(),
   maxParticipants: z.number().optional(),
   rsvpDeadline: z.string().optional(),
-  isPublic: z.boolean().default(false),
   showParticipantsToAll: z.boolean().default(true),
   radioType: z.string().optional(),
   radioFrequency: z.string().optional(),
@@ -254,7 +253,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       additionalNotes: initialData?.additionalNotes || "",
       maxParticipants: initialData?.maxParticipants || undefined,
       rsvpDeadline: formatDateForInput(initialData?.rsvpDeadline),
-      isPublic: initialData?.isPublic || false,
       showParticipantsToAll: initialData?.showParticipantsToAll ?? true,
       propertyId: initialData?.propertyId || undefined,
       radioType: RADIO_TYPE_REVERSE_MAP[initialData?.radioType as keyof typeof RADIO_TYPE_REVERSE_MAP] || "öppen_kanal",
@@ -1973,27 +1971,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                   </FormItem>
                 )}
               />
-
-              <FormField
-                control={form.control}
-                name="isPublic"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>Offentlig inbjudan</FormLabel>
-                        <FormDescription>
-                          Jakten visas i den offentliga katalogen där alla Huntbase-användare kan se och ansöka om att delta
-                        </FormDescription>
-                      </div>
-                    </FormItem>
-                  )}
-                />
 
               <FormField
                 control={form.control}
