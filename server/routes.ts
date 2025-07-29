@@ -5235,6 +5235,7 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     try {
       const invitationId = parseInt(req.params.invitationId);
       const userId = req.user.claims.sub;
+      const invitationType = req.query.type || 'full'; // Default to full if not specified
       
       // Get hunt invitation data
       const invitation = await storage.getHuntInvitation(invitationId);
@@ -5242,8 +5243,8 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         return res.status(403).json({ message: "Access denied" });
       }
       
-      // Generate preview HTML
-      const previewHTML = generateEmailPreviewHTML(invitation);
+      // Generate preview HTML with invitation type
+      const previewHTML = generateEmailPreviewHTML(invitation, invitationType);
       res.setHeader('Content-Type', 'text/html');
       res.send(previewHTML);
     } catch (error) {
@@ -5361,7 +5362,7 @@ Parkera vid huvudstugan`,
       };
 
       const { generateEmailPreviewHTML } = await import('./email-template-preview-fixed');
-      const previewHTML = generateEmailPreviewHTML(sampleData);
+      const previewHTML = generateEmailPreviewHTML(sampleData, 'full');
       res.setHeader('Content-Type', 'text/html');
       res.send(previewHTML);
     } catch (error) {

@@ -930,7 +930,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       return;
     }
     
-    const previewUrl = `/api/email-preview/hunt-invitation/${initialData.id}`;
+    // Include invitation type in preview URL
+    const previewUrl = `/api/email-preview/hunt-invitation/${initialData.id}?type=${invitationType}`;
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
   };
 

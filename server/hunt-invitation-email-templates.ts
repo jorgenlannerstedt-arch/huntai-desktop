@@ -17,6 +17,7 @@ interface HuntInvitationData {
   headerImageUrl?: string;
   rsvpDeadline?: string;
   rsvpLink?: string;
+  invitationType?: string;
 }
 
 export function generateHuntInvitationHTML(data: HuntInvitationData): string {
@@ -321,6 +322,18 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
         </div>
       </div>
       
+      ${data.invitationType === 'save-the-date' ? `
+      <!-- Save the Date - Limited content -->
+      <div class="info-section">
+        <div class="info-title">
+          <span class="info-icon">📌</span>
+          Save the Date
+        </div>
+        <p style="color: #666; font-style: italic;">Mer detaljerad information följer närmare jaktdatumet.</p>
+      </div>
+      ` : `
+      <!-- Full Invitation - Complete content -->
+      
       <!-- Allowed Animals -->
       <div class="info-section">
         <div class="info-title">
@@ -329,35 +342,6 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
         </div>
         <div class="animals-list">
           ${data.allowedAnimals.map(animal => `<span class="animal-tag">${animal}</span>`).join('')}
-        </div>
-      </div>
-      
-      <!-- RSVP Section -->
-      ${data.rsvpLink ? `
-      <div class="rsvp-section">
-        <h3 style="margin: 0 0 10px 0;">Bekräfta din deltagning</h3>
-        <p style="margin: 0; opacity: 0.9;">Vänligen svara senast ${data.rsvpDeadline ? new Date(data.rsvpDeadline).toLocaleDateString('sv-SE') : 'snarast möjligt'}</p>
-        <a href="${data.rsvpLink}" class="rsvp-button">Svara på inbjudan</a>
-      </div>
-      ` : ''}
-      
-      <!-- Contact Information -->
-      <div class="contact-section">
-        <div class="info-title">
-          <span class="info-icon">👨‍🦲</span>
-          Jaktledare
-        </div>
-        <div class="info-detail">
-          <span class="info-label">Namn:</span>
-          <span class="info-value">${data.huntLeaderName}</span>
-        </div>
-        <div class="info-detail">
-          <span class="info-label">Telefon:</span>
-          <span class="info-value">${data.huntLeaderPhone}</span>
-        </div>
-        <div class="info-detail">
-          <span class="info-label">E-post:</span>
-          <span class="info-value">${data.huntLeaderEmail}</span>
         </div>
       </div>
       
@@ -382,6 +366,36 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
         <div class="security-content">${data.securityDetails}</div>
       </div>
       ` : ''}
+      `}
+      
+      <!-- RSVP Section - Always included -->
+      ${data.rsvpLink ? `
+      <div class="rsvp-section">
+        <h3 style="margin: 0 0 10px 0;">Bekräfta din deltagning</h3>
+        <p style="margin: 0; opacity: 0.9;">Vänligen svara senast ${data.rsvpDeadline ? new Date(data.rsvpDeadline).toLocaleDateString('sv-SE') : 'snarast möjligt'}</p>
+        <a href="${data.rsvpLink}" class="rsvp-button">Svara på inbjudan</a>
+      </div>
+      ` : ''}
+      
+      <!-- Contact Information - Always included -->
+      <div class="contact-section">
+        <div class="info-title">
+          <span class="info-icon">👨‍🦲</span>
+          Jaktledare
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Namn:</span>
+          <span class="info-value">${data.huntLeaderName}</span>
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Telefon:</span>
+          <span class="info-value">${data.huntLeaderPhone}</span>
+        </div>
+        <div class="info-detail">
+          <span class="info-label">E-post:</span>
+          <span class="info-value">${data.huntLeaderEmail}</span>
+        </div>
+      </div>
       
       <p style="margin-top: 30px; color: #666;">Vi ser fram emot en säker och framgångsrik jakt tillsammans!</p>
     </div>
@@ -414,28 +428,33 @@ Datum: ${formattedDate}${formattedEndDate ? ` - ${formattedEndDate}` : ''}
 Tid: ${data.huntTime} - ${data.endTime}
 Mötesplats: ${data.meetingPoint}
 
+${data.invitationType === 'save-the-date' ? `
+SAVE THE DATE:
+Mer detaljerad information följer närmare jaktdatumet.
+` : `
 TILLÅTET VILT:
 ${data.allowedAnimals.join(', ')}
-
-JAKTLEDARE:
-${data.huntLeaderName}
-Telefon: ${data.huntLeaderPhone}
-E-post: ${data.huntLeaderEmail}
 
 ${data.drivingInstructions ? `
 VÄGBESKRIVNING:
 ${data.drivingInstructions}
 ` : ''}
 
+${data.securityDetails ? `
+VIKTIGA SÄKERHETSREGLER:
+${data.securityDetails}
+` : ''}
+`}
+
+JAKTLEDARE:
+${data.huntLeaderName}
+Telefon: ${data.huntLeaderPhone}
+E-post: ${data.huntLeaderEmail}
+
 ${data.rsvpLink ? `
 SVARA PÅ INBJUDAN:
 ${data.rsvpLink}
 ${data.rsvpDeadline ? `Svara senast: ${new Date(data.rsvpDeadline).toLocaleDateString('sv-SE')}` : ''}
-` : ''}
-
-${data.securityDetails ? `
-VIKTIGA SÄKERHETSREGLER:
-${data.securityDetails}
 ` : ''}
 
 Vi ser fram emot en säker och framgångsrik jakt tillsammans!

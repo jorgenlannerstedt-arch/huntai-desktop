@@ -1,6 +1,6 @@
 import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-invitation-email-templates';
 
-export function generateEmailPreviewHTML(huntInvitationData: any): string {
+export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full'): string {
   const previewHTML = generateHuntInvitationHTML({
     huntTitle: huntInvitationData.title || 'Jaktinbjudan',
     huntDate: huntInvitationData.huntDate || new Date().toISOString(),
@@ -19,7 +19,8 @@ export function generateEmailPreviewHTML(huntInvitationData: any): string {
     logoUrl: huntInvitationData.logoUrl,
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: huntInvitationData.rsvpDeadline,
-    rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview'
+    rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
+    invitationType: invitationType
   });
 
   const textPreview = generateHuntInvitationText({
@@ -40,7 +41,8 @@ export function generateEmailPreviewHTML(huntInvitationData: any): string {
     logoUrl: huntInvitationData.logoUrl,
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: huntInvitationData.rsvpDeadline,
-    rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview'
+    rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
+    invitationType: invitationType
   });
 
   return `<!DOCTYPE html>
