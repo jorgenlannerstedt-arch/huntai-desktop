@@ -1121,7 +1121,6 @@ export const huntInvitations = pgTable("hunt_invitations", {
   mapsUrl: varchar("maps_url"),
   additionalNotes: text("additional_notes"),
   maxParticipants: integer("max_participants"),
-  requiresRsvp: boolean("requires_rsvp").default(true),
   rsvpDeadline: timestamp("rsvp_deadline"),
   isPublic: boolean("is_public").default(false),
   showParticipantsToAll: boolean("show_participants_to_all").default(true),

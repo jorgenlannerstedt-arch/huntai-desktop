@@ -51,7 +51,6 @@ const huntInvitationSchema = z.object({
   drivingInstructions: z.string().optional(),
   additionalNotes: z.string().optional(),
   maxParticipants: z.number().optional(),
-  requiresRsvp: z.boolean().default(true),
   rsvpDeadline: z.string().optional(),
   isPublic: z.boolean().default(false),
   showParticipantsToAll: z.boolean().default(true),
@@ -254,7 +253,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       drivingInstructions: initialData?.drivingInstructions || "",
       additionalNotes: initialData?.additionalNotes || "",
       maxParticipants: initialData?.maxParticipants || undefined,
-      requiresRsvp: initialData?.requiresRsvp ?? true,
       rsvpDeadline: formatDateForInput(initialData?.rsvpDeadline),
       isPublic: initialData?.isPublic || false,
       showParticipantsToAll: initialData?.showParticipantsToAll ?? true,
@@ -1976,33 +1974,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              <div className="flex items-center space-x-6">
-                <FormField
-                  control={form.control}
-                  name="requiresRsvp"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>Kräv OSA</FormLabel>
-                        <FormDescription>
-                          Deltagare måste svara på inbjudan
-                        </FormDescription>
-                      </div>
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="isPublic"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+              <FormField
+                control={form.control}
+                name="isPublic"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
                       <FormControl>
                         <Checkbox
                           checked={field.value}
@@ -2012,34 +1988,33 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <div className="space-y-1 leading-none">
                         <FormLabel>Offentlig inbjudan</FormLabel>
                         <FormDescription>
-                          Synlig för alla användare
+                          Jakten visas i den offentliga katalogen där alla Huntbase-användare kan se och ansöka om att delta
                         </FormDescription>
                       </div>
                     </FormItem>
                   )}
                 />
 
-                <FormField
-                  control={form.control}
-                  name="autoConnectAcceptedUsers"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-center space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>Anslut jägare automatiskt</FormLabel>
-                        <FormDescription>
-                          Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbase
-                        </FormDescription>
-                      </div>
-                    </FormItem>
-                  )}
-                />
-              </div>
+              <FormField
+                control={form.control}
+                name="autoConnectAcceptedUsers"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-center space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>Anslut jägare automatiskt</FormLabel>
+                      <FormDescription>
+                        Jägare som accepterar inbjudan läggs automatiskt till som vänner i Huntbase
+                      </FormDescription>
+                    </div>
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}
