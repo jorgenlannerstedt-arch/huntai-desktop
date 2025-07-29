@@ -65,6 +65,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     allowedAnimals: huntInvitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
     securityDetails: huntInvitationData.securityDetails || 'Följ alla säkerhetsregler...',
     drivingInstructions: huntInvitationData.drivingInstructions || 'Vägbeskrivning kommer här...',
+    description: huntInvitationData.description || '',
     logoUrl: huntInvitationData.logoUrl,
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: fixDate(huntInvitationData.rsvpDeadline),

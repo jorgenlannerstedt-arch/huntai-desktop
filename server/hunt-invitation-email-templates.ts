@@ -16,6 +16,7 @@ interface HuntInvitationData {
   allowedAnimals: string[];
   securityDetails: string;
   drivingInstructions: string;
+  description?: string;
   logoUrl?: string;
   headerImageUrl?: string;
   rsvpDeadline?: string;
@@ -37,12 +38,12 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
   const formattedRsvpDeadline = rsvpDeadline && !isNaN(rsvpDeadline.getTime()) ? 
     rsvpDeadline.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : 'Datum ej angivet';
 
-  // Get hunt hosts names for display (full names)
+  // Get hunt hosts names for display (full names) - filter out empty names
   const huntHostsNames = data.huntHosts && data.huntHosts.length > 0 
-    ? data.huntHosts.map(host => `${host.firstName || ''} ${host.lastName || ''}`.trim()).join(', ')
+    ? data.huntHosts.map(host => `${host.firstName || ''} ${host.lastName || ''}`.trim()).filter(name => name).join(', ')
     : '';
 
-  // Get hunt hosts first names only for welcome message
+  // Get hunt hosts first names only for welcome message - filter out empty names
   const huntHostsFirstNames = data.huntHosts && data.huntHosts.length > 0 
     ? data.huntHosts.map(host => host.firstName || '').filter(name => name).join(', ')
     : '';
@@ -225,19 +226,22 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       <!-- Hunt Hosts -->
       ${huntHostsNames ? `<div class="hunt-hosts">${huntHostsNames}</div>` : ''}
       
+      <!-- Invitee Name -->
+      <div class="hunt-hosts">${data.recipientName === 'Förhandsgranskning' ? 'Ditt Namn' : data.recipientName}</div>
+      
+      <!-- Description for Save the Date -->
+      ${data.description ? `<div class="description">${data.description}</div>` : ''}
+      
       <!-- RSVP Deadline -->
       <div class="rsvp-deadline">O.S.A senast ${formattedRsvpDeadline}</div>
       
-      <!-- Invitee Name (Property Name) -->
-      <div class="hunt-hosts">${data.recipientName || data.propertyName}</div>
-      
-      <!-- Description -->
-      <div class="description">
+      <!-- Default Welcome Message if no description -->
+      ${!data.description ? `<div class="description">
         Vi hoppas att få se dig på som gäst på ${data.huntTitle.toLowerCase()} på ${data.propertyName}. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
         <br><br>
         Varmt välkommen!
         ${huntHostsFirstNames ? `<br><br>${huntHostsFirstNames}` : ''}
-      </div>
+      </div>` : ''}
       
       <!-- Bottom Logo -->
       <div class="bottom-logo">
