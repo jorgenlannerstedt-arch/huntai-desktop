@@ -26,6 +26,17 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     letterImageBase64 = '';
   }
 
+  // Load the Huntbase logo SVG
+  let huntbaseLogo = '';
+  try {
+    const logoPath = 'attached_assets/Figma/Huntbase_liggande.svg';
+    huntbaseLogo = fs.readFileSync(logoPath, 'utf8');
+  } catch (error) {
+    console.error('Error loading Huntbase logo:', error);
+    // Fallback SVG if logo not found
+    huntbaseLogo = '<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTBASE</text></svg>';
+  }
+
   // Format the hunt date exactly as in Figma: "8 augusti 2025"
   let formattedDate = 'Datum ej angivet';
   if (data.huntDate) {
@@ -155,28 +166,14 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     .huntbase-logo-header {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
       margin-bottom: 15px;
     }
 
-    .huntbase-icon {
-      width: 32px;
-      height: 32px;
-      background-color: rgba(249, 115, 21, 1);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: bold;
-      font-size: 16px;
-    }
-
-    .huntbase-text {
-      font-family: var(--font-family-georgia);
-      font-size: 18px;
-      font-weight: bold;
-      color: #333;
+    .huntbase-logo-header svg {
+      height: 40px;
+      width: auto;
+      max-width: 200px;
     }
 
     .se-din-inbjudan {
@@ -306,8 +303,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     <!-- Huntbase Header -->
     <div class="huntbase-header">
       <div class="huntbase-logo-header">
-        <div class="huntbase-icon">🏹</div>
-        <div class="huntbase-text">Huntbase</div>
+        ${huntbaseLogo}
       </div>
       <a href="${data.hostedUrl}" class="se-din-inbjudan">SE DIN INBJUDAN</a>
     </div>
