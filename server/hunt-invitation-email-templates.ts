@@ -26,12 +26,23 @@ interface HuntInvitationData {
 
 export function generateSaveTheDateHTML(data: HuntInvitationData): string {
   // Use huntDate as the start date for display - ensure we have a valid date
-  const huntDate = data.huntDate ? new Date(data.huntDate) : null;
-  const formattedDate = huntDate && !isNaN(huntDate.getTime()) ? huntDate.toLocaleDateString('sv-SE', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }) : 'Datum ej angivet';
+  let formattedDate = 'Datum ej angivet';
+  
+  if (data.huntDate) {
+    try {
+      // Handle both Date objects and ISO strings
+      const huntDate = typeof data.huntDate === 'string' ? new Date(data.huntDate) : data.huntDate;
+      if (huntDate && !isNaN(huntDate.getTime())) {
+        formattedDate = huntDate.toLocaleDateString('sv-SE', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+    } catch (error) {
+      console.error('Error formatting hunt date:', error);
+    }
+  }
 
   // Use huntEndDate for RSVP deadline (Slutdatum)
   const rsvpDeadline = data.huntEndDate ? new Date(data.huntEndDate) : null;
@@ -262,9 +273,6 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
         ${huntHostsFirstNames ? `<br><br>${huntHostsFirstNames}` : ''}
       </div>` : ''}
       
-      <!-- Separator Line -->
-      <div style="border-top: 1px solid #e3e3e3; margin: 30px 0 20px 0;"></div>
-      
       <!-- Bottom Logo -->
       <div class="bottom-logo">
         <svg width="80" height="21" viewBox="0 0 815.28 210.2">
@@ -294,13 +302,16 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
         </svg>
       </div>
       
-      <!-- Sent By -->
-      ${huntHostsNames ? `<div class="sent-by">Meddelande skickat av: ${huntHostsNames}</div>` : ''}
-      
       <!-- Footer Information -->
       <div class="footer-info">
         Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se">www.huntbase.se</a>
       </div>
+      
+      <!-- Separator Line -->
+      <div style="border-top: 1px solid #e3e3e3; margin: 20px 0 10px 0;"></div>
+      
+      <!-- Sent By -->
+      ${huntHostsNames ? `<div class="sent-by">Meddelande skickat av: ${huntHostsNames}</div>` : `<div class="sent-by">Meddelande skickat av</div>`}
 
     </div>
   </div>
