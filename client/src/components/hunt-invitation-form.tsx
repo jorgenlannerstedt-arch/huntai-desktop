@@ -1029,7 +1029,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                         <Input type="date" {...field} />
                       </FormControl>
                       <FormDescription>
-                        Lämna tomt för endagsjakt
+                        (Lämnas tom för endagsjakt)
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
