@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+
 interface SimplifiedEmailData {
   huntTitle: string;
   huntDate: string;
@@ -13,7 +15,6 @@ interface SimplifiedEmailData {
 
 export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
   // Load the letter background image as base64
-  const fs = require('fs');
   let letterImageBase64 = '';
   try {
     const imagePath = './attached_assets/Figma/Save the date Clean/images/letterresurs-2-80-1-2.png';
