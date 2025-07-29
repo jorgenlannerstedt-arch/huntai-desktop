@@ -656,6 +656,46 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     window.URL.revokeObjectURL(url);
   };
 
+  const downloadRecipientsList = () => {
+    if (recipients.length === 0) {
+      toast({
+        title: "Inga mottagare",
+        description: "Det finns inga mottagare att ladda ned.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Create CSV header
+    const header = "email,namn,telefon,roll";
+    
+    // Convert recipients to CSV format
+    const csvRows = recipients.map(recipient => {
+      const email = recipient.email || '';
+      const name = recipient.name || '';
+      const phone = recipient.phone || '';
+      const role = recipient.role || 'Skytt';
+      return `${email},${name},${phone},${role}`;
+    });
+
+    // Combine header and data
+    const csvData = [header, ...csvRows].join('\n');
+    
+    // Create and download the file
+    const blob = new Blob([csvData], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mottagarlista.csv';
+    a.click();
+    window.URL.revokeObjectURL(url);
+    
+    toast({
+      title: "Nedladdning klar",
+      description: `Mottagarlista med ${recipients.length} personer har laddats ned.`,
+    });
+  };
+
   const addAnimalQuota = (species: string) => {
     if (!animalQuotas[species]) {
       setAnimalQuotas(prev => ({
@@ -2114,15 +2154,27 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               <div className="border-t pt-4">
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-sm font-medium">Importera från CSV-fil</h4>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={downloadSampleCSV}
-                  >
-                    <Download className="h-4 w-4 mr-1" />
-                    Ladda ner mall
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={downloadSampleCSV}
+                    >
+                      <Download className="h-4 w-4 mr-1" />
+                      Ladda ner mall
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={downloadRecipientsList}
+                      disabled={recipients.length === 0}
+                    >
+                      <Download className="h-4 w-4 mr-1" />
+                      Ladda ned mottagarlistan
+                    </Button>
+                  </div>
                 </div>
                 
                 <div className="flex gap-2">
