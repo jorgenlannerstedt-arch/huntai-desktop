@@ -7,8 +7,18 @@
   font-weight: normal;
   font-style: normal;
 }
+
+/* Add font files for Helvetica Neue */
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: url('fonts/helvetica-neue.woff2') format('woff2'),
+       url('fonts/helvetica-neue.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
 :root {
   --font-family-georgia: 'Georgia', sans-serif;
+  --font-family-helvetica-neue: 'Helvetica Neue', sans-serif;
   --text-black: rgba(0, 0, 0, 1);
   --text-white: rgba(255, 255, 255, 1);
 }
@@ -40,11 +50,12 @@ img {
   height: auto;
 }
 
-.background-2 {
+.letterresurs-2-80-1-2 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
-  background-color: rgba(255, 252, 239, 1);
+  width: 100%;
+  height: auto;
 }
 
 .text-3 {
@@ -73,16 +84,21 @@ img {
   color: var(--text-black);
 }
 
-.vector-9 {
+.text-5 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
-  fill: rgba(249, 115, 21, 1);
-  border: none;
-  outline: none;
+  font-family: var(--font-family-helvetica-neue);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 17%;
+  line-height: 22px;
+  text-decoration: none;
+  text-transform: none;
+  color: var(--text-black);
 }
 
-.vector-11 {
+.vector-10 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
@@ -118,31 +134,31 @@ img {
   outline: none;
 }
 
-.group-10 {
+.vector-15 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
-}
-
-.group-8 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-}
-
-.layer-1-7 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-}
-
-.vector-16 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  fill: rgba(89, 89, 89, 1);
+  fill: rgba(249, 115, 21, 1);
   border: none;
   outline: none;
+}
+
+.group-11 {
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+}
+
+.group-9 {
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+}
+
+.layer-1-8 {
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
 }
 
 .vector-17 {
@@ -208,30 +224,31 @@ img {
   outline: none;
 }
 
-.group-15 {
+.vector-24 {
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+  fill: rgba(89, 89, 89, 1);
+  border: none;
+  outline: none;
+}
+
+.group-16 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
 }
 
-.lager-1-6 {
+.lager-1-7 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
 }
 
-.huntbase-logo-5 {
+.huntbase-logo-6 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
-}
-
-.rubrikbild-24 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  width: 100%;
-  height: auto;
 }
 
 .text-25 {
@@ -240,7 +257,7 @@ img {
   flex-basis: auto;
   font-family: var(--font-family-georgia);
   font-weight: normal;
-  font-size: 34px;
+  font-size: 24px;
   text-decoration: none;
   text-transform: none;
   color: var(--text-black);
@@ -263,27 +280,14 @@ img {
   flex-shrink: 1;
   flex-basis: auto;
   font-family: var(--font-family-georgia);
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: normal;
+  font-size: 20px;
   text-decoration: none;
   text-transform: none;
   color: var(--text-black);
 }
 
 .text-28 {
-  flex-grow: 0;
-  flex-shrink: 1;
-  flex-basis: auto;
-  font-family: var(--font-family-georgia);
-  font-weight: normal;
-  font-size: 16px;
-  line-height: 22px;
-  text-decoration: none;
-  text-transform: none;
-  color: var(--text-black);
-}
-
-.text-29 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
@@ -303,7 +307,7 @@ img {
   color: var(--text-black);
 }
 
-.text-30 {
+.text-29 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
@@ -316,7 +320,7 @@ img {
   color: var(--text-black);
 }
 
-.rectangle-1-31 {
+.rectangle-1-30 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
@@ -324,7 +328,7 @@ img {
   border-radius: 20px;
 }
 
-.text-32 {
+.text-31 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
@@ -336,25 +340,23 @@ img {
   color: var(--text-white);
 }
 
-.line-33 {
+.rectangle-2-32 {
   flex-grow: 0;
   flex-shrink: 1;
   flex-basis: auto;
-  border: 1px solid rgba(227, 227, 227, 1);
-  border: none;
-  outline: none;
+  border: 0.5px solid rgba(0, 0, 0, 1);
 }
 
-.save-the-date-1 {
+.clean-1 {
 @media (max-width: 1440px) {
-  .save-the-date-1 {
+  .clean-1 {
     padding-left: 24px;
     padding-right: 24px;
   }
 }
 
 @media (max-width: 768px) {
-  .save-the-date-1 {
+  .clean-1 {
     padding-left: 16px;
     padding-right: 16px;
   }
