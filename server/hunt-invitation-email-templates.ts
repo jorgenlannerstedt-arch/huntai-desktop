@@ -273,8 +273,8 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
         ${huntHostsFirstNames ? `<br><br>${huntHostsFirstNames}` : ''}
       </div>` : ''}
       
-      <!-- Bottom Logo -->
-      <div class="bottom-logo">
+      <!-- Bottom Logo first -->
+      <div class="bottom-logo" style="margin-top: 30px; margin-bottom: 15px;">
         <svg width="80" height="21" viewBox="0 0 815.28 210.2">
           <defs>
             <style>
@@ -303,15 +303,15 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       </div>
       
       <!-- Footer Information under logo -->
-      <div class="footer-info">
+      <div class="footer-info" style="margin-bottom: 20px;">
         Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se">www.huntbase.se</a>
       </div>
       
-      <!-- Separator Line under the footer info -->
-      <div style="border-top: 1px solid #e3e3e3; margin: 20px 0 10px 0;"></div>
+      <!-- Separator Line -->
+      <div style="border-top: 1px solid #e3e3e3; margin: 0 0 10px 0;"></div>
       
       <!-- Sent By -->
-      ${huntHostsNames ? `<div class="sent-by">Meddelande skickat av: ${huntHostsNames}</div>` : `<div class="sent-by">Meddelande skickat av</div>`}
+      ${huntHostsNames ? `<div class="sent-by">Meddelande skickat av</div>` : `<div class="sent-by">Meddelande skickat av</div>`}
 
     </div>
   </div>
