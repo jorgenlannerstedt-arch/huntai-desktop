@@ -160,7 +160,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     }
 
     .huntbase-header {
-      margin-bottom: 40px;
+      margin-bottom: 20px;
       text-align: center;
     }
 
@@ -192,7 +192,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     .letter-container {
       max-width: 520px;
-      margin: 0 auto;
+      margin: 0 auto 40px auto;
       position: relative;
       background-image: url('data:image/jpeg;base64,${letterImageBase64}');
       background-size: contain;
@@ -202,7 +202,6 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 40px;
     }
 
     .recipient-name {
