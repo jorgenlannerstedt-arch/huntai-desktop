@@ -49,7 +49,7 @@ export default function MobileWelcomeImproved({
                  wordBreak: 'keep-all',
                  overflowWrap: 'break-word'
                }}>
-              Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark.
+              Huntbase är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark.
             </p>
           </div>
           
