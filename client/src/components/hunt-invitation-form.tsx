@@ -147,11 +147,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       additionalNotes: ''
     }
   });
-  const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
+  const [huntHosts, setHuntHosts] = useState<Array<{ firstName: string; lastName: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
     if (initialData?.huntHosts && Array.isArray(initialData.huntHosts) && initialData.huntHosts.length > 0) {
       return initialData.huntHosts;
     }
-    return [{ name: "", phone: "", email: "", isPrimaryContact: true }];
+    return [{ firstName: "", lastName: "", phone: "", email: "", isPrimaryContact: true }];
   });
 
 
@@ -790,7 +790,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       
       // Get primary hunt host if huntLeaderName is empty
       const primaryHost = huntHosts.find(host => host.isPrimaryContact) || huntHosts[0];
-      const leaderName = huntLeaderName || primaryHost?.name || "";
+      const leaderName = huntLeaderName || (primaryHost ? `${primaryHost.firstName} ${primaryHost.lastName}`.trim() : "");
       const leaderPhone = huntLeaderPhone || primaryHost?.phone || "";
       const leaderEmail = huntLeaderEmail || primaryHost?.email || "";
       
@@ -841,7 +841,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const addHuntHost = () => {
-    setHuntHosts([...huntHosts, { name: "", phone: "", email: "", isPrimaryContact: false }]);
+    setHuntHosts([...huntHosts, { firstName: "", lastName: "", phone: "", email: "", isPrimaryContact: false }]);
   };
 
   const removeHuntHost = (index: number) => {
@@ -1230,9 +1230,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          {/* Hunt Hosts - Only show in full invitation mode */}
-          {invitationType === 'full' && (
-            <Card>
+          {/* Hunt Hosts - Show in both Save the Date and full invitation modes */}
+          <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   <Users className="h-5 w-5 -mt-1.5" />
@@ -1256,13 +1255,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     )}
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                      <label className="text-sm font-medium">Namn *</label>
+                      <label className="text-sm font-medium">Förnamn *</label>
                       <Input
-                        placeholder="Förnamn Efternamn"
-                        value={host.name}
-                        onChange={(e) => updateHuntHost(index, 'name', e.target.value)}
+                        placeholder="Förnamn"
+                        value={host.firstName}
+                        onChange={(e) => updateHuntHost(index, 'firstName', e.target.value)}
+                      />
+                    </div>
+                    
+                    <div>
+                      <label className="text-sm font-medium">Efternamn *</label>
+                      <Input
+                        placeholder="Efternamn"
+                        value={host.lastName}
+                        onChange={(e) => updateHuntHost(index, 'lastName', e.target.value)}
                       />
                     </div>
                     
@@ -1298,8 +1306,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 Lägg till fler jaktvärdar
               </Button>
             </CardContent>
-            </Card>
-          )}
+          </Card>
 
           {/* Property Selection - Only show in full invitation mode */}
           {invitationType === 'full' && (
