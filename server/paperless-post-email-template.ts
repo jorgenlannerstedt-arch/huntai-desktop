@@ -17,7 +17,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
   // Load the letter background image as base64
   let letterImageBase64 = '';
   try {
-    const imagePath = 'attached_assets/Figma/Save the date Clean/images/letterresurs-2-80-1-2.png';
+    const imagePath = 'attached_assets/Figma/Save the date Clean/images/letterResurs 5-100.jpg';
     const imageBuffer = fs.readFileSync(imagePath);
     letterImageBase64 = imageBuffer.toString('base64');
   } catch (error) {
@@ -196,7 +196,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       max-width: 520px;
       margin: 0 auto;
       position: relative;
-      background-image: url('data:image/png;base64,${letterImageBase64}');
+      background-image: url('data:image/jpeg;base64,${letterImageBase64}');
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
