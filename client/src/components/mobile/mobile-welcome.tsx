@@ -34,7 +34,7 @@ export function MobileWelcome({ onLogin, onCreateAccount }: MobileWelcomeProps) 
         }}
       >
         <p className="m-0 break-words">
-          Huntbase är det optimala jaktverktyget för jägare, jaktlag och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
+          Huntbase är det optimala jaktverktyget för jägare, jaktledare och markägare. Bjud in jaktkamrater, dokumentera upplevelser och få överblick över din jaktmark med statistik och analyser.
         </p>
       </div>
 
