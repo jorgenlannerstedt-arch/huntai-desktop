@@ -13,6 +13,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
@@ -132,6 +133,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [locationInput, setLocationInput] = useState(initialData?.googleMapsAddress || "");
   const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
+  const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>('save-the-date');
   const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
     if (initialData?.huntHosts && Array.isArray(initialData.huntHosts) && initialData.huntHosts.length > 0) {
       return initialData.huntHosts;
@@ -871,6 +873,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
+      {/* Toggle Section */}
+      <div className="flex justify-end">
+        <div className="flex items-center space-x-3 bg-white rounded-lg border p-3">
+          <span className={`text-sm font-medium ${invitationType === 'save-the-date' ? 'text-orange-600' : 'text-gray-600'}`}>
+            Save the date
+          </span>
+          <Switch
+            checked={invitationType === 'full'}
+            onCheckedChange={(checked) => setInvitationType(checked ? 'full' : 'save-the-date')}
+            className="data-[state=checked]:bg-orange-500"
+          />
+          <span className={`text-sm font-medium ${invitationType === 'full' ? 'text-orange-600' : 'text-gray-600'}`}>
+            Fullständig jaktinbjudan
+          </span>
+        </div>
+      </div>
 
       {/* Header Image Section */}
       <Card>
