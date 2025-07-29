@@ -15,17 +15,33 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
 
   // Fix date handling from database
   const fixDate = (dateValue: any) => {
+    console.log('🔍 Storage: huntDate from DB:', dateValue, 'Type:', typeof dateValue);
+    
     if (!dateValue) return null;
+    
     if (dateValue instanceof Date) {
+      // Check if the Date object is valid
+      if (isNaN(dateValue.getTime())) {
+        console.warn('Invalid Date object detected:', dateValue);
+        return null;
+      }
       return dateValue.toISOString();
     }
+    
     if (typeof dateValue === 'string') {
       return dateValue;
     }
+    
     // For objects that might be malformed dates
     try {
-      return new Date(dateValue).toISOString();
-    } catch {
+      const newDate = new Date(dateValue);
+      if (isNaN(newDate.getTime())) {
+        console.warn('Could not create valid date from:', dateValue);
+        return null;
+      }
+      return newDate.toISOString();
+    } catch (error) {
+      console.error('Error converting date:', error);
       return null;
     }
   };
