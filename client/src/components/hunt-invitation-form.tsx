@@ -180,6 +180,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       const formattedRecipients = initialData.recipients.map((r: any) => ({
         email: r.recipientEmail,
         name: r.recipientName || undefined,
+        phone: r.recipientPhone || undefined,
         role: r.recipientRole || "Skytt"
       }));
       setRecipients(formattedRecipients);
