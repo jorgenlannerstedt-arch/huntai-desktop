@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings, Globe } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -948,6 +948,21 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     // Include invitation type in preview URL
     const previewUrl = `/api/email-preview/hunt-invitation/${initialData.id}?type=${invitationType}`;
     window.open(previewUrl, '_blank', 'width=900,height=700,scrollbars=yes,resizable=yes');
+  };
+
+  const handlePreviewWebsite = () => {
+    if (!initialData?.id) {
+      toast({
+        title: "Fel",
+        description: "Spara inbjudan först innan förhandsgranskning",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Open hosted invitation page in new tab
+    const websiteUrl = `/jakt/${initialData.id}/inbjudan`;
+    window.open(websiteUrl, '_blank');
   };
 
   const handleSendNow = async (specificRecipients?: Array<{ email: string; name?: string; assignedStands?: Array<{standName: string, description: string}> }>) => {
@@ -2417,6 +2432,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               >
                 <Eye className="h-4 w-4 mr-2" />
                 Förhandsgranska e-post
+              </Button>
+              <Button 
+                type="button" 
+                variant="outline"
+                onClick={handlePreviewWebsite}
+                className="border-green-500 text-green-600 hover:bg-green-50"
+              >
+                <Globe className="h-4 w-4 mr-2" />
+                Förhandsgranska Hemsida
               </Button>
               <Button 
                 type="button" 

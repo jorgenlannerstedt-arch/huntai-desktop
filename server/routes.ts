@@ -1907,6 +1907,54 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Hosted hunt invitation endpoints
+  app.get("/api/hunt-invitations/:huntId", async (req, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const invitation = await storage.getHuntInvitation(huntId);
+      
+      if (!invitation) {
+        return res.status(404).json({ message: "Hunt invitation not found" });
+      }
+
+      res.json(invitation);
+    } catch (error) {
+      console.error("Error fetching hunt invitation:", error);
+      res.status(500).json({ message: "Failed to fetch hunt invitation" });
+    }
+  });
+
+  app.get("/api/hunt-invitations/:huntId/participants", async (req, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const participants = await storage.getHuntInvitationRecipients(huntId);
+      
+      res.json(participants || []);
+    } catch (error) {
+      console.error("Error fetching participants:", error);
+      res.status(500).json({ message: "Failed to fetch participants" });
+    }
+  });
+
+  app.post("/api/hunt-invitations/:huntId/rsvp", async (req, res) => {
+    try {
+      const huntId = parseInt(req.params.huntId);
+      const { response, token, recipientId } = req.body;
+      
+      if (!response || !recipientId) {
+        return res.status(400).json({ message: "Missing required fields" });
+      }
+
+      // Update recipient status
+      await storage.updateHuntInvitationRecipientStatus(parseInt(recipientId), response);
+      
+      res.json({ success: true, status: response });
+    } catch (error) {
+      console.error("Error updating RSVP:", error);
+      res.status(500).json({ message: "Failed to update RSVP" });
+    }
+  });
+
   // Public endpoint for property background
   app.get("/api/property-background", async (req: any, res) => {
     try {
@@ -4457,99 +4505,42 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(400).json({ message: "Inga mottagare tillagda" });
       }
       
-      // Send emails to all recipients
+      // Send emails to all recipients using the new Paperless Post style template
       let emailsSent = 0;
       for (const recipient of recipients) {
         try {
-          console.log(`Debug invitation data:`, {
+          console.log(`Sending email to: ${recipient.recipientEmail} with simplified Paperless Post template`);
+          
+          // Get recipient name for personalization
+          const recipientName = recipient.recipientName || 
+                               (recipient.recipientFirstName && recipient.recipientLastName 
+                                 ? `${recipient.recipientFirstName} ${recipient.recipientLastName}` 
+                                 : recipient.recipientEmail);
+
+          // Generate hosted invitation URL
+          const hostedUrl = `${process.env.BASE_URL || 'https://huntbase.com'}/hosted-invitation/${invitationId}?recipient=${recipient.id}`;
+          
+          // Use simplified Paperless Post template
+          const { generatePaperlessPostEmail } = require('./paperless-post-email-template');
+          const emailData = {
+            huntTitle: invitation.title,
             huntDate: invitation.huntDate,
-            huntEndDate: invitation.huntEndDate,
-            huntTime: invitation.huntTime,
-            meetingPoint: invitation.meetingPoint,
-            description: invitation.description
-          });
+            propertyName: invitation.property?.name || 'Jaktmark',
+            recipientName: recipientName,
+            hostedUrl: hostedUrl,
+            creator: invitation.creator
+          };
           
-          const subject = `Jaktinbjudan: ${invitation.title}`;
-          const emailContent = `
-            <!DOCTYPE html>
-            <html>
-            <head>
-              <style>
-                body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
-                .header { background-color: #ff7800; color: white; padding: 20px; text-align: center; border-radius: 8px 8px 0 0; }
-                .content { background-color: #f8f9fa; padding: 30px; border-radius: 0 0 8px 8px; }
-                .detail-box { background-color: white; padding: 15px; border-radius: 8px; margin: 10px 0; }
-                .footer { color: #666; font-size: 14px; margin-top: 20px; }
-              </style>
-            </head>
-            <body>
-              <div class="header">
-                <h1>🦌 Huntbase</h1>
-                <h2>${invitation.title}</h2>
-              </div>
-              
-              <div class="content">
-                <p>Du har fått en jaktinbjudan!</p>
-                
-                <div class="detail-box">
-                  <p><strong>📅 Datum:</strong> ${invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toLocaleDateString('sv-SE') : 'Datum ej angivet'}</p>
-                  ${invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? `<p><strong>📅 Slutdatum:</strong> ${new Date(invitation.huntEndDate).toLocaleDateString('sv-SE')}</p>` : ''}
-                  ${invitation.huntTime ? `<p><strong>⏰ Tid:</strong> ${invitation.huntTime}</p>` : ''}
-                  ${invitation.meetingPoint ? `<p><strong>📍 Samlingsplats:</strong> ${invitation.meetingPoint}</p>` : ''}
-                </div>
-                
-                ${(() => {
-                  // Use role-specific description based on recipient role
-                  let description = '';
-                  if (recipient.recipientRole === 'Skytt') {
-                    description = invitation.description || '';
-                  } else if (recipient.recipientRole === 'Hundförare' || recipient.recipientRole === 'Drev') {
-                    description = invitation.huntForareDescription || invitation.description || '';
-                  } else {
-                    description = invitation.description || '';
-                  }
-                  
-                  return description ? `
-                  <div class="detail-box">
-                    <p><strong>📝 Beskrivning:</strong></p>
-                    <p>${description}</p>
-                  </div>
-                  ` : '';
-                })()}
-                
-                ${invitation.property ? `
-                <div class="detail-box">
-                  <p><strong>🏞️ Jaktområde:</strong> ${invitation.property.name}</p>
-                  ${invitation.property.location ? `<p><strong>📍 Plats:</strong> ${invitation.property.location}</p>` : ''}
-                </div>
-                ` : ''}
-                
-                ${invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? `
-                <div class="detail-box">
-                  <p><strong>⏰ Svara senast:</strong> ${new Date(invitation.rsvpDeadline).toLocaleDateString('sv-SE')}</p>
-                </div>
-                ` : ''}
-                
-                <div class="detail-box">
-                  <p><strong>👥 Värden:</strong> ${invitation.creator ? `${invitation.creator.firstName || ''} ${invitation.creator.lastName || ''}`.trim() || invitation.creator.email : 'Okänd värd'}</p>
-                </div>
-                
-                <div class="footer">
-                  <p>Skickat från Huntbase - Din digitala jaktplattform</p>
-                  <p style="font-size: 12px; color: #999;">Svara på denna inbjudan via Huntbase-appen</p>
-                </div>
-              </div>
-            </body>
-            </html>
-          `;
+          const subject = `Save the Date: ${invitation.title}`;
+          const emailContent = generatePaperlessPostEmail(emailData);
           
-          console.log(`Attempting to send email to: ${recipient.recipientEmail}`);
+          console.log(`Attempting to send simplified email to: ${recipient.recipientEmail}`);
           const emailSent = await sendEmail({
             to: recipient.recipientEmail,
             from: "onboarding@resend.dev",
             subject: subject,
             html: emailContent,
-            text: `Jaktinbjudan: ${invitation.title}`
+            text: `Du är inbjuden till ${invitation.title}! Besök ${hostedUrl} för att se den fullständiga inbjudan och svara.`
           });
           
           console.log(`Email send result for ${recipient.recipientEmail}: ${emailSent}`);

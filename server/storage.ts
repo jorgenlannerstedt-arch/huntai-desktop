@@ -75,6 +75,8 @@ import { eq, desc, and, or, sql, count, ne, isNull, gte } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
+  // Hosted hunt invitation methods
+  updateHuntInvitationRecipientStatus(recipientId: number, status: string): Promise<void>;
   // User operations
   // (IMPORTANT) these user operations are mandatory for Replit Auth.
   getUser(id: string): Promise<User | undefined>;
@@ -2022,6 +2024,10 @@ export class DatabaseStorage implements IStorage {
         ...(specialRequests !== undefined && { specialRequests })
       })
       .where(eq(huntInvitationRecipients.id, recipientId));
+  }
+
+  async updateHuntInvitationRecipientStatus(recipientId: number, status: string): Promise<void> {
+    await this.updateRsvpStatus(recipientId, status);
   }
 
   async updateRecipientStands(recipientId: number, standIds: string[]): Promise<void> {
