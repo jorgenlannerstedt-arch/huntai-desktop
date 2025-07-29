@@ -134,6 +134,18 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [mapsUrl, setMapsUrl] = useState(initialData?.mapsUrl || "");
   const [isDragOver, setIsDragOver] = useState(false);
   const [invitationType, setInvitationType] = useState<'save-the-date' | 'full'>('save-the-date');
+  
+  // Mode-specific content storage
+  const [modeSpecificContent, setModeSpecificContent] = useState({
+    'save-the-date': {
+      description: '',
+      additionalNotes: ''
+    },
+    'full': {
+      description: '',
+      additionalNotes: ''
+    }
+  });
   const [huntHosts, setHuntHosts] = useState<Array<{ name: string; phone: string; email: string; isPrimaryContact: boolean }>>(() => {
     if (initialData?.huntHosts && Array.isArray(initialData.huntHosts) && initialData.huntHosts.length > 0) {
       return initialData.huntHosts;
@@ -257,6 +269,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     name: "radioType",
     defaultValue: "öppen_kanal"
   });
+
+  // Initialize mode-specific content from initial data
+  useEffect(() => {
+    if (initialData) {
+      setModeSpecificContent({
+        'save-the-date': {
+          description: initialData.description || '',
+          additionalNotes: initialData.additionalNotes || ''
+        },
+        'full': {
+          description: initialData.description || '',
+          additionalNotes: initialData.additionalNotes || ''
+        }
+      });
+    }
+  }, [initialData]);
 
   // Debug form values
   useEffect(() => {
@@ -424,6 +452,34 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       });
     },
   });
+
+  // Function to save current mode content before switching
+  const saveCurrentModeContent = () => {
+    const currentDescription = form.getValues('description');
+    const currentAdditionalNotes = form.getValues('additionalNotes');
+    
+    setModeSpecificContent(prev => ({
+      ...prev,
+      [invitationType]: {
+        description: currentDescription || '',
+        additionalNotes: currentAdditionalNotes || ''
+      }
+    }));
+  };
+
+  // Function to load content for the new mode
+  const loadModeContent = (newMode: 'save-the-date' | 'full') => {
+    const modeContent = modeSpecificContent[newMode];
+    form.setValue('description', modeContent.description);
+    form.setValue('additionalNotes', modeContent.additionalNotes);
+  };
+
+  // Function to handle mode switching
+  const handleModeSwitch = (newMode: 'save-the-date' | 'full') => {
+    saveCurrentModeContent();
+    setInvitationType(newMode);
+    loadModeContent(newMode);
+  };
 
   const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -877,7 +933,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           </span>
           <Switch
             checked={invitationType === 'full'}
-            onCheckedChange={(checked) => setInvitationType(checked ? 'full' : 'save-the-date')}
+            onCheckedChange={(checked) => handleModeSwitch(checked ? 'full' : 'save-the-date')}
             className="data-[state=checked]:bg-orange-500"
           />
           <span className={`text-sm font-medium ${invitationType === 'full' ? 'text-orange-600' : 'text-gray-600'}`}>
@@ -975,10 +1031,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Beskrivning för Skyttar</FormLabel>
+                    <FormLabel className="flex items-center gap-2">
+                      Beskrivning för Skyttar
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        invitationType === 'save-the-date' 
+                          ? 'bg-orange-100 text-orange-600' 
+                          : 'bg-blue-100 text-blue-600'
+                      }`}>
+                        {invitationType === 'save-the-date' ? 'Save the Date' : 'Fullständig'}
+                      </span>
+                    </FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Beskriv jakten, vad skyttarna kan förvänta sig..." 
+                        placeholder={invitationType === 'save-the-date' ? 
+                          "Kort beskrivning för Save the Date - mer detaljer kommer senare..." : 
+                          "Detaljerad beskrivning av jakten, vad skyttarna kan förvänta sig..."
+                        }
                         className="min-h-[100px]"
                         {...field} 
                       />
@@ -1864,10 +1932,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 name="additionalNotes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Ytterligare information</FormLabel>
+                    <FormLabel className="flex items-center gap-2">
+                      Ytterligare information
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        invitationType === 'save-the-date' 
+                          ? 'bg-orange-100 text-orange-600' 
+                          : 'bg-blue-100 text-blue-600'
+                      }`}>
+                        {invitationType === 'save-the-date' ? 'Save the Date' : 'Fullständig'}
+                      </span>
+                    </FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Annan viktig information för deltagarna..."
+                        placeholder={invitationType === 'save-the-date' ? 
+                          "Eventuell viktig praktisk information för Save the Date..." : 
+                          "Detaljerad övrig information som kan vara användbar för jakten..."
+                        }
                         className="min-h-[100px]"
                         {...field} 
                       />
