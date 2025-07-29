@@ -995,12 +995,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          {/* Date and Time */}
+          {/* Date */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
                 <Calendar className="h-5 w-5 -mt-1.5" />
-                Datum och tid
+                Datum
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -1031,36 +1031,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       <FormDescription>
                         Lämna tomt för endagsjakt
                       </FormDescription>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="huntTime"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Starttid</FormLabel>
-                      <FormControl>
-                        <Input type="time" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="endTime"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Sluttid</FormLabel>
-                      <FormControl>
-                        <Input type="time" {...field} />
-                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
@@ -1139,16 +1109,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                         onChange={(e) => updateHuntHost(index, 'email', e.target.value)}
                       />
                     </div>
-                  </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <Checkbox
-                      checked={host.isPrimaryContact}
-                      onCheckedChange={(checked) => updateHuntHost(index, 'isPrimaryContact', checked as boolean)}
-                    />
-                    <label className="text-sm font-medium">
-                      Primär kontakt (svar på inbjudan går till denna e-post)
-                    </label>
                   </div>
                 </div>
               ))}
