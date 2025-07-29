@@ -1092,7 +1092,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     </div>
                     
                     <div>
-                      <label className="text-sm font-medium">Telefon</label>
+                      <label className="text-sm font-medium">Telefon *</label>
                       <Input
                         placeholder="070-123 45 67"
                         value={host.phone}
@@ -1101,7 +1101,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                     </div>
                     
                     <div>
-                      <label className="text-sm font-medium">E-post</label>
+                      <label className="text-sm font-medium">E-post *</label>
                       <Input
                         type="email"
                         placeholder="namn@exempel.se"
