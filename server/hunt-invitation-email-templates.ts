@@ -12,7 +12,7 @@ interface HuntInvitationData {
   huntLeaderName: string;
   huntLeaderPhone: string;
   huntLeaderEmail: string;
-  huntHosts?: Array<{ firstName: string; lastName: string; phone?: string; email?: string; isPrimary?: boolean }>;
+  huntHosts?: Array<{ name: string; phone?: string; email?: string; isPrimary?: boolean }>;
   allowedAnimals: string[];
   securityDetails: string;
   drivingInstructions: string;
@@ -340,7 +340,7 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
         ${data.huntHosts.map(host => `
         <div class="info-detail">
           <span class="info-label">Namn:</span>
-          <span class="info-value">${host.firstName} ${host.lastName}</span>
+          <span class="info-value">${host.name}</span>
         </div>
         ${host.phone ? `
         <div class="info-detail">
@@ -471,7 +471,7 @@ Mötesplats: ${data.meetingPoint}` : ''}
 ${data.invitationType === 'save-the-date' ? `
 ${data.huntHosts && data.huntHosts.length > 0 ? `
 JAKTVÄRD:
-${data.huntHosts.map(host => `${host.firstName} ${host.lastName}${host.phone ? `\nTelefon: ${host.phone}` : ''}${host.email ? `\nE-post: ${host.email}` : ''}`).join('\n\n')}
+${data.huntHosts.map(host => `${host.name}${host.phone ? `\nTelefon: ${host.phone}` : ''}${host.email ? `\nE-post: ${host.email}` : ''}`).join('\n\n')}
 
 ` : ''}
 SAVE THE DATE:
