@@ -95,10 +95,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     .postcard-wrapper {
       position: relative;
-      background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==');
       background-color: #f8f6f3;
-      background-size: cover;
-      background-position: center;
       padding: 40px 30px;
       min-height: 400px;
     }
@@ -312,8 +309,6 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 </html>
 `;
 }
-
-
 
 export function generatePaperlessPostText(data: SimplifiedEmailData): string {
   // Format the hunt date
