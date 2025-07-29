@@ -302,18 +302,19 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       <div class="info-section">
         <div class="info-title">
           <span class="info-icon">📅</span>
-          Jaktdetaljer
+          ${data.invitationType === 'save-the-date' ? 'Viktig information' : 'Jaktdetaljer'}
         </div>
         <div class="info-detail">
           <span class="info-label">Datum:</span>
           <span class="info-value">${formattedDate}</span>
         </div>
-        ${formattedEndDate ? `
+        ${data.invitationType !== 'save-the-date' && formattedEndDate ? `
         <div class="info-detail">
           <span class="info-label">Slutdatum:</span>
           <span class="info-value">${formattedEndDate}</span>
         </div>
         ` : ''}
+        ${data.invitationType !== 'save-the-date' ? `
         <div class="info-detail">
           <span class="info-label">Tid:</span>
           <span class="info-value">${data.huntTime} - ${data.endTime}</span>
@@ -322,6 +323,7 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
           <span class="info-label">Mötesplats:</span>
           <span class="info-value">${data.meetingPoint}</span>
         </div>
+        ` : ''}
       </div>
       
       ${data.invitationType === 'save-the-date' ? `
@@ -431,10 +433,10 @@ Hej ${data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle} på ${data.propertyName}. Vi ser fram emot att jaga tillsammans med dig!
 
-JAKTDETALJER:
-Datum: ${formattedDate}${formattedEndDate ? ` - ${formattedEndDate}` : ''}
+${data.invitationType === 'save-the-date' ? 'VIKTIG INFORMATION:' : 'JAKTDETALJER:'}
+Datum: ${formattedDate}${data.invitationType !== 'save-the-date' && formattedEndDate ? ` - ${formattedEndDate}` : ''}${data.invitationType !== 'save-the-date' ? `
 Tid: ${data.huntTime} - ${data.endTime}
-Mötesplats: ${data.meetingPoint}
+Mötesplats: ${data.meetingPoint}` : ''}
 
 ${data.invitationType === 'save-the-date' ? `
 SAVE THE DATE:
