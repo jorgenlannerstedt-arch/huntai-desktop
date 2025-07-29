@@ -2031,7 +2031,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              {currentMode === 'full' && (
+              {invitationType === 'full' && (
                 <FormField
                   control={form.control}
                   name="sendReminderOneWeekBefore"
