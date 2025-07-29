@@ -5236,6 +5236,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       const invitationId = parseInt(req.params.invitationId);
       const userId = req.user.claims.sub;
       const invitationType = req.query.type || 'full'; // Default to full if not specified
+      console.log('🔍 Routes.ts - invitationType from query:', req.query.type, 'final:', invitationType);
       
       // Get hunt invitation data
       const invitation = await storage.getHuntInvitation(invitationId);

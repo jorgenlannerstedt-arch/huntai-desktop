@@ -21,6 +21,8 @@ interface HuntInvitationData {
 }
 
 export function generateHuntInvitationHTML(data: HuntInvitationData): string {
+  console.log('🔍 Email template HTML - data.invitationType:', data.invitationType);
+  
   const formattedDate = new Date(data.huntDate).toLocaleDateString('sv-SE', {
     weekday: 'long',
     year: 'numeric',
@@ -414,6 +416,7 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
 }
 
 export function generateHuntInvitationText(data: HuntInvitationData): string {
+  console.log('🔍 Email template TEXT - data.invitationType:', data.invitationType);
   const formattedDate = new Date(data.huntDate).toLocaleDateString('sv-SE');
   const formattedEndDate = data.huntEndDate ? new Date(data.huntEndDate).toLocaleDateString('sv-SE') : null;
   
