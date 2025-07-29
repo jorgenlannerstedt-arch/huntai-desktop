@@ -377,7 +377,8 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       </div>
       ` : ''}
       
-      <!-- Contact Information - Always included -->
+      <!-- Contact Information - Only for full invitations -->
+      ${data.invitationType !== 'save-the-date' ? `
       <div class="contact-section">
         <div class="info-title">
           <span class="info-icon">👨‍🦲</span>
@@ -396,6 +397,7 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
           <span class="info-value">${data.huntLeaderEmail}</span>
         </div>
       </div>
+      ` : ''}
       
       <p style="margin-top: 30px; color: #666;">Vi ser fram emot en säker och framgångsrik jakt tillsammans!</p>
     </div>
@@ -446,10 +448,12 @@ ${data.securityDetails}
 ` : ''}
 `}
 
+${data.invitationType !== 'save-the-date' ? `
 JAKTLEDARE:
 ${data.huntLeaderName}
 Telefon: ${data.huntLeaderPhone}
 E-post: ${data.huntLeaderEmail}
+` : ''}
 
 ${data.rsvpLink ? `
 SVARA PÅ INBJUDAN:
