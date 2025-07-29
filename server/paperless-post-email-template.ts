@@ -17,11 +17,13 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
   // Load the letter background image as base64
   let letterImageBase64 = '';
   try {
-    const imagePath = './attached_assets/Figma/Save the date Clean/images/letterresurs-2-80-1-2.png';
+    const imagePath = 'attached_assets/Figma/Save the date Clean/images/letterresurs-2-80-1-2.png';
     const imageBuffer = fs.readFileSync(imagePath);
     letterImageBase64 = imageBuffer.toString('base64');
   } catch (error) {
     console.error('Error loading letter background:', error);
+    // Fallback if image not found
+    letterImageBase64 = '';
   }
 
   // Format the hunt date exactly as in Figma: "8 augusti 2025"
