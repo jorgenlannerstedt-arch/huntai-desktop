@@ -183,7 +183,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       color: #333;
       font-family: var(--font-family-helvetica-neue);
       font-size: 12px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.2em;
       font-weight: 500;
       display: inline-block;
       text-align: center;
