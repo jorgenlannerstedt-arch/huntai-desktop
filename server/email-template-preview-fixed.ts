@@ -13,11 +13,28 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     }
   }
 
+  // Fix date handling from database
+  const fixDate = (dateValue: any) => {
+    if (!dateValue) return null;
+    if (dateValue instanceof Date) {
+      return dateValue.toISOString();
+    }
+    if (typeof dateValue === 'string') {
+      return dateValue;
+    }
+    // For objects that might be malformed dates
+    try {
+      return new Date(dateValue).toISOString();
+    } catch {
+      return null;
+    }
+  };
+
   // Use the appropriate template based on invitation type
   const templateData = {
     huntTitle: huntInvitationData.title || 'Jaktinbjudan',
-    huntDate: huntInvitationData.huntDate || new Date().toISOString(),
-    huntEndDate: huntInvitationData.huntEndDate,
+    huntDate: fixDate(huntInvitationData.huntDate) || new Date().toISOString(),
+    huntEndDate: fixDate(huntInvitationData.huntEndDate),
     huntTime: huntInvitationData.huntTime || '08:00',
     endTime: huntInvitationData.endTime || '16:00',
     propertyName: huntInvitationData.propertyName || 'Jaktmark',
@@ -34,7 +51,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     drivingInstructions: huntInvitationData.drivingInstructions || 'Vägbeskrivning kommer här...',
     logoUrl: huntInvitationData.logoUrl,
     headerImageUrl: huntInvitationData.headerImageUrl,
-    rsvpDeadline: huntInvitationData.rsvpDeadline,
+    rsvpDeadline: fixDate(huntInvitationData.rsvpDeadline),
     rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
     invitationType: invitationType
   };

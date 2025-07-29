@@ -24,6 +24,7 @@ interface HuntInvitationData {
 }
 
 export function generateSaveTheDateHTML(data: HuntInvitationData): string {
+  // Use huntDate as the start date for display
   const huntDate = new Date(data.huntDate);
   const formattedDate = isNaN(huntDate.getTime()) ? 'Datum ej angivet' : huntDate.toLocaleDateString('sv-SE', {
     day: 'numeric',
@@ -31,13 +32,19 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
     year: 'numeric'
   });
 
-  const rsvpDeadline = data.rsvpDeadline ? new Date(data.rsvpDeadline) : null;
+  // Use huntEndDate for RSVP deadline (Slutdatum)
+  const rsvpDeadline = data.huntEndDate ? new Date(data.huntEndDate) : null;
   const formattedRsvpDeadline = rsvpDeadline && !isNaN(rsvpDeadline.getTime()) ? 
     rsvpDeadline.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : 'Datum ej angivet';
 
-  // Get hunt hosts names for display
+  // Get hunt hosts names for display (full names)
   const huntHostsNames = data.huntHosts && data.huntHosts.length > 0 
-    ? data.huntHosts.map(host => `${host.firstName} ${host.lastName}`).join(', ')
+    ? data.huntHosts.map(host => `${host.firstName || ''} ${host.lastName || ''}`.trim()).join(', ')
+    : '';
+
+  // Get hunt hosts first names only for welcome message
+  const huntHostsFirstNames = data.huntHosts && data.huntHosts.length > 0 
+    ? data.huntHosts.map(host => host.firstName || '').filter(name => name).join(', ')
     : '';
 
   return `
@@ -80,13 +87,21 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       position: relative;
     }
     
-    .save-the-date-title {
-      font-size: 18px;
+    .save-the-date-badge {
+      background-color: #f97315;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 16px;
       font-weight: 700;
-      color: #f97315;
       text-align: center;
-      margin-bottom: 30px;
-      margin-top: 20px;
+      margin: 20px auto 30px auto;
+      display: inline-block;
+      width: fit-content;
+    }
+    
+    .save-the-date-container-center {
+      text-align: center;
     }
     
     .header-image {
@@ -193,8 +208,10 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
 <body>
   <div class="save-the-date-container">
     <div class="background">
-      <!-- Centered Save the Date Title -->
-      <div class="save-the-date-title">Save the date</div>
+      <!-- Centered Save the Date Badge -->
+      <div class="save-the-date-container-center">
+        <div class="save-the-date-badge">Save the date</div>
+      </div>
       
       <!-- Header Image -->
       ${data.headerImageUrl ? `<img src="${data.headerImageUrl}" alt="Jaktbild" class="header-image">` : ''}
@@ -211,19 +228,15 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       <!-- RSVP Deadline -->
       <div class="rsvp-deadline">O.S.A senast ${formattedRsvpDeadline}</div>
       
-      <!-- Property Name -->
-      <div class="hunt-hosts">${data.propertyName}</div>
+      <!-- Invitee Name (Property Name) -->
+      <div class="hunt-hosts">${data.recipientName || data.propertyName}</div>
       
       <!-- Description -->
       <div class="description">
         Vi hoppas att få se dig på som gäst på ${data.huntTitle.toLowerCase()} på ${data.propertyName}. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
         <br><br>
         Varmt välkommen!
-      </div>
-      
-      <!-- Footer Information -->
-      <div class="footer-info">
-        Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se">www.huntbase.se</a>
+        ${huntHostsFirstNames ? `<br><br>${huntHostsFirstNames}` : ''}
       </div>
       
       <!-- Bottom Logo -->
@@ -257,6 +270,12 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       
       <!-- Sent By -->
       ${huntHostsNames ? `<div class="sent-by">Meddelande skickat av: ${huntHostsNames}</div>` : ''}
+      
+      <!-- Footer Information -->
+      <div class="footer-info">
+        Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se">www.huntbase.se</a>
+      </div>
+
     </div>
   </div>
 </body>
