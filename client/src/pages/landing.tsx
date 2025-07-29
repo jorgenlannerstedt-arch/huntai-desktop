@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Logo from "@/components/logo";
 import { useQuery } from "@tanstack/react-query";
-import RoeDeerLoading from "@/components/roe-deer-loading";
 
 export default function Landing() {
   const { data: landingBackground, isLoading } = useQuery<{imageUrl?: string}>({
@@ -12,32 +11,6 @@ export default function Landing() {
   });
   
   const backgroundUrl = landingBackground?.imageUrl;
-
-  if (isLoading) {
-    return (
-      <div 
-        className="fixed inset-0 w-full h-full flex items-center justify-center px-4 overflow-hidden"
-        style={{
-          backgroundColor: '#efeddf',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <Card className="w-full max-w-md relative z-10 backdrop-blur-sm bg-white/80 border border-gray-400/70">
-          <CardContent className="pt-10 text-center">
-            <div className="flex flex-col items-center justify-center space-y-6">
-              <RoeDeerLoading size={60} />
-              <div className="text-center space-y-2">
-                <h3 className="text-lg font-semibold text-gray-900">Laddar Huntbase...</h3>
-                <p className="text-gray-600 text-sm">Förbereder din jaktupplevelse</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
   
   return (
     <div 
