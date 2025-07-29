@@ -2026,35 +2026,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="additionalNotes"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      Ytterligare information
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        invitationType === 'save-the-date' 
-                          ? 'bg-orange-100 text-orange-600' 
-                          : 'bg-blue-100 text-blue-600'
-                      }`}>
-                        {invitationType === 'save-the-date' ? 'Save the Date' : 'Fullständig'}
-                      </span>
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea 
-                        placeholder={invitationType === 'save-the-date' ? 
-                          "Eventuell viktig praktisk information för Save the Date..." : 
-                          "Detaljerad övrig information som kan vara användbar för jakten..."
-                        }
-                        className="min-h-[100px]"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {invitationType === 'full' && (
+                <FormField
+                  control={form.control}
+                  name="additionalNotes"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Ytterligare information</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Detaljerad övrig information som kan vara användbar för jakten..."
+                          className="min-h-[100px]"
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <FormField
                 control={form.control}
