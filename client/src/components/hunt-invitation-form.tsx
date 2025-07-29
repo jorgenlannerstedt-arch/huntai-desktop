@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Ballot } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -620,14 +620,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     setAnimalQuotas(prev => ({
       ...prev,
       [species]: {
-        count: prev[species]?.count || 0,
-        details: prev[species]?.details || "",
         ...prev[species],
         subtypes: {
           ...prev[species]?.subtypes,
           [subtype]: {
-            count: prev[species]?.subtypes?.[subtype]?.count || 0,
-            details: prev[species]?.subtypes?.[subtype]?.details || "",
             ...prev[species]?.subtypes?.[subtype],
             [field]: value
           }
@@ -1466,7 +1462,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                               }}
                             >
                               <option value="">Lägg till underart...</option>
-                              {Object.entries(securityData.speciesQuotas[species].subtypes).map(([subtypeKey, subtypeData]: [string, any]) => (
+                              {Object.entries((securityData as any).speciesQuotas[species].subtypes).map(([subtypeKey, subtypeData]: [string, any]) => (
                                 <option key={subtypeKey} value={subtypeKey}>
                                   {subtypeData.label}
                                 </option>
@@ -1475,7 +1471,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                           </div>
 
                           {quota.subtypes && Object.entries(quota.subtypes).map(([subtype, subtypeQuota]) => {
-                            const subtypeConfig = securityData.speciesQuotas[species].subtypes[subtype];
+                            const subtypeConfig = (securityData as any).speciesQuotas[species].subtypes[subtype];
                             return (
                               <div key={subtype} className="border-l-2 border-gray-200 pl-4 space-y-2">
                                 <div className="flex items-center justify-between">
@@ -1838,7 +1834,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                <Ballot className="h-5 w-5 -mt-1.5" />
+                <Settings className="h-5 w-5 -mt-1.5" />
                 Ytterligare inställningar
               </CardTitle>
             </CardHeader>
