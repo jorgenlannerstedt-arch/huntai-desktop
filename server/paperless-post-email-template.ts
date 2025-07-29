@@ -160,20 +160,20 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     }
 
     .huntbase-header {
-      margin-bottom: 30px;
+      margin-bottom: 40px;
       text-align: center;
     }
 
     .huntbase-logo-header {
       display: block;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 40px;
     }
 
     .huntbase-logo-header svg {
-      height: 40px;
+      height: 28px;
       width: auto;
-      max-width: 200px;
+      max-width: 150px;
     }
 
     .se-din-inbjudan {
@@ -187,6 +187,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       font-weight: 500;
       display: inline-block;
       text-align: center;
+      margin-bottom: 40px;
     }
 
     .letter-container {
