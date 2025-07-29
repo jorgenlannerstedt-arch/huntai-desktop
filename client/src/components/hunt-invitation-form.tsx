@@ -658,7 +658,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   };
 
   const downloadRecipientsList = () => {
-    if (recipients.length === 0) {
+    // Combine both recipients and newRecipients arrays
+    const allRecipients = [...recipients, ...newRecipients];
+    
+    if (allRecipients.length === 0) {
       toast({
         title: "Inga mottagare",
         description: "Det finns inga mottagare att ladda ned.",
@@ -670,8 +673,8 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     // Create CSV header
     const header = "email,namn,telefon,roll";
     
-    // Convert recipients to CSV format
-    const csvRows = recipients.map(recipient => {
+    // Convert all recipients to CSV format
+    const csvRows = allRecipients.map(recipient => {
       const email = recipient.email || '';
       const name = recipient.name || '';
       const phone = recipient.phone || '';
@@ -693,7 +696,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     
     toast({
       title: "Nedladdning klar",
-      description: `Mottagarlista med ${recipients.length} personer har laddats ned.`,
+      description: `Mottagarlista med ${allRecipients.length} personer har laddats ned.`,
     });
   };
 
@@ -2170,7 +2173,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                       variant="outline"
                       size="sm"
                       onClick={downloadRecipientsList}
-                      disabled={recipients.length === 0}
+                      disabled={recipients.length === 0 && newRecipients.length === 0}
                     >
                       <Download className="h-4 w-4 mr-1" />
                       Ladda ned mottagarlistan
