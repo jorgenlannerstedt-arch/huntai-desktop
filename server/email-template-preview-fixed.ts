@@ -1,4 +1,4 @@
-import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-invitation-email-templates';
+import { generateHuntInvitationHTML, generateHuntInvitationText, generateSaveTheDateHTML } from './hunt-invitation-email-templates';
 
 export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full'): string {
   // Parse hunt hosts data
@@ -13,7 +13,8 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     }
   }
 
-  const previewHTML = generateHuntInvitationHTML({
+  // Use the appropriate template based on invitation type
+  const templateData = {
     huntTitle: huntInvitationData.title || 'Jaktinbjudan',
     huntDate: huntInvitationData.huntDate || new Date().toISOString(),
     huntEndDate: huntInvitationData.huntEndDate,
@@ -36,32 +37,13 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     rsvpDeadline: huntInvitationData.rsvpDeadline,
     rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
     invitationType: invitationType
-  });
+  };
 
-  const textPreview = generateHuntInvitationText({
-    huntTitle: huntInvitationData.title || 'Jaktinbjudan',
-    huntDate: huntInvitationData.huntDate || new Date().toISOString(),
-    huntEndDate: huntInvitationData.huntEndDate,
-    huntTime: huntInvitationData.huntTime || '08:00',
-    endTime: huntInvitationData.endTime || '16:00',
-    propertyName: huntInvitationData.propertyName || 'Jaktmark',
-    meetingPoint: huntInvitationData.meetingPoint || 'Huvudentrén',
-    recipientName: 'Förhandsgranskning',
-    recipientFirstName: 'Förnamn',
-    recipientLastName: 'Efternamn',
-    huntLeaderName: huntInvitationData.huntLeaderName || 'Jaktledaren',
-    huntLeaderPhone: huntInvitationData.huntLeaderPhone || '070-123 45 67',
-    huntLeaderEmail: huntInvitationData.huntLeaderEmail || 'jaktledare@huntbase.se',
-    huntHosts: huntHosts,
-    allowedAnimals: huntInvitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
-    securityDetails: huntInvitationData.securityDetails || 'Följ alla säkerhetsregler...',
-    drivingInstructions: huntInvitationData.drivingInstructions || 'Vägbeskrivning kommer här...',
-    logoUrl: huntInvitationData.logoUrl,
-    headerImageUrl: huntInvitationData.headerImageUrl,
-    rsvpDeadline: huntInvitationData.rsvpDeadline,
-    rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
-    invitationType: invitationType
-  });
+  const previewHTML = invitationType === 'save-the-date' 
+    ? generateSaveTheDateHTML(templateData)
+    : generateHuntInvitationHTML(templateData);
+
+  const textPreview = generateHuntInvitationText(templateData);
 
   return `<!DOCTYPE html>
 <html>

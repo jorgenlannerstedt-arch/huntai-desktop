@@ -23,6 +23,229 @@ interface HuntInvitationData {
   invitationType?: string;
 }
 
+export function generateSaveTheDateHTML(data: HuntInvitationData): string {
+  const huntDate = new Date(data.huntDate);
+  const formattedDate = isNaN(huntDate.getTime()) ? 'Datum ej angivet' : huntDate.toLocaleDateString('sv-SE', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  const rsvpDeadline = data.rsvpDeadline ? new Date(data.rsvpDeadline) : null;
+  const formattedRsvpDeadline = rsvpDeadline && !isNaN(rsvpDeadline.getTime()) ? 
+    rsvpDeadline.toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' }) : 'Datum ej angivet';
+
+  // Get hunt hosts names for display
+  const huntHostsNames = data.huntHosts && data.huntHosts.length > 0 
+    ? data.huntHosts.map(host => `${host.firstName} ${host.lastName}`).join(', ')
+    : '';
+
+  return `
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save the Date - ${data.huntTitle}</title>
+  <style>
+    /* Email-safe CSS with Georgia font fallback */
+    @import url('https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    
+    .save-the-date-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .background {
+      background-color: #fffcef;
+      padding: 40px 30px;
+      position: relative;
+    }
+    
+    .save-the-date-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #f97315;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    
+    .huntbase-logo {
+      margin-bottom: 30px;
+      text-align: left;
+    }
+    
+    .huntbase-logo svg {
+      width: 120px;
+      height: auto;
+    }
+    
+    .header-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    
+    .hunt-date {
+      font-size: 34px;
+      font-weight: normal;
+      color: #000000;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    
+    .hunt-title {
+      font-size: 24px;
+      font-weight: normal;
+      color: #000000;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .hunt-hosts {
+      font-size: 16px;
+      font-weight: 700;
+      color: #000000;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .rsvp-deadline {
+      font-size: 16px;
+      font-weight: normal;
+      color: #000000;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .description {
+      font-size: 16px;
+      line-height: 22px;
+      color: #000000;
+      margin-bottom: 30px;
+      text-align: center;
+      padding: 0 20px;
+    }
+    
+    .footer-info {
+      font-size: 11px;
+      line-height: 22px;
+      color: #000000;
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e3e3e3;
+    }
+    
+    .footer-info a {
+      color: #000000;
+      text-decoration: underline;
+    }
+    
+    .sent-by {
+      font-size: 11px;
+      color: #000000;
+      text-align: center;
+      margin-top: 10px;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .save-the-date-container {
+        margin: 10px;
+      }
+      
+      .background {
+        padding: 30px 20px;
+      }
+      
+      .hunt-date {
+        font-size: 28px;
+      }
+      
+      .hunt-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="save-the-date-container">
+    <div class="background">
+      <div class="save-the-date-badge">Save the date</div>
+      
+      <!-- Huntbase Logo -->
+      <div class="huntbase-logo">
+        ${data.logoUrl ? `<img src="${data.logoUrl}" alt="Huntbase" style="width: 120px; height: auto;">` : `
+        <svg width="120" height="40" viewBox="0 0 120 40" fill="none">
+          <path d="M10 20 L20 10 L30 20 L20 30 Z" fill="#f97315"/>
+          <text x="40" y="25" font-family="Georgia" font-size="16" fill="#595959">Huntbase</text>
+        </svg>
+        `}
+      </div>
+      
+      <!-- Header Image -->
+      ${data.headerImageUrl ? `<img src="${data.headerImageUrl}" alt="Jaktbild" class="header-image">` : ''}
+      
+      <!-- Hunt Date -->
+      <div class="hunt-date">${formattedDate}</div>
+      
+      <!-- Hunt Title -->
+      <div class="hunt-title">${data.huntTitle}</div>
+      
+      <!-- Hunt Hosts -->
+      ${huntHostsNames ? `<div class="hunt-hosts">${huntHostsNames}</div>` : ''}
+      
+      <!-- RSVP Deadline -->
+      <div class="rsvp-deadline">O.S.A senast ${formattedRsvpDeadline}</div>
+      
+      <!-- Property Name -->
+      <div class="hunt-hosts">${data.propertyName}</div>
+      
+      <!-- Description -->
+      <div class="description">
+        Vi hoppas att få se dig på som gäst på ${data.huntTitle.toLowerCase()} på ${data.propertyName}. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
+        <br><br>
+        Varmt välkommen!
+      </div>
+      
+      <!-- Footer Information -->
+      <div class="footer-info">
+        Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se">www.huntbase.se</a>
+      </div>
+      
+      <!-- Sent By -->
+      ${huntHostsNames ? `<div class="sent-by">Meddelande skickat av: ${huntHostsNames}</div>` : ''}
+    </div>
+  </div>
+</body>
+</html>`;
+}
+
 export function generateHuntInvitationHTML(data: HuntInvitationData): string {
   
   const huntDate = new Date(data.huntDate);
