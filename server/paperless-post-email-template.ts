@@ -160,7 +160,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     }
 
     .huntbase-header {
-      margin-bottom: 20px;
+      margin-bottom: 0px;
       text-align: center;
     }
 
