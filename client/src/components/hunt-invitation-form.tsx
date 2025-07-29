@@ -1136,35 +1136,25 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="huntForareDescription"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      Beskrivning för Hundförare och Drev
-                      <span className={`text-xs px-2 py-1 rounded-full ${
-                        invitationType === 'save-the-date' 
-                          ? 'bg-orange-100 text-orange-600' 
-                          : 'bg-blue-100 text-blue-600'
-                      }`}>
-                        {invitationType === 'save-the-date' ? 'Save the Date' : 'Fullständig'}
-                      </span>
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea 
-                        placeholder={invitationType === 'save-the-date' ? 
-                          "Kort information för hundförare och drev i Save the Date..." : 
-                          "Detaljerad beskrivning för hundförare och drev - roller, ansvar, förväntningar..."
-                        }
-                        className="min-h-[100px]"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              {invitationType === 'full' && (
+                <FormField
+                  control={form.control}
+                  name="huntForareDescription"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Beskrivning för Hundförare och Drev</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Detaljerad beskrivning för hundförare och drev - roller, ansvar, förväntningar..."
+                          className="min-h-[100px]"
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
 
             </CardContent>
           </Card>
