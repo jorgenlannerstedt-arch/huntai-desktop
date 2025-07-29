@@ -1074,14 +1074,15 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          {/* Hunt Hosts */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <Users className="h-5 w-5 -mt-1.5" />
-                Jaktvärd
-              </CardTitle>
-            </CardHeader>
+          {/* Hunt Hosts - Only show in full invitation mode */}
+          {invitationType === 'full' && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3">
+                  <Users className="h-5 w-5 -mt-1.5" />
+                  Jaktvärd
+                </CardTitle>
+              </CardHeader>
             <CardContent className="space-y-4">
               {huntHosts.map((host, index) => (
                 <div key={index} className="p-4 border rounded-lg space-y-4">
@@ -1141,9 +1142,11 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 Lägg till fler jaktvärdar
               </Button>
             </CardContent>
-          </Card>
+            </Card>
+          )}
 
-          {/* Property Selection */}
+          {/* Property Selection - Only show in full invitation mode */}
+          {invitationType === 'full' && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1178,8 +1181,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               />
             </CardContent>
           </Card>
+          )}
 
-          {/* Location and Meeting */}
+          {/* Location and Meeting - Only show in full invitation mode */}
+          {invitationType === 'full' && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1255,8 +1260,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               />
             </CardContent>
           </Card>
+          )}
 
-          {/* Hunt Details */}
+          {/* Hunt Details - Only show in full invitation mode */}
+          {invitationType === 'full' && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1530,8 +1537,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               )}
             </CardContent>
           </Card>
+          )}
 
-          {/* Hunt Leader Contact */}
+          {/* Hunt Leader Contact - Only show in full invitation mode */}
+          {invitationType === 'full' && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1587,8 +1596,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
             </CardContent>
           </Card>
+          )}
 
-          {/* Radio */}
+          {/* Radio - Only show in full invitation mode */}
+          {invitationType === 'full' && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1772,8 +1783,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               )}
             </CardContent>
           </Card>
+          )}
 
-          {/* Safety and Rules */}
+          {/* Safety and Rules - Only show in full invitation mode */}
+          {invitationType === 'full' && (
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1819,8 +1832,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
             </CardContent>
           </Card>
-
-
+          )}
 
           {/* Additional Settings */}
           <Card>
