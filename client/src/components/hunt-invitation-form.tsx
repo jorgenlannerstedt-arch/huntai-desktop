@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Ballot } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -1837,7 +1837,10 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
           {/* Additional Settings */}
           <Card>
             <CardHeader>
-              <CardTitle>Ytterligare inställningar</CardTitle>
+              <CardTitle className="flex items-center gap-3">
+                <Ballot className="h-5 w-5 -mt-1.5" />
+                Ytterligare inställningar
+              </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <FormField
