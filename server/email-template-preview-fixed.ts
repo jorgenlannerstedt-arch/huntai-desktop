@@ -1,6 +1,18 @@
 import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-invitation-email-templates';
 
 export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full'): string {
+  // Parse hunt hosts data
+  let huntHosts = [];
+  if (huntInvitationData.huntHosts) {
+    try {
+      huntHosts = typeof huntInvitationData.huntHosts === 'string' 
+        ? JSON.parse(huntInvitationData.huntHosts) 
+        : huntInvitationData.huntHosts;
+    } catch (e) {
+      huntHosts = [];
+    }
+  }
+
   const previewHTML = generateHuntInvitationHTML({
     huntTitle: huntInvitationData.title || 'Jaktinbjudan',
     huntDate: huntInvitationData.huntDate || new Date().toISOString(),
@@ -10,9 +22,12 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     propertyName: huntInvitationData.propertyName || 'Jaktmark',
     meetingPoint: huntInvitationData.meetingPoint || 'Huvudentrén',
     recipientName: 'Förhandsgranskning',
+    recipientFirstName: 'Förnamn',
+    recipientLastName: 'Efternamn',
     huntLeaderName: huntInvitationData.huntLeaderName || 'Jaktledaren',
     huntLeaderPhone: huntInvitationData.huntLeaderPhone || '070-123 45 67',
     huntLeaderEmail: huntInvitationData.huntLeaderEmail || 'jaktledare@huntbase.se',
+    huntHosts: huntHosts,
     allowedAnimals: huntInvitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
     securityDetails: huntInvitationData.securityDetails || 'Följ alla säkerhetsregler...',
     drivingInstructions: huntInvitationData.drivingInstructions || 'Vägbeskrivning kommer här...',
@@ -32,9 +47,12 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     propertyName: huntInvitationData.propertyName || 'Jaktmark',
     meetingPoint: huntInvitationData.meetingPoint || 'Huvudentrén',
     recipientName: 'Förhandsgranskning',
+    recipientFirstName: 'Förnamn',
+    recipientLastName: 'Efternamn',
     huntLeaderName: huntInvitationData.huntLeaderName || 'Jaktledaren',
     huntLeaderPhone: huntInvitationData.huntLeaderPhone || '070-123 45 67',
     huntLeaderEmail: huntInvitationData.huntLeaderEmail || 'jaktledare@huntbase.se',
+    huntHosts: huntHosts,
     allowedAnimals: huntInvitationData.allowedAnimals || ['Älg', 'Rådjur', 'Vildsvin'],
     securityDetails: huntInvitationData.securityDetails || 'Följ alla säkerhetsregler...',
     drivingInstructions: huntInvitationData.drivingInstructions || 'Vägbeskrivning kommer här...',

@@ -7,9 +7,12 @@ interface HuntInvitationData {
   propertyName: string;
   meetingPoint: string;
   recipientName: string;
+  recipientFirstName?: string;
+  recipientLastName?: string;
   huntLeaderName: string;
   huntLeaderPhone: string;
   huntLeaderEmail: string;
+  huntHosts?: Array<{ firstName: string; lastName: string; phone?: string; email?: string; isPrimary?: boolean }>;
   allowedAnimals: string[];
   securityDetails: string;
   drivingInstructions: string;
@@ -327,7 +330,34 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       </div>
       
       ${data.invitationType === 'save-the-date' ? `
-      <!-- Save the Date - Limited content -->
+      <!-- Save the Date - Limited content with Hunt Host -->
+      ${data.huntHosts && data.huntHosts.length > 0 ? `
+      <div class="info-section">
+        <div class="info-title">
+          <span class="info-icon">👤</span>
+          Jaktvärd
+        </div>
+        ${data.huntHosts.map(host => `
+        <div class="info-detail">
+          <span class="info-label">Namn:</span>
+          <span class="info-value">${host.firstName} ${host.lastName}</span>
+        </div>
+        ${host.phone ? `
+        <div class="info-detail">
+          <span class="info-label">Telefon:</span>
+          <span class="info-value">${host.phone}</span>
+        </div>
+        ` : ''}
+        ${host.email ? `
+        <div class="info-detail">
+          <span class="info-label">E-post:</span>
+          <span class="info-value">${host.email}</span>
+        </div>
+        ` : ''}
+        `).join('')}
+      </div>
+      ` : ''}
+      
       <div class="info-section">
         <div class="info-title">
           <span class="info-icon">📌</span>
@@ -439,6 +469,11 @@ Tid: ${data.huntTime} - ${data.endTime}
 Mötesplats: ${data.meetingPoint}` : ''}
 
 ${data.invitationType === 'save-the-date' ? `
+${data.huntHosts && data.huntHosts.length > 0 ? `
+JAKTVÄRD:
+${data.huntHosts.map(host => `${host.firstName} ${host.lastName}${host.phone ? `\nTelefon: ${host.phone}` : ''}${host.email ? `\nE-post: ${host.email}` : ''}`).join('\n\n')}
+
+` : ''}
 SAVE THE DATE:
 Mer detaljerad information följer närmare jaktdatumet.
 ` : `
