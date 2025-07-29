@@ -139,10 +139,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const [modeSpecificContent, setModeSpecificContent] = useState({
     'save-the-date': {
       description: '',
+      huntForareDescription: '',
       additionalNotes: ''
     },
     'full': {
       description: '',
+      huntForareDescription: '',
       additionalNotes: ''
     }
   });
@@ -276,10 +278,12 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
       setModeSpecificContent({
         'save-the-date': {
           description: initialData.description || '',
+          huntForareDescription: initialData.huntForareDescription || '',
           additionalNotes: initialData.additionalNotes || ''
         },
         'full': {
           description: initialData.description || '',
+          huntForareDescription: initialData.huntForareDescription || '',
           additionalNotes: initialData.additionalNotes || ''
         }
       });
@@ -456,12 +460,14 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   // Function to save current mode content before switching
   const saveCurrentModeContent = () => {
     const currentDescription = form.getValues('description');
+    const currentHuntForareDescription = form.getValues('huntForareDescription');
     const currentAdditionalNotes = form.getValues('additionalNotes');
     
     setModeSpecificContent(prev => ({
       ...prev,
       [invitationType]: {
         description: currentDescription || '',
+        huntForareDescription: currentHuntForareDescription || '',
         additionalNotes: currentAdditionalNotes || ''
       }
     }));
@@ -471,6 +477,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
   const loadModeContent = (newMode: 'save-the-date' | 'full') => {
     const modeContent = modeSpecificContent[newMode];
     form.setValue('description', modeContent.description);
+    form.setValue('huntForareDescription', modeContent.huntForareDescription);
     form.setValue('additionalNotes', modeContent.additionalNotes);
   };
 
@@ -1061,10 +1068,22 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 name="huntForareDescription"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Beskrivning för Hundförare och Drev</FormLabel>
+                    <FormLabel className="flex items-center gap-2">
+                      Beskrivning för Hundförare och Drev
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        invitationType === 'save-the-date' 
+                          ? 'bg-orange-100 text-orange-600' 
+                          : 'bg-blue-100 text-blue-600'
+                      }`}>
+                        {invitationType === 'save-the-date' ? 'Save the Date' : 'Fullständig'}
+                      </span>
+                    </FormLabel>
                     <FormControl>
                       <Textarea 
-                        placeholder="Beskriv vad hundförare och drev kan förvänta sig..." 
+                        placeholder={invitationType === 'save-the-date' ? 
+                          "Kort information för hundförare och drev i Save the Date..." : 
+                          "Detaljerad beskrivning för hundförare och drev - roller, ansvar, förväntningar..."
+                        }
                         className="min-h-[100px]"
                         {...field} 
                       />
