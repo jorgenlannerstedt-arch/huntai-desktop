@@ -3987,8 +3987,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
         createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
         updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
-        // Include recipients and property in the response
-        recipients: invitation.recipients || [],
+        // Include recipients and property in the response with separated names
+        recipients: (invitation.recipients || []).map(r => ({
+          ...r,
+          firstName: r.recipientFirstName || '', 
+          lastName: r.recipientLastName || '',
+          name: r.recipientName || `${r.recipientFirstName || ''} ${r.recipientLastName || ''}`.trim() || ''
+        })),
         property: invitation.property || null,
       }));
       
@@ -4022,8 +4027,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
         createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
         updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
-        // Include recipients and property in the response
-        recipients: invitation.recipients || [],
+        // Include recipients and property in the response with separated names
+        recipients: (invitation.recipients || []).map(r => ({
+          ...r,
+          firstName: r.recipientFirstName || '', 
+          lastName: r.recipientLastName || '',
+          name: r.recipientName || `${r.recipientFirstName || ''} ${r.recipientLastName || ''}`.trim() || ''
+        })),
         property: invitation.property || null,
       };
       
@@ -4405,7 +4415,9 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         // Map recipients to database format
         const recipientsToInsert = recipients.map((r: any) => ({
           recipientEmail: r.email,
-          recipientName: r.name || null,
+          recipientFirstName: r.firstName || null,
+          recipientLastName: r.lastName || null,
+          recipientName: r.name || null, // Keep for backward compatibility
           recipientPhone: r.phone || null,
           recipientRole: r.role || 'Skytt',
           assignedStands: r.assignedStands && r.assignedStands.length > 0 ? r.assignedStands : null,
