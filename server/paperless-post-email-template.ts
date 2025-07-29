@@ -187,7 +187,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       font-weight: 500;
       display: inline-block;
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
     }
 
     .letter-container {
