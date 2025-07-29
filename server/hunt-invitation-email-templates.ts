@@ -21,9 +21,9 @@ interface HuntInvitationData {
 }
 
 export function generateHuntInvitationHTML(data: HuntInvitationData): string {
-  console.log('🔍 Email template HTML - data.invitationType:', data.invitationType);
   
-  const formattedDate = new Date(data.huntDate).toLocaleDateString('sv-SE', {
+  const huntDate = new Date(data.huntDate);
+  const formattedDate = isNaN(huntDate.getTime()) ? 'Datum ej angivet' : huntDate.toLocaleDateString('sv-SE', {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
@@ -358,8 +358,8 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       </div>
       ` : ''}
       
-      <!-- Security Information -->
-      ${data.securityDetails ? `
+      <!-- Security Information - Only for full invitations -->
+      ${data.invitationType !== 'save-the-date' && data.securityDetails ? `
       <div class="security-section">
         <div class="security-title">
           <span class="info-icon">⚠️</span>
@@ -416,9 +416,12 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
 }
 
 export function generateHuntInvitationText(data: HuntInvitationData): string {
-  console.log('🔍 Email template TEXT - data.invitationType:', data.invitationType);
-  const formattedDate = new Date(data.huntDate).toLocaleDateString('sv-SE');
-  const formattedEndDate = data.huntEndDate ? new Date(data.huntEndDate).toLocaleDateString('sv-SE') : null;
+  
+  const huntDate = new Date(data.huntDate);
+  const formattedDate = isNaN(huntDate.getTime()) ? 'Datum ej angivet' : huntDate.toLocaleDateString('sv-SE');
+  
+  const huntEndDate = data.huntEndDate ? new Date(data.huntEndDate) : null;
+  const formattedEndDate = huntEndDate && !isNaN(huntEndDate.getTime()) ? huntEndDate.toLocaleDateString('sv-SE') : null;
   
   return `
 ${data.huntTitle}
