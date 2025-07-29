@@ -8,6 +8,7 @@ import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Ma
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
+import RoeDeerLoading from "@/components/roe-deer-loading";
 import { formatDistanceToNow } from "date-fns";
 import { sv } from "date-fns/locale";
 import { useToast } from "@/hooks/use-toast";
@@ -179,10 +180,12 @@ export default function HuntInvitations() {
         <div className="relative z-10">
           <Navigation />
           <div className="max-w-6xl mx-auto p-4">
-            <div className="animate-pulse space-y-4">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="bg-white rounded-lg h-32"></div>
-              ))}
+            <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-6">
+              <RoeDeerLoading size={80} />
+              <div className="text-center space-y-2">
+                <h3 className="text-lg font-semibold text-gray-900">Laddar jaktinbjudningar...</h3>
+                <p className="text-gray-600 text-sm">Hämtar dina inbjudningar från servern</p>
+              </div>
             </div>
           </div>
         </div>
