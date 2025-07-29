@@ -12,6 +12,17 @@ interface SimplifiedEmailData {
 }
 
 export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
+  // Load the letter background image as base64
+  const fs = require('fs');
+  let letterImageBase64 = '';
+  try {
+    const imagePath = './attached_assets/Figma/Save the date Clean/images/letterresurs-2-80-1-2.png';
+    const imageBuffer = fs.readFileSync(imagePath);
+    letterImageBase64 = imageBuffer.toString('base64');
+  } catch (error) {
+    console.error('Error loading letter background:', error);
+  }
+
   // Format the hunt date exactly as in Figma: "8 augusti 2025"
   let formattedDate = 'Datum ej angivet';
   if (data.huntDate) {
@@ -120,174 +131,156 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       max-width: 600px;
       margin: 0 auto;
       min-height: 800px;
-      padding: 24px;
-      background: linear-gradient(135deg, #f8f6f3 0%, #f5f3f0 50%, #f0ede8 100%);
-      border: 2px solid #e8e5e0;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 40px;
+      background-image: url('data:image/png;base64,${letterImageBase64}');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
-    .text-3 {
-      position: absolute;
-      top: 80px;
-      left: 40px;
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 16px;
-      line-height: 22px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
-    }
-
-    .text-4 {
-      position: absolute;
-      top: 110px;
-      left: 40px;
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 16px;
-      line-height: 22px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
-    }
-
-    .text-5 {
-      position: absolute;
-      top: 150px;
-      left: 40px;
-      font-family: var(--font-family-helvetica-neue);
-      font-weight: 500;
-      font-size: 12px;
-      letter-spacing: 0.17em;
-      line-height: 22px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
-    }
-
-    .text-5 a {
-      color: var(--text-black);
-      text-decoration: none;
-    }
-
-    .huntbase-logo-6 {
-      position: absolute;
-      top: 190px;
-      left: 40px;
-      width: 120px;
-      height: 40px;
-    }
-
-    .text-25 {
-      position: absolute;
-      top: 300px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 24px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
+    /* Main container styles */
+    .email-wrapper {
       text-align: center;
-      white-space: nowrap;
+      padding: 40px 20px;
+      background-color: white;
     }
 
-    .text-26 {
-      position: absolute;
-      top: 340px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 24px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
-      text-align: center;
-      white-space: nowrap;
+    .huntbase-header {
+      margin-bottom: 30px;
     }
 
-    .text-27 {
-      position: absolute;
-      top: 390px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 20px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
-      text-align: center;
-      white-space: nowrap;
+    .huntbase-logo-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
     }
 
-    .text-28 {
-      position: absolute;
-      bottom: 120px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 11px;
-      line-height: 22px;
-      text-decoration: underline;
-      text-transform: none;
-      color: var(--text-black);
-      text-align: center;
-    }
-
-    .text-29 {
-      position: absolute;
-      bottom: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-family-georgia);
-      font-weight: normal;
-      font-size: 11px;
-      line-height: 22px;
-      text-decoration: none;
-      text-transform: none;
-      color: var(--text-black);
-      text-align: center;
-    }
-
-    .rectangle-1-30 {
-      position: absolute;
-      bottom: 160px;
-      left: 50%;
-      transform: translateX(-50%);
+    .huntbase-icon {
+      width: 32px;
+      height: 32px;
       background-color: rgba(249, 115, 21, 1);
-      border-radius: 20px;
-      padding: 8px 16px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
     }
 
-    .text-31 {
+    .huntbase-text {
       font-family: var(--font-family-georgia);
-      font-weight: 700;
-      font-size: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .se-din-inbjudan {
+      border: 1px solid #333;
+      padding: 12px 24px;
       text-decoration: none;
-      text-transform: none;
-      color: var(--text-white);
+      color: #333;
+      font-family: var(--font-family-helvetica-neue);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 40px;
+    }
+
+    .letter-container {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      background-image: url('data:image/png;base64,${letterImageBase64}');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .recipient-name {
+      font-family: var(--font-family-georgia);
+      font-size: 28px;
+      color: #333;
+      text-align: center;
       margin: 0;
     }
 
-    .rectangle-2-32 {
-      position: absolute;
-      border: 0.5px solid rgba(0, 0, 0, 1);
-      height: 1px;
-      left: 40px;
-      right: 40px;
+    .hunt-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 520px;
+      margin: 0 auto 30px auto;
+      gap: 40px;
     }
 
-    .rectangle-2-32.top {
-      bottom: 140px;
+    .hunt-date {
+      font-family: var(--font-family-georgia);
+      font-size: 28px;
+      color: #333;
+      margin: 0;
     }
 
-    .rectangle-2-32.bottom {
-      bottom: 60px;
+    .hunt-title {
+      font-family: var(--font-family-georgia);
+      font-size: 28px;
+      color: #333;
+      margin: 0;
+    }
+
+    .save-the-date-badge {
+      background-color: rgba(249, 115, 21, 1);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-family: var(--font-family-georgia);
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    .footer-section {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .host-info {
+      font-family: var(--font-family-georgia);
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 5px;
+      font-style: italic;
+    }
+
+    .rsvp-info {
+      font-family: var(--font-family-georgia);
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .footer-text {
+      font-family: var(--font-family-georgia);
+      font-size: 12px;
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .footer-signature {
+      font-family: var(--font-family-georgia);
+      font-size: 12px;
+      color: #666;
+      margin: 5px 0;
     }
 
     @media (max-width: 1440px) {
@@ -306,31 +299,38 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
   </style>
 </head>
 <body>
-  <div class="clean-1">
-    <p class="text-3"><span class="text-black">${huntHostsNames}</span></p>
-    <p class="text-4"><span class="text-black">O.S.A senast ${formattedRsvpDeadline}</span></p>
-    <p class="text-5"><span class="text-black"><a href="${data.hostedUrl}">SE DIN INBJUDAN</a></span></p>
-    
-    <div class="huntbase-logo-6">
-      <!-- Huntbase Logo SVG - simplified for email compatibility -->
-      <svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
-        <text x="60" y="25" text-anchor="middle" fill="rgba(249, 115, 21, 1)" font-family="Georgia" font-size="16" font-weight="bold">HUNTBASE</text>
-      </svg>
+  <div class="email-wrapper">
+    <!-- Huntbase Header -->
+    <div class="huntbase-header">
+      <div class="huntbase-logo-header">
+        <div class="huntbase-icon">🏹</div>
+        <div class="huntbase-text">Huntbase</div>
+      </div>
+      <a href="${data.hostedUrl}" class="se-din-inbjudan">SE DIN INBJUDAN</a>
     </div>
-    
-    <p class="text-25"><span class="text-black">${data.huntTitle}</span></p>
-    <p class="text-26"><span class="text-black">${formattedDate}</span></p>
-    <p class="text-27"><span class="text-black">${recipientDisplayName}</span></p>
-    <p class="text-28"><span class="text-black">Inbjudan skapad i Huntbase</span></p>
-    <p class="text-29"><span class="text-black">Meddelande skickat av: ${huntHostSignatures}</span></p>
-    
-    <div class="rectangle-2-32 top"></div>
-    
-    <div class="rectangle-1-30">
-      <p class="text-31"><span class="text-white">Save the date</span></p>
+
+    <!-- Letter with Recipient Name -->
+    <div class="letter-container">
+      <h1 class="recipient-name">${recipientDisplayName}</h1>
     </div>
-    
-    <div class="rectangle-2-32 bottom"></div>
+
+    <!-- Hunt Details -->
+    <div class="hunt-details">
+      <div class="hunt-date">${formattedDate}</div>
+      <div class="hunt-title">${data.huntTitle}</div>
+    </div>
+
+    <!-- Save the Date Badge -->
+    <div class="save-the-date-badge">Save the date</div>
+
+    <!-- Footer Section -->
+    <div class="footer-section">
+      <div class="host-info">${huntHostsNames}</div>
+      <div class="rsvp-info">O.S.A senast ${formattedRsvpDeadline}</div>
+      
+      <div class="footer-text">Meddelande skickat av: ${huntHostSignatures}</div>
+      <div class="footer-signature">Inbjudan skapad i <a href="${data.hostedUrl}" style="color: #666; text-decoration: underline;">Huntbase</a></div>
+    </div>
   </div>
 </body>
 </html>
