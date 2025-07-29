@@ -161,13 +161,13 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     .huntbase-header {
       margin-bottom: 30px;
+      text-align: center;
     }
 
     .huntbase-logo-header {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 15px;
+      display: block;
+      text-align: center;
+      margin-bottom: 20px;
     }
 
     .huntbase-logo-header svg {
@@ -186,7 +186,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       letter-spacing: 0.1em;
       font-weight: 500;
       display: inline-block;
-      margin-bottom: 40px;
+      text-align: center;
     }
 
     .letter-container {
