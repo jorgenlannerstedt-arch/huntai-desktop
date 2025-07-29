@@ -2014,29 +2014,31 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="sendReminderOneWeekBefore"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 p-4 border border-gray-200 rounded-lg bg-gray-50">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                        className="mt-1 border-gray-400 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
-                      />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel className="text-sm font-medium cursor-pointer">
-                        Skicka påminnelse till obesvarande 1 vecka innan jakten
-                      </FormLabel>
-                      <FormDescription className="text-xs text-gray-600">
-                        Automatisk påminnelse skickas till deltagare som inte svarat på inbjudan
-                      </FormDescription>
-                    </div>
-                  </FormItem>
-                )}
-              />
+              {currentMode === 'full' && (
+                <FormField
+                  control={form.control}
+                  name="sendReminderOneWeekBefore"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 p-4 border border-gray-200 rounded-lg bg-gray-50">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                          className="mt-1 border-gray-400 data-[state=checked]:bg-blue-600 data-[state=checked]:border-blue-600"
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel className="text-sm font-medium cursor-pointer">
+                          Skicka påminnelse till obesvarande 1 vecka innan jakten
+                        </FormLabel>
+                        <FormDescription className="text-xs text-gray-600">
+                          Automatisk påminnelse skickas till deltagare som inte svarat på inbjudan
+                        </FormDescription>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              )}
             </CardContent>
           </Card>
 
