@@ -5337,6 +5337,62 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
     }
   });
 
+  // Calendar download endpoint for Save the Date emails
+  app.get('/api/calendar-download', async (req: any, res) => {
+    try {
+      const { data } = req.query;
+      
+      if (!data) {
+        return res.status(400).json({ error: "Calendar data is required" });
+      }
+      
+      const calendarInfo = JSON.parse(decodeURIComponent(data));
+      const { title, date, time, location, description } = calendarInfo;
+      
+      // Parse date and time
+      const eventDate = new Date(date);
+      const [hours, minutes] = (time || '08:00').split(':');
+      eventDate.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+      
+      // End time (assume 8 hours duration)
+      const endDate = new Date(eventDate);
+      endDate.setHours(endDate.getHours() + 8);
+      
+      // Format dates for ICS (YYYYMMDDTHHMMSS)
+      const formatICSDate = (date: Date) => {
+        return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      };
+      
+      // Generate ICS calendar content
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Huntbase//Huntbase Calendar//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `UID:${Date.now()}@huntbase.com`,
+        `DTSTART:${formatICSDate(eventDate)}`,
+        `DTEND:${formatICSDate(endDate)}`,
+        `SUMMARY:${title || 'Jaktinbjudan'}`,
+        `DESCRIPTION:${description || title || 'Jaktinbjudan'}`,
+        `LOCATION:${location || ''}`,
+        'STATUS:CONFIRMED',
+        'TRANSP:OPAQUE',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      
+      // Set headers for file download
+      res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
+      res.setHeader('Content-Disposition', `attachment; filename="${title || 'hunt'}.ics"`);
+      res.send(icsContent);
+    } catch (error) {
+      console.error("Error generating calendar file:", error);
+      res.status(500).json({ error: "Failed to generate calendar file" });
+    }
+  });
+
   // Sample Figma template data endpoint for design reference
   app.get('/api/email-preview/figma-sample', async (req: any, res) => {
     try {

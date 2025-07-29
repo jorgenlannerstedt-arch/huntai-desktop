@@ -48,6 +48,16 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
     ? data.huntHosts.map(host => host.firstName || '').filter(name => name).join(', ')
     : '';
 
+  // Generate calendar download URL for .ics file
+  const calendarData = encodeURIComponent(JSON.stringify({
+    title: data.huntTitle,
+    date: data.huntDate,
+    time: data.huntTime || '08:00',
+    location: data.propertyName,
+    description: data.description || `Jaktinbjudan: ${data.huntTitle}`
+  }));
+  const calendarDownloadUrl = `${process.env.BASE_URL || 'https://huntbase.com'}/api/calendar-download?data=${calendarData}`;
+
   return `
 <!DOCTYPE html>
 <html lang="sv">
@@ -99,6 +109,15 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       margin: 20px auto 30px auto;
       display: inline-block;
       width: fit-content;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    
+    .save-the-date-badge:hover {
+      background-color: #e06412;
+      color: white;
+      text-decoration: none;
     }
     
     .save-the-date-container-center {
@@ -211,7 +230,7 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
     <div class="background">
       <!-- Centered Save the Date Badge -->
       <div class="save-the-date-container-center">
-        <div class="save-the-date-badge">Save the date</div>
+        <a href="${calendarDownloadUrl}" class="save-the-date-badge" style="color: white; text-decoration: none;">Save the date</a>
       </div>
       
       <!-- Header Image -->
