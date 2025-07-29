@@ -25,13 +25,13 @@ interface HuntInvitationData {
 }
 
 export function generateSaveTheDateHTML(data: HuntInvitationData): string {
-  // Use huntDate as the start date for display
-  const huntDate = new Date(data.huntDate);
-  const formattedDate = isNaN(huntDate.getTime()) ? 'Datum ej angivet' : huntDate.toLocaleDateString('sv-SE', {
+  // Use huntDate as the start date for display - ensure we have a valid date
+  const huntDate = data.huntDate ? new Date(data.huntDate) : null;
+  const formattedDate = huntDate && !isNaN(huntDate.getTime()) ? huntDate.toLocaleDateString('sv-SE', {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
-  });
+  }) : 'Datum ej angivet';
 
   // Use huntEndDate for RSVP deadline (Slutdatum)
   const rsvpDeadline = data.huntEndDate ? new Date(data.huntEndDate) : null;
@@ -249,7 +249,7 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
       <div class="hunt-hosts">${data.recipientName === 'Förhandsgranskning' ? 'Ditt Namn' : data.recipientName}</div>
       
       <!-- Description for Save the Date -->
-      ${data.description ? `<div class="description">${data.description}</div>` : ''}
+      ${data.description ? `<div class="description">${data.description.replace(/\n/g, '<br>')}</div>` : ''}
       
       <!-- RSVP Deadline -->
       <div class="rsvp-deadline">O.S.A senast ${formattedRsvpDeadline}</div>
@@ -261,6 +261,9 @@ export function generateSaveTheDateHTML(data: HuntInvitationData): string {
         Varmt välkommen!
         ${huntHostsFirstNames ? `<br><br>${huntHostsFirstNames}` : ''}
       </div>` : ''}
+      
+      <!-- Separator Line -->
+      <div style="border-top: 1px solid #e3e3e3; margin: 30px 0 20px 0;"></div>
       
       <!-- Bottom Logo -->
       <div class="bottom-logo">

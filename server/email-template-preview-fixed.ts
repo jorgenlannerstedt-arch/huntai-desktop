@@ -49,7 +49,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
   // Use the appropriate template based on invitation type
   const templateData = {
     huntTitle: huntInvitationData.title || 'Jaktinbjudan',
-    huntDate: fixDate(huntInvitationData.huntDate) || new Date().toISOString(),
+    huntDate: fixDate(huntInvitationData.huntDate),
     huntEndDate: fixDate(huntInvitationData.huntEndDate),
     huntTime: huntInvitationData.huntTime || '08:00',
     endTime: huntInvitationData.endTime || '16:00',
