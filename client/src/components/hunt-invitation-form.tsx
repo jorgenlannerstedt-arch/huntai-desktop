@@ -1074,252 +1074,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          {/* Recipients */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <Send className="h-5 w-5 -mt-1.5" />
-                Mottagare
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Manual entry */}
-              <div className="flex gap-2 flex-wrap">
-                <Input
-                  placeholder="Namn *"
-                  value={currentName}
-                  onChange={(e) => setCurrentName(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
-                  required
-                  className="flex-1 min-w-[150px]"
-                />
-                <Input
-                  placeholder="E-postadress *"
-                  type="email"
-                  value={currentEmail}
-                  onChange={(e) => setCurrentEmail(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
-                  required
-                  className="flex-1 min-w-[200px]"
-                />
-                <Input
-                  placeholder="Telefonnummer"
-                  type="tel"
-                  value={currentPhone}
-                  onChange={(e) => setCurrentPhone(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
-                  className="flex-1 min-w-[150px]"
-                />
-                <Select value={currentRole} onValueChange={setCurrentRole}>
-                  <SelectTrigger className="w-40">
-                    <SelectValue placeholder="Roll" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Skytt">Skytt</SelectItem>
-                    <SelectItem value="Hundförare">Hundförare</SelectItem>
-                    <SelectItem value="Drev">Drev</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button type="button" onClick={addRecipient} disabled={!currentName || !currentEmail}>
-                  <Plus className="h-4 w-4" />
-                </Button>
-              </div>
-
-              {/* CSV Import */}
-              <div className="border-t pt-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-sm font-medium">Importera från CSV-fil</h4>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={downloadSampleCSV}
-                  >
-                    <Download className="h-4 w-4 mr-1" />
-                    Ladda ner mall
-                  </Button>
-                </div>
-                
-                <div className="flex gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => csvInputRef.current?.click()}
-                    className="flex-1"
-                  >
-                    <Upload className="h-4 w-4 mr-2" />
-                    Välj CSV-fil
-                  </Button>
-                </div>
-                
-                <p className="text-xs text-gray-600 mt-2">
-                  CSV-format: email,namn,telefon,roll (en kontakt per rad). Telefon och roll är valfritt.
-                </p>
-                
-                <input
-                  ref={csvInputRef}
-                  type="file"
-                  accept=".csv,.txt"
-                  onChange={handleCSVUpload}
-                  className="hidden"
-                />
-              </div>
-
-              {recipients.length > 0 && (
-                <div className="space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium">
-                      {(initialData?.status === "active" || initialData?.status === "skickad") ? 
-                        `${recipients.length} deltagare som har svarat` : 
-                        `${recipients.length} mottagare tillagda`
-                      }
-                    </span>
-                    {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setRecipients([])}
-                        className="text-red-600 hover:text-red-700"
-                      >
-                        <X className="h-4 w-4 mr-1" />
-                        Rensa alla
-                      </Button>
-                    )}
-                  </div>
-                  
-                  <div className="space-y-2 max-h-64 overflow-y-auto">
-                    {recipients
-                      .sort((a, b) => {
-                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
-                        const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
-                        const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
-                        return roleA - roleB;
-                      })
-                      .map((recipient, index) => (
-                      <div key={index} className={`border rounded-lg p-3 ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2">
-                              <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
-                              <Badge variant="secondary" className="text-xs">
-                                {recipient.role || "Skytt"}
-                              </Badge>
-                            </div>
-                            {recipient.name && (
-                              <div className="text-xs text-gray-600">{recipient.email}</div>
-                            )}
-                            {recipient.phone && (
-                              <div className="text-xs text-gray-600">{recipient.phone}</div>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => removeRecipient(recipient.email)}
-                              className="text-red-600 hover:text-red-700 h-8 w-8 p-0"
-                            >
-                              <X className="h-6 w-6" />
-                            </Button>
-                          </div>
-                        </div>
-
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-
-
-              <p className="text-sm text-gray-600">
-                {(initialData?.status === "active" || initialData?.status === "skickad") ? 
-                  "Lägg till nya deltagare till din aktiva jakt. De kommer att hamna i en separat sektion tills de svarar på inbjudan." :
-                  "Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare."
-                }
-              </p>
-              
-              {/* New Recipients Section for Active Invitations */}
-              {(initialData?.status === "active" || initialData?.status === "skickad") && newRecipients.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-green-200 bg-green-50 rounded-lg p-4">
-                  <h4 className="text-sm font-medium text-green-800 mb-3 flex items-center gap-2">
-                    <Send className="h-4 w-4" />
-                    Nya deltagare att skicka inbjudan till ({newRecipients.length})
-                  </h4>
-                  <div className="space-y-2">
-                    {newRecipients
-                      .sort((a, b) => {
-                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
-                        const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
-                        const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
-                        return roleA - roleB;
-                      })
-                      .map((recipient, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-md">
-                        <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                            <Send className="h-4 w-4 text-green-600" />
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <p className="font-medium text-sm">{recipient.name || recipient.email}</p>
-                              <Badge variant="secondary" className="text-xs">
-                                {recipient.role || "Skytt"}
-                              </Badge>
-                            </div>
-                            {recipient.name && (
-                              <p className="text-xs text-gray-600">{recipient.email}</p>
-                            )}
-                            {recipient.phone && (
-                              <p className="text-xs text-gray-600">{recipient.phone}</p>
-                            )}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Button 
-                            type="button" 
-                            size="sm"
-                            onClick={() => {
-                              // Send invitation for this specific recipient
-                              handleSendNow([recipient]);
-                            }}
-                            disabled={sendInvitationMutation.isPending}
-                            className="bg-orange-500 hover:bg-orange-600"
-                          >
-                            {sendInvitationMutation.isPending ? "Skickar..." : "Skicka"}
-                          </Button>
-                          <Button 
-                            type="button" 
-                            size="sm"
-                            variant="outline"
-                            onClick={() => removeRecipient(recipient.email)}
-                            className="h-8 w-8 p-0"
-                          >
-                            <X className="h-6 w-6" />
-                          </Button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  {newRecipients.length > 1 && (
-                    <div className="mt-3 pt-3 border-t border-green-200">
-                      <Button 
-                        type="button" 
-                        onClick={() => handleSendNow(newRecipients)}
-                        disabled={sendInvitationMutation.isPending}
-                        className="bg-orange-500 hover:bg-orange-600"
-                      >
-                        {sendInvitationMutation.isPending ? "Skickar..." : "Skicka till alla nya"}
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
           {/* Property Selection */}
           <Card>
             <CardHeader>
@@ -2246,7 +2000,251 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
+          {/* Recipients */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3">
+                <Send className="h-5 w-5 -mt-1.5" />
+                Mottagare
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Manual entry */}
+              <div className="flex gap-2 flex-wrap">
+                <Input
+                  placeholder="Namn *"
+                  value={currentName}
+                  onChange={(e) => setCurrentName(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                  required
+                  className="flex-1 min-w-[150px]"
+                />
+                <Input
+                  placeholder="E-postadress *"
+                  type="email"
+                  value={currentEmail}
+                  onChange={(e) => setCurrentEmail(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                  required
+                  className="flex-1 min-w-[200px]"
+                />
+                <Input
+                  placeholder="Telefonnummer"
+                  type="tel"
+                  value={currentPhone}
+                  onChange={(e) => setCurrentPhone(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addRecipient())}
+                  className="flex-1 min-w-[150px]"
+                />
+                <Select value={currentRole} onValueChange={setCurrentRole}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue placeholder="Roll" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Skytt">Skytt</SelectItem>
+                    <SelectItem value="Hundförare">Hundförare</SelectItem>
+                    <SelectItem value="Drev">Drev</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button type="button" onClick={addRecipient} disabled={!currentName || !currentEmail}>
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </div>
 
+              {/* CSV Import */}
+              <div className="border-t pt-4">
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-sm font-medium">Importera från CSV-fil</h4>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={downloadSampleCSV}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    Ladda ner mall
+                  </Button>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => csvInputRef.current?.click()}
+                    className="flex-1"
+                  >
+                    <Upload className="h-4 w-4 mr-2" />
+                    Välj CSV-fil
+                  </Button>
+                </div>
+                
+                <p className="text-xs text-gray-600 mt-2">
+                  CSV-format: email,namn,telefon,roll (en kontakt per rad). Telefon och roll är valfritt.
+                </p>
+                
+                <input
+                  ref={csvInputRef}
+                  type="file"
+                  accept=".csv,.txt"
+                  onChange={handleCSVUpload}
+                  className="hidden"
+                />
+              </div>
+
+              {recipients.length > 0 && (
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium">
+                      {(initialData?.status === "active" || initialData?.status === "skickad") ? 
+                        `${recipients.length} deltagare som har svarat` : 
+                        `${recipients.length} mottagare tillagda`
+                      }
+                    </span>
+                    {(initialData?.status !== "active" && initialData?.status !== "skickad") && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setRecipients([])}
+                        className="text-red-600 hover:text-red-700"
+                      >
+                        <X className="h-4 w-4 mr-1" />
+                        Rensa alla
+                      </Button>
+                    )}
+                  </div>
+                  
+                  <div className="space-y-2 max-h-64 overflow-y-auto">
+                    {recipients
+                      .sort((a, b) => {
+                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
+                        const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
+                        const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
+                        return roleA - roleB;
+                      })
+                      .map((recipient, index) => (
+                      <div key={index} className={`border rounded-lg p-3 ${(initialData?.status === "active" || initialData?.status === "skickad") ? "bg-blue-50 border-blue-200" : "bg-gray-50"}`}>
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2">
+                              <div className="font-bold text-sm">{recipient.name || recipient.email}</div>
+                              <Badge variant="secondary" className="text-xs">
+                                {recipient.role || "Skytt"}
+                              </Badge>
+                            </div>
+                            {recipient.name && (
+                              <div className="text-xs text-gray-600">{recipient.email}</div>
+                            )}
+                            {recipient.phone && (
+                              <div className="text-xs text-gray-600">{recipient.phone}</div>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeRecipient(recipient.email)}
+                              className="text-red-600 hover:text-red-700 h-8 w-8 p-0"
+                            >
+                              <X className="h-6 w-6" />
+                            </Button>
+                          </div>
+                        </div>
+
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+
+
+              <p className="text-sm text-gray-600">
+                {(initialData?.status === "active" || initialData?.status === "skickad") ? 
+                  "Lägg till nya deltagare till din aktiva jakt. De kommer att hamna i en separat sektion tills de svarar på inbjudan." :
+                  "Lägg till e-postadresser manuellt eller importera från CSV-fil. Du kan också spara utkastet och lägga till mottagare senare."
+                }
+              </p>
+              
+              {/* New Recipients Section for Active Invitations */}
+              {(initialData?.status === "active" || initialData?.status === "skickad") && newRecipients.length > 0 && (
+                <div className="mt-4 pt-4 border-t border-green-200 bg-green-50 rounded-lg p-4">
+                  <h4 className="text-sm font-medium text-green-800 mb-3 flex items-center gap-2">
+                    <Send className="h-4 w-4" />
+                    Nya deltagare att skicka inbjudan till ({newRecipients.length})
+                  </h4>
+                  <div className="space-y-2">
+                    {newRecipients
+                      .sort((a, b) => {
+                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
+                        const roleA = roleOrder[a.role as keyof typeof roleOrder] || 4;
+                        const roleB = roleOrder[b.role as keyof typeof roleOrder] || 4;
+                        return roleA - roleB;
+                      })
+                      .map((recipient, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-md">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <Send className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <p className="font-medium text-sm">{recipient.name || recipient.email}</p>
+                              <Badge variant="secondary" className="text-xs">
+                                {recipient.role || "Skytt"}
+                              </Badge>
+                            </div>
+                            {recipient.name && (
+                              <p className="text-xs text-gray-600">{recipient.email}</p>
+                            )}
+                            {recipient.phone && (
+                              <p className="text-xs text-gray-600">{recipient.phone}</p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button 
+                            type="button" 
+                            size="sm"
+                            onClick={() => {
+                              // Send invitation for this specific recipient
+                              handleSendNow([recipient]);
+                            }}
+                            disabled={sendInvitationMutation.isPending}
+                            className="bg-orange-500 hover:bg-orange-600"
+                          >
+                            {sendInvitationMutation.isPending ? "Skickar..." : "Skicka"}
+                          </Button>
+                          <Button 
+                            type="button" 
+                            size="sm"
+                            variant="outline"
+                            onClick={() => removeRecipient(recipient.email)}
+                            className="h-8 w-8 p-0"
+                          >
+                            <X className="h-6 w-6" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  {newRecipients.length > 1 && (
+                    <div className="mt-3 pt-3 border-t border-green-200">
+                      <Button 
+                        type="button" 
+                        onClick={() => handleSendNow(newRecipients)}
+                        disabled={sendInvitationMutation.isPending}
+                        className="bg-orange-500 hover:bg-orange-600"
+                      >
+                        {sendInvitationMutation.isPending ? "Skickar..." : "Skicka till alla nya"}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </CardContent>
+          </Card>
 
           <div className="flex justify-between items-center gap-4">
             <div className="flex items-center gap-2">
