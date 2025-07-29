@@ -1,4 +1,5 @@
-import { generateHuntInvitationHTML, generateHuntInvitationText, generateSaveTheDateHTML } from './hunt-invitation-email-templates';
+import { generateHuntInvitationHTML, generateHuntInvitationText } from './hunt-invitation-email-templates';
+import { generateCleanEmailHTML } from './paperless-post-email-template';
 
 export function generateEmailPreviewHTML(huntInvitationData: any, invitationType: string = 'full'): string {
   // Parse hunt hosts data
@@ -59,11 +60,12 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     headerImageUrl: huntInvitationData.headerImageUrl,
     rsvpDeadline: fixDate(huntInvitationData.rsvpDeadline),
     rsvpLink: (process.env.BASE_URL || 'https://huntbase.com') + '/rsvp/preview',
+    hostedUrl: (process.env.BASE_URL || 'https://huntbase.com') + `/hosted-hunt-invitation/${huntInvitationData.id || 'preview'}`,
     invitationType: invitationType
   };
 
   const previewHTML = invitationType === 'save-the-date' 
-    ? generateSaveTheDateHTML(templateData)
+    ? generateCleanEmailHTML(templateData)
     : generateHuntInvitationHTML(templateData);
 
   const textPreview = generateHuntInvitationText(templateData);
