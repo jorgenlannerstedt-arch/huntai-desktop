@@ -160,16 +160,19 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
 
   // Fetch user's properties
-  const { data: properties = [] } = useQuery({
+  const { data: properties = [], isLoading: propertiesLoading } = useQuery({
     queryKey: ["/api/properties"],
     retry: false,
   });
 
   // Fetch security template and species quotas
-  const { data: securityData } = useQuery({
+  const { data: securityData, isLoading: securityLoading } = useQuery({
     queryKey: ["/api/security-template"],
     retry: false,
   });
+
+  // Check if essential data is still loading
+  const isFormLoading = propertiesLoading || securityLoading;
 
   // Initialize recipients when editing existing invitation
   useEffect(() => {
@@ -925,6 +928,20 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
     
     sendInvitationMutation.mutate(formData as any);
   };
+
+  // Show loading state while essential data loads
+  if (isFormLoading) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-6">
+        <div className="flex items-center justify-center py-12">
+          <div className="text-center space-y-4">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-orange-500 mx-auto"></div>
+            <p className="text-gray-600">Laddar formulärdata...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
