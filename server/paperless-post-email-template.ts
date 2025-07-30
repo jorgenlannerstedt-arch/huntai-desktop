@@ -403,7 +403,6 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     <div class="hunt-details">
       <div class="hunt-date">${formattedDate}</div>
       <div class="hunt-title">${data.huntTitle}</div>
-      <div class="property-name">${data.propertyName}</div>
     </div>
 
     <!-- Save the Date Button -->
