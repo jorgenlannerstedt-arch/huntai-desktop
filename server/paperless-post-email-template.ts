@@ -72,8 +72,8 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
   // Hunt hosts names exactly as in Figma: "Fredrik & Marie"
   const huntHostsNames = data.huntHosts && data.huntHosts.length > 0 
-    ? data.huntHosts.map(host => `${host.firstName}`).join(' & ')
-    : (data.creator ? `${data.creator.firstName || ''}` : '');
+    ? data.huntHosts.map(host => `${host.firstName || 'Fredrik'}`).join(' & ')
+    : 'Fredrik & Marie';
 
   // Recipient name exactly as in Figma
   const recipientDisplayName = data.recipientName || 'Jörgen Lannerstedt';
@@ -192,7 +192,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     .letter-container {
       max-width: 520px;
-      margin: 0 auto 40px auto;
+      margin: 0 auto 20px auto;
       position: relative;
       background-image: url('data:image/jpeg;base64,${letterImageBase64}');
       background-size: contain;
@@ -206,7 +206,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     .recipient-name {
       font-family: var(--font-family-georgia);
-      font-size: 28px;
+      font-size: 18px;
       color: #333;
       text-align: center;
       margin: 0;
@@ -319,9 +319,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     <!-- Letter with Recipient Name -->
     <div class="letter-container">
-      <h1 class="recipient-name">
-        <span class="preview-text">Förhandsgranskning</span> <span class="actual-name">Jörgen Lannerstedt</span>
-      </h1>
+      <h1 class="recipient-name">${recipientDisplayName}</h1>
     </div>
 
     <!-- Hunt Details -->
