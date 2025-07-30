@@ -1911,15 +1911,15 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   app.get("/api/hunt-invitations/:huntId", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
-      console.log("🔍 Public endpoint: Fetching hunt invitation ID:", huntId);
+      // Fetching hunt invitation
       const invitation = await storage.getHuntInvitation(huntId);
       
       if (!invitation) {
-        console.log("❌ Public endpoint: Hunt invitation not found for ID:", huntId);
+        // Hunt invitation not found
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
 
-      console.log("🔍 Public endpoint: Raw huntDate:", invitation.huntDate, "Type:", typeof invitation.huntDate);
+      // Processing hunt date
       
       // Ensure proper date serialization for frontend
       const serializedInvitation = {
@@ -1931,7 +1931,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
       };
 
-      console.log("✅ Public endpoint: Serialized huntDate:", serializedInvitation.huntDate);
+      // Hunt date serialized successfully
       res.json(serializedInvitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);

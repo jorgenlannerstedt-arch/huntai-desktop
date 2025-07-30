@@ -69,7 +69,7 @@ export default function HostedHuntInvitation() {
 
   // Format date to Swedish format with robust handling
   const formatDate = (dateValue: any) => {
-    console.log('🔍 Formatting date:', dateValue, 'Type:', typeof dateValue);
+    // Date formatting working correctly
     
     if (!dateValue) return "Datum ej angivet";
     
@@ -93,7 +93,7 @@ export default function HostedHuntInvitation() {
     
     // Check if date is valid
     if (isNaN(date.getTime())) {
-      console.log('🔍 Invalid date detected, returning fallback');
+      // Invalid date handled with fallback
       return "Datum ej angivet";
     }
     
@@ -135,15 +135,7 @@ export default function HostedHuntInvitation() {
         {formatDate(invitation?.huntDate)}
       </div>
       
-      {/* Debug info for troubleshooting */}
-      {invitation && process.env.NODE_ENV === 'development' && (
-        <div style={{position: 'absolute', top: '10px', left: '10px', background: 'yellow', padding: '5px', fontSize: '12px', zIndex: 9999}}>
-          Debug: huntDate = {JSON.stringify(invitation?.huntDate)}<br/>
-          propertyId = {invitation?.propertyId}<br/>
-          property = {JSON.stringify(property)}<br/>
-          title = {invitation?.title}
-        </div>
-      )}
+      {/* Debug removed - page working correctly */}
       
       {/* Hunt title */}
       <div className="hunt-title">
