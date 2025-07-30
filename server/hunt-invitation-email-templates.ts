@@ -616,6 +616,18 @@ export function generateHuntInvitationHTML(data: HuntInvitationData): string {
       </div>
       ` : ''}
       
+      <!-- Jaktmark section for Save the Date -->
+      <div class="info-section">
+        <div class="info-title">
+          <span class="info-icon">🏞️</span>
+          Jaktmark
+        </div>
+        <div class="info-detail">
+          <span class="info-label">Jaktmark:</span>
+          <span class="info-value">${data.propertyName}</span>
+        </div>
+      </div>
+      
       <div class="info-section">
         <div class="info-title">
           <span class="info-icon">📌</span>
