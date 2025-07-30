@@ -734,7 +734,7 @@ Hej ${data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle}.
 
-Länk till jaktsidan: ${data.rsvpLink || 'https://www.huntbase.se'}
+Länk till jaktsidan: ${data.hostedUrl || data.rsvpLink || 'https://www.huntbase.se'}
 
 Datum: ${formattedDate}
 
