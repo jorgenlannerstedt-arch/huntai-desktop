@@ -2,6 +2,7 @@ import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail } from "lucide-react";
+import birdsImage from "@assets/Figma/ Web Save date/images/image-1-40.png";
 
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
@@ -206,7 +207,7 @@ Varmt välkommen!`}
       
       {/* Decorative birds */}
       <div className="decorative-birds">
-        <img src="/save-the-date-images/image-1-40.png" alt="Birds" />
+        <img src={birdsImage} alt="Birds" />
       </div>
     </div>
   );
