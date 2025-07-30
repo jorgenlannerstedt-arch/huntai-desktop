@@ -302,6 +302,14 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       margin: 0;
     }
 
+    .property-name {
+      font-family: var(--font-family-georgia);
+      font-size: 20px;
+      color: #666;
+      margin: 5px 0 0 0;
+      font-style: italic;
+    }
+
     .save-the-date-button {
       background-color: #e5e5e5;
       color: #555;
@@ -395,6 +403,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     <div class="hunt-details">
       <div class="hunt-date">${formattedDate}</div>
       <div class="hunt-title">${data.huntTitle}</div>
+      <div class="property-name">${data.propertyName}</div>
     </div>
 
     <!-- Save the Date Button -->
