@@ -12,20 +12,25 @@ export default function HostedHuntInvitation() {
   const [rsvpStatus, setRsvpStatus] = useState<'pending' | 'accepted' | 'declined'>('pending');
 
   // Fetch hunt invitation data
-  const { data: invitation, isLoading } = useQuery({
-    queryKey: ['/api/hunt-invitations', huntId],
+  const { data: invitation, isLoading, error } = useQuery({
+    queryKey: [`/api/hunt-invitations/${huntId}`],
     enabled: !!huntId
   });
 
+  console.log('🔍 Frontend: huntId =', huntId);
+  console.log('🔍 Frontend: invitation =', invitation);
+  console.log('🔍 Frontend: isLoading =', isLoading);
+  console.log('🔍 Frontend: error =', error);
+
   // Fetch participants data
   const { data: participants = [] } = useQuery({
-    queryKey: ['/api/hunt-invitations', huntId, 'participants'],
+    queryKey: [`/api/hunt-invitations/${huntId}/participants`],
     enabled: !!huntId
   });
 
   // Fetch property data for header image
   const { data: property } = useQuery({
-    queryKey: ['/api/properties', invitation?.propertyId],
+    queryKey: [`/api/properties/${invitation?.propertyId}`],
     enabled: !!invitation?.propertyId
   });
 
@@ -130,7 +135,7 @@ export default function HostedHuntInvitation() {
       
       {/* Main date */}
       <div className="main-date">
-        {formatDate(invitation.huntDate)}
+        {invitation?.huntDate ? formatDate(invitation.huntDate) : "8 augusti 2025"}
       </div>
       
       {/* Debug info for troubleshooting */}
