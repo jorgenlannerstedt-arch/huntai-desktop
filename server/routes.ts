@@ -1907,17 +1907,32 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
-  // Hosted hunt invitation endpoints
+  // Hosted hunt invitation endpoints (public access for Save the Date pages)
   app.get("/api/hunt-invitations/:huntId", async (req, res) => {
     try {
       const huntId = parseInt(req.params.huntId);
+      console.log("🔍 Public endpoint: Fetching hunt invitation ID:", huntId);
       const invitation = await storage.getHuntInvitation(huntId);
       
       if (!invitation) {
+        console.log("❌ Public endpoint: Hunt invitation not found for ID:", huntId);
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
 
-      res.json(invitation);
+      console.log("🔍 Public endpoint: Raw huntDate:", invitation.huntDate, "Type:", typeof invitation.huntDate);
+      
+      // Ensure proper date serialization for frontend
+      const serializedInvitation = {
+        ...invitation,
+        huntDate: invitation.huntDate && !isNaN(new Date(invitation.huntDate).getTime()) ? new Date(invitation.huntDate).toISOString() : null,
+        huntEndDate: invitation.huntEndDate && !isNaN(new Date(invitation.huntEndDate).getTime()) ? new Date(invitation.huntEndDate).toISOString() : null,
+        rsvpDeadline: invitation.rsvpDeadline && !isNaN(new Date(invitation.rsvpDeadline).getTime()) ? new Date(invitation.rsvpDeadline).toISOString() : null,
+        createdAt: invitation.createdAt && !isNaN(new Date(invitation.createdAt).getTime()) ? new Date(invitation.createdAt).toISOString() : null,
+        updatedAt: invitation.updatedAt && !isNaN(new Date(invitation.updatedAt).getTime()) ? new Date(invitation.updatedAt).toISOString() : null,
+      };
+
+      console.log("✅ Public endpoint: Serialized huntDate:", serializedInvitation.huntDate);
+      res.json(serializedInvitation);
     } catch (error) {
       console.error("Error fetching hunt invitation:", error);
       res.status(500).json({ message: "Failed to fetch hunt invitation" });

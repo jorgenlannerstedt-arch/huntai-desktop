@@ -134,11 +134,12 @@ export default function HostedHuntInvitation() {
       </div>
       
       {/* Debug info for troubleshooting */}
-      {process.env.NODE_ENV === 'development' && (
+      {invitation && process.env.NODE_ENV === 'development' && (
         <div style={{position: 'absolute', top: '10px', left: '10px', background: 'yellow', padding: '5px', fontSize: '12px', zIndex: 9999}}>
           Debug: huntDate = {JSON.stringify(invitation?.huntDate)}<br/>
           propertyId = {invitation?.propertyId}<br/>
-          property = {JSON.stringify(property)}
+          property = {JSON.stringify(property)}<br/>
+          title = {invitation?.title}
         </div>
       )}
       
