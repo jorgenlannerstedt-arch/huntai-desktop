@@ -17,10 +17,7 @@ export default function HostedHuntInvitation() {
     enabled: !!huntId
   });
 
-  console.log('🔍 Frontend: huntId =', huntId);
-  console.log('🔍 Frontend: invitation =', invitation);
-  console.log('🔍 Frontend: isLoading =', isLoading);
-  console.log('🔍 Frontend: error =', error);
+  // Debug removed - data loading working
 
   // Fetch participants data
   const { data: participants = [] } = useQuery({
@@ -135,7 +132,7 @@ export default function HostedHuntInvitation() {
       
       {/* Main date */}
       <div className="main-date">
-        {invitation?.huntDate ? formatDate(invitation.huntDate) : "8 augusti 2025"}
+        {formatDate(invitation?.huntDate)}
       </div>
       
       {/* Debug info for troubleshooting */}

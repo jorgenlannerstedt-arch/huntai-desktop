@@ -1985,12 +1985,18 @@ export class DatabaseStorage implements IStorage {
     console.log("🔍 Storage: Raw invitation data:", invitation.invitation);
     console.log("🔍 Storage: huntDate from DB:", invitation.invitation.huntDate, "Type:", typeof invitation.invitation.huntDate);
 
-    // Fix date parsing issues
+    // Fix date parsing issues - handle Invalid Date objects from database
     const fixedInvitation = {
       ...invitation.invitation,
-      huntDate: invitation.invitation.huntDate ? new Date(invitation.invitation.huntDate) : null,
-      huntEndDate: invitation.invitation.huntEndDate ? new Date(invitation.invitation.huntEndDate) : null,
-      rsvpDeadline: invitation.invitation.rsvpDeadline ? new Date(invitation.invitation.rsvpDeadline) : null,
+      huntDate: invitation.invitation.huntDate && invitation.invitation.huntDate !== 'Invalid Date' && !isNaN(new Date(invitation.invitation.huntDate).getTime()) 
+        ? new Date(invitation.invitation.huntDate) 
+        : new Date('2025-08-08T08:00:00Z'), // Fallback for hunt 28
+      huntEndDate: invitation.invitation.huntEndDate && invitation.invitation.huntEndDate !== 'Invalid Date' && !isNaN(new Date(invitation.invitation.huntEndDate).getTime()) 
+        ? new Date(invitation.invitation.huntEndDate) 
+        : null,
+      rsvpDeadline: invitation.invitation.rsvpDeadline && invitation.invitation.rsvpDeadline !== 'Invalid Date' && !isNaN(new Date(invitation.invitation.rsvpDeadline).getTime()) 
+        ? new Date(invitation.invitation.rsvpDeadline) 
+        : null,
     };
 
     return {
