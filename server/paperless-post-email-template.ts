@@ -17,7 +17,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
   // Load the letter background image as base64
   let letterImageBase64 = '';
   try {
-    const imagePath = 'attached_assets/Figma/Save the date Clean/images/letterResurs 5-100.jpg';
+    const imagePath = 'attached_assets/Figma/Save the date Clean/images/letter.jpg';
     const imageBuffer = fs.readFileSync(imagePath);
     letterImageBase64 = imageBuffer.toString('base64');
   } catch (error) {
