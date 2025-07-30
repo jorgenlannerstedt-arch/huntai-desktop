@@ -177,8 +177,8 @@ Varmt välkommen!`}
         </button>
       </div>
       
-      {/* Footer section */}
-      <div className="footer-section">
+      {/* Host section - closer to buttons */}
+      <div className="host-section">
         <div className="message-sent-by">
           Meddelande skickat av:
         </div>
@@ -198,7 +198,10 @@ Varmt välkommen!`}
             </a>
           </div>
         </div>
-        
+      </div>
+      
+      {/* Footer section - logo and text at bottom */}
+      <div className="footer-section">
         {/* Huntbase logo */}
         <div className="huntbase-logo">
           <img src={huntbaseLogo} alt="Huntbase" />

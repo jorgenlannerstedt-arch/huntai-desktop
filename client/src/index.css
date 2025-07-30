@@ -971,6 +971,16 @@ h1, h2, h3, h4, h5, h6,
   transform: translateY(-1px);
 }
 
+.host-section {
+  position: absolute;
+  top: 780px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 800px;
+  z-index: 2;
+}
+
 .footer-section {
   position: absolute;
   bottom: 20px;
