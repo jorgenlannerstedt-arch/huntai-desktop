@@ -4,13 +4,69 @@ interface SimplifiedEmailData {
   huntTitle: string;
   huntDate: string;
   huntTime?: string;
+  endTime?: string;
   propertyName: string;
+  meetingPoint?: string;
   huntHosts?: Array<{ firstName: string; lastName: string }>;
   recipientName?: string;
   hostedUrl: string;
   creator?: any;
   rsvpDeadline?: string;
   letterImageBase64?: string;
+}
+
+// Function to generate ICS calendar content
+function generateICSContent(data: SimplifiedEmailData): string {
+  const now = new Date();
+  const dtStamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  
+  // Use hunt date or fallback to a future date
+  let startDate = new Date('2025-08-08T08:00:00');
+  if (data.huntDate && !isNaN(new Date(data.huntDate).getTime())) {
+    startDate = new Date(data.huntDate);
+    // Set default time if not specified
+    if (data.huntTime) {
+      const [hours, minutes] = data.huntTime.split(':');
+      startDate.setHours(parseInt(hours), parseInt(minutes));
+    } else {
+      startDate.setHours(8, 0); // Default 8:00 AM
+    }
+  }
+  
+  // End time (default 8 hours later if not specified)
+  let endDate = new Date(startDate);
+  if (data.endTime) {
+    const [hours, minutes] = data.endTime.split(':');
+    endDate = new Date(startDate);
+    endDate.setHours(parseInt(hours), parseInt(minutes));
+  } else {
+    endDate.setHours(startDate.getHours() + 8); // Default 8 hours duration
+  }
+  
+  const dtStart = startDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const dtEnd = endDate.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  
+  const summary = data.huntTitle || 'Jaktinbjudan';
+  const description = `Jakt på ${data.propertyName || 'jaktmark'}\\n\\nMötesplats: ${data.meetingPoint || 'Se inbjudan'}\\n\\nArrangör: ${data.huntHosts && data.huntHosts.length > 0 ? data.huntHosts.map(h => `${h.firstName} ${h.lastName}`).join(', ') : 'Fredrik & Marie'}`;
+  const location = data.meetingPoint || data.propertyName || 'Se inbjudan för detaljer';
+  
+  return `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Huntbase//Hunt Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hunt-${now.getTime()}@huntbase.se
+DTSTAMP:${dtStamp}
+DTSTART:${dtStart}
+DTEND:${dtEnd}
+SUMMARY:${summary}
+DESCRIPTION:${description}
+LOCATION:${location}
+STATUS:CONFIRMED
+SEQUENCE:0
+END:VEVENT
+END:VCALENDAR`;
 }
 
 export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
@@ -246,7 +302,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       margin: 0;
     }
 
-    .save-the-date-badge {
+    .save-the-date-button {
       background-color: rgba(249, 115, 21, 1);
       color: white;
       padding: 12px 24px;
@@ -256,6 +312,16 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       font-weight: 700;
       display: inline-block;
       margin-bottom: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      border: none;
+    }
+    
+    .save-the-date-button:hover {
+      background-color: rgba(234, 88, 12, 1);
+      color: white;
+      text-decoration: none;
     }
 
     .footer-section {
@@ -331,8 +397,10 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       <div class="hunt-title">${data.huntTitle}</div>
     </div>
 
-    <!-- Save the Date Badge -->
-    <div class="save-the-date-badge">Save the date</div>
+    <!-- Save the Date Button -->
+    <a href="data:text/calendar;charset=utf8,${encodeURIComponent(generateICSContent(data))}" 
+       download="${data.huntTitle ? data.huntTitle.replace(/[^a-zA-Z0-9]/g, '_') : 'Hunt'}_${formattedDate.replace(/\s+/g, '_')}.ics"
+       class="save-the-date-button">Save the date</a>
 
     <!-- Footer Section -->
     <div class="footer-section">
