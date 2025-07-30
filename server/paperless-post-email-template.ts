@@ -285,6 +285,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       font-size: 12px;
       color: #666;
       margin: 5px 0;
+      font-weight: bold;
     }
 
     .footer-signature {
