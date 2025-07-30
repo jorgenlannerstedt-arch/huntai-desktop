@@ -973,7 +973,7 @@ h1, h2, h3, h4, h5, h6,
 
 .host-section {
   position: absolute;
-  top: 780px;
+  top: 800px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
