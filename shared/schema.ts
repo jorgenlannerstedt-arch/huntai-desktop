@@ -1141,7 +1141,7 @@ export const huntInvitationRecipients = pgTable("hunt_invitation_recipients", {
   recipientRole: varchar("recipient_role").default("Skytt"), // Skytt, Hundförare, Drev
   userId: varchar("user_id").references(() => users.id), // If recipient is a registered user
   assignedStands: jsonb("assigned_stands"), // Array of {standName: string, description: string, day?: number}
-  status: varchar("status").default("pending"), // pending, accepted, declined, maybe
+  status: varchar("status").default("pending"), // pending, accepted, declined
   rsvpAt: timestamp("rsvp_at"),
   plusOnes: integer("plus_ones").default(0),
   specialRequests: text("special_requests"),

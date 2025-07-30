@@ -138,7 +138,6 @@ export default function HuntInvitations() {
       accepted: recipients.filter(r => r.status === "accepted").length,
       declined: recipients.filter(r => r.status === "declined").length,
       pending: recipients.filter(r => r.status === "pending").length,
-      maybe: recipients.filter(r => r.status === "maybe").length,
     };
     return counts;
   };
@@ -557,10 +556,6 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               <div className="flex items-center gap-1">
                 <div className="w-2 h-2 bg-red-500 rounded-full"></div>
                 <span>{rsvpCounts.declined} nej</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-                <span>{rsvpCounts.maybe} kanske</span>
               </div>
               <div className="flex items-center gap-1">
                 <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
