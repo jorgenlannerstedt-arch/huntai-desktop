@@ -1985,8 +1985,16 @@ export class DatabaseStorage implements IStorage {
     console.log("🔍 Storage: Raw invitation data:", invitation.invitation);
     console.log("🔍 Storage: huntDate from DB:", invitation.invitation.huntDate, "Type:", typeof invitation.invitation.huntDate);
 
-    return {
+    // Fix date parsing issues
+    const fixedInvitation = {
       ...invitation.invitation,
+      huntDate: invitation.invitation.huntDate ? new Date(invitation.invitation.huntDate) : null,
+      huntEndDate: invitation.invitation.huntEndDate ? new Date(invitation.invitation.huntEndDate) : null,
+      rsvpDeadline: invitation.invitation.rsvpDeadline ? new Date(invitation.invitation.rsvpDeadline) : null,
+    };
+
+    return {
+      ...fixedInvitation,
       recipients,
       creator: invitation.creator!,
       property: invitation.property || undefined,

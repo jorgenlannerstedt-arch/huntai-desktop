@@ -65,18 +65,35 @@ export default function HostedHuntInvitation() {
     );
   }
 
-  // Format date to Swedish format
-  const formatDate = (dateString: string | Date) => {
-    if (!dateString) return "Datum ej angivet";
+  // Format date to Swedish format with robust handling
+  const formatDate = (dateValue: any) => {
+    console.log('🔍 Formatting date:', dateValue, 'Type:', typeof dateValue);
+    
+    if (!dateValue) return "Datum ej angivet";
     
     let date: Date;
-    if (typeof dateString === 'string') {
-      date = new Date(dateString);
+    
+    // Handle different date formats
+    if (dateValue instanceof Date) {
+      date = dateValue;
+    } else if (typeof dateValue === 'string') {
+      date = new Date(dateValue);
+    } else if (typeof dateValue === 'object' && dateValue !== null) {
+      // Handle potential date-like objects
+      if (dateValue.getTime && typeof dateValue.getTime === 'function') {
+        date = dateValue;
+      } else {
+        return "Datum ej angivet";
+      }
     } else {
-      date = dateString;
+      return "Datum ej angivet";
     }
     
-    if (isNaN(date.getTime())) return "Datum ej angivet";
+    // Check if date is valid
+    if (isNaN(date.getTime())) {
+      console.log('🔍 Invalid date detected, returning fallback');
+      return "Datum ej angivet";
+    }
     
     const months = [
       "januari", "februari", "mars", "april", "maj", "juni",
@@ -101,7 +118,7 @@ export default function HostedHuntInvitation() {
       
       {/* Header image */}
       <img 
-        src={property?.backgroundImageUrl || "/save-the-date-images/img_0701-1-3.png"}
+        src={property?.backgroundImageUrl || invitation?.headerImageUrl || "/save-the-date-images/img_0701-1-3.png"}
         className="header-image" 
         alt="Hunting property"
       />
@@ -115,6 +132,15 @@ export default function HostedHuntInvitation() {
       <div className="main-date">
         {formatDate(invitation.huntDate)}
       </div>
+      
+      {/* Debug info for troubleshooting */}
+      {process.env.NODE_ENV === 'development' && (
+        <div style={{position: 'absolute', top: '10px', left: '10px', background: 'yellow', padding: '5px', fontSize: '12px', zIndex: 9999}}>
+          Debug: huntDate = {JSON.stringify(invitation?.huntDate)}<br/>
+          propertyId = {invitation?.propertyId}<br/>
+          property = {JSON.stringify(property)}
+        </div>
+      )}
       
       {/* Hunt title */}
       <div className="hunt-title">
@@ -153,8 +179,6 @@ Varmt välkommen!`}
       
       {/* Footer section */}
       <div className="footer-section">
-        <div className="footer-divider-top"></div>
-        
         {/* Huntbase logo */}
         <div className="huntbase-logo">
           <img src="/save-the-date-images/huntbase-logo.svg" alt="Huntbase" />
@@ -183,8 +207,6 @@ Varmt välkommen!`}
             </a>
           </div>
         </div>
-        
-        <div className="footer-divider-bottom"></div>
       </div>
       
       {/* Decorative birds */}
