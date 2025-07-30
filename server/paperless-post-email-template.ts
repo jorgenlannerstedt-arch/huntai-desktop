@@ -54,19 +54,21 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     }
   }
 
-  // Format RSVP deadline exactly as in Figma: "O.S.A senast 5 augusti"
-  let formattedRsvpDeadline = '';
+  // Format RSVP deadline exactly as in Figma: "OSA: 5 augusti 2025"
+  let formattedRsvpDeadline = 'OSA: 5 augusti 2025';
   if (data.rsvpDeadline) {
     try {
       const rsvpDate = new Date(data.rsvpDeadline);
       if (!isNaN(rsvpDate.getTime())) {
-        formattedRsvpDeadline = rsvpDate.toLocaleDateString('sv-SE', {
+        formattedRsvpDeadline = `OSA: ${rsvpDate.toLocaleDateString('sv-SE', {
           day: 'numeric',
-          month: 'long'
-        });
+          month: 'long',
+          year: 'numeric'
+        })}`;
       }
     } catch (error) {
       console.error('Error formatting RSVP deadline:', error);
+      formattedRsvpDeadline = 'OSA: 5 augusti 2025';
     }
   }
 
@@ -334,7 +336,7 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     <!-- Footer Section -->
     <div class="footer-section">
       <div class="host-info">${huntHostsNames}</div>
-      <div class="rsvp-info">O.S.A senast ${formattedRsvpDeadline}</div>
+      <div class="rsvp-info">${formattedRsvpDeadline}</div>
       
       <div class="footer-text">Meddelande skickat av: ${huntHostSignatures}</div>
       <div class="footer-signature">Inbjudan skapad i <a href="${data.hostedUrl}" style="color: #666; text-decoration: underline;">Huntbase</a></div>
