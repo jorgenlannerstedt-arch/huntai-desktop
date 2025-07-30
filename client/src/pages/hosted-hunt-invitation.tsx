@@ -23,6 +23,12 @@ export default function HostedHuntInvitation() {
     enabled: !!huntId
   });
 
+  // Fetch property data for header image
+  const { data: property } = useQuery({
+    queryKey: ['/api/properties', invitation?.propertyId],
+    enabled: !!invitation?.propertyId
+  });
+
   const handleRSVP = async (response: 'accepted' | 'declined') => {
     try {
       const res = await fetch(`/api/hunt-invitations/${huntId}/rsvp`, {
@@ -60,9 +66,16 @@ export default function HostedHuntInvitation() {
   }
 
   // Format date to Swedish format
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString: string | Date) => {
     if (!dateString) return "Datum ej angivet";
-    const date = new Date(dateString);
+    
+    let date: Date;
+    if (typeof dateString === 'string') {
+      date = new Date(dateString);
+    } else {
+      date = dateString;
+    }
+    
     if (isNaN(date.getTime())) return "Datum ej angivet";
     
     const months = [
@@ -88,7 +101,7 @@ export default function HostedHuntInvitation() {
       
       {/* Header image */}
       <img 
-        src="/save-the-date-images/img_0701-1-3.png" 
+        src={property?.backgroundImageUrl || "/save-the-date-images/img_0701-1-3.png"}
         className="header-image" 
         alt="Hunting property"
       />
@@ -144,7 +157,7 @@ Varmt välkommen!`}
         
         {/* Huntbase logo */}
         <div className="huntbase-logo">
-          <img src="/Huntbase_liggande.svg" alt="Huntbase" />
+          <img src="/save-the-date-images/huntbase-logo.svg" alt="Huntbase" />
         </div>
         
         <div className="footer-text">
