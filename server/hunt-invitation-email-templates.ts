@@ -713,6 +713,44 @@ export function generateHuntInvitationText(data: HuntInvitationData): string {
   const huntEndDate = data.huntEndDate ? new Date(data.huntEndDate) : null;
   const formattedEndDate = huntEndDate && !isNaN(huntEndDate.getTime()) ? huntEndDate.toLocaleDateString('sv-SE') : null;
   
+  // Save the Date text template
+  if (data.invitationType === 'save-the-date') {
+    // Format hunt hosts for Save the Date
+    const huntHostsText = data.huntHosts && data.huntHosts.length > 0 
+      ? data.huntHosts.map(host => 
+          `${host.firstName} ${host.lastName}\n` +
+          (host.phone ? `Telefon: ${host.phone}\n` : '') +
+          (host.email ? `E-post: ${host.email}\n` : '')
+        ).join('\n')
+      : '';
+
+    const huntHostSignatures = data.huntHosts && data.huntHosts.length > 0
+      ? data.huntHosts.map(host => host.firstName).join(' & ')
+      : '';
+
+    return `Save the date
+
+Hej ${data.recipientName}!
+
+Du är härmed inbjuden till ${data.huntTitle} på ${data.propertyName}.
+
+Länk till jaktsidan: ${data.rsvpLink || ''}
+
+Datum: ${formattedDate}
+
+JAKTVÄRD:
+${huntHostsText}
+
+SAVE THE DATE:
+Mer detaljerad information följer närmare jaktdatumet.
+
+Hälsningar 
+${huntHostSignatures}
+
+Huntbase - Ditt digitala jaktverktyg`;
+  }
+  
+  // Full invitation text template (existing logic)
   return `
 ${data.huntTitle}
 ${data.propertyName}
@@ -721,20 +759,11 @@ Hej ${data.recipientName}!
 
 Du är härmed inbjuden till ${data.huntTitle} på ${data.propertyName}. Vi ser fram emot att jaga tillsammans med dig!
 
-${data.invitationType === 'save-the-date' ? 'VIKTIG INFORMATION:' : 'JAKTDETALJER:'}
-Datum: ${formattedDate}${data.invitationType !== 'save-the-date' && formattedEndDate ? ` - ${formattedEndDate}` : ''}${data.invitationType !== 'save-the-date' ? `
+JAKTDETALJER:
+Datum: ${formattedDate}${formattedEndDate ? ` - ${formattedEndDate}` : ''}
 Tid: ${data.huntTime} - ${data.endTime}
-Mötesplats: ${data.meetingPoint}` : ''}
+Mötesplats: ${data.meetingPoint}
 
-${data.invitationType === 'save-the-date' ? `
-${data.huntHosts && data.huntHosts.length > 0 ? `
-JAKTVÄRD:
-${data.huntHosts.map(host => `${host.firstName} ${host.lastName}${host.phone ? `\nTelefon: ${host.phone}` : ''}${host.email ? `\nE-post: ${host.email}` : ''}`).join('\n\n')}
-
-` : ''}
-SAVE THE DATE:
-Mer detaljerad information följer närmare jaktdatumet.
-` : `
 TILLÅTET VILT:
 ${data.allowedAnimals.join(', ')}
 
@@ -747,14 +776,11 @@ ${data.securityDetails ? `
 VIKTIGA SÄKERHETSREGLER:
 ${data.securityDetails}
 ` : ''}
-`}
 
-${data.invitationType !== 'save-the-date' ? `
 JAKTLEDARE:
 ${data.huntLeaderName}
 Telefon: ${data.huntLeaderPhone}
 E-post: ${data.huntLeaderEmail}
-` : ''}
 
 ${data.rsvpLink ? `
 SVARA PÅ INBJUDAN:
@@ -764,6 +790,5 @@ ${data.rsvpDeadline ? `Svara senast: ${new Date(data.rsvpDeadline).toLocaleDateS
 
 Vi ser fram emot en säker och framgångsrik jakt tillsammans!
 
-Huntbase - Ditt digitala jaktverktyg
-`;
+Huntbase - Ditt digitala jaktverktyg`;
 }
