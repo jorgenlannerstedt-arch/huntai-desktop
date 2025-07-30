@@ -826,7 +826,7 @@ h1, h2, h3, h4, h5, h6,
 .save-the-date-container {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: 1200px;
   max-width: 1200px;
   margin: 0 auto;
   background-color: rgba(255, 255, 255, 1);
@@ -920,7 +920,7 @@ h1, h2, h3, h4, h5, h6,
   top: 490px;
   left: 50%;
   transform: translateX(-50%);
-  width: 200px;
+  width: 400px;
   height: 1px;
   background-color: rgba(0, 0, 0, 0.3);
   z-index: 2;
@@ -928,7 +928,7 @@ h1, h2, h3, h4, h5, h6,
 
 .hunt-description {
   position: absolute;
-  top: 540px;
+  top: 580px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 80px);
@@ -945,7 +945,7 @@ h1, h2, h3, h4, h5, h6,
 
 .action-buttons {
   position: absolute;
-  top: 760px;
+  top: 800px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -973,7 +973,7 @@ h1, h2, h3, h4, h5, h6,
 
 .footer-section {
   position: absolute;
-  bottom: 20px;
+  top: 880px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
@@ -1060,16 +1060,16 @@ h1, h2, h3, h4, h5, h6,
 
 
 .decorative-birds {
-  position: absolute;
-  bottom: 80px;
+  position: fixed;
+  bottom: 20px;
   left: 20px;
-  z-index: 1;
+  z-index: -1;
 }
 
 .decorative-birds img {
   width: auto;
-  height: 400px;
-  opacity: 0.8;
+  height: 500px;
+  opacity: 0.6;
 }
 
 /* Responsive adjustments */
