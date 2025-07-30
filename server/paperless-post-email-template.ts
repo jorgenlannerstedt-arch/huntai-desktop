@@ -303,8 +303,8 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     }
 
     .save-the-date-button {
-      background-color: rgba(249, 115, 21, 1);
-      color: white;
+      background-color: #e5e5e5;
+      color: #555;
       padding: 12px 24px;
       border-radius: 25px;
       font-family: var(--font-family-georgia);
@@ -319,8 +319,8 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
     }
     
     .save-the-date-button:hover {
-      background-color: rgba(234, 88, 12, 1);
-      color: white;
+      background-color: #d0d0d0;
+      color: #333;
       text-decoration: none;
     }
 
