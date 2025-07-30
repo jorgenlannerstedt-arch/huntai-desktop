@@ -816,4 +816,297 @@ h1, h2, h3, h4, h5, h6,
   }
 }
 
+/* Save the Date Page Styling - Based on Precise Figma Design */
+@import url('https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&display=swap');
+
+.font-georgia {
+  font-family: 'Georgia', serif;
+}
+
+.save-the-date-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 1);
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.background-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 243, 1);
+  z-index: 0;
+}
+
+.header-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.save-the-date-badge {
+  position: absolute;
+  top: 260px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(249, 115, 21, 1);
+  border-radius: 20px;
+  padding: 8px 24px;
+  z-index: 2;
+}
+
+.save-the-date-text {
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 14px;
+  letter-spacing: 0.17em;
+  color: rgba(255, 255, 255, 1);
+  text-transform: uppercase;
+}
+
+.main-date {
+  position: absolute;
+  top: 320px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 43px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.hunt-title {
+  position: absolute;
+  top: 380px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 29px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.host-name {
+  position: absolute;
+  top: 420px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 19px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.hunt-description {
+  position: absolute;
+  top: 460px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 80px);
+  max-width: 600px;
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 24px;
+  line-height: 31px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+  white-space: pre-line;
+  z-index: 2;
+}
+
+.action-buttons {
+  position: absolute;
+  top: 620px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 2;
+}
+
+.action-button {
+  background-color: rgba(249, 115, 21, 1);
+  border-radius: 20px;
+  border: none;
+  padding: 12px 24px;
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  background-color: rgba(234, 88, 12, 1);
+  transform: translateY(-1px);
+}
+
+.footer-section {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 800px;
+  z-index: 2;
+}
+
+.footer-divider-top {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(227, 227, 227, 1);
+  margin-bottom: 20px;
+}
+
+.huntbase-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.huntbase-logo img {
+  height: 28px;
+  width: auto;
+}
+
+.footer-text {
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+  text-decoration: underline;
+  margin-bottom: 15px;
+}
+
+.message-sent-by {
+  font-family: 'Georgia', serif;
+  font-weight: normal;
+  font-size: 17px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.host-signatures {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.host-signature {
+  font-family: 'Georgia', serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 1);
+  text-align: center;
+}
+
+.footer-divider-bottom {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(227, 227, 227, 1);
+}
+
+.decorative-birds {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1;
+}
+
+.decorative-birds img {
+  width: auto;
+  height: 150px;
+  opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .save-the-date-container {
+    padding: 0 16px;
+  }
+  
+  .main-date {
+    font-size: 32px;
+    top: 300px;
+  }
+  
+  .hunt-title {
+    font-size: 24px;
+    top: 350px;
+  }
+  
+  .host-name {
+    font-size: 17px;
+    top: 390px;
+  }
+  
+  .hunt-description {
+    font-size: 20px;
+    line-height: 28px;
+    top: 430px;
+    width: calc(100% - 40px);
+  }
+  
+  .action-buttons {
+    top: 580px;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .action-button {
+    width: 200px;
+  }
+  
+  .footer-section {
+    bottom: 60px;
+    width: calc(100% - 20px);
+  }
+  
+  .host-signatures {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .decorative-birds {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hunt-description {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  
+  .action-button {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
 
