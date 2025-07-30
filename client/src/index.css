@@ -903,7 +903,7 @@ h1, h2, h3, h4, h5, h6,
 
 .host-name {
   position: absolute;
-  top: 460px;
+  top: 480px;
   left: 50%;
   transform: translateX(-50%);
   font-family: 'Georgia', serif;
@@ -917,7 +917,7 @@ h1, h2, h3, h4, h5, h6,
 
 .host-divider {
   position: absolute;
-  top: 490px;
+  top: 510px;
   left: 50%;
   transform: translateX(-50%);
   width: 400px;
@@ -990,7 +990,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .huntbase-logo img {
-  height: 28px;
+  height: 40px;
   width: auto;
 }
 
@@ -1060,8 +1060,8 @@ h1, h2, h3, h4, h5, h6,
 
 
 .decorative-birds {
-  position: fixed;
-  bottom: 20px;
+  position: absolute;
+  bottom: 50px;
   left: 20px;
   z-index: -1;
 }
