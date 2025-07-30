@@ -1313,8 +1313,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
             </CardContent>
           </Card>
 
-          {/* Property Selection - Only show in full invitation mode */}
-          {invitationType === 'full' && (
+          {/* Property Selection - Show in both Save the Date and full invitation modes */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
@@ -1349,7 +1348,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               />
             </CardContent>
           </Card>
-          )}
 
           {/* Location and Meeting - Only show in full invitation mode */}
           {invitationType === 'full' && (
