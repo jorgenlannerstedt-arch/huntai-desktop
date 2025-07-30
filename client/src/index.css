@@ -945,7 +945,7 @@ h1, h2, h3, h4, h5, h6,
 
 .action-buttons {
   position: absolute;
-  top: 650px;
+  top: 720px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
