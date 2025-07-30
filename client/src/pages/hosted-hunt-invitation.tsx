@@ -175,15 +175,6 @@ Varmt välkommen!`}
       
       {/* Footer section */}
       <div className="footer-section">
-        {/* Huntbase logo */}
-        <div className="huntbase-logo">
-          <img src="/save-the-date-images/huntbase-logo.svg" alt="Huntbase" />
-        </div>
-        
-        <div className="footer-text">
-          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
-        </div>
-        
         <div className="message-sent-by">
           Meddelande skickat av:
         </div>
@@ -202,6 +193,15 @@ Varmt välkommen!`}
               Marie Wallenberg Olsson
             </a>
           </div>
+        </div>
+        
+        {/* Huntbase logo */}
+        <div className="huntbase-logo">
+          <img src="/save-the-date-images/Huntbase_liggande.svg" alt="Huntbase" />
+        </div>
+        
+        <div className="footer-text">
+          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
         </div>
       </div>
       
