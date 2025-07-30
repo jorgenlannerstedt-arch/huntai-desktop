@@ -858,9 +858,9 @@ h1, h2, h3, h4, h5, h6,
   top: 260px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(249, 115, 21, 1);
-  border-radius: 20px;
-  padding: 8px 24px;
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
   z-index: 2;
 }
 
@@ -869,7 +869,7 @@ h1, h2, h3, h4, h5, h6,
   font-weight: normal;
   font-size: 14px;
   letter-spacing: 0.17em;
-  color: rgba(255, 255, 255, 1);
+  color: rgba(0, 0, 0, 1);
   text-transform: uppercase;
 }
 
@@ -924,8 +924,8 @@ h1, h2, h3, h4, h5, h6,
   max-width: 600px;
   font-family: 'Georgia', serif;
   font-weight: normal;
-  font-size: 24px;
-  line-height: 31px;
+  font-size: 18px;
+  line-height: 26px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
   white-space: pre-line;
@@ -934,7 +934,7 @@ h1, h2, h3, h4, h5, h6,
 
 .action-buttons {
   position: absolute;
-  top: 620px;
+  top: 680px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -962,7 +962,7 @@ h1, h2, h3, h4, h5, h6,
 
 .footer-section {
   position: absolute;
-  bottom: 80px;
+  bottom: 180px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
@@ -995,8 +995,16 @@ h1, h2, h3, h4, h5, h6,
   line-height: 22px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
-  text-decoration: underline;
   margin-bottom: 15px;
+}
+
+.footer-link {
+  text-decoration: underline;
+  color: rgba(0, 0, 0, 1);
+}
+
+.footer-link:hover {
+  color: rgba(249, 115, 21, 1);
 }
 
 .message-sent-by {
@@ -1017,12 +1025,30 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .host-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
   font-family: 'Georgia', serif;
   font-weight: 700;
   font-size: 17px;
   line-height: 22px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
+}
+
+.mail-icon {
+  color: rgba(0, 0, 0, 1);
+}
+
+.host-email-link {
+  color: rgba(0, 0, 0, 1);
+  text-decoration: none;
+}
+
+.host-email-link:hover {
+  color: rgba(249, 115, 21, 1);
+  text-decoration: underline;
 }
 
 .footer-divider-bottom {
@@ -1073,7 +1099,7 @@ h1, h2, h3, h4, h5, h6,
   }
   
   .action-buttons {
-    top: 580px;
+    top: 640px;
     flex-direction: column;
     align-items: center;
     gap: 15px;
@@ -1084,7 +1110,7 @@ h1, h2, h3, h4, h5, h6,
   }
   
   .footer-section {
-    bottom: 60px;
+    bottom: 160px;
     width: calc(100% - 20px);
   }
   

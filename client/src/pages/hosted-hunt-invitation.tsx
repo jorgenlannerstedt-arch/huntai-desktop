@@ -1,6 +1,7 @@
 import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { Mail } from "lucide-react";
 
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
@@ -92,7 +93,7 @@ export default function HostedHuntInvitation() {
         alt="Hunting property"
       />
       
-      {/* SAVE THE DATE badge */}
+      {/* SAVE THE DATE text only (no button) */}
       <div className="save-the-date-badge">
         <span className="save-the-date-text">SAVE THE DATE</span>
       </div>
@@ -143,24 +144,30 @@ Varmt välkommen!`}
         
         {/* Huntbase logo */}
         <div className="huntbase-logo">
-          <img src="/save-the-date-images/Huntbase_liggande.svg" alt="Huntbase" />
+          <img src="/Huntbase_liggande.svg" alt="Huntbase" />
         </div>
         
         <div className="footer-text">
-          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på www.huntbase.se
+          Inbjudan skapad i Huntbase. Registrera dig gärna innan jakten på <a href="https://www.huntbase.se" target="_blank" rel="noopener noreferrer" className="footer-link">www.huntbase.se</a>
         </div>
         
         <div className="message-sent-by">
           Meddelande skickat av:
         </div>
         
-        {/* Host signatures */}
+        {/* Host signatures with mail icons and links */}
         <div className="host-signatures">
           <div className="host-signature">
-            Fredrik Wallenberg
+            <Mail className="mail-icon" size={16} />
+            <a href="mailto:fredrik.wallenberg@example.com" className="host-email-link">
+              Fredrik Wallenberg
+            </a>
           </div>
           <div className="host-signature">
-            Marie Wallenberg Olsson
+            <Mail className="mail-icon" size={16} />
+            <a href="mailto:marie.wallenberg@example.com" className="host-email-link">
+              Marie Wallenberg Olsson
+            </a>
           </div>
         </div>
         
