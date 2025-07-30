@@ -126,7 +126,7 @@ export default function HostedHuntInvitation() {
         alt="Hunting property"
       />
       
-      {/* SAVE THE DATE text only (no button) */}
+      {/* SAVE THE DATE text positioned below image */}
       <div className="save-the-date-badge">
         <span className="save-the-date-text">SAVE THE DATE</span>
       </div>
