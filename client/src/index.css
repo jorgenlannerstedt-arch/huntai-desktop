@@ -983,7 +983,7 @@ h1, h2, h3, h4, h5, h6,
 
 .footer-section {
   position: absolute;
-  bottom: 20px;
+  top: 880px;
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 40px);
@@ -996,7 +996,7 @@ h1, h2, h3, h4, h5, h6,
 .huntbase-logo {
   display: flex;
   justify-content: center;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
 }
 
 .huntbase-logo img {
@@ -1007,8 +1007,8 @@ h1, h2, h3, h4, h5, h6,
 .footer-text {
   font-family: 'Georgia', serif;
   font-weight: normal;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 12px;
+  line-height: 18px;
   color: rgba(0, 0, 0, 1);
   text-align: center;
   margin-bottom: 15px;
