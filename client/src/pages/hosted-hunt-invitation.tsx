@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail } from "lucide-react";
 import birdsImage from "@assets/Figma/ Web Save date/images/image-1-40.png";
+import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
 
 export default function HostedHuntInvitation() {
   const { huntId } = useParams<{ huntId: string }>();
@@ -200,7 +201,7 @@ Varmt välkommen!`}
         
         {/* Huntbase logo */}
         <div className="huntbase-logo">
-          <img src="/save-the-date-images/Huntbase_liggande.svg" alt="Huntbase" />
+          <img src={huntbaseLogo} alt="Huntbase" />
         </div>
         
         <div className="footer-text">
