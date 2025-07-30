@@ -2,7 +2,7 @@ import { useParams, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Mail } from "lucide-react";
-import birdsImage from "@assets/Figma/ Web Save date/images/image-1-40.png";
+import birdsImage from "@assets/Figma/ Web Save date/images/bigbird.jpg";
 import huntbaseLogo from "@assets/Figma/Huntbase_liggande.svg";
 
 export default function HostedHuntInvitation() {
