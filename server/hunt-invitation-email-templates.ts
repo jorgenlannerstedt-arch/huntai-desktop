@@ -732,9 +732,7 @@ export function generateHuntInvitationText(data: HuntInvitationData): string {
 
 Hej ${data.recipientName}!
 
-Du är härmed inbjuden till ${data.huntTitle} på ${data.propertyName}.
-
-Länk till jaktsidan: ${data.rsvpLink || ''}
+Du är härmed inbjuden till ${data.huntTitle}.
 
 Datum: ${formattedDate}
 
@@ -747,7 +745,7 @@ Mer detaljerad information följer närmare jaktdatumet.
 Hälsningar 
 ${huntHostSignatures}
 
-Huntbase - Ditt digitala jaktverktyg`;
+www.huntbase.se - Ditt digitala jaktverktyg`;
   }
   
   // Full invitation text template (existing logic)
