@@ -150,6 +150,9 @@ export default function HostedHuntInvitation() {
           : 'Jörgen Lannerstedt'}
       </div>
       
+      {/* Divider line under host name */}
+      <div className="host-divider"></div>
+      
       {/* Description */}
       <div className="hunt-description">
         {invitation.description || `Vi hoppas att få se dig på som gäst på klövviltsjakt på Bergviks gård. Vi planerar välkomstmiddag på kvällen och jakt med kula hela dagen efter. Under jakten bjuds på lunch.
