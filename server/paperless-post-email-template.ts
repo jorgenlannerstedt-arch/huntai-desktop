@@ -210,6 +210,15 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
       color: #333;
       text-align: center;
       margin: 0;
+      font-weight: normal;
+    }
+
+    .preview-text {
+      font-weight: normal;
+    }
+
+    .actual-name {
+      font-weight: bold;
     }
 
     .hunt-details {
@@ -310,7 +319,9 @@ export function generateCleanEmailHTML(data: SimplifiedEmailData): string {
 
     <!-- Letter with Recipient Name -->
     <div class="letter-container">
-      <h1 class="recipient-name">${recipientDisplayName}</h1>
+      <h1 class="recipient-name">
+        <span class="preview-text">Förhandsgranskning</span> <span class="actual-name">Jörgen Lannerstedt</span>
+      </h1>
     </div>
 
     <!-- Hunt Details -->

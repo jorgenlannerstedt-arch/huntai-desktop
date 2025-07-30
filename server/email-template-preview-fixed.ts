@@ -45,7 +45,7 @@ export function generateEmailPreviewHTML(huntInvitationData: any, invitationType
     endTime: huntInvitationData.endTime || '16:00',
     propertyName: huntInvitationData.propertyName || 'Jaktmark',
     meetingPoint: huntInvitationData.meetingPoint || 'Huvudentrén',
-    recipientName: 'Förhandsgranskning',
+    recipientName: 'Förhandsgranskning Jörgen Lannerstedt',
     recipientFirstName: 'Förnamn',
     recipientLastName: 'Efternamn',
     huntLeaderName: huntInvitationData.huntLeaderName || 'Jaktledaren',
