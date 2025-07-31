@@ -1215,24 +1215,107 @@ export default function MapboxHuntingMap({
         // Make selected pass bigger
         const markerSizeObj = isSelectedPass ? { width: 32, height: 40, fontSize: '12px' } : { width: 24, height: 30, fontSize: '10px' };
         
-        passMarkerElement.innerHTML = `
-          <div style="display: flex; flex-direction: column; align-items: center;">
-            <svg width="${markerSizeObj.width}" height="${markerSizeObj.height}" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));">
-              <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
-              <circle cx="12" cy="9" r="3" fill="white"/>
-            </svg>
+        // Create different marker types based on standType
+        let markerContent = '';
+        
+        if (stand.standType === 'parking') {
+          // Blue parking marker with white "P"
+          markerContent = `
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <div style="
+                width: 20px;
+                height: 20px;
+                background: #2563eb;
+                border: 2px solid white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                color: white;
+                font-size: 12px;
+                font-weight: bold;
+                font-family: Arial, sans-serif;
+              ">P</div>
+              <div style="
+                color: white;
+                font-family: 'Rockwell', serif;
+                font-size: ${markerSizeObj.fontSize};
+                font-weight: bold;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+                white-space: nowrap;
+                text-align: center;
+                margin-top: 2px;
+              ">${stand.name}</div>
+            </div>
+          `;
+        } else if (stand.standType === 'gathering_place') {
+          // Brown gathering place marker with house icon
+          markerContent = `
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <div style="
+                width: 20px;
+                height: 20px;
+                background: #8b6f47;
+                border: 2px solid white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+                color: white;
+                font-size: 10px;
+              ">🏠</div>
+              <div style="
+                color: white;
+                font-family: 'Rockwell', serif;
+                font-size: ${markerSizeObj.fontSize};
+                font-weight: bold;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+                white-space: nowrap;
+                text-align: center;
+                margin-top: 2px;
+              ">${stand.name}</div>
+            </div>
+          `;
+        } else if (stand.standType === 'sub_area') {
+          // Såt area label
+          markerContent = `
             <div style="
-              color: white;
-              font-family: 'Rockwell', serif;
-              font-size: ${markerSizeObj.fontSize};
-              font-weight: bold;
-              text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+              background: rgba(255, 255, 255, 0.9);
+              border: 1px solid #ccc;
+              border-radius: 8px;
+              padding: 4px 8px;
+              font-size: 12px;
+              font-weight: 500;
+              color: #666;
+              box-shadow: 0 1px 3px rgba(0,0,0,0.1);
               white-space: nowrap;
-              text-align: center;
-              margin-top: -2px;
             ">${stand.name}</div>
-          </div>
-        `;
+          `;
+        } else {
+          // Default hunting stand marker
+          markerContent = `
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <svg width="${markerSizeObj.width}" height="${markerSizeObj.height}" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2Z" fill="${markerColor}" stroke="white" stroke-width="2"/>
+                <circle cx="12" cy="9" r="3" fill="white"/>
+              </svg>
+              <div style="
+                color: white;
+                font-family: 'Rockwell', serif;
+                font-size: ${markerSizeObj.fontSize};
+                font-weight: bold;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+                white-space: nowrap;
+                text-align: center;
+                margin-top: -2px;
+              ">${stand.name}</div>
+            </div>
+          `;
+        }
+        
+        passMarkerElement.innerHTML = markerContent;
 
         // Add click handler for pass selection
         if (onPassClick) {
