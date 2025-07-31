@@ -96,7 +96,7 @@ const getHuntingStandIcon = (standType: string) => {
       });
     
     case 'gathering_place':
-      // Campfire icon for gathering places
+      // House icon for gathering places
       return new L.DivIcon({
         className: 'gathering-place-marker',
         html: `<div style="
@@ -111,7 +111,7 @@ const getHuntingStandIcon = (standType: string) => {
           box-shadow: 0 2px 4px rgba(0,0,0,0.2);
           color: white;
           font-size: 14px;
-        ">🔥</div>`,
+        ">🏠</div>`,
         iconSize: [28, 28],
         iconAnchor: [14, 14]
       });
@@ -2102,7 +2102,7 @@ export default function PropertyDetailPage() {
             <div className="space-y-4">
               <div className="text-sm text-gray-600">
                 Importera WeHunt GPX-fil med jaktområden och jaktpass. Såt-områden visas som text, 
-                samligsplatser som 🔥 och jaktpass som mål-ikoner.
+                samlingsplatser som 🏠 och jaktpass som mål-ikoner.
               </div>
               <div>
                 <Label htmlFor="gpx-file">GPX-fil från WeHunt</Label>
