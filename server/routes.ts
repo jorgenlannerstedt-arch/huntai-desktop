@@ -2189,13 +2189,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         return res.status(404).json({ message: "Hunt invitation not found" });
       }
 
-      // For demo purposes, use property ID 47 (Bergvik) directly
-      const propertyId = 47;
+      // Use property ID 54 which has the GPX import data with parking markers
+      const propertyId = 54;
       
       // Get hunting stands for this property
       const stands = await storage.getPropertyStands(propertyId);
       
-      console.log('🔧 Mobile hunting stands endpoint returned:', stands.length, 'stands');
+      console.log('🔧 Mobile hunting stands endpoint returned:', stands.length, 'stands for property', propertyId);
       res.json(stands);
     } catch (error) {
       console.error("Error fetching mobile hunting stands:", error);
@@ -5268,9 +5268,10 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
   // Mobile hunting stands endpoint (bypasses normal authentication)
   app.get('/api/mobile-hunt/:huntId/hunting-stands', isMobileAuthenticated, async (req: any, res) => {
     try {
-      // For mobile hunt, we use property 47 (Bergvik) for testing
-      const propertyId = 47;
+      // Use property 54 which has the GPX import data with parking markers
+      const propertyId = 54;
       const stands = await storage.getPropertyStands(propertyId);
+      console.log('🔧 Mobile hunting stands endpoint returned:', stands.length, 'stands for property', propertyId);
       res.json(stands);
     } catch (error) {
       console.error("Error fetching mobile hunting stands:", error);
