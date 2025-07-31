@@ -1195,16 +1195,9 @@ export default function MapboxHuntingMap({
         // Show selected pass in pass selection mode
         if (selectedPassName && stand.name === selectedPassName) return true;
         
-        // Limit regular hunting stands for performance - show only nearby ones
+        // Show all regular hunting stands (no limits)
         if (!(stand as any).standType || ((stand as any).standType && (stand as any).standType === 'pass')) {
-          // Only show hunting stands within reasonable distance from current location or assigned passes
-          // For now, limit to first 50 hunting stands to improve performance
-          const huntingStandsCount = allHuntingStands.filter(s => !(s as any).standType || ((s as any).standType && (s as any).standType === 'pass')).length;
-          if (huntingStandsCount > 50) {
-            // Show only assigned passes and nearby stands for performance
-            return allAssignedPasses?.some(pass => pass.standName === stand.name) || false;
-          }
-          return true;
+          return true; // Show all hunting stands when eye button is enabled
         }
         
         return false;
@@ -1212,7 +1205,12 @@ export default function MapboxHuntingMap({
       
       // Performance: Reduced logging - only log when count changes significantly
       if (standsToShow.length !== previousStandCount.current) {
-        console.log('🎯 Filtered to', standsToShow.length, 'relevant stands from', allHuntingStands.length, 'total');
+        console.log('🎯 Showing', standsToShow.length, 'markers (', 
+          standsToShow.filter(s => s.name === passName).length, 'navigation,',
+          standsToShow.filter(s => allAssignedPasses?.some(p => p.standName === s.name)).length, 'assigned,',
+          standsToShow.filter(s => (s as any).standType).length, 'waypoints,',
+          standsToShow.filter(s => !(s as any).standType).length, 'regular)'
+        );
         previousStandCount.current = standsToShow.length;
       }
       
