@@ -1192,7 +1192,13 @@ export default function PropertyDetailPage() {
                                 title: "Namn uppdaterat",
                                 description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
                               });
+                              // Invalidate all related caches to ensure name update appears everywhere
                               queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
+                              queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+                              queryClient.invalidateQueries({ queryKey: ['/api/property-background'] });
+                              // Force refetch by clearing cache completely for properties
+                              queryClient.removeQueries({ queryKey: ['/api/properties'] });
+                              queryClient.refetchQueries({ queryKey: ['/api/properties'] });
                               setEditingPropertyName(false);
                             }).catch(() => {
                               toast({
@@ -1228,9 +1234,13 @@ export default function PropertyDetailPage() {
                               title: "Namn uppdaterat",
                               description: `Jaktmarkens namn ändrat till "${newPropertyName.trim()}"`,
                             });
-                            // Invalidate both specific property and properties list for hunt references
+                            // Invalidate all related caches to ensure name update appears everywhere
                             queryClient.invalidateQueries({ queryKey: ['/api/properties', params?.id] });
                             queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+                            queryClient.invalidateQueries({ queryKey: ['/api/property-background'] });
+                            // Force refetch by clearing cache completely for properties
+                            queryClient.removeQueries({ queryKey: ['/api/properties'] });
+                            queryClient.refetchQueries({ queryKey: ['/api/properties'] });
                             setEditingPropertyName(false);
                           }).catch(() => {
                             toast({
