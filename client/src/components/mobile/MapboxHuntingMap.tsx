@@ -864,6 +864,15 @@ export default function MapboxHuntingMap({
         // console.log('Map loaded - adding initial data');
         setMapLoaded(true);
         
+        // Close popup when clicking on empty map areas (not on markers)
+        map.current!.on('click', (e) => {
+          // Only close popup if not clicking on a marker
+          if (currentPopupRef.current && !e.originalEvent.target?.closest('.mapboxgl-marker')) {
+            currentPopupRef.current.remove();
+            currentPopupRef.current = null;
+          }
+        });
+        
         // Add Bergvik property data ONCE on load
         if (map.current) {
           addPropertyToMap(bergvikProperty);
