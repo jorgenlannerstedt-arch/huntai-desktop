@@ -102,14 +102,14 @@ const getHuntingStandIcon = (standType: string) => {
         html: `<div style="
           width: 16px;
           height: 16px;
-          background: #d4a574;
-          border: 2px solid white;
+          background: white;
+          border: 2px solid #666;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-          color: white;
+          color: #666;
           font-size: 8px;
         ">🏠</div>`,
         iconSize: [16, 16],
