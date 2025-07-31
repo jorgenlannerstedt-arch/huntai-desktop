@@ -1328,10 +1328,18 @@ export default function MapboxHuntingMap({
 
         const marker = new mapboxgl.Marker(passMarkerElement)
           .setLngLat([stand.longitude, stand.latitude])
-          .setPopup(new mapboxgl.Popup().setHTML(`
+          .setPopup(new mapboxgl.Popup({ 
+            offset: 25, // Push popup away from marker
+            closeButton: true,
+            closeOnClick: false,
+            className: 'hunting-stand-popup'
+          }).setHTML(`
             <div class="p-2">
               <div class="font-bold">${stand.name}</div>
               <div class="text-sm text-gray-600">${stand.description || 'Hunting stand'}</div>
+              ${stand.standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
+              ${stand.standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
+              ${stand.standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
               ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
             </div>
           `))

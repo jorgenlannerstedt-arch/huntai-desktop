@@ -170,6 +170,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Mapbox popup z-index fix - ensure popups appear above markers */
+.mapboxgl-popup {
+  z-index: 10000 !important;
+}
+
+.mapboxgl-popup-content {
+  z-index: 10001 !important;
+  background: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  max-width: 200px !important;
+}
+
+.hunting-stand-popup .mapboxgl-popup-content {
+  padding: 0 !important;
+}
+
+.hunting-stand-popup .mapboxgl-popup-tip {
+  border-top-color: white !important;
+}
+
 @keyframes textPulse {
   0%, 100% {
     opacity: 1;
