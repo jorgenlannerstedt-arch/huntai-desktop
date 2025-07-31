@@ -1,6 +1,5 @@
 import { createRoot } from "react-dom/client";
 import TestApp from "./TestApp";
-import "./index.css";
 
 try {
   console.log('main.tsx: Starting app...');
