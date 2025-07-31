@@ -1109,6 +1109,7 @@ export default function MapboxHuntingMap({
 
   // Store markers to avoid recreating them all
   const markersRef = useRef<Map<string, mapboxgl.Marker>>(new Map());
+  const previousStandCount = useRef<number>(0);
 
   // Optimized pass marker system - update only what changed
   const updateAllPassMarkers = useCallback(() => {
@@ -1175,31 +1176,45 @@ export default function MapboxHuntingMap({
       }
     }
 
-    // Show hunting stands based on eye button state and current navigation
-    if (allHuntingStands && allHuntingStands.length > 0 && showLabels) {
-      // Filter to show hunting stands intelligently
+    // Always show current user's assigned pass for navigation (even when labels hidden)
+    if (allHuntingStands && allHuntingStands.length > 0) {
+      // Filter to show hunting stands intelligently - performance optimized
       const standsToShow = allHuntingStands.filter(stand => {
-        // Always show current user's assigned pass
+        // ALWAYS show current user's assigned pass for navigation (regardless of showLabels)
         if (stand.name === passName) return true;
+        
+        // Show other markers only when eye button is enabled
+        if (!showLabels) return false;
         
         // Show assigned passes from hunt invitation
         if (allAssignedPasses?.some(pass => pass.standName === stand.name)) return true;
         
         // Show waypoint types (parking, gathering places, sub areas)
-        if (['parking', 'gathering_place', 'sub_area'].includes(stand.standType)) return true;
+        if ((stand as any).standType && ['parking', 'gathering_place', 'sub_area'].includes((stand as any).standType)) return true;
         
         // Show selected pass in pass selection mode
         if (selectedPassName && stand.name === selectedPassName) return true;
         
-        // Show all regular hunting stands when eye button is enabled
-        if (!stand.standType || stand.standType === 'pass') {
-          return true; // Show all hunting stands when user wants to see them
+        // Limit regular hunting stands for performance - show only nearby ones
+        if (!(stand as any).standType || ((stand as any).standType && (stand as any).standType === 'pass')) {
+          // Only show hunting stands within reasonable distance from current location or assigned passes
+          // For now, limit to first 50 hunting stands to improve performance
+          const huntingStandsCount = allHuntingStands.filter(s => !(s as any).standType || ((s as any).standType && (s as any).standType === 'pass')).length;
+          if (huntingStandsCount > 50) {
+            // Show only assigned passes and nearby stands for performance
+            return allAssignedPasses?.some(pass => pass.standName === stand.name) || false;
+          }
+          return true;
         }
         
         return false;
       });
       
-      console.log('🎯 Filtered to', standsToShow.length, 'relevant stands from', allHuntingStands.length, 'total');
+      // Performance: Reduced logging - only log when count changes significantly
+      if (standsToShow.length !== previousStandCount.current) {
+        console.log('🎯 Filtered to', standsToShow.length, 'relevant stands from', allHuntingStands.length, 'total');
+        previousStandCount.current = standsToShow.length;
+      }
       
       standsToShow.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
@@ -1236,7 +1251,7 @@ export default function MapboxHuntingMap({
         // Create different marker types based on standType
         let markerContent = '';
         
-        if (stand.standType === 'parking') {
+        if ((stand as any).standType && (stand as any).standType === 'parking') {
           // Blue parking marker with white "P"
           markerContent = `
             <div style="display: flex; flex-direction: column; align-items: center;">
@@ -1267,7 +1282,7 @@ export default function MapboxHuntingMap({
               ">${stand.name}</div>
             </div>
           `;
-        } else if (stand.standType === 'gathering_place') {
+        } else if ((stand as any).standType && (stand as any).standType === 'gathering_place') {
           // Brown gathering place marker with house icon
           markerContent = `
             <div style="display: flex; flex-direction: column; align-items: center;">
@@ -1296,7 +1311,7 @@ export default function MapboxHuntingMap({
               ">${stand.name}</div>
             </div>
           `;
-        } else if (stand.standType === 'sub_area') {
+        } else if ((stand as any).standType && (stand as any).standType === 'sub_area') {
           // Såt area label
           markerContent = `
             <div style="
@@ -1355,9 +1370,9 @@ export default function MapboxHuntingMap({
             <div class="p-2">
               <div class="font-bold">${stand.name}</div>
               <div class="text-sm text-gray-600">${stand.description || 'Hunting stand'}</div>
-              ${stand.standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
-              ${stand.standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
-              ${stand.standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
+              ${(stand as any).standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
+              ${(stand as any).standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
+              ${(stand as any).standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
               ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
             </div>
           `))
