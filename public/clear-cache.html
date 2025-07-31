@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Cache Cleared - Redirecting</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; background: #2563eb; color: white; }
+        .container { background: white; color: #333; padding: 40px; border-radius: 15px; max-width: 400px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔄 Clearing Cache...</h2>
+        <p>Redirecting to fresh Huntbase app...</p>
+        <div id="countdown">3</div>
+    </div>
+    <script>
+        // Clear all caches
+        if ('caches' in window) {
+            caches.keys().then(names => {
+                names.forEach(name => caches.delete(name));
+            });
+        }
+        
+        // Clear localStorage and sessionStorage
+        localStorage.clear();
+        sessionStorage.clear();
+        
+        // Countdown and redirect
+        let count = 3;
+        const countdown = document.getElementById('countdown');
+        const timer = setInterval(() => {
+            count--;
+            countdown.textContent = count;
+            if (count <= 0) {
+                clearInterval(timer);
+                // Force reload with cache-busting parameter
+                window.location.href = '/?t=' + Date.now();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
