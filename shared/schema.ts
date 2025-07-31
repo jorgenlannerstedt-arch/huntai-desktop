@@ -49,8 +49,8 @@ export const users = pgTable("users", {
 export const hunts = pgTable("hunts", {
   id: serial("id").primaryKey(),
   userId: varchar("user_id").notNull().references(() => users.id),
-  propertyId: integer("property_id").references(() => huntingProperties.id), // Optional reference to hunting property
-  areaId: integer("area_id").references(() => huntingAreas.id), // Optional reference to specific hunting area
+  propertyId: integer("property_id").references(() => huntingProperties.id, { onDelete: "set null" }), // Optional reference to hunting property - preserves hunt if property deleted
+  areaId: integer("area_id").references(() => huntingAreas.id, { onDelete: "set null" }), // Optional reference to specific hunting area - preserves hunt if area deleted
   species: varchar("species").notNull(),
   animalType: varchar("animal_type"), // För klövvilt: "bock", "hondjur", "kalv", etc.
   huntDate: date("hunt_date").notNull(),
