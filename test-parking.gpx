@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="WeHunt">
+  <wpt lat="59.278286" lon="18.395678">
+    <name>Parking</name>
+    <type>parking</type>
+  </wpt>
+  <wpt lat="59.275000" lon="18.400000">
+    <name>Parkering Norr</name>
+    <type>parking</type>
+  </wpt>
+  <wpt lat="59.280000" lon="18.390000">
+    <name>Bilplats Syd</name>
+    <type>parking</type>
+  </wpt>
+</gpx>

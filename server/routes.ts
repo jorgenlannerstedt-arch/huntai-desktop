@@ -3257,6 +3257,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
               standType = "sub_area";
             } else if (waypoint.type === 'gathering_place') {
               standType = "gathering_place";
+            } else if (waypoint.type === 'parking') {
+              standType = "parking";
             } else if (waypoint.type === 'hunting_stand') {
               standType = "tower";
             }
@@ -3297,6 +3299,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             passes: weHuntData.passes.length,
             subAreas: weHuntData.subAreas.length,
             gatheringPlaces: weHuntData.gatheringPlaces.length,
+            parking: weHuntData.parking.length,
             other: weHuntData.other.length
           }
         }
@@ -3386,6 +3389,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
               standType = "sub_area";
             } else if (waypoint.type === 'gathering_place') {
               standType = "gathering_place";
+            } else if (waypoint.type === 'parking') {
+              standType = "parking";
             } else if (waypoint.type === 'hunting_stand') {
               standType = "tower";
             }
@@ -3427,6 +3432,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             passes: weHuntData.passes.length,
             subAreas: weHuntData.subAreas.length,
             gatheringPlaces: weHuntData.gatheringPlaces.length,
+            parking: weHuntData.parking.length,
             other: weHuntData.other.length
           }
         }
