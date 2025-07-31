@@ -52,10 +52,7 @@ export default function PropertiesPage() {
       const formData = new FormData();
       formData.append('gpxFile', file);
       
-      return apiRequest('/api/import-gpx-property', 'POST', formData).then(res => {
-        if (!res.ok) throw new Error('Kunde inte importera GPX-fil');
-        return res.json();
-      });
+      return apiRequest('/api/import-gpx-property', 'POST', formData);
     },
     onSuccess: (data) => {
       toast({
