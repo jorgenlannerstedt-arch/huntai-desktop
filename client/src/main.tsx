@@ -25,10 +25,12 @@ try {
   }
 } catch (error) {
   console.error('main.tsx: Error rendering app:', error);
+  const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+  const errorStack = error instanceof Error ? error.stack : String(error);
   document.body.innerHTML = `<div style="color: red; padding: 20px; font-family: Arial;">
     <h1>React Rendering Error</h1>
-    <p><strong>Error:</strong> ${error.message}</p>
+    <p><strong>Error:</strong> ${errorMessage}</p>
     <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
-    <pre style="background: #f5f5f5; padding: 10px; margin: 10px 0;">${error.stack}</pre>
+    <pre style="background: #f5f5f5; padding: 10px; margin: 10px 0;">${errorStack}</pre>
   </div>`;
 }
