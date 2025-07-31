@@ -239,7 +239,8 @@ function categorizeWaypoint(name: string, description?: string, gpxType?: string
   
   // Check for parking patterns in name/description
   if (lowerName.includes('parking') || lowerName.includes('parkering') || lowerName.includes('bilplats') ||
-      lowerDesc.includes('parking') || lowerDesc.includes('parkering') || lowerDesc.includes('bilplats')) {
+      lowerDesc.includes('parking') || lowerDesc.includes('parkering') || lowerDesc.includes('bilplats') ||
+      lowerName.includes('vägen') || lowerName.includes('gatan') || lowerName.includes('road')) {
     return 'parking';
   }
   
