@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import MinimalApp from "./MinimalApp";
+import App from "./App";
 import "./index.css";
 
 try {
@@ -13,7 +13,7 @@ try {
     console.log('main.tsx: Root element found, creating React root...');
     const root = createRoot(rootElement);
     console.log('main.tsx: Rendering App component...');
-    root.render(<MinimalApp />);
+    root.render(<App />);
     console.log('main.tsx: App rendered successfully');
   }
 } catch (error) {
