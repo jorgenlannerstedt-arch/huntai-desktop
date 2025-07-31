@@ -96,14 +96,14 @@ const getHuntingStandIcon = (standType: string) => {
       });
     
     case 'gathering_place':
-      // House icon for gathering places - white Google Material Icons home on dark brown background
+      // House icon for gathering places - white Google Material Icons home on lighter brown background with white outline
       return new L.DivIcon({
         className: 'gathering-place-marker',
         html: `<div style="
           width: 16px;
           height: 16px;
-          background: #4a3728;
-          border: 2px solid #4a3728;
+          background: #8b6f47;
+          border: 2px solid white;
           border-radius: 50%;
           display: flex;
           align-items: center;
