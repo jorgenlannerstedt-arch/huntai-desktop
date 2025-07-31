@@ -162,12 +162,22 @@ export default function PropertiesPage() {
             <p className="text-gray-600 dark:text-gray-300 mb-6">
               Skapa din första jaktmark för att börja hantera jakter och bjuda in andra jägare
             </p>
-            <Link href="/skapa-jaktmark">
-              <Button className="bg-orange-600 hover:bg-orange-700">
-                <Plus className="h-4 w-4 mr-2" />
-                Skapa din första jaktmark
+            <div className="flex flex-col sm:flex-row gap-3 items-center justify-center">
+              <Link href="/skapa-jaktmark">
+                <Button className="bg-orange-600 hover:bg-orange-700">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Skapa din första jaktmark
+                </Button>
+              </Link>
+              <Button
+                onClick={() => setShowGPXImportDialog(true)}
+                className="bg-white text-black border border-black hover:bg-gray-50"
+                variant="outline"
+              >
+                <Upload className="h-4 w-4 mr-2" />
+                Importera GPX-fil
               </Button>
-            </Link>
+            </div>
           </CardContent>
         </Card>
       ) : (
