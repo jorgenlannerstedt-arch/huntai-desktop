@@ -100,9 +100,9 @@ const getHuntingStandIcon = (standType: string) => {
       return new L.DivIcon({
         className: 'gathering-place-marker',
         html: `<div style="
-          width: 28px;
-          height: 28px;
-          background: #dc2626;
+          width: 16px;
+          height: 16px;
+          background: #d4a574;
           border: 2px solid white;
           border-radius: 50%;
           display: flex;
@@ -110,10 +110,10 @@ const getHuntingStandIcon = (standType: string) => {
           justify-content: center;
           box-shadow: 0 2px 4px rgba(0,0,0,0.2);
           color: white;
-          font-size: 14px;
+          font-size: 8px;
         ">🏠</div>`,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
       });
     
     case 'tower':
@@ -355,6 +355,13 @@ export default function PropertyDetailPage() {
     queryKey: [`/api/properties/${params?.id}`],
     enabled: !!params?.id,
   });
+
+  // Update newPropertyName when property data changes
+  useEffect(() => {
+    if (property && property.name) {
+      setNewPropertyName(property.name);
+    }
+  }, [property]);
 
   // Debug property data
   useEffect(() => {
