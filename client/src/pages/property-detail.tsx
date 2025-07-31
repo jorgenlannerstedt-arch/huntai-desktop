@@ -952,6 +952,51 @@ export default function PropertyDetailPage() {
                   />
                 );
               })}
+
+              {/* Såt area name markers */}
+              {showWeHuntAreas && areas && areas.map((area: any) => {
+                const coordinates = area.boundaryCoordinates || area.coordinates;
+                if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
+                  return null;
+                }
+                
+                // Use center coordinates if available, otherwise calculate from polygon
+                let centerLat, centerLng;
+                if (area.centerLatitude && area.centerLongitude) {
+                  centerLat = area.centerLatitude;
+                  centerLng = area.centerLongitude;
+                } else {
+                  // Calculate center from polygon coordinates
+                  const latSum = coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0);
+                  const lngSum = coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0);
+                  centerLat = latSum / coordinates.length;
+                  centerLng = lngSum / coordinates.length;
+                }
+                
+                return (
+                  <Marker
+                    key={`area-name-${area.id}`}
+                    position={[centerLat, centerLng]}
+                    icon={new L.DivIcon({
+                      className: 'area-name-marker',
+                      html: `<div style="
+                        background: rgba(255, 255, 255, 0.95);
+                        border: 1px solid #16a34a;
+                        border-radius: 8px;
+                        padding: 4px 8px;
+                        font-size: 12px;
+                        font-weight: 600;
+                        color: #16a34a;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                        white-space: nowrap;
+                        text-align: center;
+                      ">${area.name}</div>`,
+                      iconSize: [40, 20],
+                      iconAnchor: [20, 10]
+                    })}
+                  />
+                );
+              })}
               
               {showHuntingStands && huntingStands && huntingStands
                 .filter((stand: any) => 
