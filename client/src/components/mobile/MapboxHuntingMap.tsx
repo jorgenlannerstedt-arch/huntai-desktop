@@ -1370,7 +1370,7 @@ export default function MapboxHuntingMap({
         // Create popup with improved content
         const popup = new mapboxgl.Popup({ 
           offset: 25,
-          closeButton: true,
+          closeButton: false,
           closeOnClick: false,
           className: 'hunting-stand-popup'
         }).setHTML(`
