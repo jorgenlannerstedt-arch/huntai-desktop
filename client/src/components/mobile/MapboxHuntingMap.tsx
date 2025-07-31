@@ -1180,8 +1180,24 @@ export default function MapboxHuntingMap({
 
     // Show hunting stands based on eye button state and current navigation
     if (allHuntingStands && allHuntingStands.length > 0 && showLabels) {
-      // In pass selection mode, show all passes - no filtering
-      const standsToShow = allHuntingStands;
+      // Filter to only show relevant stands to avoid 250 marker clutter
+      const standsToShow = allHuntingStands.filter(stand => {
+        // Always show current user's assigned pass
+        if (stand.name === passName) return true;
+        
+        // Show assigned passes from hunt invitation
+        if (allAssignedPasses?.some(pass => pass.standName === stand.name)) return true;
+        
+        // Show waypoint types (parking, gathering places, sub areas)
+        if (['parking', 'gathering_place', 'sub_area'].includes(stand.standType)) return true;
+        
+        // Show selected pass in pass selection mode
+        if (selectedPassName && stand.name === selectedPassName) return true;
+        
+        return false;
+      });
+      
+      console.log('🎯 Filtered to', standsToShow.length, 'relevant stands from', allHuntingStands.length, 'total');
       
       standsToShow.forEach(stand => {
         // CRITICAL: "S2" !== "2" - these are different hunting stands
@@ -1377,18 +1393,10 @@ export default function MapboxHuntingMap({
     if (!map.current) return;
 
     try {
-      // Clean up existing S1 markers and labels when hideCurrentStand changes
-      const existingS1Markers = document.querySelectorAll('.s1-marker, .jaktpass-label');
-      existingS1Markers.forEach(marker => {
-        // Find the mapbox marker container and remove it
-        let element = marker as Element;
-        while (element && !element.classList.contains('mapboxgl-marker')) {
-          element = element.parentElement!;
-        }
-        if (element) {
-          element.remove();
-        }
-      });
+      console.log('🗺️ addPropertyToMap called - SKIPPING hunting stands creation to prevent duplicates with updateAllPassMarkers');
+      
+      // DISABLED: Hunting stands creation to prevent duplicates with updateAllPassMarkers()
+      // The unified updateAllPassMarkers() system now handles all hunting stand markers
       // Add property boundary if available
       if (property.boundaries && property.boundaries.length > 0) {
         const coordinates = property.boundaries.map((point: any) => [point.longitude, point.latitude]);
