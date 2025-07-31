@@ -96,20 +96,20 @@ const getHuntingStandIcon = (standType: string) => {
       });
     
     case 'gathering_place':
-      // House icon for gathering places
+      // House icon for gathering places - white house on dark brown background
       return new L.DivIcon({
         className: 'gathering-place-marker',
         html: `<div style="
           width: 16px;
           height: 16px;
-          background: white;
-          border: 2px solid #666;
+          background: #4a3728;
+          border: 2px solid #4a3728;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-          color: #666;
+          color: white;
           font-size: 8px;
         ">🏠</div>`,
         iconSize: [16, 16],
