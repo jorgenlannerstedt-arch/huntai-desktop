@@ -50,9 +50,6 @@ app.use((req, res, next) => {
     throw err;
   });
 
-  // Serve static files first
-  app.use(express.static('public'));
-  
   // Setup Vite for development with React app
   if (app.get("env") === "development") {
     const { setupVite } = await import("./vite");
@@ -61,6 +58,9 @@ app.use((req, res, next) => {
     const { serveStatic } = await import("./vite");
     serveStatic(app);
   }
+  
+  // Serve static files for specific routes only (not catch-all)
+  app.use('/static', express.static('public'));
 
   // ALWAYS serve the app on port 5000
   // this serves both the API and the client.
