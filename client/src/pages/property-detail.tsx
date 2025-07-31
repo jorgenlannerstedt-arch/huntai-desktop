@@ -120,6 +120,29 @@ const getHuntingStandIcon = (standType: string) => {
         iconAnchor: [8, 8]
       });
     
+    case 'parking':
+      // Blue parking icon with white "P"
+      return new L.DivIcon({
+        className: 'parking-marker',
+        html: `<div style="
+          width: 16px;
+          height: 16px;
+          background: #2563eb;
+          border: 2px solid white;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+          color: white;
+          font-size: 11px;
+          font-weight: bold;
+          font-family: Arial, sans-serif;
+        ">P</div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+    
     case 'tower':
     case 'pass':
     default:
