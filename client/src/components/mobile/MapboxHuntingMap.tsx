@@ -1128,15 +1128,12 @@ export default function MapboxHuntingMap({
     });
     markersRef.current.clear();
 
-    // Show target pass marker if we have a specific target (from "Visa pass")
-    if (passLocation && passName && targetPassName) {
-      addTargetPassMarker(passLocation.lat, passLocation.lng, passName);
-      console.log('🎯 Showing target pass marker:', passName);
-      return; // Only show target pass when navigating
-    }
-
-    // Always show current user's pass marker (for navigation) even when labels are hidden
-    if (passLocation && passName && !targetPassName) {
+    // DISABLED: Target pass marker system to prevent double markers
+    // The unified hunting stands system now handles all markers including navigation targets
+    
+    // DISABLED: Individual current user pass marker - now handled by unified hunting stands system
+    // This prevents double markers when the hunting stands system is active
+    if (false && passLocation && passName && !targetPassName && (!allHuntingStands || !allHuntingStands.some(stand => stand.name === passName))) {
       // Find the current user's pass in the hunting stands data
       const currentUserStand = allHuntingStands?.find(stand => stand.name === passName);
       if (currentUserStand) {
@@ -1180,7 +1177,7 @@ export default function MapboxHuntingMap({
 
     // Show hunting stands based on eye button state and current navigation
     if (allHuntingStands && allHuntingStands.length > 0 && showLabels) {
-      // Filter to only show relevant stands to avoid 250 marker clutter
+      // Filter to show hunting stands intelligently
       const standsToShow = allHuntingStands.filter(stand => {
         // Always show current user's assigned pass
         if (stand.name === passName) return true;
@@ -1193,6 +1190,11 @@ export default function MapboxHuntingMap({
         
         // Show selected pass in pass selection mode
         if (selectedPassName && stand.name === selectedPassName) return true;
+        
+        // Show all regular hunting stands when eye button is enabled
+        if (!stand.standType || stand.standType === 'pass') {
+          return true; // Show all hunting stands when user wants to see them
+        }
         
         return false;
       });
