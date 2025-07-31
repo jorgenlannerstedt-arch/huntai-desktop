@@ -1,46 +1,79 @@
+import React from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { useAuth } from "@/hooks/useAuth";
-import NotFound from "@/pages/not-found";
-import Landing from "@/pages/landing";
-import Home from "@/pages/home";
+
+// Create very simple components to test
+function SimpleLanding() {
+  return (
+    <div style={{ padding: '20px', textAlign: 'center', minHeight: '100vh', backgroundColor: '#f5f5f5' }}>
+      <h1 style={{ color: '#333', marginBottom: '20px' }}>Huntbase Login</h1>
+      <p style={{ color: '#666', marginBottom: '30px' }}>Please log in to continue</p>
+      <button 
+        style={{ 
+          padding: '12px 24px', 
+          backgroundColor: '#2563eb', 
+          color: 'white', 
+          border: 'none', 
+          borderRadius: '6px',
+          cursor: 'pointer',
+          fontSize: '16px'
+        }}
+        onClick={() => window.location.href = '/api/login'}
+      >
+        Logga in
+      </button>
+    </div>
+  );
+}
+
+function SimpleHome() {
+  return (
+    <div style={{ padding: '20px', textAlign: 'center', minHeight: '100vh' }}>
+      <h1 style={{ color: '#333' }}>Welcome to Huntbase</h1>
+      <p style={{ color: '#666' }}>You are successfully logged in!</p>
+    </div>
+  );
+}
+
+function SimpleAuth() {
+  // Very basic auth check without useAuth hook
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [isAuthenticated, setIsAuthenticated] = React.useState(false);
+
+  React.useEffect(() => {
+    fetch('/api/auth/user', { credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          setIsAuthenticated(true);
+        } else {
+          setIsAuthenticated(false);
+        }
+      })
+      .catch(() => setIsAuthenticated(false))
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  if (isLoading) {
+    return (
+      <div style={{ padding: '20px', textAlign: 'center', minHeight: '100vh' }}>
+        <div>Loading...</div>
+      </div>
+    );
+  }
+
+  return isAuthenticated ? <SimpleHome /> : <SimpleLanding />;
+}
 
 function MinimalRouter() {
   console.log('MinimalRouter component rendered');
   
   return (
     <Switch>
-      {/* Only essential routes */}
-      <Route component={AuthenticatedRouter} />
-    </Switch>
-  );
-}
-
-function AuthenticatedRouter() {
-  const { isAuthenticated, isLoading, user } = useAuth();
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Laddar...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <Landing />;
-  }
-
-  return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
+      <Route path="/" component={SimpleAuth} />
+      <Route>
+        {() => <SimpleAuth />}
+      </Route>
     </Switch>
   );
 }
@@ -51,20 +84,18 @@ function MinimalApp() {
   try {
     return (
       <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <div style={{ minHeight: '100vh' }}>
-            <MinimalRouter />
-          </div>
-          <Toaster />
-        </TooltipProvider>
+        <div style={{ minHeight: '100vh' }}>
+          <MinimalRouter />
+        </div>
       </QueryClientProvider>
     );
   } catch (error) {
     console.error('MinimalApp component error:', error);
     return (
-      <div style={{ color: 'red', padding: '20px' }}>
+      <div style={{ color: 'red', padding: '20px', minHeight: '100vh' }}>
         <h1>MinimalApp Error</h1>
         <p>{error instanceof Error ? error.message : 'Unknown error'}</p>
+        <pre>{error instanceof Error ? error.stack : String(error)}</pre>
       </div>
     );
   }
