@@ -1,36 +1,22 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
-
-// Add immediate feedback that script is loading
-document.body.style.backgroundColor = '#e8f5e8';
-const rootElement = document.getElementById("root");
-if (rootElement) {
-  rootElement.innerHTML = '<div style="padding: 50px; text-align: center; font-family: Arial;"><h1>🔄 Huntbase Loading...</h1><p>React is initializing...</p></div>';
-}
-
-console.log('main.tsx: Script executed at:', new Date().toISOString());
+import "./index.css";
 
 try {
-  console.log('main.tsx: Starting React app...');
+  console.log('main.tsx: Starting app...');
+  const rootElement = document.getElementById("root");
   
   if (!rootElement) {
     console.error('main.tsx: Root element not found');
-    document.body.innerHTML = '<div style="color: red; padding: 20px; font-family: Arial;">Error: Root element not found</div>';
+    document.body.innerHTML = '<div style="color: red; padding: 20px;">Error: Root element not found</div>';
   } else {
     console.log('main.tsx: Root element found, creating React root...');
     const root = createRoot(rootElement);
-    console.log('main.tsx: Rendering full Huntbase App...');
+    console.log('main.tsx: Rendering App component...');
     root.render(<App />);
-    console.log('main.tsx: Full App rendered successfully at:', new Date().toISOString());
+    console.log('main.tsx: App rendered successfully');
   }
 } catch (error) {
   console.error('main.tsx: Error rendering app:', error);
-  const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-  const errorStack = error instanceof Error ? error.stack : String(error);
-  document.body.innerHTML = `<div style="color: red; padding: 20px; font-family: Arial;">
-    <h1>React Rendering Error</h1>
-    <p><strong>Error:</strong> ${errorMessage}</p>
-    <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
-    <pre style="background: #f5f5f5; padding: 10px; margin: 10px 0;">${errorStack}</pre>
-  </div>`;
+  document.body.innerHTML = `<div style="color: red; padding: 20px;">Error: ${error}</div>`;
 }

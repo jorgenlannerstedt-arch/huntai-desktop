@@ -1911,4 +1911,5 @@ export default function HuntNavigation({
       </div>
     </div>
   );
+
 }
