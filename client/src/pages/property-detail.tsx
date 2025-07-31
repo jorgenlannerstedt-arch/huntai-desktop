@@ -980,14 +980,10 @@ export default function PropertyDetailPage() {
                     icon={new L.DivIcon({
                       className: 'area-name-marker',
                       html: `<div style="
-                        background: rgba(255, 255, 255, 0.95);
-                        border: 1px solid #16a34a;
-                        border-radius: 8px;
-                        padding: 4px 8px;
                         font-size: 12px;
                         font-weight: 600;
                         color: #16a34a;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+                        text-shadow: 1px 1px 2px rgba(255,255,255,0.8), -1px -1px 2px rgba(255,255,255,0.8);
                         white-space: nowrap;
                         text-align: center;
                       ">${area.name}</div>`,
