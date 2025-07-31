@@ -3246,19 +3246,29 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
       }
 
-      // Import waypoints as hunting stands (passes)
+      // Import waypoints as hunting stands with proper type categorization
       const createdStands = [];
       if (gpxData.waypoints && gpxData.waypoints.length > 0) {
         for (const waypoint of gpxData.waypoints) {
           try {
+            // Determine standType based on waypoint type
+            let standType = "pass"; // default
+            if (waypoint.type === 'sub_area') {
+              standType = "sub_area";
+            } else if (waypoint.type === 'gathering_place') {
+              standType = "gathering_place";
+            } else if (waypoint.type === 'hunting_stand') {
+              standType = "tower";
+            }
+            
             const standData = {
               name: waypoint.name,
               description: waypoint.description || ``,
               latitude: waypoint.lat,
               longitude: waypoint.lon,
-              standType: "pass"
+              standType: standType
             };
-            console.log(`Creating hunting stand (pass): ${standData.name}`);
+            console.log(`Creating hunting stand (${standType}): ${standData.name} with type: ${waypoint.type}`);
             const newStand = await storage.createHuntingStand(propertyId, standData);
             createdStands.push(newStand);
           } catch (error) {
@@ -3285,6 +3295,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             boundaries: weHuntData.boundaries.length,
             stands: weHuntData.stands.length,
             passes: weHuntData.passes.length,
+            subAreas: weHuntData.subAreas.length,
+            gatheringPlaces: weHuntData.gatheringPlaces.length,
             other: weHuntData.other.length
           }
         }
@@ -3363,19 +3375,29 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         }
       }
 
-      // Import waypoints as hunting stands (passes)
+      // Import waypoints as hunting stands with proper type categorization
       const createdStands = [];
       if (gpxData.waypoints && gpxData.waypoints.length > 0) {
         for (const waypoint of gpxData.waypoints) {
           try {
+            // Determine standType based on waypoint type
+            let standType = "pass"; // default
+            if (waypoint.type === 'sub_area') {
+              standType = "sub_area";
+            } else if (waypoint.type === 'gathering_place') {
+              standType = "gathering_place";
+            } else if (waypoint.type === 'hunting_stand') {
+              standType = "tower";
+            }
+            
             const standData = {
               name: waypoint.name,
               description: waypoint.description || ``,
               latitude: waypoint.lat,
               longitude: waypoint.lon,
-              standType: "pass"
+              standType: standType
             };
-            console.log(`Creating hunting stand (pass): ${standData.name}`);
+            console.log(`Creating hunting stand (${standType}): ${standData.name} with type: ${waypoint.type}`);
             const newStand = await storage.createHuntingStand(property.id, standData);
             createdStands.push(newStand);
           } catch (error) {
@@ -3403,6 +3425,8 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
             boundaries: weHuntData.boundaries.length,
             stands: weHuntData.stands.length,
             passes: weHuntData.passes.length,
+            subAreas: weHuntData.subAreas.length,
+            gatheringPlaces: weHuntData.gatheringPlaces.length,
             other: weHuntData.other.length
           }
         }

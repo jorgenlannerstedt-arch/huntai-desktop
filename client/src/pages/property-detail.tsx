@@ -73,29 +73,78 @@ const huntIcon = new L.DivIcon({
   iconAnchor: [6, 6]
 });
 
-const huntingStandIcon = new L.DivIcon({
-  className: 'hunting-stand-icon',
-  html: `<div style="
-    background-color: #16a34a; 
-    width: 16px; 
-    height: 16px; 
-    border-radius: 50%; 
-    border: 2px solid white; 
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  ">
-    <div style="
-      width: 4px; 
-      height: 4px; 
-      background-color: white; 
-      border-radius: 50%;
-    "></div>
-  </div>`,
-  iconSize: [16, 16],
-  iconAnchor: [8, 8]
-});
+// Create hunting stand icons based on type
+const getHuntingStandIcon = (standType: string) => {
+  switch (standType) {
+    case 'sub_area':
+      // Subtle text label for Såt (sub areas)
+      return new L.DivIcon({
+        className: 'sub-area-marker',
+        html: `<div style="
+          background: rgba(255, 255, 255, 0.9);
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          padding: 4px 8px;
+          font-size: 12px;
+          font-weight: 500;
+          color: #666;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+          white-space: nowrap;
+        ">Såt</div>`,
+        iconSize: [40, 20],
+        iconAnchor: [20, 10]
+      });
+    
+    case 'gathering_place':
+      // Campfire icon for gathering places
+      return new L.DivIcon({
+        className: 'gathering-place-marker',
+        html: `<div style="
+          width: 28px;
+          height: 28px;
+          background: #dc2626;
+          border: 2px solid white;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+          color: white;
+          font-size: 14px;
+        ">🔥</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+    
+    case 'tower':
+    case 'pass':
+    default:
+      // Default hunting stand icon
+      return new L.DivIcon({
+        className: 'hunting-stand-icon',
+        html: `<div style="
+          background-color: #16a34a; 
+          width: 16px; 
+          height: 16px; 
+          border-radius: 50%; 
+          border: 2px solid white; 
+          box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+          <div style="
+            width: 4px; 
+            height: 4px; 
+            background-color: white; 
+            border-radius: 50%;
+          "></div>
+        </div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+  }
+};
 
 function MapResizer() {
   const map = useMap();
@@ -881,7 +930,7 @@ export default function PropertyDetailPage() {
                     <Marker
                       key={stand.id}
                       position={[stand.latitude, stand.longitude]}
-                      icon={huntingStandIcon}
+                      icon={getHuntingStandIcon(stand.standType || 'pass')}
                       draggable={drawingMode === 'stand'}
                       eventHandlers={{
                         dragend: async (e) => {

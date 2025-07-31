@@ -15,13 +15,16 @@ interface GPXWaypoint {
   lat: number;
   lon: number;
   description?: string;
-  type?: 'hunting_stand' | 'pass' | 'boundary_marker' | 'other';
+  type?: 'hunting_stand' | 'pass' | 'boundary_marker' | 'sub_area' | 'gathering_place' | 'other';
+  gpxType?: string; // Raw type from GPX file
 }
 
 interface WeHuntData {
   boundaries: GPXTrack[];
   stands: GPXWaypoint[];
   passes: GPXWaypoint[];
+  subAreas: GPXWaypoint[];
+  gatheringPlaces: GPXWaypoint[];
   other: GPXWaypoint[];
 }
 
@@ -78,7 +81,7 @@ export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
           }
         }
 
-        // Parse waypoints (hunting stands, passes)
+        // Parse waypoints (hunting stands, passes, sub areas, gathering places)
         if (gpx.wpt && Array.isArray(gpx.wpt)) {
           for (const waypoint of gpx.wpt) {
             const lat = parseFloat(waypoint.$.lat);
@@ -87,14 +90,16 @@ export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
             if (!isNaN(lat) && !isNaN(lon)) {
               const name = waypoint.name?.[0] || 'Pass';
               const description = waypoint.desc?.[0] || waypoint.cmt?.[0];
-              const type = categorizeWaypoint(name, description);
+              const gpxType = waypoint.type?.[0]; // Raw type from GPX
+              const type = categorizeWaypoint(name, description, gpxType);
 
               waypoints.push({
                 name,
                 lat,
                 lon,
                 description,
-                type
+                type,
+                gpxType
               });
             }
           }
@@ -213,9 +218,19 @@ export function convertGPXToHuntingArea(gpxData: GPXData, propertyId: number) {
   return areas;
 }
 
-function categorizeWaypoint(name: string, description?: string): 'hunting_stand' | 'pass' | 'boundary_marker' | 'other' {
+function categorizeWaypoint(name: string, description?: string, gpxType?: string): 'hunting_stand' | 'pass' | 'boundary_marker' | 'sub_area' | 'gathering_place' | 'other' {
   const lowerName = name.toLowerCase();
   const lowerDesc = description?.toLowerCase() || '';
+  const lowerGpxType = gpxType?.toLowerCase() || '';
+  
+  // Check GPX type field first for specific categorization
+  if (lowerGpxType === 'sub_area') {
+    return 'sub_area';
+  }
+  
+  if (lowerGpxType === 'gathering_place') {
+    return 'gathering_place';
+  }
   
   // WeHunt specific patterns for hunting stands
   if (lowerName.includes('såt') || lowerName.includes('torn') || lowerName.includes('skytte') || 
@@ -244,6 +259,8 @@ function categorizeWeHuntData(tracks: GPXTrack[], waypoints: GPXWaypoint[]): WeH
   const boundaries: GPXTrack[] = [];
   const stands: GPXWaypoint[] = [];
   const passes: GPXWaypoint[] = [];
+  const subAreas: GPXWaypoint[] = [];
+  const gatheringPlaces: GPXWaypoint[] = [];
   const other: GPXWaypoint[] = [];
   
   // Categorize tracks as boundaries (WeHunt typically exports area boundaries as tracks)
@@ -264,6 +281,12 @@ function categorizeWeHuntData(tracks: GPXTrack[], waypoints: GPXWaypoint[]): WeH
       case 'pass':
         passes.push(waypoint);
         break;
+      case 'sub_area':
+        subAreas.push(waypoint);
+        break;
+      case 'gathering_place':
+        gatheringPlaces.push(waypoint);
+        break;
       case 'boundary_marker':
       case 'other':
       default:
@@ -276,6 +299,8 @@ function categorizeWeHuntData(tracks: GPXTrack[], waypoints: GPXWaypoint[]): WeH
     boundaries,
     stands,
     passes,
+    subAreas,
+    gatheringPlaces,
     other
   };
 }
@@ -304,6 +329,8 @@ export function extractWeHuntData(gpxData: GPXData) {
       boundaries: [],
       stands: [],
       passes: [],
+      subAreas: [],
+      gatheringPlaces: [],
       other: []
     };
   }
@@ -327,6 +354,20 @@ export function extractWeHuntData(gpxData: GPXData) {
       longitude: waypoint.lon,
       description: waypoint.description,
       type: 'pass'
+    })),
+    subAreas: gpxData.weHuntData.subAreas.map(waypoint => ({
+      name: waypoint.name,
+      latitude: waypoint.lat,
+      longitude: waypoint.lon,
+      description: waypoint.description,
+      type: 'sub_area'
+    })),
+    gatheringPlaces: gpxData.weHuntData.gatheringPlaces.map(waypoint => ({
+      name: waypoint.name,
+      latitude: waypoint.lat,
+      longitude: waypoint.lon,
+      description: waypoint.description,
+      type: 'gathering_place'
     })),
     other: gpxData.weHuntData.other.map(waypoint => ({
       name: waypoint.name,
