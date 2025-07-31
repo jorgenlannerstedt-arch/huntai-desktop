@@ -1110,6 +1110,7 @@ export default function MapboxHuntingMap({
   // Store markers to avoid recreating them all
   const markersRef = useRef<Map<string, mapboxgl.Marker>>(new Map());
   const previousStandCount = useRef<number>(0);
+  const currentPopupRef = useRef<mapboxgl.Popup | null>(null);
 
   // Optimized pass marker system - update only what changed
   const updateAllPassMarkers = useCallback(() => {
@@ -1357,24 +1358,35 @@ export default function MapboxHuntingMap({
           });
         }
 
+        // Create popup with improved content
+        const popup = new mapboxgl.Popup({ 
+          offset: 25,
+          closeButton: true,
+          closeOnClick: false,
+          className: 'hunting-stand-popup'
+        }).setHTML(`
+          <div class="p-2">
+            <div class="font-bold">${stand.name}</div>
+            ${stand.description ? `<div class="text-sm text-gray-600">${stand.description}</div>` : ''}
+            ${(stand as any).standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
+            ${(stand as any).standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
+            ${(stand as any).standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
+            ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
+          </div>
+        `);
+
         const marker = new mapboxgl.Marker(passMarkerElement)
           .setLngLat([stand.longitude, stand.latitude])
-          .setPopup(new mapboxgl.Popup({ 
-            offset: 25, // Push popup away from marker
-            closeButton: true,
-            closeOnClick: false,
-            className: 'hunting-stand-popup'
-          }).setHTML(`
-            <div class="p-2">
-              <div class="font-bold">${stand.name}</div>
-              <div class="text-sm text-gray-600">${stand.description || 'Hunting stand'}</div>
-              ${(stand as any).standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
-              ${(stand as any).standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
-              ${(stand as any).standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
-              ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
-            </div>
-          `))
+          .setPopup(popup)
           .addTo(map.current!);
+
+        // Close previous popup when opening new one
+        marker.getElement().addEventListener('click', () => {
+          if (currentPopupRef.current && currentPopupRef.current !== popup) {
+            currentPopupRef.current.remove();
+          }
+          currentPopupRef.current = popup;
+        });
         
         // Set z-index to ensure markers are visible above map but below navigation
         const markerDomElement = marker.getElement();
