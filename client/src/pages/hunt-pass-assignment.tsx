@@ -999,7 +999,7 @@ export default function HuntPassAssignment() {
                                         Planerat såt: {selectedArea}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
-                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - Klicka på kartan
+                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
                                       </p>
 
                                     </div>
