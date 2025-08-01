@@ -126,6 +126,7 @@ function AuthenticatedRouter() {
         <Route path="/jaktmark/:id" component={PropertyDetail} />
         <Route path="/hunt-invitations" component={HuntInvitations} />
         <Route path="/jaktinbjudningar" component={HuntInvitations} />
+        <Route path="/hunt-invitations/:invitationId/pass-assignment" component={HuntPassAssignment} />
         <Route path="/hunt-invitations/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/jaktinbjudningar/:invitationId/passfordelning" component={HuntPassAssignment} />
         <Route path="/mobile-hunt/:huntId" component={MobileHunt} />
