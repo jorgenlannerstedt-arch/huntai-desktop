@@ -102,6 +102,33 @@ const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false
   });
 };
 
+// Custom hunting stand icon - selected (orange without area number)
+const createSelectedStandIcon = () => {
+  return new L.DivIcon({
+    className: 'hunting-stand-icon-selected',
+    html: `<div style="
+      background-color: #f97316; 
+      width: 16px; 
+      height: 16px; 
+      border-radius: 50%; 
+      border: 2px solid white; 
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    ">
+      <div style="
+        width: 4px; 
+        height: 4px; 
+        background-color: white; 
+        border-radius: 50%;
+      "></div>
+    </div>`,
+    iconSize: [16, 16],
+    iconAnchor: [8, 8]
+  });
+};
+
 
 
 // Helper function to find which hunter is assigned to a specific pass
@@ -485,10 +512,23 @@ export default function HuntPassAssignment() {
                 }
               }
               
-              // Choose icon based on assignment status
-              const icon = assignedHunter 
-                ? createAssignedStandIcon(areaNumber, flashingHunter === assignedHunter.id.toString())
-                : huntingStandIcon;
+              // Check if this pass is selected (clicked) for any active day
+              const isSelectedPass = passFields.some(field => 
+                field.passName === stand.name && 
+                huntingDayStatus[field.dayIndex] !== 'inactive' &&
+                huntingDayAreas[field.dayIndex]
+              );
+              
+              // Choose icon based on assignment status and selection
+              let icon;
+              if (isSelectedPass) {
+                // Orange icon for selected passes
+                icon = createSelectedStandIcon();
+              } else if (assignedHunter) {
+                icon = createAssignedStandIcon(areaNumber, flashingHunter === assignedHunter.id.toString());
+              } else {
+                icon = huntingStandIcon;
+              }
 
               return (
                 <div key={stand.id}>
@@ -942,7 +982,7 @@ export default function HuntPassAssignment() {
                                         Planerat såt: {selectedArea}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
-                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{allRecipients.length} jägare har ett pass
+                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{allRecipients.length} jägare fördelade - Klicka på kartan
                                       </p>
                                     </div>
                                   </div>

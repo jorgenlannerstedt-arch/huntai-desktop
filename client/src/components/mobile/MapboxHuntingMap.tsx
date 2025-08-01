@@ -1367,35 +1367,43 @@ export default function MapboxHuntingMap({
           });
         }
 
-        // Create popup with improved content
-        const popup = new mapboxgl.Popup({ 
-          offset: 25,
-          closeButton: false,
-          closeOnClick: false,
-          className: 'hunting-stand-popup'
-        }).setHTML(`
-          <div class="p-2">
-            <div class="font-bold">${stand.name}</div>
-            ${stand.description ? `<div class="text-sm text-gray-600">${stand.description}</div>` : ''}
-            ${(stand as any).standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
-            ${(stand as any).standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
-            ${(stand as any).standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
-            ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
-          </div>
-        `);
+        // Create popup with improved content only if not in pass selection mode
+        let marker;
+        if (!onPassClick) {
+          const popup = new mapboxgl.Popup({ 
+            offset: 25,
+            closeButton: false,
+            closeOnClick: false,
+            className: 'hunting-stand-popup'
+          }).setHTML(`
+            <div class="p-2">
+              <div class="font-bold">${stand.name}</div>
+              ${stand.description ? `<div class="text-sm text-gray-600">${stand.description}</div>` : ''}
+              ${(stand as any).standType === 'parking' ? '<div class="text-xs text-blue-600 font-bold">🅿️ Parking</div>' : ''}
+              ${(stand as any).standType === 'gathering_place' ? '<div class="text-xs text-brown-600 font-bold">🏠 Gathering Place</div>' : ''}
+              ${(stand as any).standType === 'sub_area' ? '<div class="text-xs text-gray-600 font-bold">📍 Såt Area</div>' : ''}
+              ${isCurrentPass ? '<div class="text-xs text-orange-600 font-bold">Magnus Navigation Target</div>' : ''}
+            </div>
+          `);
 
-        const marker = new mapboxgl.Marker(passMarkerElement)
-          .setLngLat([stand.longitude, stand.latitude])
-          .setPopup(popup)
-          .addTo(map.current!);
+          marker = new mapboxgl.Marker(passMarkerElement)
+            .setLngLat([stand.longitude, stand.latitude])
+            .setPopup(popup)
+            .addTo(map.current!);
 
-        // Close previous popup when opening new one
-        marker.getElement().addEventListener('click', () => {
-          if (currentPopupRef.current && currentPopupRef.current !== popup) {
-            currentPopupRef.current.remove();
-          }
-          currentPopupRef.current = popup;
-        });
+          // Close previous popup when opening new one
+          marker.getElement().addEventListener('click', () => {
+            if (currentPopupRef.current && currentPopupRef.current !== popup) {
+              currentPopupRef.current.remove();
+            }
+            currentPopupRef.current = popup;
+          });
+        } else {
+          // No popup when in pass selection mode
+          marker = new mapboxgl.Marker(passMarkerElement)
+            .setLngLat([stand.longitude, stand.latitude])
+            .addTo(map.current!);
+        }
         
         // Set z-index to ensure markers are visible above map but below navigation
         const markerDomElement = marker.getElement();
