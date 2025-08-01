@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -293,6 +293,9 @@ export default function HuntPassAssignment() {
   const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: string}>({});
   const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: boolean}>({});
   
+  // Map reference for controlling zoom
+  const mapRef = useRef<any>(null);
+  
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
   
@@ -399,6 +402,7 @@ export default function HuntPassAssignment() {
           zoom={13}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
+          ref={mapRef}
         >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -876,7 +880,9 @@ export default function HuntPassAssignment() {
                                         >
                                           Inget såt valt
                                         </Button>
-                                        {huntingAreas && huntingAreas.map((area: any) => (
+                                        {huntingAreas && huntingAreas
+                                          .sort((a: any, b: any) => a.name.localeCompare(b.name, 'sv-SE'))
+                                          .map((area: any) => (
                                           <Button
                                             key={area.id}
                                             variant="ghost"
@@ -890,6 +896,14 @@ export default function HuntPassAssignment() {
                                                 ...prev,
                                                 [dayIndex]: false
                                               }));
+                                              
+                                              // Zoom map to selected area
+                                              if (area.coordinates && area.coordinates.length > 0) {
+                                                const bounds = L.latLngBounds(area.coordinates.map((coord: [number, number]) => [coord[0], coord[1]]));
+                                                if (mapRef.current) {
+                                                  mapRef.current.fitBounds(bounds, { padding: [20, 20] });
+                                                }
+                                              }
                                             }}
                                             className="w-full justify-start text-xs"
                                           >
