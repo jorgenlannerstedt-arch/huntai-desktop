@@ -1001,9 +1001,7 @@ export default function HuntPassAssignment() {
                                       <p className="text-xs text-gray-500 mt-1">
                                         {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - Klicka på kartan
                                       </p>
-                                      <p className="text-xs text-blue-500 mt-1">
-                                        Debug: dayIndex={dayIndex}, passes={passFields.filter((field: any) => field.dayIndex === dayIndex).length}
-                                      </p>
+
                                     </div>
                                   </div>
                                   
@@ -1014,8 +1012,8 @@ export default function HuntPassAssignment() {
                                     {passFields
                                       .filter((field: any) => field.dayIndex === dayIndex)
                                       .map((passField: any, passIndex: number) => (
-                                      <div key={`${dayIndex}-${passIndex}`} className="p-3 bg-white rounded border">
-                                        <div className="flex items-center justify-between mb-2">
+                                      <div key={`${dayIndex}-${passIndex}`} className="p-2 bg-white rounded border">
+                                        <div className="flex items-center justify-between mb-1">
                                           <div className="text-sm font-medium text-gray-700">
                                             Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
                                           </div>
@@ -1028,36 +1026,33 @@ export default function HuntPassAssignment() {
                                               );
                                               setPassFields(updatedFields);
                                             }}
-                                            className="h-8 w-8 p-0 text-gray-400 hover:text-red-500"
+                                            className="h-6 w-6 p-0 text-gray-400 hover:text-red-500"
                                           >
-                                            <X className="h-4 w-4" />
+                                            <X className="h-3 w-3" />
                                           </Button>
                                         </div>
                                         
-                                        <div className="text-xs text-gray-500 mb-2">Jägare:</div>
                                         <Select
-                                          value={passField.hunterId === 'tbd' ? 'tbd' : (passField.hunterId || 'unassigned')}
+                                          value={passField.hunterId || 'unassigned'}
                                           onValueChange={(hunterId) => {
                                             const updatedFields = passFields.map((field: any) => 
                                               field.dayIndex === dayIndex && field.passName === passField.passName
-                                                ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : (hunterId === 'tbd' ? 'tbd' : hunterId) }
+                                                ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
                                                 : field
                                             );
                                             setPassFields(updatedFields);
                                           }}
                                         >
-                                          <SelectTrigger className="w-full h-8 text-xs">
+                                          <SelectTrigger className="w-full h-7 text-xs">
                                             <SelectValue placeholder="Välj jägare" />
                                           </SelectTrigger>
                                           <SelectContent>
                                             <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
-                                            <SelectItem value="tbd">TBD</SelectItem>
                                             {skyttHunters
                                               .filter((hunter: any) => {
                                                 // Only show hunters that aren't already assigned to other passes
                                                 const isAlreadyAssigned = passFields.some(field => 
                                                   field.hunterId === hunter.id.toString() && 
-                                                  field.hunterId !== 'tbd' &&
                                                   !(field.dayIndex === dayIndex && field.passName === passField.passName)
                                                 );
                                                 return !isAlreadyAssigned;
