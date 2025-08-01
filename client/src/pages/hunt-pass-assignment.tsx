@@ -1363,23 +1363,26 @@ export default function HuntPassAssignment() {
                                   </div>
                                 )}
                                 
-                                {/* Add Session Button - positioned after additional sessions */}
-                                <div className="flex justify-center" style={{ marginTop: '6px' }}>
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => {
-                                      const currentCount = daySessionCounts[dayIndex] || 1;
-                                      setDaySessionCounts(prev => ({
-                                        ...prev,
-                                        [dayIndex]: currentCount + 1
-                                      }));
-                                    }}
-                                    className="w-8 h-8 rounded-full p-0 text-sm"
-                                  >
-                                    +
-                                  </Button>
-                                </div>
+                                {/* Add Session Button - only show when a Såt is selected */}
+                                {huntingDayAreas[dayIndex]?.[0] && (
+                                  <div className="flex flex-col items-center" style={{ marginTop: '6px' }}>
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => {
+                                        const currentCount = daySessionCounts[dayIndex] || 1;
+                                        setDaySessionCounts(prev => ({
+                                          ...prev,
+                                          [dayIndex]: currentCount + 1
+                                        }));
+                                      }}
+                                      className="w-8 h-8 rounded-full p-0 text-sm"
+                                    >
+                                      +
+                                    </Button>
+                                    <p className="text-xs text-gray-500 mt-1">Lägg till såt</p>
+                                  </div>
+                                )}
                               </div>
                             </div>
                           )}
