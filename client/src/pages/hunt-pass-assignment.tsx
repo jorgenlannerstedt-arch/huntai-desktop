@@ -320,6 +320,7 @@ export default function HuntPassAssignment() {
   const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: {[sessionIndex: number]: string}}>({});
   const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: {[sessionIndex: number]: boolean}}>({});
   const [daySessionCounts, setDaySessionCounts] = useState<{[dayIndex: number]: number}>({});
+  const [hasAttemptedPassCreation, setHasAttemptedPassCreation] = useState<{[dayIndex: number]: boolean}>({});
   
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
@@ -763,6 +764,14 @@ export default function HuntPassAssignment() {
                         if (activeDays.length > 0) {
                           // Prevent popup from opening when adding pass
                           e.target.closePopup();
+                          
+                          // Track that user has attempted pass creation for these days
+                          activeDays.forEach(dayIndex => {
+                            setHasAttemptedPassCreation(prev => ({
+                              ...prev,
+                              [dayIndex]: true
+                            }));
+                          });
                           
                           // Add this pass to each active day that has a selected area
                           activeDays.forEach(dayIndex => {
@@ -1365,14 +1374,14 @@ export default function HuntPassAssignment() {
                                   </div>
                                 )}
                                 
-                                {/* Add Session Button - show when any Såt is selected and passes have been created */}
+                                {/* Add Session Button - show when any Såt is selected and user has attempted pass creation */}
                                 {(() => {
-                                  const passesForDay = passFields.filter(field => field.dayIndex === dayIndex);
                                   // Check if any session has a selected Såt (session 0, 1, 2, etc.)
                                   const hasAnySelectedSat = Object.values(huntingDayAreas[dayIndex] || {}).some(area => area && area.length > 0);
+                                  const hasAttemptedCreation = hasAttemptedPassCreation[dayIndex];
                                   
-                                  // Show button when any Såt is selected AND there are passes created for this day
-                                  return hasAnySelectedSat && passesForDay.length > 0 && (
+                                  // Show button when any Såt is selected AND user has attempted to create passes
+                                  return hasAnySelectedSat && hasAttemptedCreation && (
                                     <div className="flex flex-col items-center" style={{ marginTop: '6px' }}>
                                       <Button
                                         variant="outline"
