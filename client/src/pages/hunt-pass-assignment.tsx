@@ -302,6 +302,18 @@ export default function HuntPassAssignment() {
     console.log("🔧 Using fallback areas for testing session functionality:", effectiveAreas.length, "areas");
   }
 
+  // TESTING: Auto-create test passes to demonstrate session distinction
+  React.useEffect(() => {
+    if (effectiveAreas.length > 0 && passFields.length === 0) {
+      console.log('🧪 TESTING: Auto-creating test passes to demonstrate session colors');
+      setPassFields([
+        { dayIndex: 0, passName: 'TestPass1', sessionIndex: 0 }, // Orange (Såt 1)
+        { dayIndex: 0, passName: 'TestPass2', sessionIndex: 1 }, // Blue (Såt 2) 
+        { dayIndex: 0, passName: 'TestPass3', sessionIndex: 2 }, // Purple (Såt 3)
+      ]);
+    }
+  }, [effectiveAreas.length, passFields.length]);
+
   const assignStandMutation = useMutation({
     mutationFn: async ({ recipientId, standIds }: { recipientId: number; standIds: string[] }) => {
       return await apiRequest(`/api/hunt-invitations/${id}/assign-stands`, "POST", {
