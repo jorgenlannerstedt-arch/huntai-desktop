@@ -1343,9 +1343,12 @@ export default function HuntPassAssignment() {
                                 {daySessionCounts[dayIndex] > 1 && (
                                   <div className="space-y-3">
                                     {Array.from({ length: daySessionCounts[dayIndex] - 1 }, (_, idx) => {
-                                      const sessionIndex = idx + 1; // Start from session 2
+                                      const sessionIndex = idx + 1; // Start from session 2 (idx=0 -> sessionIndex=1, idx=1 -> sessionIndex=2)
                                       const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
                                       const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
+                                      
+                                      // Debug logging
+                                      console.log(`🎯 Session ${sessionIndex + 1} (sessionIndex=${sessionIndex}), area: ${sessionArea}`);
                                       
                                       return (
                                         <div key={sessionIndex} className="space-y-2">
