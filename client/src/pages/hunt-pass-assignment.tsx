@@ -1318,7 +1318,9 @@ export default function HuntPassAssignment() {
                                   .sort((a, b) => (a.sessionIndex || 0) - (b.sessionIndex || 0)) // Sort by session
                                   .map((passField, passIndex) => {
                                     // Session color coding using reusable function
-                                    const sessionStyle = getSessionStyling(passField.sessionIndex || 0);
+                                    const actualSessionIndex = passField.sessionIndex || 0;
+                                    console.log(`🎨 Pass "${passField.passName}" has sessionIndex=${actualSessionIndex}, should be styled as Såt ${actualSessionIndex + 1}`);
+                                    const sessionStyle = getSessionStyling(actualSessionIndex);
                                     const sessionBorderColor = `${sessionStyle.border} ${sessionStyle.bg}`;
                                     
                                     return (
