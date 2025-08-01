@@ -760,7 +760,7 @@ export default function HuntPassAssignment() {
                       const huntDate = new Date(invitation?.huntDate || new Date());
                       huntDate.setDate(huntDate.getDate() + dayIndex);
                       const formattedDate = huntDate.toLocaleDateString('sv-SE', { 
-                        weekday: 'short',
+                        weekday: 'long',
                         month: 'short', 
                         day: 'numeric' 
                       });
