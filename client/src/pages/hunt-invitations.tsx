@@ -447,7 +447,7 @@ export default function HuntInvitations() {
                             onClick={() => handleEdit(invitation)}
                           >
                             <Eye className="h-4 w-4 mr-1" />
-                            Visa
+                            Visa inbjudan
                           </Button>
                         </div>
                       </div>
@@ -597,7 +597,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                 onClick={() => onEdit(invitation)}
               >
                 <Eye className="h-4 w-4 mr-1" />
-                Visa
+                Visa inbjudan
               </Button>
             </div>
           </div>
