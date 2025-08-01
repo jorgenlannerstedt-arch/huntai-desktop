@@ -20,13 +20,19 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 1, 2025 - Hunt Pass Assignment Auto-Selection
-- **Issue Resolved**: Pass assignments existed in database but Såt area dropdown wasn't pre-selected, requiring manual selection to view assignments
-- **Solution Implemented**: Smart auto-selection logic with fallback system
-  - Primary: Matches pass names with area stands when hunting areas API loads
-  - Fallback: Recognizes L-passes (L2, L5, L7, etc.) as Ponystallet assignments when areas API is slow
-- **Result**: "Planera Såt" dropdown automatically selects correct area (e.g., Ponystallet for Day 1) showing existing assignments immediately upon page load
-- **Technical Details**: Enhanced useEffect with conditional logic, pattern matching for L-passes, and proper state management for huntingDayAreas and huntingDayStatus
+### August 1, 2025 - Complete Hunt Pass System Enhancement
+- **Hunt Days Calculation Fixed**: Corrected day counting logic to show accurate number of hunting days (Aug 9-10 = 2 days, not 3)
+- **Universal Auto-Selection Implemented**: Enhanced auto-selection to work across all hunt invitations with comprehensive pattern recognition
+  - L-passes (L2, L5, L7, etc.) → Auto-selects Ponystallet
+  - Custom passes (Gryt, 39, etc.) → Auto-selects appropriate area (e.g., Långdalen)
+  - S/T-passes → Activates day for manual selection with intelligent matching
+  - Fallback system when hunting areas API is slow
+- **Duplicate Pass Name Handling Restored**: Fixed missing GPX import deduplication feature
+  - Restored automatic numbering for duplicate pass names during import (Gryt, Gryt 2, Gryt 3)
+  - Fixed existing database duplicates with unique naming
+  - Updated pass assignments to use correct unique names
+- **Database Consistency**: All hunt invitations now reference correct property ID (Bergvik, ID 54)
+- **Enhanced Routing**: Added English route paths alongside Swedish for international compatibility
 
 ## System Architecture
 
