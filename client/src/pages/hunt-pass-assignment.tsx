@@ -48,17 +48,29 @@ const huntingStandIcon = new L.DivIcon({
   iconAnchor: [8, 8]
 });
 
+// Helper function to get session colors and styling
+const getSessionStyling = (sessionIndex: number) => {
+  const sessionStyles = [
+    { bg: 'bg-orange-50', border: 'border-orange-200', color: '#f97316' }, // Såt 1
+    { bg: 'bg-blue-50', border: 'border-blue-200', color: '#3b82f6' },     // Såt 2
+    { bg: 'bg-purple-50', border: 'border-purple-200', color: '#8b5cf6' }, // Såt 3
+    { bg: 'bg-green-50', border: 'border-green-200', color: '#10b981' },   // Såt 4
+    { bg: 'bg-amber-50', border: 'border-amber-200', color: '#f59e0b' },   // Såt 5
+    { bg: 'bg-red-50', border: 'border-red-200', color: '#ef4444' },       // Såt 6
+  ];
+  return sessionStyles[sessionIndex] || { bg: 'bg-gray-50', border: 'border-gray-200', color: '#6b7280' };
+};
+
 // Custom hunting stand icon - assigned (orange for Såt 1, blue for Såt 2, purple for Såt 3+)
 const createAssignedStandIcon = (areaNumber: number, sessionIndex: number = 0, isFlashing: boolean = false) => {
   const flashAnimation = isFlashing ? 'animation: flash 0.5s ease-in-out 3;' : '';
   
   // Different colors for different sessions
-  const sessionColors = {
-    0: '#f97316', // Orange for Såt 1
-    1: '#3b82f6', // Blue for Såt 2
-    2: '#8b5cf6', // Purple for Såt 3
+  const getSessionColor = (sessionIndex: number) => {
+    const colors = ['#f97316', '#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444']; // Orange, Blue, Purple, Green, Amber, Red
+    return colors[sessionIndex] || '#6b7280'; // Gray for 7+
   };
-  const backgroundColor = sessionColors[sessionIndex as keyof typeof sessionColors] || '#6b7280'; // Gray for 4+
+  const backgroundColor = getSessionColor(sessionIndex);
   
   return new L.DivIcon({
     className: 'hunting-stand-icon-assigned',
@@ -1426,7 +1438,7 @@ export default function HuntPassAssignment() {
                                           </div>
                                           
                                           {selectedArea && (
-                                            <div className={`p-3 rounded-lg border ${sessionIndex === 1 ? 'bg-blue-50 border-blue-200' : sessionIndex === 2 ? 'bg-purple-50 border-purple-200' : 'bg-gray-50 border-gray-200'}`}>
+                                            <div className={`p-3 rounded-lg border ${getSessionStyling(sessionIndex).bg} ${getSessionStyling(sessionIndex).border}`}>
                                               <p className="text-sm font-medium text-gray-700">
                                                 Planerat såt {sessionIndex + 1}: {selectedArea}
                                               </p>
