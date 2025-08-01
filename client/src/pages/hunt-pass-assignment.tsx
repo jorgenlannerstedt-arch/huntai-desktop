@@ -1118,22 +1118,6 @@ export default function HuntPassAssignment() {
                                   );
                                 })}
                                 
-                                <div className="flex justify-center" style={{ marginTop: '6px' }}>
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => {
-                                      const currentCount = daySessionCounts[dayIndex] || 1;
-                                      setDaySessionCounts(prev => ({
-                                        ...prev,
-                                        [dayIndex]: currentCount + 1
-                                      }));
-                                    }}
-                                    className="w-8 h-8 rounded-full p-0 text-sm"
-                                  >
-                                    +
-                                  </Button>
-                                </div>
                               </div>
                               
                               <div className="mt-4 space-y-2">
@@ -1194,6 +1178,24 @@ export default function HuntPassAssignment() {
                                     </Select>
                                   </div>
                                 ))}
+                                
+                                {/* Add Session Button - positioned after pass assignments */}
+                                <div className="flex justify-center" style={{ marginTop: '6px' }}>
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      const currentCount = daySessionCounts[dayIndex] || 1;
+                                      setDaySessionCounts(prev => ({
+                                        ...prev,
+                                        [dayIndex]: currentCount + 1
+                                      }));
+                                    }}
+                                    className="w-8 h-8 rounded-full p-0 text-sm"
+                                  >
+                                    +
+                                  </Button>
+                                </div>
                               </div>
                             </div>
                           )}
