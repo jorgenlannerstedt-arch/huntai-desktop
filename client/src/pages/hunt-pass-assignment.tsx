@@ -614,6 +614,7 @@ export default function HuntPassAssignment() {
             .map((stand: any) => {
               // Apply same visibility logic as main markers
               const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
+              console.log('🏷️ Stand:', stand.name, 'assignedHunter:', assignedHunter);
               
               if (assignedHunter) {
                 const hunterId = assignedHunter.id.toString();
@@ -645,7 +646,7 @@ export default function HuntPassAssignment() {
                       transform: translateX(-50%);
                     ">
                       <div>${stand.name}</div>
-                      ${assignedHunter ? `<div style="font-size: 8px; color: #f97316; font-weight: normal; margin-top: 1px;">${assignedHunter.recipientName || assignedHunter.recipientFirstName + ' ' + assignedHunter.recipientLastName}</div>` : ''}
+                      ${assignedHunter ? `<div style="font-size: 8px; color: #f97316; font-weight: normal; margin-top: 1px;">${assignedHunter.recipientName || (assignedHunter.recipientFirstName + ' ' + assignedHunter.recipientLastName)}</div>` : ''}
                     </div>`,
                     iconSize: [0, 0],
                     iconAnchor: [0, 0]
@@ -1031,7 +1032,7 @@ export default function HuntPassAssignment() {
                                           onValueChange={(hunterId) => {
                                             const updatedFields = passFields.map((field: any) => 
                                               field.dayIndex === dayIndex && field.passName === passField.passName
-                                                ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
+                                                ? { ...field, hunterId: (hunterId === 'unassigned' || hunterId === 'tbd') ? undefined : hunterId }
                                                 : field
                                             );
                                             setPassFields(updatedFields);
@@ -1042,7 +1043,17 @@ export default function HuntPassAssignment() {
                                           </SelectTrigger>
                                           <SelectContent>
                                             <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
-                                            {skyttHunters.map((hunter: any) => (
+                                            <SelectItem value="tbd">TBD</SelectItem>
+                                            {skyttHunters
+                                              .filter((hunter: any) => {
+                                                // Only show hunters that aren't already assigned to other passes
+                                                const isAlreadyAssigned = passFields.some(field => 
+                                                  field.hunterId === hunter.id.toString() && 
+                                                  !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                                );
+                                                return !isAlreadyAssigned;
+                                              })
+                                              .map((hunter: any) => (
                                               <SelectItem key={hunter.id} value={hunter.id.toString()}>
                                                 {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
                                               </SelectItem>
