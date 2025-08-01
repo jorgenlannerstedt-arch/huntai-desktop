@@ -2396,7 +2396,7 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
 
           <div className="flex justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              {initialData?.id && (initialData?.status === "utkast" || initialData?.status === "draft") && (
+              {initialData?.id && (initialData?.status === "utkast" || initialData?.status === "draft" || initialData?.status === "skickad" || initialData?.status === "sent") && (
                 <Button 
                   type="button" 
                   variant="outline"

@@ -564,20 +564,7 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             </div>
           )}
 
-          {/* Additional buttons for plan phase - positioned like in the image */}
-          {phase === "plan" && (
-            <div className="flex items-center gap-2 pt-2">
-              <Button 
-                size="sm"
-                variant="outline"
-                className="text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200"
-                onClick={() => onDelete(invitation.id)}
-              >
-                <Trash2 className="h-4 w-4 mr-1" />
-                Radera
-              </Button>
-            </div>
-          )}
+
 
           {/* Phase-specific actions */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-100">
