@@ -337,6 +337,7 @@ export default function HuntPassAssignment() {
   const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: {[sessionIndex: number]: boolean}}>({});
   const [daySessionCounts, setDaySessionCounts] = useState<{[dayIndex: number]: number}>({});
   const [hasAttemptedPassCreation, setHasAttemptedPassCreation] = useState<{[dayIndex: number]: boolean}>({});
+  const [activeSessionForDay, setActiveSessionForDay] = useState<{[dayIndex: number]: number}>({});
   
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
@@ -797,9 +798,21 @@ export default function HuntPassAssignment() {
                           // Add this pass to each active day that has a selected area
                           activeDays.forEach(dayIndex => {
                             // Find which session is currently being planned for this day
+                            // Priority: actively selected session, then highest session index with selected area
                             const daySessions = huntingDayAreas[dayIndex] || {};
-                            const activeSessionIndex = Object.entries(daySessions)
-                              .find(([sessionIndex, area]) => area && area.length > 0)?.[0];
+                            let activeSessionIndex;
+                            
+                            // First, check if there's an actively selected session for this day
+                            const currentActiveSession = activeSessionForDay[dayIndex];
+                            if (currentActiveSession !== undefined && daySessions[currentActiveSession]) {
+                              activeSessionIndex = currentActiveSession.toString();
+                            } else {
+                              // Fallback: find highest session index with selected area
+                              const activeSessionEntries = Object.entries(daySessions)
+                                .filter(([sessionIndex, area]) => area && area.length > 0)
+                                .sort(([a], [b]) => parseInt(b) - parseInt(a)); // Sort descending to get highest session first
+                              activeSessionIndex = activeSessionEntries[0]?.[0];
+                            }
                             
                             if (activeSessionIndex !== undefined) {
                               const sessionIndex = parseInt(activeSessionIndex);
@@ -1212,9 +1225,13 @@ export default function HuntPassAssignment() {
                                                 [0]: false
                                               }
                                             }));
-                                            // Set selected area for map zoom functionality
+                                            // Set selected area for map zoom functionality and mark as active session
                                             console.log('🎯 Setting selectedArea from first session:', area.name);
                                             setSelectedArea(area.name);
+                                            setActiveSessionForDay(prev => ({
+                                              ...prev,
+                                              [dayIndex]: 0
+                                            }));
                                           }}
                                           className="w-full justify-start text-xs"
                                         >
@@ -1390,9 +1407,13 @@ export default function HuntPassAssignment() {
                                                             [sessionIndex]: false
                                                           }
                                                         }));
-                                                        // Set selected area for map zoom functionality
+                                                        // Set selected area for map zoom functionality and mark as active session
                                                         console.log('🎯 Setting selectedArea from additional session:', area.name, 'dayIndex:', dayIndex, 'sessionIndex:', sessionIndex);
                                                         setSelectedArea(area.name);
+                                                        setActiveSessionForDay(prev => ({
+                                                          ...prev,
+                                                          [dayIndex]: sessionIndex
+                                                        }));
                                                       }}
                                                       className="w-full justify-start text-xs"
                                                     >
