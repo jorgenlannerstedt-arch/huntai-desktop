@@ -304,7 +304,7 @@ export default function HuntPassAssignment() {
 
   // TESTING: Auto-create test passes to demonstrate session distinction
   useEffect(() => {
-    if (effectiveAreas.length > 0 && passFields.length === 0) {
+    if (passFields.length === 0) {
       console.log('🧪 TESTING: Auto-creating test passes to demonstrate session colors');
       setPassFields([
         { dayIndex: 0, passName: 'TestPass1', sessionIndex: 0 }, // Orange (Såt 1)
@@ -312,7 +312,7 @@ export default function HuntPassAssignment() {
         { dayIndex: 0, passName: 'TestPass3', sessionIndex: 2 }, // Purple (Såt 3)
       ]);
     }
-  }, [effectiveAreas.length, passFields.length]);
+  }, []); // Only run once on mount
 
   const assignStandMutation = useMutation({
     mutationFn: async ({ recipientId, standIds }: { recipientId: number; standIds: string[] }) => {

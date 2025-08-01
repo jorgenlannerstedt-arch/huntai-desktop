@@ -1,0 +1,153 @@
+[Debug] [vite] connecting... (client, line 495)
+[Error] WebSocket connection to 'wss://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/?token=IqUBMkc8e3uX' failed: There was a bad response from the server.
+[Error] Invalid url for WebSocket wss://localhost:undefined/?token=IqUBMkc8e3uX
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Error] Unhandled Promise Rejection: SyntaxError: The string did not match the expected pattern.
+	WebSocket (client:536)
+	setupWebSocket (client:536)
+	fallback (client:509)
+	(anonym funktion) (client:555)
+	(anonym funktion) (client:552)
+[Log] 🔧 MAPBOX TOKEN DEBUG: (MapboxHuntingMap.tsx, line 449)
+[Log]    Token exists: – true (MapboxHuntingMap.tsx, line 450)
+[Log]    Token length: – 89 (MapboxHuntingMap.tsx, line 451)
+[Log]    Token prefix: – "pk.eyJ1Ijo" (MapboxHuntingMap.tsx, line 452)
+[Log] main.tsx: Starting app... (main.tsx, line 6)
+[Log] main.tsx: Root element found, creating React root... (main.tsx, line 12)
+[Log] main.tsx: Rendering App component... (main.tsx, line 14)
+[Log] main.tsx: App rendered successfully (main.tsx, line 20)
+[Log] App component rendered (App.tsx, line 348)
+[Log] Router component rendered (App.tsx, line 62)
+[Log] useAuth - user: – undefined – "isLoading:" – true – "error:" – null (useAuth.ts, line 12)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] 🌤️ Weather data: – undefined (hunt-pass-assignment.tsx, line 251)
+[Log] 🌤️ Weather error: – null (hunt-pass-assignment.tsx, line 252)
+[Log] 🌤️ Property ID: – undefined (hunt-pass-assignment.tsx, line 253)
+[Log] 🌤️ Hunt date: – undefined (hunt-pass-assignment.tsx, line 254)
+[Log] 🌤️ Hunt start date: – undefined (hunt-pass-assignment.tsx, line 255)
+[Log] 🌤️ Full invitation data: – undefined (hunt-pass-assignment.tsx, line 256)
+[Log] ❌ No hunting stands found or empty array (hunt-pass-assignment.tsx, line 266)
+[Log] ❌ No hunting areas found or empty array (hunt-pass-assignment.tsx, line 272)
+[Log] 🔍 Areas debug - isLoading: – false – "error:" – null – "data:" – Array (0) (hunt-pass-assignment.tsx, line 273)
+Array (0)
+[Log] 🔍 Raw areas data: – "[]" (hunt-pass-assignment.tsx, line 274)
+[Log] 🔍 PropertyId: – undefined – "Query enabled:" – false (hunt-pass-assignment.tsx, line 275)
+[Log] 🔧 Using fallback areas for testing session functionality: – 5 – "areas" (hunt-pass-assignment.tsx, line 285)
+[Log] 🌤️ Weather data: – undefined (hunt-pass-assignment.tsx, line 251)
+[Log] 🌤️ Weather error: – null (hunt-pass-assignment.tsx, line 252)
+[Log] 🌤️ Property ID: – undefined (hunt-pass-assignment.tsx, line 253)
+[Log] 🌤️ Hunt date: – undefined (hunt-pass-assignment.tsx, line 254)
+[Log] 🌤️ Hunt start date: – undefined (hunt-pass-assignment.tsx, line 255)
+[Log] 🌤️ Full invitation data: – undefined (hunt-pass-assignment.tsx, line 256)
+[Log] ❌ No hunting stands found or empty array (hunt-pass-assignment.tsx, line 266)
+[Log] ❌ No hunting areas found or empty array (hunt-pass-assignment.tsx, line 272)
+[Log] 🔍 Areas debug - isLoading: – false – "error:" – null – "data:" – Array (0) (hunt-pass-assignment.tsx, line 273)
+Array (0)
+[Log] 🔍 Raw areas data: – "[]" (hunt-pass-assignment.tsx, line 274)
+[Log] 🔍 PropertyId: – undefined – "Query enabled:" – false (hunt-pass-assignment.tsx, line 275)
+[Log] 🔧 Using fallback areas for testing session functionality: – 5 – "areas" (hunt-pass-assignment.tsx, line 285)
+[Error] ReferenceError: Cannot access uninitialized variable.
+	HuntPassAssignment (hunt-pass-assignment.tsx:299)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	mountIndeterminateComponent (chunk-RPCDYKBN.js:14926)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18874)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Log] useAuth - user: (5) (useAuth.ts, line 12)
+Object
+"isLoading:"
+false
+"error:"
+null
+[Log] 🌤️ Weather data: – undefined (hunt-pass-assignment.tsx, line 251)
+[Log] 🌤️ Weather error: – null (hunt-pass-assignment.tsx, line 252)
+[Log] 🌤️ Property ID: – undefined (hunt-pass-assignment.tsx, line 253)
+[Log] 🌤️ Hunt date: – undefined (hunt-pass-assignment.tsx, line 254)
+[Log] 🌤️ Hunt start date: – undefined (hunt-pass-assignment.tsx, line 255)
+[Log] 🌤️ Full invitation data: – undefined (hunt-pass-assignment.tsx, line 256)
+[Log] ❌ No hunting stands found or empty array (hunt-pass-assignment.tsx, line 266)
+[Log] ❌ No hunting areas found or empty array (hunt-pass-assignment.tsx, line 272)
+[Log] 🔍 Areas debug - isLoading: – false – "error:" – null – "data:" – Array (0) (hunt-pass-assignment.tsx, line 273)
+Array (0)
+[Log] 🔍 Raw areas data: – "[]" (hunt-pass-assignment.tsx, line 274)
+[Log] 🔍 PropertyId: – undefined – "Query enabled:" – false (hunt-pass-assignment.tsx, line 275)
+[Log] 🔧 Using fallback areas for testing session functionality: – 5 – "areas" (hunt-pass-assignment.tsx, line 285)
+[Log] 🌤️ Weather data: – undefined (hunt-pass-assignment.tsx, line 251)
+[Log] 🌤️ Weather error: – null (hunt-pass-assignment.tsx, line 252)
+[Log] 🌤️ Property ID: – undefined (hunt-pass-assignment.tsx, line 253)
+[Log] 🌤️ Hunt date: – undefined (hunt-pass-assignment.tsx, line 254)
+[Log] 🌤️ Hunt start date: – undefined (hunt-pass-assignment.tsx, line 255)
+[Log] 🌤️ Full invitation data: – undefined (hunt-pass-assignment.tsx, line 256)
+[Log] ❌ No hunting stands found or empty array (hunt-pass-assignment.tsx, line 266)
+[Log] ❌ No hunting areas found or empty array (hunt-pass-assignment.tsx, line 272)
+[Log] 🔍 Areas debug - isLoading: – false – "error:" – null – "data:" – Array (0) (hunt-pass-assignment.tsx, line 273)
+Array (0)
+[Log] 🔍 Raw areas data: – "[]" (hunt-pass-assignment.tsx, line 274)
+[Log] 🔍 PropertyId: – undefined – "Query enabled:" – false (hunt-pass-assignment.tsx, line 275)
+[Log] 🔧 Using fallback areas for testing session functionality: – 5 – "areas" (hunt-pass-assignment.tsx, line 285)
+[Error] ReferenceError: Cannot access uninitialized variable.
+	HuntPassAssignment (hunt-pass-assignment.tsx:299)
+	renderWithHooks (chunk-RPCDYKBN.js:11548)
+	mountIndeterminateComponent (chunk-RPCDYKBN.js:14926)
+	callCallback2 (chunk-RPCDYKBN.js:3674)
+	dispatchEvent
+	invokeGuardedCallbackDev (chunk-RPCDYKBN.js:3699)
+	invokeGuardedCallback (chunk-RPCDYKBN.js:3733)
+	beginWork$1 (chunk-RPCDYKBN.js:19765)
+	performUnitOfWork (chunk-RPCDYKBN.js:19198)
+	workLoopSync (chunk-RPCDYKBN.js:19137)
+	renderRootSync (chunk-RPCDYKBN.js:19116)
+	recoverFromConcurrentError (chunk-RPCDYKBN.js:18736)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18879)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] The above error occurred in the <HuntPassAssignment> component:
+
+HuntPassAssignment@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/pages/hunt-pass-assignment.tsx:181:37
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:14
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:380:27
+HuntingModeProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/contexts/HuntingModeContext.tsx:30:6
+AuthenticatedRouter@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/src/App.tsx:182:55
+Route@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:323:14
+Switch@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js:380:27
+Router
+div
+TooltipProviderProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-E7IAXTU4.js:38:13
+TooltipProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@radix-ui_react-tooltip.js:62:43
+QueryClientProvider@https://2a32f433-5f07-4436-b5d6-0dc4c4e570f8-00-2lvbam88mxwhc.spock.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js:2805:9
+App
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+	logCapturedError (chunk-RPCDYKBN.js:14032)
+	(anonym funktion) (chunk-RPCDYKBN.js:14052)
+	callCallback (chunk-RPCDYKBN.js:11248)
+	commitUpdateQueue (chunk-RPCDYKBN.js:11265)
+	commitLayoutEffectOnFiber (chunk-RPCDYKBN.js:17093)
+	commitLayoutMountEffects_complete (chunk-RPCDYKBN.js:17980)
+	commitLayoutEffects_begin (chunk-RPCDYKBN.js:17969)
+	commitLayoutEffects (chunk-RPCDYKBN.js:17920)
+	commitRootImpl (chunk-RPCDYKBN.js:19353)
+	commitRoot (chunk-RPCDYKBN.js:19277)
+	performSyncWorkOnRoot (chunk-RPCDYKBN.js:18895)
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9119)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
+[Error] ReferenceError: Cannot access uninitialized variable.
+	flushSyncCallbacks (chunk-RPCDYKBN.js:9129)
+	(anonym funktion) (chunk-RPCDYKBN.js:18627)
