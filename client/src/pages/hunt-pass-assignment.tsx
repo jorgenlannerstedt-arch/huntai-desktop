@@ -196,6 +196,15 @@ export default function HuntPassAssignment() {
     queryClient.removeQueries({ queryKey: [`/api/hunt-invitations/${id}`] });
   }, [queryClient, id]);
 
+  const { data: invitation, isLoading, error } = useQuery({
+    queryKey: [`/api/hunt-invitations/${id}`],
+    enabled: !!id,
+    staleTime: 0,
+    refetchOnMount: true,
+    retry: 3,
+    retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
+  });
+
   // Force refresh stands and areas when propertyId is available
   useEffect(() => {
     if (invitation?.propertyId) {
@@ -209,15 +218,6 @@ export default function HuntPassAssignment() {
       }, 100);
     }
   }, [invitation?.propertyId, queryClient]);
-
-  const { data: invitation, isLoading, error } = useQuery({
-    queryKey: [`/api/hunt-invitations/${id}`],
-    enabled: !!id,
-    staleTime: 0,
-    refetchOnMount: true,
-    retry: 3,
-    retryDelay: attemptIndex => Math.min(1000 * 2 ** attemptIndex, 30000),
-  });
 
   const { data: property, isLoading: isPropertyLoading } = useQuery({
     queryKey: ["/api/properties", invitation?.propertyId],
