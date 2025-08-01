@@ -331,11 +331,13 @@ export default function HuntPassAssignment() {
     }
   }, [invitation]);
 
-  // Auto-select areas that contain existing assignments when hunting areas are loaded
+  // Auto-select areas that contain existing assignments when all data is loaded
   useEffect(() => {
-    if (huntingAreas.length > 0 && passFields.length > 0) {
+    if (huntingAreas.length > 0 && passFields.length > 0 && !isAreasLoading && !isLoading) {
       const updatedAreas: {[dayIndex: number]: string} = {};
       const updatedStatus: {[dayIndex: number]: 'active' | 'inactive'} = {};
+      
+      console.log('🎯 Auto-selection: Checking', passFields.length, 'pass fields across', huntDays, 'days');
       
       // For each day, find which area contains the most assignments
       for (let dayIndex = 0; dayIndex < huntDays; dayIndex++) {
@@ -344,9 +346,15 @@ export default function HuntPassAssignment() {
         if (dayPasses.length > 0) {
           // Find the area that contains these passes
           const passNames = dayPasses.map(p => p.passName);
-          const areaWithPasses = huntingAreas.find(area => {
+          console.log(`🎯 Day ${dayIndex + 1} has passes:`, passNames);
+          
+          const areaWithPasses = huntingAreas.find((area: any) => {
             if (area.stands && area.stands.length > 0) {
-              return area.stands.some((stand: any) => passNames.includes(stand.name));
+              const hasMatches = area.stands.some((stand: any) => passNames.includes(stand.name));
+              if (hasMatches) {
+                console.log(`🎯 Found matching area: "${area.name}"`);
+              }
+              return hasMatches;
             }
             return false;
           });
@@ -354,17 +362,20 @@ export default function HuntPassAssignment() {
           if (areaWithPasses) {
             updatedAreas[dayIndex] = areaWithPasses.name;
             updatedStatus[dayIndex] = 'active';
-            console.log(`Auto-selecting "${areaWithPasses.name}" for day ${dayIndex + 1}`);
+            console.log(`🎯 Auto-selecting "${areaWithPasses.name}" for day ${dayIndex + 1}`);
+          } else {
+            console.log(`🎯 No area found for day ${dayIndex + 1} passes:`, passNames);
           }
         }
       }
       
       if (Object.keys(updatedAreas).length > 0) {
+        console.log('🎯 Setting areas:', updatedAreas);
         setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
         setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
       }
     }
-  }, [huntingAreas, passFields, huntDays]);
+  }, [huntingAreas, passFields, huntDays, isAreasLoading, isLoading]);
   
   // Check if there are any actual pass assignments
   const hasPassAssignments = () => {
