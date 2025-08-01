@@ -347,12 +347,15 @@ export default function HuntPassAssignment() {
   }
 
   const acceptedHunters = invitation.recipients?.filter((r: any) => r.status === 'accepted') || [];
+  
+  // Also include all recipients for pass assignment, not just accepted ones
+  const allRecipients = invitation.recipients || [];
 
   // Debug logging
   console.log('Debug: hunt invitation data:', invitation);
-  console.log('Debug: property data:', property);
-  console.log('Debug: hunting stands data:', huntingStands);
+  console.log('Debug: all recipients:', allRecipients);
   console.log('Debug: accepted hunters:', acceptedHunters);
+  console.log('Debug: recipients count:', allRecipients.length);
   console.log('Debug: propertyId from invitation:', invitation?.propertyId);
   console.log('Debug: property loading enabled:', !!invitation?.propertyId);
   console.log('Debug: isPropertyLoading:', isPropertyLoading);
@@ -939,13 +942,13 @@ export default function HuntPassAssignment() {
                                         Planerat såt: {selectedArea}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
-                                        {acceptedHunters.length} inbjudna jägare
+                                        {allRecipients.length} inbjudna jägare
                                       </p>
                                     </div>
                                   </div>
                                   
                                   <div className="text-xs text-gray-600 mb-2">
-                                    Klicka på {acceptedHunters.length} pass på kartan för att tilldela jägare
+                                    Klicka på {allRecipients.length} pass på kartan för att tilldela jägare
                                   </div>
                                   
                                   {/* Selected passes for this day */}
@@ -974,7 +977,7 @@ export default function HuntPassAssignment() {
                                           </SelectTrigger>
                                           <SelectContent>
                                             <SelectItem value="">Ingen tilldelad</SelectItem>
-                                            {acceptedHunters.map((hunter: any) => (
+                                            {allRecipients.map((hunter: any) => (
                                               <SelectItem key={hunter.id} value={hunter.id.toString()}>
                                                 {hunter.name}
                                               </SelectItem>
