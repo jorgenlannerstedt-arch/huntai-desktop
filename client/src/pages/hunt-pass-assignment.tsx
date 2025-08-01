@@ -1048,20 +1048,28 @@ export default function HuntPassAssignment() {
                                           </SelectTrigger>
                                           <SelectContent>
                                             <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
-                                            {skyttHunters
-                                              .filter((hunter: any) => {
-                                                // Only show hunters that aren't already assigned to other passes
-                                                const isAlreadyAssigned = passFields.some(field => 
-                                                  field.hunterId === hunter.id.toString() && 
-                                                  !(field.dayIndex === dayIndex && field.passName === passField.passName)
-                                                );
-                                                return !isAlreadyAssigned;
-                                              })
-                                              .map((hunter: any) => (
-                                              <SelectItem key={hunter.id} value={hunter.id.toString()}>
-                                                {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
-                                              </SelectItem>
-                                            ))}
+                                            {(() => {
+                                              console.log('🔍 Dropdown Debug - skyttHunters:', skyttHunters);
+                                              console.log('🔍 Dropdown Debug - passFields:', passFields);
+                                              console.log('🔍 Dropdown Debug - dayIndex:', dayIndex);
+                                              console.log('🔍 Dropdown Debug - passField.passName:', passField.passName);
+                                              
+                                              return skyttHunters
+                                                .filter((hunter: any) => {
+                                                  // Only show hunters that aren't already assigned to other passes
+                                                  const isAlreadyAssigned = passFields.some(field => 
+                                                    field.hunterId === hunter.id.toString() && 
+                                                    !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                                  );
+                                                  console.log(`🔍 Hunter ${hunter.recipientName} (ID: ${hunter.id}) - isAlreadyAssigned: ${isAlreadyAssigned}`);
+                                                  return !isAlreadyAssigned;
+                                                })
+                                                .map((hunter: any) => (
+                                                <SelectItem key={hunter.id} value={hunter.id.toString()}>
+                                                  {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
+                                                </SelectItem>
+                                              ));
+                                            })()}
                                           </SelectContent>
                                         </Select>
                                       </div>
