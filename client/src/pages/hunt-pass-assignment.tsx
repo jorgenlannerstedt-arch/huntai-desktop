@@ -1365,18 +1365,13 @@ export default function HuntPassAssignment() {
                                   </div>
                                 )}
                                 
-                                {/* Add Session Button - only show when all passes are assigned for current session */}
+                                {/* Add Session Button - show when a Såt is selected and passes have been created */}
                                 {(() => {
-                                  const assignedPassesForDay = passFields.filter(field => 
-                                    field.dayIndex === dayIndex && 
-                                    field.hunterId && 
-                                    field.hunterId !== 'unassigned'
-                                  ).length;
-                                  const totalHunters = skyttHunters.length;
+                                  const passesForDay = passFields.filter(field => field.dayIndex === dayIndex);
                                   const hasSelectedSat = huntingDayAreas[dayIndex]?.[0];
                                   
-                                  // Show button when a Såt is selected AND all passes are assigned
-                                  return hasSelectedSat && assignedPassesForDay === totalHunters && totalHunters > 0 && (
+                                  // Show button when a Såt is selected AND there are passes created for this day
+                                  return hasSelectedSat && passesForDay.length > 0 && (
                                     <div className="flex flex-col items-center" style={{ marginTop: '6px' }}>
                                       <Button
                                         variant="outline"
