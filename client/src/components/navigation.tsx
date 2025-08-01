@@ -139,6 +139,17 @@ export default function Navigation() {
                   Jaktmarker
                 </a>
                 <a 
+                  href="/hunt-invitations"
+                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
+                    isActive("/hunt-invitations") 
+                      ? "bg-white/35 border-white/40" 
+                      : "hover:bg-white/35 hover:border-white/40"
+                  }`}
+                >
+                  <Send className="w-4 h-4 mr-1.5" />
+                  Inbjudningar
+                </a>
+                <a 
                   href="/friends"
                   className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg relative flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
                     isActive("/friends") 
@@ -153,17 +164,6 @@ export default function Navigation() {
                       {friendRequestCount}
                     </Badge>
                   )}
-                </a>
-                <a 
-                  href="/hunt-invitations"
-                  className={`nav-btn text-gray-700 hover:text-gray-900 transition-all duration-200 ease-out px-3 py-2 rounded-lg flex items-center font-semibold text-sm backdrop-blur-sm border border-white/10 ${
-                    isActive("/hunt-invitations") 
-                      ? "bg-white/35 border-white/40" 
-                      : "hover:bg-white/35 hover:border-white/40"
-                  }`}
-                >
-                  <Send className="w-4 h-4 mr-1.5" />
-                  Inbjudningar
                 </a>
 
                 
@@ -332,6 +332,18 @@ export default function Navigation() {
                   Jaktmarker
                 </a>
                 <a 
+                  href="/jaktinbjudningar"
+                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
+                    isActive("/jaktinbjudningar") 
+                      ? "bg-orange-100 border-orange-200 text-orange-900" 
+                      : "border-gray-200 hover:border-orange-300"
+                  }`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <Send className="w-4 h-4 mr-3" />
+                  Jaktinbjudningar
+                </a>
+                <a 
                   href="/vanner"
                   className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border relative ${
                     isActive("/vanner") 
@@ -347,18 +359,6 @@ export default function Navigation() {
                       {friendRequestCount}
                     </Badge>
                   )}
-                </a>
-                <a 
-                  href="/jaktinbjudningar"
-                  className={`flex items-center text-gray-800 hover:text-gray-900 hover:bg-orange-50 transition-all duration-200 ease-out px-4 py-3 rounded-lg font-semibold text-sm border ${
-                    isActive("/jaktinbjudningar") 
-                      ? "bg-orange-100 border-orange-200 text-orange-900" 
-                      : "border-gray-200 hover:border-orange-300"
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Send className="w-4 h-4 mr-3" />
-                  Jaktinbjudningar
                 </a>
 
                 
