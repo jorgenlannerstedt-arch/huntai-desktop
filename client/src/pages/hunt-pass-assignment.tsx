@@ -1325,6 +1325,31 @@ export default function HuntPassAssignment() {
                                 </div>
                               )}
 
+                              {/* Additional sessions display (Såt 2, Såt 3, etc.) - positioned after Såt 1 */}
+                              {daySessionCounts[dayIndex] > 1 && (
+                                <div className="space-y-2 mt-2">
+                                  {Array.from({ length: daySessionCounts[dayIndex] - 1 }, (_, idx) => {
+                                    const sessionIndex = idx + 1; // Storage index: idx=0 → sessionIndex=1, idx=1 → sessionIndex=2
+                                    const sessionNumber = sessionIndex + 1; // Display number: sessionIndex=1 → "Såt 2", sessionIndex=2 → "Såt 3"  
+                                    const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
+                                    
+                                    if (sessionArea) {
+                                      return (
+                                        <div key={`session-display-${sessionIndex}`} className={`p-3 rounded-lg mt-2 ${getSessionStyling(sessionIndex).bg} ${getSessionStyling(sessionIndex).border}`}>
+                                          <p className="text-sm font-medium text-gray-700">
+                                            Planerat såt {sessionNumber}: {sessionArea}
+                                          </p>
+                                          <p className="text-xs text-gray-500 mt-1">
+                                            <span className="font-bold">Klicka på kartan för att skapa pass</span>
+                                          </p>
+                                        </div>
+                                      );
+                                    }
+                                    return null;
+                                  })}
+                                </div>
+                              )}
+
                               <div className="mt-4 space-y-2">
                                 {passFields
                                   .filter(field => field.dayIndex === dayIndex)
@@ -1399,7 +1424,7 @@ export default function HuntPassAssignment() {
                                   );
                                 })}
 
-                                {/* Additional sessions (2, 3, etc.) - positioned where + button was */}
+                                {/* Session planning buttons for additional sessions (Såt 2, 3, etc.) */}
                                 {daySessionCounts[dayIndex] > 1 && (
                                   <div className="space-y-3">
                                     {Array.from({ length: daySessionCounts[dayIndex] - 1 }, (_, idx) => {
@@ -1407,9 +1432,6 @@ export default function HuntPassAssignment() {
                                       const sessionNumber = sessionIndex + 1; // Display number: sessionIndex=1 → "Såt 2", sessionIndex=2 → "Såt 3"
                                       const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
                                       const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
-                                      
-                                      // Debug logging with clear explanation
-                                      console.log(`🎯 Rendering additional session: ArrayLength=${daySessionCounts[dayIndex] - 1}, LoopIndex=${idx}, StorageIndex=${sessionIndex}, Display="Såt ${sessionNumber}", Area="${sessionArea}"`);
                                       
                                       return (
                                         <div key={sessionIndex} className="space-y-2">
@@ -1499,17 +1521,6 @@ export default function HuntPassAssignment() {
                                               </div>
                                             )}
                                           </div>
-                                          
-                                          {sessionArea && (
-                                            <div className={`p-3 rounded-lg border ${getSessionStyling(sessionIndex).bg} ${getSessionStyling(sessionIndex).border}`}>
-                                              <p className="text-sm font-medium text-gray-700">
-                                                Planerat såt {sessionNumber}: {sessionArea}
-                                              </p>
-                                              <p className="text-xs text-gray-500 mt-1">
-                                                <span className="font-bold">Klicka på kartan för att skapa pass</span>
-                                              </p>
-                                            </div>
-                                          )}
                                         </div>
                                       );
                                     })}
