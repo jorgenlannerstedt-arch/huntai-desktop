@@ -83,16 +83,27 @@ export async function parseGPXContent(gpxContent: string): Promise<GPXData> {
         }
 
         // Parse waypoints (hunting stands, passes, sub areas, gathering places)
+        const nameCounter: {[key: string]: number} = {};
+        
         if (gpx.wpt && Array.isArray(gpx.wpt)) {
           for (const waypoint of gpx.wpt) {
             const lat = parseFloat(waypoint.$.lat);
             const lon = parseFloat(waypoint.$.lon);
             
             if (!isNaN(lat) && !isNaN(lon)) {
-              const name = waypoint.name?.[0] || 'Pass';
+              const originalName = waypoint.name?.[0] || 'Pass';
               const description = waypoint.desc?.[0] || waypoint.cmt?.[0];
               const gpxType = waypoint.type?.[0]; // Raw type from GPX
-              const type = categorizeWaypoint(name, description, gpxType);
+              const type = categorizeWaypoint(originalName, description, gpxType);
+
+              // Handle duplicate names by adding a number suffix
+              let name = originalName;
+              if (nameCounter[originalName]) {
+                nameCounter[originalName]++;
+                name = `${originalName} ${nameCounter[originalName]}`;
+              } else {
+                nameCounter[originalName] = 1;
+              }
 
               waypoints.push({
                 name,
