@@ -619,7 +619,7 @@ export default function HuntPassAssignment() {
           zoom={13}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
-          whenCreated={(mapInstance) => {
+          whenReady={(mapInstance) => {
             mapRef.current = mapInstance;
           }}
         >

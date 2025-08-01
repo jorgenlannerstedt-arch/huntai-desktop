@@ -20,7 +20,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 1, 2025 - Complete Hunt Pass System Enhancement
+### August 1, 2025 - Complete Hunt Pass System Enhancement & Critical Bug Fixes
 - **Hunt Days Calculation Fixed**: Corrected day counting logic to show accurate number of hunting days (Aug 9-10 = 2 days, not 3)
 - **Universal Auto-Selection Implemented**: Enhanced auto-selection to work across all hunt invitations with comprehensive pattern recognition
   - L-passes (L2, L5, L7, etc.) → Auto-selects Ponystallet
@@ -43,7 +43,11 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
   - Enhanced zoom system with pending zoom state to handle timing issues
   - Added comprehensive debugging for zoom conditions
   - Fixed synchronization between area selection and map rendering
+  - Fixed critical `whenCreated` to `whenReady` prop issue preventing map reference from being set
   - Zoom now works correctly for both first session and additional sessions
+- **Pass Assignment Clearing Bug Fixed**: Critical backend issue where removed pass assignments persisted after save
+  - Backend now clears all existing assignments before applying new ones
+  - Ensures complete database consistency when assignments are removed
 
 ## System Architecture
 
