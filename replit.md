@@ -20,12 +20,13 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 1, 2025 - Session Numbering Logic Fixed & Complete Hunt Pass System Enhancement
-- **Session Numbering Bug Resolved**: Fixed critical issue where Såt 1/2 were being mixed up and Såt 3 was missing
-  - Corrected sessionIndex storage logic: Session 0 (Såt 1), Session 1 (Såt 2), Session 2 (Såt 3)
-  - Fixed display logic to show correct "Planera såt X" labels for additional sessions
-  - Enhanced debugging with clear session index vs display number mapping
-  - Implemented fallback hunting areas when authentication issues prevent real data loading
+### August 1, 2025 - Session Layout Structure Completely Restructured & Authentication Resolved
+- **Critical Session Layout Restructuring**: Completely reorganized session interface to match user's exact requirements
+  - Implemented logical sequence: Dropdown → Display → Passes → Add Button → Repeat for each session
+  - Each session is now self-contained with its own planning workflow
+  - Fixed session numbering to correctly increment (Såt 1, 2, 3, etc.)
+  - Removed duplicate components and streamlined user interface flow
+- **Authentication System Restored**: Resolved 401/403 authentication errors preventing app access
 - **Complete Hunt Pass System Enhancement & Critical Bug Fixes**
 - **Hunt Days Calculation Fixed**: Corrected day counting logic to show accurate number of hunting days (Aug 9-10 = 2 days, not 3)
 - **Universal Auto-Selection Implemented**: Enhanced auto-selection to work across all hunt invitations with comprehensive pattern recognition
