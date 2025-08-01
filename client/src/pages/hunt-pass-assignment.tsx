@@ -1355,7 +1355,7 @@ export default function HuntPassAssignment() {
                                                 Planerat såt {sessionIndex + 1}: {selectedArea}
                                               </p>
                                               <p className="text-xs text-gray-500 mt-1">
-                                                {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
+                                                <span className="font-bold">Klicka på kartan för att skapa pass</span>
                                               </p>
                                             </div>
                                           )}
