@@ -994,6 +994,27 @@ export default function HuntPassAssignment() {
                               </div>
                               
                               <div className="flex gap-2">
+                                {/* First session button on same line - now first */}
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    const selectedArea = huntingDayAreas[dayIndex]?.[0] || '';
+                                    const showDropdown = showAreaDropdown[dayIndex]?.[0] || false;
+                                    setShowAreaDropdown(prev => ({
+                                      ...prev,
+                                      [dayIndex]: {
+                                        ...prev[dayIndex],
+                                        [0]: !showDropdown
+                                      }
+                                    }));
+                                  }}
+                                  className="text-xs"
+                                >
+                                  {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
+                                  <ChevronDown className="h-3 w-3 ml-1" />
+                                </Button>
+                                
                                 <Button
                                   variant="outline"
                                   size="sm"
@@ -1015,27 +1036,6 @@ export default function HuntPassAssignment() {
                                   className="text-xs"
                                 >
                                   Ej jaktdag
-                                </Button>
-                                
-                                {/* First session button on same line */}
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    const selectedArea = huntingDayAreas[dayIndex]?.[0] || '';
-                                    const showDropdown = showAreaDropdown[dayIndex]?.[0] || false;
-                                    setShowAreaDropdown(prev => ({
-                                      ...prev,
-                                      [dayIndex]: {
-                                        ...prev[dayIndex],
-                                        [0]: !showDropdown
-                                      }
-                                    }));
-                                  }}
-                                  className="text-xs"
-                                >
-                                  {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
-                                  <ChevronDown className="h-3 w-3 ml-1" />
                                 </Button>
                               </div>
                               
