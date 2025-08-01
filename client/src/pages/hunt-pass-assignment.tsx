@@ -105,41 +105,18 @@ const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false
 
 
 // Helper function to find which hunter is assigned to a specific pass
-const findAssignedHunter = (standName: string, passFields: any, recipients: any[]) => {
-  for (const [hunterId, hunterData] of Object.entries(passFields)) {
-    for (const [dayIndex, standNames] of Object.entries(hunterData as any)) {
-      if ((standNames as string[]).includes(standName)) {
-        const hunter = recipients.find(r => r.id === parseInt(hunterId));
-        return hunter;
-      }
-    }
+const findAssignedHunter = (standName: string, passFields: Array<{dayIndex: number, passName: string, hunterId?: string}>, recipients: any[]) => {
+  const pass = passFields.find(p => p.passName === standName && p.hunterId);
+  if (pass && pass.hunterId) {
+    const hunter = recipients.find(r => r.id.toString() === pass.hunterId);
+    return hunter;
   }
   return null;
 };
 
 // Helper function to find which area number this pass belongs to
-const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: any, hunterId: string): number => {
-  // Find which day/såt this pass was assigned to for this hunter
-  const hunterData = passFields[hunterId];
-  if (!hunterData) return 1;
-  
-  // The data structure is: passFields[hunterId][dayIndex] = array of stand names
-  // Each position in the array represents a different "Såt" (area)
-  // We need to find which position (field index) contains this stand name
-  
-  for (const [dayIndex, standNames] of Object.entries(hunterData)) {
-    const standArray = standNames as string[];
-    
-    // Check each field/såt position to see if it contains this stand
-    for (let fieldIndex = 0; fieldIndex < standArray.length; fieldIndex++) {
-      if (standArray[fieldIndex] === standName) {
-        // Return the field number (fieldIndex + 1 = Såt 1, Såt 2, etc.)
-        return fieldIndex + 1;
-      }
-    }
-  }
-  
-  // Fallback to simple numbering
+const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: Array<{dayIndex: number, passName: string, hunterId?: string}>, hunterId: string): number => {
+  // For now, just return 1 as area numbering. Can be enhanced later if needed.
   return 1;
 };
 
@@ -276,15 +253,15 @@ export default function HuntPassAssignment() {
   console.log("  Hunt end date:", invitation?.huntEndDate);
   console.log("  Calculated days:", huntDays);
 
-  // State for dynamic pass fields
-  const [passFields, setPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
+  // State for dynamic pass fields - now structured as array of pass objects
+  const [passFields, setPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string}>>([]);
   const [selectedHunter, setSelectedHunter] = useState<number | null>(null);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
   const [awaitingAssignment, setAwaitingAssignment] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
+  const [savedPassFields, setSavedPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string}>>([]);
   const [hunterPassVisibility, setHunterPassVisibility] = useState<{[hunterId: string]: boolean}>({});
   const [flashingHunter, setFlashingHunter] = useState<string | null>(null);
   
@@ -302,18 +279,17 @@ export default function HuntPassAssignment() {
   // Load existing pass assignments when invitation data is loaded
   useEffect(() => {
     if (invitation?.recipients) {
-      const loadedPassFields: {[hunterId: number]: {[dayIndex: number]: string[]}} = {};
+      const loadedPassFields: Array<{dayIndex: number, passName: string, hunterId?: string}> = [];
       
       invitation.recipients.forEach((recipient: any) => {
         if (recipient.assignedStands && recipient.assignedStands.length > 0) {
-          loadedPassFields[recipient.id] = {};
-          
           recipient.assignedStands.forEach((stand: any) => {
             const dayIndex = (stand.day || 1) - 1; // Convert 1-based to 0-based
-            if (!loadedPassFields[recipient.id][dayIndex]) {
-              loadedPassFields[recipient.id][dayIndex] = [];
-            }
-            loadedPassFields[recipient.id][dayIndex].push(stand.standName);
+            loadedPassFields.push({
+              dayIndex,
+              passName: stand.standName,
+              hunterId: recipient.id.toString()
+            });
           });
         }
       });
@@ -326,16 +302,13 @@ export default function HuntPassAssignment() {
   
   // Check if there are any actual pass assignments
   const hasPassAssignments = () => {
-    return Object.values(passFields).some(hunterFields => 
-      Object.values(hunterFields).some(dayFields => 
-        dayFields.some(field => field.trim() !== '')
-      )
-    );
+    return passFields.some(pass => pass.hunterId && pass.hunterId.trim() !== '');
   };
   
   // Check if current state differs from saved state
   const hasUnsavedPassAssignments = () => {
-    return JSON.stringify(passFields) !== JSON.stringify(savedPassFields);
+    return JSON.stringify(passFields.sort((a, b) => a.dayIndex - b.dayIndex || a.passName.localeCompare(b.passName))) !== 
+           JSON.stringify(savedPassFields.sort((a, b) => a.dayIndex - b.dayIndex || a.passName.localeCompare(b.passName)));
   };
 
   // Function to flash a hunter's passes
@@ -521,29 +494,44 @@ export default function HuntPassAssignment() {
                     icon={icon}
                     eventHandlers={{
                       click: (e) => {
-                        if (awaitingAssignment && selectedHunter !== null && selectedDay !== null && selectedFieldIndex !== null) {
-                          // Prevent popup from opening when assigning pass
+                        // Find which days have selected Såt areas and add this pass to them
+                        const activeDays = Object.entries(huntingDayAreas)
+                          .filter(([dayIndex, areaName]) => 
+                            huntingDayStatus[parseInt(dayIndex)] !== 'inactive' && areaName
+                          )
+                          .map(([dayIndex]) => parseInt(dayIndex));
+                        
+                        if (activeDays.length > 0) {
+                          // Prevent popup from opening when adding pass
                           e.target.closePopup();
                           
-                          setPassFields(prev => {
-                            const newFields = { ...prev };
-                            if (!newFields[selectedHunter]) {
-                              newFields[selectedHunter] = {};
+                          // Add this pass to each active day that has a selected area
+                          activeDays.forEach(dayIndex => {
+                            // Check if this pass is already added for this day
+                            const existingPass = passFields.find(p => 
+                              p.dayIndex === dayIndex && p.passName === stand.name
+                            );
+                            
+                            if (!existingPass) {
+                              setPassFields(prev => [
+                                ...prev,
+                                { dayIndex, passName: stand.name }
+                              ]);
                             }
-                            if (!newFields[selectedHunter][selectedDay]) {
-                              newFields[selectedHunter][selectedDay] = [];
-                            }
-                            newFields[selectedHunter][selectedDay][selectedFieldIndex] = stand.name;
-                            return newFields;
                           });
                           
-                          // Clear selection after assigning
-                          setSelectedHunter(null);
-                          setSelectedDay(null);
-                          setSelectedFieldIndex(null);
-                          setAwaitingAssignment(false);
-                          // Only mark as unsaved if there are actual assignments
-                          setHasUnsavedChanges(hasPassAssignments());
+                          // Show feedback
+                          toast({
+                            title: "Pass tillagt",
+                            description: `${stand.name} har lagts till för ${activeDays.length} jaktdag(ar)`,
+                          });
+                        } else {
+                          // Show message if no active days with selected areas
+                          toast({
+                            title: "Välj först ett såt",
+                            description: "Du måste först välja ett såt för en jaktdag innan du kan lägga till pass",
+                            variant: "destructive",
+                          });
                         }
                       }
                     }}
@@ -944,8 +932,72 @@ export default function HuntPassAssignment() {
                               </div>
                               
                               {selectedArea && (
-                                <div className="text-xs text-green-600 bg-green-50 p-2 rounded">
-                                  Planerat såt: <span className="font-semibold">{selectedArea}</span>
+                                <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+                                  <div className="flex items-center justify-between mb-3">
+                                    <div>
+                                      <p className="text-sm font-medium text-gray-700">
+                                        Planerat såt: {selectedArea}
+                                      </p>
+                                      <p className="text-xs text-gray-500 mt-1">
+                                        {acceptedHunters.length} inbjudna jägare
+                                      </p>
+                                    </div>
+                                  </div>
+                                  
+                                  <div className="text-xs text-gray-600 mb-2">
+                                    Klicka på {acceptedHunters.length} pass på kartan för att tilldela jägare
+                                  </div>
+                                  
+                                  {/* Selected passes for this day */}
+                                  <div className="space-y-2">
+                                    {passFields
+                                      .filter((field: any) => field.dayIndex === dayIndex)
+                                      .map((passField: any, passIndex: number) => (
+                                      <div key={`${dayIndex}-${passIndex}`} className="flex items-center gap-2 p-2 bg-white rounded border">
+                                        <div className="text-sm font-medium text-gray-700 min-w-0 flex-1">
+                                          Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
+                                        </div>
+                                        
+                                        <Select
+                                          value={passField.hunterId || ''}
+                                          onValueChange={(hunterId) => {
+                                            const updatedFields = passFields.map((field: any) => 
+                                              field.dayIndex === dayIndex && field.passName === passField.passName
+                                                ? { ...field, hunterId }
+                                                : field
+                                            );
+                                            setPassFields(updatedFields);
+                                          }}
+                                        >
+                                          <SelectTrigger className="w-40 h-8 text-xs">
+                                            <SelectValue placeholder="Välj jägare" />
+                                          </SelectTrigger>
+                                          <SelectContent>
+                                            <SelectItem value="">Ingen tilldelad</SelectItem>
+                                            {acceptedHunters.map((hunter: any) => (
+                                              <SelectItem key={hunter.id} value={hunter.id.toString()}>
+                                                {hunter.name}
+                                              </SelectItem>
+                                            ))}
+                                          </SelectContent>
+                                        </Select>
+                                        
+                                        <Button
+                                          variant="ghost"
+                                          size="sm"
+                                          onClick={() => {
+                                            const updatedFields = passFields.filter((field: any) => 
+                                              !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                            );
+                                            setPassFields(updatedFields);
+                                          }}
+                                          className="h-8 w-8 p-0 text-gray-400 hover:text-red-500"
+                                        >
+                                          <X className="h-4 w-4" />
+                                        </Button>
+                                      </div>
+                                    ))}
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -996,12 +1048,17 @@ export default function HuntPassAssignment() {
                       // Convert passFields to the format expected by the API
                       const passAssignments: {[recipientId: string]: {[dayIndex: string]: string[]}} = {};
                       
-                      // passFields is structured as {hunterId: {dayIndex: [standNames]}}
-                      Object.entries(passFields).forEach(([hunterId, hunterData]) => {
-                        passAssignments[hunterId] = {};
-                        Object.entries(hunterData).forEach(([dayIndex, standNames]) => {
-                          passAssignments[hunterId][dayIndex] = standNames.filter(name => name.trim() !== '');
-                        });
+                      // Group passes by hunter and day
+                      passFields.forEach(pass => {
+                        if (pass.hunterId) {
+                          if (!passAssignments[pass.hunterId]) {
+                            passAssignments[pass.hunterId] = {};
+                          }
+                          if (!passAssignments[pass.hunterId][pass.dayIndex]) {
+                            passAssignments[pass.hunterId][pass.dayIndex] = [];
+                          }
+                          passAssignments[pass.hunterId][pass.dayIndex].push(pass.passName);
+                        }
                       });
                       
                       console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'recipients');
