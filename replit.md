@@ -20,6 +20,16 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 1, 2025 - Hunter Assignment Independence & Text Updates Completed
+- **Hunter Assignment Logic Enhanced**: Fixed filtering so each Såt has independent hunter lists
+  - Same hunter can now be assigned to different sessions (Såt 1, 2, 3, etc.)
+  - Hunter availability only filtered within same session, not across all sessions
+  - Maintains prevention of duplicate assignments within individual sessions
+- **Terminology Standardized**: Updated all map interaction text from "Klicka på kartan för att skapa pass" to "Klicka på kartan för att placera skyttar"
+  - Provides clearer user instructions about placing hunters vs creating passes
+  - Applied consistently across all session interfaces
+- **Remaining Issue Noted**: User reports some mix-ups still occurring in pass assignment functionality - needs future investigation
+
 ### August 1, 2025 - Session Layout Structure Completely Restructured & Authentication Resolved
 - **Critical Session Layout Restructuring**: Completely reorganized session interface to match user's exact requirements
   - Implemented logical sequence: Dropdown → Display → Passes → Add Button → Repeat for each session
