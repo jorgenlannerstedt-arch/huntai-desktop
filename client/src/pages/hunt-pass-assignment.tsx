@@ -386,9 +386,17 @@ export default function HuntPassAssignment() {
   console.log('Debug: all recipients:', allRecipients);
   console.log('Debug: accepted hunters:', acceptedHunters);
   console.log('Debug: recipients count:', allRecipients.length);
-  console.log('Debug: recipients with roles:', allRecipients.map((r: any) => ({ name: r.recipientName, role: r.recipientRole })));
+  console.log('Debug: recipients with roles:', allRecipients.map((r: any) => ({ 
+    name: r.recipientName, 
+    firstName: r.recipientFirstName,
+    lastName: r.recipientLastName,
+    role: r.recipientRole,
+    email: r.recipientEmail 
+  })));
   console.log('Debug: skyttHunters count:', skyttHunters.length);
   console.log('Debug: skyttHunters:', skyttHunters);
+  console.log('Debug: Looking for Jörgen Lannerstedt, Marie Wallenberg Olsson, Ture Sventon');
+  console.log('Debug: Found hunters:', allRecipients.map((r: any) => r.recipientName || `${r.recipientFirstName} ${r.recipientLastName}`));
   console.log('Debug: propertyId from invitation:', invitation?.propertyId);
   console.log('Debug: property loading enabled:', !!invitation?.propertyId);
   console.log('Debug: isPropertyLoading:', isPropertyLoading);
@@ -982,7 +990,7 @@ export default function HuntPassAssignment() {
                                         Planerat såt: {selectedArea}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
-                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} jägare fördelade - Klicka på kartan
+                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{passFields.filter((field: any) => field.dayIndex === dayIndex).length} pass fördelade - Klicka på kartan
                                       </p>
                                     </div>
                                   </div>
