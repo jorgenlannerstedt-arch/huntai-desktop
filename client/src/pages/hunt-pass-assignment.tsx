@@ -898,11 +898,38 @@ export default function HuntPassAssignment() {
                                               }));
                                               
                                               // Zoom map to selected area
-                                              if (area.coordinates && area.coordinates.length > 0) {
-                                                const bounds = L.latLngBounds(area.coordinates.map((coord: [number, number]) => [coord[0], coord[1]]));
-                                                if (mapRef.current) {
-                                                  mapRef.current.fitBounds(bounds, { padding: [20, 20] });
+                                              console.log('🗺️ Attempting to zoom to area:', area.name, area);
+                                              const coordinates = area.coordinates || area.boundaryCoordinates || area.boundary_coordinates;
+                                              console.log('🗺️ Area coordinates:', coordinates);
+                                              console.log('🗺️ Map ref current:', mapRef.current);
+                                              
+                                              if (coordinates && coordinates.length > 0) {
+                                                try {
+                                                  const bounds = L.latLngBounds(coordinates.map((coord: [number, number]) => [coord[0], coord[1]]));
+                                                  console.log('🗺️ Calculated bounds:', bounds);
+                                                  
+                                                  if (mapRef.current) {
+                                                    const map = mapRef.current;
+                                                    console.log('🗺️ Fitting bounds to map...');
+                                                    
+                                                    // Try to fit bounds immediately
+                                                    try {
+                                                      map.fitBounds(bounds, { padding: [20, 20] });
+                                                    } catch (error) {
+                                                      console.log('🗺️ Direct fitBounds failed, trying whenReady:', error);
+                                                      // Fallback: wait for map to be ready
+                                                      map.whenReady(() => {
+                                                        map.fitBounds(bounds, { padding: [20, 20] });
+                                                      });
+                                                    }
+                                                  } else {
+                                                    console.log('🗺️ Map ref is null');
+                                                  }
+                                                } catch (error) {
+                                                  console.error('🗺️ Error zooming to area:', error);
                                                 }
+                                              } else {
+                                                console.log('🗺️ No coordinates found for area');
                                               }
                                             }}
                                             className="w-full justify-start text-xs"
