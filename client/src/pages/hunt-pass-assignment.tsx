@@ -962,11 +962,11 @@ export default function HuntPassAssignment() {
                                         </div>
                                         
                                         <Select
-                                          value={passField.hunterId || ''}
+                                          value={passField.hunterId || 'unassigned'}
                                           onValueChange={(hunterId) => {
                                             const updatedFields = passFields.map((field: any) => 
                                               field.dayIndex === dayIndex && field.passName === passField.passName
-                                                ? { ...field, hunterId }
+                                                ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
                                                 : field
                                             );
                                             setPassFields(updatedFields);
@@ -976,7 +976,7 @@ export default function HuntPassAssignment() {
                                             <SelectValue placeholder="Välj jägare" />
                                           </SelectTrigger>
                                           <SelectContent>
-                                            <SelectItem value="">Ingen tilldelad</SelectItem>
+                                            <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
                                             {allRecipients.map((hunter: any) => (
                                               <SelectItem key={hunter.id} value={hunter.id.toString()}>
                                                 {hunter.name}
