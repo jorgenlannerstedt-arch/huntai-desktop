@@ -134,8 +134,9 @@ const createSelectedStandIcon = () => {
 // Helper function to find which hunter is assigned to a specific pass
 const findAssignedHunter = (standName: string, passFields: Array<{dayIndex: number, passName: string, hunterId?: string}>, recipients: any[]) => {
   const pass = passFields.find(p => p.passName === standName && p.hunterId);
-  if (pass && pass.hunterId) {
+  if (pass && pass.hunterId && pass.hunterId !== 'tbd') {
     const hunter = recipients.find(r => r.id.toString() === pass.hunterId);
+    console.log('🔍 findAssignedHunter:', { standName, passFields, hunterId: pass.hunterId, hunter });
     return hunter;
   }
   return null;
@@ -157,7 +158,7 @@ export default function HuntPassAssignment() {
   const [showBoundaries, setShowBoundaries] = useState(true);
   const [showAreas, setShowAreas] = useState(true);
   const [showStands, setShowStands] = useState(true);
-  const [showStandNames, setShowStandNames] = useState(false);
+  const [showStandNames, setShowStandNames] = useState(true);
   const [standSearchTerm, setStandSearchTerm] = useState("");
   const [showParticipants, setShowParticipants] = useState(true);
 
@@ -1028,11 +1029,11 @@ export default function HuntPassAssignment() {
                                         
                                         <div className="text-xs text-gray-500 mb-2">Jägare:</div>
                                         <Select
-                                          value={passField.hunterId || 'unassigned'}
+                                          value={passField.hunterId === 'tbd' ? 'tbd' : (passField.hunterId || 'unassigned')}
                                           onValueChange={(hunterId) => {
                                             const updatedFields = passFields.map((field: any) => 
                                               field.dayIndex === dayIndex && field.passName === passField.passName
-                                                ? { ...field, hunterId: (hunterId === 'unassigned' || hunterId === 'tbd') ? undefined : hunterId }
+                                                ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : (hunterId === 'tbd' ? 'tbd' : hunterId) }
                                                 : field
                                             );
                                             setPassFields(updatedFields);
