@@ -1313,29 +1313,18 @@ export default function HuntPassAssignment() {
                                 )}
                               </div>
 
-                              {/* Selected area display for first session */}
-                              {huntingDayAreas[dayIndex]?.[0] && (
-                                <div className="p-3 bg-gray-50 rounded-lg mt-2">
-                                  <p className="text-sm font-medium text-gray-700">
-                                    Planerat såt 1: {huntingDayAreas[dayIndex][0]}
-                                  </p>
-                                  <p className="text-xs text-gray-500 mt-1">
-                                    {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
-                                  </p>
-                                </div>
-                              )}
-
-                              {/* Additional session dropdowns (Såt 2, Såt 3, etc.) - positioned after Såt 1 dropdown */}
-                              {daySessionCounts[dayIndex] > 1 && (
-                                <div className="space-y-2 mt-2">
-                                  {Array.from({ length: daySessionCounts[dayIndex] - 1 }, (_, idx) => {
-                                    const sessionIndex = idx + 1; // Storage index: idx=0 → sessionIndex=1, idx=1 → sessionIndex=2
-                                    const sessionNumber = sessionIndex + 1; // Display number: sessionIndex=1 → "Såt 2", sessionIndex=2 → "Såt 3"
-                                    const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
-                                    const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
-                                    
-                                    return (
-                                      <div key={`session-dropdown-${sessionIndex}`} className="relative">
+                              {/* All sessions: dropdown + display + passes in sequence */}
+                              {Array.from({ length: daySessionCounts[dayIndex] || 1 }, (_, idx) => {
+                                const sessionIndex = idx; // 0, 1, 2, etc.
+                                const sessionNumber = sessionIndex + 1; // 1, 2, 3, etc.
+                                const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
+                                const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
+                                
+                                return (
+                                  <div key={`session-${sessionIndex}`} className="space-y-2 mt-2">
+                                    {/* Dropdown for additional sessions (Såt 2+) */}
+                                    {sessionIndex > 0 && (
+                                      <div className="relative">
                                         <Button
                                           variant="outline"
                                           size="sm"
@@ -1420,111 +1409,100 @@ export default function HuntPassAssignment() {
                                           </div>
                                         )}
                                       </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-
-                              {/* Session displays for all sessions with selected areas */}
-                              {Array.from({ length: daySessionCounts[dayIndex] || 1 }, (_, idx) => {
-                                const sessionIndex = idx; // 0, 1, 2, etc.
-                                const sessionNumber = sessionIndex + 1; // 1, 2, 3, etc.
-                                const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
-                                
-                                if (sessionArea) {
-                                  return (
-                                    <div key={`session-display-${sessionIndex}`} className={`p-3 rounded-lg mt-2 ${sessionIndex === 0 ? 'bg-gray-50' : getSessionStyling(sessionIndex).bg + ' ' + getSessionStyling(sessionIndex).border}`}>
-                                      <p className="text-sm font-medium text-gray-700">
-                                        Planerat såt {sessionNumber}: {sessionArea}
-                                      </p>
-                                      <p className="text-xs text-gray-500 mt-1">
-                                        {sessionIndex === 0 ? (
-                                          <>
-                                            {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
-                                          </>
-                                        ) : (
-                                          <span className="font-bold">Klicka på kartan för att skapa pass</span>
-                                        )}
-                                      </p>
-                                    </div>
-                                  );
-                                }
-                                return null;
-                              }).filter(Boolean)}
-
-                              <div className="mt-4 space-y-2">
-                                {passFields
-                                  .filter(field => field.dayIndex === dayIndex)
-                                  .sort((a, b) => (a.sessionIndex || 0) - (b.sessionIndex || 0)) // Sort by session
-                                  .map((passField, passIndex) => {
-                                    // Session color coding using reusable function
-                                    const actualSessionIndex = passField.sessionIndex || 0;
-                                    console.log(`🎨 Pass "${passField.passName}" has sessionIndex=${actualSessionIndex}, should be styled as Såt ${actualSessionIndex + 1}`);
-                                    const sessionStyle = getSessionStyling(actualSessionIndex);
-                                    const sessionBorderColor = `${sessionStyle.border} ${sessionStyle.bg}`;
+                                    )}
                                     
-                                    return (
-                                  <div key={`${dayIndex}-${passIndex}`} className={`p-2 rounded border ${sessionBorderColor}`}>
-                                    <div className="flex items-center justify-between mb-1">
-                                      <div className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                                        <span 
-                                          className="text-xs text-white px-2 py-1 rounded" 
-                                          style={{ backgroundColor: sessionStyle.color }}
-                                        >
-                                          Såt {(passField.sessionIndex || 0) + 1}
-                                        </span>
-                                        Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
+                                    {/* Session display when area is selected */}
+                                    {sessionArea && (
+                                      <div className={`p-3 rounded-lg ${sessionIndex === 0 ? 'bg-gray-50' : getSessionStyling(sessionIndex).bg + ' ' + getSessionStyling(sessionIndex).border}`}>
+                                        <p className="text-sm font-medium text-gray-700">
+                                          Planerat såt {sessionNumber}: {sessionArea}
+                                        </p>
+                                        <p className="text-xs text-gray-500 mt-1">
+                                          {sessionIndex === 0 ? (
+                                            <>
+                                              {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
+                                            </>
+                                          ) : (
+                                            <span className="font-bold">Klicka på kartan för att skapa pass</span>
+                                          )}
+                                        </p>
                                       </div>
-                                      <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        onClick={() => {
-                                          const updatedFields = passFields.filter(field => 
-                                            !(field.dayIndex === dayIndex && field.passName === passField.passName && field.sessionIndex === passField.sessionIndex)
-                                          );
-                                          setPassFields(updatedFields);
-                                        }}
-                                        className="h-6 w-6 p-0 text-gray-400 hover:text-red-500"
-                                      >
-                                        <X className="h-3 w-3" />
-                                      </Button>
-                                    </div>
+                                    )}
                                     
-                                    <Select
-                                      value={passField.hunterId || 'unassigned'}
-                                      onValueChange={(hunterId) => {
-                                        const updatedFields = passFields.map(field => 
-                                          field.dayIndex === dayIndex && field.passName === passField.passName
-                                            ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
-                                            : field
+                                    {/* Pass assignments for this session */}
+                                    {passFields
+                                      .filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex)
+                                      .map((passField, passIndex) => {
+                                        const sessionStyle = getSessionStyling(sessionIndex);
+                                        const sessionBorderColor = `${sessionStyle.border} ${sessionStyle.bg}`;
+                                        
+                                        return (
+                                          <div key={`${dayIndex}-${sessionIndex}-${passIndex}`} className={`p-2 rounded border ${sessionBorderColor}`}>
+                                            <div className="flex items-center justify-between mb-1">
+                                              <div className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                                                <span 
+                                                  className="text-xs text-white px-2 py-1 rounded" 
+                                                  style={{ backgroundColor: sessionStyle.color }}
+                                                >
+                                                  Såt {sessionNumber}
+                                                </span>
+                                                Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
+                                              </div>
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => {
+                                                  const updatedFields = passFields.filter(field => 
+                                                    !(field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex)
+                                                  );
+                                                  setPassFields(updatedFields);
+                                                }}
+                                                className="h-6 w-6 p-0 text-gray-400 hover:text-red-500"
+                                              >
+                                                <X className="h-3 w-3" />
+                                              </Button>
+                                            </div>
+                                            
+                                            <Select
+                                              value={passField.hunterId || 'unassigned'}
+                                              onValueChange={(hunterId) => {
+                                                const updatedFields = passFields.map(field => 
+                                                  field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex
+                                                    ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
+                                                    : field
+                                                );
+                                                setPassFields(updatedFields);
+                                              }}
+                                            >
+                                              <SelectTrigger className="w-full h-7 text-xs">
+                                                <SelectValue placeholder="Välj jägare" />
+                                              </SelectTrigger>
+                                              <SelectContent>
+                                                <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
+                                                {skyttHunters
+                                                  .filter(hunter => {
+                                                    const isAlreadyAssigned = passFields.some(field => 
+                                                      field.hunterId === hunter.id.toString() && 
+                                                      field.hunterId !== 'unassigned' &&
+                                                      !(field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex)
+                                                    );
+                                                    return !isAlreadyAssigned;
+                                                  })
+                                                  .map(hunter => (
+                                                  <SelectItem key={hunter.id} value={hunter.id.toString()}>
+                                                    {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
+                                                  </SelectItem>
+                                                ))}
+                                              </SelectContent>
+                                            </Select>
+                                          </div>
                                         );
-                                        setPassFields(updatedFields);
-                                      }}
-                                    >
-                                      <SelectTrigger className="w-full h-7 text-xs">
-                                        <SelectValue placeholder="Välj jägare" />
-                                      </SelectTrigger>
-                                      <SelectContent>
-                                        <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
-                                        {skyttHunters
-                                          .filter(hunter => {
-                                            const isAlreadyAssigned = passFields.some(field => 
-                                              field.hunterId === hunter.id.toString() && 
-                                              field.hunterId !== 'unassigned' &&
-                                              !(field.dayIndex === dayIndex && field.passName === passField.passName)
-                                            );
-                                            return !isAlreadyAssigned;
-                                          })
-                                          .map(hunter => (
-                                          <SelectItem key={hunter.id} value={hunter.id.toString()}>
-                                            {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
-                                          </SelectItem>
-                                        ))}
-                                      </SelectContent>
-                                    </Select>
+                                      })}
                                   </div>
-                                  );
-                                })}
+                                );
+                              })}
+
+
 
 
                                 
@@ -1562,7 +1540,6 @@ export default function HuntPassAssignment() {
                                     </div>
                                   );
                                 })()}
-                              </div>
                             </div>
                           )}
                         </div>
