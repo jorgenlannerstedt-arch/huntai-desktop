@@ -1352,7 +1352,7 @@ export default function HuntPassAssignment() {
                                           {selectedArea && (
                                             <div className="p-3 bg-gray-50 rounded-lg">
                                               <p className="text-sm font-medium text-gray-700">
-                                                Planerat såt {sessionIndex + 1}: {selectedArea}
+                                                Planera såt {sessionIndex + 1}: {selectedArea}
                                               </p>
                                               <p className="text-xs text-gray-500 mt-1">
                                                 <span className="font-bold">Klicka på kartan för att skapa pass</span>
