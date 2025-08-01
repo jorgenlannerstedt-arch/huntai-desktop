@@ -39,6 +39,11 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
   - Additional sessions (Såt 2+) appear after pass assignments, replacing + button position
   - + button moves down below all sessions for adding more
   - Applied consistently across both Phase 2 and Phase 3 interfaces via shared component
+- **Zoom to Såt Functionality Restored**: Fixed broken map zoom functionality in Passfördelning
+  - Enhanced zoom system with pending zoom state to handle timing issues
+  - Added comprehensive debugging for zoom conditions
+  - Fixed synchronization between area selection and map rendering
+  - Zoom now works correctly for both first session and additional sessions
 
 ## System Architecture
 
