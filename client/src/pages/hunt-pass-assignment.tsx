@@ -612,12 +612,18 @@ export default function HuntPassAssignment() {
           console.log('🎯 Setting areas:', updatedAreas, 'and status:', updatedStatus);
           setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
           setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
-          // Initialize session counts for newly activated days
+          // Initialize session counts for newly activated days (preserve existing counts)
           const sessionCounts: {[dayIndex: number]: number} = {};
           Object.keys(updatedStatus).forEach(dayIndexStr => {
             const dayIndex = parseInt(dayIndexStr);
             if (updatedStatus[dayIndex] === 'active') {
-              sessionCounts[dayIndex] = 1;
+              // Only set to 1 if this day doesn't already have a session count
+              if (!(dayIndex in daySessionCounts)) {
+                sessionCounts[dayIndex] = 1;
+                console.log(`🔧 FIXED: Initializing day ${dayIndex} to 1 session (was undefined)`);
+              } else {
+                console.log(`🔧 FIXED: Preserving existing count for day ${dayIndex}: ${daySessionCounts[dayIndex]}`);
+              }
             }
           });
           if (Object.keys(sessionCounts).length > 0) {
