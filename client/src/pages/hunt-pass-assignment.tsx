@@ -760,6 +760,7 @@ export default function HuntPassAssignment() {
                       const huntDate = new Date(invitation?.huntDate || new Date());
                       huntDate.setDate(huntDate.getDate() + dayIndex);
                       const formattedDate = huntDate.toLocaleDateString('sv-SE', { 
+                        weekday: 'short',
                         month: 'short', 
                         day: 'numeric' 
                       });
@@ -775,13 +776,13 @@ export default function HuntPassAssignment() {
                             dayStatus === 'inactive' ? 'opacity-50 bg-gray-50' : 'bg-white'
                           }`}
                         >
-                          <div className="flex items-center justify-between">
-                            <div>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
                               <h5 className="font-semibold text-gray-900">
-                                Dag {dayIndex + 1}
+                                Dag {dayIndex + 1} - {formattedDate}
                               </h5>
-                              <p className="text-sm text-gray-600">{formattedDate}</p>
                             </div>
+                            
                             <div className="flex gap-2">
                               <Button
                                 variant={dayStatus === 'inactive' ? 'default' : 'outline'}
@@ -822,7 +823,7 @@ export default function HuntPassAssignment() {
                                   </Button>
                                   
                                   {showDropdown && (
-                                    <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+                                    <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
                                       <div className="p-1">
                                         <Button
                                           variant="ghost"
