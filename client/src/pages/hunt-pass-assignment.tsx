@@ -1272,19 +1272,18 @@ export default function HuntPassAssignment() {
                                   .filter(field => field.dayIndex === dayIndex)
                                   .sort((a, b) => (a.sessionIndex || 0) - (b.sessionIndex || 0)) // Sort by session
                                   .map((passField, passIndex) => {
-                                    // Session color coding
-                                    const sessionColors = {
-                                      0: 'border-orange-200 bg-orange-50', // Såt 1
-                                      1: 'border-blue-200 bg-blue-50',     // Såt 2  
-                                      2: 'border-purple-200 bg-purple-50', // Såt 3
-                                    };
-                                    const sessionBorderColor = sessionColors[(passField.sessionIndex || 0) as keyof typeof sessionColors] || 'border-gray-200 bg-gray-50';
+                                    // Session color coding using reusable function
+                                    const sessionStyle = getSessionStyling(passField.sessionIndex || 0);
+                                    const sessionBorderColor = `${sessionStyle.border} ${sessionStyle.bg}`;
                                     
                                     return (
                                   <div key={`${dayIndex}-${passIndex}`} className={`p-2 rounded border ${sessionBorderColor}`}>
                                     <div className="flex items-center justify-between mb-1">
                                       <div className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                                        <span className="text-xs bg-gray-600 text-white px-2 py-1 rounded">
+                                        <span 
+                                          className="text-xs text-white px-2 py-1 rounded" 
+                                          style={{ backgroundColor: sessionStyle.color }}
+                                        >
                                           Såt {(passField.sessionIndex || 0) + 1}
                                         </span>
                                         Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
@@ -1345,7 +1344,7 @@ export default function HuntPassAssignment() {
                                   <div className="space-y-3">
                                     {Array.from({ length: daySessionCounts[dayIndex] - 1 }, (_, idx) => {
                                       const sessionIndex = idx + 1; // Start from session 2
-                                      const selectedArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
+                                      const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
                                       const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
                                       
                                       return (
@@ -1366,7 +1365,7 @@ export default function HuntPassAssignment() {
                                               className="text-xs h-8 px-3 flex-1 min-w-0 max-w-[140px]"
                                             >
                                               <span className="truncate">
-                                                {selectedArea || `Planera såt ${sessionIndex + 1}`}
+                                                {sessionArea || `Planera såt ${sessionIndex + 1}`}
                                               </span>
                                               <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                             </Button>
@@ -1437,10 +1436,10 @@ export default function HuntPassAssignment() {
                                             )}
                                           </div>
                                           
-                                          {selectedArea && (
+                                          {sessionArea && (
                                             <div className={`p-3 rounded-lg border ${getSessionStyling(sessionIndex).bg} ${getSessionStyling(sessionIndex).border}`}>
                                               <p className="text-sm font-medium text-gray-700">
-                                                Planerat såt {sessionIndex + 1}: {selectedArea}
+                                                Planerat såt {sessionIndex + 1}: {sessionArea}
                                               </p>
                                               <p className="text-xs text-gray-500 mt-1">
                                                 <span className="font-bold">Klicka på kartan för att skapa pass</span>

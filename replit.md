@@ -48,6 +48,13 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Pass Assignment Clearing Bug Fixed**: Critical backend issue where removed pass assignments persisted after save
   - Backend now clears all existing assignments before applying new ones
   - Ensures complete database consistency when assignments are removed
+- **Complete Session Visual Distinction System**: Fixed critical issue where all sessions appeared with same styling
+  - Enhanced active session tracking with priority-based logic for pass creation
+  - Implemented dynamic color system supporting unlimited sessions (Orange→Blue→Purple→Green→Amber→Red)
+  - Fixed hardcoded session styling in pass lists and session badges
+  - Map markers now correctly display session-specific colors
+  - Pass creation logic prioritizes actively selected session over fallback detection
+  - Session labels (Såt 2, Såt 3) now display correctly with proper color coding
 
 ## System Architecture
 
