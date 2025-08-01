@@ -265,12 +265,27 @@ export default function HuntPassAssignment() {
     const end = new Date(huntEndDate);
     
     // If dates are invalid, return 1
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) return 1;
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      console.log("🗓️ Invalid dates detected, returning 1 day");
+      return 1;
+    }
     
+    // Calculate the difference in days
     const timeDiff = end.getTime() - start.getTime();
-    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+    const daysDiff = Math.floor(timeDiff / (1000 * 3600 * 24));
     
-    return Math.max(1, daysDiff);
+    // If same day (timeDiff = 0), it's still 1 day
+    // If different days, add 1 to include both start and end day
+    const totalDays = daysDiff === 0 ? 1 : daysDiff + 1;
+    
+    console.log("🗓️ Date calculation details:");
+    console.log("  Start:", start.toISOString());
+    console.log("  End:", end.toISOString());
+    console.log("  Time diff (ms):", timeDiff);
+    console.log("  Days diff:", daysDiff);
+    console.log("  Total days:", totalDays);
+    
+    return Math.max(1, totalDays);
   };
 
   const huntDays = calculateHuntDays(invitation?.huntDate, invitation?.huntEndDate);
