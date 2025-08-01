@@ -487,9 +487,21 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
           <div className="space-y-2">
             <div className="flex items-start justify-between">
               <h3 className="text-lg font-semibold text-gray-900 leading-tight pr-4">{invitation.title}</h3>
-              <Badge className={`${getStatusColor(invitation.status)} ${(invitation.status === 'active' || invitation.status === 'aktiv') ? 'pulse-green' : ''} flex-shrink-0`}>
-                {getStatusText(invitation.status)}
-              </Badge>
+              <div className="flex items-center gap-2 flex-shrink-0">
+                {phase === "plan" && (
+                  <Button 
+                    size="sm"
+                    variant="outline"
+                    className="text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200 h-8 px-2"
+                    onClick={() => onDelete(invitation.id)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+                <Badge className={`${getStatusColor(invitation.status)} ${(invitation.status === 'active' || invitation.status === 'aktiv') ? 'pulse-green' : ''}`}>
+                  {getStatusText(invitation.status)}
+                </Badge>
+              </div>
             </div>
             
 
@@ -591,17 +603,6 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
               )}
             </div>
             <div className="flex items-center gap-2">
-              {phase === "plan" && (
-                <Button 
-                  size="sm"
-                  variant="outline"
-                  className="text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200"
-                  onClick={() => onDelete(invitation.id)}
-                >
-                  <Trash2 className="h-4 w-4 mr-1" />
-                  Radera
-                </Button>
-              )}
               <Button 
                 size="sm"
                 className="bg-black text-white hover:bg-gray-800"
