@@ -306,6 +306,7 @@ export default function HuntPassAssignment() {
   
   // State for selected area (for map zoom functionality)
   const [selectedArea, setSelectedArea] = useState<string | null>(null);
+  const [pendingZoomArea, setPendingZoomArea] = useState<string | null>(null);
   
   // Ref for the Leaflet map to enable programmatic control
   const mapRef = useRef<L.Map | null>(null);
@@ -350,34 +351,51 @@ export default function HuntPassAssignment() {
     }
   }, [invitation]);
 
-  // Zoom to selected area when selectedArea changes
+  // Zoom to selected area when selectedArea changes or when areas finish loading
   useEffect(() => {
+    const areaToZoom = selectedArea || pendingZoomArea;
+    
     console.log('🎯 Zoom useEffect triggered:', {
       selectedArea,
+      pendingZoomArea,
+      areaToZoom,
       hasMapRef: !!mapRef.current,
-      huntingAreasCount: huntingAreas?.length || 0
+      huntingAreasCount: huntingAreas?.length || 0,
+      isAreasLoading
     });
 
-    if (!selectedArea || !mapRef.current || !huntingAreas) {
-      console.log('🎯 Zoom conditions not met:', {
-        selectedArea: !!selectedArea,
-        mapRef: !!mapRef.current,
-        huntingAreas: !!huntingAreas
-      });
-      return;
-    }
-
-    const areaToZoom = huntingAreas.find((area: any) => area.name === selectedArea);
+    // If no area to zoom to, clear any pending area
     if (!areaToZoom) {
-      console.log('🎯 Area not found for zoom:', selectedArea, 'Available areas:', huntingAreas.map((a: any) => a.name));
+      setPendingZoomArea(null);
       return;
     }
 
-    console.log('🎯 Zooming to selected area:', selectedArea, 'Area data:', areaToZoom);
+    // If conditions not met, save as pending area
+    if (!mapRef.current || !huntingAreas || huntingAreas.length === 0 || isAreasLoading) {
+      console.log('🎯 Zoom conditions not met, saving as pending:', {
+        areaToZoom,
+        mapRef: !!mapRef.current,
+        huntingAreas: !!huntingAreas,
+        huntingAreasLength: huntingAreas?.length || 0,
+        isAreasLoading
+      });
+      if (selectedArea) setPendingZoomArea(selectedArea);
+      return;
+    }
 
-    const coordinates = areaToZoom.boundaryCoordinates || areaToZoom.boundary_coordinates || areaToZoom.coordinates;
+    const areaData = huntingAreas.find((area: any) => area.name === areaToZoom);
+    if (!areaData) {
+      console.log('🎯 Area not found for zoom:', areaToZoom, 'Available areas:', huntingAreas.map((a: any) => a.name));
+      setPendingZoomArea(null);
+      return;
+    }
+
+    console.log('🎯 Zooming to area:', areaToZoom, 'Area data:', areaData);
+
+    const coordinates = areaData.boundaryCoordinates || areaData.boundary_coordinates || areaData.coordinates;
     if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
-      console.log('🎯 No coordinates found for area:', selectedArea);
+      console.log('🎯 No coordinates found for area:', areaToZoom);
+      setPendingZoomArea(null);
       return;
     }
 
@@ -399,7 +417,11 @@ export default function HuntPassAssignment() {
       animate: true,
       duration: 1.0
     });
-  }, [selectedArea, huntingAreas]);
+
+    // Clear pending zoom area after successful zoom
+    setPendingZoomArea(null);
+    console.log('🎯 Successfully zoomed to area:', areaToZoom);
+  }, [selectedArea, huntingAreas, isAreasLoading, pendingZoomArea]);
 
   // Auto-select areas that contain existing assignments when all data is loaded
   useEffect(() => {
