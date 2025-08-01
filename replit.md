@@ -33,6 +33,12 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
   - Updated pass assignments to use correct unique names
 - **Database Consistency**: All hunt invitations now reference correct property ID (Bergvik, ID 54)
 - **Enhanced Routing**: Added English route paths alongside Swedish for international compatibility
+- **Session Layout Optimization**: Fixed positioning of additional sessions (Såt 2, 3, etc.) to appear in logical sequence
+  - Såt 1 managed by top button bar
+  - Pass assignments display first
+  - Additional sessions (Såt 2+) appear after pass assignments, replacing + button position
+  - + button moves down below all sessions for adding more
+  - Applied consistently across both Phase 2 and Phase 3 interfaces via shared component
 
 ## System Architecture
 
