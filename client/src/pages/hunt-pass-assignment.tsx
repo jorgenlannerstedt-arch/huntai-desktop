@@ -1118,7 +1118,7 @@ export default function HuntPassAssignment() {
                                   );
                                 })}
                                 
-                                <div className="flex justify-center mt-2">
+                                <div className="flex justify-center" style={{ marginTop: '6px' }}>
                                   <Button
                                     variant="outline"
                                     size="sm"
