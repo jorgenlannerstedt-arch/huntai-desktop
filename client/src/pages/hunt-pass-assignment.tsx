@@ -408,35 +408,45 @@ export default function HuntPassAssignment() {
             const passNames = dayPasses.map(p => p.passName);
             console.log(`🎯 Day ${dayIndex + 1} passes:`, passNames);
             
-            // Find area that contains the most matching stands
-            let bestArea: any = null;
-            let bestMatches = 0;
+            // Since stands and areas are separate in the database, we need manual mapping
+            // or spatial logic. For common patterns, use known mappings:
             
-            huntingAreas.forEach((area: any) => {
-              if (area.stands && area.stands.length > 0) {
-                const matches = area.stands.filter((stand: any) => 
-                  passNames.includes(stand.name)
-                ).length;
-                
-                if (matches > bestMatches) {
-                  bestMatches = matches;
-                  bestArea = area;
-                }
-              }
-            });
+            let selectedArea: string | null = null;
             
-            if (bestArea && bestMatches > 0) {
-              updatedAreas[dayIndex] = bestArea.name;
+            // Check for Ponystallet passes (L1-L14)
+            if (passNames.some(p => p.match(/^L\d+$/))) {
+              selectedArea = 'Ponystallet';
+              console.log(`🎯 L-passes detected → Ponystallet`);
+            }
+            // Check for common area patterns based on known stand locations
+            else if (passNames.includes('Gryt') || passNames.includes('39')) {
+              // From manual testing, "Gryt" and "39" are in Långdalen
+              selectedArea = 'Långdalen';
+              console.log(`🎯 Gryt/39 passes detected → Långdalen`);
+            }
+            // For S/T passes, try to find a good match
+            else if (passNames.some(p => p.match(/^[ST]\d+$/))) {
+              // These would need spatial logic or manual mapping
+              // For now, just activate the day
               updatedStatus[dayIndex] = 'active';
-              console.log(`🎯 Auto-selecting "${bestArea.name}" for day ${dayIndex + 1} (${bestMatches}/${passNames.length} matches)`);
-            } else {
-              console.log(`🎯 No area found for day ${dayIndex + 1} passes:`, passNames);
+              console.log(`🎯 S/T passes detected → Day activated for manual selection`);
+            }
+            else {
+              // Other passes - activate day for manual selection
+              updatedStatus[dayIndex] = 'active';
+              console.log(`🎯 Other passes detected → Day activated for manual selection`);
+            }
+            
+            if (selectedArea) {
+              updatedAreas[dayIndex] = selectedArea;
+              updatedStatus[dayIndex] = 'active';
+              console.log(`🎯 Auto-selecting "${selectedArea}" for day ${dayIndex + 1}`);
             }
           }
         }
         
-        if (Object.keys(updatedAreas).length > 0) {
-          console.log('🎯 Setting areas:', updatedAreas);
+        if (Object.keys(updatedAreas).length > 0 || Object.keys(updatedStatus).length > 0) {
+          console.log('🎯 Setting areas:', updatedAreas, 'and status:', updatedStatus);
           setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
           setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
         }
