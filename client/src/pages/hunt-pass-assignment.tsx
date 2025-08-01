@@ -377,6 +377,9 @@ export default function HuntPassAssignment() {
   
   // Also include all recipients for pass assignment, not just accepted ones
   const allRecipients = invitation.recipients || [];
+  
+  // Filter to only include hunters with "Skytt" role for pass assignment
+  const skyttHunters = allRecipients.filter((r: any) => r.role === 'Skytt');
 
   // Debug logging
   console.log('Debug: hunt invitation data:', invitation);
@@ -561,12 +564,6 @@ export default function HuntPassAssignment() {
                                 { dayIndex, passName: stand.name }
                               ]);
                             }
-                          });
-                          
-                          // Show feedback
-                          toast({
-                            title: "Pass tillagt",
-                            description: `${stand.name} har lagts till för ${activeDays.length} jaktdag(ar)`,
                           });
                         } else {
                           // Show message if no active days with selected areas
@@ -982,7 +979,7 @@ export default function HuntPassAssignment() {
                                         Planerat såt: {selectedArea}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
-                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{allRecipients.length} jägare fördelade - Klicka på kartan
+                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} jägare fördelade - Klicka på kartan
                                       </p>
                                     </div>
                                   </div>
@@ -1031,7 +1028,7 @@ export default function HuntPassAssignment() {
                                           </SelectTrigger>
                                           <SelectContent>
                                             <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
-                                            {allRecipients.map((hunter: any) => (
+                                            {skyttHunters.map((hunter: any) => (
                                               <SelectItem key={hunter.id} value={hunter.id.toString()}>
                                                 {hunter.name}
                                               </SelectItem>
