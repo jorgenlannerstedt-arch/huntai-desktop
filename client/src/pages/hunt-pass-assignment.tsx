@@ -303,6 +303,12 @@ export default function HuntPassAssignment() {
   const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
   const [awaitingAssignment, setAwaitingAssignment] = useState(false);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  
+  // State for selected area (for map zoom functionality)
+  const [selectedArea, setSelectedArea] = useState<string | null>(null);
+  
+  // Ref for the Leaflet map to enable programmatic control
+  const mapRef = useRef<L.Map | null>(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [savedPassFields, setSavedPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string}>>([]);
   const [hunterPassVisibility, setHunterPassVisibility] = useState<{[hunterId: string]: boolean}>({});
@@ -313,9 +319,6 @@ export default function HuntPassAssignment() {
   const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: {[sessionIndex: number]: string}}>({});
   const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: {[sessionIndex: number]: boolean}}>({});
   const [daySessionCounts, setDaySessionCounts] = useState<{[dayIndex: number]: number}>({});
-  
-  // Map reference for controlling zoom
-  const mapRef = useRef<any>(null);
   
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
@@ -346,6 +349,44 @@ export default function HuntPassAssignment() {
       }
     }
   }, [invitation]);
+
+  // Zoom to selected area when selectedArea changes
+  useEffect(() => {
+    if (!selectedArea || !mapRef.current || !huntingAreas) return;
+
+    const areaToZoom = huntingAreas.find((area: any) => area.name === selectedArea);
+    if (!areaToZoom) {
+      console.log('🎯 Area not found for zoom:', selectedArea);
+      return;
+    }
+
+    console.log('🎯 Zooming to selected area:', selectedArea);
+
+    const coordinates = areaToZoom.boundaryCoordinates || areaToZoom.boundary_coordinates || areaToZoom.coordinates;
+    if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
+      console.log('🎯 No coordinates found for area:', selectedArea);
+      return;
+    }
+
+    // Calculate bounds for the selected area
+    const bounds = new L.LatLngBounds();
+    coordinates.forEach((coord: any) => {
+      // Handle different coordinate formats
+      if (Array.isArray(coord) && coord.length >= 2) {
+        bounds.extend([coord[0], coord[1]]);
+      } else if (coord.latitude && coord.longitude) {
+        bounds.extend([coord.latitude, coord.longitude]);
+      }
+    });
+
+    // Zoom to the selected area with smooth animation
+    mapRef.current.fitBounds(bounds, {
+      padding: [20, 20],
+      maxZoom: 16,
+      animate: true,
+      duration: 1.0
+    });
+  }, [selectedArea, huntingAreas]);
 
   // Auto-select areas that contain existing assignments when all data is loaded
   useEffect(() => {
@@ -543,7 +584,9 @@ export default function HuntPassAssignment() {
           zoom={13}
           style={{ height: '100%', width: '100%' }}
           className="z-0"
-          ref={mapRef}
+          whenCreated={(mapInstance) => {
+            mapRef.current = mapInstance;
+          }}
         >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -1091,6 +1134,8 @@ export default function HuntPassAssignment() {
                                                 [0]: false
                                               }
                                             }));
+                                            // Set selected area for map zoom functionality
+                                            setSelectedArea(area.name);
                                           }}
                                           className="w-full justify-start text-xs"
                                         >
@@ -1252,6 +1297,8 @@ export default function HuntPassAssignment() {
                                                             [sessionIndex]: false
                                                           }
                                                         }));
+                                                        // Set selected area for map zoom functionality
+                                                        setSelectedArea(area.name);
                                                       }}
                                                       className="w-full justify-start text-xs"
                                                     >

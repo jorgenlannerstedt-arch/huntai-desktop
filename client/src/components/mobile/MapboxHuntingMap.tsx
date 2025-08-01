@@ -348,6 +348,7 @@ interface MapboxHuntingMapProps {
   hideCurrentStand?: boolean;
   targetPassName?: string | null;
   selectedPassName?: string;
+  selectedAreaName?: string | null;
 }
 
 export default function MapboxHuntingMap({ 
@@ -371,7 +372,8 @@ export default function MapboxHuntingMap({
   hideAllPasses = false,
   hideCurrentStand: propsHideCurrentStand = false,
   targetPassName: propsTargetPassName = null,
-  selectedPassName = ""
+  selectedPassName = "",
+  selectedAreaName = null
 }: MapboxHuntingMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
@@ -609,6 +611,33 @@ export default function MapboxHuntingMap({
     const userMarkerDomElement = userMarker.getElement();
     userMarkerDomElement.style.zIndex = '8'; // Highest marker but well below interface elements
   }, [userLocation]);
+
+  // Zoom to selected area when selectedAreaName changes
+  useEffect(() => {
+    if (!map.current || !mapLoaded || !selectedAreaName) return;
+
+    // Find the selected area in bergvikProperty huntingAreas
+    const selectedArea = bergvikProperty.huntingAreas.find((area: any) => area.name === selectedAreaName);
+    if (!selectedArea) {
+      console.log('🎯 Area not found for zoom:', selectedAreaName);
+      return;
+    }
+
+    console.log('🎯 Zooming to selected area:', selectedAreaName);
+
+    // Calculate bounds for the selected area
+    const bounds = new mapboxgl.LngLatBounds();
+    selectedArea.coordinates.forEach((coord: any) => {
+      bounds.extend([coord.longitude, coord.latitude]);
+    });
+
+    // Zoom to the selected area with smooth animation
+    map.current.fitBounds(bounds, {
+      padding: 50,
+      duration: 1500,
+      maxZoom: 16
+    });
+  }, [selectedAreaName, mapLoaded]);
 
   // Actual Bergvik property data from database (complete boundary)
   const bergvikProperty = {
@@ -867,7 +896,7 @@ export default function MapboxHuntingMap({
         // Close popup when clicking on empty map areas (not on markers)
         map.current!.on('click', (e) => {
           // Only close popup if not clicking on a marker
-          if (currentPopupRef.current && !e.originalEvent.target?.closest('.mapboxgl-marker')) {
+          if (currentPopupRef.current && !(e.originalEvent.target as HTMLElement)?.closest('.mapboxgl-marker')) {
             currentPopupRef.current.remove();
             currentPopupRef.current = null;
           }
@@ -1173,7 +1202,7 @@ export default function MapboxHuntingMap({
         `;
 
         new mapboxgl.Marker(passMarkerElement)
-          .setLngLat([currentUserStand.longitude, currentUserStand.latitude])
+          .setLngLat([currentUserStand?.longitude || 0, currentUserStand?.latitude || 0])
           .setPopup(new mapboxgl.Popup().setHTML(`
             <div class="p-2">
               <div class="font-bold">${passName}</div>
