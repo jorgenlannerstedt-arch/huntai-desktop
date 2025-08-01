@@ -343,17 +343,38 @@ export default function HuntPassAssignment() {
 
       // If we have pass assignments but no areas loaded yet, use fallback logic
       if (huntingAreas.length === 0 && passFields.length > 0) {
-        // For Ponystallet passes (L1-L14), auto-select Ponystallet
-        const ponystalletPasses = passFields.filter(p => 
-          p.passName.match(/^L\d+$/) // L2, L5, L7 etc.
-        );
+        console.log('🎯 Using fallback logic - areas not loaded, detecting pass patterns...');
         
-        if (ponystalletPasses.length > 0) {
-          const dayIndex = ponystalletPasses[0].dayIndex;
-          console.log(`🎯 Fallback: Auto-selecting Ponystallet for day ${dayIndex + 1} based on L-passes`);
-          setHuntingDayAreas(prev => ({ ...prev, [dayIndex]: 'Ponystallet' }));
-          setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
-        }
+        // Group passes by day to determine area for each day
+        const passesByDay: {[dayIndex: number]: string[]} = {};
+        passFields.forEach(p => {
+          if (!passesByDay[p.dayIndex]) {
+            passesByDay[p.dayIndex] = [];
+          }
+          passesByDay[p.dayIndex].push(p.passName);
+        });
+        
+        // Auto-select areas based on pass patterns
+        Object.entries(passesByDay).forEach(([dayIndexStr, passes]) => {
+          const dayIndex = parseInt(dayIndexStr);
+          const passPattern = passes.join(', ');
+          
+          // Ponystallet passes: L1-L14
+          if (passes.some(p => p.match(/^L\d+$/))) {
+            console.log(`🎯 Day ${dayIndex + 1}: Detected L-passes (${passPattern}) → Auto-selecting Ponystallet`);
+            setHuntingDayAreas(prev => ({ ...prev, [dayIndex]: 'Ponystallet' }));
+            setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
+          }
+          // S-passes and T-passes - check for common area patterns
+          else if (passes.some(p => p.match(/^[ST]\d+$/))) {
+            // For now, try to auto-select first available area when areas load
+            // This will be refined when areas are available
+            console.log(`🎯 Day ${dayIndex + 1}: Detected S/T-passes (${passPattern}) → Will auto-select when areas load`);
+          }
+          else {
+            console.log(`🎯 Day ${dayIndex + 1}: Unknown pass pattern (${passPattern}) → Will auto-select when areas load`);
+          }
+        });
         return;
       }
 
@@ -362,29 +383,44 @@ export default function HuntPassAssignment() {
         const updatedAreas: {[dayIndex: number]: string} = {};
         const updatedStatus: {[dayIndex: number]: 'active' | 'inactive'} = {};
         
+        console.log(`🎯 Areas loaded (${huntingAreas.length}), matching passes to areas...`);
+        
         for (let dayIndex = 0; dayIndex < huntDays; dayIndex++) {
           const dayPasses = passFields.filter(p => p.dayIndex === dayIndex);
           
           if (dayPasses.length > 0) {
             const passNames = dayPasses.map(p => p.passName);
-            console.log(`🎯 Day ${dayIndex + 1} has passes:`, passNames);
+            console.log(`🎯 Day ${dayIndex + 1} passes:`, passNames);
             
-            const areaWithPasses = huntingAreas.find((area: any) => {
+            // Find area that contains the most matching stands
+            let bestArea: any = null;
+            let bestMatches = 0;
+            
+            huntingAreas.forEach((area: any) => {
               if (area.stands && area.stands.length > 0) {
-                return area.stands.some((stand: any) => passNames.includes(stand.name));
+                const matches = area.stands.filter((stand: any) => 
+                  passNames.includes(stand.name)
+                ).length;
+                
+                if (matches > bestMatches) {
+                  bestMatches = matches;
+                  bestArea = area;
+                }
               }
-              return false;
             });
             
-            if (areaWithPasses) {
-              updatedAreas[dayIndex] = areaWithPasses.name;
+            if (bestArea && bestMatches > 0) {
+              updatedAreas[dayIndex] = bestArea.name;
               updatedStatus[dayIndex] = 'active';
-              console.log(`🎯 Auto-selecting "${areaWithPasses.name}" for day ${dayIndex + 1}`);
+              console.log(`🎯 Auto-selecting "${bestArea.name}" for day ${dayIndex + 1} (${bestMatches}/${passNames.length} matches)`);
+            } else {
+              console.log(`🎯 No area found for day ${dayIndex + 1} passes:`, passNames);
             }
           }
         }
         
         if (Object.keys(updatedAreas).length > 0) {
+          console.log('🎯 Setting areas:', updatedAreas);
           setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
           setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
         }
