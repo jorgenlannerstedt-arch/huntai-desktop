@@ -1420,10 +1420,10 @@ export default function HuntPassAssignment() {
                                         <p className="text-xs text-gray-500 mt-1">
                                           {sessionIndex === 0 ? (
                                             <>
-                                              {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
+                                              {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan för att placera skyttar</span>
                                             </>
                                           ) : (
-                                            <span className="font-bold">Klicka på kartan för att skapa pass</span>
+                                            <span className="font-bold">Klicka på kartan för att placera skyttar</span>
                                           )}
                                         </p>
                                       </div>
