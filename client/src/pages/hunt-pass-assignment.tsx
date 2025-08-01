@@ -379,13 +379,16 @@ export default function HuntPassAssignment() {
   const allRecipients = invitation.recipients || [];
   
   // Filter to only include hunters with "Skytt" role for pass assignment
-  const skyttHunters = allRecipients.filter((r: any) => r.role === 'Skytt');
+  const skyttHunters = allRecipients.filter((r: any) => r.recipientRole === 'Skytt');
 
   // Debug logging
   console.log('Debug: hunt invitation data:', invitation);
   console.log('Debug: all recipients:', allRecipients);
   console.log('Debug: accepted hunters:', acceptedHunters);
   console.log('Debug: recipients count:', allRecipients.length);
+  console.log('Debug: recipients with roles:', allRecipients.map((r: any) => ({ name: r.recipientName, role: r.recipientRole })));
+  console.log('Debug: skyttHunters count:', skyttHunters.length);
+  console.log('Debug: skyttHunters:', skyttHunters);
   console.log('Debug: propertyId from invitation:', invitation?.propertyId);
   console.log('Debug: property loading enabled:', !!invitation?.propertyId);
   console.log('Debug: isPropertyLoading:', isPropertyLoading);
