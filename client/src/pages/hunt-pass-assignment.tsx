@@ -1388,12 +1388,13 @@ export default function HuntPassAssignment() {
                                 {daySessionCounts[dayIndex] > 1 && (
                                   <div className="space-y-3">
                                     {Array.from({ length: daySessionCounts[dayIndex] - 1 }, (_, idx) => {
-                                      const sessionIndex = idx + 1; // Start from session 2 (idx=0 -> sessionIndex=1, idx=1 -> sessionIndex=2)
+                                      const sessionIndex = idx + 1; // Storage index: idx=0 → sessionIndex=1, idx=1 → sessionIndex=2
+                                      const sessionNumber = sessionIndex + 1; // Display number: sessionIndex=1 → "Såt 2", sessionIndex=2 → "Såt 3"
                                       const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
                                       const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
                                       
-                                      // Debug logging
-                                      console.log(`🎯 Session ${sessionIndex + 1} (sessionIndex=${sessionIndex}), area: ${sessionArea}`);
+                                      // Debug logging with clear explanation
+                                      console.log(`🎯 Rendering additional session: Display="Såt ${sessionNumber}", StorageIndex=${sessionIndex}, LoopIndex=${idx}, Area="${sessionArea}"`);
                                       
                                       return (
                                         <div key={sessionIndex} className="space-y-2">
@@ -1413,7 +1414,7 @@ export default function HuntPassAssignment() {
                                               className="text-xs h-8 px-3 flex-1 min-w-0 max-w-[140px]"
                                             >
                                               <span className="truncate">
-                                                {sessionArea || `Planera såt ${sessionIndex + 1}`}
+                                                {sessionArea || `Planera såt ${sessionNumber}`}
                                               </span>
                                               <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                             </Button>
@@ -1487,7 +1488,7 @@ export default function HuntPassAssignment() {
                                           {sessionArea && (
                                             <div className={`p-3 rounded-lg border ${getSessionStyling(sessionIndex).bg} ${getSessionStyling(sessionIndex).border}`}>
                                               <p className="text-sm font-medium text-gray-700">
-                                                Planerat såt {sessionIndex + 1}: {sessionArea}
+                                                Planerat såt {sessionNumber}: {sessionArea}
                                               </p>
                                               <p className="text-xs text-gray-500 mt-1">
                                                 <span className="font-bold">Klicka på kartan för att skapa pass</span>
