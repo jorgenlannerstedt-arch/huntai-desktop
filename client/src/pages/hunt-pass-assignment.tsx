@@ -1131,20 +1131,13 @@ export default function HuntPassAssignment() {
                       });
                       
                       console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'recipients');
-                      const response = await apiRequest(
+                      const result = await apiRequest(
                         `/api/hunt-invitations/${id}/pass-assignments`,
                         'POST',
                         { passAssignments }
                       );
                       
-                      if (!response.ok) {
-                        const errorText = await response.text();
-                        console.error('❌ Response error:', errorText);
-                        throw new Error(`HTTP ${response.status}: ${errorText}`);
-                      }
-                      
-                      const result = await response.json();
-                      console.log('✅ Pass assignments saved successfully');
+                      console.log('✅ Pass assignments saved successfully:', result);
                       
                       setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
                       setHasUnsavedChanges(false);
