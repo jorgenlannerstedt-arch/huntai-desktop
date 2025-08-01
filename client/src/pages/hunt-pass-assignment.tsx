@@ -325,6 +325,12 @@ export default function HuntPassAssignment() {
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
       console.log('📋 Loaded existing pass assignments:', loadedPassFields);
+      console.log('📋 Number of pass fields loaded:', loadedPassFields.length);
+      console.log('📋 Pass fields by day:', {
+        day0: loadedPassFields.filter(p => p.dayIndex === 0),
+        day1: loadedPassFields.filter(p => p.dayIndex === 1),
+        day2: loadedPassFields.filter(p => p.dayIndex === 2)
+      });
     }
   }, [invitation]);
   
@@ -385,9 +391,13 @@ export default function HuntPassAssignment() {
   // Debug logging for dropdown issue
   console.log('🔍 DROPDOWN DEBUG:');
   console.log('🔍 skyttHunters count:', skyttHunters.length);
-  console.log('🔍 skyttHunters:', skyttHunters);
+  console.log('🔍 skyttHunters:', skyttHunters.map(h => ({ id: h.id, name: h.recipientName, role: h.recipientRole })));
   console.log('🔍 allRecipients count:', allRecipients.length);
-  console.log('🔍 allRecipients roles:', allRecipients.map((r: any) => ({ name: r.recipientName, role: r.recipientRole })));
+  console.log('🔍 Recipients with assignments:', allRecipients.map((r: any) => ({ 
+    name: r.recipientName, 
+    role: r.recipientRole,
+    assignments: r.assignedStands 
+  })));
   if (skyttHunters.length === 0) {
     console.log('❌ No Skytt hunters found! Check recipient roles.');
   }
