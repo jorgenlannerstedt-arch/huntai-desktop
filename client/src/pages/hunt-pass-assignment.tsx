@@ -424,6 +424,47 @@ export default function HuntPassAssignment() {
               fillOpacity={0.2}
             />
           ))}
+
+          {/* Såt area name markers */}
+          {showAreas && huntingAreas && huntingAreas.map((area: any) => {
+            const coordinates = area.boundaryCoordinates || area.boundary_coordinates || area.coordinates;
+            if (!coordinates || !Array.isArray(coordinates) || coordinates.length < 3) {
+              return null;
+            }
+            
+            // Use center coordinates if available, otherwise calculate from polygon
+            let centerLat, centerLng;
+            if (area.centerLatitude && area.centerLongitude) {
+              centerLat = area.centerLatitude;
+              centerLng = area.centerLongitude;
+            } else {
+              // Calculate center from polygon coordinates
+              const latSum = coordinates.reduce((sum: number, coord: number[]) => sum + coord[0], 0);
+              const lngSum = coordinates.reduce((sum: number, coord: number[]) => sum + coord[1], 0);
+              centerLat = latSum / coordinates.length;
+              centerLng = lngSum / coordinates.length;
+            }
+            
+            return (
+              <Marker
+                key={`area-name-${area.id}`}
+                position={[centerLat, centerLng]}
+                icon={new L.DivIcon({
+                  className: 'area-name-marker',
+                  html: `<div style="
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #16a34a;
+                    text-shadow: 1px 1px 2px rgba(255,255,255,0.8), -1px -1px 2px rgba(255,255,255,0.8);
+                    white-space: nowrap;
+                    text-align: center;
+                  ">${area.name}</div>`,
+                  iconSize: [40, 20],
+                  iconAnchor: [20, 10]
+                })}
+              />
+            );
+          })}
           
           {/* Hunting stands */}
           {showStands && huntingStands && huntingStands
