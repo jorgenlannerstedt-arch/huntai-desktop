@@ -1016,6 +1016,27 @@ export default function HuntPassAssignment() {
                                 >
                                   Ej jaktdag
                                 </Button>
+                                
+                                {/* First session button on same line */}
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    const selectedArea = huntingDayAreas[dayIndex]?.[0] || '';
+                                    const showDropdown = showAreaDropdown[dayIndex]?.[0] || false;
+                                    setShowAreaDropdown(prev => ({
+                                      ...prev,
+                                      [dayIndex]: {
+                                        ...prev[dayIndex],
+                                        [0]: !showDropdown
+                                      }
+                                    }));
+                                  }}
+                                  className="text-xs"
+                                >
+                                  {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
+                                  <ChevronDown className="h-3 w-3 ml-1" />
+                                </Button>
                               </div>
                               
                               {/* Session management */}
@@ -1026,56 +1047,13 @@ export default function HuntPassAssignment() {
                                   
                                   return (
                                     <div key={sessionIndex} className="space-y-2">
-                                      <div className="relative">
-                                        <Button
-                                          variant="outline"
-                                          size="sm"
-                                          onClick={() => {
-                                            setShowAreaDropdown(prev => ({
-                                              ...prev,
-                                              [dayIndex]: {
-                                                ...prev[dayIndex],
-                                                [sessionIndex]: !showDropdown
-                                              }
-                                            }));
-                                          }}
-                                          className="text-xs"
-                                        >
-                                          {selectedArea || `Planera såt ${sessionIndex + 1}:`}
-                                          <ChevronDown className="h-3 w-3 ml-1" />
-                                        </Button>
-                                        
-                                        {showDropdown && (
-                                          <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
-                                            <div className="p-1">
-                                              <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => {
-                                                  setHuntingDayAreas(prev => ({
-                                                    ...prev,
-                                                    [dayIndex]: {
-                                                      ...prev[dayIndex],
-                                                      [sessionIndex]: ''
-                                                    }
-                                                  }));
-                                                  setShowAreaDropdown(prev => ({
-                                                    ...prev,
-                                                    [dayIndex]: {
-                                                      ...prev[dayIndex],
-                                                      [sessionIndex]: false
-                                                    }
-                                                  }));
-                                                }}
-                                                className="w-full justify-start text-xs"
-                                              >
-                                                Inget såt valt
-                                              </Button>
-                                              {huntingAreas && huntingAreas
-                                                .sort((a: any, b: any) => a.name.localeCompare(b.name, 'sv-SE'))
-                                                .map((area: any) => (
+                                      {sessionIndex === 0 ? (
+                                        // First session dropdown (already shown above in button bar)
+                                        <div className="relative">
+                                          {showDropdown && (
+                                            <div className="absolute left-0 top-0 mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+                                              <div className="p-1">
                                                 <Button
-                                                  key={area.id}
                                                   variant="ghost"
                                                   size="sm"
                                                   onClick={() => {
@@ -1083,7 +1061,7 @@ export default function HuntPassAssignment() {
                                                       ...prev,
                                                       [dayIndex]: {
                                                         ...prev[dayIndex],
-                                                        [sessionIndex]: area.name
+                                                        [sessionIndex]: ''
                                                       }
                                                     }));
                                                     setShowAreaDropdown(prev => ({
@@ -1096,13 +1074,120 @@ export default function HuntPassAssignment() {
                                                   }}
                                                   className="w-full justify-start text-xs"
                                                 >
-                                                  {area.name}
+                                                  Inget såt valt
                                                 </Button>
-                                              ))}
+                                                {huntingAreas && huntingAreas
+                                                  .sort((a: any, b: any) => a.name.localeCompare(b.name, 'sv-SE'))
+                                                  .map((area: any) => (
+                                                  <Button
+                                                    key={area.id}
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() => {
+                                                      setHuntingDayAreas(prev => ({
+                                                        ...prev,
+                                                        [dayIndex]: {
+                                                          ...prev[dayIndex],
+                                                          [sessionIndex]: area.name
+                                                        }
+                                                      }));
+                                                      setShowAreaDropdown(prev => ({
+                                                        ...prev,
+                                                        [dayIndex]: {
+                                                          ...prev[dayIndex],
+                                                          [sessionIndex]: false
+                                                        }
+                                                      }));
+                                                    }}
+                                                    className="w-full justify-start text-xs"
+                                                  >
+                                                    {area.name}
+                                                  </Button>
+                                                ))}
+                                              </div>
                                             </div>
-                                          </div>
-                                        )}
-                                      </div>
+                                          )}
+                                        </div>
+                                      ) : (
+                                        // Additional sessions (2, 3, etc.)
+                                        <div className="relative">
+                                          <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => {
+                                              setShowAreaDropdown(prev => ({
+                                                ...prev,
+                                                [dayIndex]: {
+                                                  ...prev[dayIndex],
+                                                  [sessionIndex]: !showDropdown
+                                                }
+                                              }));
+                                            }}
+                                            className="text-xs"
+                                          >
+                                            {selectedArea || `Planera såt ${sessionIndex + 1}:`}
+                                            <ChevronDown className="h-3 w-3 ml-1" />
+                                          </Button>
+                                          
+                                          {showDropdown && (
+                                            <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+                                              <div className="p-1">
+                                                <Button
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => {
+                                                    setHuntingDayAreas(prev => ({
+                                                      ...prev,
+                                                      [dayIndex]: {
+                                                        ...prev[dayIndex],
+                                                        [sessionIndex]: ''
+                                                      }
+                                                    }));
+                                                    setShowAreaDropdown(prev => ({
+                                                      ...prev,
+                                                      [dayIndex]: {
+                                                        ...prev[dayIndex],
+                                                        [sessionIndex]: false
+                                                      }
+                                                    }));
+                                                  }}
+                                                  className="w-full justify-start text-xs"
+                                                >
+                                                  Inget såt valt
+                                                </Button>
+                                                {huntingAreas && huntingAreas
+                                                  .sort((a: any, b: any) => a.name.localeCompare(b.name, 'sv-SE'))
+                                                  .map((area: any) => (
+                                                  <Button
+                                                    key={area.id}
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() => {
+                                                      setHuntingDayAreas(prev => ({
+                                                        ...prev,
+                                                        [dayIndex]: {
+                                                          ...prev[dayIndex],
+                                                          [sessionIndex]: area.name
+                                                        }
+                                                      }));
+                                                      setShowAreaDropdown(prev => ({
+                                                        ...prev,
+                                                        [dayIndex]: {
+                                                          ...prev[dayIndex],
+                                                          [sessionIndex]: false
+                                                        }
+                                                      }));
+                                                    }}
+                                                    className="w-full justify-start text-xs"
+                                                  >
+                                                    {area.name}
+                                                  </Button>
+                                                ))}
+                                              </div>
+                                            </div>
+                                          )}
+                                        </div>
+                                      )}
                                       
                                       {selectedArea && (
                                         <div className="p-3 bg-gray-50 rounded-lg">
@@ -1117,7 +1202,6 @@ export default function HuntPassAssignment() {
                                     </div>
                                   );
                                 })}
-                                
                               </div>
                               
                               <div className="mt-4 space-y-2">
