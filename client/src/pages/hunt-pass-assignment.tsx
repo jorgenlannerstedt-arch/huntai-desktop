@@ -616,8 +616,9 @@ export default function HuntPassAssignment() {
               // Apply same visibility logic as main markers
               const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
               console.log('🏷️ Stand:', stand.name, 'assignedHunter:', assignedHunter);
-              console.log('🏷️ passFields:', passFields);
-              console.log('🏷️ recipients:', invitation?.recipients);
+              if (assignedHunter) {
+                console.log('🏷️ Found hunter for', stand.name, ':', assignedHunter.recipientFirstName, assignedHunter.recipientLastName);
+              }
               
               // Always show the stand name, but check visibility for assigned hunters
               if (assignedHunter) {
@@ -636,9 +637,9 @@ export default function HuntPassAssignment() {
                     className: 'stand-name-label',
                     html: `<div style="
                       background-color: rgba(255, 255, 255, 0.9);
-                      padding: 2px 4px;
-                      border-radius: 3px;
-                      font-size: 10px;
+                      padding: 1px 3px;
+                      border-radius: 2px;
+                      font-size: 9px;
                       font-weight: bold;
                       color: #16a34a;
                       text-align: center;
@@ -650,7 +651,7 @@ export default function HuntPassAssignment() {
                       transform: translateX(-50%);
                     ">
                       <div>${stand.name}</div>
-                      ${assignedHunter ? `<div style="font-size: 8px; color: #f97316; font-weight: normal; margin-top: 1px;">${assignedHunter.recipientName || assignedHunter.recipientFirstName + ' ' + assignedHunter.recipientLastName}</div>` : ''}
+                      ${assignedHunter ? `<div style="font-size: 7px; color: #f97316; font-weight: normal; margin-top: 0px;">${assignedHunter.recipientFirstName ? assignedHunter.recipientFirstName.charAt(0) + '. ' + assignedHunter.recipientLastName : (assignedHunter.recipientName || '').split(' ').map((n, i) => i === 0 ? n.charAt(0) + '.' : n).join(' ')}</div>` : ''}
                     </div>`,
                     iconSize: [0, 0],
                     iconAnchor: [0, 0]
@@ -999,6 +1000,9 @@ export default function HuntPassAssignment() {
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
                                         {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - Klicka på kartan
+                                      </p>
+                                      <p className="text-xs text-blue-500 mt-1">
+                                        Debug: dayIndex={dayIndex}, passes={passFields.filter((field: any) => field.dayIndex === dayIndex).length}
                                       </p>
                                     </div>
                                   </div>
