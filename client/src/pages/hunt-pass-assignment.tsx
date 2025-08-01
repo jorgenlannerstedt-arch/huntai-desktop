@@ -215,7 +215,7 @@ export default function HuntPassAssignment() {
     enabled: !!invitation?.propertyId,
   });
 
-  const { data: huntingAreas = [], isLoading: isAreasLoading } = useQuery({
+  const { data: huntingAreas = [], isLoading: isAreasLoading, error: areasError } = useQuery({
     queryKey: [`/api/properties/${invitation?.propertyId}/areas`],
     enabled: !!invitation?.propertyId,
   });
@@ -255,6 +255,7 @@ export default function HuntPassAssignment() {
     console.log("✅ Hunting areas found:", huntingAreas.length, "areas");
   } else {
     console.log("❌ No hunting areas found or empty array");
+    console.log("🔍 Areas debug - isLoading:", isAreasLoading, "error:", areasError, "data:", huntingAreas);
   }
 
   const assignStandMutation = useMutation({
