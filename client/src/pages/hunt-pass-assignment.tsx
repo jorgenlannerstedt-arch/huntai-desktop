@@ -691,18 +691,18 @@ export default function HuntPassAssignment() {
         className={`${showSidebar ? 'w-80' : 'w-0'} transition-all duration-300 bg-white border-l border-gray-200 flex flex-col overflow-hidden`}
       >
         {showSidebar && (
-          <div className="flex-1 p-4 overflow-y-auto">
-            <div className="mb-4">
-              <div className="flex justify-between items-start mb-4">
+          <div className="flex-1 p-3 overflow-y-auto">
+            <div className="mb-3">
+              <div className="flex justify-between items-start mb-2">
                 <div className="flex-1">
-                  <h3 className="text-lg font-bold text-gray-900">
+                  <h3 className="text-base font-bold text-gray-900">
                     {currentPhase === 'execute' ? 'Redigera pass' : 'Passfördelning'}
                   </h3>
-                  <p className="text-sm text-gray-600 mt-1">
+                  <p className="text-xs text-gray-600">
                     {invitation?.title || propertyData?.name || 'Jaktmark'}
                   </p>
                   {currentPhase === 'execute' && (
-                    <p className="text-xs text-orange-600 mt-1">
+                    <p className="text-xs text-orange-600">
                       Redigera individuella pass för deltagare
                     </p>
                   )}
@@ -726,74 +726,74 @@ export default function HuntPassAssignment() {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               {/* Layer toggles */}
               <div>
-                <h4 className="text-sm font-semibold text-gray-900 mb-3">Lager</h4>
-                <div className="space-y-3">
+                <h4 className="text-sm font-semibold text-gray-900 mb-2">Lager</h4>
+                <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Mountain className="h-4 w-4 text-orange-500" />
-                      <span className="text-sm">Område</span>
+                      <Mountain className="h-3 w-3 text-orange-500" />
+                      <span className="text-xs">Område</span>
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => setShowBoundaries(!showBoundaries)}
-                      className="h-8 w-8 p-0"
+                      className="h-6 w-6 p-0"
                     >
-                      {showBoundaries ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                      {showBoundaries ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                     </Button>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-green-500" />
-                      <span className="text-sm">Såt</span>
+                      <MapPin className="h-3 w-3 text-green-500" />
+                      <span className="text-xs">Såt</span>
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => setShowAreas(!showAreas)}
-                      className="h-8 w-8 p-0"
+                      className="h-6 w-6 p-0"
                     >
-                      {showAreas ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                      {showAreas ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                     </Button>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Target className="h-4 w-4 text-green-600" />
-                      <span className="text-sm">Jaktpass</span>
+                      <Target className="h-3 w-3 text-green-600" />
+                      <span className="text-xs">Jaktpass</span>
                     </div>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => setShowStands(!showStands)}
-                      className="h-8 w-8 p-0"
+                      className="h-6 w-6 p-0"
                     >
-                      {showStands ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                      {showStands ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                     </Button>
                   </div>
                   {showStands && (
-                    <div className="mt-2 pl-6 space-y-2">
+                    <div className="mt-1 pl-4 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-gray-500">Visa namn</span>
                         <Button
                           variant="ghost"
                           size="sm"
                           onClick={() => setShowStandNames(!showStandNames)}
-                          className="h-6 w-6 p-0"
+                          className="h-5 w-5 p-0"
                         >
                           {showStandNames ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                         </Button>
                       </div>
                       <div className="relative">
-                        <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                        <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-3 w-3 text-gray-400" />
                         <input
                           type="text"
                           placeholder="Sök pass..."
                           value={standSearchTerm}
                           onChange={(e) => setStandSearchTerm(e.target.value)}
-                          className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full pl-7 pr-3 py-1 border border-gray-300 rounded-md text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
                     </div>
