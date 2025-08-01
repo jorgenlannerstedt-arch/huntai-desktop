@@ -1095,28 +1095,30 @@ export default function HuntPassAssignment() {
                                   <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                 </Button>
                                 
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => {
-                                    setHuntingDayStatus(prev => ({
-                                      ...prev,
-                                      [dayIndex]: 'inactive'
-                                    }));
-                                    // Clear selected areas when marking as inactive
-                                    setHuntingDayAreas(prev => ({
-                                      ...prev,
-                                      [dayIndex]: {}
-                                    }));
-                                    setDaySessionCounts(prev => ({
-                                      ...prev,
-                                      [dayIndex]: 0
-                                    }));
-                                  }}
-                                  className="text-xs h-8 px-3 flex-shrink-0"
-                                >
-                                  Ej jaktdag
-                                </Button>
+{huntDays > 1 && (
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      setHuntingDayStatus(prev => ({
+                                        ...prev,
+                                        [dayIndex]: 'inactive'
+                                      }));
+                                      // Clear selected areas when marking as inactive
+                                      setHuntingDayAreas(prev => ({
+                                        ...prev,
+                                        [dayIndex]: {}
+                                      }));
+                                      setDaySessionCounts(prev => ({
+                                        ...prev,
+                                        [dayIndex]: 0
+                                      }));
+                                    }}
+                                    className="text-xs h-8 px-3 flex-shrink-0"
+                                  >
+                                    Ej jaktdag
+                                  </Button>
+                                )}
                               </div>
                               
                               {/* Session management - First session dropdown */}
