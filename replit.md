@@ -20,7 +20,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 1, 2025 - Hunter Assignment Independence & Text Updates Completed
+### August 1, 2025 - Hunter Assignment Independence & Navigation Updates Completed
 - **Hunter Assignment Logic Enhanced**: Fixed filtering so each Såt has independent hunter lists
   - Same hunter can now be assigned to different sessions (Såt 1, 2, 3, etc.)
   - Hunter availability only filtered within same session, not across all sessions
@@ -28,6 +28,9 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - **Terminology Standardized**: Updated all map interaction text from "Klicka på kartan för att skapa pass" to "Klicka på kartan för att placera skyttar"
   - Provides clearer user instructions about placing hunters vs creating passes
   - Applied consistently across all session interfaces
+- **Navigation Menu Reordered**: Moved "Inbjudningar" to appear after "Jaktmarker" for better logical flow
+  - Updated sequence: Jaktminnen → Nytt vilt → Jaktmarker → Inbjudningar → Vänner
+  - Applied consistently to both desktop and mobile navigation
 - **Remaining Issue Noted**: User reports some mix-ups still occurring in pass assignment functionality - needs future investigation
 
 ### August 1, 2025 - Session Layout Structure Completely Restructured & Authentication Resolved
