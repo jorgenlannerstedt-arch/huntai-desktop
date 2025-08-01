@@ -785,40 +785,61 @@ export default function HuntPassAssignment() {
                       return (
                         <div 
                           key={dayIndex} 
-                          className={`border rounded-lg p-4 space-y-3 transition-opacity ${
-                            dayStatus === 'inactive' ? 'opacity-50 bg-gray-50' : 'bg-white'
+                          className={`border rounded-lg transition-all duration-200 ${
+                            dayStatus === 'inactive' 
+                              ? 'opacity-50 bg-gray-50 p-2' 
+                              : 'bg-white p-4'
                           }`}
                         >
-                          <div className="space-y-3">
+                          {dayStatus === 'inactive' ? (
+                            // Compressed inactive view
                             <div className="flex items-center justify-between">
-                              <h5 className="font-semibold text-gray-900">
+                              <h5 className="font-medium text-gray-700 text-sm">
                                 Dag {dayIndex + 1} - {formattedDate}
                               </h5>
-                            </div>
-                            
-                            <div className="flex gap-2">
                               <Button
-                                variant={dayStatus === 'inactive' ? 'default' : 'outline'}
+                                variant="default"
                                 size="sm"
                                 onClick={() => {
                                   setHuntingDayStatus(prev => ({
                                     ...prev,
-                                    [dayIndex]: dayStatus === 'inactive' ? 'active' : 'inactive'
+                                    [dayIndex]: 'active'
                                   }));
-                                  if (dayStatus === 'active') {
+                                }}
+                                className="text-xs h-7"
+                              >
+                                Aktivera
+                              </Button>
+                            </div>
+                          ) : (
+                            // Full active view
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <h5 className="font-semibold text-gray-900">
+                                  Dag {dayIndex + 1} - {formattedDate}
+                                </h5>
+                              </div>
+                              
+                              <div className="flex gap-2">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => {
+                                    setHuntingDayStatus(prev => ({
+                                      ...prev,
+                                      [dayIndex]: 'inactive'
+                                    }));
                                     // Clear selected area when marking as inactive
                                     setHuntingDayAreas(prev => ({
                                       ...prev,
                                       [dayIndex]: ''
                                     }));
-                                  }
-                                }}
-                                className="text-xs"
-                              >
-                                {dayStatus === 'inactive' ? 'Aktivera' : 'Ej jaktdag'}
-                              </Button>
-                              
-                              {dayStatus === 'active' && (
+                                  }}
+                                  className="text-xs"
+                                >
+                                  Ej jaktdag
+                                </Button>
+                                
                                 <div className="relative">
                                   <Button
                                     variant="outline"
@@ -879,13 +900,13 @@ export default function HuntPassAssignment() {
                                     </div>
                                   )}
                                 </div>
+                              </div>
+                              
+                              {selectedArea && (
+                                <div className="text-xs text-green-600 bg-green-50 p-2 rounded">
+                                  Planerat såt: <span className="font-semibold">{selectedArea}</span>
+                                </div>
                               )}
-                            </div>
-                          </div>
-                          
-                          {dayStatus === 'active' && selectedArea && (
-                            <div className="text-xs text-green-600 bg-green-50 p-2 rounded">
-                              Planerat såt: <span className="font-semibold">{selectedArea}</span>
                             </div>
                           )}
                         </div>
