@@ -567,36 +567,36 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
 
 
           {/* Phase-specific actions */}
-          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+            <div className="flex items-center">
               {phase === "plan" && (
                 <Button 
                   size="sm"
-                  className="bg-white text-black border border-black hover:bg-gray-50"
+                  className="bg-white text-black border border-black hover:bg-gray-50 h-9 px-4"
                   onClick={() => window.location.href = `/hunt-invitations/${invitation.id}/passfordelning`}
                 >
-                  <MapPin className="h-4 w-4 mr-1" />
+                  <MapPin className="h-4 w-4 mr-2" />
                   Passfördelning
                 </Button>
               )}
               {phase === "execute" && (
                 <Button 
                   size="sm"
-                  className="bg-white text-black border border-black hover:bg-gray-50"
+                  className="bg-white text-black border border-black hover:bg-gray-50 h-9 px-4"
                   onClick={() => window.location.href = `/hunt-invitations/${invitation.id}/passfordelning`}
                 >
-                  <MapPin className="h-4 w-4 mr-1" />
+                  <MapPin className="h-4 w-4 mr-2" />
                   Redigera pass
                 </Button>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center">
               <Button 
                 size="sm"
-                className="bg-black text-white hover:bg-gray-800"
+                className="bg-black text-white hover:bg-gray-800 h-9 px-4"
                 onClick={() => onEdit(invitation)}
               >
-                <Eye className="h-4 w-4 mr-1" />
+                <Eye className="h-4 w-4 mr-2" />
                 Visa inbjudan
               </Button>
             </div>
