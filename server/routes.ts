@@ -4653,7 +4653,13 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       
       console.log('✅ Access granted, processing', Object.keys(passAssignments).length, 'recipients');
       
-      // Update each recipient's assigned stands
+      // First, clear all existing assignments for this invitation
+      console.log('🧹 Clearing all existing pass assignments for invitation:', invitationId);
+      await db.update(huntInvitationRecipients)
+        .set({ assignedStands: [] })
+        .where(eq(huntInvitationRecipients.invitationId, invitationId));
+      
+      // Then update each recipient's assigned stands with new assignments
       for (const [recipientId, assignments] of Object.entries(passAssignments)) {
         const recipientIdNum = parseInt(recipientId);
         const assignedStands = [];
