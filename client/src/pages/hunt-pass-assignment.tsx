@@ -1041,7 +1041,7 @@ export default function HuntPassAssignment() {
                                             <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
                                             {skyttHunters.map((hunter: any) => (
                                               <SelectItem key={hunter.id} value={hunter.id.toString()}>
-                                                {hunter.name}
+                                                {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
                                               </SelectItem>
                                             ))}
                                           </SelectContent>
