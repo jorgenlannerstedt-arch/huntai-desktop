@@ -395,6 +395,11 @@ export default function HuntPassAssignment() {
   const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: {[sessionIndex: number]: string}}>({});
   const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: {[sessionIndex: number]: boolean}}>({});
   const [daySessionCounts, setDaySessionCounts] = useState<{[dayIndex: number]: number}>({});
+  
+  // Debug logging for session count changes
+  useEffect(() => {
+    console.log('🔄 daySessionCounts state updated:', daySessionCounts);
+  }, [daySessionCounts]);
   const [hasAttemptedPassCreation, setHasAttemptedPassCreation] = useState<{[dayIndex: number]: boolean}>({});
   const [activeSessionForDay, setActiveSessionForDay] = useState<{[dayIndex: number]: number}>({});
   
@@ -1518,13 +1523,18 @@ export default function HuntPassAssignment() {
                                         variant="outline"
                                         size="sm"
                                         onClick={() => {
+                                          console.log(`🔵 BEFORE: daySessionCounts state:`, daySessionCounts);
                                           const currentCount = daySessionCounts[dayIndex] || 1;
                                           const newCount = currentCount + 1;
                                           console.log(`🔵 Adding session: Day ${dayIndex}, CurrentCount: ${currentCount}, NewCount: ${newCount}`);
-                                          setDaySessionCounts(prev => ({
-                                            ...prev,
-                                            [dayIndex]: newCount
-                                          }));
+                                          setDaySessionCounts(prev => {
+                                            const updated = {
+                                              ...prev,
+                                              [dayIndex]: newCount
+                                            };
+                                            console.log(`🔵 AFTER: Setting state to:`, updated);
+                                            return updated;
+                                          });
                                         }}
                                         className="w-8 h-8 rounded-full p-0 text-sm"
                                       >
