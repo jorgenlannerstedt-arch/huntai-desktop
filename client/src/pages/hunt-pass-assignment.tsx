@@ -196,6 +196,20 @@ export default function HuntPassAssignment() {
     queryClient.removeQueries({ queryKey: [`/api/hunt-invitations/${id}`] });
   }, [queryClient, id]);
 
+  // Force refresh stands and areas when propertyId is available
+  useEffect(() => {
+    if (invitation?.propertyId) {
+      console.log("🔄 Forcing refresh of areas and stands for propertyId:", invitation.propertyId);
+      queryClient.invalidateQueries({ queryKey: [`/api/properties/${invitation.propertyId}/stands`] });
+      queryClient.invalidateQueries({ queryKey: [`/api/properties/${invitation.propertyId}/areas`] });
+      // Force refetch after invalidation
+      setTimeout(() => {
+        queryClient.refetchQueries({ queryKey: [`/api/properties/${invitation.propertyId}/stands`] });
+        queryClient.refetchQueries({ queryKey: [`/api/properties/${invitation.propertyId}/areas`] });
+      }, 100);
+    }
+  }, [invitation?.propertyId, queryClient]);
+
   const { data: invitation, isLoading, error } = useQuery({
     queryKey: [`/api/hunt-invitations/${id}`],
     enabled: !!id,
@@ -213,11 +227,15 @@ export default function HuntPassAssignment() {
   const { data: huntingStands = [], isLoading: isStandsLoading } = useQuery({
     queryKey: [`/api/properties/${invitation?.propertyId}/stands`],
     enabled: !!invitation?.propertyId,
+    staleTime: 0, // Force refresh
+    refetchOnMount: true,
   });
 
   const { data: huntingAreas = [], isLoading: isAreasLoading, error: areasError } = useQuery({
     queryKey: [`/api/properties/${invitation?.propertyId}/areas`],
     enabled: !!invitation?.propertyId,
+    staleTime: 0, // Force refresh
+    refetchOnMount: true,
   });
 
   // Get weather data for hunt date - use hardcoded date for now since hunt date is not parsing correctly
