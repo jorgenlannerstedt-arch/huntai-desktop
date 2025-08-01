@@ -616,7 +616,10 @@ export default function HuntPassAssignment() {
               // Apply same visibility logic as main markers
               const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
               console.log('🏷️ Stand:', stand.name, 'assignedHunter:', assignedHunter);
+              console.log('🏷️ passFields:', passFields);
+              console.log('🏷️ recipients:', invitation?.recipients);
               
+              // Always show the stand name, but check visibility for assigned hunters
               if (assignedHunter) {
                 const hunterId = assignedHunter.id.toString();
                 // Check if this hunter's passes should be hidden
@@ -647,7 +650,7 @@ export default function HuntPassAssignment() {
                       transform: translateX(-50%);
                     ">
                       <div>${stand.name}</div>
-                      ${assignedHunter ? `<div style="font-size: 8px; color: #f97316; font-weight: normal; margin-top: 1px;">${assignedHunter.recipientName || (assignedHunter.recipientFirstName + ' ' + assignedHunter.recipientLastName)}</div>` : ''}
+                      ${assignedHunter ? `<div style="font-size: 8px; color: #f97316; font-weight: normal; margin-top: 1px;">${assignedHunter.recipientName || assignedHunter.recipientFirstName + ' ' + assignedHunter.recipientLastName}</div>` : ''}
                     </div>`,
                     iconSize: [0, 0],
                     iconAnchor: [0, 0]
@@ -1050,6 +1053,7 @@ export default function HuntPassAssignment() {
                                                 // Only show hunters that aren't already assigned to other passes
                                                 const isAlreadyAssigned = passFields.some(field => 
                                                   field.hunterId === hunter.id.toString() && 
+                                                  field.hunterId !== 'tbd' &&
                                                   !(field.dayIndex === dayIndex && field.passName === passField.passName)
                                                 );
                                                 return !isAlreadyAssigned;
