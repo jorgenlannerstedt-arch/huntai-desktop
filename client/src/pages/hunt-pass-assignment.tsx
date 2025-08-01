@@ -1398,7 +1398,7 @@ export default function HuntPassAssignment() {
                                       const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
                                       
                                       // Debug logging with clear explanation
-                                      console.log(`🎯 Rendering additional session: Display="Såt ${sessionNumber}", StorageIndex=${sessionIndex}, LoopIndex=${idx}, Area="${sessionArea}"`);
+                                      console.log(`🎯 Rendering additional session: ArrayLength=${daySessionCounts[dayIndex] - 1}, LoopIndex=${idx}, StorageIndex=${sessionIndex}, Display="Såt ${sessionNumber}", Area="${sessionArea}"`);
                                       
                                       return (
                                         <div key={sessionIndex} className="space-y-2">
@@ -1519,9 +1519,11 @@ export default function HuntPassAssignment() {
                                         size="sm"
                                         onClick={() => {
                                           const currentCount = daySessionCounts[dayIndex] || 1;
+                                          const newCount = currentCount + 1;
+                                          console.log(`🔵 Adding session: Day ${dayIndex}, CurrentCount: ${currentCount}, NewCount: ${newCount}`);
                                           setDaySessionCounts(prev => ({
                                             ...prev,
-                                            [dayIndex]: currentCount + 1
+                                            [dayIndex]: newCount
                                           }));
                                         }}
                                         className="w-8 h-8 rounded-full p-0 text-sm"
