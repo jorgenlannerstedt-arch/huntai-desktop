@@ -303,7 +303,7 @@ export default function HuntPassAssignment() {
   }
 
   // TESTING: Auto-create test passes to demonstrate session distinction
-  React.useEffect(() => {
+  useEffect(() => {
     if (effectiveAreas.length > 0 && passFields.length === 0) {
       console.log('🧪 TESTING: Auto-creating test passes to demonstrate session colors');
       setPassFields([
