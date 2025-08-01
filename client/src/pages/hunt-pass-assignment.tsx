@@ -993,7 +993,7 @@ export default function HuntPassAssignment() {
                                 </h5>
                               </div>
                               
-                              <div className="flex gap-2">
+                              <div className="flex gap-2 flex-wrap">
                                 {/* First session button on same line - now first */}
                                 <Button
                                   variant="outline"
@@ -1009,10 +1009,12 @@ export default function HuntPassAssignment() {
                                       }
                                     }));
                                   }}
-                                  className="text-xs"
+                                  className="text-xs h-8 px-3 flex-1 min-w-0 max-w-[140px]"
                                 >
-                                  {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
-                                  <ChevronDown className="h-3 w-3 ml-1" />
+                                  <span className="truncate">
+                                    {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
+                                  </span>
+                                  <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                 </Button>
                                 
                                 <Button
@@ -1033,7 +1035,7 @@ export default function HuntPassAssignment() {
                                       [dayIndex]: 0
                                     }));
                                   }}
-                                  className="text-xs"
+                                  className="text-xs h-8 px-3 flex-shrink-0"
                                 >
                                   Ej jaktdag
                                 </Button>
