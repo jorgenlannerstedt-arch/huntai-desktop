@@ -252,18 +252,29 @@ export default function HuntPassAssignment() {
   };
 
   // Calculate number of hunt days
-  const calculateHuntDays = (huntStartDate: string, huntEndDate: string) => {
-    if (!huntStartDate || !huntEndDate) return 1;
+  const calculateHuntDays = (huntDate: string | Date, huntEndDate: string | Date) => {
+    if (!huntDate) return 1;
+    if (!huntEndDate) return 1;
     
-    const start = new Date(huntStartDate);
+    const start = new Date(huntDate);
     const end = new Date(huntEndDate);
+    
+    // If dates are invalid, return 1
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) return 1;
+    
     const timeDiff = end.getTime() - start.getTime();
     const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
     
     return Math.max(1, daysDiff);
   };
 
-  const huntDays = calculateHuntDays(invitation?.huntStartDate, invitation?.huntEndDate);
+  const huntDays = calculateHuntDays(invitation?.huntDate, invitation?.huntEndDate);
+  
+  // Debug hunt days calculation
+  console.log("🗓️ Hunt days calculation:");
+  console.log("  Hunt date:", invitation?.huntDate);
+  console.log("  Hunt end date:", invitation?.huntEndDate);
+  console.log("  Calculated days:", huntDays);
 
   // State for dynamic pass fields
   const [passFields, setPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
@@ -757,7 +768,9 @@ export default function HuntPassAssignment() {
                 {showParticipants && (
                   <div className="space-y-3">
                     {Array.from({ length: huntDays }, (_, dayIndex) => {
-                      const huntDate = new Date(invitation?.huntDate || new Date());
+                      // Use huntDate as the base date for calculating hunt days
+                      const baseDate = invitation?.huntDate;
+                      const huntDate = new Date(baseDate || new Date());
                       huntDate.setDate(huntDate.getDate() + dayIndex);
                       const formattedDate = huntDate.toLocaleDateString('sv-SE', { 
                         weekday: 'long',
