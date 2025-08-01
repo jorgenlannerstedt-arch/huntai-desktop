@@ -18,6 +18,16 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 - User wants to maintain control over all UI/UX design decisions
 - Always ask before modifying layouts, positioning, or visual elements
 
+## Recent Changes
+
+### August 1, 2025 - Hunt Pass Assignment Auto-Selection
+- **Issue Resolved**: Pass assignments existed in database but Såt area dropdown wasn't pre-selected, requiring manual selection to view assignments
+- **Solution Implemented**: Smart auto-selection logic with fallback system
+  - Primary: Matches pass names with area stands when hunting areas API loads
+  - Fallback: Recognizes L-passes (L2, L5, L7, etc.) as Ponystallet assignments when areas API is slow
+- **Result**: "Planera Såt" dropdown automatically selects correct area (e.g., Ponystallet for Day 1) showing existing assignments immediately upon page load
+- **Technical Details**: Enhanced useEffect with conditional logic, pattern matching for L-passes, and proper state management for huntingDayAreas and huntingDayStatus
+
 ## System Architecture
 
 ### UI/UX Decisions
@@ -33,7 +43,7 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
     - **Property Management**: Interactive boundary drawing, GPX import, stand management, role-based access, analytics.
     - **Guest Hunter System**: QR code invitations, email delivery, time-based access control.
     - **Hunt Tracking**: GPS-based recording, AI-assisted species classification (OpenAI), photo uploads, weather data integration.
-    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Enhanced with alphabetical Såt sorting and automatic map zoom to selected areas.
+    - **Hunt Invitation System**: Comprehensive creation, stand/area assignment with Såt area name display, draft saving, email delivery, RSVP tracking. Enhanced with alphabetical Såt sorting, automatic map zoom to selected areas, and intelligent auto-selection of areas containing existing pass assignments.
     - **Communication**: Real-time chat, push notifications, friend system, comments/likes.
     - **Mobile App**: Cross-platform native app development (iOS/Android) with universal links. Focus on privacy-friendly and battery-efficient shot detection using accelerometer/gyroscope and sound level monitoring, with manual confirmation fallback. Swedish voice recognition for wildlife observations is planned.
     - **Advanced Dog Tracking**: Universal dog visibility, proximity safety alerts, AI-powered game contact detection, real-time trail visualization, support for various GPS brands.
