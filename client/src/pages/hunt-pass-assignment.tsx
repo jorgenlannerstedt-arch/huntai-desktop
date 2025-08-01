@@ -352,15 +352,28 @@ export default function HuntPassAssignment() {
 
   // Zoom to selected area when selectedArea changes
   useEffect(() => {
-    if (!selectedArea || !mapRef.current || !huntingAreas) return;
+    console.log('🎯 Zoom useEffect triggered:', {
+      selectedArea,
+      hasMapRef: !!mapRef.current,
+      huntingAreasCount: huntingAreas?.length || 0
+    });
 
-    const areaToZoom = huntingAreas.find((area: any) => area.name === selectedArea);
-    if (!areaToZoom) {
-      console.log('🎯 Area not found for zoom:', selectedArea);
+    if (!selectedArea || !mapRef.current || !huntingAreas) {
+      console.log('🎯 Zoom conditions not met:', {
+        selectedArea: !!selectedArea,
+        mapRef: !!mapRef.current,
+        huntingAreas: !!huntingAreas
+      });
       return;
     }
 
-    console.log('🎯 Zooming to selected area:', selectedArea);
+    const areaToZoom = huntingAreas.find((area: any) => area.name === selectedArea);
+    if (!areaToZoom) {
+      console.log('🎯 Area not found for zoom:', selectedArea, 'Available areas:', huntingAreas.map((a: any) => a.name));
+      return;
+    }
+
+    console.log('🎯 Zooming to selected area:', selectedArea, 'Area data:', areaToZoom);
 
     const coordinates = areaToZoom.boundaryCoordinates || areaToZoom.boundary_coordinates || areaToZoom.coordinates;
     if (!coordinates || !Array.isArray(coordinates) || coordinates.length === 0) {
@@ -1135,6 +1148,7 @@ export default function HuntPassAssignment() {
                                               }
                                             }));
                                             // Set selected area for map zoom functionality
+                                            console.log('🎯 Setting selectedArea from first session:', area.name);
                                             setSelectedArea(area.name);
                                           }}
                                           className="w-full justify-start text-xs"
@@ -1298,6 +1312,7 @@ export default function HuntPassAssignment() {
                                                           }
                                                         }));
                                                         // Set selected area for map zoom functionality
+                                                        console.log('🎯 Setting selectedArea from additional session:', area.name, 'dayIndex:', dayIndex, 'sessionIndex:', sessionIndex);
                                                         setSelectedArea(area.name);
                                                       }}
                                                       className="w-full justify-start text-xs"
