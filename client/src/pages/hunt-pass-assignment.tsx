@@ -1337,7 +1337,7 @@ export default function HuntPassAssignment() {
                                               className="text-xs h-8 px-3 flex-1 min-w-0 max-w-[140px]"
                                             >
                                               <span className="truncate">
-                                                {selectedArea || `Planera såt ${sessionIndex + 1}:`}
+                                                {selectedArea || `Planera såt ${sessionIndex + 1}`}
                                               </span>
                                               <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
                                             </Button>
@@ -1405,9 +1405,9 @@ export default function HuntPassAssignment() {
                                           </div>
                                           
                                           {selectedArea && (
-                                            <div className="p-3 bg-gray-50 rounded-lg">
+                                            <div className={`p-3 rounded-lg border ${sessionIndex === 1 ? 'bg-blue-50 border-blue-200' : sessionIndex === 2 ? 'bg-purple-50 border-purple-200' : 'bg-gray-50 border-gray-200'}`}>
                                               <p className="text-sm font-medium text-gray-700">
-                                                Planera såt {sessionIndex + 1}: {selectedArea}
+                                                Planerat såt {sessionIndex + 1}: {selectedArea}
                                               </p>
                                               <p className="text-xs text-gray-500 mt-1">
                                                 <span className="font-bold">Klicka på kartan för att skapa pass</span>
