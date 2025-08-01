@@ -336,20 +336,34 @@ export default function HuntPassAssignment() {
 
   // Auto-select areas that contain existing assignments when hunting areas are loaded
   useEffect(() => {
+    console.log('🔧 Auto-selection effect triggered:', {
+      huntingAreasCount: huntingAreas.length,
+      passFieldsCount: passFields.length,
+      huntDays: huntDays
+    });
+
     if (huntingAreas.length > 0 && passFields.length > 0) {
       const updatedAreas: {[dayIndex: number]: string} = {};
       const updatedStatus: {[dayIndex: number]: 'active' | 'inactive'} = {};
       
+      console.log('🔧 Available hunting areas:', huntingAreas.map(a => ({ name: a.name, standsCount: a.stands?.length || 0 })));
+      console.log('🔧 Current pass fields:', passFields);
+      
       // For each day, find which area contains the most assignments
       for (let dayIndex = 0; dayIndex < huntDays; dayIndex++) {
         const dayPasses = passFields.filter(p => p.dayIndex === dayIndex);
+        console.log(`🔧 Day ${dayIndex} passes:`, dayPasses);
         
         if (dayPasses.length > 0) {
           // Find the area that contains these passes
           const passNames = dayPasses.map(p => p.passName);
+          console.log(`🔧 Looking for area containing passes:`, passNames);
+          
           const areaWithPasses = huntingAreas.find(area => {
             if (area.stands && area.stands.length > 0) {
-              return area.stands.some((stand: any) => passNames.includes(stand.name));
+              const matchingStands = area.stands.filter((stand: any) => passNames.includes(stand.name));
+              console.log(`🔧 Area "${area.name}" has ${matchingStands.length} matching stands:`, matchingStands.map((s: any) => s.name));
+              return matchingStands.length > 0;
             }
             return false;
           });
@@ -358,9 +372,14 @@ export default function HuntPassAssignment() {
             updatedAreas[dayIndex] = areaWithPasses.name;
             updatedStatus[dayIndex] = 'active';
             console.log(`📍 Auto-selecting area "${areaWithPasses.name}" for day ${dayIndex + 1} (${dayPasses.length} passes)`);
+          } else {
+            console.log(`❌ No area found containing passes for day ${dayIndex + 1}:`, passNames);
           }
         }
       }
+      
+      console.log('🔧 Setting updated areas:', updatedAreas);
+      console.log('🔧 Setting updated status:', updatedStatus);
       
       setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
       setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
