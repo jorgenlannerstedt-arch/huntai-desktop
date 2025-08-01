@@ -324,46 +324,26 @@ export default function HuntPassAssignment() {
       
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
-      console.log('📋 Loaded existing pass assignments:', loadedPassFields);
-      console.log('📋 Number of pass fields loaded:', loadedPassFields.length);
-      console.log('📋 Pass fields by day:', {
-        day0: loadedPassFields.filter(p => p.dayIndex === 0),
-        day1: loadedPassFields.filter(p => p.dayIndex === 1),
-        day2: loadedPassFields.filter(p => p.dayIndex === 2)
-      });
+      console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
     }
   }, [invitation]);
 
   // Auto-select areas that contain existing assignments when hunting areas are loaded
   useEffect(() => {
-    console.log('🔧 Auto-selection effect triggered:', {
-      huntingAreasCount: huntingAreas.length,
-      passFieldsCount: passFields.length,
-      huntDays: huntDays
-    });
-
     if (huntingAreas.length > 0 && passFields.length > 0) {
       const updatedAreas: {[dayIndex: number]: string} = {};
       const updatedStatus: {[dayIndex: number]: 'active' | 'inactive'} = {};
       
-      console.log('🔧 Available hunting areas:', huntingAreas.map(a => ({ name: a.name, standsCount: a.stands?.length || 0 })));
-      console.log('🔧 Current pass fields:', passFields);
-      
       // For each day, find which area contains the most assignments
       for (let dayIndex = 0; dayIndex < huntDays; dayIndex++) {
         const dayPasses = passFields.filter(p => p.dayIndex === dayIndex);
-        console.log(`🔧 Day ${dayIndex} passes:`, dayPasses);
         
         if (dayPasses.length > 0) {
           // Find the area that contains these passes
           const passNames = dayPasses.map(p => p.passName);
-          console.log(`🔧 Looking for area containing passes:`, passNames);
-          
           const areaWithPasses = huntingAreas.find(area => {
             if (area.stands && area.stands.length > 0) {
-              const matchingStands = area.stands.filter((stand: any) => passNames.includes(stand.name));
-              console.log(`🔧 Area "${area.name}" has ${matchingStands.length} matching stands:`, matchingStands.map((s: any) => s.name));
-              return matchingStands.length > 0;
+              return area.stands.some((stand: any) => passNames.includes(stand.name));
             }
             return false;
           });
@@ -371,18 +351,15 @@ export default function HuntPassAssignment() {
           if (areaWithPasses) {
             updatedAreas[dayIndex] = areaWithPasses.name;
             updatedStatus[dayIndex] = 'active';
-            console.log(`📍 Auto-selecting area "${areaWithPasses.name}" for day ${dayIndex + 1} (${dayPasses.length} passes)`);
-          } else {
-            console.log(`❌ No area found containing passes for day ${dayIndex + 1}:`, passNames);
+            console.log(`Auto-selecting "${areaWithPasses.name}" for day ${dayIndex + 1}`);
           }
         }
       }
       
-      console.log('🔧 Setting updated areas:', updatedAreas);
-      console.log('🔧 Setting updated status:', updatedStatus);
-      
-      setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
-      setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
+      if (Object.keys(updatedAreas).length > 0) {
+        setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
+        setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
+      }
     }
   }, [huntingAreas, passFields, huntDays]);
   
@@ -440,19 +417,7 @@ export default function HuntPassAssignment() {
   // Filter to only include hunters with "Skytt" role for pass assignment
   const skyttHunters = allRecipients.filter((r: any) => r.recipientRole === 'Skytt');
 
-  // Debug logging for dropdown issue
-  console.log('🔍 DROPDOWN DEBUG:');
-  console.log('🔍 skyttHunters count:', skyttHunters.length);
-  console.log('🔍 skyttHunters:', skyttHunters.map(h => ({ id: h.id, name: h.recipientName, role: h.recipientRole })));
-  console.log('🔍 allRecipients count:', allRecipients.length);
-  console.log('🔍 Recipients with assignments:', allRecipients.map((r: any) => ({ 
-    name: r.recipientName, 
-    role: r.recipientRole,
-    assignments: r.assignedStands 
-  })));
-  if (skyttHunters.length === 0) {
-    console.log('❌ No Skytt hunters found! Check recipient roles.');
-  }
+
 
   return (
     <div className="h-screen flex bg-gray-50">
