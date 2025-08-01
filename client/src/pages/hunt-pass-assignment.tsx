@@ -382,12 +382,13 @@ export default function HuntPassAssignment() {
           }
           // S-passes and T-passes - check for common area patterns
           else if (passes.some(p => p.match(/^[ST]\d+$/))) {
-            // For now, try to auto-select first available area when areas load
-            // This will be refined when areas are available
             console.log(`🎯 Day ${dayIndex + 1}: Detected S/T-passes (${passPattern}) → Will auto-select when areas load`);
           }
+          // For any other passes, activate the day and wait for areas to load for intelligent matching
           else {
-            console.log(`🎯 Day ${dayIndex + 1}: Unknown pass pattern (${passPattern}) → Will auto-select when areas load`);
+            console.log(`🎯 Day ${dayIndex + 1}: Other passes detected (${passPattern}) → Will auto-select when areas load`);
+            // At least activate the day status so user can see there are assignments
+            setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
           }
         });
         return;
