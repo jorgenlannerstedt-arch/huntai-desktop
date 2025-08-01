@@ -48,14 +48,22 @@ const huntingStandIcon = new L.DivIcon({
   iconAnchor: [8, 8]
 });
 
-// Custom hunting stand icon - assigned (orange)
-const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false) => {
+// Custom hunting stand icon - assigned (orange for Såt 1, blue for Såt 2, purple for Såt 3+)
+const createAssignedStandIcon = (areaNumber: number, sessionIndex: number = 0, isFlashing: boolean = false) => {
   const flashAnimation = isFlashing ? 'animation: flash 0.5s ease-in-out 3;' : '';
+  
+  // Different colors for different sessions
+  const sessionColors = {
+    0: '#f97316', // Orange for Såt 1
+    1: '#3b82f6', // Blue for Såt 2
+    2: '#8b5cf6', // Purple for Såt 3
+  };
+  const backgroundColor = sessionColors[sessionIndex as keyof typeof sessionColors] || '#6b7280'; // Gray for 4+
   
   return new L.DivIcon({
     className: 'hunting-stand-icon-assigned',
     html: `<div style="
-      background-color: #f97316; 
+      background-color: ${backgroundColor}; 
       width: 16px; 
       height: 16px; 
       border-radius: 50%; 
@@ -88,7 +96,7 @@ const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false
         align-items: center;
         justify-content: center;
         border: 1px solid white;
-      ">${areaNumber}</div>
+      ">${sessionIndex + 1}</div>
     </div>
     <style>
       @keyframes flash {
@@ -102,12 +110,20 @@ const createAssignedStandIcon = (areaNumber: number, isFlashing: boolean = false
   });
 };
 
-// Custom hunting stand icon - selected (orange without area number)
-const createSelectedStandIcon = () => {
+// Custom hunting stand icon - selected (different colors based on session)
+const createSelectedStandIcon = (sessionIndex: number = 0) => {
+  // Same color scheme as assigned markers
+  const sessionColors = {
+    0: '#f97316', // Orange for Såt 1
+    1: '#3b82f6', // Blue for Såt 2
+    2: '#8b5cf6', // Purple for Såt 3
+  };
+  const backgroundColor = sessionColors[sessionIndex as keyof typeof sessionColors] || '#6b7280'; // Gray for 4+
+  
   return new L.DivIcon({
     className: 'hunting-stand-icon-selected',
     html: `<div style="
-      background-color: #f97316; 
+      background-color: ${backgroundColor}; 
       width: 16px; 
       height: 16px; 
       border-radius: 50%; 
@@ -296,8 +312,8 @@ export default function HuntPassAssignment() {
   console.log("  Hunt end date:", invitation?.huntEndDate);
   console.log("  Calculated days:", huntDays);
 
-  // State for dynamic pass fields - now structured as array of pass objects
-  const [passFields, setPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string}>>([]);
+  // State for dynamic pass fields - now structured as array of pass objects with session tracking
+  const [passFields, setPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}>>([]);
   const [selectedHunter, setSelectedHunter] = useState<number | null>(null);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [selectedFieldIndex, setSelectedFieldIndex] = useState<number | null>(null);
@@ -729,8 +745,8 @@ export default function HuntPassAssignment() {
                 }
               }
               
-              // Check if this pass is selected (clicked) for any active day
-              const isSelectedPass = passFields.some(field => 
+              // Check if this pass is selected (clicked) for any active day and determine session
+              const selectedPassInfo = passFields.find(field => 
                 field.passName === stand.name && 
                 huntingDayStatus[field.dayIndex] !== 'inactive' &&
                 huntingDayAreas[field.dayIndex]
@@ -738,11 +754,15 @@ export default function HuntPassAssignment() {
               
               // Choose icon based on assignment status and selection
               let icon;
-              if (isSelectedPass) {
-                // Orange icon for selected passes
-                icon = createSelectedStandIcon();
+              if (selectedPassInfo) {
+                // Color-coded icon for selected passes based on session
+                const sessionIndex = selectedPassInfo.sessionIndex || 0;
+                icon = createSelectedStandIcon(sessionIndex);
               } else if (assignedHunter) {
-                icon = createAssignedStandIcon(areaNumber, flashingHunter === assignedHunter.id.toString());
+                // For assigned passes, we need to determine which session they belong to
+                const assignedPassInfo = passFields.find(p => p.passName === stand.name && p.hunterId === assignedHunter.id.toString());
+                const sessionIndex = assignedPassInfo?.sessionIndex || 0;
+                icon = createAssignedStandIcon(areaNumber, sessionIndex, flashingHunter === assignedHunter.id.toString());
               } else {
                 icon = huntingStandIcon;
               }
@@ -756,8 +776,9 @@ export default function HuntPassAssignment() {
                       click: (e) => {
                         // Find which days have selected Såt areas and add this pass to them
                         const activeDays = Object.entries(huntingDayAreas)
-                          .filter(([dayIndex, areaName]) => 
-                            huntingDayStatus[parseInt(dayIndex)] !== 'inactive' && areaName
+                          .filter(([dayIndex, sessions]) => 
+                            huntingDayStatus[parseInt(dayIndex)] !== 'inactive' && 
+                            sessions && Object.values(sessions).some(area => area && area.length > 0)
                           )
                           .map(([dayIndex]) => parseInt(dayIndex));
                         
@@ -775,16 +796,27 @@ export default function HuntPassAssignment() {
                           
                           // Add this pass to each active day that has a selected area
                           activeDays.forEach(dayIndex => {
-                            // Check if this pass is already added for this day
-                            const existingPass = passFields.find(p => 
-                              p.dayIndex === dayIndex && p.passName === stand.name
-                            );
+                            // Find which session is currently being planned for this day
+                            const daySessions = huntingDayAreas[dayIndex] || {};
+                            const activeSessionIndex = Object.entries(daySessions)
+                              .find(([sessionIndex, area]) => area && area.length > 0)?.[0];
                             
-                            if (!existingPass) {
-                              setPassFields(prev => [
-                                ...prev,
-                                { dayIndex, passName: stand.name }
-                              ]);
+                            if (activeSessionIndex !== undefined) {
+                              const sessionIndex = parseInt(activeSessionIndex);
+                              
+                              // Check if this pass is already added for this day and session
+                              const existingPass = passFields.find(p => 
+                                p.dayIndex === dayIndex && 
+                                p.passName === stand.name && 
+                                p.sessionIndex === sessionIndex
+                              );
+                              
+                              if (!existingPass) {
+                                setPassFields(prev => [
+                                  ...prev,
+                                  { dayIndex, passName: stand.name, sessionIndex }
+                                ]);
+                              }
                             }
                           });
                         } else {
@@ -1209,10 +1241,23 @@ export default function HuntPassAssignment() {
                               <div className="mt-4 space-y-2">
                                 {passFields
                                   .filter(field => field.dayIndex === dayIndex)
-                                  .map((passField, passIndex) => (
-                                  <div key={`${dayIndex}-${passIndex}`} className="p-2 bg-white rounded border">
+                                  .sort((a, b) => (a.sessionIndex || 0) - (b.sessionIndex || 0)) // Sort by session
+                                  .map((passField, passIndex) => {
+                                    // Session color coding
+                                    const sessionColors = {
+                                      0: 'border-orange-200 bg-orange-50', // Såt 1
+                                      1: 'border-blue-200 bg-blue-50',     // Såt 2  
+                                      2: 'border-purple-200 bg-purple-50', // Såt 3
+                                    };
+                                    const sessionBorderColor = sessionColors[(passField.sessionIndex || 0) as keyof typeof sessionColors] || 'border-gray-200 bg-gray-50';
+                                    
+                                    return (
+                                  <div key={`${dayIndex}-${passIndex}`} className={`p-2 rounded border ${sessionBorderColor}`}>
                                     <div className="flex items-center justify-between mb-1">
-                                      <div className="text-sm font-medium text-gray-700">
+                                      <div className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                                        <span className="text-xs bg-gray-600 text-white px-2 py-1 rounded">
+                                          Såt {(passField.sessionIndex || 0) + 1}
+                                        </span>
                                         Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
                                       </div>
                                       <Button
@@ -1220,7 +1265,7 @@ export default function HuntPassAssignment() {
                                         size="sm"
                                         onClick={() => {
                                           const updatedFields = passFields.filter(field => 
-                                            !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                            !(field.dayIndex === dayIndex && field.passName === passField.passName && field.sessionIndex === passField.sessionIndex)
                                           );
                                           setPassFields(updatedFields);
                                         }}
@@ -1263,7 +1308,8 @@ export default function HuntPassAssignment() {
                                       </SelectContent>
                                     </Select>
                                   </div>
-                                ))}
+                                  );
+                                })}
 
                                 {/* Additional sessions (2, 3, etc.) - positioned where + button was */}
                                 {daySessionCounts[dayIndex] > 1 && (
