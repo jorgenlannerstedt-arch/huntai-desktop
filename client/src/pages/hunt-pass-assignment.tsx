@@ -1363,26 +1363,37 @@ export default function HuntPassAssignment() {
                                   </div>
                                 )}
                                 
-                                {/* Add Session Button - only show when a Såt is selected */}
-                                {huntingDayAreas[dayIndex]?.[0] && (
-                                  <div className="flex flex-col items-center" style={{ marginTop: '6px' }}>
-                                    <Button
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => {
-                                        const currentCount = daySessionCounts[dayIndex] || 1;
-                                        setDaySessionCounts(prev => ({
-                                          ...prev,
-                                          [dayIndex]: currentCount + 1
-                                        }));
-                                      }}
-                                      className="w-8 h-8 rounded-full p-0 text-sm"
-                                    >
-                                      +
-                                    </Button>
-                                    <p className="text-xs text-gray-500 mt-1">Lägg till såt</p>
-                                  </div>
-                                )}
+                                {/* Add Session Button - only show when all passes are assigned for current session */}
+                                {(() => {
+                                  const assignedPassesForDay = passFields.filter(field => 
+                                    field.dayIndex === dayIndex && 
+                                    field.hunterId && 
+                                    field.hunterId !== 'unassigned'
+                                  ).length;
+                                  const totalHunters = skyttHunters.length;
+                                  const hasSelectedSat = huntingDayAreas[dayIndex]?.[0];
+                                  
+                                  // Show button when a Såt is selected AND all passes are assigned
+                                  return hasSelectedSat && assignedPassesForDay === totalHunters && totalHunters > 0 && (
+                                    <div className="flex flex-col items-center" style={{ marginTop: '6px' }}>
+                                      <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => {
+                                          const currentCount = daySessionCounts[dayIndex] || 1;
+                                          setDaySessionCounts(prev => ({
+                                            ...prev,
+                                            [dayIndex]: currentCount + 1
+                                          }));
+                                        }}
+                                        className="w-8 h-8 rounded-full p-0 text-sm"
+                                      >
+                                        +
+                                      </Button>
+                                      <p className="text-xs text-gray-500 mt-1">Lägg till såt</p>
+                                    </div>
+                                  );
+                                })()}
                               </div>
                             </div>
                           )}
