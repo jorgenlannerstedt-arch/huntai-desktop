@@ -310,8 +310,9 @@ export default function HuntPassAssignment() {
   
   // New state for hunting day management
   const [huntingDayStatus, setHuntingDayStatus] = useState<{[dayIndex: number]: 'active' | 'inactive'}>({});
-  const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: string}>({});
-  const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: boolean}>({});
+  const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: {[sessionIndex: number]: string}}>({});
+  const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: {[sessionIndex: number]: boolean}}>({});
+  const [daySessionCounts, setDaySessionCounts] = useState<{[dayIndex: number]: number}>({});
   
   // Map reference for controlling zoom
   const mapRef = useRef<any>(null);
@@ -377,18 +378,22 @@ export default function HuntPassAssignment() {
           // Ponystallet passes: L1-L14
           if (passes.some(p => p.match(/^L\d+$/))) {
             console.log(`🎯 Day ${dayIndex + 1}: Detected L-passes (${passPattern}) → Auto-selecting Ponystallet`);
-            setHuntingDayAreas(prev => ({ ...prev, [dayIndex]: 'Ponystallet' }));
+            setHuntingDayAreas(prev => ({ ...prev, [dayIndex]: { 0: 'Ponystallet' } }));
             setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
+            setDaySessionCounts(prev => ({ ...prev, [dayIndex]: 1 }));
           }
           // S-passes and T-passes - check for common area patterns
           else if (passes.some(p => p.match(/^[ST]\d+$/))) {
             console.log(`🎯 Day ${dayIndex + 1}: Detected S/T-passes (${passPattern}) → Will auto-select when areas load`);
+            setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
+            setDaySessionCounts(prev => ({ ...prev, [dayIndex]: 1 }));
           }
           // For any other passes, activate the day and wait for areas to load for intelligent matching
           else {
             console.log(`🎯 Day ${dayIndex + 1}: Other passes detected (${passPattern}) → Will auto-select when areas load`);
             // At least activate the day status so user can see there are assignments
             setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
+            setDaySessionCounts(prev => ({ ...prev, [dayIndex]: 1 }));
           }
         });
         return;
@@ -419,7 +424,7 @@ export default function HuntPassAssignment() {
               console.log(`🎯 L-passes detected → Ponystallet`);
             }
             // Check for common area patterns based on known stand locations
-            else if (passNames.includes('Gryt') || passNames.includes('39')) {
+            else if (passNames.some(p => p.includes('Gryt')) || passNames.includes('39')) {
               // From manual testing, "Gryt" and "39" are in Långdalen
               selectedArea = 'Långdalen';
               console.log(`🎯 Gryt/39 passes detected → Långdalen`);
@@ -438,7 +443,7 @@ export default function HuntPassAssignment() {
             }
             
             if (selectedArea) {
-              updatedAreas[dayIndex] = selectedArea;
+              updatedAreas[dayIndex] = { 0: selectedArea }; // Session 0 (first session)
               updatedStatus[dayIndex] = 'active';
               console.log(`🎯 Auto-selecting "${selectedArea}" for day ${dayIndex + 1}`);
             }
@@ -449,6 +454,17 @@ export default function HuntPassAssignment() {
           console.log('🎯 Setting areas:', updatedAreas, 'and status:', updatedStatus);
           setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
           setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
+          // Initialize session counts for newly activated days
+          const sessionCounts: {[dayIndex: number]: number} = {};
+          Object.keys(updatedStatus).forEach(dayIndexStr => {
+            const dayIndex = parseInt(dayIndexStr);
+            if (updatedStatus[dayIndex] === 'active') {
+              sessionCounts[dayIndex] = 1;
+            }
+          });
+          if (Object.keys(sessionCounts).length > 0) {
+            setDaySessionCounts(prev => ({ ...prev, ...sessionCounts }));
+          }
         }
       }
     }
@@ -938,8 +954,6 @@ export default function HuntPassAssignment() {
                       });
                       
                       const dayStatus = huntingDayStatus[dayIndex] || 'active';
-                      const selectedArea = huntingDayAreas[dayIndex];
-                      const showDropdown = showAreaDropdown[dayIndex];
                       
                       return (
                         <div 
@@ -988,195 +1002,199 @@ export default function HuntPassAssignment() {
                                       ...prev,
                                       [dayIndex]: 'inactive'
                                     }));
-                                    // Clear selected area when marking as inactive
+                                    // Clear selected areas when marking as inactive
                                     setHuntingDayAreas(prev => ({
                                       ...prev,
-                                      [dayIndex]: ''
+                                      [dayIndex]: {}
+                                    }));
+                                    setDaySessionCounts(prev => ({
+                                      ...prev,
+                                      [dayIndex]: 0
                                     }));
                                   }}
                                   className="text-xs"
                                 >
                                   Ej jaktdag
                                 </Button>
+                              </div>
+                              
+                              {/* Session management */}
+                              <div className="space-y-3">
+                                {Array.from({ length: daySessionCounts[dayIndex] || 1 }, (_, sessionIndex) => {
+                                  const selectedArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
+                                  const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
+                                  
+                                  return (
+                                    <div key={sessionIndex} className="space-y-2">
+                                      <div className="relative">
+                                        <Button
+                                          variant="outline"
+                                          size="sm"
+                                          onClick={() => {
+                                            setShowAreaDropdown(prev => ({
+                                              ...prev,
+                                              [dayIndex]: {
+                                                ...prev[dayIndex],
+                                                [sessionIndex]: !showDropdown
+                                              }
+                                            }));
+                                          }}
+                                          className="text-xs"
+                                        >
+                                          {selectedArea || `Planera såt ${sessionIndex + 1}:`}
+                                          <ChevronDown className="h-3 w-3 ml-1" />
+                                        </Button>
+                                        
+                                        {showDropdown && (
+                                          <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+                                            <div className="p-1">
+                                              <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                onClick={() => {
+                                                  setHuntingDayAreas(prev => ({
+                                                    ...prev,
+                                                    [dayIndex]: {
+                                                      ...prev[dayIndex],
+                                                      [sessionIndex]: ''
+                                                    }
+                                                  }));
+                                                  setShowAreaDropdown(prev => ({
+                                                    ...prev,
+                                                    [dayIndex]: {
+                                                      ...prev[dayIndex],
+                                                      [sessionIndex]: false
+                                                    }
+                                                  }));
+                                                }}
+                                                className="w-full justify-start text-xs"
+                                              >
+                                                Inget såt valt
+                                              </Button>
+                                              {huntingAreas && huntingAreas
+                                                .sort((a: any, b: any) => a.name.localeCompare(b.name, 'sv-SE'))
+                                                .map((area: any) => (
+                                                <Button
+                                                  key={area.id}
+                                                  variant="ghost"
+                                                  size="sm"
+                                                  onClick={() => {
+                                                    setHuntingDayAreas(prev => ({
+                                                      ...prev,
+                                                      [dayIndex]: {
+                                                        ...prev[dayIndex],
+                                                        [sessionIndex]: area.name
+                                                      }
+                                                    }));
+                                                    setShowAreaDropdown(prev => ({
+                                                      ...prev,
+                                                      [dayIndex]: {
+                                                        ...prev[dayIndex],
+                                                        [sessionIndex]: false
+                                                      }
+                                                    }));
+                                                  }}
+                                                  className="w-full justify-start text-xs"
+                                                >
+                                                  {area.name}
+                                                </Button>
+                                              ))}
+                                            </div>
+                                          </div>
+                                        )}
+                                      </div>
+                                      
+                                      {selectedArea && (
+                                        <div className="p-3 bg-gray-50 rounded-lg">
+                                          <p className="text-sm font-medium text-gray-700">
+                                            Planerat såt {sessionIndex + 1}: {selectedArea}
+                                          </p>
+                                          <p className="text-xs text-gray-500 mt-1">
+                                            {passFields.filter(field => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
+                                          </p>
+                                        </div>
+                                      )}
+                                    </div>
+                                  );
+                                })}
                                 
-                                <div className="relative">
+                                <div className="flex justify-center mt-2">
                                   <Button
                                     variant="outline"
                                     size="sm"
                                     onClick={() => {
-                                      setShowAreaDropdown(prev => ({
+                                      const currentCount = daySessionCounts[dayIndex] || 1;
+                                      setDaySessionCounts(prev => ({
                                         ...prev,
-                                        [dayIndex]: !showDropdown
+                                        [dayIndex]: currentCount + 1
                                       }));
                                     }}
-                                    className="text-xs"
+                                    className="w-8 h-8 rounded-full p-0 text-sm"
                                   >
-                                    {selectedArea || 'Planera såt'}
-                                    <ChevronDown className="h-3 w-3 ml-1" />
+                                    +
                                   </Button>
-                                  
-                                  {showDropdown && (
-                                    <div className="absolute left-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
-                                      <div className="p-1">
-                                        <Button
-                                          variant="ghost"
-                                          size="sm"
-                                          onClick={() => {
-                                            setHuntingDayAreas(prev => ({
-                                              ...prev,
-                                              [dayIndex]: ''
-                                            }));
-                                            setShowAreaDropdown(prev => ({
-                                              ...prev,
-                                              [dayIndex]: false
-                                            }));
-                                          }}
-                                          className="w-full justify-start text-xs"
-                                        >
-                                          Inget såt valt
-                                        </Button>
-                                        {huntingAreas && huntingAreas
-                                          .sort((a: any, b: any) => a.name.localeCompare(b.name, 'sv-SE'))
-                                          .map((area: any) => (
-                                          <Button
-                                            key={area.id}
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => {
-                                              setHuntingDayAreas(prev => ({
-                                                ...prev,
-                                                [dayIndex]: area.name
-                                              }));
-                                              setShowAreaDropdown(prev => ({
-                                                ...prev,
-                                                [dayIndex]: false
-                                              }));
-                                              
-                                              // Zoom map to selected area
-                                              console.log('🗺️ Attempting to zoom to area:', area.name, area);
-                                              const coordinates = area.coordinates || area.boundaryCoordinates || area.boundary_coordinates;
-                                              console.log('🗺️ Area coordinates:', coordinates);
-                                              console.log('🗺️ Map ref current:', mapRef.current);
-                                              
-                                              if (coordinates && coordinates.length > 0) {
-                                                try {
-                                                  const bounds = L.latLngBounds(coordinates.map((coord: [number, number]) => [coord[0], coord[1]]));
-                                                  console.log('🗺️ Calculated bounds:', bounds);
-                                                  
-                                                  if (mapRef.current) {
-                                                    const map = mapRef.current;
-                                                    console.log('🗺️ Fitting bounds to map...');
-                                                    
-                                                    // Try to fit bounds immediately
-                                                    try {
-                                                      map.fitBounds(bounds, { padding: [20, 20] });
-                                                    } catch (error) {
-                                                      console.log('🗺️ Direct fitBounds failed, trying whenReady:', error);
-                                                      // Fallback: wait for map to be ready
-                                                      map.whenReady(() => {
-                                                        map.fitBounds(bounds, { padding: [20, 20] });
-                                                      });
-                                                    }
-                                                  } else {
-                                                    console.log('🗺️ Map ref is null');
-                                                  }
-                                                } catch (error) {
-                                                  console.error('🗺️ Error zooming to area:', error);
-                                                }
-                                              } else {
-                                                console.log('🗺️ No coordinates found for area');
-                                              }
-                                            }}
-                                            className="w-full justify-start text-xs"
-                                          >
-                                            {area.name}
-                                          </Button>
-                                        ))}
-                                      </div>
-                                    </div>
-                                  )}
                                 </div>
                               </div>
                               
-                              {selectedArea && (
-                                <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-                                  <div className="flex items-center justify-between mb-3">
-                                    <div>
-                                      <p className="text-sm font-medium text-gray-700">
-                                        Planerat såt: {selectedArea}
-                                      </p>
-                                      <p className="text-xs text-gray-500 mt-1">
-                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{skyttHunters.length} pass fördelade - <span className="font-bold">Klicka på kartan</span>
-                                      </p>
-
-                                    </div>
-                                  </div>
-                                  
-
-                                  
-                                  {/* Selected passes for this day */}
-                                  <div className="space-y-2">
-                                    {passFields
-                                      .filter((field: any) => field.dayIndex === dayIndex)
-                                      .map((passField: any, passIndex: number) => (
-                                      <div key={`${dayIndex}-${passIndex}`} className="p-2 bg-white rounded border">
-                                        <div className="flex items-center justify-between mb-1">
-                                          <div className="text-sm font-medium text-gray-700">
-                                            Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
-                                          </div>
-                                          <Button
-                                            variant="ghost"
-                                            size="sm"
-                                            onClick={() => {
-                                              const updatedFields = passFields.filter((field: any) => 
-                                                !(field.dayIndex === dayIndex && field.passName === passField.passName)
-                                              );
-                                              setPassFields(updatedFields);
-                                            }}
-                                            className="h-6 w-6 p-0 text-gray-400 hover:text-red-500"
-                                          >
-                                            <X className="h-3 w-3" />
-                                          </Button>
-                                        </div>
-                                        
-                                        <Select
-                                          value={passField.hunterId || 'unassigned'}
-                                          onValueChange={(hunterId) => {
-                                            const updatedFields = passFields.map((field: any) => 
-                                              field.dayIndex === dayIndex && field.passName === passField.passName
-                                                ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
-                                                : field
-                                            );
-                                            setPassFields(updatedFields);
-                                          }}
-                                        >
-                                          <SelectTrigger className="w-full h-7 text-xs">
-                                            <SelectValue placeholder="Välj jägare" />
-                                          </SelectTrigger>
-                                          <SelectContent>
-                                            <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
-                                            {skyttHunters
-                                              .filter((hunter: any) => {
-                                                // Only show hunters that aren't already assigned to other passes (but allow current selection)
-                                                const isAlreadyAssigned = passFields.some(field => 
-                                                  field.hunterId === hunter.id.toString() && 
-                                                  field.hunterId !== 'unassigned' &&
-                                                  !(field.dayIndex === dayIndex && field.passName === passField.passName)
-                                                );
-                                                return !isAlreadyAssigned;
-                                              })
-                                              .map((hunter: any) => (
-                                              <SelectItem key={hunter.id} value={hunter.id.toString()}>
-                                                {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
-                                              </SelectItem>
-                                            ))}
-                                          </SelectContent>
-                                        </Select>
+                              <div className="mt-4 space-y-2">
+                                {passFields
+                                  .filter(field => field.dayIndex === dayIndex)
+                                  .map((passField, passIndex) => (
+                                  <div key={`${dayIndex}-${passIndex}`} className="p-2 bg-white rounded border">
+                                    <div className="flex items-center justify-between mb-1">
+                                      <div className="text-sm font-medium text-gray-700">
+                                        Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
                                       </div>
-                                    ))}
+                                      <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        onClick={() => {
+                                          const updatedFields = passFields.filter(field => 
+                                            !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                          );
+                                          setPassFields(updatedFields);
+                                        }}
+                                        className="h-6 w-6 p-0 text-gray-400 hover:text-red-500"
+                                      >
+                                        <X className="h-3 w-3" />
+                                      </Button>
+                                    </div>
+                                    
+                                    <Select
+                                      value={passField.hunterId || 'unassigned'}
+                                      onValueChange={(hunterId) => {
+                                        const updatedFields = passFields.map(field => 
+                                          field.dayIndex === dayIndex && field.passName === passField.passName
+                                            ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
+                                            : field
+                                        );
+                                        setPassFields(updatedFields);
+                                      }}
+                                    >
+                                      <SelectTrigger className="w-full h-7 text-xs">
+                                        <SelectValue placeholder="Välj jägare" />
+                                      </SelectTrigger>
+                                      <SelectContent>
+                                        <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
+                                        {skyttHunters
+                                          .filter(hunter => {
+                                            const isAlreadyAssigned = passFields.some(field => 
+                                              field.hunterId === hunter.id.toString() && 
+                                              field.hunterId !== 'unassigned' &&
+                                              !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                            );
+                                            return !isAlreadyAssigned;
+                                          })
+                                          .map(hunter => (
+                                          <SelectItem key={hunter.id} value={hunter.id.toString()}>
+                                            {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
+                                          </SelectItem>
+                                        ))}
+                                      </SelectContent>
+                                    </Select>
                                   </div>
-                                </div>
-                              )}
+                                ))}
+                              </div>
                             </div>
                           )}
                         </div>
