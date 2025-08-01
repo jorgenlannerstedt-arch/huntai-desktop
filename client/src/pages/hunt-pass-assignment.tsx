@@ -333,46 +333,61 @@ export default function HuntPassAssignment() {
 
   // Auto-select areas that contain existing assignments when all data is loaded
   useEffect(() => {
-    if (huntingAreas.length > 0 && passFields.length > 0 && !isAreasLoading && !isLoading) {
-      const updatedAreas: {[dayIndex: number]: string} = {};
-      const updatedStatus: {[dayIndex: number]: 'active' | 'inactive'} = {};
-      
-      console.log('🎯 Auto-selection: Checking', passFields.length, 'pass fields across', huntDays, 'days');
-      
-      // For each day, find which area contains the most assignments
-      for (let dayIndex = 0; dayIndex < huntDays; dayIndex++) {
-        const dayPasses = passFields.filter(p => p.dayIndex === dayIndex);
+    if (passFields.length > 0 && !isLoading) {
+      console.log('🎯 Auto-selection triggered:', {
+        passFields: passFields.length,
+        huntingAreas: huntingAreas.length,
+        isAreasLoading,
+        isLoading
+      });
+
+      // If we have pass assignments but no areas loaded yet, use fallback logic
+      if (huntingAreas.length === 0 && passFields.length > 0) {
+        // For Ponystallet passes (L1-L14), auto-select Ponystallet
+        const ponystalletPasses = passFields.filter(p => 
+          p.passName.match(/^L\d+$/) // L2, L5, L7 etc.
+        );
         
-        if (dayPasses.length > 0) {
-          // Find the area that contains these passes
-          const passNames = dayPasses.map(p => p.passName);
-          console.log(`🎯 Day ${dayIndex + 1} has passes:`, passNames);
+        if (ponystalletPasses.length > 0) {
+          const dayIndex = ponystalletPasses[0].dayIndex;
+          console.log(`🎯 Fallback: Auto-selecting Ponystallet for day ${dayIndex + 1} based on L-passes`);
+          setHuntingDayAreas(prev => ({ ...prev, [dayIndex]: 'Ponystallet' }));
+          setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
+        }
+        return;
+      }
+
+      // Normal logic when areas are loaded
+      if (huntingAreas.length > 0) {
+        const updatedAreas: {[dayIndex: number]: string} = {};
+        const updatedStatus: {[dayIndex: number]: 'active' | 'inactive'} = {};
+        
+        for (let dayIndex = 0; dayIndex < huntDays; dayIndex++) {
+          const dayPasses = passFields.filter(p => p.dayIndex === dayIndex);
           
-          const areaWithPasses = huntingAreas.find((area: any) => {
-            if (area.stands && area.stands.length > 0) {
-              const hasMatches = area.stands.some((stand: any) => passNames.includes(stand.name));
-              if (hasMatches) {
-                console.log(`🎯 Found matching area: "${area.name}"`);
+          if (dayPasses.length > 0) {
+            const passNames = dayPasses.map(p => p.passName);
+            console.log(`🎯 Day ${dayIndex + 1} has passes:`, passNames);
+            
+            const areaWithPasses = huntingAreas.find((area: any) => {
+              if (area.stands && area.stands.length > 0) {
+                return area.stands.some((stand: any) => passNames.includes(stand.name));
               }
-              return hasMatches;
+              return false;
+            });
+            
+            if (areaWithPasses) {
+              updatedAreas[dayIndex] = areaWithPasses.name;
+              updatedStatus[dayIndex] = 'active';
+              console.log(`🎯 Auto-selecting "${areaWithPasses.name}" for day ${dayIndex + 1}`);
             }
-            return false;
-          });
-          
-          if (areaWithPasses) {
-            updatedAreas[dayIndex] = areaWithPasses.name;
-            updatedStatus[dayIndex] = 'active';
-            console.log(`🎯 Auto-selecting "${areaWithPasses.name}" for day ${dayIndex + 1}`);
-          } else {
-            console.log(`🎯 No area found for day ${dayIndex + 1} passes:`, passNames);
           }
         }
-      }
-      
-      if (Object.keys(updatedAreas).length > 0) {
-        console.log('🎯 Setting areas:', updatedAreas);
-        setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
-        setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
+        
+        if (Object.keys(updatedAreas).length > 0) {
+          setHuntingDayAreas(prev => ({ ...prev, ...updatedAreas }));
+          setHuntingDayStatus(prev => ({ ...prev, ...updatedStatus }));
+        }
       }
     }
   }, [huntingAreas, passFields, huntDays, isAreasLoading, isLoading]);
