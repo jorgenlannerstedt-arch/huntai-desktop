@@ -1481,12 +1481,15 @@ export default function HuntPassAssignment() {
                                                 <SelectItem value="unassigned">Ingen tilldelad</SelectItem>
                                                 {skyttHunters
                                                   .filter(hunter => {
-                                                    const isAlreadyAssigned = passFields.some(field => 
+                                                    // Only exclude hunters already assigned within the SAME session on the SAME day
+                                                    const isAlreadyAssignedInThisSession = passFields.some(field => 
                                                       field.hunterId === hunter.id.toString() && 
                                                       field.hunterId !== 'unassigned' &&
+                                                      field.dayIndex === dayIndex &&
+                                                      (field.sessionIndex || 0) === sessionIndex &&
                                                       !(field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex)
                                                     );
-                                                    return !isAlreadyAssigned;
+                                                    return !isAlreadyAssignedInThisSession;
                                                   })
                                                   .map(hunter => (
                                                   <SelectItem key={hunter.id} value={hunter.id.toString()}>
