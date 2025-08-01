@@ -11,7 +11,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { MapContainer, TileLayer, Polygon, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2, Wind } from "lucide-react";
+import { Users, MapPin, CheckCircle, AlertCircle, ChevronRight, X, Target, Mountain, User, Search, Plus, Trash2, Wind, Calendar } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 
@@ -276,6 +276,11 @@ export default function HuntPassAssignment() {
   const [savedPassFields, setSavedPassFields] = useState<{[hunterId: number]: {[dayIndex: number]: string[]}}>({});
   const [hunterPassVisibility, setHunterPassVisibility] = useState<{[hunterId: string]: boolean}>({});
   const [flashingHunter, setFlashingHunter] = useState<string | null>(null);
+  
+  // New state for hunting day management
+  const [huntingDayStatus, setHuntingDayStatus] = useState<{[dayIndex: number]: 'active' | 'inactive'}>({});
+  const [huntingDayAreas, setHuntingDayAreas] = useState<{[dayIndex: number]: string}>({});
+  const [showAreaDropdown, setShowAreaDropdown] = useState<{[dayIndex: number]: boolean}>({});
   
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
@@ -739,8 +744,8 @@ export default function HuntPassAssignment() {
                   onClick={() => setShowParticipants(!showParticipants)}
                 >
                   <h4 className="text-sm font-semibold text-gray-900 flex items-center gap-2">
-                    <Users className="h-4 w-4" />
-                    Skyttar ({acceptedHunters.length})
+                    <Calendar className="h-4 w-4" />
+                    Jaktdagar ({huntDays})
                   </h4>
                   {showParticipants ? (
                     <ChevronUp className="h-4 w-4 text-gray-500" />
@@ -751,158 +756,127 @@ export default function HuntPassAssignment() {
                 
                 {showParticipants && (
                   <div className="space-y-3">
-                  {acceptedHunters.length === 0 ? (
-                    <div className="text-center py-8 text-gray-500">
-                      <Users className="h-12 w-12 mx-auto mb-2 text-gray-400" />
-                      <p className="text-sm">Inga accepterade deltagare ännu</p>
-                    </div>
-                  ) : (
-                    acceptedHunters
-                      .sort((a: any, b: any) => {
-                        const roleOrder = { "Skytt": 1, "Hundförare": 2, "Drev": 3 };
-                        const roleA = roleOrder[a.recipientRole as keyof typeof roleOrder] || 4;
-                        const roleB = roleOrder[b.recipientRole as keyof typeof roleOrder] || 4;
-                        return roleA - roleB;
-                      })
-                      .map((hunter: any) => (
-                      <div key={hunter.id} className="border rounded-lg p-3 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div 
-                              className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center cursor-pointer hover:bg-gray-300 transition-colors"
-                              onClick={() => flashHunterPasses(hunter.id.toString())}
-                            >
-                              {hunter.profilePicture ? (
-                                <img src={hunter.profilePicture} alt={hunter.recipientName} className="w-8 h-8 rounded-full object-cover" />
-                              ) : (
-                                <User className="h-4 w-4 text-gray-500" />
-                              )}
-                            </div>
+                    {Array.from({ length: huntDays }, (_, dayIndex) => {
+                      const huntDate = new Date(invitation?.huntDate || new Date());
+                      huntDate.setDate(huntDate.getDate() + dayIndex);
+                      const formattedDate = huntDate.toLocaleDateString('sv-SE', { 
+                        month: 'short', 
+                        day: 'numeric' 
+                      });
+                      
+                      const dayStatus = huntingDayStatus[dayIndex] || 'active';
+                      const selectedArea = huntingDayAreas[dayIndex];
+                      const showDropdown = showAreaDropdown[dayIndex];
+                      
+                      return (
+                        <div 
+                          key={dayIndex} 
+                          className={`border rounded-lg p-4 space-y-3 transition-opacity ${
+                            dayStatus === 'inactive' ? 'opacity-50 bg-gray-50' : 'bg-white'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
                             <div>
-                              <div className="flex items-center gap-2">
-                                <p 
-                                  className="font-bold text-sm text-gray-900 cursor-pointer hover:text-orange-600 transition-colors"
-                                  onClick={() => flashHunterPasses(hunter.id.toString())}
-                                >
-                                  {hunter.recipientName}
-                                </p>
-                                <Badge variant="secondary" className="text-xs">
-                                  {hunter.recipientRole || "Skytt"}
-                                </Badge>
-                              </div>
+                              <h5 className="font-semibold text-gray-900">
+                                Dag {dayIndex + 1}
+                              </h5>
+                              <p className="text-sm text-gray-600">{formattedDate}</p>
                             </div>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                              const hunterId = hunter.id.toString();
-                              setHunterPassVisibility(prev => ({
-                                ...prev,
-                                [hunterId]: prev[hunterId] === false ? true : false
-                              }));
-                            }}
-                            className="h-8 w-8 p-0"
-                          >
-                            {hunterPassVisibility[hunter.id.toString()] === false ? 
-                              <EyeOff className="h-4 w-4" /> : 
-                              <Eye className="h-4 w-4" />
-                            }
-                          </Button>
-                        </div>
-                        
-                        {/* Pass assignment - dynamic based on hunt days */}
-                        <div className="border rounded p-2 space-y-2">
-                          <div className="space-y-2">
-                            {Array.from({ length: huntDays }, (_, dayIndex) => {
-                              const hunterFields = passFields[hunter.id] || {};
-                              const dayFields = hunterFields[dayIndex] || [];
+                            <div className="flex gap-2">
+                              <Button
+                                variant={dayStatus === 'inactive' ? 'default' : 'outline'}
+                                size="sm"
+                                onClick={() => {
+                                  setHuntingDayStatus(prev => ({
+                                    ...prev,
+                                    [dayIndex]: dayStatus === 'inactive' ? 'active' : 'inactive'
+                                  }));
+                                  if (dayStatus === 'active') {
+                                    // Clear selected area when marking as inactive
+                                    setHuntingDayAreas(prev => ({
+                                      ...prev,
+                                      [dayIndex]: ''
+                                    }));
+                                  }
+                                }}
+                                className="text-xs"
+                              >
+                                {dayStatus === 'inactive' ? 'Aktivera' : 'Ej jaktdag'}
+                              </Button>
                               
-                              return (
-                                <div key={dayIndex} className="space-y-2">
-                                  <div className="flex items-center justify-between">
-                                    <span className="text-xs font-bold text-gray-700">Dag {dayIndex + 1}</span>
-                                    <Button
-                                      size="sm"
-                                      variant="outline"
-                                      className="h-6 w-6 p-0"
-                                      onClick={() => {
-                                        setPassFields(prev => {
-                                          const newFields = { ...prev };
-                                          if (!newFields[hunter.id]) {
-                                            newFields[hunter.id] = {};
-                                          }
-                                          if (!newFields[hunter.id][dayIndex]) {
-                                            newFields[hunter.id][dayIndex] = [];
-                                          }
-                                          const newIndex = newFields[hunter.id][dayIndex].length;
-                                          newFields[hunter.id][dayIndex].push('');
-                                          return newFields;
-                                        });
-                                        
-                                        // Set up for next click assignment
-                                        setSelectedHunter(hunter.id);
-                                        setSelectedDay(dayIndex);
-                                        setSelectedFieldIndex((passFields[hunter.id]?.[dayIndex]?.length || 0));
-                                        setAwaitingAssignment(true);
-                                      }}
-                                    >
-                                      <Plus className="h-3 w-3" />
-                                    </Button>
-                                  </div>
-                                  {awaitingAssignment && selectedHunter === hunter.id && selectedDay === dayIndex && (
-                                    <p className="text-xs text-gray-600 italic">
-                                      {currentPhase === 'execute' ? 'Markera nytt pass på kartan' : 'Markera ett pass på kartan'}
-                                    </p>
-                                  )}
+                              {dayStatus === 'active' && (
+                                <div className="relative">
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => {
+                                      setShowAreaDropdown(prev => ({
+                                        ...prev,
+                                        [dayIndex]: !showDropdown
+                                      }));
+                                    }}
+                                    className="text-xs"
+                                  >
+                                    {selectedArea || 'Planera såt'}
+                                    <ChevronDown className="h-3 w-3 ml-1" />
+                                  </Button>
                                   
-                                  {dayFields.map((field, fieldIndex) => (
-                                    <div key={fieldIndex}>
-                                      <label className="text-xs text-gray-500">Såt {fieldIndex + 1}</label>
-                                      <div className="flex items-center gap-2">
-                                        <input
-                                          type="text"
-                                          value={field}
-                                          readOnly
-                                          placeholder="Inget pass markerat"
-                                          className="flex-1 h-8 px-2 text-xs border border-gray-300 rounded bg-gray-50"
-                                        />
+                                  {showDropdown && (
+                                    <div className="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-10">
+                                      <div className="p-1">
                                         <Button
+                                          variant="ghost"
                                           size="sm"
-                                          variant="outline"
-                                          className="h-8 w-8 p-0 text-black hover:text-gray-700"
                                           onClick={() => {
-                                            // Set up for replacement assignment before deleting
-                                            setSelectedHunter(hunter.id);
-                                            setSelectedDay(dayIndex);
-                                            setSelectedFieldIndex(fieldIndex);
-                                            setAwaitingAssignment(true);
-                                            
-                                            // Clear the field value but keep the field
-                                            setPassFields(prev => {
-                                              const newFields = { ...prev };
-                                              if (newFields[hunter.id] && newFields[hunter.id][dayIndex]) {
-                                                newFields[hunter.id][dayIndex][fieldIndex] = '';
-                                              }
-                                              return newFields;
-                                            });
-                                            // Update unsaved changes after field is cleared
-                                            setTimeout(() => setHasUnsavedChanges(hasPassAssignments()), 0);
+                                            setHuntingDayAreas(prev => ({
+                                              ...prev,
+                                              [dayIndex]: ''
+                                            }));
+                                            setShowAreaDropdown(prev => ({
+                                              ...prev,
+                                              [dayIndex]: false
+                                            }));
                                           }}
+                                          className="w-full justify-start text-xs"
                                         >
-                                          <Trash2 className="h-3 w-3" />
+                                          Inget såt valt
                                         </Button>
+                                        {huntingAreas && huntingAreas.map((area: any) => (
+                                          <Button
+                                            key={area.id}
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={() => {
+                                              setHuntingDayAreas(prev => ({
+                                                ...prev,
+                                                [dayIndex]: area.name
+                                              }));
+                                              setShowAreaDropdown(prev => ({
+                                                ...prev,
+                                                [dayIndex]: false
+                                              }));
+                                            }}
+                                            className="w-full justify-start text-xs"
+                                          >
+                                            {area.name}
+                                          </Button>
+                                        ))}
                                       </div>
                                     </div>
-                                  ))}
+                                  )}
                                 </div>
-                              );
-                            })}
+                              )}
+                            </div>
                           </div>
+                          
+                          {dayStatus === 'active' && selectedArea && (
+                            <div className="text-xs text-green-600 bg-green-50 p-2 rounded">
+                              Planerat såt: <span className="font-semibold">{selectedArea}</span>
+                            </div>
+                          )}
                         </div>
-                      </div>
-                    ))
-                  )}
+                      );
+                    })}
                   </div>
                 )}
               </div>
