@@ -325,6 +325,9 @@ export default function HuntPassAssignment() {
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
       console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
+      if (loadedPassFields.length > 0) {
+        console.log('📋 Pass assignments:', loadedPassFields);
+      }
     }
   }, [invitation]);
 
