@@ -942,25 +942,39 @@ export default function HuntPassAssignment() {
                                         Planerat såt: {selectedArea}
                                       </p>
                                       <p className="text-xs text-gray-500 mt-1">
-                                        {allRecipients.length} inbjudna jägare
+                                        {passFields.filter((field: any) => field.dayIndex === dayIndex && field.hunterId && field.hunterId !== 'unassigned').length}/{allRecipients.length} jägare har ett pass
                                       </p>
                                     </div>
                                   </div>
                                   
-                                  <div className="text-xs text-gray-600 mb-2">
-                                    Klicka på {allRecipients.length} pass på kartan för att tilldela jägare
-                                  </div>
+
                                   
                                   {/* Selected passes for this day */}
                                   <div className="space-y-2">
                                     {passFields
                                       .filter((field: any) => field.dayIndex === dayIndex)
                                       .map((passField: any, passIndex: number) => (
-                                      <div key={`${dayIndex}-${passIndex}`} className="flex items-center gap-2 p-2 bg-white rounded border">
-                                        <div className="text-sm font-medium text-gray-700 min-w-0 flex-1">
-                                          Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
+                                      <div key={`${dayIndex}-${passIndex}`} className="p-3 bg-white rounded border">
+                                        <div className="flex items-center justify-between mb-2">
+                                          <div className="text-sm font-medium text-gray-700">
+                                            Pass: {passField.passName || 'Pass ' + (passIndex + 1)}
+                                          </div>
+                                          <Button
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={() => {
+                                              const updatedFields = passFields.filter((field: any) => 
+                                                !(field.dayIndex === dayIndex && field.passName === passField.passName)
+                                              );
+                                              setPassFields(updatedFields);
+                                            }}
+                                            className="h-8 w-8 p-0 text-gray-400 hover:text-red-500"
+                                          >
+                                            <X className="h-4 w-4" />
+                                          </Button>
                                         </div>
                                         
+                                        <div className="text-xs text-gray-500 mb-2">Jägare:</div>
                                         <Select
                                           value={passField.hunterId || 'unassigned'}
                                           onValueChange={(hunterId) => {
@@ -972,7 +986,7 @@ export default function HuntPassAssignment() {
                                             setPassFields(updatedFields);
                                           }}
                                         >
-                                          <SelectTrigger className="w-40 h-8 text-xs">
+                                          <SelectTrigger className="w-full h-8 text-xs">
                                             <SelectValue placeholder="Välj jägare" />
                                           </SelectTrigger>
                                           <SelectContent>
@@ -984,20 +998,6 @@ export default function HuntPassAssignment() {
                                             ))}
                                           </SelectContent>
                                         </Select>
-                                        
-                                        <Button
-                                          variant="ghost"
-                                          size="sm"
-                                          onClick={() => {
-                                            const updatedFields = passFields.filter((field: any) => 
-                                              !(field.dayIndex === dayIndex && field.passName === passField.passName)
-                                            );
-                                            setPassFields(updatedFields);
-                                          }}
-                                          className="h-8 w-8 p-0 text-gray-400 hover:text-red-500"
-                                        >
-                                          <X className="h-4 w-4" />
-                                        </Button>
                                       </div>
                                     ))}
                                   </div>
