@@ -1967,37 +1967,10 @@ export default function HuntPassAssignment() {
                         passAssignments[pass.hunterId!][pass.dayIndex][sessionIndex] = pass.passName;
                       });
                       
-                      // Add unassigned passes under a special "unassigned" key - but only if their session has an active area
-                      const visibleUnassignedPasses = unassignedPasses.filter(pass => {
-                        const dayIndex = pass.dayIndex || 0;
-                        const sessionIndex = pass.sessionIndex || 0;
-                        const sessionHasArea = huntingDayAreas[dayIndex]?.[sessionIndex] && 
-                          huntingDayAreas[dayIndex][sessionIndex].length > 0;
-                        
-                        console.log('💾 SAVE FILTER for unassigned pass:', pass.passName, {
-                          dayIndex,
-                          sessionIndex,
-                          sessionHasArea,
-                          huntingDayAreas: huntingDayAreas[dayIndex],
-                          willSave: sessionHasArea
-                        });
-                        
-                        return sessionHasArea;
-                      });
-                      
-                      if (visibleUnassignedPasses.length > 0) {
-                        passAssignments['unassigned'] = {};
-                        visibleUnassignedPasses.forEach(pass => {
-                          if (!passAssignments['unassigned'][pass.dayIndex]) {
-                            passAssignments['unassigned'][pass.dayIndex] = [];
-                          }
-                          const sessionIndex = pass.sessionIndex || 0;
-                          passAssignments['unassigned'][pass.dayIndex][sessionIndex] = pass.passName;
-                        });
-                        console.log('💾 Saving', visibleUnassignedPasses.length, 'visible unassigned passes');
-                      } else {
-                        console.log('💾 No visible unassigned passes to save - all filtered out');
-                      }
+                      // TEMPORARILY DISABLE unassigned pass saving to prevent phantom passes
+                      // The issue is that old unassigned passes in passFields are being saved as phantom passes
+                      console.log('💾 DISABLED: Skipping', unassignedPasses.length, 'unassigned passes to prevent phantom pass creation');
+                      console.log('💾 Unassigned passes being ignored:', unassignedPasses.map(p => p.passName));
                       
                       // Ensure arrays preserve session structure (don't filter out undefined - they mark empty sessions)
                       Object.keys(passAssignments).forEach(hunterId => {
@@ -2022,8 +1995,8 @@ export default function HuntPassAssignment() {
                       
                       console.log('✅ Pass assignments saved successfully:', result);
                       
-                      // Clean up unassigned passes from additionalNotes if no visible ones were saved
-                      if (visibleUnassignedPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES:')) {
+                      // Always clean up unassigned passes from additionalNotes since we're not saving them anymore
+                      if (invitation?.additionalNotes?.includes('UNASSIGNED_PASSES:')) {
                         console.log('🧹 Cleaning up old unassigned passes from additionalNotes');
                         try {
                           // Remove the UNASSIGNED_PASSES comment block
