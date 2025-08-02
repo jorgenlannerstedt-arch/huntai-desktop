@@ -1928,16 +1928,36 @@ export default function HuntPassAssignment() {
                         passAssignments[pass.hunterId!][pass.dayIndex][sessionIndex] = pass.passName;
                       });
                       
-                      // Add unassigned passes under a special "unassigned" key to preserve them
-                      if (unassignedPasses.length > 0) {
+                      // Add unassigned passes under a special "unassigned" key - but only if their session has an active area
+                      const visibleUnassignedPasses = unassignedPasses.filter(pass => {
+                        const dayIndex = pass.dayIndex || 0;
+                        const sessionIndex = pass.sessionIndex || 0;
+                        const sessionHasArea = huntingDayAreas[dayIndex]?.[sessionIndex] && 
+                          huntingDayAreas[dayIndex][sessionIndex].length > 0;
+                        
+                        console.log('💾 SAVE FILTER for unassigned pass:', pass.passName, {
+                          dayIndex,
+                          sessionIndex,
+                          sessionHasArea,
+                          huntingDayAreas: huntingDayAreas[dayIndex],
+                          willSave: sessionHasArea
+                        });
+                        
+                        return sessionHasArea;
+                      });
+                      
+                      if (visibleUnassignedPasses.length > 0) {
                         passAssignments['unassigned'] = {};
-                        unassignedPasses.forEach(pass => {
+                        visibleUnassignedPasses.forEach(pass => {
                           if (!passAssignments['unassigned'][pass.dayIndex]) {
                             passAssignments['unassigned'][pass.dayIndex] = [];
                           }
                           const sessionIndex = pass.sessionIndex || 0;
                           passAssignments['unassigned'][pass.dayIndex][sessionIndex] = pass.passName;
                         });
+                        console.log('💾 Saving', visibleUnassignedPasses.length, 'visible unassigned passes');
+                      } else {
+                        console.log('💾 No visible unassigned passes to save - all filtered out');
                       }
                       
                       // Ensure arrays are properly filled (no undefined gaps)
