@@ -1952,6 +1952,18 @@ export default function HuntPassAssignment() {
                       const unassignedPasses = passFields.filter(pass => !pass.hunterId || !pass.hunterId.trim() || pass.hunterId === 'unassigned');
                       
                       console.log('🎯 Total passes:', passFields.length, 'Assigned:', assignedPasses.length, 'Unassigned:', unassignedPasses.length);
+                      console.log('🔍 DEBUG: Sample passFields entries:', passFields.slice(0, 3).map(p => ({
+                        passName: p.passName,
+                        hunterId: p.hunterId,
+                        dayIndex: p.dayIndex,
+                        sessionIndex: p.sessionIndex
+                      })));
+                      console.log('🔍 DEBUG: Assigned passes sample:', assignedPasses.slice(0, 3).map(p => ({
+                        passName: p.passName,
+                        hunterId: p.hunterId,
+                        dayIndex: p.dayIndex,
+                        sessionIndex: p.sessionIndex
+                      })));
                       
                       // Add assigned passes
                       assignedPasses.forEach(pass => {
