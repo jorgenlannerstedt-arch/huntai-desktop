@@ -826,8 +826,8 @@ export default function HuntPassAssignment() {
             );
           })}
           
-          {/* Hunting stands - only show when there are assigned passes or user is actively planning */}
-          {showStands && huntingStands && passFields.length > 0 && huntingStands
+          {/* Hunting stands */}
+          {showStands && huntingStands && huntingStands
             .filter((stand: any) => stand.latitude && stand.longitude)
             .filter((stand: any) => 
               standSearchTerm === "" || 
