@@ -1065,10 +1065,33 @@ export default function HuntPassAssignment() {
               );
             })}
           
-          {/* Unassigned passes that don't exist in database stands */}
+          {/* Unassigned passes that don't exist in database stands - only show if there are active sessions */}
           {passFields
             .filter(field => field.hunterId === 'unassigned')
             .filter(field => !huntingStands?.find(stand => stand.name === field.passName))
+            .filter(field => {
+              // Only show unassigned passes if the day/session is active
+              const dayIndex = field.dayIndex || 0;
+              const sessionIndex = field.sessionIndex || 0;
+              
+              // Check if this day has an active session with selected area
+              const dayAreas = huntingDayAreas[dayIndex];
+              const hasActiveSession = dayAreas && Object.values(dayAreas).some(area => area && area.length > 0);
+              
+              // Also check if the specific session has a selected area
+              const sessionHasArea = dayAreas?.[sessionIndex] && dayAreas[sessionIndex].length > 0;
+              
+              console.log('🎯 Unassigned pass visibility check:', {
+                passName: field.passName,
+                dayIndex,
+                sessionIndex,
+                hasActiveSession,
+                sessionHasArea,
+                dayAreas
+              });
+              
+              return hasActiveSession && sessionHasArea;
+            })
             .map((field, index) => {
               const sessionIndex = field.sessionIndex || 0;
               const icon = createSelectedStandIcon(sessionIndex);
