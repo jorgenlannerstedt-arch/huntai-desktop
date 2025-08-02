@@ -429,9 +429,9 @@ export default function HuntPassAssignment() {
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
       
-      // Restore session counts and area assignments based on loaded passes
+      // Restore session counts and ensure attempt flags based on loaded passes
       const sessionCounts: {[dayIndex: number]: number} = {};
-      const areaAssignments: {[dayIndex: number]: {[sessionIndex: number]: string}} = {};
+      const attemptedCreation: {[dayIndex: number]: boolean} = {};
       
       loadedPassFields.forEach(pass => {
         const dayIndex = pass.dayIndex;
@@ -439,16 +439,15 @@ export default function HuntPassAssignment() {
         const requiredSessions = sessionIndex + 1;
         sessionCounts[dayIndex] = Math.max(sessionCounts[dayIndex] || 1, requiredSessions);
         
-        // For area assignment, we need to look up which area contains this pass
-        // This will be populated when hunting areas and stands are loaded
-        if (!areaAssignments[dayIndex]) {
-          areaAssignments[dayIndex] = {};
-        }
+        // Mark that pass creation has been attempted for this day
+        attemptedCreation[dayIndex] = true;
       });
       
       if (Object.keys(sessionCounts).length > 0) {
         console.log('🔄 Restoring session counts:', sessionCounts);
+        console.log('🔄 Restoring attempt flags:', attemptedCreation);
         setDaySessionCounts(sessionCounts);
+        setHasAttemptedPassCreation(attemptedCreation);
       }
       
       console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
