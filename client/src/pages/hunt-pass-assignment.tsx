@@ -479,16 +479,26 @@ export default function HuntPassAssignment() {
       
       // Parse unassigned passes from invitation additionalNotes
       if (invitation?.additionalNotes) {
+        console.log('🔍 Checking for unassigned passes in additionalNotes:', invitation.additionalNotes);
         const unassignedMatch = invitation.additionalNotes.match(/<!-- UNASSIGNED_PASSES: (.*?) -->/);
         if (unassignedMatch) {
+          console.log('🔍 Found unassigned passes match:', unassignedMatch[1]);
           try {
             const unassignedData = JSON.parse(unassignedMatch[1]);
+            console.log('🔍 Parsed unassigned data:', unassignedData);
             if (unassignedData.unassignedPasses?.length > 0) {
               console.log('🔧 Loading unassigned passes:', unassignedData.unassignedPasses);
               
               unassignedData.unassignedPasses.forEach((assignment: any) => {
                 const dayIndex = (assignment.day || 1) - 1;
                 const sessionIndex = assignment.sessionIndex || 0;
+                
+                console.log('🔧 Adding unassigned pass:', {
+                  passName: assignment.standName,
+                  dayIndex,
+                  sessionIndex,
+                  hunterId: 'unassigned'
+                });
                 
                 loadedPassFields.push({
                   dayIndex: dayIndex,
@@ -501,6 +511,8 @@ export default function HuntPassAssignment() {
           } catch (error) {
             console.error('❌ Error parsing unassigned passes:', error);
           }
+        } else {
+          console.log('🔍 No unassigned passes match found in additionalNotes');
         }
       }
 
