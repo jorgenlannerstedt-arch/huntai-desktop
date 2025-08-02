@@ -927,6 +927,17 @@ export default function HuntPassAssignment() {
               stand.name.toLowerCase().includes(standSearchTerm.toLowerCase())
             )
             .map((stand: any) => {
+              // DEBUG: Check if this stand is HD2 and log details
+              if (stand.name === 'HD2') {
+                console.log('🔍 HD2 stand found in hunting stands:', {
+                  standId: stand.id,
+                  standName: stand.name,
+                  coordinates: [stand.latitude, stand.longitude],
+                  passFields: passFields.filter(p => p.passName === 'HD2'),
+                  huntingDayAreas
+                });
+              }
+              
               // Check if this pass is assigned to any hunter
               const assignedHunter = findAssignedHunter(stand.name, passFields, invitation?.recipients || []);
               let areaNumber = 1;
