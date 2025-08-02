@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map } from "lucide-react";
+import { Calendar, Clock, Users, MapPin, Plus, Send, Eye, Edit, Trash2, Mail, Map, CheckCircle, XCircle, Clock4 } from "lucide-react";
 import Navigation from "@/components/navigation";
 import BackButton from "@/components/back-button";
 import HuntInvitationForm from "@/components/hunt-invitation-form";
@@ -57,11 +57,20 @@ export default function HuntInvitations() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [selectedInvitation, setSelectedInvitation] = useState<any>(null);
   const [showEditForm, setShowEditForm] = useState(false);
+  const [showResponsesDialog, setShowResponsesDialog] = useState(false);
+  const [selectedInvitationForResponses, setSelectedInvitationForResponses] = useState<any>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const { data: invitations = [], isLoading } = useQuery<any[]>({
     queryKey: ["/api/hunt-invitations"],
+    retry: false,
+  });
+
+  // Query for participants when viewing responses
+  const { data: participants = [] } = useQuery<any[]>({
+    queryKey: ["/api/hunt-invitations", selectedInvitationForResponses?.id, "participants"],
+    enabled: !!selectedInvitationForResponses?.id,
     retry: false,
   });
 
@@ -97,6 +106,11 @@ export default function HuntInvitations() {
   const handleEdit = (invitation: any) => {
     setSelectedInvitation(invitation);
     setShowEditForm(true);
+  };
+
+  const handleViewResponses = (invitation: any) => {
+    setSelectedInvitationForResponses(invitation);
+    setShowResponsesDialog(true);
   };
 
   const sendInvitationMutation = useMutation({
@@ -251,6 +265,74 @@ export default function HuntInvitations() {
             </DialogContent>
           </Dialog>
 
+          {/* Responses Dialog */}
+          <Dialog open={showResponsesDialog} onOpenChange={setShowResponsesDialog}>
+            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Svar på inbjudan</DialogTitle>
+              </DialogHeader>
+              {selectedInvitationForResponses && (
+                <div className="space-y-4">
+                  <div className="text-sm text-gray-600">
+                    <h3 className="font-semibold text-lg mb-2">{selectedInvitationForResponses.title}</h3>
+                    <p>{participants.length} {participants.length === 1 ? 'person bjuden' : 'personer bjudna'}</p>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    {participants.map((participant: any) => (
+                      <div key={participant.id} className="flex items-center justify-between p-3 border rounded-lg">
+                        <div className="flex-1">
+                          <div className="font-medium">
+                            {participant.recipientFirstName && participant.recipientLastName 
+                              ? `${participant.recipientFirstName} ${participant.recipientLastName}`
+                              : participant.recipientName || participant.recipientEmail}
+                          </div>
+                          <div className="text-sm text-gray-500">{participant.recipientEmail}</div>
+                          {participant.recipientRole && participant.recipientRole !== 'Skytt' && (
+                            <div className="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded mt-1 inline-block">
+                              {participant.recipientRole}
+                            </div>
+                          )}
+                          {participant.rsvpAt && (
+                            <div className="text-xs text-gray-400 mt-1">
+                              Svarade {new Date(participant.rsvpAt).toLocaleDateString('sv-SE')}
+                            </div>
+                          )}
+                        </div>
+                        <div className="flex items-center ml-4">
+                          {participant.status === 'accepted' && (
+                            <div className="flex items-center gap-2 text-green-600">
+                              <CheckCircle className="h-5 w-5" />
+                              <span className="font-medium">Ja</span>
+                            </div>
+                          )}
+                          {participant.status === 'declined' && (
+                            <div className="flex items-center gap-2 text-red-600">
+                              <XCircle className="h-5 w-5" />
+                              <span className="font-medium">Nej</span>
+                            </div>
+                          )}
+                          {participant.status === 'pending' && (
+                            <div className="flex items-center gap-2 text-yellow-600">
+                              <Clock4 className="h-5 w-5" />
+                              <span className="font-medium">Väntar svar</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {participants.length === 0 && (
+                    <div className="text-center py-8 text-gray-500">
+                      <p>Inga deltagare ännu</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+
           {/* Three-Column Layout for Hunt Phases */}
           {invitations.length === 0 ? (
             <Card className="text-center py-12">
@@ -302,6 +384,7 @@ export default function HuntInvitations() {
                       onDelete={handleDelete}
                       onSend={handleSend}
                       getRsvpCounts={getRsvpCounts}
+                      onViewResponses={handleViewResponses}
                     />
                   ))}
                   {invitations.filter((inv: any) => inv.status === 'draft' || inv.status === 'utkast').length === 0 && (
@@ -339,6 +422,7 @@ export default function HuntInvitations() {
                       onDelete={handleDelete}
                       onSend={handleSend}
                       getRsvpCounts={getRsvpCounts}
+                      onViewResponses={handleViewResponses}
                     />
                   ))}
                   {invitations.filter((inv: any) => inv.status === 'sent' || inv.status === 'skickad').length === 0 && (
@@ -377,6 +461,7 @@ export default function HuntInvitations() {
                       onDelete={handleDelete}
                       onSend={handleSend}
                       getRsvpCounts={getRsvpCounts}
+                      onViewResponses={handleViewResponses}
                     />
                   ))}
                   {invitations.filter((inv: any) => inv.status === 'active' || inv.status === 'aktiv').length === 0 && (
@@ -474,8 +559,8 @@ export default function HuntInvitations() {
   );
 }
 
-// InvitationCard component for reusable invitation cards
-const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCounts }: any) => {
+// InvitationCard component for reusable invitation cards  
+const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCounts, onViewResponses }: any) => {
   const rsvpCounts = getRsvpCounts(invitation.recipients);
   const totalRecipients = invitation.recipients.length;
 
@@ -590,7 +675,18 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
                 </Button>
               )}
             </div>
-            <div className="flex items-center">
+            <div className="flex items-center gap-2">
+              {(phase === "plan" || phase === "execute") && totalRecipients > 0 && (
+                <Button 
+                  size="sm"
+                  variant="outline"
+                  className="h-9 px-3 text-sm"
+                  onClick={() => onViewResponses(invitation)}
+                >
+                  <Users className="h-4 w-4 mr-1" />
+                  Svar
+                </Button>
+              )}
               <Button 
                 size="sm"
                 className="bg-black text-white hover:bg-gray-800 h-9 px-3 text-sm"

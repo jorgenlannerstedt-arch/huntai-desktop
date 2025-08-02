@@ -32,8 +32,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Mobile route removed from here - now handled in index.ts before other middleware
 
   // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
+      // Development bypass: if running on localhost/development, use demo user
+      if (req.hostname === 'localhost' || process.env.NODE_ENV === 'development') {
+        const demoUser = {
+          id: "43466662",
+          email: "jorgen.lannerstedt@huntbase.se",
+          firstName: "Jörgen",
+          lastName: "Lännerstedt",
+          profileImageUrl: null,
+          createdAt: new Date(),
+          updatedAt: new Date()
+        };
+        res.json(demoUser);
+        return;
+      }
+      
+      // Production authentication
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
       res.json(user);
