@@ -1087,10 +1087,16 @@ export default function HuntPassAssignment() {
                 sessionIndex,
                 hasActiveSession,
                 sessionHasArea,
-                dayAreas
+                dayAreas,
+                huntingDayAreas,
+                shouldShow: hasActiveSession && sessionHasArea
               });
               
-              return hasActiveSession && sessionHasArea;
+              // CRITICAL: Don't show unassigned passes unless the session has an area selected
+              const shouldShow = sessionHasArea;
+              console.log('🎯 Final visibility decision for', field.passName, ':', shouldShow);
+              
+              return shouldShow;
             })
             .map((field, index) => {
               const sessionIndex = field.sessionIndex || 0;
