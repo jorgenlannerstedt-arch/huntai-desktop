@@ -662,7 +662,17 @@ export default function HuntPassAssignment() {
           // Ponystallet passes: L1-L14
           if (passes.some(p => p.match(/^L\d+$/))) {
             console.log(`🎯 Day ${dayIndex + 1}: Detected L-passes (${passPattern}) → Auto-selecting Ponystallet`);
-            setHuntingDayAreas(prev => ({ ...prev, [dayIndex]: { 0: 'Ponystallet' } }));
+            // Only auto-select if no existing session areas are assigned for this day
+            setHuntingDayAreas(prev => {
+              const existingDayAreas = prev[dayIndex];
+              if (!existingDayAreas || Object.keys(existingDayAreas).length === 0) {
+                console.log(`🎯 No existing areas for day ${dayIndex}, auto-selecting Ponystallet to session 0`);
+                return { ...prev, [dayIndex]: { 0: 'Ponystallet' } };
+              } else {
+                console.log(`🎯 Day ${dayIndex} already has session areas, preserving existing assignments:`, existingDayAreas);
+                return prev;
+              }
+            });
             setHuntingDayStatus(prev => ({ ...prev, [dayIndex]: 'active' }));
             setDaySessionCounts(prev => ({ ...prev, [dayIndex]: 1 }));
           }
@@ -727,9 +737,15 @@ export default function HuntPassAssignment() {
             }
             
             if (selectedArea) {
-              updatedAreas[dayIndex] = { 0: selectedArea }; // Session 0 (first session)
+              // Only auto-select if no existing session areas are assigned for this day
+              const existingDayAreas = huntingDayAreas[dayIndex];
+              if (!existingDayAreas || Object.keys(existingDayAreas).length === 0) {
+                updatedAreas[dayIndex] = { 0: selectedArea }; // Session 0 (first session)
+                console.log(`🎯 Auto-selecting "${selectedArea}" for day ${dayIndex + 1} session 0`);
+              } else {
+                console.log(`🎯 Day ${dayIndex + 1} already has session areas, preserving existing assignments:`, existingDayAreas);
+              }
               updatedStatus[dayIndex] = 'active';
-              console.log(`🎯 Auto-selecting "${selectedArea}" for day ${dayIndex + 1}`);
             }
           }
         }
