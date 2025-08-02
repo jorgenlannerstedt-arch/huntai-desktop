@@ -1057,7 +1057,9 @@ export default function HuntPassAssignment() {
                             console.log(`🎯 Pass creation for day ${dayIndex}:`, {
                               daySessions,
                               activeSessionForDay: activeSessionForDay[dayIndex],
-                              currentActiveSession: activeSessionForDay[dayIndex]
+                              currentActiveSession: activeSessionForDay[dayIndex],
+                              selectedArea,
+                              standName: stand.name
                             });
                             
                             // First, check if there's an actively selected session for this day
@@ -1076,12 +1078,16 @@ export default function HuntPassAssignment() {
                                   isSelected: selectedArea === area
                                 }));
                               
+                              console.log(`🔍 Debug activeSessionEntries:`, activeSessionEntries);
+                              console.log(`🔍 Debug selectedArea:`, selectedArea);
+                              
                               // If we have a currently selected area that matches a session, use that session
                               const selectedAreaSession = activeSessionEntries.find(entry => entry.isSelected);
                               if (selectedAreaSession) {
                                 activeSessionIndex = selectedAreaSession.sessionIndex;
                                 console.log(`🎯 Using session with currently selected area: ${activeSessionIndex} (${selectedAreaSession.area})`);
                               } else {
+                                console.log(`⚠️ No session found with selected area "${selectedArea}", available sessions:`, activeSessionEntries.map(e => `${e.sessionIndex}:${e.area}`));
                                 // Final fallback: highest session index with selected area
                                 activeSessionEntries.sort((a, b) => b.sessionIndex - a.sessionIndex);
                                 activeSessionIndex = activeSessionEntries[0]?.sessionIndex;
