@@ -957,20 +957,29 @@ export default function HuntPassAssignment() {
                             const daySessions = huntingDayAreas[dayIndex] || {};
                             let activeSessionIndex;
                             
+                            console.log(`🎯 Pass creation for day ${dayIndex}:`, {
+                              daySessions,
+                              activeSessionForDay: activeSessionForDay[dayIndex],
+                              currentActiveSession: activeSessionForDay[dayIndex]
+                            });
+                            
                             // First, check if there's an actively selected session for this day
                             const currentActiveSession = activeSessionForDay[dayIndex];
                             if (currentActiveSession !== undefined && daySessions[currentActiveSession]) {
-                              activeSessionIndex = currentActiveSession.toString();
+                              activeSessionIndex = currentActiveSession;
+                              console.log(`🎯 Using actively selected session: ${activeSessionIndex}`);
                             } else {
                               // Fallback: find highest session index with selected area
                               const activeSessionEntries = Object.entries(daySessions)
                                 .filter(([sessionIndex, area]) => area && area.length > 0)
                                 .sort(([a], [b]) => parseInt(b) - parseInt(a)); // Sort descending to get highest session first
-                              activeSessionIndex = activeSessionEntries[0]?.[0];
+                              activeSessionIndex = activeSessionEntries[0] ? parseInt(activeSessionEntries[0][0]) : undefined;
+                              console.log(`🎯 Using fallback session: ${activeSessionIndex}`);
                             }
                             
                             if (activeSessionIndex !== undefined) {
-                              const sessionIndex = parseInt(activeSessionIndex);
+                              const sessionIndex = typeof activeSessionIndex === 'number' ? activeSessionIndex : parseInt(activeSessionIndex);
+                              console.log(`🎯 Creating pass for session ${sessionIndex} (Såt ${sessionIndex + 1})`);
                               
                               // Check if this pass is already added for this day and session
                               const existingPass = passFields.find(p => 
