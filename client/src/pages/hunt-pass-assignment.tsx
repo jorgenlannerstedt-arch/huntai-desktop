@@ -951,6 +951,29 @@ export default function HuntPassAssignment() {
                 if (hunterPassVisibility[hunterId] === false) {
                   return null; // Don't render this stand if hunter's passes are hidden
                 }
+              } else {
+                // CRITICAL: For unassigned stands, only show if they have an active session with selected area
+                const standPassField = passFields.find(p => p.passName === stand.name && p.hunterId === 'unassigned');
+                if (standPassField) {
+                  const dayIndex = standPassField.dayIndex || 0;
+                  const sessionIndex = standPassField.sessionIndex || 0;
+                  const sessionHasArea = huntingDayAreas[dayIndex]?.[sessionIndex] && 
+                    huntingDayAreas[dayIndex][sessionIndex].length > 0;
+                  
+                  console.log('🚫 STAND VISIBILITY CHECK for', stand.name, ':', {
+                    passName: stand.name,
+                    dayIndex,
+                    sessionIndex,
+                    sessionHasArea,
+                    huntingDayAreas: huntingDayAreas[dayIndex],
+                    shouldShow: sessionHasArea
+                  });
+                  
+                  if (!sessionHasArea) {
+                    console.log('🚫 HIDING STAND', stand.name, '- Session has no selected area');
+                    return null; // Don't render unassigned stands when their session has no area
+                  }
+                }
               }
               
               // Check if this pass is selected (clicked) for any active day and determine session
