@@ -1148,6 +1148,23 @@ export const huntInvitationRecipients = pgTable("hunt_invitation_recipients", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Hunt invitation states table for saving work in progress
+export const huntInvitationStates = pgTable("hunt_invitation_states", {
+  id: serial("id").primaryKey(),
+  invitationId: integer("invitation_id").notNull().references(() => huntInvitations.id, { onDelete: "cascade" }),
+  userId: varchar("user_id").notNull().references(() => users.id),
+  stateType: varchar("state_type", { length: 50 }).notNull(), // 'pass_assignment', 'draft_invitation'
+  // Pass assignment state data
+  passFields: jsonb("pass_fields"), // Array of pass objects with positions and assignments
+  huntingDayAreas: jsonb("hunting_day_areas"), // Selected Såt areas for each day/session
+  daySessionCounts: jsonb("day_session_counts"), // Number of sessions per day
+  hasAttemptedPassCreation: boolean("has_attempted_pass_creation").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+}, (table) => ({
+  uniqueInvitationUserState: unique().on(table.invitationId, table.userId, table.stateType),
+}));
+
 // Relations for hunt invitations
 export const huntInvitationsRelations = relations(huntInvitations, ({ one, many }) => ({
   creator: one(users, {
@@ -1176,6 +1193,8 @@ export type HuntInvitation = typeof huntInvitations.$inferSelect;
 export type InsertHuntInvitation = typeof huntInvitations.$inferInsert;
 export type HuntInvitationRecipient = typeof huntInvitationRecipients.$inferSelect;
 export type InsertHuntInvitationRecipient = typeof huntInvitationRecipients.$inferInsert;
+export type HuntInvitationState = typeof huntInvitationStates.$inferSelect;
+export type InsertHuntInvitationState = typeof huntInvitationStates.$inferInsert;
 
 export const insertHuntInvitationSchema = createInsertSchema(huntInvitations).omit({
   id: true,
@@ -1191,6 +1210,12 @@ export const insertHuntInvitationSchema = createInsertSchema(huntInvitations).om
 export const insertHuntInvitationRecipientSchema = createInsertSchema(huntInvitationRecipients).omit({
   id: true,
   createdAt: true,
+});
+
+export const insertHuntInvitationStateSchema = createInsertSchema(huntInvitationStates).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
 });
 
 // Map download request schema

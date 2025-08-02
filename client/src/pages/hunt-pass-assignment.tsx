@@ -417,8 +417,28 @@ export default function HuntPassAssignment() {
     isLoading
   });
 
-  // Load existing pass assignments when invitation data is loaded
+  // Load saved state when invitation data is loaded
   useEffect(() => {
+    const loadSavedState = async () => {
+      if (!invitation?.id) return;
+      
+      try {
+        const response = await apiRequest(`/api/hunt-invitations/${invitation.id}/load-state`, 'GET');
+        if (response.success && response.state) {
+          console.log('📂 Loading saved state:', response.state);
+          setPassFields(response.state.passFields || []);
+          setHuntingDayAreas(response.state.huntingDayAreas || {});
+          setDaySessionCounts(response.state.daySessionCounts || {});
+          setHasAttemptedPassCreation(response.state.hasAttemptedPassCreation || {});
+          console.log('✅ Successfully loaded saved state');
+        } else {
+          console.log('📂 No saved state found, proceeding with fresh start');
+        }
+      } catch (error) {
+        console.log('📂 Failed to load saved state:', error);
+      }
+    };
+
     console.log('🔍 USEEFFECT: Invitation data loading useEffect triggered:', {
       invitationExists: !!invitation,
       recipientsExists: !!invitation?.recipients,
@@ -553,11 +573,42 @@ export default function HuntPassAssignment() {
       console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
       if (loadedPassFields.length > 0) {
         console.log('📋 Detailed pass assignments:', loadedPassFields);
-      } else {
-        console.log('📋 No pass assignments found - clean state');
       }
+      
+      // Load saved state after loading pass assignments
+      loadSavedState();
+    } else {
+      console.log('📋 No pass assignments found - clean state');
     }
   }, [invitation?.id, invitation?.recipients]);
+
+  // Auto-save functionality
+  useEffect(() => {
+    const autoSaveState = async () => {
+      if (!invitation?.id) return;
+      
+      // Only auto-save if there's meaningful data to save
+      if (passFields.length === 0 && Object.keys(huntingDayAreas).length === 0 && Object.keys(daySessionCounts).length === 0) {
+        return;
+      }
+      
+      try {
+        await apiRequest(`/api/hunt-invitations/${invitation.id}/save-state`, 'POST', {
+          passFields,
+          huntingDayAreas,
+          daySessionCounts,
+          hasAttemptedPassCreation
+        });
+        console.log('💾 Auto-saved state');
+      } catch (error) {
+        console.log('💾 Auto-save failed:', error);
+      }
+    };
+
+    // Debounce auto-save by 2 seconds
+    const timeoutId = setTimeout(autoSaveState, 2000);
+    return () => clearTimeout(timeoutId);
+  }, [passFields, huntingDayAreas, daySessionCounts, hasAttemptedPassCreation, invitation?.id]);
 
   // Zoom to selected area when selectedArea changes or when areas finish loading
   useEffect(() => {
@@ -2019,9 +2070,16 @@ export default function HuntPassAssignment() {
                         });
                       });
                       
+                      // Save current state for later restoration
+                      await apiRequest(`/api/hunt-invitations/${id}/save-state`, 'POST', {
+                        passFields,
+                        huntingDayAreas,
+                        daySessionCounts,
+                        hasAttemptedPassCreation
+                      });
+
                       console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'keys (including unassigned)');
                       console.log('📊 Full passAssignments structure:', JSON.stringify(passAssignments, null, 2));
-                      console.log('🔍 Current passFields structure:', JSON.stringify(passFields.slice(0, 3), null, 2));
                       const result = await apiRequest(
                         `/api/hunt-invitations/${id}/pass-assignments`,
                         'POST',

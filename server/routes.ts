@@ -4654,6 +4654,58 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
     }
   });
 
+  // Hunt invitation state routes for saving work in progress
+  app.post("/api/hunt-invitations/:id/save-state", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invitationId = parseInt(req.params.id);
+      const { passFields, huntingDayAreas, daySessionCounts, hasAttemptedPassCreation } = req.body;
+
+      const state = await storage.saveHuntInvitationState({
+        invitationId,
+        userId,
+        stateType: 'pass_assignment',
+        passFields,
+        huntingDayAreas,
+        daySessionCounts,
+        hasAttemptedPassCreation,
+      });
+
+      console.log('💾 Saved hunt invitation state:', state.id);
+      res.json({ success: true, stateId: state.id });
+    } catch (error) {
+      console.error("Error saving hunt invitation state:", error);
+      res.status(500).json({ message: "Failed to save state" });
+    }
+  });
+
+  app.get("/api/hunt-invitations/:id/load-state", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const invitationId = parseInt(req.params.id);
+
+      const state = await storage.getHuntInvitationState(invitationId, userId, 'pass_assignment');
+      
+      if (!state) {
+        return res.json({ success: false, message: 'No saved state found' });
+      }
+
+      console.log('📂 Loaded hunt invitation state:', state.id);
+      res.json({ 
+        success: true, 
+        state: {
+          passFields: state.passFields,
+          huntingDayAreas: state.huntingDayAreas,
+          daySessionCounts: state.daySessionCounts,
+          hasAttemptedPassCreation: state.hasAttemptedPassCreation,
+        }
+      });
+    } catch (error) {
+      console.error("Error loading hunt invitation state:", error);
+      res.status(500).json({ message: "Failed to load state" });
+    }
+  });
+
   // Save pass assignments for hunt invitation
   app.post('/api/hunt-invitations/:id/pass-assignments', isAuthenticated, async (req: any, res) => {
     try {

@@ -20,6 +20,7 @@ import {
   guestHunterInvitations,
   huntInvitations,
   huntInvitationRecipients,
+  huntInvitationStates,
   activeHunts,
   hunterAssignments,
   hunterLocations,
@@ -67,6 +68,8 @@ import {
   type InsertHuntInvitation,
   type HuntInvitationRecipient,
   type InsertHuntInvitationRecipient,
+  type HuntInvitationState,
+  type InsertHuntInvitationState,
   type MapDownloadRequest,
   type InsertMapDownloadRequest,
 } from "@shared/schema";
@@ -2624,6 +2627,47 @@ export class DatabaseStorage implements IStorage {
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
     return R * c;
+  }
+
+  // Hunt invitation states operations for saving work in progress
+  async saveHuntInvitationState(state: InsertHuntInvitationState): Promise<HuntInvitationState> {
+    const [savedState] = await db
+      .insert(huntInvitationStates)
+      .values(state)
+      .onConflictDoUpdate({
+        target: [huntInvitationStates.invitationId, huntInvitationStates.userId, huntInvitationStates.stateType],
+        set: {
+          passFields: state.passFields,
+          huntingDayAreas: state.huntingDayAreas,
+          daySessionCounts: state.daySessionCounts,
+          hasAttemptedPassCreation: state.hasAttemptedPassCreation,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return savedState;
+  }
+
+  async getHuntInvitationState(invitationId: number, userId: string, stateType: string): Promise<HuntInvitationState | undefined> {
+    const [state] = await db
+      .select()
+      .from(huntInvitationStates)
+      .where(and(
+        eq(huntInvitationStates.invitationId, invitationId),
+        eq(huntInvitationStates.userId, userId),
+        eq(huntInvitationStates.stateType, stateType)
+      ));
+    return state;
+  }
+
+  async deleteHuntInvitationState(invitationId: number, userId: string, stateType: string): Promise<void> {
+    await db
+      .delete(huntInvitationStates)
+      .where(and(
+        eq(huntInvitationStates.invitationId, invitationId),
+        eq(huntInvitationStates.userId, userId),
+        eq(huntInvitationStates.stateType, stateType)
+      ));
   }
 }
 
