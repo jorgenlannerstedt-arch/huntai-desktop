@@ -20,6 +20,20 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 2, 2025 - HD2 Unassigned Pass Issue Completely Resolved
+- **Critical HD2/Phantom Pass Bug Fixed**: Completely eliminated recurring unassigned pass problem
+  - Implemented dual-layer filtering: display filter prevents invisible passes from appearing on map
+  - Enhanced save filter prevents passes without active Såt areas from being saved to database
+  - Added automatic cleanup logic to remove old unassigned pass data from additionalNotes field
+  - Database manually cleaned to remove existing phantom pass data (13b)
+  - System now properly handles pass visibility based on session area selection state
+- **Root Cause Analysis**: Issue was multi-faceted involving React timing, missing stand visibility logic, and improper save filtering
+- **Technical Implementation**: 
+  - Display filtering checks `huntingDayAreas[dayIndex][sessionIndex]` before rendering unassigned passes
+  - Save filtering only persists passes whose sessions have active area selections
+  - Cleanup mechanism removes old UNASSIGNED_PASSES comments from database during save operations
+- **User Impact**: Pass assignment system now works reliably without phantom passes reappearing after page refresh
+
 ### August 2, 2025 - Pass Assignment Saving & Såt Zoom Enhancement Completed
 - **Pass Assignment Save Fixed**: Resolved critical issue where pass assignments weren't persisting correctly
   - Fixed sessionIndex preservation when loading assignments from database
