@@ -1102,6 +1102,7 @@ export default function HuntPassAssignment() {
           {(() => {
             console.log('🔍 RENDERING UNASSIGNED PASSES SECTION - passFields:', passFields.length, 'items');
             console.log('🔍 UNASSIGNED PASSES:', passFields.filter(f => f.hunterId === 'unassigned'));
+            console.log('🔍 huntingDayAreas when rendering unassigned:', huntingDayAreas);
             return passFields;
           })()
             .filter(field => {
@@ -1117,6 +1118,17 @@ export default function HuntPassAssignment() {
               return !existsInStands; // Only process if it doesn't exist in hunting stands
             })
             .filter(field => {
+              // CRITICAL GUARD: Never show any unassigned passes if huntingDayAreas is completely empty
+              const hasAnyActiveAreas = Object.keys(huntingDayAreas).length > 0 && 
+                Object.values(huntingDayAreas).some(dayAreas => 
+                  dayAreas && Object.values(dayAreas).some(area => area && area.length > 0)
+                );
+              
+              if (!hasAnyActiveAreas) {
+                console.log('🚫 BLOCKING', field.passName, '- No active areas selected anywhere');
+                return false;
+              }
+              
               // Only show unassigned passes if the day/session is active
               const dayIndex = field.dayIndex || 0;
               const sessionIndex = field.sessionIndex || 0;
