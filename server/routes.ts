@@ -4705,13 +4705,18 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         // Store unassigned passes in the invitation's additional_notes field as JSON
         // This is a temporary solution - ideally we'd add a dedicated field to the schema
         const existingInvitation = await storage.getHuntInvitation(invitationId);
-        const updatedNotes = existingInvitation?.additionalNotes || '';
+        const existingNotes = existingInvitation?.additionalNotes || '';
+        
+        // Remove any existing UNASSIGNED_PASSES comments to avoid duplication
+        const cleanedNotes = existingNotes.replace(/<!-- UNASSIGNED_PASSES: .*? -->/g, '').trim();
+        
         const unassignedPassesData = JSON.stringify({ unassignedPasses });
+        const updatedNotes = cleanedNotes + `\n<!-- UNASSIGNED_PASSES: ${unassignedPassesData} -->`;
         
         // Update invitation with unassigned passes data
         await db.update(huntInvitations)
           .set({ 
-            additionalNotes: updatedNotes + `\n<!-- UNASSIGNED_PASSES: ${unassignedPassesData} -->`
+            additionalNotes: updatedNotes
           })
           .where(eq(huntInvitations.id, invitationId));
         

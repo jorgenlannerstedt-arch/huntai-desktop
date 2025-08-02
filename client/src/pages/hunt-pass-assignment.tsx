@@ -480,11 +480,13 @@ export default function HuntPassAssignment() {
       // Parse unassigned passes from invitation additionalNotes
       if (invitation?.additionalNotes) {
         console.log('🔍 Checking for unassigned passes in additionalNotes:', invitation.additionalNotes);
-        const unassignedMatch = invitation.additionalNotes.match(/<!-- UNASSIGNED_PASSES: (.*?) -->/);
-        if (unassignedMatch) {
-          console.log('🔍 Found unassigned passes match:', unassignedMatch[1]);
+        // Find all UNASSIGNED_PASSES comments and use the last one (most recent)
+        const unassignedMatches = Array.from(invitation.additionalNotes.matchAll(/<!-- UNASSIGNED_PASSES: (.*?) -->/g));
+        if (unassignedMatches.length > 0) {
+          const lastMatch = unassignedMatches[unassignedMatches.length - 1];
+          console.log('🔍 Found', unassignedMatches.length, 'unassigned passes entries, using the last one:', lastMatch[1]);
           try {
-            const unassignedData = JSON.parse(unassignedMatch[1]);
+            const unassignedData = JSON.parse(lastMatch[1]);
             console.log('🔍 Parsed unassigned data:', unassignedData);
             if (unassignedData.unassignedPasses?.length > 0) {
               console.log('🔧 Loading unassigned passes:', unassignedData.unassignedPasses);
