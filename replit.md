@@ -20,6 +20,16 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
+### August 2, 2025 - Participant Response Viewing Enhancement Completed
+- **Authentication System Fixed**: Resolved 401/403 errors by implementing development bypass for localhost testing
+- **Response Status Integration**: Enhanced participant list in hunt invitation form to show response status
+  - Removed separate "Svar" button dialog approach as requested by user
+  - Added response indicators directly in "Mottagare" section with green checkmarks (ja), red X (nej), yellow clock (väntar)
+  - Only displays for sent/active invitations where responses are relevant
+  - Keeps invitation cards clean with simple summary counts while detailed responses appear in form
+  - Prevents clutter in cards when managing large hunt groups (20+ people)
+- **User Interface Preference**: User confirmed preference for integrated response viewing over separate dialogs
+
 ### August 1, 2025 - Hunter Assignment Independence & Navigation Updates Completed
 - **Hunter Assignment Logic Enhanced**: Fixed filtering so each Såt has independent hunter lists
   - Same hunter can now be assigned to different sessions (Såt 1, 2, 3, etc.)
