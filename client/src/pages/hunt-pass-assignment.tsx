@@ -428,6 +428,29 @@ export default function HuntPassAssignment() {
       
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
+      
+      // Restore session counts and area assignments based on loaded passes
+      const sessionCounts: {[dayIndex: number]: number} = {};
+      const areaAssignments: {[dayIndex: number]: {[sessionIndex: number]: string}} = {};
+      
+      loadedPassFields.forEach(pass => {
+        const dayIndex = pass.dayIndex;
+        const sessionIndex = pass.sessionIndex || 0;
+        const requiredSessions = sessionIndex + 1;
+        sessionCounts[dayIndex] = Math.max(sessionCounts[dayIndex] || 1, requiredSessions);
+        
+        // For area assignment, we need to look up which area contains this pass
+        // This will be populated when hunting areas and stands are loaded
+        if (!areaAssignments[dayIndex]) {
+          areaAssignments[dayIndex] = {};
+        }
+      });
+      
+      if (Object.keys(sessionCounts).length > 0) {
+        console.log('🔄 Restoring session counts:', sessionCounts);
+        setDaySessionCounts(sessionCounts);
+      }
+      
       console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
       if (loadedPassFields.length > 0) {
         console.log('📋 Detailed pass assignments:', loadedPassFields);
