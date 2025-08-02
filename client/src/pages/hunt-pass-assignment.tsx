@@ -448,11 +448,20 @@ export default function HuntPassAssignment() {
         console.log('🔄 Restoring attempt flags:', attemptedCreation);
         setDaySessionCounts(sessionCounts);
         setHasAttemptedPassCreation(attemptedCreation);
+      } else {
+        // Reset session counts and attempt flags when no assignments exist
+        console.log('🔄 No assignments found, resetting session states');
+        setDaySessionCounts({});
+        setHasAttemptedPassCreation({});
+        setHuntingDayAreas({});
+        setActiveSessionForDay({});
       }
       
       console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
       if (loadedPassFields.length > 0) {
         console.log('📋 Detailed pass assignments:', loadedPassFields);
+      } else {
+        console.log('📋 No pass assignments found - clean state');
       }
     }
   }, [invitation]);
