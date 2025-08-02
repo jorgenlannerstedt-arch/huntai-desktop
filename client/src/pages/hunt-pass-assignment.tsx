@@ -1819,10 +1819,50 @@ export default function HuntPassAssignment() {
                                               </Button>
                                             </div>
                                             
-                                            {/* Hunter assignment will be added later - for now just show the pass */}
-                                            <div className="text-xs text-gray-500 mt-1 p-2 bg-gray-50 rounded border">
-                                              Pass skapad - jägartilldelning kommer senare
-                                            </div>
+                                            {/* Optional hunter assignment - can be done now or later */}
+                                            <Select
+                                              value={passField.hunterId || 'unassigned'}
+                                              onValueChange={(hunterId) => {
+                                                console.log('🔄 HUNTER ASSIGNMENT:', {
+                                                  hunterId,
+                                                  passName: passField.passName,
+                                                  dayIndex,
+                                                  sessionIndex
+                                                });
+                                                
+                                                const updatedFields = passFields.map(field => 
+                                                  field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex
+                                                    ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
+                                                    : field
+                                                );
+                                                
+                                                setPassFields(updatedFields);
+                                              }}
+                                            >
+                                              <SelectTrigger className="w-full h-7 text-xs">
+                                                <SelectValue placeholder="Välj jägare (valfritt)" />
+                                              </SelectTrigger>
+                                              <SelectContent>
+                                                <SelectItem value="unassigned">Ingen tilldelad (tilldela senare)</SelectItem>
+                                                {skyttHunters
+                                                  .filter(hunter => {
+                                                    // Only exclude hunters already assigned within the SAME session on the SAME day
+                                                    const isAlreadyAssignedInThisSession = passFields.some(field => 
+                                                      field.hunterId === hunter.id.toString() && 
+                                                      field.hunterId !== 'unassigned' &&
+                                                      field.dayIndex === dayIndex &&
+                                                      (field.sessionIndex || 0) === sessionIndex &&
+                                                      !(field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex)
+                                                    );
+                                                    return !isAlreadyAssignedInThisSession;
+                                                  })
+                                                  .map(hunter => (
+                                                  <SelectItem key={hunter.id} value={hunter.id.toString()}>
+                                                    {hunter.recipientName || `${hunter.recipientFirstName} ${hunter.recipientLastName}`}
+                                                  </SelectItem>
+                                                ))}
+                                              </SelectContent>
+                                            </Select>
                                           </div>
                                         );
                                       })}
@@ -1916,8 +1956,8 @@ export default function HuntPassAssignment() {
                       // Convert passFields to the format expected by the API
                       const passAssignments: {[recipientId: string]: {[dayIndex: string]: string[]}} = {};
                       
-                      // For now, save all passes as unassigned since hunter assignment comes later
-                      const allPasses = passFields.filter(pass => {
+                      // Filter passes that belong to sessions with selected areas
+                      const validPasses = passFields.filter(pass => {
                         const dayIndex = pass.dayIndex || 0;
                         const sessionIndex = pass.sessionIndex || 0;
                         const sessionHasArea = huntingDayAreas[dayIndex]?.[sessionIndex] && 
@@ -1927,33 +1967,45 @@ export default function HuntPassAssignment() {
                           dayIndex,
                           sessionIndex,
                           sessionHasArea,
+                          hunterId: pass.hunterId,
                           willSave: sessionHasArea
                         });
                         
                         return sessionHasArea;
                       });
                       
-                      console.log('🎯 Total passes to save:', allPasses.length);
-                      console.log('🔍 DEBUG: Sample passes:', allPasses.slice(0, 3).map(p => ({
-                        passName: p.passName,
-                        dayIndex: p.dayIndex,
-                        sessionIndex: p.sessionIndex
-                      })));
+                      // Separate assigned and unassigned passes
+                      const assignedPasses = validPasses.filter(pass => pass.hunterId && pass.hunterId.trim() && pass.hunterId !== 'unassigned');
+                      const unassignedPasses = validPasses.filter(pass => !pass.hunterId || !pass.hunterId.trim() || pass.hunterId === 'unassigned');
                       
-                      // Save all passes as unassigned for now - hunter assignment comes later
-                      if (allPasses.length > 0) {
+                      console.log('🎯 Total valid passes:', validPasses.length, 'Assigned:', assignedPasses.length, 'Unassigned:', unassignedPasses.length);
+                      
+                      // Save assigned passes
+                      assignedPasses.forEach(pass => {
+                        if (!passAssignments[pass.hunterId!]) {
+                          passAssignments[pass.hunterId!] = {};
+                        }
+                        if (!passAssignments[pass.hunterId!][pass.dayIndex]) {
+                          passAssignments[pass.hunterId!][pass.dayIndex] = [];
+                        }
+                        
+                        const sessionIndex = pass.sessionIndex || 0;
+                        passAssignments[pass.hunterId!][pass.dayIndex][sessionIndex] = pass.passName;
+                      });
+                      
+                      // Save unassigned passes
+                      if (unassignedPasses.length > 0) {
                         passAssignments['unassigned'] = {};
-                        allPasses.forEach(pass => {
+                        unassignedPasses.forEach(pass => {
                           if (!passAssignments['unassigned'][pass.dayIndex]) {
                             passAssignments['unassigned'][pass.dayIndex] = [];
                           }
                           const sessionIndex = pass.sessionIndex || 0;
                           passAssignments['unassigned'][pass.dayIndex][sessionIndex] = pass.passName;
                         });
-                        console.log('💾 Saving', allPasses.length, 'passes as unassigned (hunter assignment comes later)');
-                      } else {
-                        console.log('💾 No passes to save');
                       }
+                      
+                      console.log('💾 Saving assignments for', Object.keys(passAssignments).length, 'entities (hunters + unassigned)');
                       
                       // Ensure arrays preserve session structure (don't filter out undefined - they mark empty sessions)
                       Object.keys(passAssignments).forEach(hunterId => {
@@ -1978,8 +2030,8 @@ export default function HuntPassAssignment() {
                       
                       console.log('✅ Pass assignments saved successfully:', result);
                       
-                      // Clean up old unassigned pass data from additionalNotes if no passes were saved this time
-                      if (allPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES:')) {
+                      // Clean up old unassigned pass data from additionalNotes if no unassigned passes were saved this time
+                      if (unassignedPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES:')) {
                         console.log('🧹 Cleaning up old unassigned passes from additionalNotes');
                         try {
                           // Remove the UNASSIGNED_PASSES comment block
