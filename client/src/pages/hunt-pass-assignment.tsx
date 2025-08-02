@@ -1822,11 +1822,26 @@ export default function HuntPassAssignment() {
                                             <Select
                                               value={passField.hunterId || 'unassigned'}
                                               onValueChange={(hunterId) => {
+                                                console.log('🔄 HUNTER ASSIGNMENT DEBUG:', {
+                                                  hunterId,
+                                                  passName: passField.passName,
+                                                  dayIndex,
+                                                  sessionIndex,
+                                                  beforeUpdate: passFields.length
+                                                });
+                                                
                                                 const updatedFields = passFields.map(field => 
                                                   field.dayIndex === dayIndex && field.passName === passField.passName && (field.sessionIndex || 0) === sessionIndex
                                                     ? { ...field, hunterId: hunterId === 'unassigned' ? undefined : hunterId }
                                                     : field
                                                 );
+                                                
+                                                console.log('🔄 HUNTER ASSIGNMENT RESULT:', {
+                                                  matchingFields: updatedFields.filter(f => f.dayIndex === dayIndex && f.passName === passField.passName).length,
+                                                  updatedField: updatedFields.find(f => f.dayIndex === dayIndex && f.passName === passField.passName),
+                                                  totalFields: updatedFields.length
+                                                });
+                                                
                                                 setPassFields(updatedFields);
                                               }}
                                             >
