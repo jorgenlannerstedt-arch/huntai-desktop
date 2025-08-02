@@ -1099,7 +1099,11 @@ export default function HuntPassAssignment() {
             })}
           
           {/* Unassigned passes that don't exist in database stands - only show if there are active sessions */}
-          {passFields
+          {(() => {
+            console.log('🔍 RENDERING UNASSIGNED PASSES SECTION - passFields:', passFields.length, 'items');
+            console.log('🔍 UNASSIGNED PASSES:', passFields.filter(f => f.hunterId === 'unassigned'));
+            return passFields;
+          })()
             .filter(field => {
               if (field.hunterId !== 'unassigned') return false;
               
