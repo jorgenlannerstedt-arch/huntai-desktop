@@ -1124,7 +1124,7 @@ export default function HuntPassAssignment() {
               // Also check if the specific session has a selected area
               const sessionHasArea = dayAreas?.[sessionIndex] && dayAreas[sessionIndex].length > 0;
               
-              console.log('🎯 Unassigned pass visibility check:', {
+              console.log('🎯 UNASSIGNED VISIBILITY for', field.passName, ':', {
                 passName: field.passName,
                 dayIndex,
                 sessionIndex,
@@ -1132,12 +1132,12 @@ export default function HuntPassAssignment() {
                 sessionHasArea,
                 dayAreas,
                 huntingDayAreas,
-                shouldShow: hasActiveSession && sessionHasArea
+                shouldShow: sessionHasArea
               });
               
               // CRITICAL: Don't show unassigned passes unless the session has an area selected
               const shouldShow = sessionHasArea;
-              console.log('🎯 Final visibility decision for', field.passName, ':', shouldShow);
+              console.log('🎯 FINAL DECISION for', field.passName, ':', shouldShow);
               
               return shouldShow;
             })
