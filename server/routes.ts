@@ -4686,19 +4686,39 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         console.log('🔧 Processing unassigned passes:', passAssignments.unassigned);
         
         // Convert unassigned passes to storage format
-        for (const [dayIndex, stands] of Object.entries(passAssignments.unassigned as {[key: string]: string[]})) {
+        for (const [dayIndex, stands] of Object.entries(passAssignments.unassigned as {[key: string]: any})) {
           const dayNum = parseInt(dayIndex);
-          stands.forEach((standName, sessionIndex) => {
-            if (standName && standName.trim()) {
-              unassignedPasses.push({
-                standName: standName.trim(),
-                day: dayNum + 1, // Convert 0-based to 1-based
-                satNumber: sessionIndex + 1, // Use actual session index
-                description: '',
-                sessionIndex: sessionIndex // Preserve the real session index
-              });
+          console.log('📝 Processing unassigned day', dayNum, 'with stands structure:', stands, 'type:', typeof stands);
+          
+          // Handle both array and object formats
+          if (Array.isArray(stands)) {
+            // Array format: stands.forEach((standName, sessionIndex) => ...)
+            stands.forEach((standName, sessionIndex) => {
+              if (standName && standName.trim()) {
+                unassignedPasses.push({
+                  standName: standName.trim(),
+                  day: dayNum + 1, // Convert 0-based to 1-based
+                  satNumber: sessionIndex + 1, // Use actual session index
+                  description: '',
+                  sessionIndex: sessionIndex // Preserve the real session index
+                });
+              }
+            });
+          } else if (typeof stands === 'object' && stands !== null) {
+            // Object format: { sessionIndex: standName, ... }
+            for (const [sessionIndexStr, standName] of Object.entries(stands)) {
+              const sessionIndex = parseInt(sessionIndexStr);
+              if (standName && typeof standName === 'string' && standName.trim()) {
+                unassignedPasses.push({
+                  standName: standName.trim(),
+                  day: dayNum + 1, // Convert 0-based to 1-based
+                  satNumber: sessionIndex + 1, // Use actual session index
+                  description: '',
+                  sessionIndex: sessionIndex // Preserve the real session index
+                });
+              }
             }
-          });
+          }
         }
         
         console.log('💾 Saving unassigned passes:', unassignedPasses);
@@ -4739,19 +4759,39 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         console.log('📝 Processing recipient:', recipientIdNum, 'with assignments:', assignments);
         
         // Convert the day-based assignments to the expected format
-        for (const [dayIndex, stands] of Object.entries(assignments as {[key: string]: string[]})) {
+        for (const [dayIndex, stands] of Object.entries(assignments as {[key: string]: any})) {
           const dayNum = parseInt(dayIndex);
-          stands.forEach((standName, sessionIndex) => {
-            if (standName && standName.trim()) {
-              assignedStands.push({
-                standName: standName.trim(),
-                day: dayNum + 1, // Convert 0-based to 1-based
-                satNumber: sessionIndex + 1, // Use actual session index
-                description: '',
-                sessionIndex: sessionIndex // Preserve the session index
-              });
+          console.log('📝 Processing day', dayNum, 'with stands structure:', stands, 'type:', typeof stands);
+          
+          // Handle both array and object formats
+          if (Array.isArray(stands)) {
+            // Array format: stands.forEach((standName, sessionIndex) => ...)
+            stands.forEach((standName, sessionIndex) => {
+              if (standName && standName.trim()) {
+                assignedStands.push({
+                  standName: standName.trim(),
+                  day: dayNum + 1, // Convert 0-based to 1-based
+                  satNumber: sessionIndex + 1, // Use actual session index
+                  description: '',
+                  sessionIndex: sessionIndex // Preserve the session index
+                });
+              }
+            });
+          } else if (typeof stands === 'object' && stands !== null) {
+            // Object format: { sessionIndex: standName, ... }
+            for (const [sessionIndexStr, standName] of Object.entries(stands)) {
+              const sessionIndex = parseInt(sessionIndexStr);
+              if (standName && typeof standName === 'string' && standName.trim()) {
+                assignedStands.push({
+                  standName: standName.trim(),
+                  day: dayNum + 1, // Convert 0-based to 1-based
+                  satNumber: sessionIndex + 1, // Use actual session index
+                  description: '',
+                  sessionIndex: sessionIndex // Preserve the session index
+                });
+              }
             }
-          });
+          }
         }
         
         console.log('💾 Saving assigned stands for recipient', recipientIdNum, ':', assignedStands);
