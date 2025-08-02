@@ -446,6 +446,7 @@ export default function HuntPassAssignment() {
       if (Object.keys(sessionCounts).length > 0) {
         console.log('🔄 Restoring session counts:', sessionCounts);
         console.log('🔄 Restoring attempt flags:', attemptedCreation);
+        console.log('🔄 loadedPassFields for session count calculation:', loadedPassFields);
         setDaySessionCounts(sessionCounts);
         setHasAttemptedPassCreation(attemptedCreation);
       } else {
@@ -1367,6 +1368,15 @@ export default function HuntPassAssignment() {
                                 const sessionNumber = sessionIndex + 1; // 1, 2, 3, etc.
                                 const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
                                 const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
+                                
+                                console.log(`🎪 Rendering session ${sessionNumber} for day ${dayIndex}:`, {
+                                  sessionIndex,
+                                  sessionNumber,
+                                  sessionArea,
+                                  showDropdown,
+                                  totalSessions: daySessionCounts[dayIndex] || 1,
+                                  passesForThisSession: passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex).length
+                                });
                                 
                                 return (
                                   <div key={`session-${sessionIndex}`} className="space-y-2 mt-2">
