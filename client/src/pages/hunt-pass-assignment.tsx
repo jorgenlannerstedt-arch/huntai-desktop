@@ -1979,6 +1979,21 @@ export default function HuntPassAssignment() {
                       
                       console.log('✅ Pass assignments saved successfully:', result);
                       
+                      // Clean up unassigned passes from additionalNotes if no visible ones were saved
+                      if (visibleUnassignedPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES:')) {
+                        console.log('🧹 Cleaning up old unassigned passes from additionalNotes');
+                        try {
+                          // Remove the UNASSIGNED_PASSES comment block
+                          const cleanedNotes = invitation.additionalNotes.replace(/<!-- UNASSIGNED_PASSES:.*?-->/gs, '').trim();
+                          await apiRequest(`/api/hunt-invitations/${id}`, 'PATCH', {
+                            additionalNotes: cleanedNotes
+                          });
+                          console.log('🧹 Successfully cleaned additionalNotes');
+                        } catch (cleanupError) {
+                          console.warn('⚠️ Could not clean additionalNotes:', cleanupError);
+                        }
+                      }
+                      
                       setSavedPassFields(JSON.parse(JSON.stringify(passFields)));
                       setHasUnsavedChanges(false);
                       
