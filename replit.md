@@ -20,15 +20,21 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 2, 2025 - Participant Response Viewing Enhancement Completed
-- **Authentication System Fixed**: Resolved 401/403 errors by implementing development bypass for localhost testing
-- **Response Status Integration**: Enhanced participant list in hunt invitation form to show response status
-  - Removed separate "Svar" button dialog approach as requested by user
-  - Added response indicators directly in "Mottagare" section with green checkmarks (ja), red X (nej), yellow clock (väntar)
+### August 2, 2025 - Pass Assignment Saving & Såt Zoom Enhancement Completed
+- **Pass Assignment Save Fixed**: Resolved critical issue where pass assignments weren't persisting correctly
+  - Fixed sessionIndex preservation when loading assignments from database
+  - Enhanced save logic to properly organize passes by Såt sequence (1, 2, 3, etc.)
+  - Improved data structure handling to prevent session ordering issues
+  - Added comprehensive debugging for assigned vs unassigned passes
+- **Såt Zoom Functionality**: Converted Såt dropdown fields into smart zoom buttons
+  - Clicking Såt button with assigned area zooms map to that hunting location
+  - Visual indicators: MapPin icon for zoom (area assigned), ChevronDown for dropdown (planning)
+  - Preserves dropdown functionality for selecting areas when none assigned yet
+  - Works for all sessions: Såt 1, Såt 2, Såt 3, etc.
+- **Participant Response Integration**: Enhanced hunt invitation form with response status indicators
+  - Added green checkmarks (ja), red X (nej), yellow clock (väntar) in recipients section
+  - Keeps invitation cards clean while showing detailed responses in form
   - Only displays for sent/active invitations where responses are relevant
-  - Keeps invitation cards clean with simple summary counts while detailed responses appear in form
-  - Prevents clutter in cards when managing large hunt groups (20+ people)
-- **User Interface Preference**: User confirmed preference for integrated response viewing over separate dialogs
 
 ### August 1, 2025 - Hunter Assignment Independence & Navigation Updates Completed
 - **Hunter Assignment Logic Enhanced**: Fixed filtering so each Såt has independent hunter lists

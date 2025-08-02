@@ -386,7 +386,7 @@ export default function HuntPassAssignment() {
   // Ref for the Leaflet map to enable programmatic control
   const mapRef = useRef<L.Map | null>(null);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
-  const [savedPassFields, setSavedPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string}>>([]);
+  const [savedPassFields, setSavedPassFields] = useState<Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}>>([]);
   const [hunterPassVisibility, setHunterPassVisibility] = useState<{[hunterId: string]: boolean}>({});
   const [flashingHunter, setFlashingHunter] = useState<string | null>(null);
   
@@ -409,16 +409,18 @@ export default function HuntPassAssignment() {
   // Load existing pass assignments when invitation data is loaded
   useEffect(() => {
     if (invitation?.recipients) {
-      const loadedPassFields: Array<{dayIndex: number, passName: string, hunterId?: string}> = [];
+      const loadedPassFields: Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}> = [];
       
       invitation.recipients.forEach((recipient: any) => {
         if (recipient.assignedStands && recipient.assignedStands.length > 0) {
           recipient.assignedStands.forEach((stand: any) => {
             const dayIndex = (stand.day || 1) - 1; // Convert 1-based to 0-based
+            const sessionIndex = (stand.satNumber || 1) - 1; // Convert 1-based to 0-based session index
             loadedPassFields.push({
               dayIndex,
               passName: stand.standName,
-              hunterId: recipient.id.toString()
+              hunterId: recipient.id.toString(),
+              sessionIndex
             });
           });
         }
@@ -428,7 +430,7 @@ export default function HuntPassAssignment() {
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
       console.log('📋 Loaded existing pass assignments:', loadedPassFields.length, 'assignments');
       if (loadedPassFields.length > 0) {
-        console.log('📋 Pass assignments:', loadedPassFields);
+        console.log('📋 Detailed pass assignments:', loadedPassFields);
       }
     }
   }, [invitation]);
