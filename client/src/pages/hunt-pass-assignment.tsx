@@ -1196,27 +1196,42 @@ export default function HuntPassAssignment() {
                               </div>
                               
                               <div className="flex gap-2 flex-wrap">
-                                {/* First session button on same line - now first */}
+                                {/* First session button - now zoom button when area is assigned */}
                                 <Button
                                   variant="outline"
                                   size="sm"
                                   onClick={() => {
                                     const selectedArea = huntingDayAreas[dayIndex]?.[0] || '';
-                                    const showDropdown = showAreaDropdown[dayIndex]?.[0] || false;
-                                    setShowAreaDropdown(prev => ({
-                                      ...prev,
-                                      [dayIndex]: {
-                                        ...prev[dayIndex],
-                                        [0]: !showDropdown
-                                      }
-                                    }));
+                                    if (selectedArea) {
+                                      // Zoom to the area if one is assigned
+                                      console.log('🎯 Zooming to Såt 1 area:', selectedArea);
+                                      setSelectedArea(selectedArea);
+                                      setActiveSessionForDay(prev => ({
+                                        ...prev,
+                                        [dayIndex]: 0
+                                      }));
+                                    } else {
+                                      // Show dropdown if no area assigned yet
+                                      const showDropdown = showAreaDropdown[dayIndex]?.[0] || false;
+                                      setShowAreaDropdown(prev => ({
+                                        ...prev,
+                                        [dayIndex]: {
+                                          ...prev[dayIndex],
+                                          [0]: !showDropdown
+                                        }
+                                      }));
+                                    }
                                   }}
                                   className="text-xs h-8 px-3 flex-1 min-w-0 max-w-[140px]"
                                 >
                                   <span className="truncate">
                                     {huntingDayAreas[dayIndex]?.[0] || `Planera såt 1:`}
                                   </span>
-                                  <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
+                                  {huntingDayAreas[dayIndex]?.[0] ? (
+                                    <MapPin className="h-3 w-3 ml-1 flex-shrink-0" />
+                                  ) : (
+                                    <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
+                                  )}
                                 </Button>
                                 
 {huntDays > 1 && (
@@ -1329,20 +1344,35 @@ export default function HuntPassAssignment() {
                                           variant="outline"
                                           size="sm"
                                           onClick={() => {
-                                            setShowAreaDropdown(prev => ({
-                                              ...prev,
-                                              [dayIndex]: {
-                                                ...prev[dayIndex],
-                                                [sessionIndex]: !showDropdown
-                                              }
-                                            }));
+                                            if (sessionArea) {
+                                              // Zoom to the area if one is assigned
+                                              console.log(`🎯 Zooming to Såt ${sessionNumber} area:`, sessionArea);
+                                              setSelectedArea(sessionArea);
+                                              setActiveSessionForDay(prev => ({
+                                                ...prev,
+                                                [dayIndex]: sessionIndex
+                                              }));
+                                            } else {
+                                              // Show dropdown if no area assigned yet
+                                              setShowAreaDropdown(prev => ({
+                                                ...prev,
+                                                [dayIndex]: {
+                                                  ...prev[dayIndex],
+                                                  [sessionIndex]: !showDropdown
+                                                }
+                                              }));
+                                            }
                                           }}
                                           className="text-xs h-8 px-3 flex-1 min-w-0 max-w-[140px]"
                                         >
                                           <span className="truncate">
                                             {sessionArea || `Planera såt ${sessionNumber}`}
                                           </span>
-                                          <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
+                                          {sessionArea ? (
+                                            <MapPin className="h-3 w-3 ml-1 flex-shrink-0" />
+                                          ) : (
+                                            <ChevronDown className="h-3 w-3 ml-1 flex-shrink-0" />
+                                          )}
                                         </Button>
                                         
                                         {showDropdown && (
