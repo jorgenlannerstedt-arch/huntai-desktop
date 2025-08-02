@@ -443,17 +443,17 @@ export default function HuntPassAssignment() {
         attemptedCreation[dayIndex] = true;
       });
       
-      if (Object.keys(sessionCounts).length > 0) {
-        console.log('🔄 Restoring session counts:', sessionCounts);
-        console.log('🔄 Restoring attempt flags:', attemptedCreation);
-        console.log('🔄 loadedPassFields for session count calculation:', loadedPassFields);
-        setDaySessionCounts(sessionCounts);
-        setHasAttemptedPassCreation(attemptedCreation);
-      } else {
-        // Reset session counts and attempt flags when no assignments exist
-        console.log('🔄 No assignments found, resetting session states');
-        setDaySessionCounts({});
-        setHasAttemptedPassCreation({});
+      // Always set session counts, even if empty to ensure proper state updates
+      console.log('🔄 Restoring session counts:', sessionCounts);
+      console.log('🔄 Restoring attempt flags:', attemptedCreation);
+      console.log('🔄 loadedPassFields for session count calculation:', loadedPassFields);
+      
+      setDaySessionCounts(sessionCounts);
+      setHasAttemptedPassCreation(attemptedCreation);
+      
+      if (Object.keys(sessionCounts).length === 0) {
+        // Reset additional states when no assignments exist
+        console.log('🔄 No assignments found, resetting additional session states');
         setHuntingDayAreas({});
         setActiveSessionForDay({});
       }
@@ -1369,13 +1369,16 @@ export default function HuntPassAssignment() {
                                 const sessionArea = huntingDayAreas[dayIndex]?.[sessionIndex] || '';
                                 const showDropdown = showAreaDropdown[dayIndex]?.[sessionIndex] || false;
                                 
+                                const passesForThisSession = passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex);
                                 console.log(`🎪 Rendering session ${sessionNumber} for day ${dayIndex}:`, {
                                   sessionIndex,
                                   sessionNumber,
                                   sessionArea,
                                   showDropdown,
                                   totalSessions: daySessionCounts[dayIndex] || 1,
-                                  passesForThisSession: passFields.filter(field => field.dayIndex === dayIndex && (field.sessionIndex || 0) === sessionIndex).length
+                                  passesForThisSession: passesForThisSession.length,
+                                  allPassFields: passFields.length,
+                                  daySessionCountsState: daySessionCounts
                                 });
                                 
                                 return (
