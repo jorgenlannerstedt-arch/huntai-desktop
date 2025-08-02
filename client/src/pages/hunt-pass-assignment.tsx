@@ -1998,11 +1998,15 @@ export default function HuntPassAssignment() {
                         console.log('💾 No visible unassigned passes to save - all filtered out');
                       }
                       
-                      // Ensure arrays are properly filled (no undefined gaps)
+                      // Ensure arrays preserve session structure (don't filter out undefined - they mark empty sessions)
                       Object.keys(passAssignments).forEach(hunterId => {
                         Object.keys(passAssignments[hunterId]).forEach(dayIndex => {
                           const dayArray = passAssignments[hunterId][dayIndex];
-                          passAssignments[hunterId][dayIndex] = dayArray.filter(Boolean); // Remove undefined entries
+                          // Keep the array structure intact to preserve session indices
+                          // Only convert null values to undefined for consistency
+                          if (Array.isArray(dayArray)) {
+                            passAssignments[hunterId][dayIndex] = dayArray.map(item => item === null ? undefined : item);
+                          }
                         });
                       });
                       

@@ -4687,14 +4687,14 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         // Convert unassigned passes to storage format
         for (const [dayIndex, stands] of Object.entries(passAssignments.unassigned as {[key: string]: string[]})) {
           const dayNum = parseInt(dayIndex);
-          stands.forEach((standName, index) => {
-            if (standName.trim()) {
+          stands.forEach((standName, sessionIndex) => {
+            if (standName && standName.trim()) {
               unassignedPasses.push({
                 standName: standName.trim(),
                 day: dayNum + 1, // Convert 0-based to 1-based
-                satNumber: index + 1,
+                satNumber: sessionIndex + 1, // Use actual session index
                 description: '',
-                sessionIndex: index
+                sessionIndex: sessionIndex // Preserve the real session index
               });
             }
           });
@@ -4740,13 +4740,14 @@ J채garen v채ntar p책 tillg책ng till jakten. Anv채nd QR-kod funktionen i appen f�
         // Convert the day-based assignments to the expected format
         for (const [dayIndex, stands] of Object.entries(assignments as {[key: string]: string[]})) {
           const dayNum = parseInt(dayIndex);
-          stands.forEach((standName, index) => {
-            if (standName.trim()) {
+          stands.forEach((standName, sessionIndex) => {
+            if (standName && standName.trim()) {
               assignedStands.push({
                 standName: standName.trim(),
                 day: dayNum + 1, // Convert 0-based to 1-based
-                satNumber: index + 1,
-                description: ''
+                satNumber: sessionIndex + 1, // Use actual session index
+                description: '',
+                sessionIndex: sessionIndex // Preserve the session index
               });
             }
           });
