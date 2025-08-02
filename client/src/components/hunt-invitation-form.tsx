@@ -2413,15 +2413,6 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               )}
             </div>
             <div className="flex gap-4">
-              {(initialData?.status === "active" || initialData?.status === "skickad") && (
-                <Button 
-                  type="button" 
-                  variant="outline"
-                  onClick={() => window.location.href = '/hunt-invitations'}
-                >
-                  Avbryt
-                </Button>
-              )}
               <Button 
                 type="button" 
                 variant="outline"
@@ -2439,6 +2430,13 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
               >
                 <Globe className="h-4 w-4 mr-2" />
                 Förhandsgranska Hemsida
+              </Button>
+              <Button 
+                type="button" 
+                variant="outline"
+                onClick={() => window.location.href = '/hunt-invitations'}
+              >
+                Avbryt
               </Button>
               <Button 
                 type="button" 
