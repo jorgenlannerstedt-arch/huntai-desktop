@@ -1615,20 +1615,36 @@ export default function HuntPassAssignment() {
                       // Convert passFields to the format expected by the API
                       const passAssignments: {[recipientId: string]: {[dayIndex: string]: string[]}} = {};
                       
-                      // Group passes by hunter and day
-                      passFields.forEach(pass => {
-                        if (pass.hunterId) {
-                          if (!passAssignments[pass.hunterId]) {
-                            passAssignments[pass.hunterId] = {};
-                          }
-                          if (!passAssignments[pass.hunterId][pass.dayIndex]) {
-                            passAssignments[pass.hunterId][pass.dayIndex] = [];
-                          }
-                          passAssignments[pass.hunterId][pass.dayIndex].push(pass.passName);
+                      // Group passes by hunter and day (only include assigned passes)
+                      const assignedPasses = passFields.filter(pass => pass.hunterId && pass.hunterId.trim());
+                      const unassignedPasses = passFields.filter(pass => !pass.hunterId || !pass.hunterId.trim());
+                      
+                      console.log('🎯 Total passes:', passFields.length, 'Assigned:', assignedPasses.length, 'Unassigned:', unassignedPasses.length);
+                      
+                      assignedPasses.forEach(pass => {
+                        if (!passAssignments[pass.hunterId!]) {
+                          passAssignments[pass.hunterId!] = {};
                         }
+                        if (!passAssignments[pass.hunterId!][pass.dayIndex]) {
+                          passAssignments[pass.hunterId!][pass.dayIndex] = [];
+                        }
+                        
+                        // Store pass with session information for proper ordering
+                        const sessionIndex = pass.sessionIndex || 0;
+                        passAssignments[pass.hunterId!][pass.dayIndex][sessionIndex] = pass.passName;
+                      });
+                      
+                      // Ensure arrays are properly filled (no undefined gaps)
+                      Object.keys(passAssignments).forEach(hunterId => {
+                        Object.keys(passAssignments[hunterId]).forEach(dayIndex => {
+                          const dayArray = passAssignments[hunterId][dayIndex];
+                          passAssignments[hunterId][dayIndex] = dayArray.filter(Boolean); // Remove undefined entries
+                        });
                       });
                       
                       console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'recipients');
+                      console.log('📊 Full passAssignments structure:', JSON.stringify(passAssignments, null, 2));
+                      console.log('🔍 Current passFields structure:', JSON.stringify(passFields.slice(0, 3), null, 2));
                       const result = await apiRequest(
                         `/api/hunt-invitations/${id}/pass-assignments`,
                         'POST',
