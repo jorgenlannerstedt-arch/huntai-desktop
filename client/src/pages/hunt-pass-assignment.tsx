@@ -1063,6 +1063,41 @@ export default function HuntPassAssignment() {
               );
             })}
           
+          {/* Unassigned passes that don't exist in database stands */}
+          {passFields
+            .filter(field => field.hunterId === 'unassigned')
+            .filter(field => !huntingStands?.find(stand => stand.name === field.passName))
+            .map((field, index) => {
+              const sessionIndex = field.sessionIndex || 0;
+              const icon = createSelectedStandIcon(sessionIndex);
+              
+              // Place unassigned passes near the center of the property boundary
+              const centerLat = invitation?.boundaryCoordinates?.[0]?.[0] || 59.28702;
+              const centerLng = invitation?.boundaryCoordinates?.[0]?.[1] || 18.39217;
+              // Offset each pass slightly to avoid overlap
+              const offsetLat = centerLat + (index * 0.001);
+              const offsetLng = centerLng + (index * 0.001);
+              
+              return (
+                <div key={`unassigned-${field.passName}-${field.sessionIndex}`}>
+                  <Marker
+                    position={[offsetLat, offsetLng]}
+                    icon={icon}
+                  >
+                    <Popup>
+                      <div className="font-semibold">{field.passName}</div>
+                      <div className="text-xs text-blue-600 mt-1">
+                        Unassigned pass (Såt {sessionIndex + 1})
+                      </div>
+                      <div className="text-xs text-gray-500 mt-1">
+                        Click to place on map or assign to hunter
+                      </div>
+                    </Popup>
+                  </Marker>
+                </div>
+              );
+            })}
+          
           {/* Hunting stand names */}
           {showStands && showStandNames && huntingStands && huntingStands
             .filter((stand: any) => stand.latitude && stand.longitude)
