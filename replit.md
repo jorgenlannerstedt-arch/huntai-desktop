@@ -20,19 +20,26 @@ Design workflow: Import individual assets from Figma and build layouts in Replit
 
 ## Recent Changes
 
-### August 2, 2025 - HD2 Unassigned Pass Issue Completely Resolved
-- **Critical HD2/Phantom Pass Bug Fixed**: Completely eliminated recurring unassigned pass problem
+### August 2, 2025 - Session Assignment Bug Fixed & HD2 Issue Completely Resolved
+- **Critical Session Assignment Bug Fixed**: Resolved passes being placed in wrong sessions when working with Såt 2/3
+  - Fixed auto-selection logic that was overriding manual session assignments
+  - L-passes (L7, L8) no longer force Ponystallet back to session 0 after manual assignment to session 1
+  - Auto-selection now respects existing session assignments instead of forcing session 0
+  - Enhanced logging to track session preservation during pass creation
+  - User can now successfully assign Ponystallet to Såt 2 and place passes correctly
+- **HD2/Phantom Pass Bug Fixed**: Completely eliminated recurring unassigned pass problem
   - Implemented dual-layer filtering: display filter prevents invisible passes from appearing on map
   - Enhanced save filter prevents passes without active Såt areas from being saved to database
   - Added automatic cleanup logic to remove old unassigned pass data from additionalNotes field
   - Database manually cleaned to remove existing phantom pass data (13b)
   - System now properly handles pass visibility based on session area selection state
-- **Root Cause Analysis**: Issue was multi-faceted involving React timing, missing stand visibility logic, and improper save filtering
+- **Root Cause Analysis**: Session issue was caused by auto-selection logic running after each pass creation, overriding user's manual session assignments
 - **Technical Implementation**: 
+  - Auto-selection logic now checks for existing session assignments before applying defaults
   - Display filtering checks `huntingDayAreas[dayIndex][sessionIndex]` before rendering unassigned passes
   - Save filtering only persists passes whose sessions have active area selections
   - Cleanup mechanism removes old UNASSIGNED_PASSES comments from database during save operations
-- **User Impact**: Pass assignment system now works reliably without phantom passes reappearing after page refresh
+- **User Impact**: Multi-session pass assignment system now works reliably across all sessions without interference
 
 ### August 2, 2025 - Pass Assignment Saving & Såt Zoom Enhancement Completed
 - **Pass Assignment Save Fixed**: Resolved critical issue where pass assignments weren't persisting correctly
