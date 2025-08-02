@@ -407,14 +407,25 @@ export default function HuntPassAssignment() {
   // Determine current phase based on invitation status
   const currentPhase = invitation?.status === 'active' || invitation?.status === 'aktiv' ? 'execute' : 'plan';
   
+  // DEBUG: Log invitation data whenever it changes
+  console.log('🔍 DEBUG: Invitation state:', {
+    invitationExists: !!invitation,
+    invitationId: invitation?.id,
+    recipientsExists: !!invitation?.recipients,
+    recipientsLength: invitation?.recipients?.length || 0,
+    firstRecipient: invitation?.recipients?.[0],
+    isLoading
+  });
+
   // Load existing pass assignments when invitation data is loaded
   useEffect(() => {
-    console.log('🔍 Invitation data loading useEffect triggered:', {
+    console.log('🔍 USEEFFECT: Invitation data loading useEffect triggered:', {
       invitationExists: !!invitation,
       recipientsExists: !!invitation?.recipients,
       recipientsLength: invitation?.recipients?.length || 0,
       invitationId: invitation?.id,
-      invitationStatus: invitation?.status
+      invitationStatus: invitation?.status,
+      dependencyArray: [invitation?.id, invitation?.recipients]
     });
     
     // Force process even if recipients array might be empty or undefined initially
