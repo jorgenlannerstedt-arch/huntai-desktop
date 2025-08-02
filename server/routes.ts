@@ -4664,6 +4664,7 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
       console.log('🔍 Saving pass assignments for invitation:', invitationId);
       console.log('📊 Pass assignments data:', JSON.stringify(passAssignments, null, 2));
       console.log('📊 Pass assignments keys:', Object.keys(passAssignments));
+      console.log('📊 Total recipients to process:', Object.keys(passAssignments).filter(key => !isNaN(parseInt(key))).length);
       
       // Verify user owns this invitation
       const invitation = await storage.getHuntInvitation(invitationId);
