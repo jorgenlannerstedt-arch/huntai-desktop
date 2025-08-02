@@ -1100,8 +1100,18 @@ export default function HuntPassAssignment() {
           
           {/* Unassigned passes that don't exist in database stands - only show if there are active sessions */}
           {passFields
-            .filter(field => field.hunterId === 'unassigned')
-            .filter(field => !huntingStands?.find(stand => stand.name === field.passName))
+            .filter(field => {
+              if (field.hunterId !== 'unassigned') return false;
+              
+              const existsInStands = huntingStands?.find(stand => stand.name === field.passName);
+              console.log('🔍 Unassigned pass filter check:', {
+                passName: field.passName,
+                existsInStands: !!existsInStands,
+                shouldContinue: !existsInStands
+              });
+              
+              return !existsInStands; // Only process if it doesn't exist in hunting stands
+            })
             .filter(field => {
               // Only show unassigned passes if the day/session is active
               const dayIndex = field.dayIndex || 0;
