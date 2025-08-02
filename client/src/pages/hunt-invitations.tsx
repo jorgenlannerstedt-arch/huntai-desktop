@@ -553,66 +553,20 @@ const InvitationCard = ({ invitation, phase, onEdit, onDelete, onSend, getRsvpCo
             </div>
           </div>
 
-          {/* RSVP Status with Participant List - Show in both plan and execute phases */}
+          {/* RSVP Status - Simple summary only */}
           {totalRecipients > 0 && (phase === "plan" || phase === "execute") && (invitation.status === "sent" || invitation.status === "skickad" || invitation.status === "active" || invitation.status === "aktiv") && (
-            <div className="space-y-3">
-              {/* Summary counts */}
-              <div className="flex items-center gap-4 text-sm">
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span>{rsvpCounts.accepted} ja</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                  <span>{rsvpCounts.declined} nej</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-                  <span>{rsvpCounts.pending} väntar</span>
-                </div>
+            <div className="flex items-center gap-4 text-sm">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span>{rsvpCounts.accepted} ja</span>
               </div>
-              
-              {/* Participant list with response status */}
-              <div className="space-y-2">
-                <div className="text-xs font-medium text-gray-700 mb-2">
-                  {totalRecipients} deltagare som har svarat:
-                </div>
-                <div className="space-y-1 max-h-32 overflow-y-auto">
-                  {invitation.recipients.map((recipient: any, index: number) => (
-                    <div key={index} className="flex items-center justify-between py-1 px-2 bg-gray-50 rounded text-xs">
-                      <div className="flex-1 min-w-0">
-                        <div className="font-medium truncate">
-                          {recipient.firstName && recipient.lastName 
-                            ? `${recipient.firstName} ${recipient.lastName}`
-                            : recipient.name || recipient.email}
-                        </div>
-                        {recipient.role && recipient.role !== 'Skytt' && (
-                          <div className="text-blue-600 text-xs">{recipient.role}</div>
-                        )}
-                      </div>
-                      <div className="flex items-center ml-2 flex-shrink-0">
-                        {recipient.status === 'accepted' && (
-                          <div className="flex items-center gap-1 text-green-600">
-                            <CheckCircle className="h-3 w-3" />
-                            <span className="font-medium">Ja</span>
-                          </div>
-                        )}
-                        {recipient.status === 'declined' && (
-                          <div className="flex items-center gap-1 text-red-600">
-                            <XCircle className="h-3 w-3" />
-                            <span className="font-medium">Nej</span>
-                          </div>
-                        )}
-                        {(recipient.status === 'pending' || !recipient.status) && (
-                          <div className="flex items-center gap-1 text-yellow-600">
-                            <Clock4 className="h-3 w-3" />
-                            <span className="font-medium">Väntar</span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                <span>{rsvpCounts.declined} nej</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+                <span>{rsvpCounts.pending} väntar</span>
               </div>
             </div>
           )}

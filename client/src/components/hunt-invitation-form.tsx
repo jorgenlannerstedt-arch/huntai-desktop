@@ -14,7 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings, Globe } from "lucide-react";
+import { Camera, X, Plus, Send, Users, Calendar, Clock, MapPin, Shield, Car, FileText, Upload, Download, User, AlertTriangle, Radio, Trash2, Eye, Settings, Globe, CheckCircle, XCircle, Clock4 } from "lucide-react";
 import { z } from "zod";
 import { SPECIES_OPTIONS, SPECIES_CATEGORIES } from "@shared/schema";
 
@@ -2274,6 +2274,29 @@ export default function HuntInvitationForm({ onSuccess, initialData }: HuntInvit
                               <Badge variant="secondary" className="text-xs">
                                 {recipient.role || "Skytt"}
                               </Badge>
+                              {/* Show response status for sent/active invitations */}
+                              {(initialData?.status === "sent" || initialData?.status === "skickad" || initialData?.status === "active" || initialData?.status === "aktiv") && (
+                                <div className="flex items-center gap-1">
+                                  {recipient.status === 'accepted' && (
+                                    <div className="flex items-center gap-1 text-green-600">
+                                      <CheckCircle className="h-3 w-3" />
+                                      <span className="text-xs font-medium">Ja</span>
+                                    </div>
+                                  )}
+                                  {recipient.status === 'declined' && (
+                                    <div className="flex items-center gap-1 text-red-600">
+                                      <XCircle className="h-3 w-3" />
+                                      <span className="text-xs font-medium">Nej</span>
+                                    </div>
+                                  )}
+                                  {(recipient.status === 'pending' || !recipient.status) && (
+                                    <div className="flex items-center gap-1 text-yellow-600">
+                                      <Clock4 className="h-3 w-3" />
+                                      <span className="text-xs font-medium">Väntar</span>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                             {(recipient.firstName || recipient.lastName || recipient.name) && (
                               <div className="text-xs text-gray-600">{recipient.email}</div>
