@@ -1066,12 +1066,27 @@ export default function HuntPassAssignment() {
                               activeSessionIndex = currentActiveSession;
                               console.log(`🎯 Using actively selected session: ${activeSessionIndex}`);
                             } else {
-                              // Fallback: find highest session index with selected area
+                              // Improved fallback: prioritize most recently selected session
+                              // Find sessions with selected areas, but prefer the one most recently interacted with
                               const activeSessionEntries = Object.entries(daySessions)
                                 .filter(([sessionIndex, area]) => area && area.length > 0)
-                                .sort(([a], [b]) => parseInt(b) - parseInt(a)); // Sort descending to get highest session first
-                              activeSessionIndex = activeSessionEntries[0] ? parseInt(activeSessionEntries[0][0]) : undefined;
-                              console.log(`🎯 Using fallback session: ${activeSessionIndex}`);
+                                .map(([sessionIndex, area]) => ({
+                                  sessionIndex: parseInt(sessionIndex),
+                                  area,
+                                  isSelected: selectedArea === area
+                                }));
+                              
+                              // If we have a currently selected area that matches a session, use that session
+                              const selectedAreaSession = activeSessionEntries.find(entry => entry.isSelected);
+                              if (selectedAreaSession) {
+                                activeSessionIndex = selectedAreaSession.sessionIndex;
+                                console.log(`🎯 Using session with currently selected area: ${activeSessionIndex} (${selectedAreaSession.area})`);
+                              } else {
+                                // Final fallback: highest session index with selected area
+                                activeSessionEntries.sort((a, b) => b.sessionIndex - a.sessionIndex);
+                                activeSessionIndex = activeSessionEntries[0]?.sessionIndex;
+                                console.log(`🎯 Using fallback session: ${activeSessionIndex}`);
+                              }
                             }
                             
                             if (activeSessionIndex !== undefined) {
@@ -1722,6 +1737,7 @@ export default function HuntPassAssignment() {
                                                       ...prev,
                                                       [dayIndex]: sessionIndex
                                                     }));
+                                                    console.log(`🔵 Setting active session for day ${dayIndex} to session ${sessionIndex} (Såt ${sessionIndex + 1})`);
                                                   }}
                                                   className="w-full justify-start text-xs"
                                                 >
