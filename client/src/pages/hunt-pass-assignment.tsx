@@ -633,7 +633,8 @@ export default function HuntPassAssignment() {
 
   // Auto-select areas that contain existing assignments when all data is loaded
   useEffect(() => {
-    if (passFields.length > 0 && !isLoading) {
+    // Only run auto-selection if we have actual pass assignments AND saved data exists
+    if (passFields.length > 0 && !isLoading && savedPassFields.length > 0) {
       console.log('🎯 Auto-selection triggered:', {
         passFields: passFields.length,
         huntingAreas: huntingAreas.length,
