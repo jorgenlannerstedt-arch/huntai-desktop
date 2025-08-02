@@ -177,6 +177,7 @@ const findPassAreaNumber = (standName: string, huntingAreas: any[], passFields: 
 };
 
 export default function HuntPassAssignment() {
+  console.log('🚀 HuntPassAssignment component mounted');
   const { invitationId } = useParams<{ invitationId: string }>();
   const id = invitationId; // Keep compatibility with existing code
   const [, navigate] = useLocation();
@@ -412,10 +413,24 @@ export default function HuntPassAssignment() {
       invitationExists: !!invitation,
       recipientsExists: !!invitation?.recipients,
       recipientsLength: invitation?.recipients?.length || 0,
-      invitationId: invitation?.id
+      invitationId: invitation?.id,
+      invitationStatus: invitation?.status
     });
     
-    if (invitation?.recipients) {
+    // Force process even if recipients array might be empty or undefined initially
+    if (invitation?.id) {
+      console.log('🔍 Processing invitation with ID:', invitation.id);
+      
+      if (!invitation.recipients || invitation.recipients.length === 0) {
+        console.log('🔍 No recipients found, resetting all session states');
+        setDaySessionCounts({});
+        setHasAttemptedPassCreation({});
+        setHuntingDayAreas({});
+        setActiveSessionForDay({});
+        setPassFields([]);
+        setSavedPassFields([]);
+        return;
+      }
       const loadedPassFields: Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}> = [];
       
       invitation.recipients.forEach((recipient: any, recipientIndex: number) => {
@@ -490,7 +505,7 @@ export default function HuntPassAssignment() {
         console.log('📋 No pass assignments found - clean state');
       }
     }
-  }, [invitation]);
+  }, [invitation?.id, invitation?.recipients]);
 
   // Zoom to selected area when selectedArea changes or when areas finish loading
   useEffect(() => {
