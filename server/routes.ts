@@ -4679,10 +4679,56 @@ Jägaren väntar på tillgång till jakten. Använd QR-kod funktionen i appen f�
         .set({ assignedStands: [] })
         .where(eq(huntInvitationRecipients.invitationId, invitationId));
       
+      // Handle unassigned passes separately
+      let unassignedPasses: any[] = [];
+      if (passAssignments.unassigned) {
+        console.log('🔧 Processing unassigned passes:', passAssignments.unassigned);
+        
+        // Convert unassigned passes to storage format
+        for (const [dayIndex, stands] of Object.entries(passAssignments.unassigned as {[key: string]: string[]})) {
+          const dayNum = parseInt(dayIndex);
+          stands.forEach((standName, index) => {
+            if (standName.trim()) {
+              unassignedPasses.push({
+                standName: standName.trim(),
+                day: dayNum + 1, // Convert 0-based to 1-based
+                satNumber: index + 1,
+                description: '',
+                sessionIndex: index
+              });
+            }
+          });
+        }
+        
+        console.log('💾 Saving unassigned passes:', unassignedPasses);
+        
+        // Store unassigned passes in the invitation's additional_notes field as JSON
+        // This is a temporary solution - ideally we'd add a dedicated field to the schema
+        const existingInvitation = await storage.getHuntInvitation(invitationId);
+        const updatedNotes = existingInvitation?.additionalNotes || '';
+        const unassignedPassesData = JSON.stringify({ unassignedPasses });
+        
+        // Update invitation with unassigned passes data
+        await db.update(huntInvitations)
+          .set({ 
+            additionalNotes: updatedNotes + `\n<!-- UNASSIGNED_PASSES: ${unassignedPassesData} -->`
+          })
+          .where(eq(huntInvitations.id, invitationId));
+        
+        // Remove unassigned from processing
+        delete passAssignments.unassigned;
+      }
+
       // Then update each recipient's assigned stands with new assignments
       for (const [recipientId, assignments] of Object.entries(passAssignments)) {
+        // Skip if recipientId is not a valid number (like 'unassigned')
+        if (isNaN(parseInt(recipientId))) {
+          console.log('⏭️ Skipping non-numeric recipient ID:', recipientId);
+          continue;
+        }
+        
         const recipientIdNum = parseInt(recipientId);
-        const assignedStands = [];
+        const assignedStands: any[] = [];
         
         console.log('📝 Processing recipient:', recipientIdNum, 'with assignments:', assignments);
         

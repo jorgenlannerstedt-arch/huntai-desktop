@@ -477,6 +477,33 @@ export default function HuntPassAssignment() {
         }
       });
       
+      // Parse unassigned passes from invitation additionalNotes
+      if (invitation?.additionalNotes) {
+        const unassignedMatch = invitation.additionalNotes.match(/<!-- UNASSIGNED_PASSES: (.*?) -->/);
+        if (unassignedMatch) {
+          try {
+            const unassignedData = JSON.parse(unassignedMatch[1]);
+            if (unassignedData.unassignedPasses?.length > 0) {
+              console.log('🔧 Loading unassigned passes:', unassignedData.unassignedPasses);
+              
+              unassignedData.unassignedPasses.forEach((assignment: any) => {
+                const dayIndex = (assignment.day || 1) - 1;
+                const sessionIndex = assignment.sessionIndex || 0;
+                
+                loadedPassFields.push({
+                  dayIndex: dayIndex,
+                  passName: assignment.standName,
+                  sessionIndex: sessionIndex,
+                  hunterId: 'unassigned'
+                });
+              });
+            }
+          } catch (error) {
+            console.error('❌ Error parsing unassigned passes:', error);
+          }
+        }
+      }
+
       setPassFields(loadedPassFields);
       setSavedPassFields(JSON.parse(JSON.stringify(loadedPassFields)));
       
@@ -1721,12 +1748,13 @@ export default function HuntPassAssignment() {
                       // Convert passFields to the format expected by the API
                       const passAssignments: {[recipientId: string]: {[dayIndex: string]: string[]}} = {};
                       
-                      // Group passes by hunter and day (only include assigned passes)
-                      const assignedPasses = passFields.filter(pass => pass.hunterId && pass.hunterId.trim());
-                      const unassignedPasses = passFields.filter(pass => !pass.hunterId || !pass.hunterId.trim());
+                      // Group passes by hunter and day (include both assigned and unassigned passes)
+                      const assignedPasses = passFields.filter(pass => pass.hunterId && pass.hunterId.trim() && pass.hunterId !== 'unassigned');
+                      const unassignedPasses = passFields.filter(pass => !pass.hunterId || !pass.hunterId.trim() || pass.hunterId === 'unassigned');
                       
                       console.log('🎯 Total passes:', passFields.length, 'Assigned:', assignedPasses.length, 'Unassigned:', unassignedPasses.length);
                       
+                      // Add assigned passes
                       assignedPasses.forEach(pass => {
                         if (!passAssignments[pass.hunterId!]) {
                           passAssignments[pass.hunterId!] = {};
@@ -1740,6 +1768,18 @@ export default function HuntPassAssignment() {
                         passAssignments[pass.hunterId!][pass.dayIndex][sessionIndex] = pass.passName;
                       });
                       
+                      // Add unassigned passes under a special "unassigned" key to preserve them
+                      if (unassignedPasses.length > 0) {
+                        passAssignments['unassigned'] = {};
+                        unassignedPasses.forEach(pass => {
+                          if (!passAssignments['unassigned'][pass.dayIndex]) {
+                            passAssignments['unassigned'][pass.dayIndex] = [];
+                          }
+                          const sessionIndex = pass.sessionIndex || 0;
+                          passAssignments['unassigned'][pass.dayIndex][sessionIndex] = pass.passName;
+                        });
+                      }
+                      
                       // Ensure arrays are properly filled (no undefined gaps)
                       Object.keys(passAssignments).forEach(hunterId => {
                         Object.keys(passAssignments[hunterId]).forEach(dayIndex => {
@@ -1748,7 +1788,7 @@ export default function HuntPassAssignment() {
                         });
                       });
                       
-                      console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'recipients');
+                      console.log('💾 Saving pass assignments for', Object.keys(passAssignments).length, 'keys (including unassigned)');
                       console.log('📊 Full passAssignments structure:', JSON.stringify(passAssignments, null, 2));
                       console.log('🔍 Current passFields structure:', JSON.stringify(passFields.slice(0, 3), null, 2));
                       const result = await apiRequest(
