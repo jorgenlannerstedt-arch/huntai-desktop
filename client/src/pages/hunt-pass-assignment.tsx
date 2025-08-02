@@ -943,11 +943,33 @@ export default function HuntPassAssignment() {
               }
               
               // Check if this pass is selected (clicked) for any active day and determine session
-              const selectedPassInfo = passFields.find(field => 
-                field.passName === stand.name && 
-                huntingDayStatus[field.dayIndex] !== 'inactive' &&
-                huntingDayAreas[field.dayIndex]
-              );
+              const selectedPassInfo = passFields.find(field => {
+                const isBasicMatch = field.passName === stand.name && 
+                  huntingDayStatus[field.dayIndex] !== 'inactive' &&
+                  huntingDayAreas[field.dayIndex];
+                
+                if (!isBasicMatch) return false;
+                
+                // For unassigned passes, only show if their session has an active area
+                if (field.hunterId === 'unassigned') {
+                  const sessionHasArea = huntingDayAreas[field.dayIndex]?.[field.sessionIndex] && 
+                    huntingDayAreas[field.dayIndex][field.sessionIndex].length > 0;
+                  
+                  console.log('🎯 Stand visibility check for', stand.name, ':', {
+                    passName: field.passName,
+                    hunterId: field.hunterId,
+                    dayIndex: field.dayIndex,
+                    sessionIndex: field.sessionIndex,
+                    sessionHasArea,
+                    huntingDayAreas: huntingDayAreas[field.dayIndex],
+                    shouldShow: sessionHasArea
+                  });
+                  
+                  return sessionHasArea;
+                }
+                
+                return true; // Show assigned passes normally
+              });
               
               // Choose icon based on assignment status and selection
               let icon;
