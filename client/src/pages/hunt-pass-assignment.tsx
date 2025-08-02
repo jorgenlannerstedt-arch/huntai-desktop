@@ -408,14 +408,37 @@ export default function HuntPassAssignment() {
   
   // Load existing pass assignments when invitation data is loaded
   useEffect(() => {
+    console.log('🔍 Invitation data loading useEffect triggered:', {
+      invitationExists: !!invitation,
+      recipientsExists: !!invitation?.recipients,
+      recipientsLength: invitation?.recipients?.length || 0,
+      invitationId: invitation?.id
+    });
+    
     if (invitation?.recipients) {
       const loadedPassFields: Array<{dayIndex: number, passName: string, hunterId?: string, sessionIndex?: number}> = [];
       
-      invitation.recipients.forEach((recipient: any) => {
+      invitation.recipients.forEach((recipient: any, recipientIndex: number) => {
+        console.log(`🔍 Processing recipient ${recipientIndex}:`, {
+          id: recipient.id,
+          name: recipient.recipient_name,
+          assignedStands: recipient.assignedStands,
+          assignedStandsLength: recipient.assignedStands?.length || 0
+        });
+        
         if (recipient.assignedStands && recipient.assignedStands.length > 0) {
-          recipient.assignedStands.forEach((stand: any) => {
+          recipient.assignedStands.forEach((stand: any, standIndex: number) => {
             const dayIndex = (stand.day || 1) - 1; // Convert 1-based to 0-based
             const sessionIndex = (stand.satNumber || 1) - 1; // Convert 1-based to 0-based session index
+            
+            console.log(`🔍 Processing stand ${standIndex} for ${recipient.recipient_name}:`, {
+              standName: stand.standName,
+              day: stand.day,
+              satNumber: stand.satNumber,
+              dayIndex,
+              sessionIndex
+            });
+            
             loadedPassFields.push({
               dayIndex,
               passName: stand.standName,
@@ -423,6 +446,8 @@ export default function HuntPassAssignment() {
               sessionIndex
             });
           });
+        } else {
+          console.log(`🔍 No assigned stands for ${recipient.recipient_name}`);
         }
       });
       
