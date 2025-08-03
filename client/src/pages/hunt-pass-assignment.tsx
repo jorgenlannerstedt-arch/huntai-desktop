@@ -2227,9 +2227,9 @@ export default function HuntPassAssignment() {
                       
                       console.log('✅ Pass assignments saved successfully:', result);
                       
-                      // Clean up old unassigned pass data from additionalNotes if no unassigned passes were saved this time
-                      if (unassignedPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES:')) {
-                        console.log('🧹 Cleaning up old unassigned passes from additionalNotes');
+                      // Always clean up unassigned pass data from additionalNotes when saving
+                      if (invitation?.additionalNotes?.includes('UNASSIGNED_PASSES')) {
+                        console.log('🧹 Cleaning up unassigned passes from additionalNotes');
                         try {
                           // Remove the UNASSIGNED_PASSES comment block
                           const cleanedNotes = invitation.additionalNotes.replace(/<!-- UNASSIGNED_PASSES:.*?-->/gs, '').trim();
