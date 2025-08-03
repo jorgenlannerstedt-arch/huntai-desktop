@@ -39,6 +39,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
   const [mapStyleType, setMapStyleType] = useState<'light' | 'outdoors' | 'satellite'>('light');
   const [isNavigatingToPass, setIsNavigatingToPass] = useState(false);
   const [huntMode, setHuntMode] = useState<'briefing' | 'waiting' | 'started'>('briefing');
+  const [devModeActive, setDevModeActive] = useState(false);
   const [selectedMode, setSelectedMode] = useState<'sleep' | 'active' | null>(null);
   const [activeMode, setActiveMode] = useState(false);
   const [sleepMode, setSleepMode] = useState(false);
@@ -534,7 +535,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
 
   // Update hunt data when assignments are loaded
   useEffect(() => {
-    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0) {
+    if (huntAssignments && (huntAssignments as any).assignedStands && Array.isArray((huntAssignments as any).assignedStands) && (huntAssignments as any).assignedStands.length > 0 && !devModeActive) {
       const stands = (huntAssignments as any).assignedStands;
       const uniqueDays = Array.from(new Set(stands.map((s: any) => s.day || 1)));
       const currentDay = 1; // Always start with day 1
@@ -571,7 +572,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
       console.log("✅ Loaded authentic hunt assignments:", stands);
       console.log(`✅ Day ${currentDay}: ${passesForCurrentDay.length} passes assigned`);
     }
-  }, [huntAssignments]);
+  }, [huntAssignments, devModeActive]);
 
   // Update pass locations when hunting stands are loaded
   useEffect(() => {
@@ -2498,6 +2499,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
         <button
           onClick={() => {
             console.log('🔧 DEV BUTTON CLICKED! Starting phase cycle...');
+              
+              // Enable dev mode to prevent useEffect from overriding our state
+              setDevModeActive(true);
+              
               // Cycle through proper hunt sequence:
               // 1. Day 1/2 (Ej jaktdag) -> 2. Genomgång Day 2/2 -> 3. Navigation to pass
               let nextMode: 'briefing' | 'waiting' | 'started';
@@ -2513,6 +2518,7 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
               console.log(`🔧 Current activeMode: ${activeMode}, sleepMode: ${sleepMode}`);
               console.log(`🔧 isNavigatingToPass: ${isNavigatingToPass}`);
               console.log(`🔧 TheBox should show: ${!activeMode}`);
+              console.log(`🔧 Dev mode active: ${devModeActive} -> true`);
               
               // Reset modes that might interfere
               setActiveMode(false);
