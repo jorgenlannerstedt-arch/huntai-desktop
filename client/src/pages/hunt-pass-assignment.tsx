@@ -1605,7 +1605,7 @@ export default function HuntPassAssignment() {
                                         size="sm"
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          // Clear the selected area for this session
+                                          // Clear only the selected area for this session, keep passes and hunters
                                           setHuntingDayAreas(prev => ({
                                             ...prev,
                                             [dayIndex]: {
@@ -1613,7 +1613,7 @@ export default function HuntPassAssignment() {
                                               [0]: ''
                                             }
                                           }));
-                                          console.log('🗑️ Cleared Såt 1 area for day', dayIndex);
+                                          console.log('🗑️ Cleared Såt 1 area selection for day', dayIndex, '(keeping hunters and passes)');
                                         }}
                                         className="h-4 w-4 p-0 ml-1 hover:bg-red-100 flex-shrink-0"
                                       >
@@ -1779,7 +1779,7 @@ export default function HuntPassAssignment() {
                                                 size="sm"
                                                 onClick={(e) => {
                                                   e.stopPropagation();
-                                                  // Clear the selected area for this session
+                                                  // Clear only the selected area for this session, keep passes and hunters
                                                   setHuntingDayAreas(prev => ({
                                                     ...prev,
                                                     [dayIndex]: {
@@ -1787,7 +1787,7 @@ export default function HuntPassAssignment() {
                                                       [sessionIndex]: ''
                                                     }
                                                   }));
-                                                  console.log(`🗑️ Cleared Såt ${sessionNumber} area for day`, dayIndex);
+                                                  console.log(`🗑️ Cleared Såt ${sessionNumber} area selection for day`, dayIndex, '(keeping hunters and passes)');
                                                 }}
                                                 className="h-4 w-4 p-0 ml-1 hover:bg-red-100 flex-shrink-0"
                                               >
