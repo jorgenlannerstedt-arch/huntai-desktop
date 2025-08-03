@@ -2498,7 +2498,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
             <div className="text-xs text-white mb-2 text-center font-medium">Hunt States</div>
             <div className="flex space-x-1">
               <button
-                onClick={() => setHuntMode('briefing')}
+                onClick={() => {
+                  console.log('🔧 Setting hunt mode to: briefing');
+                  setHuntMode('briefing');
+                }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'briefing' 
                     ? 'bg-yellow-600 text-white' 
@@ -2508,7 +2511,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 Briefing
               </button>
               <button
-                onClick={() => setHuntMode('waiting')}
+                onClick={() => {
+                  console.log('🔧 Setting hunt mode to: waiting');
+                  setHuntMode('waiting');
+                }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'waiting' 
                     ? 'bg-blue-600 text-white' 
@@ -2518,7 +2524,10 @@ export default function NavigateToStand({ onMenuOpen }: NavigateToStandProps) {
                 Waiting
               </button>
               <button
-                onClick={() => setHuntMode('started')}
+                onClick={() => {
+                  console.log('🔧 Setting hunt mode to: started');
+                  setHuntMode('started');
+                }}
                 className={`py-1 px-2 text-xs rounded font-medium ${
                   huntMode === 'started' 
                     ? 'bg-green-600 text-white' 
