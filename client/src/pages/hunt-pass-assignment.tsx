@@ -639,7 +639,7 @@ export default function HuntPassAssignment() {
       });
     });
 
-    await apiRequest(`/api/hunt-invitations/${invitation.id}/pass-assignments`, 'POST', passAssignments);
+    await apiRequest(`/api/hunt-invitations/${invitation.id}/pass-assignments`, 'POST', { passAssignments });
     
     // Clean up old unassigned passes if none remain
     if (unassignedPasses.length === 0 && invitation?.additionalNotes?.includes('UNASSIGNED_PASSES')) {
