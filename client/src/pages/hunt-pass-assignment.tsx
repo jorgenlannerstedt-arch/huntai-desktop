@@ -426,11 +426,11 @@ export default function HuntPassAssignment() {
         const response = await apiRequest(`/api/hunt-invitations/${invitation.id}/load-state`, 'GET');
         if (response.success && response.state) {
           console.log('📂 Loading saved state:', response.state);
-          setPassFields(response.state.passFields || []);
+          // Only load UI state, not pass fields (they come from database)
           setHuntingDayAreas(response.state.huntingDayAreas || {});
           setDaySessionCounts(response.state.daySessionCounts || {});
           setHasAttemptedPassCreation(response.state.hasAttemptedPassCreation || {});
-          console.log('✅ Successfully loaded saved state');
+          console.log('✅ Successfully loaded saved UI state (passFields loaded from DB separately)');
         } else {
           console.log('📂 No saved state found, proceeding with fresh start');
         }
